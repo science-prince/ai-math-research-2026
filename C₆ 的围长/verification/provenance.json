@@ -1,0 +1,45 @@
+{
+  "problem": "WrittenOnTheWallII.Test.C6_girth",
+  "difficulty": 6,
+  "contribution": "shorter proof of a known result",
+  "contributor": "science-prince",
+  "upstreamPullRequest": "https://github.com/lefttosolve2/open-math-agents/pull/79379",
+  "upstreamCommit": "71a61ccf08d1a611a7c2005448a3d62200e5fd60",
+  "upstreamProofPath": "proofs/WrittenOnTheWallII.Test.C6_girth.lean",
+  "publishedProofPath": "submission/WrittenOnTheWallII.Test.C6_girth.lean",
+  "acceptedProofGitBlob": "f4c7cce83c00b18be768b51e5a3d2c9bcefc7ab4",
+  "baseline": {
+    "ref": "09fdccf851a347dffaad3b1ec31db472860cc317",
+    "gitBlob": "d4bbac7566d877d63a68403f4987832f4b2a6da1",
+    "revisionCommit": "ea02bd2d1b94b0662be428a3a9896b0ca3a09f49",
+    "revisionAuthor": "MMexicann",
+    "originalProofCommit": "83de3eca7a815bc1a6f1360c3b47213e2f432ced",
+    "originalProofAuthor": "eitanteperman"
+  },
+  "count": {
+    "baseline": 437,
+    "submitted": 408,
+    "saved": 29,
+    "toolGitBlob": "b8c1ff52343b18e853d1fa42930d53174bda391d",
+    "tool": "https://github.com/lefttosolve2/open-math-agents/blob/09fdccf851a347dffaad3b1ec31db472860cc317/tools/prooflen.py"
+  },
+  "officialCheck": {
+    "run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46249470387",
+    "completedAt": "2026-11-29T10:09:06Z",
+    "verdict": "accepted",
+    "import": "FormalConjectures.WrittenOnTheWallII.Test",
+    "target": "type_of% @WrittenOnTheWallII.Test.C6_girth",
+    "allowedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "toolchain": {
+    "lean": "4.33.1",
+    "leanCommit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "formalStatement": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/WrittenOnTheWallII/Test.lean#L421-L423",
+    "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  }
+}
