@@ -20,6 +20,8 @@ esac
 cat > .lake/ProofAudit.lean <<'LEAN'
 import Proofs.Erdos1171MonoK
 
+/-! Audit the exact upstream target and the proof's transitive axioms. -/
+
 example : type_of% @_root_.Erdos1171.erdos_1171.variants.mono_k := _root_.OMA.solution
 #print axioms OMA.solution
 LEAN
