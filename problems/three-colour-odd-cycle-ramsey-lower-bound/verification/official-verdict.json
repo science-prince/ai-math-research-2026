@@ -1,0 +1,38 @@
+{
+  "verification_mode": "official original import",
+  "official": {
+    "state": "accepted",
+    "conclusion": "success",
+    "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46269025556",
+    "run_id": 46269025556,
+    "artifact_id": 15313815773,
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "receipt": {
+      "file": "proofs/Erdos556.erdos_556.variants.odd_lower_bound.lean",
+      "type": "proof",
+      "problem": "Erdos556.erdos_556.variants.odd_lower_bound",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "FormalConjectures.ErdosProblems.«556»",
+      "errors": [],
+      "target": "type_of% @Erdos556.erdos_556.variants.odd_lower_bound",
+      "decl": "Erdos556.erdos_556.variants.odd_lower_bound",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMASubmission_2535.lean:106:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_2535.lean:111:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "log": "OMASubmission_2535.lean:106:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_2535.lean:111:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "problem": "Erdos556.erdos_556.variants.odd_lower_bound",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "upstream_head_sha": "261381eec71c35672b7c365d58fd35fd8892e7e1",
+  "proof_git_blob": "2545a0471c417f332caa587979f46860dd69a8d6",
+  "proof_sha256": "bc84a8bdb3726bb0ef5ea128697172e1fa7beec01843f73f848ea484500f7632",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+}
