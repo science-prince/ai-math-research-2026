@@ -1,0 +1,14 @@
+{
+  "id": "Erdos556.erdos_556.variants.odd_lower_bound",
+  "slug": "three-colour-odd-cycle-ramsey-lower-bound",
+  "title": "三色奇圈 Ramsey 数的下界",
+  "summary": "Reuse one pair-test equivalence in the two Ramsey restrictions. Each Boolean outcome directly asserts either adjacency in the tested colour or its absence; the two negative outcomes leave only colour 2. Apply the resulting nonemptiness witness to the infimum lower-bound lemma and exclude all admissible orders below the bound at once. The lower-bound colouring and exact theorem are unchanged.",
+  "kind": "shorter",
+  "base_commit": "f6f8a1f4201eb79ba15b5941a2a69227801159c1",
+  "old_chars": 4507,
+  "new_chars": 4090,
+  "old_blob_sha": "199c9e59778dc23f9265673a37a75933c2d41537",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "bc84a8bdb3726bb0ef5ea128697172e1fa7beec01843f73f848ea484500f7632"
+}
