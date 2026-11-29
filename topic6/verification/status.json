@@ -23,11 +23,14 @@
   "lean_version": "4.33.1",
   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-  "submission_sha256": "CDDB937D114C1C9D40ED521D184F9A63F43D7FCC52C76CC2848FFD5735F7FEE0",
-  "standalone_sha256": "90D2AF4DD4CBC5171D511CC8C37322B9694774EB6A706DDA37D40AB065679994",
+  "submission_sha256": "A42D8382872B23EB505161EB489EE6E9ABAA28F1E8B1273D65F4229439A204A7",
+  "standalone_sha256": "A796BFB7A590B80B741AA213A726B4CF3D4D092892B80FC042B3FD80E8CF82E5",
   "standalone_build": "passed",
   "merge_status": "open; awaiting automated merger",
   "public_repository": "https://github.com/science-prince/ai-math-research-2026",
   "repository_directory": "topic6",
-  "standalone_axiom_audit": "passed; both declarations use only propext, Classical.choice, Quot.sound"
+  "standalone_axiom_audit": "passed; both declarations use only propext, Classical.choice, Quot.sound",
+  "submission_git_blob_sha1": "b654cffc8ff1bddb3d5b9e32f4794327a6017d39",
+  "checksum_basis": "canonical Git file bytes with LF line endings",
+  "tested_source_matches_published_after_lf_normalization": true
 }
