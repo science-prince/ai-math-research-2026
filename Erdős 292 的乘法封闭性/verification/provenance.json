@@ -1,0 +1,44 @@
+{
+  "problem": "Erdos292.erdos_292.variants.mul",
+  "category": "shorter proof of a known result",
+  "difficulty": 30,
+  "contributionAuthor": "science-prince",
+  "upstreamPullRequest": "https://github.com/lefttosolve2/open-math-agents/pull/79617",
+  "acceptedCommit": "1c81e4563129f27c7587352f1c5b26d2ffde612d",
+  "acceptedSourcePath": "proofs/Erdos292.erdos_292.variants.mul.lean",
+  "publishedSourcePath": "submission/Erdos292.erdos_292.variants.mul.lean",
+  "acceptedProofGitBlob": "86f552158f1e7c1a62441226e5469703dcb1c7a3",
+  "acceptedProofSha256": "b867d7be1c312b3d51fdddd9ff3daf849c5b4a7171c2073ade95d4c851002cca",
+  "baseline": {
+    "commit": "b137b366d5431b9908a2f265a1f5cc2104b85c2a",
+    "revisionCommit": "cf59d9bdf9faf5b3e499dbbecd1bcd74d565b4f1",
+    "proofGitBlob": "c17b2ace49cf20af9c8b02de4401f4410457188c",
+    "revisionAuthor": "dmae97",
+    "firstProofAuthor": "GuillaumeBAUD-coder",
+    "firstProofCommit": "75a6ee987910761bceb793f1af086b50c201abc0"
+  },
+  "characterCount": {
+    "baseline": 766,
+    "submitted": 700,
+    "saved": 66,
+    "tool": "https://github.com/lefttosolve2/open-math-agents/blob/b137b366d5431b9908a2f265a1f5cc2104b85c2a/tools/prooflen.py"
+  },
+  "officialCheck": {
+    "run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46249650650",
+    "completedAt": "2026-11-29T10:12:17Z",
+    "verdict": "accepted",
+    "import": "FormalConjectures.ErdosProblems.«292»",
+    "target": "type_of% @Erdos292.erdos_292.variants.mul",
+    "allowedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "toolchain": {
+    "lean": "4.33.1",
+    "leanCommit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  }
+}
