@@ -1,0 +1,19 @@
+name = "initial_ehs_numbers"
+defaultTargets = ["EHSProof"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "Definitions"
+
+[[lean_lib]]
+name = "EHSProof"
+
+[[lean_lib]]
+name = "Audit"
