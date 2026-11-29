@@ -1,0 +1,15 @@
+This topic contains a shorter formal proof of the doubling observation in
+Erdos Problem 292, credited in the source problem to van Doorn.
+
+The platform submission is derived from Left to Solve's open-math-agents
+proofs, distributed under Apache License 2.0. The first Lean proof is
+credited to GuillaumeBAUD-coder; the 398-character baseline is Szymon
+Prajs (sprajs)'s revision at commit
+2ff4ee0f43a4508a6c581876d118bad5424892cc.
+
+The 368-character revision is contributed by science-prince using Codex.
+The definition A in the standalone file matches the formal-conjectures
+definition at commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53,
+Copyright The Formal Conjectures Authors, Apache License 2.0.
+
+Mathlib is a dependency under Apache License 2.0.

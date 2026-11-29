@@ -1,0 +1,17 @@
+{
+  "completedAtUtc": "2026-11-29T09:58:06Z",
+  "submissionSha256": "bffbe39545c75a7e25b07b04eab4da397681a72f7618cd040c2dccc99b2f34af",
+  "problem": "Erdos292.erdos_292.variants.two_mul",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "result": "accepted",
+  "runUrl": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46248708072",
+  "prUrl": "https://github.com/lefttosolve2/open-math-agents/pull/78893",
+  "newCharacters": 368,
+  "headCommit": "2455da07158abd0f0b66b94dfc00311cd1d2ec97",
+  "originalCharacters": 398,
+  "pr": 78893,
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "runId": 46248708072,
+  "submissionGitBlob": "b57275a606679df0b065106fd3da51af0a851d28",
+  "localStandaloneValidation": "build passed; exact target audit passed; only propext, Classical.choice, Quot.sound"
+}
