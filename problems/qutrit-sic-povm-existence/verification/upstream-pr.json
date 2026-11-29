@@ -1,0 +1,21 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/92642",
+  "number": 92642,
+  "title": "OpenQuantumProblem23.hasSICPOVM_three",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math3r-qutrit-sic-povm-existence",
+  "head_sha": "b75a723c8e59970333b5f6e2ec7978e08e39300c",
+  "created_at": "2026-11-29T13:16:19Z",
+  "files": {
+    "proofs/OpenQuantumProblem23.hasSICPOVM_three.lean": "af703adfcea7d37c06fb5213ad962283a07b7ace"
+  },
+  "problem": "OpenQuantumProblem23.hasSICPOVM_three",
+  "kind": "shorter",
+  "old_chars": 661,
+  "new_chars": 618,
+  "old_blob_sha": "8758ecc0e7562e980f1f76466893f4246c9701ee",
+  "base_commit": "bb23af74792bb700fb25fbed0cd13a1e00dd717f",
+  "previous_head": "f3af8004f2f84448b747f620a389dbba3f312f07",
+  "repaired_at": "2026-11-29T22:44:35+08:00"
+}
