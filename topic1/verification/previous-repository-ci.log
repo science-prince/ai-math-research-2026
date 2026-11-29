@@ -1,0 +1,10 @@
+semantic-proof	Compile the standalone theorem and audit its axioms	﻿2026-11-29T10:20:12.9154854Z ##[group]Run bash scripts/verify.sh
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:20:12.9155203Z ^[[36;1mbash scripts/verify.sh^[[0m
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:20:12.9248846Z shell: /usr/bin/bash -e {0}
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:20:12.9249177Z env:
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:20:12.9249374Z   LEAN_NUM_THREADS: 1
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:20:12.9249723Z ##[endgroup]
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:20:15.2245856Z ✔ [935/936] Built RosenLower (1.3s)
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:20:15.2288899Z Build completed successfully (936 jobs).
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:20:17.0036660Z 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:20:17.0069750Z PASS: standalone proof compiles and uses only the three permitted axioms.

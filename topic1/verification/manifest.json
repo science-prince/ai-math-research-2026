@@ -1,0 +1,28 @@
+{
+  "checked_date": "2026-11-29 Asia/Shanghai",
+  "proof_body_equivalence": "exact string match after expanding the target",
+  "standalone_package_check": "passed",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "counted_characters": {
+    "upstream": 1808,
+    "revised": 1579,
+    "reduction": 229
+  },
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sha256": {
+    "RosenLower.lean": "6d69b1504463c48813a019ce257e9904aea2d4245ca670cca11e2da9178bdeba",
+    "proofs/Erdos954.erdos_954.variants.lower.lean": "f5fc3108451a5ea6c36365014807815209936780ca6dcb931fde51bf8f181372",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "1ebf017b02840a01c2f840f7537fae33bc4b13c3922baf8ed398c31b7fc608df",
+    "verification/semantic-check.log": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c",
+    "verification/local-package-check.log": "1b5af0eacb17b54f90fb08e8a06894fee523552f1ab818c61bf014f4cb88d48a",
+    "verification/bash-package-check.log": "df54c8e4927c4c8e86f645ab254ee5284a889a9f62b39c92d074ad06c076909e"
+  },
+  "upstream_pr_head": "dec1a1e15fc41faa0bd4bdb2d767d40b7cbbad67",
+  "bash_and_powershell_verifiers": "both passed locally"
+}

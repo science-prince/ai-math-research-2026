@@ -1,0 +1,4 @@
+✔ [935/936] Built RosenLower (35s)
+Build completed successfully (936 jobs).
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: standalone proof compiles and uses only the three permitted axioms.

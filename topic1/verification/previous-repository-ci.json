@@ -1,0 +1,72 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-11-29T10:18:02Z",
+  "databaseId": 46251631237,
+  "headSha": "aafc061c619589f0adb4b881cb5416ef202196ff",
+  "jobs": [
+    {
+      "completedAt": "2026-11-29T10:20:18Z",
+      "conclusion": "success",
+      "databaseId": 141310927600,
+      "name": "semantic-proof",
+      "startedAt": "2026-11-29T10:18:04Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T10:18:06Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T10:18:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T10:18:07Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-29T10:18:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T10:20:12Z",
+          "conclusion": "success",
+          "name": "Run leanprover/lean-action@v1",
+          "number": 3,
+          "startedAt": "2026-11-29T10:18:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T10:20:17Z",
+          "conclusion": "success",
+          "name": "Compile the standalone theorem and audit its axioms",
+          "number": 4,
+          "startedAt": "2026-11-29T10:20:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T10:20:17Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 8,
+          "startedAt": "2026-11-29T10:20:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T10:20:17Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "startedAt": "2026-11-29T10:20:17Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/science-prince/rosen-sequence-lean-proof/actions/runs/46251631237/job/141310927600"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-11-29T10:20:19Z",
+  "url": "https://github.com/science-prince/rosen-sequence-lean-proof/actions/runs/46251631237",
+  "historical_repository": "science-prince/rosen-sequence-lean-proof",
+  "note": "Historical successful run captured before deleting the old repository; it is not a run of the unified repository."
+}

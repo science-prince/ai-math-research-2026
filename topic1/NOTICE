@@ -1,0 +1,29 @@
+Rosen sequence lower bound — Lean proof
+Copyright 2026 science-prince (WZMStudio), for the present modifications and documentation.
+
+This repository includes adapted third-party work under the Apache License 2.0.
+
+1. Formal Conjectures
+   Copyright 2026 The Formal Conjectures Authors.
+   Source: google-deepmind/formal-conjectures, commit
+   9097e2f90e66d2f6244209cb1c07f7120d17ec53,
+   FormalConjectures/ErdosProblems/954.lean.
+   RosenLower.lean copies its definitions and the proved base lemmas rosen_zero
+   and rosen_one, with category attributes removed. It does not copy the upstream
+   unproved main theorem or its variants.
+
+2. Left to Solve
+   Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+   Source: https://github.com/lefttosolve2/open-math-agents
+   The proof in proofs/ and the proof portion of RosenLower.lean adapt the
+   existing proof of Erdos954.erdos_954.variants.lower.
+   Earlier proof contributors: danhab05 (first formal proof), VestigeClub,
+   and Witek-ops (subsequent simplifications). Their mathematical proof
+   structure and other helper lemmas are retained. The present modification
+   shortens OMA.le_pairCount using Finset.card_le_card_of_injOn.
+   tools/prooflen.py is copied without modification from the same repository.
+
+Mathlib is a separately downloaded dependency maintained by the Mathlib community.
+Its own copyright notices and Apache License 2.0 apply to that dependency.
+
+See docs/PROVENANCE.md for exact source commits and validation boundaries.

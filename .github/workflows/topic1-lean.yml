@@ -1,0 +1,36 @@
+name: Topic 1 - Rosen lower bound
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'topic1/**'
+      - '.github/workflows/topic1-lean.yml'
+  pull_request:
+    paths:
+      - 'topic1/**'
+      - '.github/workflows/topic1-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semantic-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: "topic1"
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+      - name: Compile the standalone theorem and audit its axioms
+        working-directory: topic1
+        run: bash scripts/verify.sh
