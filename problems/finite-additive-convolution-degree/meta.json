@@ -1,0 +1,14 @@
+{
+  "id": "Arxiv.2602.05192.finiteAdditiveConvolution_degree",
+  "slug": "finite-additive-convolution-degree",
+  "title": "有限加性卷积保持多项式次数",
+  "summary": "Reverse the convolution index so the lower terms form a sum indexed by their own exponents. Split off the leading monomial, whose coefficient is the product of the two nonzero leading coefficients, and use a strict degree bound for the rest. This replaces the separate coefficient extraction and non-strict degree bound.",
+  "kind": "shorter",
+  "base_commit": "f16524648414746fd0c8ec7b5dec4a19d6021c96",
+  "old_chars": 509,
+  "new_chars": 463,
+  "old_blob_sha": "9ab8070a9d27665430eb7978f2e2d8881012785c",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "d7bd81f3274256c61fc3d0ce755a209f69f1fee069f9528fd83b4ec10fbde79d"
+}
