@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/92334",
+  "number": 92334,
+  "title": "OeisA107247.known_prime_and_semiprimes",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math2-oeis-a107247-nonacci-semiprimes",
+  "head_sha": "2a8479b0f763e5def484e256ff0421bb9d2d8c5e",
+  "created_at": "2026-11-29T13:11:28Z",
+  "files": {
+    "proofs/OeisA107247.known_prime_and_semiprimes.lean": "9b1b420b868e23a0b6b0fda1c2ad3cae1925c348"
+  },
+  "problem": "OeisA107247.known_prime_and_semiprimes",
+  "kind": "shorter",
+  "verification_mode": "local original import",
+  "old_chars": 584,
+  "new_chars": 417,
+  "old_blob_sha": "8c8d66bbe9c58e2fb6d398e80f8efdd179b493f1",
+  "base_commit": "dbe6f266803620505747defcb693bddc9b28b994"
+}

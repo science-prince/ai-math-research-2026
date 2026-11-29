@@ -1,0 +1,19 @@
+{
+  "scope": "local exact original-import and root guard; not a platform verdict",
+  "problem": "OeisA107247.known_prime_and_semiprimes",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "module": "FormalConjectures.OEIS.«107247»",
+  "root_guard": "example : type_of% @_root_.OeisA107247.known_prime_and_semiprimes := _root_.OMA.solution",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_sha256": "87316e9d04ea60c3935aebad71dc45ce6e6f2c4199650fbf0e2e8ac34aeb36b2",
+  "catalog_sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+  "checked_at": "2026-11-29T21:08:51+08:00",
+  "log": "<case>\\verification\\OriginalImport.lean:6:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
