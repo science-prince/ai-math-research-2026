@@ -1,0 +1,33 @@
+{
+  "problem_id": "WrittenOnTheWallII.Test.K4_cvetkovic",
+  "difficulty": 6,
+  "answer": 1,
+  "contribution": "shorter proof of an existing warmup result",
+  "owner": "science-prince",
+  "upstream_pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/79962",
+  "upstream_head_sha": "323564a191dce4c47798de0223072bd11902cb79",
+  "official_workflow": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46250023813",
+  "official_verdict": "accepted",
+  "official_completed_at_utc": "2026-11-29T10:18:49Z",
+  "full_original_import": "FormalConjectures.WrittenOnTheWallII.Test",
+  "exact_target": "type_of% @WrittenOnTheWallII.Test.K4_cvetkovic",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "old_submission_characters": 769,
+  "new_submission_characters": 576,
+  "characters_saved": 193,
+  "reduction_percent": 25.0975,
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "submission_sha256": "CDDB937D114C1C9D40ED521D184F9A63F43D7FCC52C76CC2848FFD5735F7FEE0",
+  "standalone_sha256": "90D2AF4DD4CBC5171D511CC8C37322B9694774EB6A706DDA37D40AB065679994",
+  "standalone_build": "passed",
+  "merge_status": "open; awaiting automated merger",
+  "public_repository": "https://github.com/science-prince/ai-math-research-2026",
+  "repository_directory": "topic6",
+  "standalone_axiom_audit": "passed; both declarations use only propext, Classical.choice, Quot.sound"
+}
