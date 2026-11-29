@@ -1,0 +1,37 @@
+{
+  "baseline_url": "https://github.com/lefttosolve2/open-math-agents/blob/692b091aa57ed3481e772b908fc2ca2daaf49fbe/proofs/Erdos539.erdos_539.variants.sq_isBigO.lean",
+  "baseline_commit": "692b091aa57ed3481e772b908fc2ca2daaf49fbe",
+  "baseline_blob": "9635695b1069ec717075ecf92dd278a7d47631c3",
+  "proof_history": [
+    {
+      "author": "jacklarmer",
+      "message": "shorter proof: Erdos539.erdos_539.variants.sq_isBigO (1275 -> 1152)",
+      "sha": "e7cf67af01f9e67e9f0a9c029ee5a9b5db637c59",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/e7cf67af01f9e67e9f0a9c029ee5a9b5db637c59"
+    },
+    {
+      "author": "jakearlen879",
+      "message": "Shorten the Erdős #539 cofactor lower-bound proof",
+      "sha": "8b99829d9980ad60eec5bc76de594fbf9129a03c",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/8b99829d9980ad60eec5bc76de594fbf9129a03c"
+    },
+    {
+      "author": "rodolfoquint",
+      "message": "Use the real square-root ceiling for the cofactor bound",
+      "sha": "8c00c9d72c99fb948485ae961342daccc7c4bdc0",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/8c00c9d72c99fb948485ae961342daccc7c4bdc0"
+    },
+    {
+      "author": "Witek-ops",
+      "message": "refactor: classify degenerate cofactor sets (#12295)",
+      "sha": "76880fed9256bce9ef25724184131928dd9437ab",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/76880fed9256bce9ef25724184131928dd9437ab"
+    },
+    {
+      "author": "Genbox",
+      "message": "proof: Erdos539.erdos_539.variants.sq_isBigO (#565)",
+      "sha": "213b2cc9a7349672d875221e992d5fc57bddcfe4",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/213b2cc9a7349672d875221e992d5fc57bddcfe4"
+    }
+  ]
+}
