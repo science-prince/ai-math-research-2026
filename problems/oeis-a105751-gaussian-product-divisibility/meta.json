@@ -1,0 +1,10 @@
+{
+  "id": "OeisA105751.prime_divides_some_term",
+  "slug": "oeis-a105751-gaussian-product-divisibility",
+  "title": "A105751：每个素数都整除一个非零的高斯乘积虚部",
+  "summary": "Treat Gaussian integers whose imaginary part is divisible by the prime as a multiplicatively closed predicate; apply finite-product closure to the reflected pairs directly, eliminating the prefix-length induction.",
+  "kind": "shorter",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "499d101d630b914a54b284eb245f750becc1fa1184d89d3720f37f791ba3684b"
+}
