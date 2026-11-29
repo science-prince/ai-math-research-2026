@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/92574",
+  "number": 92574,
+  "title": "Arxiv.2602.05192.finiteAdditiveConvolution_degree",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math2-finite-additive-convolution-degree",
+  "head_sha": "1a6c7634c1ec81dc2d4e9141afdb9a9d75118077",
+  "created_at": "2026-11-29T13:15:25Z",
+  "files": {
+    "proofs/Arxiv.2602.05192.finiteAdditiveConvolution_degree.lean": "115a4747c100b37e069bc098d220da968820302d"
+  },
+  "problem": "Arxiv.2602.05192.finiteAdditiveConvolution_degree",
+  "kind": "shorter",
+  "verification_mode": "local original import",
+  "old_chars": 509,
+  "new_chars": 463,
+  "old_blob_sha": "9ab8070a9d27665430eb7978f2e2d8881012785c",
+  "base_commit": "f16524648414746fd0c8ec7b5dec4a19d6021c96"
+}
