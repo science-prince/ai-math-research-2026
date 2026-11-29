@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'topic3/**'
+      - 'Erdős 1171 的颜色数单调性/**'
       - '.github/workflows/topic3-lean.yml'
   pull_request:
     paths:
-      - 'topic3/**'
+      - 'Erdős 1171 的颜色数单调性/**'
       - '.github/workflows/topic3-lean.yml'
   workflow_dispatch:
 
@@ -28,12 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Check proof provenance
-        working-directory: topic3
+        working-directory: 'Erdős 1171 的颜色数单调性'
         run: sha256sum --check verification/proof.sha256
       - name: Build the pinned Lean package
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
-          lake-package-directory: 'topic3'
+          lake-package-directory: 'Erdős 1171 的颜色数单调性'
           auto-config: 'false'
           build: 'true'
           test: 'false'
@@ -41,12 +41,12 @@ jobs:
           mk_all-check: 'false'
           use-mathlib-cache: 'true'
       - name: Audit the exact upstream target and axioms
-        working-directory: topic3
+        working-directory: 'Erdős 1171 的颜色数单调性'
         run: bash scripts/verify.sh --audit-only
       - name: Upload the axiom report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: topic3-axiom-report
-          path: topic3/verification/axioms.log
+          path: 'Erdős 1171 的颜色数单调性/verification/axioms.log'
           if-no-files-found: ignore

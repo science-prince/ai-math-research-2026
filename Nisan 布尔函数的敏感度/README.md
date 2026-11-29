@@ -27,7 +27,7 @@
 
 ```bash
 git clone https://github.com/science-prince/ai-math-research-2026.git
-cd ai-math-research-2026/topic7
+cd 'ai-math-research-2026/Nisan 布尔函数的敏感度'
 lake exe cache get
 bash scripts/verify.sh
 ```

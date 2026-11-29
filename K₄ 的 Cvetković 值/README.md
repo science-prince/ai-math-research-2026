@@ -1,4 +1,4 @@
-# topic6：K₄ 的 Cvetković 值
+# K₄ 的 Cvetković 值
 
 **答案为 1。上游官方 Lean 检查已判定 accepted。**
 

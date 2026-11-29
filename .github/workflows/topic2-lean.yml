@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'topic2/**'
+      - 'Erdős 292 的单位分数倍增性质/**'
       - '.github/workflows/topic2-lean.yml'
   pull_request:
     paths:
-      - 'topic2/**'
+      - 'Erdős 292 的单位分数倍增性质/**'
       - '.github/workflows/topic2-lean.yml'
   workflow_dispatch:
 
@@ -28,12 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Check proof provenance
-        working-directory: topic2
+        working-directory: 'Erdős 292 的单位分数倍增性质'
         run: sha256sum --check verification/proof.sha256
       - name: Build the pinned Lean package
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
-          lake-package-directory: 'topic2'
+          lake-package-directory: 'Erdős 292 的单位分数倍增性质'
           auto-config: 'false'
           build: 'true'
           test: 'false'
@@ -41,12 +41,12 @@ jobs:
           mk_all-check: 'false'
           use-mathlib-cache: 'true'
       - name: Audit the standalone target and axioms
-        working-directory: topic2
+        working-directory: 'Erdős 292 的单位分数倍增性质'
         run: bash scripts/verify.sh --audit-only
       - name: Upload the axiom report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: topic2-axiom-report
-          path: topic2/verification/axioms.log
+          path: 'Erdős 292 的单位分数倍增性质/verification/axioms.log'
           if-no-files-found: ignore

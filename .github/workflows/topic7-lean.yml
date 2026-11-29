@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'topic7/**'
+      - 'Nisan 布尔函数的敏感度/**'
       - '.github/workflows/topic7-lean.yml'
   pull_request:
     paths:
-      - 'topic7/**'
+      - 'Nisan 布尔函数的敏感度/**'
       - '.github/workflows/topic7-lean.yml'
   workflow_dispatch:
 
@@ -25,12 +25,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
         with:
-          lake-package-directory: "topic7"
+          lake-package-directory: 'Nisan 布尔函数的敏感度'
           auto-config: "false"
           build: "false"
           test: "false"
           lint: "false"
           use-mathlib-cache: "true"
       - name: Compile the standalone theorem and audit its axioms
-        working-directory: topic7
+        working-directory: 'Nisan 布尔函数的敏感度'
         run: bash scripts/verify.sh

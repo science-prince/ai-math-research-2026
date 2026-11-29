@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'topic1/**'
+      - 'Rosen 序列计数下界/**'
       - '.github/workflows/topic1-lean.yml'
   pull_request:
     paths:
-      - 'topic1/**'
+      - 'Rosen 序列计数下界/**'
       - '.github/workflows/topic1-lean.yml'
   workflow_dispatch:
 
@@ -25,12 +25,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
         with:
-          lake-package-directory: "topic1"
+          lake-package-directory: 'Rosen 序列计数下界'
           auto-config: "false"
           build: "false"
           test: "false"
           lint: "false"
           use-mathlib-cache: "true"
       - name: Compile the standalone theorem and audit its axioms
-        working-directory: topic1
+        working-directory: 'Rosen 序列计数下界'
         run: bash scripts/verify.sh

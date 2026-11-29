@@ -1,4 +1,4 @@
-# topic3 · Erdős 1171 · 颜色数单调性
+# Erdős 1171 的颜色数单调性
 
 [![Lean verification](https://github.com/science-prince/ai-math-research-2026/actions/workflows/topic3-lean.yml/badge.svg)](https://github.com/science-prince/ai-math-research-2026/actions/workflows/topic3-lean.yml)
 
@@ -39,7 +39,7 @@ Lean 代码还处理了原声明中假设和结论之间的 universe 迁移。
 
 ```bash
 git clone https://github.com/science-prince/ai-math-research-2026.git
-cd ai-math-research-2026/topic3
+cd 'ai-math-research-2026/Erdős 1171 的颜色数单调性'
 lake exe cache get
 bash scripts/verify.sh
 ```
@@ -48,7 +48,7 @@ Windows PowerShell：
 
 ```powershell
 git clone https://github.com/science-prince/ai-math-research-2026.git
-Set-Location ai-math-research-2026/topic3
+Set-Location 'ai-math-research-2026/Erdős 1171 的颜色数单调性'
 lake exe cache get
 .\scripts\verify.ps1
 ```
