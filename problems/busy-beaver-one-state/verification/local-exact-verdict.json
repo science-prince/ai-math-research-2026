@@ -1,0 +1,19 @@
+{
+  "scope": "local exact original-import and root guard; not a platform verdict",
+  "problem": "BusyBeaver.BB_1",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "module": "FormalConjectures.Wikipedia.BusyBeaver",
+  "root_guard": "example : type_of% @_root_.BusyBeaver.BB_1 := _root_.OMA.solution",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_sha256": "346ca3b5743a7b1b98520de08b895a468dc30d30507922c78ccc3d63d02df778",
+  "catalog_sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+  "checked_at": "2026-11-29T22:25:50+08:00",
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
