@@ -1,0 +1,27 @@
+{
+  "problem": "Erdos1171.erdos_1171.variants.mono_k",
+  "publishedProof": "Proofs/Erdos1171MonoK.lean",
+  "proofSha256": "5053b1f0c043f3fc6be9569d45f1056379d6c23eda07967b2a3c17dcaaadb0ba",
+  "sourceRepository": "https://github.com/lefttosolve2/open-math-agents",
+  "sourceProofPath": "proofs/Erdos1171.erdos_1171.variants.mono_k.lean",
+  "sourceProofCommit": "fd7ab13fe7d50511b6c1e9deb8efd412d66a6ade",
+  "sourceProofBlob": "080942256250ebcc52b7ce278a9bbcf570a2a9eb",
+  "upstreamBaseCommit": "f34a1e1de3b0405351808edafce98196aabed846",
+  "upstreamPr": "https://github.com/lefttosolve2/open-math-agents/pull/78910",
+  "officialCheckRun": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46248725175",
+  "officialVerdict": "accepted",
+  "officialCompletedAt": "2026-11-29T09:57:35Z",
+  "lean": "v4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "originalCountedCharacters": 1905,
+  "shorterCountedCharacters": 1791,
+  "allowedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "publicationRepository": "https://github.com/science-prince/ai-math-research-2026",
+  "projectDirectory": "topic3",
+  "repositoryProofPath": "topic3/Proofs/Erdos1171MonoK.lean"
+}

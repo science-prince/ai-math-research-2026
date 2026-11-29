@@ -1,0 +1,52 @@
+name: Topic3 Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'topic3/**'
+      - '.github/workflows/topic3-lean.yml'
+  pull_request:
+    paths:
+      - 'topic3/**'
+      - '.github/workflows/topic3-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: topic3-lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check proof provenance
+        working-directory: topic3
+        run: sha256sum --check verification/proof.sha256
+      - name: Build the pinned Lean package
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: 'topic3'
+          auto-config: 'false'
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Audit the exact upstream target and axioms
+        working-directory: topic3
+        run: bash scripts/verify.sh --audit-only
+      - name: Upload the axiom report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: topic3-axiom-report
+          path: topic3/verification/axioms.log
+          if-no-files-found: ignore
