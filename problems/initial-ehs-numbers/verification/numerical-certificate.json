@@ -1,0 +1,239 @@
+{
+  "scope": "supplementary deterministic integer recalculation, not a Lean verdict",
+  "prefix": [
+    8,
+    9,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "predecessor_counts": {
+    "8": 0,
+    "9": 1,
+    "13": 2,
+    "14": 3,
+    "15": 4,
+    "16": 5,
+    "17": 6
+  },
+  "certificate": [
+    {
+      "m": 0,
+      "ehs": false,
+      "reason": "fails m >= 1"
+    },
+    {
+      "m": 1,
+      "ehs": false,
+      "factorial_plus_one": 2,
+      "prime_factorization": [
+        [
+          2,
+          1
+        ]
+      ],
+      "residues": [
+        0
+      ]
+    },
+    {
+      "m": 2,
+      "ehs": false,
+      "factorial_plus_one": 3,
+      "prime_factorization": [
+        [
+          3,
+          1
+        ]
+      ],
+      "residues": [
+        1
+      ]
+    },
+    {
+      "m": 3,
+      "ehs": false,
+      "factorial_plus_one": 7,
+      "prime_factorization": [
+        [
+          7,
+          1
+        ]
+      ],
+      "residues": [
+        1
+      ]
+    },
+    {
+      "m": 4,
+      "ehs": false,
+      "factorial_plus_one": 25,
+      "prime_factorization": [
+        [
+          5,
+          2
+        ]
+      ],
+      "residues": [
+        1
+      ]
+    },
+    {
+      "m": 5,
+      "ehs": false,
+      "factorial_plus_one": 121,
+      "prime_factorization": [
+        [
+          11,
+          2
+        ]
+      ],
+      "residues": [
+        1
+      ]
+    },
+    {
+      "m": 6,
+      "ehs": false,
+      "factorial_plus_one": 721,
+      "prime_factorization": [
+        [
+          7,
+          1
+        ],
+        [
+          103,
+          1
+        ]
+      ],
+      "residues": [
+        1,
+        1
+      ]
+    },
+    {
+      "m": 7,
+      "ehs": false,
+      "factorial_plus_one": 5041,
+      "prime_factorization": [
+        [
+          71,
+          2
+        ]
+      ],
+      "residues": [
+        1
+      ]
+    },
+    {
+      "m": 8,
+      "ehs": true,
+      "prime_witness": 61,
+      "residue": 5,
+      "factorial_plus_one": 40321,
+      "quotient": 661
+    },
+    {
+      "m": 9,
+      "ehs": true,
+      "prime_witness": 71,
+      "residue": 8,
+      "factorial_plus_one": 362881,
+      "quotient": 5111
+    },
+    {
+      "m": 10,
+      "ehs": false,
+      "factorial_plus_one": 3628801,
+      "prime_factorization": [
+        [
+          11,
+          1
+        ],
+        [
+          329891,
+          1
+        ]
+      ],
+      "residues": [
+        1,
+        1
+      ]
+    },
+    {
+      "m": 11,
+      "ehs": false,
+      "factorial_plus_one": 39916801,
+      "prime_factorization": [
+        [
+          39916801,
+          1
+        ]
+      ],
+      "residues": [
+        1
+      ]
+    },
+    {
+      "m": 12,
+      "ehs": false,
+      "factorial_plus_one": 479001601,
+      "prime_factorization": [
+        [
+          13,
+          2
+        ],
+        [
+          2834329,
+          1
+        ]
+      ],
+      "residues": [
+        1,
+        1
+      ]
+    },
+    {
+      "m": 13,
+      "ehs": true,
+      "prime_witness": 83,
+      "residue": 5,
+      "factorial_plus_one": 6227020801,
+      "quotient": 75024347
+    },
+    {
+      "m": 14,
+      "ehs": true,
+      "prime_witness": 23,
+      "residue": 9,
+      "factorial_plus_one": 87178291201,
+      "quotient": 3790360487
+    },
+    {
+      "m": 15,
+      "ehs": true,
+      "prime_witness": 59,
+      "residue": 14,
+      "factorial_plus_one": 1307674368001,
+      "quotient": 22163972339
+    },
+    {
+      "m": 16,
+      "ehs": true,
+      "prime_witness": 61,
+      "residue": 13,
+      "factorial_plus_one": 20922789888001,
+      "quotient": 342996555541
+    },
+    {
+      "m": 17,
+      "ehs": true,
+      "prime_witness": 661,
+      "residue": 15,
+      "factorial_plus_one": 355687428096001,
+      "quotient": 538105034941
+    }
+  ]
+}

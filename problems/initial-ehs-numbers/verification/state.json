@@ -1,0 +1,22 @@
+{
+  "problem": "Erdos1074.erdos_1074.variants.EHSNumbers_init",
+  "contribution_type": "SHORTER PROOFS",
+  "old_length": 1189,
+  "new_length": 1116,
+  "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/93319",
+  "upstream_number": 93319,
+  "upstream_state": "open",
+  "upstream_head_sha": "14fcb7c9d3b872f4b0cacc173b38ca80abeb7c82",
+  "official_verdict": "accepted",
+  "local_original_import": "accepted",
+  "local_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "root_guard": "example : type_of% @_root_.Erdos1074.erdos_1074.variants.EHSNumbers_init := _root_.OMA.solution",
+  "unified_ci": "pending",
+  "official_run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46267501854",
+  "official_run_id": 46267501854,
+  "receipt_provenance": "Copied read-only from the manager downloaded upstream artifact; independently matched to live run metadata and PR head."
+}

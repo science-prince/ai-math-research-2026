@@ -1,0 +1,257 @@
+[
+  {
+    "sha": "75f4c06eee64882de209ffe25bc0165c3b987e7f",
+    "commit": {
+      "author": {
+        "name": "Vikrant Satheesh Kumar",
+        "email": "vikrant1998@gmail.com",
+        "date": "2026-11-29T04:17:16Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-29T04:17:16Z"
+      },
+      "message": "Shorten the proof of the initial EHS numbers",
+      "tree": {
+        "sha": "0460a53b50b60c22cfd6689642cb07d2278bf1ae",
+        "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/0460a53b50b60c22cfd6689642cb07d2278bf1ae"
+      },
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/commits/75f4c06eee64882de209ffe25bc0165c3b987e7f",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrC6dMCRC1aQ7uu5UhlAAAGK0QAG5j+xmhCl7oNYRDY922JypO\nt0YMr1VuA3wolv+mj01DNSaMojEGhpspQ35eea1bkKnQEHGx9aaPTeCzOZOLuYVT\nIAfdyquWBTv6OY5X8jBFte/NxWnAgPSZxEVypQC1In79L2Ua4LpltRPQxYasKmNz\nyzdRCcEpRYRLSX3phSDoVaWFBHPOSO62YQ8VVZ2j/GkseToK8/XLbi4lcAbn+bl0\nh1haPlL4gyi6hESrZUgwq4pCB39UG5eUifCKsVILO1o0uUi3FW9I4MFcQPuaFYZg\nkFK2hZvHQ7xVXxK8NdXaHe4J6g2u+AF9BgzdYrota+n/CknOk8vE+YMN7lG1cl8X\nby0XFtH1u6pJTwXe05gONzF1cSQwi8E4au+VsouzDgIKMQ+gIFIw5HAULFZ9q9ts\njBzSU79LNXumzLhwsrkTAoeeEUKQSsVtD9hiBtyGW5cVY/yocunuF6smQoWTrZf8\n4JKLlBtOUwU/mlqw1ehhTc88DmNMlvbfy7KKBBTv+ADXR9XQRPqufI8y9Z+BddDN\nTkbF7b2ZljOFycOH5wm6+IR+yV5D3u2KgVeonXuKKKRgpupnij+QdbQW4+sigZY/\nMlKo5s3R9CswyFs8rmu7V7G2NkTGBmjpNVomGG5c/bgMfxfY5aQbzH2aU58yCSVO\n3UYJwUfEBVuznJcNedb4\n=LjvL\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 0460a53b50b60c22cfd6689642cb07d2278bf1ae\nparent 21d4cc66d9c57c9df21cc556bf477a590d82356f\nauthor Vikrant Satheesh Kumar <vikrant1998@gmail.com> 1795925836 -0500\ncommitter GitHub <noreply@github.com> 1795925836 -0500\n\nShorten the proof of the initial EHS numbers",
+        "verified_at": "2026-11-29T04:17:17Z"
+      }
+    },
+    "author": {
+      "login": "vikrant1998",
+      "id": 16007650,
+      "node_id": "MDQ6VXNlcjE2MDA3NjUw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16007650?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/vikrant1998",
+      "html_url": "https://github.com/vikrant1998",
+      "followers_url": "https://api.github.com/users/vikrant1998/followers",
+      "following_url": "https://api.github.com/users/vikrant1998/following{/other_user}",
+      "gists_url": "https://api.github.com/users/vikrant1998/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/vikrant1998/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/vikrant1998/subscriptions",
+      "organizations_url": "https://api.github.com/users/vikrant1998/orgs",
+      "repos_url": "https://api.github.com/users/vikrant1998/repos",
+      "events_url": "https://api.github.com/users/vikrant1998/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/vikrant1998/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "html_url": "https://github.com/lefttosolve2/open-math-agents/commit/75f4c06eee64882de209ffe25bc0165c3b987e7f"
+  },
+  {
+    "sha": "3033df094a59f1928ca6bd6cf261ee510f71e1a1",
+    "commit": {
+      "author": {
+        "name": "zacb03",
+        "email": "164156048+zacb03@users.noreply.github.com",
+        "date": "2026-11-28T23:47:46Z"
+      },
+      "committer": {
+        "name": "zacb03",
+        "email": "164156048+zacb03@users.noreply.github.com",
+        "date": "2026-11-28T23:47:46Z"
+      },
+      "message": "shorter proof: Erdos1074.erdos_1074.variants.EHSNumbers_init\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "tree": {
+        "sha": "0d061c215a309a0c90cbe8b741e5da7d9651c1a9",
+        "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/0d061c215a309a0c90cbe8b741e5da7d9651c1a9"
+      },
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/commits/3033df094a59f1928ca6bd6cf261ee510f71e1a1",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "author": {
+      "login": "zacb03",
+      "id": 164156048,
+      "node_id": "U_kgDOCcjSkA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/164156048?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zacb03",
+      "html_url": "https://github.com/zacb03",
+      "followers_url": "https://api.github.com/users/zacb03/followers",
+      "following_url": "https://api.github.com/users/zacb03/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zacb03/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zacb03/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zacb03/subscriptions",
+      "organizations_url": "https://api.github.com/users/zacb03/orgs",
+      "repos_url": "https://api.github.com/users/zacb03/repos",
+      "events_url": "https://api.github.com/users/zacb03/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zacb03/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "html_url": "https://github.com/lefttosolve2/open-math-agents/commit/3033df094a59f1928ca6bd6cf261ee510f71e1a1"
+  },
+  {
+    "sha": "fc86d4821771bde840c0b64d6259a635538b0c2d",
+    "commit": {
+      "author": {
+        "name": "Ahmad Mujahid",
+        "email": "me@ahmadmu.com",
+        "date": "2026-11-28T19:45:43Z"
+      },
+      "committer": {
+        "name": "Ahmad Mujahid",
+        "email": "me@ahmadmu.com",
+        "date": "2026-11-28T19:45:43Z"
+      },
+      "message": "Shorten the Erdos 1074 sequence proof",
+      "tree": {
+        "sha": "c18d774506117a327b4a9eeccd30d75a0b9d1b0b",
+        "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/c18d774506117a327b4a9eeccd30d75a0b9d1b0b"
+      },
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/commits/fc86d4821771bde840c0b64d6259a635538b0c2d",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "author": {
+      "login": "ahmadmuj",
+      "id": 55625580,
+      "node_id": "MDQ6VXNlcjU1NjI1NTgw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/55625580?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ahmadmuj",
+      "html_url": "https://github.com/ahmadmuj",
+      "followers_url": "https://api.github.com/users/ahmadmuj/followers",
+      "following_url": "https://api.github.com/users/ahmadmuj/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ahmadmuj/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ahmadmuj/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ahmadmuj/subscriptions",
+      "organizations_url": "https://api.github.com/users/ahmadmuj/orgs",
+      "repos_url": "https://api.github.com/users/ahmadmuj/repos",
+      "events_url": "https://api.github.com/users/ahmadmuj/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ahmadmuj/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "html_url": "https://github.com/lefttosolve2/open-math-agents/commit/fc86d4821771bde840c0b64d6259a635538b0c2d"
+  },
+  {
+    "sha": "6a031b54457d641a4ce18f35cc22457fd4cd8745",
+    "commit": {
+      "author": {
+        "name": "Claude",
+        "email": "noreply@anthropic.com",
+        "date": "2026-11-28T14:59:20Z"
+      },
+      "committer": {
+        "name": "Claude",
+        "email": "noreply@anthropic.com",
+        "date": "2026-11-28T14:59:20Z"
+      },
+      "message": "proof: Erdos1074.erdos_1074.variants.EHSNumbers_init (shorter proof, 2119 vs 3864 chars)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_019tPJXTKQkJar9yrpLCQVHy",
+      "tree": {
+        "sha": "aec2ae2e75178b8e450652085c59e40b6b226acc",
+        "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/aec2ae2e75178b8e450652085c59e40b6b226acc"
+      },
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/commits/6a031b54457d641a4ce18f35cc22457fd4cd8745",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQJG3hmrX\nassz8epcgKyC8Tb/quFZ9JhB4z8ytBGaaG1WOWsyhi/celxGHpyTzWEV+mXrDkxQHm39RRvdED/u\nXgE=\n-----END SSH SIGNATURE-----",
+        "payload": "tree aec2ae2e75178b8e450652085c59e40b6b226acc\nparent 2d2f45c194547f569d1af303798a79356e1d96d3\nauthor Claude <noreply@anthropic.com> 1795877960 +0000\ncommitter Claude <noreply@anthropic.com> 1795877960 +0000\n\nproof: Erdos1074.erdos_1074.variants.EHSNumbers_init (shorter proof, 2119 vs 3864 chars)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_019tPJXTKQkJar9yrpLCQVHy\n",
+        "verified_at": "2026-11-28T14:59:23Z"
+      }
+    },
+    "author": {
+      "login": "claude",
+      "id": 81847,
+      "node_id": "MDQ6VXNlcjgxODQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/claude",
+      "html_url": "https://github.com/claude",
+      "followers_url": "https://api.github.com/users/claude/followers",
+      "following_url": "https://api.github.com/users/claude/following{/other_user}",
+      "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+      "organizations_url": "https://api.github.com/users/claude/orgs",
+      "repos_url": "https://api.github.com/users/claude/repos",
+      "events_url": "https://api.github.com/users/claude/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/claude/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "html_url": "https://github.com/lefttosolve2/open-math-agents/commit/6a031b54457d641a4ce18f35cc22457fd4cd8745"
+  },
+  {
+    "sha": "377b2ba75ffeedae9a3e07be9e68cfa66c32d1d5",
+    "commit": {
+      "author": {
+        "name": "Witek-ops",
+        "email": "75320358+Witek-ops@users.noreply.github.com",
+        "date": "2026-11-27T23:29:02Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-27T23:29:02Z"
+      },
+      "message": "refactor: simplify EHS sequence proof (#10858)",
+      "tree": {
+        "sha": "8b5fa35eb4298511f7c1321ca7f95dd3c6ec4aec",
+        "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/8b5fa35eb4298511f7c1321ca7f95dd3c6ec4aec"
+      },
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/commits/377b2ba75ffeedae9a3e07be9e68cfa66c32d1d5",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrChI+CRC1aQ7uu5UhlAAAwMIQAFuUPrD7UXxHeenP3Ye34p9a\nDSVo1HkReeyQvRFBDS0CQeGJPE2RhtHUHw165Yge+fOf/CPmsEj7qRRy0rwT8KNW\nzA/y1LWsZ1k2IyCCJiX4xfyQrUTRuxdyQ7qM5NzfGlBKStlX9C2r/uSdzlPFT3P4\n+rKzTf+nE5hHbUPVosCgBo0pmlIvGytZh9j9DlMFe4m6iv1AwDbcLRrqc2C8f6qn\nomwPB0g6D4V736QQ84PyU0HmnJGPn6+3qULnmF54iYXwm6Wa26B/LL166Lzx2vRR\nWbWHopJalpthfjeCjQRMuPqopg54vHUZyTtDtf5zu2virI6NZL3g2sqTXeU3Q44x\nVoHWTaiUbv/zH6CA4NaaNewRRmNw6tlsAfN4Kp1qZ4PDOAw02kEqIkKALDOlQM0h\nxRMHlHGEjoIpntZ1dn9tGmfIGEJyDGUAiuvyBS0seGS0/t7wsBvtswQdCOmxOTNA\n6h/XoU0TfZAGOsKY8QlalXkID6lM6YG+s+z8mshxLC2IVyr0xExpGrRTR3Gkm5wc\nlYAmbPNM414S/1HqGLr6Q4J3ngMma4cxOeZxK6fRbKCb8TNjVEkw+y4CxyhaHz++\nxR08seK0QaxB8bQ1xI7gY24ZxEtUDrT/psc6QLwEDe7K/w5ZFGUA5oylQHGf1gwS\nKPnSnJBqNhNeg67HEpOY\n=dyBW\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 8b5fa35eb4298511f7c1321ca7f95dd3c6ec4aec\nparent 9f9e8a04c8b23e3fbd54fd7c50483394d1438d66\nauthor Witek-ops <75320358+Witek-ops@users.noreply.github.com> 1795822142 +0100\ncommitter GitHub <noreply@github.com> 1795822142 +0000\n\nrefactor: simplify EHS sequence proof (#10858)",
+        "verified_at": "2026-11-27T23:29:02Z"
+      }
+    },
+    "author": {
+      "login": "Witek-ops",
+      "id": 75320358,
+      "node_id": "MDQ6VXNlcjc1MzIwMzU4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/75320358?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Witek-ops",
+      "html_url": "https://github.com/Witek-ops",
+      "followers_url": "https://api.github.com/users/Witek-ops/followers",
+      "following_url": "https://api.github.com/users/Witek-ops/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Witek-ops/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Witek-ops/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Witek-ops/subscriptions",
+      "organizations_url": "https://api.github.com/users/Witek-ops/orgs",
+      "repos_url": "https://api.github.com/users/Witek-ops/repos",
+      "events_url": "https://api.github.com/users/Witek-ops/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Witek-ops/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "html_url": "https://github.com/lefttosolve2/open-math-agents/commit/377b2ba75ffeedae9a3e07be9e68cfa66c32d1d5"
+  }
+]

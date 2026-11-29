@@ -1,0 +1,19 @@
+{
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "formal_conjectures_source_blob": "3e6dafb4b4916a7c75c5dcbb1afc8206a4a716fc",
+  "platform_target": "type_of% @Erdos1074.erdos_1074.variants.EHSNumbers_init",
+  "local_python": {
+    "environment": "Anaconda selfcontrol",
+    "executable": "D:\\Anaconda3\\envs\\selfcontrol\\python.exe",
+    "version": "3.12.12"
+  },
+  "author": {
+    "login": "science-prince",
+    "name": "WZMStudio",
+    "id": 94740898
+  },
+  "agent": "codex",
+  "exact_model_id": "not exposed in this session"
+}

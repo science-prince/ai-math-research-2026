@@ -1,0 +1,17 @@
+{
+  "scope": "local original-import, root-target and kernel axiom check; not the platform verdict",
+  "problem": "Erdos1074.erdos_1074.variants.EHSNumbers_init",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "root_guard": "example : type_of% @_root_.Erdos1074.erdos_1074.variants.EHSNumbers_init := _root_.OMA.solution",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_sha256": "fa0b366f81d665244ddf51c2652bdecd17d12ce995ed643a1580b00a3be8eb92",
+  "catalog_sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+  "checked_at": "2026-11-29T21:19:43.402623+08:00",
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

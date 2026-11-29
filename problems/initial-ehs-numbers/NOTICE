@@ -1,0 +1,21 @@
+Initial EHS numbers (Erdős 1074)
+Copyright 2026 WZMStudio, for the new proof refactoring and reproduction materials.
+
+Licensed under the Apache License, Version 2.0; see LICENSE.
+
+The EHSNumbers definition is transcribed from Formal Conjectures:
+Copyright 2025 The Formal Conjectures Authors.
+https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1074.lean
+
+The proof is derived from the existing Apache-2.0 open-math-agents certificate.
+First proof credit: Slayzkami, as recorded by the official problem brief.
+The baseline compact certificate was introduced by vikrant1998:
+https://github.com/lefttosolve2/open-math-agents/commit/75f4c06eee64882de209ffe25bc0165c3b987e7f
+Earlier contributors are retained in the upstream source history, included in verification/source-history.json.
+
+scripts/prooflen.py is copied from the platform's Apache-2.0 proof-length tool.
+Mathlib is a separately fetched Apache-2.0 dependency; its complete revisions are locked.
+
+New contribution: WZMStudio (GitHub login science-prince, account id 94740898), assisted by codex.
+The exact model identifier was not exposed in this session. No lease is claimed.
+This work is a shorter proof of an existing finite result, not a new open-problem solution.

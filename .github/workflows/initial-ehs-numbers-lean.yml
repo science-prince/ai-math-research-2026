@@ -1,0 +1,50 @@
+name: Initial EHS numbers - Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'problems/initial-ehs-numbers/**/*.lean'
+      - 'problems/initial-ehs-numbers/lakefile.toml'
+      - 'problems/initial-ehs-numbers/lake-manifest.json'
+      - 'problems/initial-ehs-numbers/lean-toolchain'
+      - 'problems/initial-ehs-numbers/scripts/verify.sh'
+      - '.github/workflows/initial-ehs-numbers-lean.yml'
+  pull_request:
+    paths:
+      - 'problems/initial-ehs-numbers/**/*.lean'
+      - 'problems/initial-ehs-numbers/lakefile.toml'
+      - 'problems/initial-ehs-numbers/lake-manifest.json'
+      - 'problems/initial-ehs-numbers/lean-toolchain'
+      - 'problems/initial-ehs-numbers/scripts/verify.sh'
+      - '.github/workflows/initial-ehs-numbers-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: 'problems/initial-ehs-numbers'
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+      - name: Verify source hashes, theorem and allowed axioms
+        working-directory: 'problems/initial-ehs-numbers'
+        run: bash scripts/verify.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: initial-ehs-numbers-kernel-log
+          path: problems/initial-ehs-numbers/verification/current-axioms.log
+          if-no-files-found: ignore

@@ -1,0 +1,5 @@
+The local exact check used the shared check_exact.py copied into this task.
+Only two environment adaptations were made: add -X utf8 to its isolated lint subprocess,
+and point its runner path to the original shared lean_runner.py.
+The import, target, rooted guard, source-pin checks and axiom allowlist were preserved.
+The single FC target was compiled directly after copying already-completed pinned dependencies.
