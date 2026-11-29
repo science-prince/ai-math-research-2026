@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/91234",
+  "number": 91234,
+  "title": "Erdos295.exists_k",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math2-erdos295-large-denominator-egyptian-unit",
+  "head_sha": "9f499acc2ba6ba36c898b7ca2db4d1d51e37f6a9",
+  "created_at": "2026-11-29T12:54:42Z",
+  "files": {
+    "proofs/Erdos295.exists_k.lean": "e05b93eb63c223741bd4587d51c064274eb00a52"
+  },
+  "problem": "Erdos295.exists_k",
+  "kind": "shorter",
+  "verification_mode": "pinned-definition scratch; official original-import check pending",
+  "old_chars": 2999,
+  "new_chars": 2525,
+  "old_blob_sha": "f521dd848e6e627b080f962102331d5c38038509",
+  "base_commit": "bf4652f05ff98a71dea0d56575032595be1db17b"
+}
