@@ -1,0 +1,4 @@
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:42:55.2305231Z ✔ [8706/8707] Built NisanSensitivity (4.5s)
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:42:55.2574908Z Build completed successfully (8707 jobs).
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:42:58.9575331Z 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+semantic-proof	Compile the standalone theorem and audit its axioms	2026-11-29T10:42:58.9597082Z PASS: standalone proof compiles and uses only the three permitted axioms.

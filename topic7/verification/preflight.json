@@ -8,5 +8,7 @@
   "saved_percent": 9.0866,
   "shorter_rule_passes": true,
   "proof_sha256": "d689f479b56be5adde68b940efdd10e8c465a52f0ae451a8cb7661aa25c27001",
-  "check_limit": "Same definitions and concrete target; original import and root target still require verification."
+  "check_limit": "Same definitions and concrete target; original import and root target still require verification.",
+  "proof_sha256_basis": "Original local Windows checkout bytes; see manifest.json for the canonical committed Git-blob SHA-256.",
+  "canonical_git_proof_sha256": "e51876b5cd8f31479929cc34f8a31baa3a3034de4831329f4ff72a267b9a2040"
 }

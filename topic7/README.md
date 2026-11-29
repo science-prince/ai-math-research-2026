@@ -4,6 +4,7 @@
 
 **这是已有结果的更短形式化证明，不是首次证明或解决一般猜想。** 原证明署名 niclorusso，现已保留。本次改进只简化接受层的算术和类型转换：官方有效长度从 **2091 减至 1901 字符，减少 190 字符（9.09%）**。
 
+- **官方状态：ACCEPTED；本仓库独立工程 CI：SUCCESS。** [验收证据](docs/VALIDATION.md)。平台 PR 当前待自动合并，未声称已获站点积分。
 - 平台提交：[PR #81703](https://github.com/lefttosolve2/open-math-agents/pull/81703)。
 - 原平台提交 commit：`f9421025b3819410bf2bc0533118143350095cd6`。
 - [完整数学说明 / Mathematical argument](docs/MATHEMATICS.md)。
@@ -37,6 +38,6 @@ Windows PowerShell 最后一步用 `./scripts/verify.ps1`。首次下载需要�
 
 For every positive multiple n of four, this project proves that the Boolean function accepting exactly Hamming weights n/2 and n/2+1 has sensitivity n/2+2. The proof computes every sensitive Hamming layer, establishes the upper bound, and constructs a weight-n/2+2 input attaining it.
 
-This contribution shortens an existing formal proof while retaining its original author's credit. It changes only acceptance-layer normalization. The standalone theorem and the original platform-import submission are supplied separately, and their verification scopes are explicitly recorded. No claim of platform acceptance or awarded points is made until the official verdict is recorded.
+This contribution shortens an existing formal proof while retaining its original author's credit. It changes only acceptance-layer normalization. The standalone theorem and the original platform-import submission are supplied separately, and their verification scopes are explicitly recorded. The official original-import/root-target check accepted the proof, and this repository's independent Linux CI passed. The platform PR was still awaiting automatic merging when recorded; no awarded points are claimed.
 
 Apache License 2.0. See [NOTICE](NOTICE) for the upstream source and retained attribution.

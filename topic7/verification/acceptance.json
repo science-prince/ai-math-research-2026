@@ -1,0 +1,14 @@
+{
+  "problem": "StrongSensitivityConjecture.nisanExample_sensitivity",
+  "platform_pr": 81703,
+  "platform_run": 46252469494,
+  "platform_commit": "f9421025b3819410bf2bc0533118143350095cd6",
+  "platform_verdict": "accepted",
+  "official_receipt_sha256": "62a071d8d65b1f1c1b8e3c80bfcf73d629fb4a861106e711d17f817d5a0e003c",
+  "canonical_proof_sha256": "e51876b5cd8f31479929cc34f8a31baa3a3034de4831329f4ff72a267b9a2040",
+  "repository_run": 46253491724,
+  "repository_conclusion": "success",
+  "repository_tested_commit": "76ff3668b74ce98ab27529c07bc7051ee6701ab5",
+  "local_original_import_build": "Stopped after official original-import acceptance; 176 completed same-pin FC olean files retained for sharing; no local exact verdict claimed.",
+  "merge_status": "OPEN"
+}
