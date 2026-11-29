@@ -1,0 +1,14 @@
+{
+  "id": "Erdos295.exists_k",
+  "slug": "erdos295-large-denominator-egyptian-unit",
+  "title": "Erdős 295：分母任意大的单位分数展开",
+  "summary": "Use divergence of the shifted harmonic series to find the first crossing of one, and descend uniformly on the remainder numerator using the empty sum as the zero case.",
+  "kind": "shorter",
+  "base_commit": "bf4652f05ff98a71dea0d56575032595be1db17b",
+  "old_chars": 2999,
+  "new_chars": 2525,
+  "old_blob_sha": "f521dd848e6e627b080f962102331d5c38038509",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "cb9cfa85a52af57703c09e04a1f2a3e903f264636c5bce207d14f35bb4224299"
+}
