@@ -1,0 +1,12 @@
+{
+  "problem": "StrongSensitivityConjecture.nisanExample_sensitivity",
+  "base_commit": "25e39bdc88c3984298db432d67fd5ddf8ce1b597",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "baseline_counted_characters": 2091,
+  "candidate_counted_characters": 1901,
+  "saved_characters": 190,
+  "saved_percent": 9.0866,
+  "shorter_rule_passes": true,
+  "proof_sha256": "d689f479b56be5adde68b940efdd10e8c465a52f0ae451a8cb7661aa25c27001",
+  "check_limit": "Same definitions and concrete target; original import and root target still require verification."
+}

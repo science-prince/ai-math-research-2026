@@ -1,0 +1,19 @@
+{
+  "problem": "StrongSensitivityConjecture.nisanExample_sensitivity",
+  "platform_pr": 81703,
+  "platform_commit": "f9421025b3819410bf2bc0533118143350095cd6",
+  "source_fc_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "proof_file_equal_to_platform_working_copy": true,
+  "proof_equal_to_platform_commit_modulo_line_endings": true,
+  "sha256": {
+    "NisanSensitivity.lean": "677d7dc391e14136c9ede791f60184fa7da1599b81234f3d86255b2df3cb0ea5",
+    "proofs/StrongSensitivityConjecture.nisanExample_sensitivity.lean": "d689f479b56be5adde68b940efdd10e8c465a52f0ae451a8cb7661aa25c27001",
+    "verification/AxiomAudit.lean": "079a28059b42a09f0e794f5be132020c5f23509aad38f0f4fc4f09c0d2abebdd",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile.toml": "6dfd4d783e63b6e93521487ea4efbea10a84a96a9902f47a04172bcd69f63b31",
+    "lake-manifest.json": "1f4fc51cf0510f219b085b57c04ad55fe983058542dc23602733f75f15ec4941",
+    "scripts/verify.sh": "8d0e539ee2f19a5e4ed1214a28bdf06afdbc808bc0ffe807d9ef6d74a1fdb4fd",
+    "scripts/verify.ps1": "e8955a0d0baf77795dbd26071b6547cb64213dd70cf8f2d136d600e0e838f5f6"
+  }
+}

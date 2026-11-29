@@ -1,0 +1,4 @@
+✔ [8706/8707] Built NisanSensitivity (161s)
+Build completed successfully (8707 jobs).
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: standalone proof compiles and uses only the three permitted axioms.

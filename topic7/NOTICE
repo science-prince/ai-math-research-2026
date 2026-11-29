@@ -1,0 +1,16 @@
+Nisan sensitivity — Lean proof
+
+The copied definitions are Copyright 2025 The Formal Conjectures Authors.
+The proof is adapted from Left to Solve, licensed under Apache-2.0.
+Original formal proof contributor: niclorusso.
+Present acceptance-layer simplification and documentation: science-prince (2026).
+
+Sources:
+- google-deepmind/formal-conjectures, commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53, FormalConjectures/Paper/StrongSensitivityConjecture.lean.
+- lefttosolve2/open-math-agents, base commit 25e39bdc88c3984298db432d67fd5ddf8ce1b597, proofs/StrongSensitivityConjecture.nisanExample_sensitivity.lean.
+- The normalization follows the public companion proof proofs/StrongSensitivityConjecture.nisanExample_blockSensitivity.lean at that base.
+- tools/prooflen.py is copied without modification from Left to Solve.
+
+NisanSensitivity.lean copies only the definitions flip, sensitivityAt, sensitivity and nisanExample. It does not copy or depend on any sorry-filled upstream theorem. The main proof and its helper lemmas retain the original proof structure except for the documented normalization simplification.
+
+The original Left to Solve NOTICE is retained at third_party/LEFT_TO_SOLVE_NOTICE. Mathlib is a separately obtained Apache-2.0 dependency with its own notices.
