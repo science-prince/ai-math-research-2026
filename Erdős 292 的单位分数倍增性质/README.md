@@ -1,4 +1,4 @@
-# Topic 2 · Erdős 292 的单位分数倍增性质
+# Erdős 292 的单位分数倍增性质
 
 本目录保存 **已知结果的更短 Lean 证明**。题目选自 Left to Solve 的 Known results / Easiest first，ID 为 `Erdos292.erdos_292.variants.two_mul`，难度 30/100。
 
@@ -55,7 +55,7 @@ lake exe cache get
 ./scripts/verify.ps1
 ```
 
-第一次准备 Mathlib 需要下载其编译缓存。验证脚本构建独立工程，再检查完整量词与公理报告。当前被核验的证明只使用 `propext`、`Classical.choice`、`Quot.sound`。共享仓库中独立的 [topic2 CI](../.github/workflows/topic2-lean.yml) 会重复这些检查。
+第一次准备 Mathlib 需要下载其编译缓存。验证脚本构建独立工程，再检查完整量词与公理报告。当前被核验的证明只使用 `propext`、`Classical.choice`、`Quot.sound`。共享仓库中独立的 [Lean CI](../.github/workflows/topic2-lean.yml) 会重复这些检查。
 
 ## 来源与贡献
 

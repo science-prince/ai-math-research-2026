@@ -24,7 +24,7 @@
 
 ```bash
 git clone https://github.com/science-prince/ai-math-research-2026.git
-cd ai-math-research-2026/topic1
+cd 'ai-math-research-2026/Rosen 序列计数下界'
 lake exe cache get
 bash scripts/verify.sh
 ```

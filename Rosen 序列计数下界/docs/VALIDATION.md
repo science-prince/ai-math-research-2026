@@ -4,7 +4,7 @@
 
 ## 统一仓库迁移
 
-本工程迁入 `science-prince/ai-math-research-2026` 的 `topic1/` 目录。Lean 源码、固定依赖和验证脚本保持不变；CI 调整到仓库根目录的 `.github/workflows/topic1-lean.yml`，在 `topic1/` 中运行。
+本工程最初迁入 `science-prince/ai-math-research-2026` 的 `topic1/` 目录。仓库根目录的 `.github/workflows/topic1-lean.yml` 现于 `Rosen 序列计数下界/` 中运行。
 
 旧独立仓库在迁移前的 GitHub Actions run `46251631237` 已实际完成并返回 SUCCESS。机器可读记录和验证步骤输出保存在 `verification/previous-repository-ci.json` 与 `verification/previous-repository-ci.log`。这是迁移前的历史证据，统一仓库的新 CI 状态由本仓库 Actions 页面给出。
 
