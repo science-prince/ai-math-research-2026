@@ -15,8 +15,11 @@
     "propext"
   ],
   "root_guard": "example : type_of% @_root_.Erdos1074.erdos_1074.variants.EHSNumbers_init := _root_.OMA.solution",
-  "unified_ci": "pending",
+  "unified_ci": "success",
   "official_run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46267501854",
   "official_run_id": 46267501854,
-  "receipt_provenance": "Copied read-only from the manager downloaded upstream artifact; independently matched to live run metadata and PR head."
+  "receipt_provenance": "Copied read-only from the manager downloaded upstream artifact; independently matched to live run metadata and PR head.",
+  "unified_commit": "271dfc4cbc6e4f5e87cde41504bf9b92f978e030",
+  "unified_run": "https://github.com/science-prince/ai-math-research-2026/actions/runs/46271997007",
+  "submission_git_blob": "3ea61eacc28a7e5316af31df05bd57074253ca07"
 }
