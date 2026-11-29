@@ -1,0 +1,38 @@
+{
+  "verification_mode": "official original import",
+  "official": {
+    "state": "accepted",
+    "conclusion": "success",
+    "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46264929306",
+    "run_id": 46264929306,
+    "artifact_id": 15311732662,
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "receipt": {
+      "file": "proofs/Erdos539.erdos_539.variants.sq_isBigO.lean",
+      "type": "proof",
+      "problem": "Erdos539.erdos_539.variants.sq_isBigO",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "FormalConjectures.ErdosProblems.«539»",
+      "errors": [],
+      "target": "type_of% @Erdos539.erdos_539.variants.sq_isBigO",
+      "decl": "Erdos539.erdos_539.variants.sq_isBigO",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "problem": "Erdos539.erdos_539.variants.sq_isBigO",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "upstream_head_sha": "ec3dbbc7d4397d888dbbfcc6706fb647e1fe594d",
+  "proof_git_blob": "6c34b6126ee35da351d472ac6faec7ea742e90f9",
+  "proof_sha256": "55e1228bb3bbcb6c8203df2bdfe6fdd57e440a4a872ed4eec3d039ce6a46db14",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+}

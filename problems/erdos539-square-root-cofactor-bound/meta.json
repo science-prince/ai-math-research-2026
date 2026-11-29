@@ -1,0 +1,14 @@
+{
+  "id": "Erdos539.erdos_539.variants.sq_isBigO",
+  "slug": "erdos539-square-root-cofactor-bound",
+  "title": "Erdős 539：余因子种数的平方根下界",
+  "summary": "Work eventually with sets of cardinality at least two, where a positive anchor exists, and prove injectivity of the cofactor-pair encoding by cross-multiplication rather than reconstructing the gcd.",
+  "kind": "shorter",
+  "base_commit": "0412cec2dc0cbaf37d2ced561891ee55cc361e63",
+  "old_chars": 1152,
+  "new_chars": 1076,
+  "old_blob_sha": "9635695b1069ec717075ecf92dd278a7d47631c3",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "55e1228bb3bbcb6c8203df2bdfe6fdd57e440a4a872ed4eec3d039ce6a46db14"
+}
