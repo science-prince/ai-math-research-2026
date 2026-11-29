@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/91320",
+  "number": 91320,
+  "title": "Erdos318.erdos_318.variants.contain_single_even",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math2-erdos318-single-even-reciprocal-obstruction",
+  "head_sha": "e38fd33fd449d8ba0cb971801a7e95b7c1d7cd73",
+  "created_at": "2026-11-29T12:55:55Z",
+  "files": {
+    "proofs/Erdos318.erdos_318.variants.contain_single_even.lean": "20c1c9e70a50739c9e66593937817c5cfc2b56d4"
+  },
+  "problem": "Erdos318.erdos_318.variants.contain_single_even",
+  "kind": "shorter",
+  "verification_mode": "pinned-definition scratch; official original-import check pending",
+  "old_chars": 1278,
+  "new_chars": 1198,
+  "old_blob_sha": "66cc36b3bd30e5f005758881cf558efba7fdd920",
+  "base_commit": "65b71836a415a3a56e9ba85563ec376450b73c5d"
+}
