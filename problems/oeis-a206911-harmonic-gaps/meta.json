@@ -1,0 +1,13 @@
+{
+  "id": "OeisA206911.conjecture_1",
+  "slug": "oeis-a206911-harmonic-gaps",
+  "title": "A206911：调和部分和排名的相邻差只取 2 或 3",
+  "summary": "Bound the upper gap through the monotonicity of exp(H_n)/n and recover the starting bound at n=5 from the existing exact sequence term, replacing the custom induction and power comparison.",
+  "kind": "shorter",
+  "base_commit": "8b65c2b2e1ed9f96906929c4b43e00bf711b055f",
+  "old_chars": 2139,
+  "new_chars": 1683,
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "6d7cb9b9b042b675ea68159fcc56940a2124b45140a8fafc44df0cf38cd1c889"
+}
