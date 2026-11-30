@@ -1,0 +1,23 @@
+{
+  "problem": "Erdos554.multicolourGraphRamsey_one_cycleGraph_five",
+  "baseline_main_commit": "a0e3395048c66398b6dd0188a0d3dab31c9d41a6",
+  "baseline_git_blob": "832ef0cd031c2af1aaa88cc700d7cc9347096f3c",
+  "baseline_effective_characters": 329,
+  "topic8_git_blob": "4f566bd9e7db7ee979a1856ab2eb37ac39f8363c",
+  "topic8_effective_characters": 308,
+  "related_open_pr": "https://github.com/lefttosolve2/open-math-agents/pull/105591",
+  "related_pr_author": "MMexicann",
+  "related_pr_head": "068487d455a2f5219f174e189e3721dced5d4267",
+  "related_pr_git_blob": "bfdb52a499e3f0ab84e2f9b7de6516735f3f05fc",
+  "related_pr_effective_characters": 283,
+  "related_pr_local_original_import_and_root_guard": "passed",
+  "related_pr_local_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "record_tz": "Asia/Shanghai",
+  "checked_at": "2026-11-30T18:32:12.2830229+08:00"
+}
