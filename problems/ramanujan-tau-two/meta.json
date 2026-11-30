@@ -1,0 +1,12 @@
+{
+  "id": "RamanujanTau.-_two",
+  "slug": "ramanujan-tau-two",
+  "title": "拉马努金 τ 函数在 2 处的值：τ(2) = −24",
+  "summary": "After the linear coefficient stabilizes, induct directly on the finite product with the index 1 adjoined. Each distinct higher-index factor preserves the linear coefficient, eliminating the intermediate coefficient sum.",
+  "kind": "shorter",
+  "old_chars": 549,
+  "new_chars": 516,
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "bcf6fcd17d7aac017c0cc0bdbaf941fb33af3ede4c9e7bb88e7ee5d7746a3f1e"
+}
