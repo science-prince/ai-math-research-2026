@@ -1,0 +1,10 @@
+{
+  "id": "Mathoverflow17560.mathoverflow_17560.variants.all_nats",
+  "slug": "mathoverflow17560-eventually-integer-powers",
+  "title": "MathOverflow 17560 — integer exponent from eventual integrality",
+  "summary": "Prove that x is a natural number if n^x is an integer for every natural n above some threshold, then derive the exact Formal Conjectures all_nats target. The reusable tail theorem weakens the premise of the existing full-domain proofs. This adapts Vigants PR #121914 and is 1566 counted characters versus main 4056 and PR #121914 1079; the contribution is additional theorem scope, with a length tradeoff against #121914.",
+  "kind": "shorter",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "b8f92155f7a843e0c31cf7b5f79d73b1efddcee6825847082d0ef5eb187a580f"
+}
