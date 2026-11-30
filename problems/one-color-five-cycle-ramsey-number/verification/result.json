@@ -1,0 +1,14 @@
+{
+  "problem": "Erdos554.multicolourGraphRamsey_one_cycleGraph_five",
+  "ExactAccepted": true,
+  "ExitCode": 0,
+  "Seconds": 94.07,
+  "ProofSha256": "6280239327609EC71ACFB6DDB388AAA8842C2864E441B3C82CF5AE9B69CCF505",
+  "RootGuard": "example : type_of% @_root_.Erdos554.multicolourGraphRamsey_one_cycleGraph_five := _root_.OMA.solution",
+  "Axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FCPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+}
