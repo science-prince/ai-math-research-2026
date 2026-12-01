@@ -1,0 +1,51 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-009\sierpinski-prime-residue-reduction\verification\20261201-181629-5a681b87fc24\Audit.lean:34:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-009\sierpinski-prime-residue-reduction\verification\20261201-181629-5a681b87fc24\Audit.lean:41:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-009\sierpinski-prime-residue-reduction\verification\20261201-181629-5a681b87fc24\Audit.lean:48:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-009\sierpinski-prime-residue-reduction\verification\20261201-181629-5a681b87fc24\Audit.lean:56:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-009\sierpinski-prime-residue-reduction\verification\20261201-181629-5a681b87fc24\Audit.lean:78:73: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ b ≤ 4
+  10*a + b ≥ 3
+  0 ≤ 10*a + b - 5*d ≤ 2
+  0 ≤ 20*a + 2*b - 5*c ≤ 1
+where
+ a := ↑p / 20
+ b := ↑(p % 20) / 2
+ c := ↑p / 5
+ d := ↑p / 10
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.mul_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.family_five_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.family_five_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.family_ten_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.family_twenty_eleven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.prime_nonexceptional' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.counterexample_prime_factors' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.mod_twenty' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
