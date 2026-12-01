@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-12-01T10:48:33.646477+00:00",
+  "problem_id": "SierpinskiEgyptianFractionConjecture.PrimeReduction.mod_twenty",
+  "pr": "https://github.com/science-prince/ai-math-research-2026/pull/37",
+  "pr_state": "open",
+  "merged": false,
+  "source_commit": "5aa0d09d2088483fc8b8089574c07dec74e246f5",
+  "source_commit_url": "https://github.com/science-prince/ai-math-research-2026/commit/5aa0d09d2088483fc8b8089574c07dec74e246f5",
+  "proof_sha256": "ec3943ee2d366fb606ca230ac01f1de2f8e5d92d0d97cac31dd5eb413020b6e1",
+  "remote_source_identical": true,
+  "remote_readback_method": "Fresh isolated clone from personal GitHub remote, no local alternates, pinned source commit",
+  "publisher": {
+    "login": "science-prince",
+    "id": 94740898
+  },
+  "personal_ci": [],
+  "checks": [],
+  "check_runs_query_status": "success",
+  "personal_ci_status": "none_for_this_commit",
+  "official_status": "not_required_per_user",
+  "publication_scope": "personal_only_per_user",
+  "local_verdict": "accepted",
+  "baseline_verdict": "accepted",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "original_conjecture_solved": false,
+  "comparison": {
+    "metric": "Unicode characters after removing comments and whitespace; both complete standalone files",
+    "baseline": 3900,
+    "candidate": 2967,
+    "baseline_sha256": "60ec16b39c021fbf1a8cc5f57901e3350cc31bc67bd3f484eced6db9a34c94be",
+    "candidate_sha256": "ec3943ee2d366fb606ca230ac01f1de2f8e5d92d0d97cac31dd5eb413020b6e1",
+    "comparison_scope": "Same mod-20 equivalence and counterexample prime-factor theorem; not the stronger R1/R2 reduction.",
+    "attribution": "Krgrocon, merged upstream PR #5503; baseline adapter by science-prince.",
+    "reduction_percent": 23.92
+  },
+  "limitations": [
+    "Known elementary reduction and scoped shorter proof, not mathematical novelty.",
+    "Stronger R1/R2 residue reductions already exist.",
+    "Personal PR is open; a clean Linux rebuild is not claimed."
+  ]
+}
