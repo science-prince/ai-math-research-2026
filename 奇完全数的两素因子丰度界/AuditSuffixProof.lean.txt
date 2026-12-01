@@ -1,0 +1,11 @@
+
+example : (type_of% @_root_.PerfectNumbers.odd_perfect_number_conjecture) =
+    (∀ n : ℕ, Nat.Perfect n → Even n) := rfl
+example : ∀ p q a b : ℕ, Nat.Prime p → Nat.Prime q → Odd p → Odd q →
+    8 * (∑ d ∈ (p ^ a * q ^ b).divisors, d) < 15 * (p ^ a * q ^ b) :=
+  @_root_.PerfectNumbers.TwoPrimeFactors.abundancy_bound
+example : ∀ p q a b : ℕ, Nat.Prime p → Nat.Prime q → Odd p → Odd q →
+    ¬ Nat.Perfect (p ^ a * q ^ b) :=
+  @_root_.PerfectNumbers.TwoPrimeFactors.not_perfect
+#print axioms PerfectNumbers.TwoPrimeFactors.abundancy_bound
+#print axioms PerfectNumbers.TwoPrimeFactors.not_perfect

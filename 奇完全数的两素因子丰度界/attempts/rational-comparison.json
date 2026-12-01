@@ -1,0 +1,31 @@
+{
+  "target": "PerfectNumbers.TwoPrimeFactors.abundancy_bound",
+  "expanded_target": "∀ p q a b : ℕ, p.Prime → q.Prime → Odd p → Odd q → 8 * (∑ d ∈ (p ^ a * q ^ b).divisors, d) < 15 * (p ^ a * q ^ b)",
+  "metric": "Unicode code points excluding comments and whitespace; exact-target declarations and necessary called helper closure only",
+  "baseline_kind": "Adapted same-target comparison using the verbatim @ivillar sigma_pp_lt helper; not raw whole upstream proof size",
+  "baseline_declarations": [
+    "sigma_pp_lt",
+    "prime_power_bound",
+    "ordered_bound",
+    "abundancy_bound"
+  ],
+  "candidate_declarations": [
+    "geometric_bound",
+    "prime_power_bound",
+    "ordered_bound",
+    "abundancy_bound"
+  ],
+  "excluded": "imports, namespaces, comments, whitespace, identical not_perfect corollary; all unused upstream stronger branches",
+  "common_target_code_identical": true,
+  "baseline_characters": 2149,
+  "candidate_characters": 1293,
+  "reduction_characters": 856,
+  "reduction_percent": 39.83,
+  "candidate_sha256": "21ae307e4549b85a8e36db0905d4ab9a9b93a580f586e187509680523d79a5c6",
+  "baseline_sha256": "5c3f614cd23c2478767beca7b509ab9a93ddadf0c3a2ad431a5c393d80df3011",
+  "limitations": [
+    "Not a global shortest-proof claim.",
+    "The upstream prime-dependent rational estimate is more general and often numerically sharper.",
+    "No new number theory or full odd-perfect-number solution."
+  ]
+}

@@ -1,0 +1,7 @@
+Independent proof plan (written before reading existing proofs):
+For a prime p, S(p,a)=sum_{i=0}^a p^i satisfies (p-1)S=p^(a+1)-1<p*p^a.
+For distinct odd primes p<q, p>=3 and q>=5, hence 8pq<=15(p-1)(q-1).
+Multiplicativity of divisor sums gives (p-1)(q-1) sigma(p^a q^b)<pq*p^a q^b, hence 8 sigma<15n.
+For equal primes, combine exponents and use 2 sigma<3n (p>=3), which is stronger.
+Since perfect positive n has sigma n=2n, 8 sigma<15n rules out perfection.
+This bound is classical; no mathematical novelty or full conjecture resolution claimed.

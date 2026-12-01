@@ -1,0 +1,24 @@
+{
+  "verdict": "accepted",
+  "exit_code": 0,
+  "proof_sha256": "21ae307e4549b85a8e36db0905d4ab9a9b93a580f586e187509680523d79a5c6",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "4.33.1",
+  "original_import": "FormalConjectures.Wikipedia.PerfectNumbers",
+  "scope": "Independent quantitative subtheorem; original parent conjecture not solved",
+  "root_guards": "\nexample : (type_of% @_root_.PerfectNumbers.odd_perfect_number_conjecture) =\n    (∀ n : ℕ, Nat.Perfect n → Even n) := rfl\nexample : ∀ p q a b : ℕ, Nat.Prime p → Nat.Prime q → Odd p → Odd q →\n    8 * (∑ d ∈ (p ^ a * q ^ b).divisors, d) < 15 * (p ^ a * q ^ b) :=\n  @_root_.PerfectNumbers.TwoPrimeFactors.abundancy_bound\nexample : ∀ p q a b : ℕ, Nat.Prime p → Nat.Prime q → Odd p → Odd q →\n    ¬ Nat.Perfect (p ^ a * q ^ b) :=\n  @_root_.PerfectNumbers.TwoPrimeFactors.not_perfect\n#print axioms PerfectNumbers.TwoPrimeFactors.abundancy_bound\n#print axioms PerfectNumbers.TwoPrimeFactors.not_perfect\n",
+  "axioms": {
+    "PerfectNumbers.TwoPrimeFactors.abundancy_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PerfectNumbers.TwoPrimeFactors.not_perfect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "checked_at": "2026-12-01T11:18:45.012143+00:00",
+  "log": "exact-21ae307e4549.log"
+}

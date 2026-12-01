@@ -1,0 +1,21 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-011\odd-perfect-two-prime-abundancy\verification\ExactAuditBaseline.lean:49:2: error: linarith failed to find a contradiction
+c p a : ℕ
+hp : Nat.Prime p
+hc : 2 ≤ c
+hcp : c ≤ p
+h : (p - 1) * ∑ d ∈ (p ^ a).divisors, d < p * p ^ a
+hle : p ^ a ≤ ∑ d ∈ (p ^ a).divisors, d
+hp1 : p - 1 + 1 = p
+hc1 : c - 1 + 1 = c
+hm : p ^ a * (p - c) ≤ (∑ d ∈ (p ^ a).divisors, d) * (p - c)
+a✝ : c * p ^ a ≤ (c - 1) * ∑ d ∈ (p ^ a).divisors, d
+⊢ False
+failed
+'PerfectNumbers.TwoPrimeFactors.Baseline.abundancy_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PerfectNumbers.TwoPrimeFactors.Baseline.not_perfect' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

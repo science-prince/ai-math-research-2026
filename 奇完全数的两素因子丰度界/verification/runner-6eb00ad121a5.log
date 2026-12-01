@@ -1,0 +1,17 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-011\odd-perfect-two-prime-abundancy\verification\ExactAuditBaseline.lean:44:4: error: Type mismatch
+  single_le_sum (fun x x_1 => Nat.zero_le (?m.60 x))
+    (Nat.mem_divisors_self (p ^ ?m.72) (pow_ne_zero ?m.72 (Nat.Prime.ne_zero hp)))
+has type
+  ?m.60 (p ^ ?m.72) ≤ ∑ x ∈ (p ^ ?m.72).divisors, ?m.60 x
+but is expected to have type
+  p ^ a ≤ ∑ d ∈ (p ^ a).divisors, d
+'PerfectNumbers.TwoPrimeFactors.Baseline.abundancy_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PerfectNumbers.TwoPrimeFactors.Baseline.not_perfect' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
