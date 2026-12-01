@@ -1,0 +1,80 @@
+{
+    "source":  "E:\\我的文件（Vibe Coding）\\AI4MATH\\topic13\\BridgeLemmas.lean",
+    "source_sha256":  "a60572effee27b68b0201957855f5536689471109c71c6440180ad988b823deb",
+    "lean_version":  "4.33.1",
+    "mathlib_pin":  "0df444a360eaa60ab8c11dca51a86af692955474",
+    "started_utc":  "2026-11-30T14:19:55.2484712+00:00",
+    "verified":  true,
+    "audited_theorems":  [
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.prime_eq_two_or_three_le",
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.sq_mod_eight",
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.sq_mod_eight_of_eq",
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.prime_pow_dvd_of_dvd_of_eq_pow",
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.prime_pow_dvd_of_mod_cong",
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.dvd_factorization_pow",
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.dvd_factorization_of_eq_pow",
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.even_factorization_sq",
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.even_factorization_of_eq_sq",
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.euler_criterion_pow",
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.euler_criterion_of_eq_pow",
+                             "OMA.R_oeis_a000041_R1_H1_Bridge.reduce_H1_of_ingredients"
+                         ],
+    "axioms":  {
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.prime_eq_two_or_three_le":  [
+                                                                                    "propext",
+                                                                                    "Quot.sound"
+                                                                                ],
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.sq_mod_eight":  [
+                                                                        "propext"
+                                                                    ],
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.sq_mod_eight_of_eq":  [
+                                                                              "propext"
+                                                                          ],
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.prime_pow_dvd_of_dvd_of_eq_pow":  [
+                                                                                          "propext",
+                                                                                          "Classical.choice",
+                                                                                          "Quot.sound"
+                                                                                      ],
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.prime_pow_dvd_of_mod_cong":  [
+                                                                                     "propext",
+                                                                                     "Classical.choice",
+                                                                                     "Quot.sound"
+                                                                                 ],
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.dvd_factorization_pow":  [
+                                                                                 "propext",
+                                                                                 "Classical.choice",
+                                                                                 "Quot.sound"
+                                                                             ],
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.dvd_factorization_of_eq_pow":  [
+                                                                                       "propext",
+                                                                                       "Classical.choice",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.even_factorization_sq":  [
+                                                                                 "propext",
+                                                                                 "Classical.choice",
+                                                                                 "Quot.sound"
+                                                                             ],
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.even_factorization_of_eq_sq":  [
+                                                                                       "propext",
+                                                                                       "Classical.choice",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.euler_criterion_pow":  [
+                                                                               "propext",
+                                                                               "Classical.choice",
+                                                                               "Quot.sound"
+                                                                           ],
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.euler_criterion_of_eq_pow":  [
+                                                                                     "propext",
+                                                                                     "Classical.choice",
+                                                                                     "Quot.sound"
+                                                                                 ],
+                   "OMA.R_oeis_a000041_R1_H1_Bridge.reduce_H1_of_ingredients":  [
+                                                                                    "propext",
+                                                                                    "Classical.choice",
+                                                                                    "Quot.sound"
+                                                                                ]
+               },
+    "finished_utc":  "2026-11-30T14:24:37.6620575+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "local narrow Mathlib check of the three changed lemmas only; not the whole original-import target",
+  "passed": true,
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lemmas": [
+    "squarefree_bernoulli_den",
+    "power_sum_div_sub_bernoulli",
+    "even_power_sum_exclusion"
+  ],
+  "proof_sha256": "2ad0125d4e743e451466c904dcbf32a8dee80dbab019153ffb51e469858fd398",
+  "scratch_sha256": "7948ad266a81e58fc20d850d999c501650f224818935816af1e12bff9f708d1f",
+  "exit_code": 0,
+  "axiom_audit": "not separately performed in this narrow check",
+  "checked_at": "2026-11-29T20:42:36+08:00"
+}

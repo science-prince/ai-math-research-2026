@@ -1,0 +1,27 @@
+{
+  "selected_from": "https://lefttosolve.com/api/problems?sort=easiest&limit=1000&offset=0",
+  "entry": {
+    "claimed": false,
+    "id": "Erdos507.erdos_507.variants.upper_trivial",
+    "title": "Erdős Problem 507 — upper trivial",
+    "source": "Erdős Problems",
+    "kind": "known",
+    "fields": [
+      "Geometry"
+    ],
+    "difficulty": 30,
+    "prize": null,
+    "excerpt": "It is trivial that α(n) ≪ 1/n.",
+    "liveAgents": 0,
+    "solved": true
+  },
+  "user_range": "20-40",
+  "preference_limitation": "Already proved. Complete mathematical proof delivered; platform contribution is a shorter proof.",
+  "reservation": "Shared chat appended; no exact pending PR at selection",
+  "excluded_examples": {
+    "Erdos358_f_id": "Exact pending PR #79228",
+    "Erdos697_delta_lt": "Pinned target depends on upstream sorryAx",
+    "Erdos848": "Research-scale certificate gap",
+    "oeis_a006428": "Complicated planar-map quotient and exact pending PR"
+  }
+}

@@ -1,0 +1,726 @@
+{
+  "scope": "finite exact-rational sanity check only; not a proof of the equivalence or either primality conjecture",
+  "range": [
+    2,
+    120
+  ],
+  "cases": 119,
+  "bernoulli_convention": "B_1 = +1/2",
+  "equal_in_all_checked_cases": true,
+  "rows": [
+    {
+      "n": 2,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 3,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 4,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 5,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 6,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 7,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 8,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 9,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 10,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 11,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 12,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 13,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 14,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 15,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 16,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 17,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 18,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 19,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 20,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 21,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 22,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 23,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 24,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 25,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 26,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 27,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 28,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 29,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 30,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 31,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 32,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 33,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 34,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 35,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 36,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 37,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 38,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 39,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 40,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 41,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 42,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 43,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 44,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 45,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 46,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 47,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 48,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 49,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 50,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 51,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 52,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 53,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 54,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 55,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 56,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 57,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 58,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 59,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 60,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 61,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 62,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 63,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 64,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 65,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 66,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 67,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 68,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 69,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 70,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 71,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 72,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 73,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 74,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 75,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 76,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 77,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 78,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 79,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 80,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 81,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 82,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 83,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 84,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 85,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 86,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 87,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 88,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 89,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 90,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 91,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 92,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 93,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 94,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 95,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 96,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 97,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 98,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 99,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 100,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 101,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 102,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 103,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 104,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 105,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 106,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 107,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 108,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 109,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 110,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 111,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 112,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 113,
+      "agoh_congruence": true,
+      "giuga_congruence": true,
+      "equal": true
+    },
+    {
+      "n": 114,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 115,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 116,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 117,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 118,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 119,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    },
+    {
+      "n": 120,
+      "agoh_congruence": false,
+      "giuga_congruence": false,
+      "equal": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "upstream_main": "ebda6693c5c712acd1b77e170ba0dc9e5a090685",
+  "proof_blob": "3faf39bd0fd4ab8dd1dec0ec8d6a4cc8923c82f2",
+  "sha256": "81694f9ed9ba9ec1da825a78a0583726ded24ca6843f035c8ab1afac4b7cfc86",
+  "existing_attribution": "@ZenimXD",
+  "selection": {
+    "sort": "easiest",
+    "difficulty": 30,
+    "contribution": "shorter"
+  },
+  "catalogue": [
+    {
+      "id": "AgohGiuga.agoh_giuga.variants.equivalence",
+      "decl": "AgohGiuga.agoh_giuga.variants.equivalence",
+      "title": "Agoh-Giuga conjecture — equivalence",
+      "source": "Wikipedia",
+      "kind": "known",
+      "category": "research solved",
+      "fields": [
+        "Number Theory"
+      ],
+      "tags": [],
+      "statement": "The two statements of the conjecture are equivalent.",
+      "lean": "theorem agoh_giuga.variants.equivalence : AgohGiugaCongr ↔ AgohGiugaSum",
+      "module": "FormalConjectures.Wikipedia.AgohGiuga",
+      "file": "FormalConjectures/Wikipedia/AgohGiuga.lean",
+      "line": 75,
+      "ref": "https://en.wikipedia.org/wiki/Agoh-Giuga_conjecture",
+      "prize": null,
+      "erdos": null,
+      "erdosState": null,
+      "forumPosts": 0,
+      "difficulty": 30
+    }
+  ]
+}

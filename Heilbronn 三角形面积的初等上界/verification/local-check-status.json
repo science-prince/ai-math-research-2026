@@ -1,0 +1,10 @@
+{
+  "scope": "topic10 local attempt only; not an official or kernel verdict",
+  "status": "cancelled before acquiring the shared mutex",
+  "lean_started": false,
+  "local_kernel_accepted": false,
+  "reason": "Official exact-head kernel check already accepted; avoid duplicate compilation.",
+  "stopped_waiter_pid": 48688,
+  "parent_checker_pid": 26520,
+  "at": "2026-11-29T21:53:34+08:00"
+}

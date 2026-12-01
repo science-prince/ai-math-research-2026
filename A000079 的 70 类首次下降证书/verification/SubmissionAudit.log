@@ -1,0 +1,13 @@
+'OMA.HailstoneCertificate.trace_sound' depends on axioms: [propext, Quot.sound]
+'OMA.HailstoneCertificate.trace_descent' depends on axioms: [propext, Quot.sound]
+'OMA.HailstoneCertificate.drops_sound' depends on axioms: [propext, Quot.sound]
+'OMA.HailstoneCertificate.stays_sound' depends on axioms: [propext, Quot.sound]
+'OMA.HailstoneCertificate.firstDrop_sound' depends on axioms: [propext, Quot.sound]
+'OMA.HailstoneCertificate.contracts_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HailstoneCertificate.schedule_checked' does not depend on any axioms
+'OMA.HailstoneCertificate.first_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HailstoneCertificate.sharp_witness' does not depend on any axioms
+'OMA.HailstoneCertificate.optimal_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HailstoneCertificate.contraction_witness' does not depend on any axioms
+'OMA.HailstoneCertificate.optimal_contraction_constant' depends on axioms: [propext, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]

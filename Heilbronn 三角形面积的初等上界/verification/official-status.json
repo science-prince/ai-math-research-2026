@@ -1,0 +1,25 @@
+{
+  "problem": "Erdos507.erdos_507.variants.upper_trivial",
+  "pr": 94215,
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/94215",
+  "head_sha": "141ca34333e330403116a063a2cb8978bd7effa3",
+  "pr_state": "open",
+  "merged_at": null,
+  "official_verdict": "accepted",
+  "checked_at": "2026-11-29T21:51:47+08:00",
+  "run": 46269232926,
+  "run_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46269232926",
+  "status": "completed",
+  "conclusion": "success",
+  "artifact_sha256": "a93361857116192d01849fc0ad59857ad942ae27401815897a23473e331522de",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_sha256": "d81739aca5a9a1ec3ffd8038b95a9d0712dec6ec5ec99366b02f73f3d4ea9e14",
+  "remote_bytes_match": true,
+  "exact_target_verified": true
+}

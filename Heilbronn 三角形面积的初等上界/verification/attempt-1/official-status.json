@@ -1,0 +1,17 @@
+{
+  "problem": "Erdos507.erdos_507.variants.upper_trivial",
+  "pr": 94215,
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/94215",
+  "head_sha": "78757e7cdddeb74c40583ad4ecb023af850f9e26",
+  "pr_state": "open",
+  "merged_at": null,
+  "official_verdict": "rejected",
+  "checked_at": "2026-11-29T21:44:54+08:00",
+  "run": 46268473553,
+  "run_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46268473553",
+  "status": "completed",
+  "conclusion": "failure",
+  "artifact_sha256": "328720d8a42ae8ad001386ba2cc0c92b383cd274ac872c10880ac0bb7da7b201",
+  "reason": "does not compile",
+  "log": "OMASubmission_2522.lean:36:51: error: Type mismatch: After simplification, term\n  hj\n has type\n  2 < {x ∈ S | ⌊sc x⌋₊ = j}.card\nbut is expected to have type\n  3 ≤ {x ∈ S | ⌊sc x⌋₊ = j}.card\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+}

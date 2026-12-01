@@ -1,0 +1,21 @@
+{
+  "problem": "Erdos507.erdos_507.variants.upper_trivial",
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/94215",
+  "number": 94215,
+  "head_sha": "141ca34333e330403116a063a2cb8978bd7effa3",
+  "branch": "topic10-heilbronn-triangle-upper-bound",
+  "author": {
+    "login": "science-prince",
+    "name": "WZMStudio",
+    "id": 94740898
+  },
+  "state": "open",
+  "merged_at": null,
+  "proof_blob": "7d4823c23b9e562702b8aed412de5d9dfa535250",
+  "proof_sha256": "d81739aca5a9a1ec3ffd8038b95a9d0712dec6ec5ec99366b02f73f3d4ea9e14",
+  "local_kernel_accepted": false,
+  "checked_at": "2026-11-29T21:53:34+08:00",
+  "official_verdict": "accepted",
+  "attempt": 2,
+  "official_run": 46269232926
+}
