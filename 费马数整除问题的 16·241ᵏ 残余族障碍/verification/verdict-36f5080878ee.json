@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-01T16:13:33.287048+08:00",
+  "verdict": "rejected",
+  "exit_code": 1,
+  "proof_sha256": "36f5080878eea6d89d63f7a6bd449652aa780c2ba6040bc266b27ae67f3dbf72",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "root_guard": "\nexample : ∀ k : ℕ, ((16 * 241 ^ k) ^ 4 - 1 ∣ 2 ^ (16 * 241 ^ k) - 1) →\n    (k % 3 ≠ 1 ∧ k % 5 ≠ 3 ∧ k % 7 ≠ 1) :=\n  @_root_.OMA.A000215_Residual241.necessary_congruences\n#print axioms OMA.A000215_Residual241.necessary_congruences\n#print axioms OMA.A000215_Residual241.excluded_classes\n",
+  "axioms": {
+    "OMA.A000215_Residual241.necessary_congruences": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "OMA.A000215_Residual241.excluded_classes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ]
+  },
+  "log": "lean-36f5080878ee.log",
+  "scope": "new independently stated partial theorem; not the complete platform target"
+}

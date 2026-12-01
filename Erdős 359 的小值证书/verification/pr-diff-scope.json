@@ -1,0 +1,27 @@
+{
+  "problem_id": "Erdos359.erdos_359.variants.isGoodFor_1_low_values",
+  "exact_title": "Erdős 359 — isGoodFor 1 low values",
+  "allowed_prefix": "problems/erdos-359-isgoodfor-1-low-values/",
+  "pr_diff_files": [
+    "problems/erdos-359-isgoodfor-1-low-values/Proof.lean",
+    "problems/erdos-359-isgoodfor-1-low-values/README.md",
+    "problems/erdos-359-isgoodfor-1-low-values/verification/axioms.txt",
+    "problems/erdos-359-isgoodfor-1-low-values/verification/comparison.json",
+    "problems/erdos-359-isgoodfor-1-low-values/verification/exact-final.log",
+    "problems/erdos-359-isgoodfor-1-low-values/verification/exact-final.log.run.json",
+    "problems/erdos-359-isgoodfor-1-low-values/verification/guarded.lean",
+    "problems/erdos-359-isgoodfor-1-low-values/verification/pr-diff-scope.json"
+  ],
+  "working_tree_files": [
+    "problems\\erdos-359-isgoodfor-1-low-values\\Proof.lean",
+    "problems\\erdos-359-isgoodfor-1-low-values\\README.md",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\axioms.txt",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\comparison.json",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\exact-final.log",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\exact-final.log.run.json",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\guarded.lean",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\pr-diff-scope.json"
+  ],
+  "unrelated_problem_ids_in_pr_diff": [],
+  "note": "Local research-repo is sparse-checked to the Erdos359 directory. The PR diff also contains only this directory."
+}

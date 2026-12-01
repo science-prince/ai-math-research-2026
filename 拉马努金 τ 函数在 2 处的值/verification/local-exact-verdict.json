@@ -1,0 +1,19 @@
+{
+  "scope": "local exact original-import and root guard; not a platform verdict",
+  "problem": "RamanujanTau.-_two",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "module": "FormalConjectures.Wikipedia.RamanujanTau",
+  "root_guard": "example : type_of% @_root_.RamanujanTau.τ_two := _root_.OMA.solution",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_sha256": "bcf6fcd17d7aac017c0cc0bdbaf941fb33af3ede4c9e7bb88e7ee5d7746a3f1e",
+  "catalog_sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+  "checked_at": "2026-11-29T22:52:59+08:00",
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

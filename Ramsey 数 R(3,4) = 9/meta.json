@@ -1,0 +1,14 @@
+{
+  "id": "RamseyNumbers.ramsey_number_three_four",
+  "slug": "ramsey-three-four",
+  "title": "拉姆齐数 R(3,4) = 9",
+  "summary": "Share one triangle-free neighborhood degree bound between the six- and nine-vertex arguments, and extend a transported clique in the complement via graph maps rather than destructuring a triple. The eight-vertex witness and degree-sum contradiction are retained.",
+  "kind": "shorter",
+  "base_commit": "43d07aada1807a6f17b6300061d3c1217c069744",
+  "old_chars": 1964,
+  "new_chars": 1701,
+  "old_blob_sha": "d2f645ef3d27fcf87ee35f56363f053b4f820b63",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "7d22ea8c49de52aa22696f8b62cce1798569782a9af546db9efb723a4f22afbc"
+}

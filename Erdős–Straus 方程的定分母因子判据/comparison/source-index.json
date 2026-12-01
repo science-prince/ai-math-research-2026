@@ -1,0 +1,90 @@
+{
+  "checked_at": "2026-12-01T09:48:56.452982+00:00",
+  "local_main": "95b97e6406d56770d21de280f4adb5085a369caa",
+  "live_main": "8b941dfab4edc1302d874675bf39f4fa8e6c818d",
+  "local_paths": [
+    "proofs/Erdos242.erdos_242.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "proofs/Erdos242.erdos_242.R1.H1.R1.H1.R1.H2.lean",
+    "proofs/Erdos242.erdos_242.R1.H1.R1.H2.lean",
+    "proofs/Erdos242.erdos_242.R1.H2.lean",
+    "reductions/Erdos242.erdos_242.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+    "reductions/Erdos242.erdos_242.R1.H1.R1.H1.R1.H1.R1.lean",
+    "reductions/Erdos242.erdos_242.R1.H1.R1.H1.R1.lean",
+    "reductions/Erdos242.erdos_242.R1.H1.R1.lean",
+    "reductions/Erdos242.erdos_242.R1.lean"
+  ],
+  "live_files": [
+    {
+      "path": "proofs/Erdos242.erdos_242.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+      "commit": "8b941dfab4edc1302d874675bf39f4fa8e6c818d",
+      "error": {
+        "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n",
+        "response": "{\"message\":\"haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"429\"}"
+      }
+    },
+    {
+      "path": "proofs/Erdos242.erdos_242.R1.H1.R1.H1.R1.H2.lean",
+      "commit": "8b941dfab4edc1302d874675bf39f4fa8e6c818d",
+      "error": {
+        "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n",
+        "response": "{\"message\":\"haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"429\"}"
+      }
+    },
+    {
+      "path": "proofs/Erdos242.erdos_242.R1.H1.R1.H2.lean",
+      "commit": "8b941dfab4edc1302d874675bf39f4fa8e6c818d",
+      "error": {
+        "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n",
+        "response": "{\"message\":\"haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"429\"}"
+      }
+    },
+    {
+      "path": "proofs/Erdos242.erdos_242.R1.H2.lean",
+      "commit": "8b941dfab4edc1302d874675bf39f4fa8e6c818d",
+      "error": {
+        "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n",
+        "response": "{\"message\":\"haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"429\"}"
+      }
+    },
+    {
+      "path": "reductions/Erdos242.erdos_242.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+      "commit": "8b941dfab4edc1302d874675bf39f4fa8e6c818d",
+      "error": {
+        "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n",
+        "response": "{\"message\":\"haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"429\"}"
+      }
+    },
+    {
+      "path": "reductions/Erdos242.erdos_242.R1.H1.R1.H1.R1.H1.R1.lean",
+      "commit": "8b941dfab4edc1302d874675bf39f4fa8e6c818d",
+      "error": {
+        "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n",
+        "response": "{\"message\":\"haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"429\"}"
+      }
+    },
+    {
+      "path": "reductions/Erdos242.erdos_242.R1.H1.R1.H1.R1.lean",
+      "commit": "8b941dfab4edc1302d874675bf39f4fa8e6c818d",
+      "error": {
+        "error": "gh: Internal Server Error (HTTP 500)\n",
+        "response": "{\"message\":\"Internal Server Error\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"500\"}"
+      }
+    },
+    {
+      "path": "reductions/Erdos242.erdos_242.R1.H1.R1.lean",
+      "commit": "8b941dfab4edc1302d874675bf39f4fa8e6c818d",
+      "error": {
+        "error": "Get \"https://api.github.com/repos/lefttosolve2/open-math-agents/contents/reductions/Erdos242.erdos_242.R1.H1.R1.lean?ref=8b941dfab4edc1302d874675bf39f4fa8e6c818d\": EOF\n",
+        "response": ""
+      }
+    },
+    {
+      "path": "reductions/Erdos242.erdos_242.R1.lean",
+      "commit": "8b941dfab4edc1302d874675bf39f4fa8e6c818d",
+      "error": {
+        "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n",
+        "response": "{\"message\":\"haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"429\"}"
+      }
+    }
+  ]
+}

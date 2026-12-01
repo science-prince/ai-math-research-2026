@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'problems/giuga-three-prime-factor-classification/**'
+      - 'Giuga 数的三素因子分类/**'
       - '.github/workflows/giuga-three-prime-factor-classification.yml'
   pull_request:
     paths:
-      - 'problems/giuga-three-prime-factor-classification/**'
+      - 'Giuga 数的三素因子分类/**'
       - '.github/workflows/giuga-three-prime-factor-classification.yml'
   workflow_dispatch:
 
@@ -25,21 +25,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
         with:
-          lake-package-directory: 'problems/giuga-three-prime-factor-classification'
+          lake-package-directory: 'Giuga 数的三素因子分类'
           auto-config: 'false'
           build: 'false'
           test: 'false'
           lint: 'false'
           use-mathlib-cache: 'true'
       - name: Verify exact theorem and allowed axioms
-        working-directory: problems/giuga-three-prime-factor-classification
+        working-directory: 'Giuga 数的三素因子分类'
         run: bash scripts/verify.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: giuga-three-prime-factor-kernel-audit
           path: |
-            problems/giuga-three-prime-factor-classification/verification/current-axioms.log
-            problems/giuga-three-prime-factor-classification/SHA256SUMS
-            problems/giuga-three-prime-factor-classification/proofs/Proof.lean
+            Giuga 数的三素因子分类/verification/current-axioms.log
+            Giuga 数的三素因子分类/SHA256SUMS
+            Giuga 数的三素因子分类/proofs/Proof.lean
           if-no-files-found: ignore

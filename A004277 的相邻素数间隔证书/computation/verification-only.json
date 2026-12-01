@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-12-01T09:07:15.792637+00:00",
+  "python_executable": "D:\\Anaconda3\\envs\\selfcontrol\\python.exe",
+  "python_version": "3.12.12 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 20:05:38) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dependencies": "Python standard library only",
+  "certificate_sha256": "932423787700a0aa336a51fa79a34fce8b34c25210b1a9be2d9d130cb1e556ee",
+  "source_sha256": "67d8516dadd02c7186dcee23e9e0653847205124394fdd6536591c98a739168d",
+  "generation_seconds": null,
+  "local_verification_seconds": 0.011430700000346405,
+  "independent_prefix_seconds": 0.25313090000054217,
+  "total_seconds": 0.5463883000011265,
+  "local": {
+    "local_certificates_valid": true,
+    "witness_count": 64,
+    "unique_endpoint_count": 128,
+    "primality_node_count": 252,
+    "modular_exponentiation_count": 1015,
+    "binary_modular_multiplication_upper_bound": 23110,
+    "interior_product_checks": 4096,
+    "endpoint_trial_division_checks": 67729
+  },
+  "prefix": {
+    "independent_full_prefix_valid": true,
+    "checked_inclusive": [
+      2,
+      6800001
+    ],
+    "independently_counted_primes": 463872,
+    "checked_consecutive_gaps": 463871,
+    "base_primes_rebuilt_by": "trial division by every integer <= sqrt(candidate)"
+  },
+  "self_tests": {
+    "tiny_sieve_variants_passed": 14,
+    "malformed_local_certificates_rejected": 3,
+    "malformed_prefix_or_index_rejected": 2
+  },
+  "lean_executed": false
+}

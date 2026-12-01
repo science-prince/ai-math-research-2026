@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/91919",
+  "number": 91919,
+  "title": "Erdos617.erdos_617.variants.r2",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math2-balanced-edge-colouring-on-square-vertices",
+  "head_sha": "40eb69ada9069b0b2cced5c21e77630f88c2e367",
+  "created_at": "2026-11-29T13:05:26Z",
+  "files": {
+    "proofs/Erdos617.erdos_617.variants.r2.lean": "e9ac0878b2032a16c582f424d99a4c6328177ad5"
+  },
+  "problem": "Erdos617.erdos_617.variants.r2",
+  "kind": "shorter",
+  "verification_mode": "local original import",
+  "old_chars": 671,
+  "new_chars": 632,
+  "old_blob_sha": "997dda4475b49e29dbbb5687a4f5dbcc549dfd7c",
+  "base_commit": "bf1cb43eea88cd732a3da64b256c0e49818df837"
+}

@@ -1,0 +1,41 @@
+{
+  "problem_id": "oeis-a001566.R1.H2",
+  "proof_sha256": "fa51fe3158faec99d4cadc053c7cec371682a0f85bbd0561d857cf0a82aa7cb6",
+  "upstream_base": "f1d8824ff2d7c9716cc2a1dcd12f14c2ca904441",
+  "upstream_head": "1dd9d69224154c480fdf7e51b6cb54378be1b112",
+  "upstream_branch": "a001566-divisibility-parity-20261201",
+  "upstream_branch_url": null,
+  "upstream_commit_url": null,
+  "upstream_pr": null,
+  "upstream_accepted": false,
+  "upstream_status": "pending_fork_push_and_statement_review",
+  "statement_review": "HTTP 409 statement_under_review; no lease; disclosed draft only",
+  "research_pr": "https://github.com/science-prince/ai-math-research-2026/pull/26",
+  "research_commit": "17e132d9d22744a442ae3b86972b9080eddf743b",
+  "attempts": [],
+  "checked_at": "2026-12-01T08:15:48.832702+00:00",
+  "push_attempts": [
+    {
+      "attempt": 1,
+      "returncode": 1,
+      "stderr": "remote: fatal error in commit_refs_rules; [remote rejected] HEAD -> a001566-divisibility-parity-20261201 (fatal error in commit_refs_rules)"
+    },
+    {
+      "attempt": 2,
+      "returncode": 1,
+      "error": "Command '['git', '-C', 'E:\\\\我的文件（Vibe Coding）\\\\AI4MATH\\\\小题狂练\\\\admin5-20261201-0001\\\\a001566-divisibility-parity\\\\official', 'push', 'fork', 'HEAD:refs/heads/a001566-divisibility-parity-20261201']' timed out after 120 seconds"
+    }
+  ],
+  "final_fork_branch_query": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "upstream_remote_head": null,
+  "research_commit_url": "https://github.com/science-prince/ai-math-research-2026/commit/17e132d9d22744a442ae3b86972b9080eddf743b",
+  "research_branch": "a001566-divisibility-parity-20261201",
+  "research_pr_state": "open",
+  "research_source_commit": "17e132d9d22744a442ae3b86972b9080eddf743b",
+  "terminal_scope": "personal result published; official publication pending, not an accepted platform solution",
+  "official_pr_creation_attempted": false
+}

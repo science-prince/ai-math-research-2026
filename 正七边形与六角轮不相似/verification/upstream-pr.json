@@ -1,0 +1,22 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/92072",
+  "number": 92072,
+  "title": "Erdos91.erdos_91.test.dissimilar_circleSeven_wheelSeven",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math3r-regular-heptagon-and-hexagonal-wheel-are-not-similar",
+  "head_sha": "51b43bdb21cf2d1f257eaacf15750fc36a4df7c9",
+  "created_at": "2026-11-29T13:07:39Z",
+  "files": {
+    "proofs/Erdos91.erdos_91.test.dissimilar_circleSeven_wheelSeven.lean": "445c15a0443f20db7bbee3efef7371a44b2f36f5"
+  },
+  "problem": "Erdos91.erdos_91.test.dissimilar_circleSeven_wheelSeven",
+  "kind": "shorter",
+  "old_chars": 804,
+  "new_chars": 756,
+  "old_blob_sha": "d501f3e20bcba5fd68a2dbb0cf6105787f497fc5",
+  "base_commit": "7adf9b2b26f4b7228cc0931b23b750ed7965a9cb",
+  "previous_head": "24285c63bc5f28766362cb2b19f0d8e34cbc217b",
+  "repaired_at": "2026-11-29T14:22:44Z",
+  "reconciled_at": "2026-11-29T22:45:44+08:00"
+}

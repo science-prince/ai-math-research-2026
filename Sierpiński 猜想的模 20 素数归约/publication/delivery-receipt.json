@@ -1,0 +1,122 @@
+{
+  "checked_at": "2026-12-01T11:21:09.455433+00:00",
+  "problem_id": "SierpinskiEgyptianFractionConjecture.PrimeReduction.mod_twenty",
+  "original_pr": "https://github.com/science-prince/ai-math-research-2026/pull/37",
+  "original_merge_commit": "d91445019f7420fa7f3854363e83f0184dc1e660",
+  "correction_pr": "https://github.com/science-prince/ai-math-research-2026/pull/40",
+  "state_at_source_readback": "open",
+  "source_commit": "3351775221eaa80e0144e6e997006b7d683508fa",
+  "source_commit_url": "https://github.com/science-prince/ai-math-research-2026/commit/3351775221eaa80e0144e6e997006b7d683508fa",
+  "repository_directory": "Sierpiński 猜想的模 20 素数归约",
+  "superseded_correction_pr": 39,
+  "superseded_correction_status": "closed without merge",
+  "proof_sha256": "ec3943ee2d366fb606ca230ac01f1de2f8e5d92d0d97cac31dd5eb413020b6e1",
+  "baseline_sha256": "73d07c292d5c29f3ae2a6aa94a8ae20e47186fe21a2f2171297830fdc4db8b85",
+  "readback_hashes": {
+    "Proof.lean": "ec3943ee2d366fb606ca230ac01f1de2f8e5d92d0d97cac31dd5eb413020b6e1",
+    "Baseline.lean": "73d07c292d5c29f3ae2a6aa94a8ae20e47186fe21a2f2171297830fdc4db8b85",
+    "RootGuards.lean": "72df8a0377cd2e39a3cb89b869f34505cf2f63909bf722ebb4da87d465415555",
+    "README.md": "38f3bdd93027a9e683d48b316b56717f43400bf4824d3025065c77417bb4af2b",
+    "COMPARISON.md": "aa938169dd6b2610cde3626673eec59bca6a9551d22bf32f76d4cbb828f4afd6",
+    "comparison.json": "3d09e55a43c193ad104f6768d617108e869eff348b03b5e04c4b06b0663ef654",
+    "SHA256SUMS": "47584cf09eec1899459ff417c61754753d6427eb5a4d7f237bef29044c80cc20",
+    "verification/local-verdict.json": "2b416067b402530ff7c03cd615754a23c72f40489f383dc6c04a4cee3cd7500e",
+    "verification/baseline-verdict.json": "3ecce76239af82d6a1ad8b3ba74f86d690e8a930f52ac88c65c02feadaaa4d51"
+  },
+  "remote_source_identical": true,
+  "remote_baseline_identical": true,
+  "root_readme_corrected": true,
+  "old_problems_directory_absent": true,
+  "changed_paths_scoped_to_problem_and_one_index_row": true,
+  "readback_method": "Normal GitHub fetch in an isolated clone with no local object alternates; nine package files and index row verified",
+  "publisher": {
+    "login": "science-prince",
+    "id": 94740898
+  },
+  "candidate_verdict": "accepted",
+  "corrected_baseline_verdict": "accepted",
+  "candidate_audited_declarations": 9,
+  "baseline_audited_declarations": 10,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "comparison": {
+    "metric": "Unicode characters after removing comments and whitespace; both complete standalone files",
+    "baseline": 3336,
+    "candidate": 2967,
+    "baseline_sha256": "73d07c292d5c29f3ae2a6aa94a8ae20e47186fe21a2f2171297830fdc4db8b85",
+    "candidate_sha256": "ec3943ee2d366fb606ca230ac01f1de2f8e5d92d0d97cac31dd5eb413020b6e1",
+    "comparison_scope": "Exact mod-20 equivalence and counterexample prime-factor theorem; identical classifier and final glue.",
+    "retained_upstream_helpers": [
+      "decomposition_of_identity",
+      "class_five_three",
+      "class_five_four",
+      "class_ten_seven",
+      "class_twenty_eleven",
+      "scale_decomposition"
+    ],
+    "removed_mod60_material": [
+      "class_fifteen_eleven",
+      "prime_outside_one_mod_sixty",
+      "small-prime adapter and mod60-to-mod20 bridge"
+    ],
+    "dependency_edges": {
+      "class_five_three": [
+        "decomposition_of_identity"
+      ],
+      "class_five_four": [
+        "decomposition_of_identity"
+      ],
+      "class_ten_seven": [
+        "decomposition_of_identity"
+      ],
+      "class_twenty_eleven": [
+        "decomposition_of_identity"
+      ],
+      "of_dvd": [
+        "scale_decomposition"
+      ],
+      "prime_nonexceptional": [
+        "class_five_three",
+        "class_five_four",
+        "class_ten_seven",
+        "class_twenty_eleven"
+      ],
+      "counterexample_prime_factors": [
+        "of_dvd",
+        "prime_nonexceptional"
+      ],
+      "mod_twenty": [
+        "of_dvd",
+        "prime_nonexceptional"
+      ]
+    },
+    "fairness": "No unused or stronger-goal declarations. Minimal reachable helper set for this direct specialization, not a global shortest-proof claim.",
+    "supersedes": "Initial 3900-vs-2967 / 23.92% claim withdrawn as unfair.",
+    "attribution": "Krgrocon, merged upstream PR #5503; direct mod-20 specialization by science-prince.",
+    "reduction_percent": 11.06,
+    "common_helper_names_metric": {
+      "baseline": 3326,
+      "candidate": 2967,
+      "reduction_percent": 10.79
+    },
+    "unused_declarations": [],
+    "same_classifier_after_family_renaming": true,
+    "same_final_statements_and_proofs": true
+  },
+  "personal_ci": [],
+  "check_runs": [],
+  "personal_ci_status": "none_for_source_commit",
+  "publication_scope": "personal_only_per_user",
+  "upstream_required": false,
+  "official_status": "not_required_per_user",
+  "original_conjecture_solved": false,
+  "countable": true,
+  "limitations": [
+    "Known elementary result and scoped shorter proof; no mathematical novelty claim.",
+    "Stronger R1/R2 restrictions are not replaced.",
+    "No claim of clean Linux rebuild, CI success or globally shortest proof."
+  ]
+}

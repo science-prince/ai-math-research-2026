@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/92879",
+  "number": 92879,
+  "title": "BusyBeaver.sanity_check",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math3r-busy-beaver-finite-indexing",
+  "head_sha": "3e88fe03efc19c2b30397a2b1dfd76a8be95e0b0",
+  "created_at": "2026-11-29T13:19:27Z",
+  "files": {
+    "proofs/BusyBeaver.sanity_check.lean": "9105697bd3bd8f2f4ca1425006b15c49a8016429"
+  },
+  "problem": "BusyBeaver.sanity_check",
+  "kind": "shorter",
+  "old_chars": 2539,
+  "new_chars": 2293,
+  "old_blob_sha": "4f79719a2c62ad8250b51d7126bde75ccab71d13",
+  "base_commit": "a036576a377614ec2992a376bfc5e29ce8abf088"
+}

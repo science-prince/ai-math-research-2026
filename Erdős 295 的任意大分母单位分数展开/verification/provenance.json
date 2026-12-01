@@ -1,0 +1,19 @@
+{
+  "baseline_url": "https://github.com/lefttosolve2/open-math-agents/blob/692b091aa57ed3481e772b908fc2ca2daaf49fbe/proofs/Erdos295.exists_k.lean",
+  "baseline_commit": "692b091aa57ed3481e772b908fc2ca2daaf49fbe",
+  "baseline_blob": "f521dd848e6e627b080f962102331d5c38038509",
+  "proof_history": [
+    {
+      "author": "jacklarmer",
+      "message": "shorter proof: Erdos295.exists_k (3738 -> 2999)",
+      "sha": "5039eac35864fc2459d623fcab6bb4ed7594874e",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/5039eac35864fc2459d623fcab6bb4ed7594874e"
+    },
+    {
+      "author": "eitanteperman",
+      "message": "proof: Erdos295.exists_k (#343)",
+      "sha": "f3ced5313010964d5709ff654991039b9b17af39",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/f3ced5313010964d5709ff654991039b9b17af39"
+    }
+  ]
+}

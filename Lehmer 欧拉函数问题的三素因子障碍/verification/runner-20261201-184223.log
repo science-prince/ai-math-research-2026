@@ -1,0 +1,7 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-010\lehmer-totient-three-prime-obstruction\verification\Audit-20261201-184223.lean:66:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LehmerTotient.ThreePrimeFactors.not_totient_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+{"verdict": "accepted", "exit_code": 0, "proof_sha256": "7fa970d937af02c1753257e3dc0ed2bd1309869b8e80ae72dce21571194decd4", "exact_target": "LehmerTotient.ThreePrimeFactors.not_totient_dvd", "root_guard": "example : ∀ (p q r : ℕ), Nat.Prime p → Nat.Prime q → Nat.Prime r →\n    ¬ Nat.totient (p * q * r) ∣ p * q * r - 1 :=\n  @_root_.LehmerTotient.ThreePrimeFactors.not_totient_dvd\n#print axioms LehmerTotient.ThreePrimeFactors.not_totient_dvd\n", "axioms": ["Classical.choice", "Quot.sound", "propext"], "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53", "original_import": "FormalConjectures.Wikipedia.LehmerTotient", "original_module_sha256": "f2aabb1a1aab0575b450411141cd88e853c2f57acaea49420fa9c4627b9b7f23", "source_log": "lean-20261201-184223.log", "checked_at": "2026-12-01T10:43:48.936228+00:00", "original_conjecture_solved": false, "scope": "independent complete subtheorem; original import and expanded root guard"}

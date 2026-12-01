@@ -1,0 +1,24 @@
+Erdős–Straus fixed-denominator divisor criterion
+
+New Lean proof and accompanying research notes: Copyright 2026 WZMStudio
+(GitHub science-prince, id 94740898), Apache-2.0.
+
+Formal Conjectures statements: Copyright 2025 The Formal Conjectures Authors,
+Apache-2.0. Source pin 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+The original statement is preserved in source/original-242.lean.
+
+The factorization of a two-unit-fraction equation is classical mathematics.
+No mathematical priority or solution of the full Erdős–Straus conjecture is claimed.
+
+Reference Lean files retained under comparison/local-main and current-main
+originate from lefttosolve2/open-math-agents, commits
+95b97e6406d56770d21de280f4adb5085a369caa and
+8fcf7b0e1b45d0ab9869dae32008ad3aad86be06, respectively.
+The archived PR #143311 is by ordinarybob, commit
+5fd7c0c07f6ffd56697eb2e4779eec9de2f4fbd8.
+They are comparison evidence only and are not imported by this proof.
+Their original names, text and attribution are preserved.
+
+check_local.py is an independently adapted local audit helper following the
+read-only _manager2/check.py approach and invoking the shared lean_runner.py.
+It never writes to shared packages or the Formal Conjectures checkout.

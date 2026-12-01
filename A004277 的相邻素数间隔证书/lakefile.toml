@@ -1,0 +1,25 @@
+name = "a004277_prime_gaps"
+version = "0.1.0"
+defaultTargets = ["Main"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "OMAStatements"
+srcDir = "libsrc"
+globs = ["OMAStatements.+"]
+
+[[lean_lib]]
+name = "OMAReductions"
+srcDir = "libsrc"
+globs = ["OMAReductions.+"]
+
+[[lean_lib]]
+name = "Main"

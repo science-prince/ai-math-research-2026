@@ -3,12 +3,12 @@ name: Erdos 137 - near-origin powerful-product obstruction
 on:
   pull_request:
     paths:
-      - 'problems/erdos-137-near-origin-powerful-obstruction/**'
+      - 'Erdős 137 的近原点强力数障碍/**'
       - '.github/workflows/erdos137-near-origin-lean.yml'
   push:
     branches: [main]
     paths:
-      - 'problems/erdos-137-near-origin-powerful-obstruction/**'
+      - 'Erdős 137 的近原点强力数障碍/**'
       - '.github/workflows/erdos137-near-origin-lean.yml'
   workflow_dispatch:
 
@@ -28,12 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Check the exact published proof
-        working-directory: problems/erdos-137-near-origin-powerful-obstruction
+        working-directory: 'Erdős 137 的近原点强力数障碍'
         run: sha256sum --check proof.sha256
       - name: Build the pinned original problem import
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
-          lake-package-directory: problems/erdos-137-near-origin-powerful-obstruction
+          lake-package-directory: 'Erdős 137 的近原点强力数障碍'
           auto-config: 'false'
           build: 'true'
           build-args: '.lake/packages/formal_conjectures/FormalConjectures/ErdosProblems/137.lean'
@@ -42,7 +42,7 @@ jobs:
           mk_all-check: 'false'
           use-mathlib-cache: 'true'
       - name: Verify the exact root guards and all transitive axioms
-        working-directory: problems/erdos-137-near-origin-powerful-obstruction
+        working-directory: 'Erdős 137 的近原点强力数障碍'
         run: bash scripts/verify.sh
       - name: Preserve verification evidence
         if: always()
@@ -50,7 +50,7 @@ jobs:
         with:
           name: erdos137-near-origin-evidence
           path: |
-            problems/erdos-137-near-origin-powerful-obstruction/proof.sha256
-            problems/erdos-137-near-origin-powerful-obstruction/verification/ci-audit.log
-            problems/erdos-137-near-origin-powerful-obstruction/verification/ci-verdict.json
+            Erdős 137 的近原点强力数障碍/proof.sha256
+            Erdős 137 的近原点强力数障碍/verification/ci-audit.log
+            Erdős 137 的近原点强力数障碍/verification/ci-verdict.json
           if-no-files-found: error

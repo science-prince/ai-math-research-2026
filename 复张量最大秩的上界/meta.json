@@ -1,0 +1,14 @@
+{
+  "id": "Arxiv.0805.3777.isMaxRank_le_two_mul_isGenericRank",
+  "slug": "tensor-max-rank-bound",
+  "title": "复张量的最大秩不超过一般秩的两倍",
+  "summary": "Use the affine reflection X ↦ T − X as a homeomorphism. The preimage of the dense rank-r stratum is dense, so it meets the original open stratum. The two tensors of rank r add to T. This replaces the explicit continuity proof and separate witness for the reflected open set.",
+  "kind": "shorter",
+  "base_commit": "1bef1e91e4f8991bcf20b11bd7a802dd0a7eceb3",
+  "old_chars": 708,
+  "new_chars": 564,
+  "old_blob_sha": "607aacdb69e1f1bcefce7519455f22ffa1bddacc",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "d6a577e13f102f24e022f16f4ab776efa216e1ebd11720402ddd1184ffb4c9a0"
+}

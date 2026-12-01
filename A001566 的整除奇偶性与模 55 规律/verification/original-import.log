@@ -1,0 +1,4 @@
+'OMA.solution' depends on axioms: [propext, Quot.sound]
+'A001566DivisibilityParity.term_residues' depends on axioms: [propext, Quot.sound]
+'A001566DivisibilityParity.quotient_residues' depends on axioms: [propext, Quot.sound]
+'A001566DivisibilityParity.divides_iff' depends on axioms: [propext, Quot.sound]

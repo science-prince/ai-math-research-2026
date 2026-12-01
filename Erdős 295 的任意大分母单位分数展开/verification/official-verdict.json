@@ -1,0 +1,38 @@
+{
+  "verification_mode": "official original import",
+  "official": {
+    "state": "accepted",
+    "conclusion": "success",
+    "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46264706411",
+    "run_id": 46264706411,
+    "artifact_id": 15312485820,
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "receipt": {
+      "file": "proofs/Erdos295.exists_k.lean",
+      "type": "proof",
+      "problem": "Erdos295.exists_k",
+      "ok": true,
+      "kind": "warmup",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "FormalConjectures.ErdosProblems.«295»",
+      "errors": [],
+      "target": "type_of% @Erdos295.exists_k",
+      "decl": "Erdos295.exists_k",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "problem": "Erdos295.exists_k",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "upstream_head_sha": "9f499acc2ba6ba36c898b7ca2db4d1d51e37f6a9",
+  "proof_git_blob": "e05b93eb63c223741bd4587d51c064274eb00a52",
+  "proof_sha256": "cb9cfa85a52af57703c09e04a1f2a3e903f264636c5bce207d14f35bb4224299",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+}

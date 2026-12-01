@@ -1,0 +1,2 @@
+'CarmichaelTotient.Counterexample.prime_square_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarmichaelTotient.Counterexample.forced_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]

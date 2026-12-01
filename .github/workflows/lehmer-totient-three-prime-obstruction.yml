@@ -1,0 +1,54 @@
+name: Lehmer totient - three-prime obstruction
+
+on:
+  pull_request:
+    paths:
+      - 'Lehmer 欧拉函数问题的三素因子障碍/**'
+      - '.github/workflows/lehmer-totient-three-prime-obstruction.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Lehmer 欧拉函数问题的三素因子障碍/**'
+      - '.github/workflows/lehmer-totient-three-prime-obstruction.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check the published proof hash
+        working-directory: 'Lehmer 欧拉函数问题的三素因子障碍'
+        run: sha256sum --check proof.sha256
+      - name: Build the pinned original import
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: 'Lehmer 欧拉函数问题的三素因子障碍'
+          auto-config: 'false'
+          build: 'true'
+          build-args: '.lake/packages/formal_conjectures/FormalConjectures/Wikipedia/LehmerTotient.lean'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Verify the expanded root target and axioms
+        working-directory: 'Lehmer 欧拉函数问题的三素因子障碍'
+        run: bash scripts/verify.sh
+      - name: Preserve kernel evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lehmer-totient-three-prime-evidence
+          path: |
+            Lehmer 欧拉函数问题的三素因子障碍/Proof.lean
+            Lehmer 欧拉函数问题的三素因子障碍/proof.sha256
+            Lehmer 欧拉函数问题的三素因子障碍/verification/CI-Audit.lean
+            Lehmer 欧拉函数问题的三素因子障碍/verification/ci-audit.log
+            Lehmer 欧拉函数问题的三素因子障碍/verification/ci-verdict.json
+          if-no-files-found: warn

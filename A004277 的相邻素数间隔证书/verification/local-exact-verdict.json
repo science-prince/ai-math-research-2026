@@ -1,0 +1,32 @@
+{
+  "scope": "local original import, root-qualified target, unfolded target and axiom audit",
+  "verdict": "accepted",
+  "problem": "oeis-a004277.R1.H1",
+  "main_conjecture_solved": false,
+  "proof_sha256": "38c3f5d28235c6eb97b1a8900d064d6544ce5d657aa370f758add9846d7ba450",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checked_at": "2026-12-01T09:47:54.004402+00:00",
+  "exit_code": 0,
+  "guard": "example : _root_.OMA.R_oeis_a004277_R1.H1 := _root_.OMA.solution\nexample : ∀ k : ℕ, 0 < k → Even k → k ≤ 100 →\n    ∃ n : ℕ, Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n = k :=\n  _root_.OMA.solution\n#print axioms OMA.solution",
+  "lint": {
+    "file": "proofs/oeis-a004277.R1.H1.lean",
+    "type": "step",
+    "problem": "oeis-a004277.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a004277_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a004277_R1.H1",
+    "prerequisite": "reductions/oeis-a004277.R1.lean",
+    "needsReduction": "oeis-a004277.R1"
+  },
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

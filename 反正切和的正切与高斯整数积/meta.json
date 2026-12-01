@@ -1,0 +1,14 @@
+{
+  "id": "Arxiv.2607.05739.x_eq_tan_sum_arctan",
+  "slug": "tangent-of-arctangent-sum",
+  "title": "反正切和的正切与高斯整数积",
+  "summary": "Work in Real.Angle so arguments add under multiplication without branch bookkeeping. Each Gaussian factor 1 + ki has positive real part and principal argument arctan k. Taking the tangent of the product angle then gives its imaginary-to-real ratio, replacing two simultaneous sine and cosine recurrences.",
+  "kind": "shorter",
+  "base_commit": "de0f07a8f87bac63aad40231fffeecaed276a4b5",
+  "old_chars": 934,
+  "new_chars": 822,
+  "old_blob_sha": "ce135a31c1d4eb56b144f17dc45a2ba399bdaeff",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "0b72a92774b9e43f652a8789bb6f4f9690bfd57d30e0eeab5554eabed625c63a"
+}

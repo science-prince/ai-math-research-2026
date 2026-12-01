@@ -1,0 +1,9 @@
+
+example : ∀ k : ℕ, ((16 * 241 ^ k) ^ 4 - 1 ∣ 2 ^ (16 * 241 ^ k) - 1) →
+    (k % 3 ≠ 1 ∧ k % 5 ≠ 3 ∧ k % 7 ≠ 1) :=
+  @_root_.OMA.A000215_Residual241.necessary_congruences
+#print axioms OMA.A000215_Residual241.necessary_congruences
+#print axioms OMA.A000215_Residual241.excluded_classes
+#print axioms OMA.A000215_Residual241.original_residue_count
+#print axioms OMA.A000215_Residual241.remaining_residue_count
+#print axioms OMA.A000215_Residual241.residue_period

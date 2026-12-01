@@ -1,0 +1,21 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/99979",
+  "number": 99979,
+  "title": "Arxiv.2607.05739.x_eq_tan_sum_arctan",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math2-tangent-of-arctangent-sum",
+  "head_sha": "287834f8fb3c66c77b6b9759e813d7ec28065677",
+  "created_at": "2026-11-29T14:59:14Z",
+  "files": {
+    "proofs/Arxiv.2607.05739.x_eq_tan_sum_arctan.lean": "bb9c8174d4b04a9386b985c874238eb51ba3ae98"
+  },
+  "problem": "Arxiv.2607.05739.x_eq_tan_sum_arctan",
+  "kind": "shorter",
+  "old_chars": 934,
+  "new_chars": 822,
+  "old_blob_sha": "ce135a31c1d4eb56b144f17dc45a2ba399bdaeff",
+  "base_commit": "de0f07a8f87bac63aad40231fffeecaed276a4b5",
+  "verification_mode": "local original import",
+  "readback_after_http_502": true
+}

@@ -1,0 +1,4 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-010\lehmer-totient-three-prime-obstruction\verification\Audit-20261201-184223.lean:66:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LehmerTotient.ThreePrimeFactors.not_totient_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]

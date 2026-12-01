@@ -1,0 +1,12 @@
+The original statement is from google-deepmind/formal-conjectures at
+9097e2f90e66d2f6244209cb1c07f7120d17ec53, distributed under Apache-2.0.
+Copyright 2026 The Formal Conjectures Authors.
+
+The existing proof is credited to eitanteperman and its Gaussian integer
+pairing argument to B221393. This revision is by science-prince (WZMStudio),
+with Codex as the proof-development tool. It simplifies an existing proof;
+it does not claim first discovery or first formalization of the theorem.
+
+The compared upstream proof and all exact revision identifiers are preserved
+in comparison/. The imported statement intentionally contains upstream
+proof holes; the submitted proof may not transitively depend on them.

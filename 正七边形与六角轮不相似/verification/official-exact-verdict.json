@@ -1,0 +1,21 @@
+{
+  "problem": "Erdos91.erdos_91.test.dissimilar_circleSeven_wheelSeven",
+  "pr": 92072,
+  "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92072",
+  "head_sha": "51b43bdb21cf2d1f257eaacf15750fc36a4df7c9",
+  "pr_state": "OPEN",
+  "proof_sha256": "44f230ecc6a01cdf159b08828e3f6a235a91cb17ea7bb5647f8020a3606e5ddb",
+  "artifact": 15315460757,
+  "source": "official check-proof",
+  "run_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46273101556",
+  "conclusion": "success",
+  "verdict": "accepted",
+  "accepted": true,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
