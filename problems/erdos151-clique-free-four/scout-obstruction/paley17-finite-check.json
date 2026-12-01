@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "scope": "Independent exhaustive finite checks, not a Lean verdict or a universal theorem",
+  "python_executable": "D:\\Anaconda3\\envs\\selfcontrol\\python.exe",
+  "construction": "nonzero squares modulo 17",
+  "vertices": 17,
+  "edges": 68,
+  "triangles": 68,
+  "degree": 8,
+  "red_edges": 34,
+  "four_cliques": 0,
+  "independent_four_sets": 0,
+  "all_seventeen_links_wagner": true,
+  "no_monochromatic_triangle": true,
+  "not_five_colorable_by_independent_set_count": true,
+  "lean_source_sha256": "ac26363a2e296151797486522ec0c88bccb5b7be7c64b63e8e35d534a8e8b88a"
+}
