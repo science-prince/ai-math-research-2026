@@ -1,0 +1,18 @@
+{
+  "problem_id": "Erdos292.erdos_292.variants.prime_pow",
+  "title": "Egyptian fractions: prime power obstruction",
+  "slug": "egyptian-fractions-prime-power-obstruction",
+  "proof_sha256": "9f3ad66bdceba4c0e1386cefeb06998366d3e289209d19d9e37175445e28187a",
+  "main_baseline_sha256": "a12264df6596904cd504467c20f4a24ea7a9ea675b6c3b119103fca8b77121a2",
+  "lean_verified": true,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "contribution": "strict scope generalization of a known exact proof",
+  "truth_boundary": "known mathematics; no priority or first-formalization claim",
+  "created_at": "2026-12-01T09:10:43+00:00"
+}\n

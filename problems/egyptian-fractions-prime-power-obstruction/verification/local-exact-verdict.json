@@ -1,0 +1,19 @@
+{
+  "scope": "local exact original-import and root guard; not a platform verdict",
+  "problem": "Erdos292.erdos_292.variants.prime_pow",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "module": "FormalConjectures.ErdosProblems.«292»",
+  "root_guard": "example : type_of% @_root_.Erdos292.erdos_292.variants.prime_pow := _root_.OMA.solution",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_sha256": "9f3ad66bdceba4c0e1386cefeb06998366d3e289209d19d9e37175445e28187a",
+  "catalog_sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+  "checked_at": "2026-12-01T16:54:04+08:00",
+  "log": "<case>\\verification\\OriginalImport.lean:14:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n<case>\\verification\\OriginalImport.lean:16:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}\n
