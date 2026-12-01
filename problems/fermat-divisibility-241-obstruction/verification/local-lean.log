@@ -1,0 +1,5 @@
+'OMA.A000215_Residual241.necessary_congruences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.A000215_Residual241.excluded_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.A000215_Residual241.original_residue_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.A000215_Residual241.remaining_residue_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.A000215_Residual241.residue_period' depends on axioms: [propext]
