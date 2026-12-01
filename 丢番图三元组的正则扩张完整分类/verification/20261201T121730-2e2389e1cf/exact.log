@@ -1,0 +1,50 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-014\verification\20261201T121730-2e2389e1cf\Exact.lean:69:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-014\verification\20261201T121730-2e2389e1cf\Exact.lean:70:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-014\verification\20261201T121730-2e2389e1cf\Exact.lean:72:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-014\verification\20261201T121730-2e2389e1cf\Exact.lean:73:59: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-014\verification\20261201T121730-2e2389e1cf\Exact.lean:85:22: error: unsolved goals
+a b c : ℕ
+htriple : IsIntegralDiophantineTuple {a, b, c}
+ha : a ≠ 0
+hb : b ≠ 0
+hc : c ≠ 0
+h : a = b
+hcard : {b, c}.card = 3
+⊢ False
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-014\verification\20261201T121730-2e2389e1cf\Exact.lean:86:22: error: unsolved goals
+a b c : ℕ
+htriple : IsIntegralDiophantineTuple {a, b, c}
+ha : a ≠ 0
+hb : b ≠ 0
+hc : c ≠ 0
+hab : a ≠ b
+h : a = c
+hcard : {b, c}.card = 3
+⊢ False
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-014\verification\20261201T121730-2e2389e1cf\Exact.lean:87:22: error: unsolved goals
+a b c : ℕ
+htriple : IsIntegralDiophantineTuple {a, b, c}
+ha : a ≠ 0
+hb : b ≠ 0
+hc : c ≠ 0
+hab : a ≠ b
+hac : a ≠ c
+h : b = c
+hcard : {a, c}.card = 3
+⊢ False
+'DiophantineTuple.RegularCompletion.plus_square' depends on axioms: [propext]
+'DiophantineTuple.RegularCompletion.minus_square' depends on axioms: [propext, Quot.sound]
+'DiophantineTuple.RegularCompletion.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiophantineTuple.RegularCompletion.branch_certificates' depends on axioms: [propext, Quot.sound]
+'DiophantineTuple.RegularCompletion.regularExtension_four_tuple' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

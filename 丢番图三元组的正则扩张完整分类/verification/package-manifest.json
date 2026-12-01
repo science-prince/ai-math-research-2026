@@ -1,0 +1,232 @@
+{
+  "topic": "丢番图三元组的正则扩张完整分类",
+  "created_at": "2026-12-01T12:39:08.746690+00:00",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "82cb8098680739000b0f5062c1a293780a11aab739d323eb4fb981152a245cb2",
+      "bytes": 99
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "4178c4d18423d4a319b3422b771755796f30f57b109e766cbdae22cdcd5e6833",
+      "bytes": 81
+    },
+    {
+      "path": "Audit.lean",
+      "sha256": "8a70cf1ce8d3c23a325704d746fc40e518268cdc347688d895c12d84bfc6a7a9",
+      "bytes": 2651
+    },
+    {
+      "path": "Baseline.lean",
+      "sha256": "2335dc3b621a333c1f9b48f134523bc4275cb79122fdaa08e1200dd2fe160f20",
+      "bytes": 4773
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "bytes": 11560
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "59ba29a2568ab91ee7eb223274e32606808bd5add8076e9f45daab6bb0f676a6",
+      "bytes": 901
+    },
+    {
+      "path": "Proof.lean",
+      "sha256": "3120a947d506a6d552db034853c5f81451497c7c507e10e32ec4ed289fdd5d66",
+      "bytes": 6473
+    },
+    {
+      "path": "README.md",
+      "sha256": "330c330291e0c73c520487027e5fd76a0b1a911c287280263ac745f599de646b",
+      "bytes": 9047
+    },
+    {
+      "path": "audit_arithmetic.py",
+      "sha256": "2106298d4917abdf1299f53b8676f79f906d3fa5508f23f5e50349652983c135",
+      "bytes": 2081
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "c04105e19356ad06014b0a6b2a23f68611aa4363f1593525764a509922e08144",
+      "bytes": 4081
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "2f7359643db4600c49ec96a7123c810dafea07808a113cec58e0a8f90b5a0052",
+      "bytes": 329
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "bytes": 25
+    },
+    {
+      "path": "measure_lengths.py",
+      "sha256": "56be27fe78735e6450b7c9052aad78edc6dae90ea7648aeb400f6f080c0758f6",
+      "bytes": 3371
+    },
+    {
+      "path": "source/DiophantineTuple.lean",
+      "sha256": "aff296f297920c2b7c171b768889e21639ecb57b2acd6514839253943637d6bd",
+      "bytes": 10117
+    },
+    {
+      "path": "source/candidates.json",
+      "sha256": "4cd9730be32a2a4e127fce98751036af38a3b9b23432ad5d80431a835e375135",
+      "bytes": 323
+    },
+    {
+      "path": "source/catalog-entry.json",
+      "sha256": "cb659dfe8292770f6e8d31aeabf573d5633cea8850c9a771dbd66e13db0906e7",
+      "bytes": 917
+    },
+    {
+      "path": "source/comparison.json",
+      "sha256": "d68c7d4c6cd723a702d82206b02c4943b259dcbfcc0f1b703882d88e0aacf73c",
+      "bytes": 5342
+    },
+    {
+      "path": "source/pr128683-receipt.json",
+      "sha256": "655fd777e44aba70f10527dcbc6d34587fd6efd3421c6c5504c0e90397530709",
+      "bytes": 119
+    },
+    {
+      "path": "source/pr3901-receipt.json",
+      "sha256": "6883a16a4fe7791c6e0386ccb09809986c4990d8620a7659b718df2d07b8fa16",
+      "bytes": 157
+    },
+    {
+      "path": "source/pr5669-receipt.json",
+      "sha256": "067a3a9feef1974b350ce3bcc06174d0e15b3e27200c5e4b18e947e92c42ac2c",
+      "bytes": 152
+    },
+    {
+      "path": "verification/20261201T121730-2e2389e1cf/Exact.lean",
+      "sha256": "17da5f5ca084da040d5b4443ac4bbd36b7b64199e9411d4667d3e1055f6676ac",
+      "bytes": 7754
+    },
+    {
+      "path": "verification/20261201T121730-2e2389e1cf/Proof.lean",
+      "sha256": "2e2389e1cf096cd0251ac317a286f413a3ec75016144b1f73445797217b2a4d4",
+      "bytes": 6348
+    },
+    {
+      "path": "verification/20261201T121730-2e2389e1cf/exact.log",
+      "sha256": "e3e98464eec2e28d3abe472c95463191e9f50ed8ca7f115bc88a44b9df03642a",
+      "bytes": 2576
+    },
+    {
+      "path": "verification/20261201T121730-2e2389e1cf/exact.log.run.json",
+      "sha256": "6a4ee6ebcc3add874ad789e664b2fa3fee669ae1155b9f6275f45144bcde5a0e",
+      "bytes": 270
+    },
+    {
+      "path": "verification/20261201T121730-2e2389e1cf/import.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "verification/20261201T121730-2e2389e1cf/import.log.run.json",
+      "sha256": "e4dc86c54eadcba777c833ae0e436b2434c6407cf66822c255ac72bbff3c85c3",
+      "bytes": 270
+    },
+    {
+      "path": "verification/20261201T121730-2e2389e1cf/verdict.json",
+      "sha256": "b326a66a298e7ba12f433700e73235c43a31a4408d38d3a5158f0ba2cab390d9",
+      "bytes": 1434
+    },
+    {
+      "path": "verification/20261201T123317-3120a947d5/Baseline.lean",
+      "sha256": "2335dc3b621a333c1f9b48f134523bc4275cb79122fdaa08e1200dd2fe160f20",
+      "bytes": 4773
+    },
+    {
+      "path": "verification/20261201T123317-3120a947d5/Exact.lean",
+      "sha256": "46edd24a89cba7178b0049efb4196bb461510e10f24a6518f6f7cd0a3bce4100",
+      "bytes": 13823
+    },
+    {
+      "path": "verification/20261201T123317-3120a947d5/Proof.lean",
+      "sha256": "3120a947d506a6d552db034853c5f81451497c7c507e10e32ec4ed289fdd5d66",
+      "bytes": 6473
+    },
+    {
+      "path": "verification/20261201T123317-3120a947d5/exact.log",
+      "sha256": "3d904af8a15041d9713953b9284c94e40eca58244114c3d3c3e8555f98c17c8f",
+      "bytes": 1342
+    },
+    {
+      "path": "verification/20261201T123317-3120a947d5/exact.log.run.json",
+      "sha256": "a16542ccafdee0ce59fad6d0dfeb6ecf182e17b2db6df54ec8788f79c44347ba",
+      "bytes": 267
+    },
+    {
+      "path": "verification/20261201T123317-3120a947d5/verdict.json",
+      "sha256": "f16b6af7a00c8a0aea3c1a1d22d574a0c90f4f44b1f999dc757947fc1b1b4e9d",
+      "bytes": 1348
+    },
+    {
+      "path": "verification/20261201T123534-3120a947d5/Baseline.lean",
+      "sha256": "2335dc3b621a333c1f9b48f134523bc4275cb79122fdaa08e1200dd2fe160f20",
+      "bytes": 4773
+    },
+    {
+      "path": "verification/20261201T123534-3120a947d5/Exact.lean",
+      "sha256": "de5585cb1e746bdfe20384207449e1f5c71c2c932c28c38e5a4ea8f482044e9a",
+      "bytes": 13770
+    },
+    {
+      "path": "verification/20261201T123534-3120a947d5/Proof.lean",
+      "sha256": "3120a947d506a6d552db034853c5f81451497c7c507e10e32ec4ed289fdd5d66",
+      "bytes": 6473
+    },
+    {
+      "path": "verification/20261201T123534-3120a947d5/exact.log",
+      "sha256": "0c9f3cdcd864f66a154fcc2735ba170fdcb18eee61c76d820352f58acd28f20c",
+      "bytes": 1770
+    },
+    {
+      "path": "verification/20261201T123534-3120a947d5/exact.log.run.json",
+      "sha256": "7b50fd897b25d05f7700371dc6d5aac52f1fbc9a121280d52f14b2acd40be829",
+      "bytes": 268
+    },
+    {
+      "path": "verification/20261201T123534-3120a947d5/verdict.json",
+      "sha256": "14f9949384f598211ff402d25958c06321f4f4aae21f62f08fbc5b82f19a054c",
+      "bytes": 1660
+    },
+    {
+      "path": "verification/arithmetic-sanity.json",
+      "sha256": "6fd99fd76ba0381ec3aa1f6d8f37650e672874327ba906ea3cee8f42fe44aaa1",
+      "bytes": 1175
+    },
+    {
+      "path": "verification/latest-verdict.json",
+      "sha256": "14f9949384f598211ff402d25958c06321f4f4aae21f62f08fbc5b82f19a054c",
+      "bytes": 1660
+    },
+    {
+      "path": "verification/length-comparison.json",
+      "sha256": "76b080d9f0a3f0ad75e2781bff411e5b5f1c099d1ce4e429e244dc99c2d1baeb",
+      "bytes": 1678
+    },
+    {
+      "path": "verification/manifest-static-check.json",
+      "sha256": "5f74f230902a07caf79540e504cb8f1230aaeafe74a2f1e46d03256f58c79cfd",
+      "bytes": 149
+    },
+    {
+      "path": "verify_local.py",
+      "sha256": "9ab39b097c447ba0e4d1296c9fe2ad2080ba9e51d17975a2167409202a00ada0",
+      "bytes": 7465
+    }
+  ],
+  "proof_sha256": "3120a947d506a6d552db034853c5f81451497c7c507e10e32ec4ed289fdd5d66",
+  "baseline_sha256": "2335dc3b621a333c1f9b48f134523bc4275cb79122fdaa08e1200dd2fe160f20",
+  "scope": "Only this root-level topic; no problems directory, no changes to other topics, no workflow added.",
+  "local_verdict": "accepted",
+  "official_status": "not_required_per_user",
+  "ci_status": "not_run_no_ci_added"
+}

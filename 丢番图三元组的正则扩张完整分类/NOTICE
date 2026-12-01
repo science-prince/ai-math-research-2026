@@ -1,0 +1,18 @@
+Diophantine regular completion formalization
+Copyright 2026 WZMStudio (GitHub science-prince)
+Licensed under Apache License, Version 2.0.
+
+Original problem statements and definitions:
+The Formal Conjectures Authors, Apache-2.0,
+google-deepmind/formal-conjectures at 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+The source snapshot retains its original copyright and license notice.
+
+Baseline.lean contains two attributed helper proofs from @galkatz373,
+lefttosolve2/open-math-agents PR #128683,
+head b2ebaf4f053a5934cbdb0b8dadd8dffa6bd5a329 (Apache-2.0).
+The comparison adapter is shared with the new independently written proof.
+
+Mathematical credit: Arkin, Hoggatt and Strauss (1979), and the subsequent
+regular Diophantine tuple literature. See README and source/comparison.json.
+The prior public regularity-criterion note by @BigBastid is acknowledged;
+its proof text is not reused in the candidate.
