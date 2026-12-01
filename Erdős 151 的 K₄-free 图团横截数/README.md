@@ -80,7 +80,7 @@ Lean 代表证书的全部 36 个模块及表入口已通过上述公开 CI；Go
 依赖通过 `lake-manifest.json` 锁定，使用原始 Formal Conjectures 模块，不改写其问题声明。
 
 ```bash
-cd problems/erdos151-clique-free-four
+cd 'Erdős 151 的 K₄-free 图团横截数'
 lake exe cache get
 bash scripts/verify.sh
 python3 scout-obstruction/verify_paley17.py

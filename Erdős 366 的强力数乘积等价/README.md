@@ -96,7 +96,7 @@ bash scripts/verify.sh
 
 ## 发布范围
 
-仅向 `science-prince/ai-math-research-2026` 的 `problems/erdos-366-powerful-product-equivalence/` 发布。
+仅向 `science-prince/ai-math-research-2026` 的 `Erdős 366 的强力数乘积等价/` 发布。
 未创建或重试官方 PR，`official_status=not_required_per_user`。
 作者身份为 WZMStudio，GitHub `science-prince`，id `94740898`。
 个人投稿：[PR #29](https://github.com/science-prince/ai-math-research-2026/pull/29)，状态 OPEN，尚未合并。

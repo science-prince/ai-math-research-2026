@@ -60,7 +60,7 @@ theorems. Only `propext`, `Classical.choice`, and `Quot.sound` are permitted.
 On a fresh Linux checkout with Elan:
 
 ```bash
-cd problems/giuga-three-prime-factor-classification
+cd 'Giuga 数的三素因子分类'
 lake exe cache get
 bash scripts/verify.sh
 ```

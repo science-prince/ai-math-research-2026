@@ -4,11 +4,11 @@ on:
   push:
     branches: [main, 'research/erdos151-certified-partial-results']
     paths:
-      - 'problems/erdos151-clique-free-four/**'
+      - 'Erdős 151 的 K₄-free 图团横截数/**'
       - '.github/workflows/erdos151-partial-results-lean.yml'
   pull_request:
     paths:
-      - 'problems/erdos151-clique-free-four/**'
+      - 'Erdős 151 的 K₄-free 图团横截数/**'
       - '.github/workflows/erdos151-partial-results-lean.yml'
   workflow_dispatch:
 
@@ -28,12 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Check published core hashes
-        working-directory: problems/erdos151-clique-free-four
+        working-directory: 'Erdős 151 的 K₄-free 图团横截数'
         run: python3 scripts/check_artifacts.py
       - name: Build the pinned Lean dependencies
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
-          lake-package-directory: problems/erdos151-clique-free-four
+          lake-package-directory: 'Erdős 151 的 K₄-free 图团横截数'
           auto-config: 'false'
           build: 'true'
           build-args: '.lake/packages/formal_conjectures/FormalConjectures/ErdosProblems/151.lean'
@@ -42,18 +42,18 @@ jobs:
           mk_all-check: 'false'
           use-mathlib-cache: 'true'
       - name: Audit all declared theorem dependencies
-        working-directory: problems/erdos151-clique-free-four
+        working-directory: 'Erdős 151 的 K₄-free 图团横截数'
         run: |
           free -m
           /usr/bin/time -v bash scripts/verify.sh
       - name: Independently check the Paley graph
-        working-directory: problems/erdos151-clique-free-four
+        working-directory: 'Erdős 151 的 K₄-free 图团横截数'
         run: python3 scout-obstruction/verify_paley17.py
       - name: Reproduce the incidence diagnostic certificates
-        working-directory: problems/erdos151-clique-free-four
+        working-directory: 'Erdős 151 的 K₄-free 图团横截数'
         run: python3 scout-combinatorics/check_certificates.py
       - name: Independently verify the eight-vertex classification
-        working-directory: problems/erdos151-clique-free-four
+        working-directory: 'Erdős 151 的 K₄-free 图团横截数'
         run: python3 scout-local/verify_certificates.py
       - name: Upload verification evidence
         if: always()
@@ -61,8 +61,8 @@ jobs:
         with:
           name: erdos151-partial-results-evidence
           path: |
-            problems/erdos151-clique-free-four/verification/axioms.log
-            problems/erdos151-clique-free-four/verification/ci-axioms.json
-            problems/erdos151-clique-free-four/scout-obstruction/paley17-finite-check.json
-            problems/erdos151-clique-free-four/scout-local/verification.json
+            Erdős 151 的 K₄-free 图团横截数/verification/axioms.log
+            Erdős 151 的 K₄-free 图团横截数/verification/ci-axioms.json
+            Erdős 151 的 K₄-free 图团横截数/scout-obstruction/paley17-finite-check.json
+            Erdős 151 的 K₄-free 图团横截数/scout-local/verification.json
           if-no-files-found: ignore

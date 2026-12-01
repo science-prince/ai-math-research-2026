@@ -3,12 +3,12 @@ name: Erdos 151 - clique transversal square-root bound
 on:
   pull_request:
     paths:
-      - 'problems/erdos-151-clique-transversal-square-root-bound/**'
+      - 'Erdős 151 的团横截数平方根界/**'
       - '.github/workflows/erdos-151-square-root-bound.yml'
   push:
     branches: [main]
     paths:
-      - 'problems/erdos-151-clique-transversal-square-root-bound/**'
+      - 'Erdős 151 的团横截数平方根界/**'
       - '.github/workflows/erdos-151-square-root-bound.yml'
   workflow_dispatch:
 
@@ -28,12 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Verify immutable proof and audit bytes
-        working-directory: problems/erdos-151-clique-transversal-square-root-bound
+        working-directory: 'Erdős 151 的团横截数平方根界'
         run: node scripts/check-evidence.mjs
       - name: Build pinned original import
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
-          lake-package-directory: problems/erdos-151-clique-transversal-square-root-bound
+          lake-package-directory: 'Erdős 151 的团横截数平方根界'
           auto-config: 'false'
           build: 'true'
           build-args: '.lake/packages/formal_conjectures/FormalConjectures/ErdosProblems/151.lean'
@@ -42,7 +42,7 @@ jobs:
           mk_all-check: 'false'
           use-mathlib-cache: 'true'
       - name: Check original root target and transitive axioms
-        working-directory: problems/erdos-151-clique-transversal-square-root-bound
+        working-directory: 'Erdős 151 的团横截数平方根界'
         shell: bash
         run: |
           set -euo pipefail
@@ -55,6 +55,6 @@ jobs:
         with:
           name: erdos-151-square-root-bound-evidence
           path: |
-            problems/erdos-151-clique-transversal-square-root-bound/verification/axioms.log
-            problems/erdos-151-clique-transversal-square-root-bound/verification/ci-verdict.json
+            Erdős 151 的团横截数平方根界/verification/axioms.log
+            Erdős 151 的团横截数平方根界/verification/ci-verdict.json
           if-no-files-found: ignore
