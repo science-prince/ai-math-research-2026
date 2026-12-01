@@ -1,10 +1,11 @@
 import FormalConjectures.Wikipedia.SierpinskiEgyptianFractionConjecture
 
-/-
-Comparison baseline, Apache-2.0. The identity lemma, five class lemmas,
-prime_outside_one_mod_sixty, and scale_decomposition are copied unchanged from
-Krgrocon's merged R1 (PR #5503). They are not our contribution.
-The adapter and final statements align it with exactly the new proof's goals.
+/-!
+Corrected mod-20 comparison, Apache-2.0. Only the identity helper, four used
+class lemmas, and scaling lemma are retained verbatim from Krgrocon's merged
+R1 (PR #5503). No mod-60 theorem, mod-15 family, or mod-60 branch is included.
+The prime classifier, divisor interface and final targets are identical to
+the candidate after renaming the family/scaling calls. Not our contribution.
 -/
 namespace SierpinskiEgyptianFractionConjecture.PrimeReduction
 
@@ -44,13 +45,6 @@ lemma class_ten_seven (k : ℕ) : HasSierpinskiDecomposition (10 * k + 7) := by
   all_goals try dsimp [n, a]
   all_goals first | positivity | ring
 
-lemma class_fifteen_eleven (k : ℕ) : HasSierpinskiDecomposition (15 * k + 11) := by
-  let n := 15 * k + 11
-  let a := 3 * (k + 1)
-  apply decomposition_of_identity (x := a) (y := n * (k + 1)) (z := n * a)
-  all_goals try dsimp [n, a]
-  all_goals first | positivity | ring
-
 lemma class_twenty_eleven (k : ℕ) : HasSierpinskiDecomposition (20 * k + 11) := by
   let n := 20 * k + 11
   let a := 4 * k + 3
@@ -59,43 +53,12 @@ lemma class_twenty_eleven (k : ℕ) : HasSierpinskiDecomposition (20 * k + 11) :
   all_goals try dsimp [n, a, b]
   all_goals first | positivity | ring
 
-lemma prime_outside_one_mod_sixty (p : ℕ) (hp : p.Prime) (hp5 : 5 < p)
-    (hnot : p % 60 ≠ 1) : HasSierpinskiDecomposition p := by
-  have nonzero (d : ℕ) (hd : 2 ≤ d) (hd' : d ≤ 5) : p % d ≠ 0 := by
-    intro hdvd
-    have h := (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero hdvd)
-    omega
-  have classes : ∀ r : Fin 60, r.val % 2 = 0 ∨ r.val % 3 = 0 ∨ r.val % 5 = 0 ∨
-      r.val = 1 ∨ r.val % 5 = 3 ∨ r.val % 5 = 4 ∨ r.val % 10 = 7 ∨
-      r.val % 15 = 11 ∨ r.val % 20 = 11 := by decide
-  have h := classes ⟨p % 60, Nat.mod_lt _ (by decide)⟩
-  simp only [Nat.mod_mod_of_dvd _ (by decide : 2 ∣ 60),
-    Nat.mod_mod_of_dvd _ (by decide : 3 ∣ 60), Nat.mod_mod_of_dvd _ (by decide : 5 ∣ 60),
-    Nat.mod_mod_of_dvd _ (by decide : 10 ∣ 60), Nat.mod_mod_of_dvd _ (by decide : 15 ∣ 60),
-    Nat.mod_mod_of_dvd _ (by decide : 20 ∣ 60)] at h
-  rcases h with h | h | h | h | h | h | h | h | h
-  · exact (nonzero 2 (by decide) (by decide) h).elim
-  · exact (nonzero 3 (by decide) (by decide) h).elim
-  · exact (nonzero 5 (by decide) (by decide) h).elim
-  · exact (hnot h).elim
-  · convert class_five_three (p / 5) using 1
-    omega
-  · convert class_five_four (p / 5) using 1
-    omega
-  · convert class_ten_seven (p / 10) using 1
-    omega
-  · convert class_fifteen_eleven (p / 15) using 1
-    omega
-  · convert class_twenty_eleven (p / 20) using 1
-    omega
-
 lemma scale_decomposition {p k : ℕ} (hk : 0 < k) (h : HasSierpinskiDecomposition p) :
     HasSierpinskiDecomposition (p * k) := by
   obtain ⟨x, y, z, hx, hy, hz, he⟩ := h
   refine ⟨x * k, y * k, z * k, Nat.mul_pos hx hk, Nat.mul_pos hy hk,
     Nat.mul_pos hz hk, ?_⟩
   simp only [Nat.cast_mul, ← div_div, ← add_div, he]
-
 
 theorem of_dvd {d n : ℕ} (hn : 0 < n) (hd : d ∣ n)
     (h : HasSierpinskiDecomposition d) : HasSierpinskiDecomposition n := by
@@ -104,18 +67,41 @@ theorem of_dvd {d n : ℕ} (hn : 0 < n) (hd : d ∣ n)
 
 theorem prime_nonexceptional {p : ℕ} (hp : p.Prime) (hmod : p % 20 ≠ 1) :
     HasSierpinskiDecomposition p := by
-  by_cases hsmall : p ≤ 5
-  · have hp2 := hp.two_le
-    interval_cases p
-    · exact ⟨1, 1, 2, by norm_num, by norm_num, by norm_num, by norm_num⟩
-    · exact class_five_three 0
-    · norm_num at hp
-    · exact ⟨2, 3, 6, by norm_num, by norm_num, by norm_num, by norm_num⟩
-  · apply prime_outside_one_mod_sixty p hp (by omega)
-    intro h
-    apply hmod
-    have h20 := congrArg (fun n : ℕ => n % 20) h
-    simpa only [Nat.mod_mod_of_dvd _ (by decide : 20 ∣ 60), Nat.one_mod] using h20
+  by_cases h2 : p = 2
+  · subst p
+    exact ⟨1, 1, 2, by norm_num, by norm_num, by norm_num, by norm_num⟩
+  by_cases h5 : p = 5
+  · subst p
+    exact ⟨2, 3, 6, by norm_num, by norm_num, by norm_num, by norm_num⟩
+  have hodd : p % 2 = 1 := hp.mod_two_eq_one_iff_ne_two.mpr h2
+  have hfive : p % 5 ≠ 0 := by
+    intro hz
+    have hd : 5 ∣ p := Nat.dvd_of_mod_eq_zero hz
+    have := (Nat.dvd_prime hp).mp hd
+    omega
+  have htwo20 : p % 20 % 2 = 1 := by
+    simpa only [Nat.mod_mod_of_dvd _ (by decide : 2 ∣ 20)] using hodd
+  have hfive20 : p % 20 % 5 ≠ 0 := by
+    simpa only [Nat.mod_mod_of_dvd _ (by decide : 5 ∣ 20)] using hfive
+  have residues : p % 5 = 3 ∨ p % 5 = 4 ∨ p % 10 = 7 ∨ p % 20 = 11 := by
+    have table : ∀ r : Fin 20, r.val % 2 = 1 → r.val % 5 ≠ 0 → r.val ≠ 1 →
+        r.val % 5 = 3 ∨ r.val % 5 = 4 ∨ r.val % 10 = 7 ∨ r.val = 11 := by decide
+    simpa only [Nat.mod_mod_of_dvd _ (by decide : 5 ∣ 20),
+      Nat.mod_mod_of_dvd _ (by decide : 10 ∣ 20)] using
+      table ⟨p % 20, Nat.mod_lt _ (by decide)⟩ htwo20 hfive20 hmod
+  rcases residues with h | h | h | h
+  · have he : p = 5 * (p / 5) + 3 := by omega
+    rw [he]
+    exact class_five_three _
+  · have he : p = 5 * (p / 5) + 4 := by omega
+    rw [he]
+    exact class_five_four _
+  · have he : p = 10 * (p / 10) + 7 := by omega
+    rw [he]
+    exact class_ten_seven _
+  · have he : p = 20 * (p / 20) + 11 := by omega
+    rw [he]
+    exact class_twenty_eleven _
 
 /-- Every prime divisor of a counterexample lies in the sole exceptional class. -/
 theorem counterexample_prime_factors {n : ℕ} (hn : 2 ≤ n)

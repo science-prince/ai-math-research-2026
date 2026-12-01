@@ -1,10 +1,64 @@
 {
   "metric": "Unicode characters after removing comments and whitespace; both complete standalone files",
-  "baseline": 3900,
+  "baseline": 3336,
   "candidate": 2967,
-  "baseline_sha256": "60ec16b39c021fbf1a8cc5f57901e3350cc31bc67bd3f484eced6db9a34c94be",
+  "baseline_sha256": "73d07c292d5c29f3ae2a6aa94a8ae20e47186fe21a2f2171297830fdc4db8b85",
   "candidate_sha256": "ec3943ee2d366fb606ca230ac01f1de2f8e5d92d0d97cac31dd5eb413020b6e1",
-  "comparison_scope": "Same mod-20 equivalence and counterexample prime-factor theorem; not the stronger R1/R2 reduction.",
-  "attribution": "Krgrocon, merged upstream PR #5503; baseline adapter by science-prince.",
-  "reduction_percent": 23.92
+  "comparison_scope": "Exact mod-20 equivalence and counterexample prime-factor theorem; identical classifier and final glue.",
+  "retained_upstream_helpers": [
+    "decomposition_of_identity",
+    "class_five_three",
+    "class_five_four",
+    "class_ten_seven",
+    "class_twenty_eleven",
+    "scale_decomposition"
+  ],
+  "removed_mod60_material": [
+    "class_fifteen_eleven",
+    "prime_outside_one_mod_sixty",
+    "small-prime adapter and mod60-to-mod20 bridge"
+  ],
+  "dependency_edges": {
+    "class_five_three": [
+      "decomposition_of_identity"
+    ],
+    "class_five_four": [
+      "decomposition_of_identity"
+    ],
+    "class_ten_seven": [
+      "decomposition_of_identity"
+    ],
+    "class_twenty_eleven": [
+      "decomposition_of_identity"
+    ],
+    "of_dvd": [
+      "scale_decomposition"
+    ],
+    "prime_nonexceptional": [
+      "class_five_three",
+      "class_five_four",
+      "class_ten_seven",
+      "class_twenty_eleven"
+    ],
+    "counterexample_prime_factors": [
+      "of_dvd",
+      "prime_nonexceptional"
+    ],
+    "mod_twenty": [
+      "of_dvd",
+      "prime_nonexceptional"
+    ]
+  },
+  "fairness": "No unused or stronger-goal declarations. Minimal reachable helper set for this direct specialization, not a global shortest-proof claim.",
+  "supersedes": "Initial 3900-vs-2967 / 23.92% claim withdrawn as unfair.",
+  "attribution": "Krgrocon, merged upstream PR #5503; direct mod-20 specialization by science-prince.",
+  "reduction_percent": 11.06,
+  "common_helper_names_metric": {
+    "baseline": 3326,
+    "candidate": 2967,
+    "reduction_percent": 10.79
+  },
+  "unused_declarations": [],
+  "same_classifier_after_family_renaming": true,
+  "same_final_statements_and_proofs": true
 }

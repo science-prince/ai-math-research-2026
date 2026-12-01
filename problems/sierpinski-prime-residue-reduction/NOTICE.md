@@ -11,12 +11,13 @@ and proof outline were written before reading baseline proof bodies. Routine
 Lean proof repair and the exact-target comparison were performed afterward.
 No new mathematical discovery or first formalization is claimed.
 
-`Baseline.lean` reproduces, unchanged, these helpers from Krgrocon's merged
-upstream PR #5503 (Apache-2.0): `decomposition_of_identity`,
+The corrected `Baseline.lean` reproduces, unchanged, only these helpers from
+Krgrocon's merged upstream PR #5503 (Apache-2.0): `decomposition_of_identity`,
 `class_five_three`, `class_five_four`, `class_ten_seven`,
-`class_fifteen_eleven`, `class_twenty_eleven`,
-`prime_outside_one_mod_sixty`, `scale_decomposition`.
-The namespace and adapter align the baseline with the new proof's exact target.
+`class_twenty_eleven`, `scale_decomposition`.
+Its namespace, classifier and final statements align it with the new proof's
+exact mod-20 target. All retained helpers are used. The mod-15 family,
+mod-60 classifier and stronger-result adapter have been removed.
 Those helpers are comparison material, not our contribution. The extraction
 and measurement are reproducible with `prepare_baseline.py`.
 
