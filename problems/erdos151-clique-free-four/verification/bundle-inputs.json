@@ -1,0 +1,36 @@
+{
+  "scope": "Partial-result verification bundle; no universal root solution",
+  "transformation": "Retain proof bodies in manifest order; replace import lines by the two umbrella imports; wrap each source in an anonymous section to isolate scopes and options",
+  "sources": [
+    {
+      "source": "Progress.lean",
+      "sha256": "e843786b032020d9a14480b25d984db9693f0f160fcbcf994fe28ad397f8e29a"
+    },
+    {
+      "source": "scout-combinatorics/ForestCertificate.lean",
+      "sha256": "ce4847e04cb85a32bb19d853f417c0c25f01e2adc716d21185ae2530afc1238d"
+    },
+    {
+      "source": "ForestToTransversal.lean",
+      "sha256": "029be13a024f16ad6dfc98a321414a7b2b3521e22479ba86480e6247425530a3"
+    },
+    {
+      "source": "scout-combinatorics/StrictHall.lean",
+      "sha256": "e6dea3d8e45a1cc67f67197f652fa5a12d1b6af1e7cdcb822a98423252996a11"
+    },
+    {
+      "source": "StrictHallToTransversal.lean",
+      "sha256": "e2c6960e288b9ca685831eb4acd7b064c3714122fc5311d21a6c013893621cf5"
+    },
+    {
+      "source": "scout-obstruction/Witness.lean",
+      "sha256": "2bf0a49fa6da31a7ca8beb08621d906fe347a745dc3f0159eccc404cccb2174d"
+    },
+    {
+      "source": "scout-obstruction/Paley17.lean",
+      "sha256": "ac26363a2e296151797486522ec0c88bccb5b7be7c64b63e8e35d534a8e8b88a"
+    }
+  ],
+  "bundle": "AllResults.lean",
+  "bundle_sha256": "0e04306267bb5fdf50a2433c6972a6bd81a98971af84b566fc2ee9cac2c8a674"
+}

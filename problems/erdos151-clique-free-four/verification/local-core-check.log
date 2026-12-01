@@ -1,0 +1,52 @@
+Lean phase: AllResults
+AllResults.lean:13:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+AllResults.lean:233:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+AllResults.lean:358:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+AllResults.lean:405:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+AllResults.lean:620:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+AllResults.lean:678:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+AllResults.lean:1008:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Lean exit: 0, elapsed: 176.88 s
+Lean phase: AllResults axiom audit
+'Erdos151Topic14.H_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+verification\AllResultsAudit.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'Erdos151Topic14.transversal_of_edge_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Topic14.transversal_of_defective_edge_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Topic14.transversal_of_five_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Topic14.transversal_of_five_colorable_off_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Topic14.counterexample_not_five_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Scout.forest_coloring_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Scout.forest_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Scout.clause_coloring_of_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Scout.clause_coloring_of_owned_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Topic14.transversal_of_triangle_forest_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Scout.rank_parent_of_strict_hall_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Scout.coloring_of_strict_hall_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Scout.coloring_of_strict_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Topic14.transversal_of_triangle_strict_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151SparseEight.sparse_obstruction_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151SparseEight.not_every_triangleFree_eight_adaptable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151SparseEight.edge_minimal_nonadaptable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Paley17.paley17_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Paley17.link_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Paley17.neighbor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Paley17.not_seven_degree_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Paley17.chromaticNumber_gt_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit: 0, elapsed: 118.26 s
+

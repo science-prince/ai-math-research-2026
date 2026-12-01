@@ -1,0 +1,71 @@
+# Erdős 151：K₄-free 图的团横截数
+
+贡献账号：**science-prince / WZMStudio**。研究与核验日期：2026-11-30 至 2026-12-01（Asia/Shanghai）。
+
+**本项目没有证明或推翻完整猜想。** 这是部分定理及其可复现证据的研究工程。
+本仓库的研究 PR 不代表 Left to Solve 接受了原题的解答。
+
+目标为 `Erdos151.erdos_151.variants.cliqueFree_four`：对 n 顶点 K₄-free 图 G，证明
+
+\[
+\tau(G)\le n-H(n).
+\]
+
+τ 命中每个包含极大且至少两点的团；H(n) 是所有同阶无三角形图都保证具有的独立集大小，
+使用原始声明中的精确 `sSup` 定义。[原题](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four)。
+
+## 已通过 Lean 的部分结果
+
+[`AllResults.lean`](AllResults.lean) 原样保留了七份源码的正文。23 个命名定理已编译并审计，
+传递公理只含 `propext`、`Classical.choice`、`Quot.sound`。
+[`verification/bundle-inputs.json`](verification/bundle-inputs.json) 固定每份源码的 SHA-256。
+独立源码的最小 imports 未全部单独验证；统一核验的是合并文件。
+
+| 结果 | 关键声明 | 范围 |
+|---|---|---|
+| 带误差的精确横截界 | `Erdos151Topic14.transversal_of_defective_edge_coloring` | 若 B 命中边二着色的全部单色三角形，则 τ(G)≤n−H(n)+\|B\| |
+| 五色可着色情形 | `transversal_of_five_colorable`；`counterexample_not_five_colorable` | 原题的任何反例都不能五色着色 |
+| 严格 Hall 的构造性二着色 | `Erdos151Scout.coloring_of_strict_hall` | 有限子句族的任意非空子族都有“并集大小大于子句数”，则可使每个子句含异色元素 |
+| 三角形关联桥梁 | `transversal_of_triangle_strict_hall` | 对三角形的边子句满足上述条件，推出原题的精确界 |
+| 八顶点十边局部障碍 | `Erdos151SparseEight.sparse_obstruction_certificate`；`edge_minimal_nonadaptable` | 给出不可适配着色，并证明每个真生成子图对任意对称边着色都可适配 |
+| Paley 17 图 | `Erdos151Paley17.paley17_certificate`；`chromaticNumber_gt_five` | K₄-free、八正则、Wagner 邻域、不可五色着色，且具有无单色三角形的边着色与原始横截界 |
+
+局部着色障碍并不是原题反例。Paley 图、适配着色和超图背景属于经典结果，
+本项目不主张数学新颖性。无缺陷比较引理改编自 dk8827 的公开 R1 reduction，详见 [`NOTICE`](NOTICE)。
+
+## 复现
+
+固定 Lean **4.33.1**；Formal Conjectures commit
+`9097e2f90e66d2f6244209cb1c07f7120d17ec53`；Mathlib commit
+`0df444a360eaa60ab8c11dca51a86af692955474`。
+依赖通过 `lake-manifest.json` 锁定，使用原始 Formal Conjectures 模块，不改写其问题声明。
+
+```bash
+cd problems/erdos151-clique-free-four
+lake exe cache get
+bash scripts/verify.sh
+python3 scout-obstruction/verify_paley17.py
+```
+
+`verify.sh` 构建统一模块，重新输出全部 23 个定理的公理依赖，再逐一检查。
+`check_artifacts.py` 同时检查七份正文、确定性合并结果和本地历史回执。
+本地历史核验见 [`verification/local-core-check.json`](verification/local-core-check.json) 与
+[`verification/local-core-check.log`](verification/local-core-check.log)。公开 CI 会重新构建并保存新的审计 artifact。
+
+在本项目的共享 Windows 工作区执行 Lean 前，须使用公共 mutex
+`Local\AI4MATHSmallProblemsLeanCompiler`；禁止同时启动第二个重型 Lean 检查。
+该机器的 Python 使用 Anaconda 的 `selfcontrol` 环境。独立 Linux CI 使用托管运行器的 Python。
+
+## 来源与边界
+
+研究背景：Hell–Zhu (2008), DOI `10.1016/j.ejc.2007.11.015`；
+Bikov (2016), [arXiv:1604.03716](https://arxiv.org/abs/1604.03716), §8；
+Henning–Yeo (2013), DOI `10.1016/j.ejc.2013.04.005`, Theorem 9。
+
+原始背景报告置于 `reports/`，其中的历史路径相对于 topic14 工作目录；
+当前已核验状态以本页和 `verification/` 回执为准。未验证的有限表不计入上述 23 个定理。
+源码按 Apache-2.0 发布，原始归属见 `LICENSE`、`NOTICE`。
+
+The universal conjecture remains open in this work. This repository publishes kernel-checked
+partial theorems with pinned dependencies and explicit audit scope. Local proof success,
+the platform verdict, and an upstream merge are separate facts.
