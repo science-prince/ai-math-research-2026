@@ -1,0 +1,91 @@
+{
+  "worker": "admin4-20261201-015",
+  "problem_id": "Erdos23.WeightedC5.minimum_monochromatic_cost",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "checked_at": "2026-12-01T13:00:49.727647+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "scope": "original import; parent type-only guard; fully expanded independent root target; transitive axioms",
+  "original_parent_proved": false,
+  "graph_cardinality_bridge_formalized": false,
+  "proof_sha256": "f6314b7abb855200a426060e94884b1ebe60e439548254dde43b040461d4b32d",
+  "hashes": {
+    "Proof.lean": "f6314b7abb855200a426060e94884b1ebe60e439548254dde43b040461d4b32d",
+    "ExactAudit.lean": "14dd4a588aa382489ab1e6dacdb44fcbe37d0d212e5b0e470841db7b1375ab7d",
+    "lake-manifest.json": "e10940d084b7db886db5f1b9cbfcbcaead0a85de989066a8baca99ed0ca526d1",
+    "lakefile.toml": "2b7a3eeda9376e439b86061833cae50a3268b648091d813cb1ef442bc23316ca",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "axioms": {
+    "Erdos23.WeightedC5.cost_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos23.WeightedC5.leastWeight_le_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos23.WeightedC5.endpoint_attainment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos23.WeightedC5.minimum_monochromatic_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos23.WeightedC5.natural_attainment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exact_independent_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "parent_type_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "runs": {
+    "import23-02.log": {
+      "runner_pid": 31352,
+      "submitted_at": "2026-12-01T12:44:38.212+00:00",
+      "acquired_at": "2026-12-01T12:48:09.830+00:00",
+      "wait_seconds": 211.625,
+      "state": "finished",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T12:49:41.766+00:00",
+      "hold_seconds": 91.922
+    },
+    "proof-20261201-205515.log": {
+      "runner_pid": 43488,
+      "submitted_at": "2026-12-01T12:55:15.274+00:00",
+      "acquired_at": "2026-12-01T12:55:15.274+00:00",
+      "wait_seconds": 0.0,
+      "state": "finished",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T12:56:43.699+00:00",
+      "hold_seconds": 88.422
+    },
+    "audit-20261201-205711.log": {
+      "runner_pid": 40808,
+      "submitted_at": "2026-12-01T12:57:11.920+00:00",
+      "acquired_at": "2026-12-01T12:57:28.543+00:00",
+      "wait_seconds": 16.625,
+      "state": "finished",
+      "exit_code": 0,
+      "finished_at": "2026-12-01T12:58:41.100+00:00",
+      "hold_seconds": 72.562
+    }
+  },
+  "official_status": "not_required_per_user"
+}

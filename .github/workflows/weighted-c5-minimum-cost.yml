@@ -1,0 +1,46 @@
+name: 五圈任意分部的精确二色分割代价
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '五圈任意分部的精确二色分割代价/**'
+      - '.github/workflows/weighted-c5-minimum-cost.yml'
+  pull_request:
+    paths:
+      - '五圈任意分部的精确二色分割代价/**'
+      - '.github/workflows/weighted-c5-minimum-cost.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-kernel-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: '五圈任意分部的精确二色分割代价'
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+      - name: Check the exact cost minimum and permitted axioms
+        working-directory: '五圈任意分部的精确二色分割代价'
+        run: bash verify.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weighted-c5-exact-audit
+          path: |
+            五圈任意分部的精确二色分割代价/Proof.lean
+            五圈任意分部的精确二色分割代价/ExactAudit.lean
+            五圈任意分部的精确二色分割代价/SHA256SUMS
+            五圈任意分部的精确二色分割代价/verification/ci-axioms.log
+          if-no-files-found: ignore

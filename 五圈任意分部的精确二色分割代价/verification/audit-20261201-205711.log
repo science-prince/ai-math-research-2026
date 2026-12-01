@@ -1,0 +1,13 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-015\weighted-c5\ExactAudit.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'Erdos23.WeightedC5.cost_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.WeightedC5.leastWeight_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.WeightedC5.endpoint_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.WeightedC5.minimum_monochromatic_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.WeightedC5.natural_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exact_independent_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'parent_type_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-015\weighted-c5\ExactAudit.lean:40:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
