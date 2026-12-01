@@ -1,0 +1,13 @@
+{
+  "screened": [
+    {
+      "candidate": "AgohGiuga.FourPrimeFactors.classification",
+      "selected": true,
+      "mathematical_route": "coprime divisibility, integral reciprocal sum, p=2,q=3, (r-6)(s-6)=35"
+    }
+  ],
+  "candidate_count": 1,
+  "scope_fixed_at": "2026-12-01T21:17:27+08:00",
+  "no_second_problem": true,
+  "scope_correction": "1000-digit parent was solved; same fixed classification is connected to open AgohGiuga parent, as recorded in parent-agent.txt."
+}
