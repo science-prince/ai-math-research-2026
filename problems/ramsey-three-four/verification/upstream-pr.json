@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/98760",
+  "number": 98760,
+  "title": "RamseyNumbers.ramsey_number_three_four",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math2-ramsey-three-four",
+  "head_sha": "19428ed93f93df41ec78aa5ccaf64e7fdcac54f5",
+  "created_at": "2026-11-29T14:45:21Z",
+  "files": {
+    "proofs/RamseyNumbers.ramsey_number_three_four.lean": "7e5fa5d4aca06baaea429a1900025311ac9537da"
+  },
+  "problem": "RamseyNumbers.ramsey_number_three_four",
+  "kind": "shorter",
+  "verification_mode": "local original import",
+  "old_chars": 1964,
+  "new_chars": 1701,
+  "old_blob_sha": "d2f645ef3d27fcf87ee35f56363f053b4f820b63",
+  "base_commit": "43d07aada1807a6f17b6300061d3c1217c069744"
+}
