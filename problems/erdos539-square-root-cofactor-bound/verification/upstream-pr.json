@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/91411",
+  "number": 91411,
+  "title": "Erdos539.erdos_539.variants.sq_isBigO",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math2-erdos539-square-root-cofactor-bound",
+  "head_sha": "ec3dbbc7d4397d888dbbfcc6706fb647e1fe594d",
+  "created_at": "2026-11-29T12:57:29Z",
+  "files": {
+    "proofs/Erdos539.erdos_539.variants.sq_isBigO.lean": "6c34b6126ee35da351d472ac6faec7ea742e90f9"
+  },
+  "problem": "Erdos539.erdos_539.variants.sq_isBigO",
+  "kind": "shorter",
+  "verification_mode": "pinned-definition scratch; official original-import check pending",
+  "old_chars": 1152,
+  "new_chars": 1076,
+  "old_blob_sha": "9635695b1069ec717075ecf92dd278a7d47631c3",
+  "base_commit": "0412cec2dc0cbaf37d2ced561891ee55cc361e63"
+}
