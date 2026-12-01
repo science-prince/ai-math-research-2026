@@ -1,0 +1,23 @@
+{
+  "id": "LehmerTotient.lehmer_totient",
+  "decl": "LehmerTotient.lehmer_totient",
+  "title": "Lehmer's totient problem",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "statement": "Does there exist a composite number $n > 1$ such that Euler’s totient function\n$\\varphi(n)$ divides $n - 1$?",
+  "lean": "theorem lehmer_totient :\n    ∃ n > 1, ¬Prime n ∧ Nat.totient n ∣ n - 1",
+  "module": "FormalConjectures.Wikipedia.LehmerTotient",
+  "file": "FormalConjectures/Wikipedia/LehmerTotient.lean",
+  "line": 35,
+  "ref": "https://en.wikipedia.org/wiki/Lehmer%27s_totient_problem",
+  "prize": null,
+  "erdos": null,
+  "erdosState": null,
+  "forumPosts": 0,
+  "difficulty": 58
+}
