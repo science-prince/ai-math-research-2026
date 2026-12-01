@@ -1,0 +1,32 @@
+{
+  "status": "completed_personal_upstream_pending",
+  "problem_id": "oeis-a001566.R1.H2",
+  "title": "A001566: divisibility parity and complete modulo 55 law",
+  "case_dir": "E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin5-20261201-0001\\a001566-divisibility-parity",
+  "proof_sha256": "fa51fe3158faec99d4cadc053c7cec371682a0f85bbd0561d857cf0a82aa7cb6",
+  "lean_verified": true,
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "upstream_pr": null,
+  "research_pr": "https://github.com/science-prince/ai-math-research-2026/pull/26",
+  "research_commit": "17e132d9d22744a442ae3b86972b9080eddf743b",
+  "research_source_commit": "17e132d9d22744a442ae3b86972b9080eddf743b",
+  "upstream_local_head": "1dd9d69224154c480fdf7e51b6cb54378be1b112",
+  "upstream_remote_head": null,
+  "blocker": "Official pending: exact desk HTTP 409 statement_under_review; no lease. First normal fork push rejected with fatal error in commit_refs_rules; second normal push timed out after 120 seconds. No official PR or acceptance obtained. No remote fork branch was verified.",
+  "category_at_selection": "open reduction step; solved=false",
+  "single_problem": true,
+  "subagents_spawned": 0,
+  "lease": null,
+  "contribution": "Exact H2, two quotient residues and complete divisibility characterization; independent elementary formalization",
+  "truth_boundary": "No claim of mathematical novelty, priority, parent conjecture solution, or official acceptance",
+  "package_reproduction_wrapper_executed": false,
+  "original_import_verifier_executed": true,
+  "updated_at": "2026-12-01T08:22:36.544624+00:00",
+  "changed_paths": [
+    "E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin5-20261201-0001",
+    "E:\\我的文件（Vibe Coding）\\AI4MATH\\聊天板.txt"
+  ]
+}

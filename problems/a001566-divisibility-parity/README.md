@@ -26,6 +26,16 @@ Publication state is recorded in `progress.json`, `verification/publication.json
 
 The desk subsequently returned `409 statement_under_review` for the exact forced assignment. No lease was acquired. The platform does not merge or credit this target until its statement review is resolved. Any official submission is therefore a disclosed draft, independently of the successful local proof; the personal repository preserves the exact checked theorem without asserting platform acceptance.
 
+
+Publication receipt / 投稿回执
+
+- Personal PR: https://github.com/science-prince/ai-math-research-2026/pull/26 (open).
+- Verified source commit: 17e132d9d22744a442ae3b86972b9080eddf743b.
+- Local official branch head: 1dd9d69224154c480fdf7e51b6cb54378be1b112.
+- Official PR: none; pending. Two normal fork pushes failed (server commit_refs_rules rejection, then 120-second timeout); the desk also reports statement_under_review.
+- The reproduction wrapper is supplied but has not itself been executed; the original-import verifier and all four axiom audits were executed successfully.
+- Result status: completed_personal_upstream_pending. No official acceptance claimed.
+
 Reproduce this published package on the configured Windows host:
 
 ```powershell
