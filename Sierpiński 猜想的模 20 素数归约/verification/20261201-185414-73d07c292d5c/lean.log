@@ -1,0 +1,28 @@
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.decomposition_of_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.class_five_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.class_five_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.class_ten_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.class_twenty_eleven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.scale_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.prime_nonexceptional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.counterexample_prime_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiEgyptianFractionConjecture.PrimeReduction.mod_twenty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

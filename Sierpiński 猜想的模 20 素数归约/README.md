@@ -25,16 +25,29 @@ Four explicit infinite families cover all primes except 1 modulo 20 (with
 2 and 5 handled directly). The witnesses and their derivation are in
 `independent-derivation.md`. No numerical bound on n or p is imposed.
 
-`Proof.lean` contains the new proof. `Baseline.lean` extracts the full
-dependency closure of the existing R1 proof of the stronger mod-60 prime
-statement, plus an adapter to **exactly the same** mod-20 equivalence and
-counterexample theorem. The copied helpers retain Krgrocon's attribution.
+`Proof.lean` contains the new proof. The corrected `Baseline.lean` retains
+only the four R1 families used by the mod-20 result, their shared identity
+helper, and scaling. It has no mod-15 family, mod-60 classification theorem,
+mod-60 branch, or bridge from a stronger result. The divisor interface,
+prime classifier, and final statements are identical in the two files after
+renaming calls to the family and scaling helpers. Every retained helper is
+reachable from the exact mod-20 goals. The copied helpers retain Krgrocon's
+attribution; no claim of a globally shortest baseline is made.
 `comparison.json` records a transparent non-comment, non-whitespace character
-count of both complete files: **3,900 → 2,967 characters (23.92% fewer)**.
-Both files passed the same local original-import, root-type and axiom checks.
-This is a comparison with that specialization,
+count of both complete files: **3,336 → 2,967 characters (11.06% fewer)**.
+The corrected baseline passed the same original import, root-type guards
+and axiom restrictions. The candidate has nine audited declarations and the
+corrected baseline has ten, all using only the three permitted axioms.
+After also matching the family/scaling names, the count is 3,326 versus 2,967
+(10.79% fewer). See `COMPARISON.md` for the exact dependency closure.
+This is a comparison with this direct specialization,
 not a claim to improve the strongest available congruence restriction or the
 finite verification through 10^15.
+
+The earlier **3,900 → 2,967 / 23.92%** claim is withdrawn. That baseline
+carried mod-60-specific material, so it was not a fair comparison for the
+mod-20 target. Its source and receipts are retained in `comparison-history/`
+only to document the correction; they are not the current comparison.
 
 The two candidates considered were Brocard's factorial-square problem and
 Sierpiński's 5/n problem. Sierpiński was fixed before the first proof was
@@ -101,7 +114,11 @@ baseline. The comparison is scoped to this current-main specialization, not
 an exhaustive priority or shortest-proof claim.
 
 Publication is solely to `science-prince/ai-math-research-2026`, under
-`Sierpiński 猜想的模 20 素数归约/`. No official PR is requested,
+the main-branch root directory `Sierpiński 猜想的模 20 素数归约/`.
+The original PR #37 was merged on December 1, 2026 at 18:58:56 UTC+08:00;
+the subsequent comparison correction is tracked in the current publication
+receipt. The superseded correction PR #39 targeted the old pre-migration
+directory and was closed without merging. No official PR is requested,
 created, or required. Personal delivery receipts and remote byte comparison
 are recorded separately. A personal PR being open does not mean merged, and
 absence of CI is not described as CI success.
