@@ -50,6 +50,8 @@ jobs:
         run: bash scripts/verify.sh --audit-only
       - name: Verify the expanded finite shorter proof and its native axioms
         working-directory: 'Brocard 有限前段的短证明'
+        env:
+          BROCARD_LEAN_MEMORY_MB: '12000'
         run: bash scripts/verify.sh
       - name: Upload the finite-step axiom report
         if: always()

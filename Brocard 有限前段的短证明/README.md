@@ -36,6 +36,9 @@ bash scripts/verify.sh
 
 上述独立 CI 检查 `Standalone.lean`，不冒称执行了官方原始导入检查器。
 原始导入目标由保存的本地精确审计另外核实；未来官方 verdict 必须单独记录。
+本地脚本默认单线程、7000 MB 上限；公开 Linux CI 为完整表证书设置
+`BROCARD_LEAN_MEMORY_MB=12000`。先前 7000 MB 托管检查在表证书处
+触发内存上限，并被公理检查拒绝；未把那次失败计为通过。
 
 ## 投稿与许可
 
