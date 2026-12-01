@@ -1,0 +1,32 @@
+{
+  "candidate_sha256": "38c3f5d28235c6eb97b1a8900d064d6544ce5d657aa370f758add9846d7ba450",
+  "candidate_bytes": 2260,
+  "candidate_counted_characters": 1314,
+  "original_main": {
+    "commit": "acbc019d7793b39a45a1fa7b7c6d19d0a94a047e",
+    "blob": "c7b574330359fdde7f8d3ddc8313587efd32381f",
+    "sha256": "bc5201e1e186c95692ddb0e0c18f088e55283e31cfcc21a58f27be3c83a754c8",
+    "bytes": 3829,
+    "counted_characters": 2486
+  },
+  "pending_h1_pr_126581": {
+    "commit": "852ad40e3dfb693e0820aa305130d92446af0880",
+    "blob": "b73c2cf006d1dabf8d4558f27abe562ae98989ce",
+    "sha256": "e20b8c6c4bbedace17dc6c746d7a2f576d9e0a6359654b6ff9183588fd445f15",
+    "bytes": 3363,
+    "counted_characters": 2130
+  },
+  "original_witnesses_preserved": true,
+  "table_rows": 50,
+  "all_candidate_witnesses_independently_recomputed": true,
+  "qualifies_against_main": true,
+  "qualifies_against_peer": true,
+  "reduction_R2_pending": {
+    "commit": "364dde4082813a0da209a6f72f16be7f770355dd",
+    "blob": "4258c4185154c0d50eb1f550dcd9a266264a6849",
+    "claimed_finite_bound": 252,
+    "independently_compiled_here": false
+  },
+  "main_conjecture_solved": false,
+  "finite_range_record_claimed": false
+}
