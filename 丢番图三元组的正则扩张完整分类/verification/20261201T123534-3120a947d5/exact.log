@@ -1,0 +1,22 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-014\verification\20261201T123534-3120a947d5\Exact.lean:72:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-014\verification\20261201T123534-3120a947d5\Exact.lean:73:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-014\verification\20261201T123534-3120a947d5\Exact.lean:75:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-014\verification\20261201T123534-3120a947d5\Exact.lean:76:59: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'DiophantineTuple.RegularCompletion.plus_square' depends on axioms: [propext]
+'DiophantineTuple.RegularCompletion.minus_square' depends on axioms: [propext, Quot.sound]
+'DiophantineTuple.RegularCompletion.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiophantineTuple.RegularCompletion.branch_certificates' depends on axioms: [propext, Quot.sound]
+'DiophantineTuple.RegularCompletion.regularExtension_four_tuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiophantineTuple.RegularCompletionBaseline.regularExtension_four_tuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
