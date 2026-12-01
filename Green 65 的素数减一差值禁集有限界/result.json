@@ -1,0 +1,86 @@
+{
+  "agent": "admin5-20261201-0028",
+  "title": "Green 65 的素数减一差值禁集有限界",
+  "status": "local_exact_accepted_ready_for_personal_pr",
+  "exact_subtarget": "Green65.PrimeMinusOneFinite.seven_block_bound",
+  "statement": "forall N A, A subset range N -> Avoids A -> 7 * A.card <= 2 * N + 12",
+  "stronger_bound": "A.card <= 2 * ((N + 6) / 7)",
+  "integer_version": "A subset Icc (1 : Int) N, avoiding positive prime-minus-one differences -> 7 * A.card <= 2 * N + 12",
+  "contribution": "Independent elementary auxiliary formalization; no mathematical novelty, priority, parent theorem solution or shorter-proof claim.",
+  "parent_proved_by_this_attempt": false,
+  "local_registration_only": true,
+  "candidate_count": 2,
+  "lean_verified": true,
+  "local_lean_rounds": 1,
+  "proof_sha256": "88661ab7ee7166d19b4c1455db9d9350592cdac6e49ce7ffc47a69781c7f90b2",
+  "lean_receipt": "verification/local-exact-verdict.json",
+  "original_import": "FormalConjectures.GreensOpenProblems.«65»",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "original_module_sha256": "49a7ac49e805756a61f66f0de89ccd666e29ee53ba5d4f2596d66d7e766560e3",
+  "parent_type_guard": true,
+  "expanded_root_guards": true,
+  "axioms": {
+    "Green65.PrimeMinusOneFinite.not_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Green65.PrimeMinusOneFinite.separated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Green65.PrimeMinusOneFinite.local_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Green65.PrimeMinusOneFinite.interval_card_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Green65.PrimeMinusOneFinite.seven_block_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Green65.PrimeMinusOneFinite.local_seven_sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Green65.PrimeMinusOneFinite.integer_interval_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "personal_pr": null,
+  "personal_repository": "science-prince/ai-math-research-2026",
+  "base": "main",
+  "branch": "admin5/green65-finite-seven-block-20261201-0028",
+  "directory_at_repository_root": "Green 65 的素数减一差值禁集有限界",
+  "upstream": {
+    "status": "not_submitted_unregistered_auxiliary_target",
+    "submitted": false,
+    "pr": null,
+    "parent": "Green65.green_65.variants.prime_minus_one",
+    "local_target": "Green65.PrimeMinusOneFinite.seven_block_bound",
+    "inspected_source": "selected-parent-live.json",
+    "parent_existing_pr": 147380,
+    "parent_pr_owned_by_this_attempt": false,
+    "reason": "The registered unsolved steps in the live API are analytic estimates. This finite constant-density bound has no registered upstream target, and does not imply the power-density parent theorem.",
+    "original_theorem_solved_in_literature": true,
+    "official_acceptance": false,
+    "current_main_exact_source_read": false,
+    "current_main_read_error": "HTTP 429 haproxy queue timeout",
+    "checked_at": "2026-12-01T12:29:14.430033+00:00"
+  },
+  "official_acceptance": false,
+  "dual_repository_delivery": false,
+  "ci_success_claimed": false,
+  "active_lean_jobs": 0,
+  "no_subagents": true,
+  "updated_at": "2026-12-01T12:29:14.431033+00:00"
+}

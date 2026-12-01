@@ -1,0 +1,16 @@
+{
+  "status": "not_submitted_unregistered_auxiliary_target",
+  "submitted": false,
+  "pr": null,
+  "parent": "Green65.green_65.variants.prime_minus_one",
+  "local_target": "Green65.PrimeMinusOneFinite.seven_block_bound",
+  "inspected_source": "selected-parent-live.json",
+  "parent_existing_pr": 147380,
+  "parent_pr_owned_by_this_attempt": false,
+  "reason": "The registered unsolved steps in the live API are analytic estimates. This finite constant-density bound has no registered upstream target, and does not imply the power-density parent theorem.",
+  "original_theorem_solved_in_literature": true,
+  "official_acceptance": false,
+  "current_main_exact_source_read": false,
+  "current_main_read_error": "HTTP 429 haproxy queue timeout",
+  "checked_at": "2026-12-01T12:29:14.430033+00:00"
+}
