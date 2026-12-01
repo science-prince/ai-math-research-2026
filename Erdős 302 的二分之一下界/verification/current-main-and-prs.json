@@ -1,0 +1,35 @@
+{
+  "exit_code": 0,
+  "checked_at": "2026-12-01T11:20:16.219020+00:00",
+  "response": {
+    "data": {
+      "viewer": {
+        "login": "science-prince",
+        "databaseId": 94740898,
+        "name": "WZMStudio"
+      },
+      "upstream": {
+        "defaultBranchRef": {
+          "name": "main",
+          "target": {
+            "oid": "5892c497daefe1b08e37332dbbceb3bdf98af24b"
+          }
+        },
+        "proof": null
+      },
+      "research": {
+        "defaultBranchRef": {
+          "name": "main",
+          "target": {
+            "oid": "2cb968a84046023abae10275a473f81a4f023258"
+          }
+        },
+        "existing": null
+      },
+      "exact": {
+        "issueCount": 0,
+        "nodes": []
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin5-20261201-0020\verification\ExactAudit.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'OMA.finite_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]

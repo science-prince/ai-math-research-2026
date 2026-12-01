@@ -1,0 +1,11 @@
+{
+  "title": "Erdős 302 的二分之一下界",
+  "problem_id": "Erdos302.erdos_302.variants.lower_half",
+  "category": "independent alternative proof of a known bound; not a new mathematical result",
+  "proof_sha256": "73d25e0911a16c1ec23fc36cca0dfc0ba90e6532bdae08bea87a1e8cb406f677",
+  "lean": "4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "finite_bound": "N - N / 2 ≤ f N",
+  "publication_layout": "repository-root problem title",
+  "upstream_status": "blocked_by_catalogue_preflight"
+}
