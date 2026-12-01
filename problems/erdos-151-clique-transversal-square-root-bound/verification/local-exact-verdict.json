@@ -1,0 +1,19 @@
+{
+  "scope": "local exact original-import and root guard; not a platform verdict",
+  "problem": "Erdos151.erdos_151.variants.sqrt_bound",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "module": "FormalConjectures.ErdosProblems.«151»",
+  "root_guard": "example : type_of% @_root_.Erdos151.erdos_151.variants.sqrt_bound := _root_.OMA.solution",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_sha256": "e43ea1286ad7350eacc529f4ceec6e026970f1c7774e423106cffa37d50406ec",
+  "catalog_sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+  "checked_at": "2026-12-01T15:58:13+08:00",
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
