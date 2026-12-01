@@ -1,0 +1,5 @@
+Standalone.lean:35:2: warning: Unused tactic linter: `change
+  4 ≤ ((Finset.Ioo ((Nat.nth Nat.Prime n) ^ 2) ((Nat.nth Nat.Prime (n + 1)) ^ 2)).filter Nat.Prime).card` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
