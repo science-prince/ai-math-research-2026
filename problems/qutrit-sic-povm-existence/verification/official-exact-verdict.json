@@ -1,0 +1,21 @@
+{
+  "problem": "OpenQuantumProblem23.hasSICPOVM_three",
+  "pr": 92642,
+  "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92642",
+  "head_sha": "b75a723c8e59970333b5f6e2ec7978e08e39300c",
+  "pr_state": "OPEN",
+  "proof_sha256": "f71a0c65e998dcbd8fe255cc5b161109cf7be58c55bed0d4f050230ece361ca0",
+  "artifact": 15315568891,
+  "source": "official check-proof",
+  "run_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46275068860",
+  "conclusion": "success",
+  "verdict": "accepted",
+  "accepted": true,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
