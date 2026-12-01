@@ -49,10 +49,9 @@
 它只读现有同 pin 的 FC/Mathlib 缓存，输出写入本目录 `recheck-output/`。
 该辅助入口尚未另行重复运行；本地通过回执由附带记录中的实际 checker 产生。
 
-独立 Linux/CI 环境使用这里的 `lean-toolchain` 和 `lakefile.toml`：
+独立 Linux/CI 环境使用这里的 `lean-toolchain`、`lakefile.toml` 和完整 `lake-manifest.json`：
 
 ```sh
-lake update
 lake exe cache get
 lake build .lake/packages/formal_conjectures/FormalConjectures/ErdosProblems/151.lean
 node scripts/check-evidence.mjs --pins
