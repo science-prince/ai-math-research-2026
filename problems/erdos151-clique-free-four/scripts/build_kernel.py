@@ -1,4 +1,4 @@
-"""Sequential kernel builds, matching the checked local -o-only invocation.
+"""Sequential kernel builds of the published sources.
 
 Lake supplies the pinned dependency graph and LEAN_PATH. Proof modules do not
 need generated C or editor metadata to check their terms or audit their axioms.
@@ -33,7 +33,7 @@ def main():
         path = ROOT / source
         print(f"Kernel checking {source}", flush=True)
         subprocess.run([
-            "lake", "env", "lean", "-j", "1", "-M", "7000",
+            "lake", "env", "lean", "-j", "1", "-M", "12000",
             "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
             "--root=" + str(path.parent), "-o", str(output / (path.stem + ".olean")),
             str(path),

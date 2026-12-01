@@ -289,7 +289,9 @@ end ScoutLocal.CatalogueCertificate
     offsets = [(offset, min(args.chunk_size, 403 - offset))
                for offset in range(0, 403, args.chunk_size)]
     for k, (offset, length) in enumerate(offsets):
-        out = [HEADER, "import CatalogueData\n", OPTIONS, f"\nnamespace {NS}\n\n"]
+        # FinCases only imports Fintype.Defs, so request the Fin instance here.
+        out = [HEADER, "import CatalogueData\nimport Mathlib.Data.Fintype.Basic\n",
+               OPTIONS, f"\nnamespace {NS}\n\n"]
         for i in range(offset, offset + length):
             u, v = (PAIRS + [(0, 0)])[exceptions[i]]
             out.append(f"theorem goodNear_literal_{i:03d} :\n"
