@@ -354,7 +354,7 @@ full K4-free Erdos151 problem, or any numeric Ramsey/H statement.
 
 The local command used was:
 
-    D:/Anaconda3/envs/selfcontrol/python.exe check_certificates.py
+    D:/Anaconda3/envs/selfcontrol/python.exe scout-combinatorics/check_certificates.py
 
 It completed successfully. The script checked every subcubic 3-uniform
 hypergraph on at most five labeled variables: 341 hypergraphs passed the
@@ -365,8 +365,9 @@ evidence, not substitutes for the proofs in Sections 1-4.
 
 The matching algorithm, construction of ranks, proper coloring, K4-freeness,
 graph counts, and blowup coloring were checked with standard-library Python.
-No third-party package installation was needed. The Lean draft has not been
-run, and its successful compilation must not be inferred from these checks.
+No third-party package installation was needed. These Python checks do not
+establish a Lean verdict. The later core Lean compilation and axiom audit
+are recorded in `../verification/local-core-check.json`.
 
 The strict-Hall hypergraph argument is supplied self-contained; no global
 novelty claim is made. The material read from the problem JSON is input
@@ -394,6 +395,6 @@ construction; novelty is not asserted for its conclusion. At the initial handoff
 the Lean draft covered only explicit rank certificates. The later `StrictHall.lean`
 now contains the full strict-Hall-to-rank construction, and
 `../StrictHallToTransversal.lean` gives its graph application. The actual central
-kernel verdict is recorded in `../verification/closeout.json` with source hashes.
+kernel verdict is recorded in `../verification/local-core-check.json` with source hashes.
 Deriving strict Hall expansion automatically from the nonregular subcubic
 incidence-component assumptions remains a separate written argument.

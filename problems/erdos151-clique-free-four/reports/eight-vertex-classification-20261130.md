@@ -140,13 +140,13 @@ does not depend on the main task's separate F1 file. It contains:
 - `listedBad_fixed_certificate`, `listedBad_violation`, and
   `listedBad_not_adaptable`, using `decide` rather than `native_decide`.
 
-**This scout and the Python verifier ran no compiler.** The parent integrates
-the current proof bodies into `../AllResults.lean`. Its actual kernel and axiom
-verdict is indexed by `../verification/closeout.json` and matching source hashes;
-absence of that index does not imply acceptance. A successful bundle verifies
-the properties of the explicitly listed representatives. Catalogue coverage
-up to isomorphism remains **external / uncertified in Lean**. The bundle does
-not certify that each standalone file's minimal imports suffice.
+**This scout and the Python verifier ran no compiler.** This report records
+the 2026-11-30 computation. The published `../AllResults.lean` contains only
+the seven core sources and excludes the catalogue table; its 23 audited
+theorems must not be read as a kernel verdict for the table. The current
+representative-certificate status is recorded separately in `../README.md`.
+Catalogue coverage up to isomorphism remains **external / uncertified in
+Lean**, even if every listed representative is eventually kernel checked.
 
 ## Reproduction and status
 
@@ -156,7 +156,6 @@ Run from this directory in PowerShell:
 & 'D:\Anaconda3\envs\selfcontrol\python.exe' research.py --fetch --classify --certificates
 & 'D:\Anaconda3\envs\selfcontrol\python.exe' generate_lean.py
 & 'D:\Anaconda3\envs\selfcontrol\python.exe' verify_certificates.py
-& 'D:\Anaconda3\envs\selfcontrol\python.exe' write_report.py
 ```
 
 All computation uses the existing selfcontrol environment, Python standard

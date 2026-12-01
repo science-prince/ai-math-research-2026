@@ -19,7 +19,8 @@
 [`AllResults.lean`](AllResults.lean) 原样保留了七份源码的正文。23 个命名定理已编译并审计，
 传递公理只含 `propext`、`Classical.choice`、`Quot.sound`。
 [`verification/bundle-inputs.json`](verification/bundle-inputs.json) 固定每份源码的 SHA-256。
-独立源码的最小 imports 未全部单独验证；统一核验的是合并文件。
+历史本地核验使用合并文件。公开 CI 通过 `CoreResults.lean` 分别构建七个原始模块后汇总审计，
+以控制峰值内存；单模块 `AllResults` 在首次 Linux CI 构建中超过内存阈值。
 
 | 结果 | 关键声明 | 范围 |
 |---|---|---|
@@ -47,7 +48,7 @@ bash scripts/verify.sh
 python3 scout-obstruction/verify_paley17.py
 ```
 
-`verify.sh` 构建统一模块，重新输出全部 23 个定理的公理依赖，再逐一检查。
+`verify.sh` 构建七个独立模块及汇总入口，重新输出全部 23 个定理的公理依赖，再逐一检查。
 `check_artifacts.py` 同时检查七份正文、确定性合并结果和本地历史回执。
 本地历史核验见 [`verification/local-core-check.json`](verification/local-core-check.json) 与
 [`verification/local-core-check.log`](verification/local-core-check.log)。公开 CI 会重新构建并保存新的审计 artifact。
