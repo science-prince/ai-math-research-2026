@@ -1,0 +1,15 @@
+import NthPrimeConsequence
+import BrocardFailureCount
+import SquareRootGapCriterion
+
+/-! Integration and transitive axiom audit of the standalone partial results. -/
+
+#print axioms BrocardStrengthening.nth_brocard_failure_produces_long_gap
+#print axioms BrocardStrengthening.nth_brocard_failure_produces_adaptive_long_gap
+#print axioms BrocardStrengthening.finite_failures_charged_to_long_gaps
+#print axioms BrocardStrengthening.finite_indexed_failures_charged_to_long_gaps
+#print axioms BrocardStrengthening.finite_failures_le_canonical_mass
+#print axioms BrocardStrengthening.brocard_failure_count_le_gap_mass
+#print axioms BrocardStrengthening.brocard_on_prime_range_of_small_gap_mass
+#print axioms BrocardStrengthening.prime_within_43_below_1000
+#print axioms BrocardStrengthening.brocard_tail_of_square_root_gap_bound

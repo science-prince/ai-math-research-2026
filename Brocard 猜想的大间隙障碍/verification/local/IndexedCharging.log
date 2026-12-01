@@ -1,0 +1,10 @@
+Lean 4.33.1; -j1 -M7000; mutex Local\AI4MATHSmallProblemsLeanCompiler
+Checking NthPrimeBridge
+'BrocardStrengthening.nth_prime_succ_gap_at_least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+Checking IndexedCharging
+'BrocardStrengthening.nth_prime_image_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.finite_indexed_failures_charged_to_long_gaps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exit code: 0

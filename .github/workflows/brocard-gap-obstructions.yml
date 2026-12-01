@@ -1,0 +1,69 @@
+name: Brocard gap obstructions - Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Brocard 猜想的大间隙障碍/**'
+      - 'Brocard 有限前段的短证明/**'
+      - '.github/workflows/brocard-gap-obstructions.yml'
+  pull_request:
+    paths:
+      - 'Brocard 猜想的大间隙障碍/**'
+      - 'Brocard 有限前段的短证明/**'
+      - '.github/workflows/brocard-gap-obstructions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brocard-gap-obstructions-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Verify exact sources and preserved local axiom logs
+        working-directory: 'Brocard 猜想的大间隙障碍'
+        run: bash scripts/verify.sh --recorded-only
+      - name: Set up pinned Lean and Mathlib cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: 'Brocard 猜想的大间隙障碍'
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Build all ten result modules
+        working-directory: 'Brocard 猜想的大间隙障碍'
+        run: lake build AllResults
+      - name: Independently audit every local declaration and its axioms
+        working-directory: 'Brocard 猜想的大间隙障碍'
+        run: bash scripts/verify.sh --audit-only
+      - name: Verify the expanded finite shorter proof and its native axioms
+        working-directory: 'Brocard 有限前段的短证明'
+        env:
+          BROCARD_LEAN_MEMORY_MB: '12000'
+        run: bash scripts/verify.sh
+      - name: Upload the finite-step axiom report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: brocard-finite-step-axioms
+          path: 'Brocard 有限前段的短证明/current-standalone.log'
+          if-no-files-found: ignore
+      - name: Upload the fresh axiom report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: brocard-gap-obstructions-axioms
+          path: 'Brocard 猜想的大间隙障碍/verification/current-axioms.log'
+          if-no-files-found: ignore

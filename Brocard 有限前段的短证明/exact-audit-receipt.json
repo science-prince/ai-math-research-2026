@@ -1,0 +1,87 @@
+{
+  "mode": "original-import-and-root-type_of-guard",
+  "checked_at": "2026-12-01T14:03:49.1993573+08:00",
+  "toolchain": "Lean 4.33.1",
+  "candidate_sha256": "febefdd7d1e0b447d06f43a75de5c66893c839af7ca4988a86ae8e84c27db998",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "root_h1_guard_passed": true,
+  "root_type_of_guard_passed": true,
+  "official_checker_verdict": false,
+  "run": {
+    "mode": "original-import-and-root-type_of-guard",
+    "started": 1796103558.2502382,
+    "steps": [
+      {
+        "module": "FormalConjecturesUtil",
+        "exit_code": 0,
+        "seconds": 76.35041737556458,
+        "command": [
+          "lean",
+          "-j1",
+          "-M7000",
+          "-o",
+          "FormalConjecturesUtil.olean",
+          "FormalConjecturesUtil.lean"
+        ]
+      },
+      {
+        "module": "FormalConjectures.Wikipedia.BrocardConjecture",
+        "exit_code": 0,
+        "seconds": 98.73915910720825,
+        "command": [
+          "lean",
+          "-j1",
+          "-M7000",
+          "-o",
+          "FormalConjectures/Wikipedia/BrocardConjecture.olean",
+          "FormalConjectures/Wikipedia/BrocardConjecture.lean"
+        ]
+      },
+      {
+        "module": "OMAReductions.R_Brocard_brocard_conjecture_R2",
+        "exit_code": 0,
+        "seconds": 123.26263475418091,
+        "command": [
+          "lean",
+          "-j1",
+          "-M7000",
+          "-o",
+          "OMAReductions/R_Brocard_brocard_conjecture_R2.olean",
+          "OMAReductions/R_Brocard_brocard_conjecture_R2.lean"
+        ]
+      },
+      {
+        "module": "Candidate",
+        "exit_code": 0,
+        "seconds": 207.38466906547546,
+        "command": [
+          "lean",
+          "-j1",
+          "-M7000",
+          "-o",
+          "Candidate.olean",
+          "Candidate.lean"
+        ]
+      },
+      {
+        "module": "ExactAudit",
+        "exit_code": 0,
+        "seconds": 97.49775123596191,
+        "command": [
+          "lean",
+          "-j1",
+          "-M7000",
+          "-o",
+          "ExactAudit.olean",
+          "ExactAudit.lean"
+        ]
+      }
+    ],
+    "wait_seconds": 825.3311922550201,
+    "exit_code": 0,
+    "axiom_audit_passed": true,
+    "released": true,
+    "elapsed_seconds": 1429.58420419693
+  }
+}
