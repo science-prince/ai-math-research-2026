@@ -1,0 +1,32 @@
+[
+  {
+    "name": "mainR1",
+    "head": "f70148c36acdff7c98869ad65a7601efb1686dac",
+    "blob": "71460c895afa4145cb593251890cae0bda08fa43",
+    "path": "reductions/CarmichaelTotient.charmichaelTotient.R1.lean"
+  },
+  {
+    "name": "mainR2",
+    "head": "f70148c36acdff7c98869ad65a7601efb1686dac",
+    "blob": "993df18be10b044d17fd7a5e74ba6bd68e405fa7",
+    "path": "reductions/CarmichaelTotient.charmichaelTotient.R1.H4.R1.lean"
+  },
+  {
+    "name": "pr18450",
+    "head": "c67e4d50f0f00b00345d67a83b6475718f1ee2a2",
+    "blob": "5b9e5b746e4c865690b3da8655b78c5fd333f443",
+    "path": "proofs/CarmichaelTotient.charmichaelTotient.R1.H2.lean"
+  },
+  {
+    "name": "pr135867",
+    "head": "3bf79c7d647438653477dc5435794e761c96ead8",
+    "blob": "73a226d8af71a77f02bfa31ee6bc7a47c0b4673b",
+    "path": "reductions/CarmichaelTotient.charmichaelTotient.R1.H4.R2.lean"
+  },
+  {
+    "name": "pr138431",
+    "head": "1d06953c9b6b09a52374e7a246fb90c2aeeecd96",
+    "blob": "04588daa0d641ab66fd1aca8cd10a7c5ce482b85",
+    "path": "reductions/CarmichaelTotient.charmichaelTotient.R1.H4.R1.H2.R1.lean"
+  }
+]

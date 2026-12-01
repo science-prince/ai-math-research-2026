@@ -1,0 +1,12 @@
+{
+  "verdict": "accepted",
+  "exit_code": 0,
+  "sha256": "1997f890377a61e275c68b8a142b5008f575359b2722fbf3d3fa2a94b34f3595",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "verbatim existing helper closure with same-target wrapper; not our contribution",
+  "checked_at": "2026-12-01T09:50:43.909373+00:00"
+}
