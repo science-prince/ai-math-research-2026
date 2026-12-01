@@ -1,0 +1,1 @@
+∀ P Q : Finset ℕ, 0 ∉ P ∩ Q → 1 ∉ P ∪ Q → P.card = 2 → Q.card = 2 → Set.Pairwise (↑P : Set ℕ) Nat.Coprime → Set.Pairwise (↑Q : Set ℕ) Nat.Coprime → (1 : ℚ) ≠ (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)

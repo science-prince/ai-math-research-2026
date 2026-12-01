@@ -1,0 +1,48 @@
+{
+  "verdict": "rejected",
+  "stage": "exact_subgoal_and_axioms",
+  "exit_code": 1,
+  "proof_sha256": "4a7830905200fcb48acfdf3b32fbd990f89f35d60a491334e52cf2501ce7f007",
+  "proof_bytes": 2928,
+  "exact_target": "OMA.Erdos307_two_denominators_each_side",
+  "registered_statement": "∀ P Q : Finset ℕ, 0 ∉ P ∩ Q → 1 ∉ P ∪ Q → P.card = 2 → Q.card = 2 → Set.Pairwise (↑P : Set ℕ) Nat.Coprime → Set.Pairwise (↑Q : Set ℕ) Nat.Coprime → (1 : ℚ) ≠ (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)",
+  "original_import": "FormalConjectures.ErdosProblems.«307»",
+  "original_module_sha256": "be31350037ef9c6603498d20758c335a73bce2635647c41934d19fedc03806e3",
+  "parent_root": "Erdos307.erdos_307.variants.coprime_one_notMem",
+  "parent_guard": "exact type equality; no proof of parent claimed",
+  "root_guard": "\nexample : ∀ P Q : Finset ℕ, 0 ∉ P ∩ Q → 1 ∉ P ∪ Q →\n    P.card = 2 → Q.card = 2 → Set.Pairwise (↑P : Set ℕ) Nat.Coprime →\n    Set.Pairwise (↑Q : Set ℕ) Nat.Coprime →\n    (1 : ℚ) ≠ (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) :=\n  @_root_.OMA.Erdos307_two_denominators_each_side\n\n-- Check the original parent type without using its unproved declaration as a proof.\nexample : (type_of% @_root_.Erdos307.erdos_307.variants.coprime_one_notMem) =\n    (∃ P Q : Finset ℕ, 0 ∉ P ∩ Q ∧ 1 ∉ P ∪ Q ∧\n      1 < P.card ∧ 1 < Q.card ∧ Set.Pairwise (↑P : Set ℕ) Nat.Coprime ∧\n      Set.Pairwise (↑Q : Set ℕ) Nat.Coprime ∧\n      (1 : ℚ) = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) := rfl\n#print axioms OMA.reciprocal_pair_le_five_sixths\n#print axioms OMA.reciprocal_sum_le_five_sixths_of_card_eq_two\n#print axioms OMA.two_denominator_product_bound\n#print axioms OMA.Erdos307_two_denominators_each_side\n",
+  "axioms": {
+    "OMA.reciprocal_pair_le_five_sixths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "OMA.reciprocal_sum_le_five_sixths_of_card_eq_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "OMA.two_denominator_product_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "OMA.Erdos307_two_denominators_each_side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ]
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "source_log": "lean-20261201-191755.log",
+  "exact_audit": "ExactAudit-20261201-191755.lean",
+  "exact_audit_sha256": "d26c7f76d905f4dd900de0c188e0fa629d1d09b285a83ce25336e5e21212aeb0",
+  "checked_at": "2026-12-01T11:21:56.626648+00:00",
+  "original_parent_proved_by_this_attempt": false,
+  "scope": "independent exact two-denominators-per-side exclusion and quantitative bound"
+}

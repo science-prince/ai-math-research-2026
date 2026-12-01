@@ -1,0 +1,84 @@
+{
+  "attempt": "0021",
+  "administrator": 5,
+  "title": "Erdős 307 — two denominators on each side are impossible",
+  "work_directory": "E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin5-20261201-0021",
+  "status": "local_exact_accepted_personal_pr_open_waiting_administrator",
+  "exact_target": "OMA.Erdos307_two_denominators_each_side",
+  "statement": "∀ P Q : Finset ℕ, 0 ∉ P ∩ Q → 1 ∉ P ∪ Q → P.card = 2 → Q.card = 2 → Set.Pairwise (↑P : Set ℕ) Nat.Coprime → Set.Pairwise (↑Q : Set ℕ) Nat.Coprime → (1 : ℚ) ≠ (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)",
+  "registration_scope": "Local progress.json and shared coordination boards; not an upstream registered step",
+  "parent_root": "Erdos307.erdos_307.variants.coprime_one_notMem",
+  "parent_proved": false,
+  "proof": "Proof.lean",
+  "proof_sha256": "939a8f178a846bf7d8739607f6abd99d2e740938e8544d83af8940cc99cfbd3a",
+  "lean": {
+    "version": "4.33.1",
+    "accepted": true,
+    "exit_code": 0,
+    "receipt": "verification/local-exact-verdict.json",
+    "log": "verification/lean-20261201-192400.log",
+    "original_import": "FormalConjectures.ErdosProblems.«307»",
+    "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "exact_root_guard_passed": true,
+    "parent_type_guard_passed": true,
+    "transitive_axioms": {
+      "OMA.reciprocal_pair_le_five_sixths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.reciprocal_sum_le_five_sixths_of_card_eq_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.two_denominator_product_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.Erdos307_two_denominators_each_side": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "runner_receipt": "verification/runner-20261201-192400.log.run.json"
+  },
+  "research_pr": {
+    "url": "https://github.com/science-prince/ai-math-research-2026/pull/42",
+    "author": "science-prince",
+    "state": "OPEN",
+    "base": "main",
+    "branch": "erdos-307-two-denominators-each-side-20261201",
+    "repository_directory": "Erdős 307 — two denominators on each side are impossible",
+    "ci_success_claimed": false
+  },
+  "upstream": {
+    "checked_at": "2026-12-01T11:37:54.689682+00:00",
+    "submitted": false,
+    "pr": null,
+    "official_acceptance": false,
+    "status": "not_submitted_unregistered_auxiliary_target",
+    "scope": "Only the locally pre-recorded two-denominators-per-side exclusion; not the existential parent",
+    "target": "OMA.Erdos307_two_denominators_each_side",
+    "blocking_facts": [
+      "No merged upstream statement or reduction step corresponding to this auxiliary theorem was confirmed.",
+      "The parent agent brief reports an earlier solution (PR 6717); this proof does not establish or shorten that parent.",
+      "Current upstream proof contents requests via REST, raw and GraphQL failed; latest REST returned HTTP 429 haproxy queue timeout."
+    ],
+    "protocol_reference": "join.txt lines 158-163, 227-240, 267-275",
+    "comparison_complete": false,
+    "cached_upstream_head": "95b97e6406d56770d21de280f4adb5085a369caa",
+    "cached_upstream_date": "2026-11-29T08:55:26Z",
+    "cache_is_not_current_main_evidence": true,
+    "reason_not_to_file_parent_proof": "Replacing the existential target with this exclusion would change the target."
+  },
+  "officially_accepted": false,
+  "dual_repository_delivery": false,
+  "completed_count_assigned_by_administrator": true,
+  "no_subagents": true,
+  "active_lean_jobs_this_attempt": 0,
+  "next_action": "Wait for administrator; no new problem or duplicate compilation.",
+  "updated_at": "2026-12-01T11:37:54.690681+00:00"
+}
