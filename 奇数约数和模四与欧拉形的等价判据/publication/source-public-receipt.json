@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-01T22:18:25.893453+08:00",
+  "repository": "science-prince/ai-math-research-2026",
+  "pr": "https://github.com/science-prince/ai-math-research-2026/pull/55",
+  "pr_number": 55,
+  "pr_author": "science-prince",
+  "pr_author_id": 94740898,
+  "base": "main",
+  "state": "open",
+  "merged": false,
+  "head": "e6ae8f4951edc08f3f477bedfb75b4f66498f8b6",
+  "head_url": "https://github.com/science-prince/ai-math-research-2026/commit/e6ae8f4951edc08f3f477bedfb75b4f66498f8b6",
+  "directory": "奇数约数和模四与欧拉形的等价判据",
+  "file_count": 61,
+  "all_git_blobs_match": true,
+  "only_own_directory_changed": true,
+  "proof_sha256": "6417ab61726c3f302b0f96c99ce0fdd3bd1272f3550f2042278bdb261c98a712",
+  "byte_readbacks": [
+    {
+      "path": "奇数约数和模四与欧拉形的等价判据/Proof.lean",
+      "sha256": "6417ab61726c3f302b0f96c99ce0fdd3bd1272f3550f2042278bdb261c98a712",
+      "bytes": 6948,
+      "identical": true
+    },
+    {
+      "path": "奇数约数和模四与欧拉形的等价判据/ExactAudit.lean",
+      "sha256": "3a1fab4c29b7b88710c6a1ca6580c7e45d2f0bce8e9622df3410c2fe5f8110f1",
+      "bytes": 2000,
+      "identical": true
+    },
+    {
+      "path": "奇数约数和模四与欧拉形的等价判据/verification/ExactCombined.lean",
+      "sha256": "b0c78faee8e6d9d0d6bac15b540436737d62905e4cf6504736bb8bc3eb0aaccd",
+      "bytes": 8936,
+      "identical": true
+    },
+    {
+      "path": "奇数约数和模四与欧拉形的等价判据/verification/module-exact.log",
+      "sha256": "0d9b3740ca113eec0fb09ff69f2a1c951380ab922da6f1bfadd4dadae1fa64e5",
+      "bytes": 493,
+      "identical": true
+    },
+    {
+      "path": "奇数约数和模四与欧拉形的等价判据/verification/local-exact-verdict.json",
+      "sha256": "af01e3b87586964fcdf1e3078c76e304da08231408a24c4da67df768ce6c5e0b",
+      "bytes": 2447,
+      "identical": true
+    },
+    {
+      "path": "奇数约数和模四与欧拉形的等价判据/SHA256SUMS",
+      "sha256": "53c27f916461f30038a07f9d3c1163a2fbd8116edd0c5a35e74a56e639e2565f",
+      "bytes": 5713,
+      "identical": true
+    }
+  ],
+  "workflow_runs": [],
+  "official_status": "not_required_per_user",
+  "original_conjecture_solved": false
+}
