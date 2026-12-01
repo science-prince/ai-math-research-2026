@@ -1,0 +1,21 @@
+{
+  "comparison": "same ordered squarefree-semiprime H2; all helper proof code included",
+  "metric": "Unicode characters excluding comments, whitespace, and imports",
+  "baseline_author": "OrangeHeadz",
+  "baseline_pr": 2643,
+  "observed_main_commit": "65bff871c5343f19ba9a4d3b7e5c90c07e620841",
+  "baseline_retrieval": "successful GitHub contents API ref=main capture; later immutable-ref readback failed HTTP 429/502, so exact equality to the contemporaneous main SHA is not asserted",
+  "baseline_effective_characters": 5052,
+  "candidate_effective_characters": 4659,
+  "candidate_includes": "all Proof helpers through ordered_product, including both directions of the iff, plus exact H2 adapter",
+  "excluded": "requiredCondition application; audit guards; documentation; no PNT or asymptotic counting code is counted in either side",
+  "stronger_main_framework": "Main also proves prime-or-squarefree-semiprime rigidity; no stronger-result comparison percentage is claimed.",
+  "mathematical_novelty": false,
+  "source_sha256": {
+    "Proof.lean": "61b199b92b19dd9437a400f1c1aa5cbd12e71d2b23b57be2fcded53b49ed726e",
+    "ExactH2.lean": "86bd8874e8fef497e79e361594b03f25cd70dbe51e17db47d508a825879c73cb",
+    "source/main-Erdos888.erdos_888.variants.semiprimes.R1.H2.lean": "380e7ae76d24783dfdfbf7b7170e010dc46716f34612027b6d4cf08224e9d1a1"
+  },
+  "saved_characters": 393,
+  "reduction_percent": 7.78
+}

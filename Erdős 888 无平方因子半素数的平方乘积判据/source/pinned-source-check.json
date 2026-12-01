@@ -1,0 +1,14 @@
+{
+  "status": "immutable_H2_readback_unavailable",
+  "observed_main_sha": "65bff871c5343f19ba9a4d3b7e5c90c07e620841",
+  "baseline_retrieval": "GitHub contents API ref=main successfully captured",
+  "baseline_sha256": "380e7ae76d24783dfdfbf7b7170e010dc46716f34612027b6d4cf08224e9d1a1",
+  "subsequent_failures": [
+    "contents API at immutable ref: HTTP 429",
+    "raw URL at immutable ref: HTTP 429",
+    "git tree API: HTTP 502"
+  ],
+  "exact_blob_binding_to_observed_sha": false,
+  "comparison_scope": "retained same-H2 proof, independently compiled with original import and root target",
+  "recorded_at": "2026-12-01T20:22:56.0061043+08:00"
+}

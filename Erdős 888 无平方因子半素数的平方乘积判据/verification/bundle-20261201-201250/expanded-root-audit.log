@@ -1,0 +1,6 @@
+'Erdos888.SquarefreeSemiprimes.square_product_iff_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-013\Audit.lean:21:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'Erdos888.SquarefreeSemiprimes.ordered_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos888.SquarefreeSemiprimes.requiredCondition' depends on axioms: [propext, Classical.choice, Quot.sound]

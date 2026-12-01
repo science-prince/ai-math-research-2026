@@ -1,0 +1,45 @@
+original-reduction 0
+proof 0
+expanded-root-audit 0
+exact-original-H2 0
+baseline-exact-H2 0
+{
+  "verdict": "accepted",
+  "scope": "local exact original imports, expanded root statements, baseline and transitive axioms; not an official verdict",
+  "checked_at": "2026-12-01T12:22:50.294659+00:00",
+  "exit_code": 0,
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "input_sha256": {
+    "Proof.lean": "61b199b92b19dd9437a400f1c1aa5cbd12e71d2b23b57be2fcded53b49ed726e",
+    "Audit.lean": "0b75db93e946103eb12bc9fe37c6d73f09161246cba9b695231939c454c3a32d",
+    "ExactH2.lean": "86bd8874e8fef497e79e361594b03f25cd70dbe51e17db47d508a825879c73cb",
+    "source/OriginalReduction.lean": "4a0ad7b63c41f66a4302016d5f7dc1e6b21d23d89aa7f974c1932d5ea15c95a0",
+    "source/main-Erdos888.erdos_888.variants.semiprimes.R1.H2.lean": "380e7ae76d24783dfdfbf7b7170e010dc46716f34612027b6d4cf08224e9d1a1"
+  },
+  "proof_sha256": "61b199b92b19dd9437a400f1c1aa5cbd12e71d2b23b57be2fcded53b49ed726e",
+  "axioms": {
+    "Erdos888.SquarefreeSemiprimes.square_product_iff_pairing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos888.SquarefreeSemiprimes.ordered_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos888.SquarefreeSemiprimes.requiredCondition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.solution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "baseline": "accepted exact original H2; only allowed axioms",
+  "run_dir": "E:\\\u6211\u7684\u6587\u4ef6\uff08Vibe Coding\uff09\\AI4MATH\\\u5c0f\u9898\u72c2\u7ec3\\admin4-20261201-013\\verification\\bundle-20261201-201250"
+}
