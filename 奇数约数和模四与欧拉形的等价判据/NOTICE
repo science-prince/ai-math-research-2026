@@ -1,0 +1,15 @@
+Original implementation: WZMStudio, 2026, Apache-2.0.
+
+The statements in source/PerfectNumbers.lean and their formalization framework originate
+from The Formal Conjectures Authors, Apache-2.0. Mathlib is Apache-2.0; the proof uses its
+arithmetic-function multiplicativity, geometric sums, and prime-power induction APIs.
+
+Euler's theorem is classical. The existing formal proof linked by Formal Conjectures is
+credited to AlphaProof; the link/tag PR is by GitHub user mzhorvath1. That proof is retained
+only for attribution and comparison, not represented as this task's contribution.
+
+Archived Left to Solve comparison sources retain their credits: GaloGordon (R1),
+marcusbuffett (R2), and swaymun (R2.H1). None is used as a proof dependency.
+
+Related PR 164002 by tarnhold already contains the arbitrary-odd-n forward decomposition
+as a private lemma. Its patch is retained as prior-art evidence, not as our contribution.
