@@ -1,0 +1,20 @@
+New Lean proof and audit: Copyright 2026 WZMStudio. Apache-2.0.
+
+Original theorem declarations and source/Original23.lean:
+Copyright 2026 The Formal Conjectures Authors. Apache-2.0.
+Repository: https://github.com/google-deepmind/formal-conjectures
+Pinned commit: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+Comparison-only source/upstream-balanced-proof.lean and GitHub snapshots:
+Open Math Agents, Apache-2.0 for Lean/code. Original authors retain credit.
+The balanced five-cycle construction is attributed to @steveDOTdigital
+in the upstream n5_tight source. Related PRs retain their GitHub authors:
+#138702 jandriola; #102391 MMexicann.
+These proof bodies were read only after the independent argument was written;
+they are not imported or incorporated into Proof.lean.
+
+Problem reference: https://lefttosolve.com/p/Erdos23.erdos_23
+Original graph-theory question: https://www.erdosproblems.com/23
+Related paper cited by the original source:
+Balogh, Clemen, Lidicky, Max Cuts in Triangle-free Graphs,
+https://arxiv.org/abs/2103.14179
