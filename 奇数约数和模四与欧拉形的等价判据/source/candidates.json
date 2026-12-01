@@ -1,0 +1,15 @@
+{
+  "count": 2,
+  "fixed_problem": "PerfectNumbers.EulerSigma.sigma_mod_four_iff",
+  "candidates": [
+    {
+      "parent": "PerfectNumbers.odd_perfect_number_conjecture",
+      "decision": "selected complete odd-divisor-sum/Euler-shape equivalence",
+      "source_status": "find a proof; Euler perfect-number corollary already formally known"
+    },
+    {
+      "parent": "BrocardProblem / Erdos398",
+      "decision": "read canonical problem pointer only; not selected; no proof attempted"
+    }
+  ]
+}

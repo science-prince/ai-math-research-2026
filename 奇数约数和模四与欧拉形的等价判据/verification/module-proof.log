@@ -1,0 +1,7 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-019\sigma-euler-form\Proof.lean:37:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'PerfectNumbers.EulerSigma.sigma_mod_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectNumbers.EulerSigma.sigma_odd_iff_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectNumbers.EulerSigma.sigma_square_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectNumbers.EulerSigma.original_euler_form' depends on axioms: [propext, Classical.choice, Quot.sound]

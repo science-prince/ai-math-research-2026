@@ -1,0 +1,32 @@
+ZMod.natCast_eq_natCast_iff (a b c : ℕ) : ↑a = ↑b ↔ a ≡ b [MOD c]
+ZMod.natCast_zmod_val {n : ℕ} [NeZero n] (a : ZMod n) : ↑a.val = a
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-019\sigma-euler-form\Probe.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Nat.odd_iff {n : ℕ} : Odd n ↔ n % 2 = 1
+Nat.even_iff {n : ℕ} : Even n ↔ n % 2 = 0
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-019\sigma-euler-form\Probe.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Nat.Odd.of_dvd_nat`
+Odd.of_dvd_nat {m n : ℕ} (hn : Odd n) (hm : m ∣ n) : Odd m
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-019\sigma-euler-form\Probe.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Odd.of_dvd`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-019\sigma-euler-form\Probe.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Odd.of_pow`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-019\sigma-euler-form\Probe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Nat.odd_pow`
+Nat.Prime.dvd_of_dvd_pow {p m n : ℕ} (pp : Nat.Prime p) (h : p ∣ m ^ n) : p ∣ m
+Nat.Coprime.pow {k l : ℕ} (m n : ℕ) (H1 : k.Coprime l) : (k ^ m).Coprime (l ^ n)
+Nat.Coprime.pow_left {m k : ℕ} (n : ℕ) (H1 : m.Coprime k) : (m ^ n).Coprime k
+Nat.Coprime.pow_right {k m : ℕ} (n : ℕ) (H1 : k.Coprime m) : k.Coprime (m ^ n)
+Nat.ModEq (n a b : ℕ) : Prop
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-019\sigma-euler-form\Probe.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Nat.ModEq.eq`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-019\sigma-euler-form\Probe.lean:17:7: error(lean.unknownIdentifier): Unknown constant `Nat.isSquare_iff`
+IsSquare.{u_2} {α : Type u_2} [Mul α] (a : α) : Prop
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-019\sigma-euler-form\Probe.lean:18:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Nat.Prime.coprime_iff_not_dvd {p n : ℕ} (pp : Nat.Prime p) : p.Coprime n ↔ ¬p ∣ n
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-019\sigma-euler-form\Probe.lean:19:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Nat.prime_dvd_prime_iff_eq {p q : ℕ} (pp : Nat.Prime p) (qp : Nat.Prime q) : p ∣ q ↔ p = q
+Nat.perfect_iff_sum_divisors_eq_two_mul {n : ℕ} (h : 0 < n) : n.Perfect ↔ ∑ i ∈ n.divisors, i = 2 * n
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-019\sigma-euler-form\Probe.lean:21:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
