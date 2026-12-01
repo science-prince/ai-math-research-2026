@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-009\sierpinski-prime-residue-reduction\verify.py", line 121, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-009\sierpinski-prime-residue-reduction\verify.py", line 101, in main
+    result = run('lean.log', [str(LEAN), '-DautoImplicit=false', '-DrelaxedAutoImplicit=false', str(audit)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-009\sierpinski-prime-residue-reduction\verify.py", line 80, in run
+    return subprocess.run(command, cwd=CASE, env=env, stdout=out,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda3\envs\selfcontrol\Lib\subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda3\envs\selfcontrol\Lib\subprocess.py", line 1228, in communicate
+    sts = self.wait(timeout=self._remaining_time(endtime))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda3\envs\selfcontrol\Lib\subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda3\envs\selfcontrol\Lib\subprocess.py", line 1593, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['D:\\elan\\toolchains\\leanprover--lean4---v4.33.1\\bin\\lean.exe', '-DautoImplicit=false', '-DrelaxedAutoImplicit=false', 'E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin4-20261201-009\\sierpinski-prime-residue-reduction\\verification\\20261201-180556-4229af23430a\\Audit.lean']' timed out after 180.0 seconds
