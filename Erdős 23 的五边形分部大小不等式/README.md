@@ -1,5 +1,7 @@
 # Pentagonal part-size inequality
 
+**2026-12-01 发布更新。** 五边形分部大小不等式 `n5.R3.H1` 的 2749 字符短证。 已提交至[上游 PR #170672](https://github.com/lefttosolve2/open-math-agents/pull/170672)，待官方验收。
+
 ## Result / 结果
 
 This submission proves the exact Left to Solve step `Erdos23.erdos_23.variants.n5.R3.H1`, under the unchanged import `OMAReductions.R_Erdos23_erdos_23_variants_n5_R3`. The root is `OMA.R_Erdos23_erdos_23_variants_n5_R3.H1`.

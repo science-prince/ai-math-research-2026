@@ -1,5 +1,7 @@
 # Erdős 366：任意 fullness 阈值的乘积等价式
 
+**2026-12-01 发布更新。** `Erdos366.erdos_366.R1.H1.R1.H2` 的独立证明，公开仓库保留可复用通式和本机审计。 已提交至[上游 PR #170672](https://github.com/lefttosolve2/open-math-agents/pull/170672)，待官方验收。
+
 本项是已知素因子指数论证的独立 Lean 形式化与推广，不是 Erdős 366 原存在性猜想的新解。
 唯一源题是 [Erdos366.erdos_366](https://lefttosolve.com/p/Erdos366.erdos_366)，
 唯一平台步骤是 [Erdos366.erdos_366.R1.H1.R1.H2](https://lefttosolve.com/p/Erdos366.erdos_366.R1.H1.R1.H2)。
@@ -97,9 +99,9 @@ bash scripts/verify.sh
 ## 发布范围
 
 仅向 `science-prince/ai-math-research-2026` 的 `Erdős 366 的强力数乘积等价/` 发布。
-未创建或重试官方 PR，`official_status=not_required_per_user`。
+首次归档时的发布回执记录为 `official_status=not_required_per_user`。
 作者身份为 WZMStudio，GitHub `science-prince`，id `94740898`。
-个人投稿：[PR #29](https://github.com/science-prince/ai-math-research-2026/pull/29)，状态 OPEN，尚未合并。
+个人投稿：[PR #29](https://github.com/science-prince/ai-math-research-2026/pull/29)，已合并。
 源码提交：`a326e48c50707201fa74f539c24308e5c7b81421`。远端 `Proof.lean` 逐字节匹配本机 accepted 版本。
 SHA256：`47e0f817fe90c860dce411a0af89e791bc548ac685d1afd9b32bb6b7e4a0eaac`。真实回执在 `publication/`；个人 CI 查询为零条运行，未设置此题独立 workflow。
 

@@ -1,5 +1,7 @@
 # Brocard 有限前段的短证明
 
+**2026-12-01 发布更新。** `Brocard.brocard_conjecture.R2.H1` 的有限前段短证。 已提交至[上游 PR #165921](https://github.com/lefttosolve2/open-math-agents/pull/165921)，待官方验收。
+
 这是已证明步骤 `Brocard.brocard_conjecture.R2.H1` 的短证改进，
 覆盖零起始素数指标 `1 ≤ n < 40` 的全部 39 个区间。**不解决无限尾部
 或完整 Brocard 猜想，不声称新的数学发现。**
