@@ -21,8 +21,10 @@
 传递公理只含 `propext`、`Classical.choice`、`Quot.sound`。
 [`verification/bundle-inputs.json`](verification/bundle-inputs.json) 固定每份源码的 SHA-256。
 历史本地核验使用合并文件。公开 CI 分别核验原始模块，再通过 `CoreResults.lean` 汇总审计。
-验证器使用与本地相同的 `lean -o` 调用；先前两次 Linux CI 的 Lake 构建附带 C 与编辑器元数据生成，
-在解释器处报告内存阈值失败。该日志不能当作公开核验成功，也不改变已有本地回执。
+验证器使用 `lean -o` 调用。此前 Linux CI 的 Lake 构建及仅生成 olean 的调用
+均在 7000 MB 阈值下报告内存异常；没有证据表明生成 C 是根因。
+当前公开研究 CI 将阈值改为 12000 MB，并记录峰值内存；完整公开核验仍待通过。
+本地历史回执使用 7000 MB。这不是站方 7 GB 限制下的解题核验。
 
 | 结果 | 关键声明 | 范围 |
 |---|---|---|
@@ -59,7 +61,8 @@
 在本发布目录复制后重新执行独立验证器已经通过，回执为
 [`verification/local-finite-check.json`](verification/local-finite-check.json)。
 
-Lean 代表证书已改成 36 个小模块。其局部样例已在本地通过，完整表等待公开 CI；
+Lean 代表证书已改成 36 个小模块。Base、Data、Bad00 三个样例已在本地通过；
+Good00 已补充有限类型导入，修补版及完整表等待公开 CI；
 表不计入此前本地通过的 30 个定理。公开审计清单另包含 9 个表入口或辅助定理。
 所有代表证书也不构成“同构分类完备性已形式化”的声明，分类覆盖仍由独立计算保证。
 

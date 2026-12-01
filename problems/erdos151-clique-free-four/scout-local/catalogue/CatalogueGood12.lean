@@ -5,6 +5,7 @@ statement is made in Lean. No external computation is trusted by any proof.
 Finite proofs use kernel reduction, never the native decision tactic.
 -/
 import CatalogueData
+import Mathlib.Data.Fintype.Basic
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

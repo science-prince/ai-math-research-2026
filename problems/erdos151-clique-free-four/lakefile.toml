@@ -18,51 +18,51 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 [[lean_lib]]
 name = "CoreResults"
-moreLeanArgs = ["-j1", "-M7000"]
+moreLeanArgs = ["-j1", "-M12000"]
 
 [[lean_lib]]
 name = "Progress"
-moreLeanArgs = ["-j1", "-M7000"]
+moreLeanArgs = ["-j1", "-M12000"]
 
 [[lean_lib]]
 name = "ForestCertificate"
 srcDir = "scout-combinatorics"
-moreLeanArgs = ["-j1", "-M7000"]
+moreLeanArgs = ["-j1", "-M12000"]
 
 [[lean_lib]]
 name = "ForestToTransversal"
-moreLeanArgs = ["-j1", "-M7000"]
+moreLeanArgs = ["-j1", "-M12000"]
 
 [[lean_lib]]
 name = "StrictHall"
 srcDir = "scout-combinatorics"
-moreLeanArgs = ["-j1", "-M7000"]
+moreLeanArgs = ["-j1", "-M12000"]
 
 [[lean_lib]]
 name = "StrictHallToTransversal"
-moreLeanArgs = ["-j1", "-M7000"]
+moreLeanArgs = ["-j1", "-M12000"]
 
 [[lean_lib]]
 name = "Witness"
 srcDir = "scout-obstruction"
-moreLeanArgs = ["-j1", "-M7000"]
+moreLeanArgs = ["-j1", "-M12000"]
 
 [[lean_lib]]
 name = "Paley17"
 srcDir = "scout-obstruction"
-moreLeanArgs = ["-j1", "-M7000"]
+moreLeanArgs = ["-j1", "-M12000"]
 
 [[lean_lib]]
 name = "IncidenceProgress"
-moreLeanArgs = ["-j1", "-M7000"]
+moreLeanArgs = ["-j1", "-M12000"]
 
 [[lean_lib]]
 name = "CatalogueParts"
 srcDir = "scout-local/catalogue"
 roots = ["CatalogueBase", "CatalogueData", "CatalogueGood00", "CatalogueGood01", "CatalogueGood02", "CatalogueGood03", "CatalogueGood04", "CatalogueGood05", "CatalogueGood06", "CatalogueGood07", "CatalogueGood08", "CatalogueGood09", "CatalogueGood10", "CatalogueGood11", "CatalogueGood12", "CatalogueGood13", "CatalogueGood14", "CatalogueGood15", "CatalogueGood16", "CatalogueGood17", "CatalogueGood18", "CatalogueGood19", "CatalogueGood20", "CatalogueGood21", "CatalogueGood22", "CatalogueGood23", "CatalogueGood24", "CatalogueGood25", "CatalogueBad00", "CatalogueBad01", "CatalogueBad02", "CatalogueBad03", "CatalogueBad04", "CatalogueBad05", "CatalogueBad06"]
-moreLeanArgs = ["-j1", "-M7000"]
+moreLeanArgs = ["-j1", "-M12000"]
 
 [[lean_lib]]
 name = "CatalogueCertificate"
 srcDir = "scout-local"
-moreLeanArgs = ["-j1", "-M7000"]
+moreLeanArgs = ["-j1", "-M12000"]

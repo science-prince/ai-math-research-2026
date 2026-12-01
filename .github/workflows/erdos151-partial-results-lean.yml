@@ -43,7 +43,9 @@ jobs:
           use-mathlib-cache: 'true'
       - name: Audit all declared theorem dependencies
         working-directory: problems/erdos151-clique-free-four
-        run: bash scripts/verify.sh
+        run: |
+          free -m
+          /usr/bin/time -v bash scripts/verify.sh
       - name: Independently check the Paley graph
         working-directory: problems/erdos151-clique-free-four
         run: python3 scout-obstruction/verify_paley17.py
