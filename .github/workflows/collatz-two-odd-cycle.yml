@@ -1,0 +1,54 @@
+name: Collatz two odd node cycle classification
+
+on:
+  pull_request:
+    paths:
+      - 'Collatz 两奇数节点周期的完整分类/**'
+      - '.github/workflows/collatz-two-odd-cycle.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Collatz 两奇数节点周期的完整分类/**'
+      - '.github/workflows/collatz-two-odd-cycle.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check published proof hash
+        working-directory: 'Collatz 两奇数节点周期的完整分类'
+        run: sha256sum --check proof.sha256
+      - name: Build pinned original import
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: 'Collatz 两奇数节点周期的完整分类'
+          auto-config: 'false'
+          build: 'true'
+          build-args: '.lake/packages/formal_conjectures/FormalConjectures/Wikipedia/CollatzConjecture.lean'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Verify expanded root target and axioms
+        working-directory: 'Collatz 两奇数节点周期的完整分类'
+        run: bash verify.sh
+      - name: Preserve kernel evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collatz-two-odd-cycle-evidence
+          path: |
+            Collatz 两奇数节点周期的完整分类/Proof.lean
+            Collatz 两奇数节点周期的完整分类/proof.sha256
+            Collatz 两奇数节点周期的完整分类/verification/CI-Audit.lean
+            Collatz 两奇数节点周期的完整分类/verification/ci-audit.log
+            Collatz 两奇数节点周期的完整分类/verification/ci-verdict.json
+          if-no-files-found: warn

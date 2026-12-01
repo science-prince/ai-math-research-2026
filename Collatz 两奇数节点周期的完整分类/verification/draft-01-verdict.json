@@ -1,0 +1,18 @@
+{
+  "verdict": "accepted",
+  "exit_code": 0,
+  "target": "CollatzConjecture.TwoOddCycle.classification",
+  "scope": "independent subtheorem; original import; expanded root guard",
+  "parent_conjecture_proved": false,
+  "proof_sha256": "14bb267c38bf291d12b32645ba12db2067f0e30f45b478c4ff426519bc0a96d3",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_at": "2026-12-01T11:37:24.401244+00:00",
+  "guarded_source_sha256": "34f8e6f714f6b09b4b9d53b43f60da58a9a5b6e172e824b82373b6fb2a364027",
+  "log": "draft-01.log"
+}
