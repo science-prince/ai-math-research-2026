@@ -1,0 +1,18 @@
+{
+  "worker": "admin4-20261201-016",
+  "fixed_at": "2026-12-01T20:49:23+08:00",
+  "source_pool": "find a proof",
+  "parent": "ErdosMoser.erdos_moser_conjecture",
+  "exact_reserved_goal": "ErdosMoser.OddExponent.coefficient_divisor",
+  "completed_same_family_strengthening": "ErdosMoser.OddExponent.coefficient_classification_iff",
+  "screened_directions": [
+    "ErdosMoser odd-exponent branch",
+    "Erdos1 sum-distinct lower-bound metadata",
+    "Sidon-family finite bounds metadata"
+  ],
+  "only_parent_source_examined_before_reservation": "FormalConjectures.Wikipedia.ErdosMoser",
+  "switches_after_reservation": 0,
+  "subagents": 0,
+  "remote_lease": false,
+  "public_board_reservation": true
+}

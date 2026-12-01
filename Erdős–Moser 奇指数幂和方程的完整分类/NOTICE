@@ -1,0 +1,18 @@
+Copyright 2026 WZMStudio / science-prince for the independently written Proof.lean,
+ExactAudit.lean, verification assembly, and explanation, licensed under Apache-2.0.
+
+Formal Conjectures source: Copyright 2026 The Formal Conjectures Authors,
+Apache-2.0. FormalConjectures/Wikipedia/ErdosMoser.lean at commit
+9097e2f90e66d2f6244209cb1c07f7120d17ec53 is preserved in source/ErdosMoser.lean.
+The original file cites B. C. Kellner, On stronger conjectures that imply the
+Erdős–Moser conjecture (arXiv:1003.1646); this project makes no new priority claim.
+
+The exact platform reduction is credited to @jagong-cmu.
+source/main-H1.lean is the merged proof credited to @ivillar (PR #6578).
+source/pr-139543-H1.lean is credited to @Qwer2077 and itself credits @ivillar.
+These are reference/comparison sources, not claimed as this project's contributions.
+The combined audit wraps them in separate namespaces solely to check all proof
+terms in one Lean process; it does not alter their proof bodies.
+
+The original open parent declaration is retained for type checking, never used
+as a proof dependency. Accepted transitive axiom reports are in verification/.
