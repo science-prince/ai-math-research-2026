@@ -1,0 +1,21 @@
+{
+  "verdict": "rejected",
+  "exit_code": 1,
+  "proof_sha256": "7f7f828bdafb3faddfb3952351efd004ee3ca031a9293d6f996314dd9fd7f2ab",
+  "exact_target": "LehmerTotient.ThreePrimeFactors.not_totient_dvd",
+  "root_guard": "example : ∀ (p q r : ℕ), Nat.Prime p → Nat.Prime q → Nat.Prime r →\n    ¬ Nat.totient (p * q * r) ∣ p * q * r - 1 :=\n  @_root_.LehmerTotient.ThreePrimeFactors.not_totient_dvd\n#print axioms LehmerTotient.ThreePrimeFactors.not_totient_dvd\n",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "original_import": "FormalConjectures.Wikipedia.LehmerTotient",
+  "original_module_sha256": "f2aabb1a1aab0575b450411141cd88e853c2f57acaea49420fa9c4627b9b7f23",
+  "source_log": "lean-20261201-183152.log",
+  "checked_at": "2026-12-01T10:40:44.616694+00:00",
+  "original_conjecture_solved": false,
+  "scope": "independent complete subtheorem; original import and expanded root guard"
+}
