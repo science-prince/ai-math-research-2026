@@ -1,0 +1,54 @@
+name: Lehmer totient - three-prime obstruction
+
+on:
+  pull_request:
+    paths:
+      - 'problems/lehmer-totient-three-prime-obstruction/**'
+      - '.github/workflows/lehmer-totient-three-prime-obstruction.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'problems/lehmer-totient-three-prime-obstruction/**'
+      - '.github/workflows/lehmer-totient-three-prime-obstruction.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check the published proof hash
+        working-directory: problems/lehmer-totient-three-prime-obstruction
+        run: sha256sum --check proof.sha256
+      - name: Build the pinned original import
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: problems/lehmer-totient-three-prime-obstruction
+          auto-config: 'false'
+          build: 'true'
+          build-args: '.lake/packages/formal_conjectures/FormalConjectures/Wikipedia/LehmerTotient.lean'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Verify the expanded root target and axioms
+        working-directory: problems/lehmer-totient-three-prime-obstruction
+        run: bash scripts/verify.sh
+      - name: Preserve kernel evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lehmer-totient-three-prime-evidence
+          path: |
+            problems/lehmer-totient-three-prime-obstruction/Proof.lean
+            problems/lehmer-totient-three-prime-obstruction/proof.sha256
+            problems/lehmer-totient-three-prime-obstruction/verification/CI-Audit.lean
+            problems/lehmer-totient-three-prime-obstruction/verification/ci-audit.log
+            problems/lehmer-totient-three-prime-obstruction/verification/ci-verdict.json
+          if-no-files-found: warn
