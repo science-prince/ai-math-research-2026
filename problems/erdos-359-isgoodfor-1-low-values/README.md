@@ -2,27 +2,16 @@
 
 ## English
 
-This directory records an exact Lean 4.33.1 re-verification of `Erdos359.erdos_359.variants.isGoodFor_1_low_values`. The proof preserves the original import `FormalConjectures.ErdosProblems.«359»` and proves the exact root target `type_of% @Erdos359.erdos_359.variants.isGoodFor_1_low_values`.
+This is an exact Lean 4.33.1 re-verification of Erdos359.erdos_359.variants.isGoodFor_1_low_values. Proof.lean preserves the original import FormalConjectures.ErdosProblems.«359» and the exact theorem target. verification/guarded.lean checks the exact root type type_of% @_root_.Erdos359.erdos_359.variants.isGoodFor_1_low_values and runs #print axioms OMA.solution. The public mutex runner returned exit code 0; Lean reported only propext, Classical.choice, and Quot.sound. The proof contains no sorry, native_decide, or custom axiom. Its SHA256 is a14f8efc1a527f0679fb952fb1c47f058478e4733da63a1bfe7d9797cab51e28.
 
-The proof establishes the first eight terms `1, 2, 4, 5, 8, 10, 14, 15` by finite computation of the prefix certificate and a prefix uniqueness argument. The guarded check compiled with exit code 0 and reported only `propext`, `Classical.choice`, and `Quot.sound` in the axiom audit. No `sorry`, `native_decide`, or extra axiom occurs in `Proof.lean`.
+The project proof-length tool counts this candidate at 1257 characters and the locally cached prior proof at 1233, so this candidate is 24 characters longer and is not a strict improvement. Main (1126) and open PR #163432 (1044) figures are reported in that PR description; their full source files were not independently fetched in this run. This is a reproducibility record only, not a new mathematical result or shorter proof. Credit remains with carl2sheriff and Riccardo Trezzi.
 
-This is a reproducibility submission. The counted proof length is 1257 characters, versus 1233 in the cached prior proof, 1126 in the recorded main proof, and 1044 in the recorded open shorter-proof PR. It therefore does not claim a strict improvement or a new mathematical result. Credit remains with the original formalization and prior proof authors.
-
-Reproduce with the pinned Lean 4.33.1 environment and the public mutex runner:
-
-```powershell
-$env:LEAN_PATH = '<pinned FormalConjectures build and package Lean paths>'
-D:/Anaconda3/envs/selfcontrol/python.exe -B -X utf8 E:/.../小题狂练/_manager/lean_runner.py --lean --cwd . --log verification/exact-final.log --timeout 400 --wait-timeout 5400 -- -j 1 verification/guarded.lean
-```
-
-The exact command record, output, axiom audit, and comparison are under `verification/`.
+The PR diff scope is recorded in verification/pr-diff-scope.json and contains only files under problems/erdos-359-isgoodfor-1-low-values/. Other problem directories in the clone are pre-existing remote-main files and are not part of this PR.
 
 ## 中文
 
-本目录记录 `Erdos359.erdos_359.variants.isGoodFor_1_low_values` 的 Lean 4.33.1 精确重核验。证明保留原始导入 `FormalConjectures.ErdosProblems.«359»`，并通过精确根目标 `type_of% @Erdos359.erdos_359.variants.isGoodFor_1_low_values`。
+本目录对 Erdos359.erdos_359.variants.isGoodFor_1_low_values 做 Lean 4.33.1 精确重核验。Proof.lean 保留原始导入 FormalConjectures.ErdosProblems.«359» 和精确定理目标。verification/guarded.lean 检查精确 root 类型 type_of% @_root_.Erdos359.erdos_359.variants.isGoodFor_1_low_values，并执行 #print axioms OMA.solution。公共 mutex runner exit code 为 0；Lean 仅报告 propext、Classical.choice、Quot.sound。证明不含 sorry、native_decide 或自定义公理。SHA256 为 a14f8efc1a527f0679fb952fb1c47f058478e4733da63a1bfe7d9797cab51e28。
 
-证明通过有限前缀证书和前缀唯一性论证得到前八项 `1, 2, 4, 5, 8, 10, 14, 15`。带 root guard 的核验 exit code 为 0；公理审计仅报告 `propext`、`Classical.choice`、`Quot.sound`。`Proof.lean` 不含 `sorry`、`native_decide` 或额外公理。
+项目 proof-length 工具计数本候选为 1257 字符，本地缓存的既有证明为 1233 字符，因此本稿多 24 字符，不构成严格改进。主线 1126 与开放 PR #163432 的 1044 是该 PR 描述中的报告数值；本轮未能独立获取其完整源码。本提交只记录可复现核验，不是新数学结果或短证；保留 carl2sheriff 和 Riccardo Trezzi 的原有署名。
 
-这是可复现性提交。计数证明长度为 1257 字符，缓存的既有证明为 1233，记录的主线证明为 1126，记录中的开放短证明 PR 为 1044。因此本提交不宣称严格缩短，也不宣称新的数学结果；保留原形式化及既有证明作者署名。
-
-完整命令、编译输出、公理审计和对比数据均在 `verification/` 中。
+verification/pr-diff-scope.json 记录 PR 变更范围，仅含 problems/erdos-359-isgoodfor-1-low-values/ 下的文件。克隆仓库其他题目目录是远端 main 的既有文件，不属于本 PR。
