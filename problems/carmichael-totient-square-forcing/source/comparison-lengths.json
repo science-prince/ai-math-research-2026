@@ -1,0 +1,17 @@
+{
+  "metric": "tools/prooflen.py: remove comments and whitespace",
+  "candidate_scope": "original import, namespace, private gcd helper, chosen uniform theorem, namespace end; excludes numeric corollary and audits",
+  "baseline_scope": "same original import, namespace, verbatim current-main support/forced_square helper closure, exact-target wrapper, namespace end; excludes audits",
+  "candidate_chars": 1583,
+  "baseline_chars": 2136,
+  "baseline_sha256": "1997f890377a61e275c68b8a142b5008f575359b2722fbf3d3fa2a94b34f3595",
+  "baseline_verified": true,
+  "claim": "standalone specialization is shorter; not a replacement for the stronger general upstream helper",
+  "reduction_chars": 553,
+  "reduction_percent": 25.88951310861423,
+  "baseline_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

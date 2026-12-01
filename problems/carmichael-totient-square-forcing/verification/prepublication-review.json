@@ -1,0 +1,17 @@
+{
+  "candidate": "CarmichaelTotient.Counterexample.prime_square_forcing",
+  "candidate_count": 1,
+  "selection": "find a proof: CarmichaelTotient.charmichaelTotient",
+  "mathematics": "classical necessary condition, shorter standalone specialization",
+  "scope": "independent subtheorem, not the original conjecture",
+  "proof_sha256": "f7585cbb9bd7b1e84dc897b2927f31c16c89782acee238bfe9c21ce9b145dc9c",
+  "local_verdict": "accepted",
+  "baseline_verdict": "accepted",
+  "publication_scope": "personal_only_per_user",
+  "upstream_required": false,
+  "official_status": "not_required_per_user",
+  "ci_status": "no workflow added; independent local Lean audit passed",
+  "source_inspected": "original pinned source, current main helpers, and three related open PRs",
+  "review": "self-review; no subagents were created",
+  "timestamp": "2026-12-01T09:55:34.292399+00:00"
+}

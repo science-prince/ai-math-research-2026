@@ -1,0 +1,22 @@
+{
+  "scope": "independent subtheorem, original import and explicit root guards; not the parent conjecture",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "proof_sha256": "f7585cbb9bd7b1e84dc897b2927f31c16c89782acee238bfe9c21ce9b145dc9c",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "module": "FormalConjectures.Wikipedia.CarmichaelTotient",
+  "axioms": {
+    "CarmichaelTotient.Counterexample.prime_square_forcing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarmichaelTotient.Counterexample.forced_divisor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checked_at": "2026-12-01T09:49:15.874229+00:00"
+}
