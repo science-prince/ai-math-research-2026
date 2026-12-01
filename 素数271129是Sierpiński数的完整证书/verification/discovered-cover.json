@@ -1,0 +1,161 @@
+{
+  "coefficient": 271129,
+  "common_period": 24,
+  "candidate_prime_bound": 1000,
+  "candidates": [
+    {
+      "divisor": 3,
+      "period": 2,
+      "residue": 1,
+      "covers": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ]
+    },
+    {
+      "divisor": 5,
+      "period": 4,
+      "residue": 0,
+      "covers": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20
+      ]
+    },
+    {
+      "divisor": 7,
+      "period": 3,
+      "residue": 2,
+      "covers": [
+        2,
+        5,
+        8,
+        11,
+        14,
+        17,
+        20,
+        23
+      ]
+    },
+    {
+      "divisor": 13,
+      "period": 12,
+      "residue": 6,
+      "covers": [
+        6,
+        18
+      ]
+    },
+    {
+      "divisor": 17,
+      "period": 8,
+      "residue": 6,
+      "covers": [
+        6,
+        14,
+        22
+      ]
+    },
+    {
+      "divisor": 241,
+      "period": 24,
+      "residue": 10,
+      "covers": [
+        10
+      ]
+    }
+  ],
+  "covering_rows": [
+    {
+      "divisor": 3,
+      "period": 2,
+      "residue": 1,
+      "covers": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ]
+    },
+    {
+      "divisor": 5,
+      "period": 4,
+      "residue": 0,
+      "covers": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20
+      ]
+    },
+    {
+      "divisor": 7,
+      "period": 3,
+      "residue": 2,
+      "covers": [
+        2,
+        5,
+        8,
+        11,
+        14,
+        17,
+        20,
+        23
+      ]
+    },
+    {
+      "divisor": 13,
+      "period": 12,
+      "residue": 6,
+      "covers": [
+        6,
+        18
+      ]
+    },
+    {
+      "divisor": 17,
+      "period": 8,
+      "residue": 6,
+      "covers": [
+        6,
+        14,
+        22
+      ]
+    },
+    {
+      "divisor": 241,
+      "period": 24,
+      "residue": 10,
+      "covers": [
+        10
+      ]
+    }
+  ],
+  "minimal_among_enumerated_rows": true,
+  "coefficient_prime": true,
+  "coefficient_congruence_modulus": 11184810,
+  "validation": "Independent exact-integer discovery only; Lean receipt is separate."
+}
