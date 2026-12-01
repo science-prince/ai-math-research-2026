@@ -396,5 +396,9 @@ the Lean draft covered only explicit rank certificates. The later `StrictHall.le
 now contains the full strict-Hall-to-rank construction, and
 `../StrictHallToTransversal.lean` gives its graph application. The actual central
 kernel verdict is recorded in `../verification/local-core-check.json` with source hashes.
-Deriving strict Hall expansion automatically from the nonregular subcubic
-incidence-component assumptions remains a separate written argument.
+The 2026-12-01 addition `../IncidenceProgress.lean` now formalizes the
+incidence-counting bridge under an explicit low-degree-element hypothesis
+for every nonempty intersection-closed subfamily, including general uniformity k.
+It does not prove equivalence with a `ConnectedComponent` formulation or
+handle the regular incidence components. See `../README.md` and the separate
+local incidence receipt for its exact scope.

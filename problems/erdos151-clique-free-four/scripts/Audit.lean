@@ -1,4 +1,5 @@
 import CoreResults
+import IncidenceProgress
 
 #print axioms Erdos151Topic14.H_attained
 #print axioms Erdos151Topic14.transversal_of_edge_coloring
@@ -23,3 +24,11 @@ import CoreResults
 #print axioms Erdos151Paley17.neighbor_iff
 #print axioms Erdos151Paley17.not_seven_degree_elimination
 #print axioms Erdos151Paley17.chromaticNumber_gt_five
+
+#print axioms Erdos151Incidence.sum_degree_eq_sum_card
+#print axioms Erdos151Incidence.degree_mono
+#print axioms Erdos151Incidence.closed_and_regular_of_nonexpanding
+#print axioms Erdos151Incidence.strict_hall_of_uniform_degree_bound
+#print axioms Erdos151Incidence.coloring_of_uniform_degree_bound
+#print axioms Erdos151Incidence.strict_hall_of_three_uniform_degree_le_three
+#print axioms Erdos151Incidence.coloring_of_three_uniform_degree_le_three

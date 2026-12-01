@@ -1,6 +1,6 @@
 name = "erdos151_research"
 version = "0.1.0"
-defaultTargets = ["CoreResults"]
+defaultTargets = ["CoreResults", "IncidenceProgress"]
 
 [leanOptions]
 autoImplicit = false
@@ -50,4 +50,8 @@ moreLeanArgs = ["-j1", "-M7000"]
 [[lean_lib]]
 name = "Paley17"
 srcDir = "scout-obstruction"
+moreLeanArgs = ["-j1", "-M7000"]
+
+[[lean_lib]]
+name = "IncidenceProgress"
 moreLeanArgs = ["-j1", "-M7000"]

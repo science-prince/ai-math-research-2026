@@ -30,19 +30,20 @@ jobs:
       - name: Check published core hashes
         working-directory: problems/erdos151-clique-free-four
         run: python3 scripts/check_artifacts.py
-      - name: Build the pinned Lean package
+      - name: Build the pinned Lean dependencies
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           lake-package-directory: problems/erdos151-clique-free-four
           auto-config: 'false'
           build: 'true'
+          build-args: 'FormalConjectures.ErdosProblems.151'
           test: 'false'
           lint: 'false'
           mk_all-check: 'false'
           use-mathlib-cache: 'true'
-      - name: Audit all 23 core theorem dependencies
+      - name: Audit all declared theorem dependencies
         working-directory: problems/erdos151-clique-free-four
-        run: bash scripts/verify.sh --audit-only
+        run: bash scripts/verify.sh
       - name: Independently check the Paley graph
         working-directory: problems/erdos151-clique-free-four
         run: python3 scout-obstruction/verify_paley17.py

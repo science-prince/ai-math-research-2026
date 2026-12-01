@@ -4,6 +4,7 @@
 
 **本项目没有证明或推翻完整猜想。** 这是部分定理及其可复现证据的研究工程。
 本仓库的研究 PR 不代表 Left to Solve 接受了原题的解答。
+当前已核对的上游目标及方法缺口见 [`UPSTREAM_STATUS.md`](UPSTREAM_STATUS.md)。
 
 目标为 `Erdos151.erdos_151.variants.cliqueFree_four`：对 n 顶点 K₄-free 图 G，证明
 
@@ -19,8 +20,9 @@
 [`AllResults.lean`](AllResults.lean) 原样保留了七份源码的正文。23 个命名定理已编译并审计，
 传递公理只含 `propext`、`Classical.choice`、`Quot.sound`。
 [`verification/bundle-inputs.json`](verification/bundle-inputs.json) 固定每份源码的 SHA-256。
-历史本地核验使用合并文件。公开 CI 通过 `CoreResults.lean` 分别构建七个原始模块后汇总审计，
-以控制峰值内存；单模块 `AllResults` 在首次 Linux CI 构建中超过内存阈值。
+历史本地核验使用合并文件。公开 CI 分别核验原始模块，再通过 `CoreResults.lean` 汇总审计。
+验证器使用与本地相同的 `lean -o` 调用；先前两次 Linux CI 的 Lake 构建附带 C 与编辑器元数据生成，
+在解释器处报告内存阈值失败。该日志不能当作公开核验成功，也不改变已有本地回执。
 
 | 结果 | 关键声明 | 范围 |
 |---|---|---|
@@ -33,6 +35,22 @@
 
 局部着色障碍并不是原题反例。Paley 图、适配着色和超图背景属于经典结果，
 本项目不主张数学新颖性。无缺陷比较引理改编自 dk8827 的公开 R1 reduction，详见 [`NOTICE`](NOTICE)。
+
+## 本轮新增：关联计数自动导出严格 Hall
+
+[`IncidenceProgress.lean`](IncidenceProgress.lean) 新增 7 个本地核验及审计通过的定理，
+与原核心合计 **30 个命名部分定理**。它补齐此前报告中仍停留在书面论证的一步：
+若每个子句恰含 k 个元素，每个元素出现至多 k 次，且每个非空、按相交关系闭合的子族
+都包含一个在全族中出现少于 k 次的元素，则任意非空子族都有严格 Hall 余量，并可作所需二着色。
+
+`strict_hall_of_three_uniform_degree_le_three` 与
+`coloring_of_three_uniform_degree_le_three` 给出 k=3 的全部显式假设。
+这里逐个闭合子族要求低度元素；仅要求整个超图非正则并不足够。
+没有形式化这个假设与 `ConnectedComponent` 表述的等价，也没有证明所有图的三角形族都满足该假设。
+
+新增证明的本地回执为 [`verification/local-incidence-check.json`](verification/local-incidence-check.json)。
+本地使用已核验 `AllResults` 缓存；公开源码只替换 imports，映射和两份 SHA-256 记录在
+[`verification/additional-theorems.json`](verification/additional-theorems.json)，由 CI 重新验证公开 imports。
 
 ## 复现
 
@@ -48,7 +66,8 @@ bash scripts/verify.sh
 python3 scout-obstruction/verify_paley17.py
 ```
 
-`verify.sh` 构建七个独立模块及汇总入口，重新输出全部 23 个定理的公理依赖，再逐一检查。
+`verify.sh` 构建七个核心模块及新增模块，重新输出声明清单中全部定理的公理依赖，再逐一检查。
+固定依赖交给 Lake；证明模块由 `scripts/build_kernel.py` 单线程顺序核验，不生成 C 或编辑器元数据。
 `check_artifacts.py` 同时检查七份正文、确定性合并结果和本地历史回执。
 本地历史核验见 [`verification/local-core-check.json`](verification/local-core-check.json) 与
 [`verification/local-core-check.log`](verification/local-core-check.log)。公开 CI 会重新构建并保存新的审计 artifact。
