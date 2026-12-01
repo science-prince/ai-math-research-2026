@@ -15,6 +15,8 @@ proof=$(tail -n +2 Candidate.lean)
 }
 [[ "$mode" != --recorded-only ]] || exit 0
 archive_dir=$PWD
+memory_mb=${BROCARD_LEAN_MEMORY_MB:-7000}
+[[ "$memory_mb" =~ ^[1-9][0-9]*$ ]] || exit 2
 cd '../Brocard 猜想的大间隙障碍'
 mkdir -p .lake
 audit=$(mktemp "$PWD/.lake/BrocardFiniteAudit_XXXXXX.lean")
@@ -31,5 +33,5 @@ run_cmd do
     unless allowed.contains axiomName do
       throwError "unapproved axiom {axiomName} in finite Brocard solution"
 LEAN
-lake env lean -j 1 -M7000 --root="$PWD/.lake" "$audit" 2>&1 | tee "$archive_dir/current-standalone.log"
+lake env lean -j 1 -M"$memory_mb" --root="$PWD/.lake" "$audit" 2>&1 | tee "$archive_dir/current-standalone.log"
 check_axioms "$archive_dir/current-standalone.log"
