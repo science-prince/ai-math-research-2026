@@ -1,0 +1,4 @@
+'BrocardStrengthening.squareBlocks_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocardFailure_block_in_long_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.weighted_blocks_le_gap_interiors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.finite_failures_charged_to_long_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]

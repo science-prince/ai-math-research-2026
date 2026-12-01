@@ -1,0 +1,22 @@
+Brocard gap obstructions: standalone, partial Lean results.
+Copyright 2026 science-prince, for the original proof implementation and
+reproduction materials in this directory, licensed under MIT (see LICENSE).
+The repository uses topic-local licenses and has no root LICENSE or NOTICE.
+
+Provenance supplied for this package: the ten result modules were developed
+in topic11/brocard-conjecture/verification. No external proof source was copied
+into them. They independently implement and strengthen a previously discussed
+reduction; no mathematical novelty or proof of Brocard's conjecture is claimed.
+All local imports are supplied in this directory; external imports are only
+Mathlib or Lean. No Formal Conjectures or Left to Solve proof module is imported.
+
+Mathlib is a separately downloaded dependency, maintained by the Mathlib
+community and licensed under Apache License 2.0. Its pinned revision is
+0df444a360eaa60ab8c11dca51a86af692955474. A verbatim copy of that revision's
+LICENSE is in third_party/Mathlib-LICENSE. Mathlib's own notices and license,
+and the licenses of Lean and all transitive dependencies, remain applicable.
+This package's MIT license does not relicense those dependencies.
+No dependency source or compiled dependency is bundled.
+
+The analytic audit identifies Järviniemi's external theorem and its limitations.
+It contains no copied external proof and supplies no Lean axiom.

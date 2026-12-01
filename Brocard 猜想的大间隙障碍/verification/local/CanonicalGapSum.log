@@ -1,0 +1,5 @@
+'BrocardStrengthening.consecutive_gap_right_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.longGapInteriorMass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.gap_interiors_le_canonical_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.finite_failures_le_canonical_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.no_failures_of_small_gap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

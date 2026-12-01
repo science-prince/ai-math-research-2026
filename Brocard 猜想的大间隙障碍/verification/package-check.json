@@ -1,0 +1,155 @@
+{
+  "checked_at": "2026-12-01T13:27:16.852861+08:00",
+  "scope": "Local packaging checks only; no Lean execution, network action, commit, push or PR.",
+  "source_count": 10,
+  "source_total_bytes": 42766,
+  "source_bytes_equal_parent": true,
+  "complete_import_closure": true,
+  "local_declarations": 46,
+  "integration_prints": 9,
+  "toml_yaml_json_parsed": true,
+  "dependency_lock_entries": 9,
+  "lock_matches_mathlib_manifest": true,
+  "actions_exactly_pinned": true,
+  "workflow_sha256": "4af652c7c6b38be9320f1dc54d0eb4578c7f8072f5f9a9a495c47823eea95147",
+  "relative_links_checked": true,
+  "no_build_binaries_or_personal_paths": true,
+  "bash_syntax_exit_code": 0,
+  "parser_cases": [
+    {
+      "case": "allowed-all",
+      "expected": "pass",
+      "exit_code": 0
+    },
+    {
+      "case": "multiline",
+      "expected": "pass",
+      "exit_code": 0
+    },
+    {
+      "case": "no-axiom-declaration",
+      "expected": "pass",
+      "exit_code": 0
+    },
+    {
+      "case": "sorryAx",
+      "expected": "reject",
+      "exit_code": 1
+    },
+    {
+      "case": "unknown-axiom",
+      "expected": "reject",
+      "exit_code": 1
+    },
+    {
+      "case": "allowlist-prefix-spoof",
+      "expected": "reject",
+      "exit_code": 1
+    },
+    {
+      "case": "missing-declaration",
+      "expected": "reject",
+      "exit_code": 1
+    },
+    {
+      "case": "duplicate-declaration",
+      "expected": "reject",
+      "exit_code": 1
+    },
+    {
+      "case": "truncated",
+      "expected": "reject",
+      "exit_code": 1
+    },
+    {
+      "case": "empty",
+      "expected": "reject",
+      "exit_code": 1
+    },
+    {
+      "case": "unexpected-output",
+      "expected": "reject",
+      "exit_code": 1
+    },
+    {
+      "case": "unknown-declaration",
+      "expected": "reject",
+      "exit_code": 1
+    }
+  ],
+  "preserved_local_logs": [
+    {
+      "module": "PrimeGapFromBrocardFailure",
+      "exit_code": 0,
+      "summary": "Allowed-axiom audit passed: 1 declaration(s)."
+    },
+    {
+      "module": "NthPrimeBridge",
+      "exit_code": 0,
+      "summary": "Allowed-axiom audit passed: 1 declaration(s)."
+    },
+    {
+      "module": "AdaptiveBlock",
+      "exit_code": 0,
+      "summary": "Allowed-axiom audit passed: 7 declaration(s)."
+    },
+    {
+      "module": "NthPrimeConsequence",
+      "exit_code": 0,
+      "summary": "Allowed-axiom audit passed: 3 declaration(s)."
+    },
+    {
+      "module": "FiniteCharging",
+      "exit_code": 0,
+      "summary": "Allowed-axiom audit passed: 4 declaration(s)."
+    },
+    {
+      "module": "CanonicalGapSum",
+      "exit_code": 0,
+      "summary": "Allowed-axiom audit passed: 5 declaration(s)."
+    },
+    {
+      "module": "IndexedCharging",
+      "exit_code": 0,
+      "summary": "Allowed-axiom audit passed: 3 declaration(s)."
+    },
+    {
+      "module": "BrocardFailureCount",
+      "exit_code": 0,
+      "summary": "Allowed-axiom audit passed: 3 declaration(s)."
+    },
+    {
+      "module": "SquareRootGapCriterion",
+      "exit_code": 0,
+      "summary": "Allowed-axiom audit passed: 2 declaration(s)."
+    },
+    {
+      "module": "AllResults",
+      "exit_code": 0,
+      "summary": "Allowed-axiom audit passed: 9 declaration(s)."
+    }
+  ],
+  "not_run": [
+    "Fresh standalone Lake build, dependency resolution and cache download",
+    "Hosted CI"
+  ],
+  "validation_interpreter": "Anaconda selfcontrol; not a package runtime dependency",
+  "parent_manifest_ten_source_hashes_match": true,
+  "parent_native_audit": {
+    "exit_code": 0,
+    "declarations": 46,
+    "receipt": "verification/local/native-audit-receipt.json",
+    "log": "verification/local/native-axioms.log",
+    "mode": "native audit using byte-identical previously compiled local objects",
+    "recorded_log_check": "Allowed-axiom audit passed: 46 declaration(s)."
+  },
+  "lean_executed_by_packager": false,
+  "write_scope": [
+    "Brocard 猜想的大间隙障碍/**",
+    ".github/workflows/brocard-gap-obstructions.yml"
+  ],
+  "parent_owned_existing_tracked_changes": [
+    "README.md"
+  ],
+  "scope_note": "Root README is handled by the parent; the packager did not edit it. No commit, staging, push, message or PR action was performed."
+}
