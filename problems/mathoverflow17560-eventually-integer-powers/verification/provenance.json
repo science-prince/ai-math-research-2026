@@ -1,0 +1,54 @@
+{
+  "problem": "Mathoverflow17560.mathoverflow_17560.variants.all_nats",
+  "decision": "strictly stronger in theorem scope; submit under duplicate-PR authorization",
+  "candidate": {
+    "proof_sha256": "b8f92155f7a843e0c31cf7b5f79d73b1efddcee6825847082d0ef5eb187a580f",
+    "prooflen": 1566,
+    "local_validation": "accepted, original import, root target, Lean 4.33.1; checked 2026-11-30T22:08:17+08:00",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "theorem": "For real x, if there exists natural N such that for every natural n >= N, (n : real)^x is an integer, then x is a natural number."
+  },
+  "comparison_dimensions": {
+    "target": "All four files prove the exact pinned all_nats target; candidate also exposes integer_powers_on_a_tail.",
+    "correctness": "Candidate current hash matches accepted project check.py receipt. No new axioms, sorry or native_decide. PR 121914 has check success at run 46353074409. No check runs returned for PR 121536; do not infer failure.",
+    "generality": "Existing complete proofs assume the original all-natural-input, natural-output hypothesis. Candidate additional theorem allows an arbitrary tail threshold and integer outputs. It derives the exact target at threshold zero by casting natural outputs to integers. This is the explicit basis for the scope-strength adjudication.",
+    "method": "Candidate adapts PR 121914 derivative-family induction. It selects max a0 N as the lower bound; the induction base chooses n above that bound, and the successor step preserves the lower bound for n+1. The mean value argument then yields an integer derivative with absolute value < 1, hence zero, contradicting the nonzero derivative when x is not natural. No independent discovery of this method is claimed.",
+    "length": "Official prooflen.py: main 4056; PR 121536 3773; PR 121914 1079; candidate 1566. Candidate passes the shorter-than-main gate but is 487 characters longer than PR 121914. It is not the shortest exact-target proof.",
+    "readability": "PR 121914 is the more compact exact-target proof. Candidate has explicit max-bound and cast bookkeeping and a reusable theorem; its additional scope, rather than compression, justifies submission.",
+    "limitations": "No claim of a new open-conjecture solution or of superior brevity to PR 121914. The local accepted receipt is not an upstream official verdict. A repeat runner invocation waited on the shared mutex and was cancelled without a new Lean result; the unchanged proof hash matches the already passing receipt."
+  },
+  "sources": {
+    "main": {
+      "blob": "e4dcb4baebce005c96fd8136c4c8ce28b33cb7ea",
+      "prooflen": 4056,
+      "method": "private delta operator, integer preservation, iterated mean-value theorem, explicit iterated derivative; nonnegativity and floor choose derivative order"
+    },
+    "pr121536": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/121536",
+      "state": "open",
+      "head": "0c788d58dafd3074a292890d70b26c95ba18879f",
+      "proof_blob": "3502a79b6290268f1e9ef6aaee3b8a3703923125",
+      "prooflen": 3773,
+      "ci": "No check runs returned",
+      "method": "same delta/MVT proof as main; replaces manual derivative induction with iteratedDeriv_eq_iterate, iter_deriv_rpow_const and descPochhammer_eval_eq_prod_range; public helpers"
+    },
+    "pr121914": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/121914",
+      "state": "open",
+      "head": "4ad21aad7e64e972f2d108a5827fcb3499678992",
+      "proof_blob": "bb4903d5e15aad0edd57f02f0fdacc190e2c73f4",
+      "prooflen": 1079,
+      "ci": "check completed/success; run 46353074409",
+      "method": "single inductive derivative-family lemma, bottom subring integrality, absolute-value decay, any natural m>x; no delta/ContDiffOn/iteratedDeriv"
+    }
+  },
+  "full_proof_snapshots": [
+    "comparison-upstream-main.lean",
+    "comparison-pr-121536.lean",
+    "comparison-pr-121914.lean"
+  ]
+}
