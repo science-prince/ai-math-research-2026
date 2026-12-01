@@ -1,0 +1,21 @@
+{
+  "problem": "BusyBeaver.sanity_check",
+  "pr": 92879,
+  "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92879",
+  "head_sha": "3e88fe03efc19c2b30397a2b1dfd76a8be95e0b0",
+  "pr_state": "OPEN",
+  "proof_sha256": "b3266559325c7fb81d1e954b80ea579de35b118e03876c71df1152744f308d4a",
+  "artifact": 15313015337,
+  "source": "official check-proof",
+  "run_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46266845871",
+  "conclusion": "success",
+  "verdict": "accepted",
+  "accepted": true,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "OMASubmission_2330.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2330.lean:36:14: warning: This simp argument is unused:\n  cfg\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Tape.map_move, Tape.map_write]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
