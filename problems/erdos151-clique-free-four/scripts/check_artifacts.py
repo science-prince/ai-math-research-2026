@@ -47,6 +47,12 @@ def main():
     for name in names:
         assert set(receipt["axioms"][name]) <= ALLOWED, name
     print("Core source hashes and 23 local axiom receipts verified.")
+    finite_path = ROOT / "verification/finite-inputs.json"
+    if finite_path.exists():
+        finite = json.loads(finite_path.read_text())
+        for entry in finite["files"]:
+            assert sha(ROOT / entry["source"]) == entry["sha256"], entry["source"]
+        print(f"Finite research input hashes verified: {len(finite['files'])} files.")
     additional_path = ROOT / "verification/additional-theorems.json"
     if additional_path.exists():
         additional = json.loads(additional_path.read_text())

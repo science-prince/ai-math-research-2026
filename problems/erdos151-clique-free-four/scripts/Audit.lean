@@ -1,5 +1,6 @@
 import CoreResults
 import IncidenceProgress
+import CatalogueCertificate
 
 #print axioms Erdos151Topic14.H_attained
 #print axioms Erdos151Topic14.transversal_of_edge_coloring
@@ -32,3 +33,13 @@ import IncidenceProgress
 #print axioms Erdos151Incidence.coloring_of_uniform_degree_bound
 #print axioms Erdos151Incidence.strict_hall_of_three_uniform_degree_le_three
 #print axioms Erdos151Incidence.coloring_of_three_uniform_degree_le_three
+
+#print axioms ScoutLocal.CatalogueCertificate.nearColor
+#print axioms ScoutLocal.CatalogueCertificate.force_along
+#print axioms ScoutLocal.CatalogueCertificate.listedGood_nearBipartite
+#print axioms ScoutLocal.CatalogueCertificate.listedGood_adaptable
+#print axioms ScoutLocal.CatalogueCertificate.listedBad_violation
+#print axioms ScoutLocal.CatalogueCertificate.listedBad_not_adaptable
+#print axioms ScoutLocal.CatalogueCertificate.listedBad_fixed_certificate
+#print axioms ScoutLocal.CatalogueCertificate.good_array_sizes
+#print axioms ScoutLocal.CatalogueCertificate.bad_array_sizes

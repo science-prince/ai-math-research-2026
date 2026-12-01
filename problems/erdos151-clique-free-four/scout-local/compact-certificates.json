@@ -1,0 +1,3083 @@
+{
+  "definition": "side_mask bit v is side(v); exceptional edges have both ends on the same side. Vertex map index v gives its target image.",
+  "near_bipartite_solver": "With exceptional edge uv of side t and color b, set d(v)=side(v) xor t xor (1-b). With no exceptional edge use d=side.",
+  "graphs": [
+    {
+      "graph6": "G?????",
+      "kind": "near_bipartite",
+      "side_mask": 0,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G????C",
+      "kind": "near_bipartite",
+      "side_mask": 64,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???GO",
+      "kind": "near_bipartite",
+      "side_mask": 48,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G????K",
+      "kind": "near_bipartite",
+      "side_mask": 96,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??G`?",
+      "kind": "near_bipartite",
+      "side_mask": 28,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Go",
+      "kind": "near_bipartite",
+      "side_mask": 56,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???GS",
+      "kind": "near_bipartite",
+      "side_mask": 80,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G????[",
+      "kind": "near_bipartite",
+      "side_mask": 112,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CaC?",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??Gb?",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???X_",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Ho",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Wg",
+      "kind": "near_bipartite",
+      "side_mask": 56,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???WW",
+      "kind": "near_bipartite",
+      "side_mask": 48,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??G`C",
+      "kind": "near_bipartite",
+      "side_mask": 84,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Gs",
+      "kind": "near_bipartite",
+      "side_mask": 88,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G????{",
+      "kind": "near_bipartite",
+      "side_mask": 120,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??He?",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??Gj?",
+      "kind": "near_bipartite",
+      "side_mask": 46,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??Gf?",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Z_",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GhO",
+      "kind": "near_bipartite",
+      "side_mask": 84,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??Ggo",
+      "kind": "near_bipartite",
+      "side_mask": 24,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G???Jo",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?C@IG",
+      "kind": "near_bipartite",
+      "side_mask": 46,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Xg",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@??WW",
+      "kind": "near_bipartite",
+      "side_mask": 52,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Ww",
+      "kind": "near_bipartite",
+      "side_mask": 56,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CaCC",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GbC",
+      "kind": "near_bipartite",
+      "side_mask": 86,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Xc",
+      "kind": "near_bipartite",
+      "side_mask": 76,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Hs",
+      "kind": "near_bipartite",
+      "side_mask": 92,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??G`K",
+      "kind": "near_bipartite",
+      "side_mask": 100,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???@{",
+      "kind": "near_bipartite",
+      "side_mask": 124,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XU?",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??Wr?",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??Gn?",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???~?",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XQ_",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XP_",
+      "kind": "near_bipartite",
+      "side_mask": 28,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???^_",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CaKO",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@?IKO",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GjO",
+      "kind": "near_bipartite",
+      "side_mask": 86,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GG?Ggo",
+      "kind": "near_bipartite",
+      "side_mask": 26,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??Gho",
+      "kind": "near_bipartite",
+      "side_mask": 28,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G???No",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??HeG",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?C@MG",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???zG",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Zg",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GK??WW",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??PQW",
+      "kind": "near_bipartite",
+      "side_mask": 54,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@??YW",
+      "kind": "near_bipartite",
+      "side_mask": 54,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???xW",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???ww",
+      "kind": "near_bipartite",
+      "side_mask": 56,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Xw",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??HeC",
+      "kind": "near_bipartite",
+      "side_mask": 83,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GjC",
+      "kind": "near_bipartite",
+      "side_mask": 86,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GfC",
+      "kind": "near_bipartite",
+      "side_mask": 87,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Zc",
+      "kind": "near_bipartite",
+      "side_mask": 78,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GhS",
+      "kind": "near_bipartite",
+      "side_mask": 84,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??X?s",
+      "kind": "near_bipartite",
+      "side_mask": 88,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Js",
+      "kind": "near_bipartite",
+      "side_mask": 94,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CaCK",
+      "kind": "near_bipartite",
+      "side_mask": 105,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GbK",
+      "kind": "near_bipartite",
+      "side_mask": 102,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Ca?[",
+      "kind": "near_bipartite",
+      "side_mask": 112,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???B{",
+      "kind": "near_bipartite",
+      "side_mask": 126,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Che?",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G?Cid?",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Cib?",
+      "kind": "near_bipartite",
+      "side_mask": 14,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G??Wv?",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XU_",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G_?XP_",
+      "kind": "near_bipartite",
+      "side_mask": 29,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XR_",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??HmO",
+      "kind": "near_bipartite",
+      "side_mask": 83,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??P]O",
+      "kind": "near_bipartite",
+      "side_mask": 55,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GnO",
+      "kind": "near_bipartite",
+      "side_mask": 87,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??ZCo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??ico",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GG?Gko",
+      "kind": "near_bipartite",
+      "side_mask": 27,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??Hio",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??_yo",
+      "kind": "near_bipartite",
+      "side_mask": 58,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??Z@o",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??Hho",
+      "kind": "near_bipartite",
+      "side_mask": 28,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??Gjo",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??HmG",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???~G",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CaSg",
+      "kind": "near_bipartite",
+      "side_mask": 105,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???^g",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@?A[W",
+      "kind": "near_bipartite",
+      "side_mask": 55,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??PYW",
+      "kind": "near_bipartite",
+      "side_mask": 54,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??PUW",
+      "kind": "near_bipartite",
+      "side_mask": 55,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@??]W",
+      "kind": "near_bipartite",
+      "side_mask": 55,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???zW",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?HC_w",
+      "kind": "near_bipartite",
+      "side_mask": 57,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GG??ww",
+      "kind": "near_bipartite",
+      "side_mask": 58,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???xw",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Zw",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?KqCC",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XUC",
+      "kind": "near_bipartite",
+      "side_mask": 99,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?C_]C",
+      "kind": "near_bipartite",
+      "side_mask": 79,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??WrC",
+      "kind": "near_bipartite",
+      "side_mask": 102,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GnC",
+      "kind": "near_bipartite",
+      "side_mask": 87,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???~C",
+      "kind": "near_bipartite",
+      "side_mask": 71,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XQc",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": [
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?C_Yc",
+      "kind": "near_bipartite",
+      "side_mask": 78,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Ci@c",
+      "kind": "near_bipartite",
+      "side_mask": 76,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G?C_Xc",
+      "kind": "near_bipartite",
+      "side_mask": 76,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???^c",
+      "kind": "near_bipartite",
+      "side_mask": 79,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CaKS",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@?IKS",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GjS",
+      "kind": "near_bipartite",
+      "side_mask": 86,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GG?[?s",
+      "kind": "near_bipartite",
+      "side_mask": 90,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XAs",
+      "kind": "near_bipartite",
+      "side_mask": 90,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???Ns",
+      "kind": "near_bipartite",
+      "side_mask": 95,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??HeK",
+      "kind": "near_bipartite",
+      "side_mask": 99,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??WpK",
+      "kind": "near_bipartite",
+      "side_mask": 100,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GfK",
+      "kind": "near_bipartite",
+      "side_mask": 103,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CaC[",
+      "kind": "near_bipartite",
+      "side_mask": 113,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???F{",
+      "kind": "near_bipartite",
+      "side_mask": 127,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?KuE?",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?LTE?",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Cif?",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G??Xv?",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??ZT_",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?@Ht_",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Ca\\_",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?D@\\_",
+      "kind": "near_bipartite",
+      "side_mask": 45,
+      "exceptional_edges": [
+        [
+          4,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CmB_",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G?DcR_",
+      "kind": "near_bipartite",
+      "side_mask": 78,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??ZR_",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CaZ_",
+      "kind": "near_bipartite",
+      "side_mask": 76,
+      "exceptional_edges": [
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G??XV_",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??iko",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??Hmo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??_}o",
+      "kind": "near_bipartite",
+      "side_mask": 59,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?B@po",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Q@ho",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G_?Hho",
+      "kind": "near_bipartite",
+      "side_mask": 29,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??ZDo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??ZBo",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??Hjo",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??Gno",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??XuG",
+      "kind": "near_bipartite",
+      "side_mask": 99,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CHmG",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XrG",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": [
+        [
+          5,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CHjG",
+      "kind": "near_bipartite",
+      "side_mask": 46,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?GIkg",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Ca[g",
+      "kind": "near_bipartite",
+      "side_mask": 43,
+      "exceptional_edges": [
+        [
+          4,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?OHhg",
+      "kind": "near_bipartite",
+      "side_mask": 46,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Ca[W",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CPYW",
+      "kind": "near_bipartite",
+      "side_mask": 54,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??P]W",
+      "kind": "near_bipartite",
+      "side_mask": 55,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??@}W",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CPXW",
+      "kind": "near_bipartite",
+      "side_mask": 52,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???~W",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??asw",
+      "kind": "near_bipartite",
+      "side_mask": 59,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GG??{w",
+      "kind": "near_bipartite",
+      "side_mask": 59,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??@yw",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?@@pw",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??@xw",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???zw",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???^w",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CheC",
+      "kind": "near_bipartite",
+      "side_mask": 83,
+      "exceptional_edges": [
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CidC",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?L?lC",
+      "kind": "near_bipartite",
+      "side_mask": 45,
+      "exceptional_edges": [
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?LSBC",
+      "kind": "near_bipartite",
+      "side_mask": 78,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??WvC",
+      "kind": "near_bipartite",
+      "side_mask": 103,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?D`Sc",
+      "kind": "near_bipartite",
+      "side_mask": 105,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?GYKc",
+      "kind": "near_bipartite",
+      "side_mask": 89,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?D`Qc",
+      "kind": "near_bipartite",
+      "side_mask": 74,
+      "exceptional_edges": [
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G??XUc",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?C_]c",
+      "kind": "near_bipartite",
+      "side_mask": 79,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G_C_Xc",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CiDc",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G?C_Zc",
+      "kind": "near_bipartite",
+      "side_mask": 78,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??HmS",
+      "kind": "near_bipartite",
+      "side_mask": 83,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@Q?hS",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??GnS",
+      "kind": "near_bipartite",
+      "side_mask": 87,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??ZCs",
+      "kind": "near_bipartite",
+      "side_mask": 89,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XIs",
+      "kind": "near_bipartite",
+      "side_mask": 90,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XEs",
+      "kind": "near_bipartite",
+      "side_mask": 91,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?L@cK",
+      "kind": "near_bipartite",
+      "side_mask": 113,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GG?WsK",
+      "kind": "near_bipartite",
+      "side_mask": 99,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?ChaK",
+      "kind": "near_bipartite",
+      "side_mask": 98,
+      "exceptional_edges": [
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "graph6": "G??XUK",
+      "kind": "near_bipartite",
+      "side_mask": 99,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??WrK",
+      "kind": "near_bipartite",
+      "side_mask": 102,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CaSk",
+      "kind": "near_bipartite",
+      "side_mask": 105,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?LC@k",
+      "kind": "near_bipartite",
+      "side_mask": 108,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Cmf?",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G??yv?",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Cin?",
+      "kind": "near_bipartite",
+      "side_mask": 43,
+      "exceptional_edges": [
+        [
+          2,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G@Q?~?",
+      "kind": "near_bipartite",
+      "side_mask": 71,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?DdU_",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": [
+        [
+          4,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?_ZJ_",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CmF_",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G??ZV_",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Ca^_",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": [
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G??xuO",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??ytO",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CilO",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Cq\\O",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": [
+        [
+          2,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G??yrO",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CijO",
+      "kind": "near_bipartite",
+      "side_mask": 84,
+      "exceptional_edges": [
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G??yso",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??xqo",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??xpo",
+      "kind": "near_bipartite",
+      "side_mask": 28,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??ZLo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??Jlo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?@@|o",
+      "kind": "near_bipartite",
+      "side_mask": 61,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??^Bo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?AJbo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??ZJo",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??Jjo",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??ZFo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??Hno",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CjeG",
+      "kind": "near_bipartite",
+      "side_mask": 43,
+      "exceptional_edges": [
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?KRMG",
+      "kind": "near_bipartite",
+      "side_mask": 39,
+      "exceptional_edges": [
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "graph6": "GAGHmG",
+      "kind": "near_bipartite",
+      "side_mask": 39,
+      "exceptional_edges": [
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?cRJG",
+      "kind": "near_bipartite",
+      "side_mask": 54,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@_IjG",
+      "kind": "near_bipartite",
+      "side_mask": 39,
+      "exceptional_edges": [
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G@_QZG",
+      "kind": "near_bipartite",
+      "side_mask": 54,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XvG",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CHnG",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?DbSg",
+      "kind": "near_bipartite",
+      "side_mask": 105,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CJLg",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?OHlg",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?EBRg",
+      "kind": "near_bipartite",
+      "side_mask": 46,
+      "exceptional_edges": [
+        [
+          4,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CJJg",
+      "kind": "near_bipartite",
+      "side_mask": 46,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@Ca[W",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "graph6": "G@CaYW",
+      "kind": "near_bipartite",
+      "side_mask": 50,
+      "exceptional_edges": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CP]W",
+      "kind": "near_bipartite",
+      "side_mask": 55,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G_CPXW",
+      "kind": "near_bipartite",
+      "side_mask": 53,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CPZW",
+      "kind": "near_bipartite",
+      "side_mask": 54,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??a{w",
+      "kind": "near_bipartite",
+      "side_mask": 59,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??@}w",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G_?@xw",
+      "kind": "near_bipartite",
+      "side_mask": 61,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?@@xw",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?@@tw",
+      "kind": "near_bipartite",
+      "side_mask": 61,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??@zw",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G???~w",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?N@eC",
+      "kind": "near_bipartite",
+      "side_mask": 83,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?NAdC",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": [
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G@QIdC",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?HOvC",
+      "kind": "near_bipartite",
+      "side_mask": 71,
+      "exceptional_edges": [
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G??yTc",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CiLc",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G?Ca\\c",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?DcRc",
+      "kind": "near_bipartite",
+      "side_mask": 78,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?C_^c",
+      "kind": "near_bipartite",
+      "side_mask": 79,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?KqKS",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": [
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G@CiKS",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??XMs",
+      "kind": "near_bipartite",
+      "side_mask": 91,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??}@s",
+      "kind": "near_bipartite",
+      "side_mask": 92,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?OsHs",
+      "kind": "near_bipartite",
+      "side_mask": 92,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?LRCK",
+      "kind": "near_bipartite",
+      "side_mask": 113,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@OZCK",
+      "kind": "near_bipartite",
+      "side_mask": 39,
+      "exceptional_edges": [
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "GAChSK",
+      "kind": "near_bipartite",
+      "side_mask": 105,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CheK",
+      "kind": "near_bipartite",
+      "side_mask": 99,
+      "exceptional_edges": [
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "graph6": "G??XuK",
+      "kind": "near_bipartite",
+      "side_mask": 99,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@Q?rK",
+      "kind": "near_bipartite",
+      "side_mask": 102,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??WvK",
+      "kind": "near_bipartite",
+      "side_mask": 103,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CjCk",
+      "kind": "near_bipartite",
+      "side_mask": 105,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CiSk",
+      "kind": "near_bipartite",
+      "side_mask": 105,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Opc[",
+      "kind": "near_bipartite",
+      "side_mask": 113,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?DlU_",
+      "kind": "near_bipartite",
+      "side_mask": 23,
+      "exceptional_edges": [
+        [
+          3,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?Oxu_",
+      "kind": "near_bipartite",
+      "side_mask": 29,
+      "exceptional_edges": [
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?Kq\\_",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?KqZ_",
+      "kind": "near_bipartite",
+      "side_mask": 76,
+      "exceptional_edges": [
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G??}V_",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??^V_",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CmN_",
+      "kind": "near_bipartite",
+      "side_mask": 43,
+      "exceptional_edges": [
+        [
+          2,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?Ce^_",
+      "kind": "contains_obstruction",
+      "embeddings": [
+        {
+          "obstruction_id": "F1",
+          "vertex_map": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "graph6": "G@@\\UO",
+      "kind": "near_bipartite",
+      "side_mask": 23,
+      "exceptional_edges": [
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G?KuMO",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@CmMO",
+      "kind": "near_bipartite",
+      "side_mask": 23,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?LTMO",
+      "kind": "contains_obstruction",
+      "embeddings": [
+        {
+          "obstruction_id": "F2",
+          "vertex_map": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "graph6": "G@DLMO",
+      "kind": "near_bipartite",
+      "side_mask": 23,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G@QIlO",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??yvO",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CinO",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": [
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?HZco",
+      "kind": "near_bipartite",
+      "side_mask": 27,
+      "exceptional_edges": [
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "GG?yso",
+      "kind": "near_bipartite",
+      "side_mask": 27,
+      "exceptional_edges": [
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G@Oiko",
+      "kind": "near_bipartite",
+      "side_mask": 43,
+      "exceptional_edges": [
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "GO?yqo",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??xuo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G_?xpo",
+      "kind": "near_bipartite",
+      "side_mask": 29,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??yto",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??}Ro",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??yro",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??xro",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?AJjo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??^Fo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??ZNo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??Jno",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??ZvG",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?KUNG",
+      "kind": "near_bipartite",
+      "side_mask": 39,
+      "exceptional_edges": [
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "graph6": "G@OKnG",
+      "kind": "near_bipartite",
+      "side_mask": 39,
+      "exceptional_edges": [
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CJnG",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CnEg",
+      "kind": "near_bipartite",
+      "side_mask": 43,
+      "exceptional_edges": [
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?_Jjg",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?EBZg",
+      "kind": "near_bipartite",
+      "side_mask": 46,
+      "exceptional_edges": [
+        [
+          4,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CJNg",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?LRcW",
+      "kind": "near_bipartite",
+      "side_mask": 113,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GBHC[W",
+      "kind": "near_bipartite",
+      "side_mask": 57,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GKCa[W",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CrUW",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": [
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G@Ca]W",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CR\\W",
+      "kind": "near_bipartite",
+      "side_mask": 55,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@P?|W",
+      "kind": "near_bipartite",
+      "side_mask": 53,
+      "exceptional_edges": [
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CRZW",
+      "kind": "near_bipartite",
+      "side_mask": 54,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CP^W",
+      "kind": "near_bipartite",
+      "side_mask": 55,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GCGaYw",
+      "kind": "near_bipartite",
+      "side_mask": 58,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Q@xw",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?@@|w",
+      "kind": "near_bipartite",
+      "side_mask": 61,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??B|w",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?ABrw",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??Bzw",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??@~w",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@Q?~C",
+      "kind": "near_bipartite",
+      "side_mask": 71,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?DkRc",
+      "kind": "near_bipartite",
+      "side_mask": 78,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CilS",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?DkbS",
+      "kind": "near_bipartite",
+      "side_mask": 86,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@DKJS",
+      "kind": "near_bipartite",
+      "side_mask": 86,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GKCiSK",
+      "kind": "contains_obstruction",
+      "embeddings": [
+        {
+          "obstruction_id": "F3",
+          "vertex_map": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "graph6": "G??xuK",
+      "kind": "near_bipartite",
+      "side_mask": 99,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@QKbK",
+      "kind": "near_bipartite",
+      "side_mask": 102,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?DbSk",
+      "kind": "near_bipartite",
+      "side_mask": 105,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?NE@k",
+      "kind": "near_bipartite",
+      "side_mask": 108,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?LRC[",
+      "kind": "near_bipartite",
+      "side_mask": 113,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Kqc[",
+      "kind": "near_bipartite",
+      "side_mask": 113,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@HYv?",
+      "kind": "near_bipartite",
+      "side_mask": 27,
+      "exceptional_edges": [
+        [
+          2,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?Ujd_",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G_Kq\\_",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?H[v_",
+      "kind": "near_bipartite",
+      "side_mask": 27,
+      "exceptional_edges": [
+        [
+          2,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?Kq^_",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": [
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?LteO",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": [
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G@TTLO",
+      "kind": "near_bipartite",
+      "side_mask": 53,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@TclO",
+      "kind": "contains_obstruction",
+      "embeddings": [
+        {
+          "obstruction_id": "F2",
+          "vertex_map": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "obstruction_id": "F3",
+          "vertex_map": [
+            0,
+            1,
+            4,
+            7,
+            2,
+            3,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "graph6": "G??}vO",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CmnO",
+      "kind": "contains_obstruction",
+      "embeddings": [
+        {
+          "obstruction_id": "F1",
+          "vertex_map": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "graph6": "G?Cu^O",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": [
+        [
+          2,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?H\\eo",
+      "kind": "near_bipartite",
+      "side_mask": 27,
+      "exceptional_edges": [
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "GG?{uo",
+      "kind": "near_bipartite",
+      "side_mask": 27,
+      "exceptional_edges": [
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G??zuo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@HKmo",
+      "kind": "near_bipartite",
+      "side_mask": 27,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??zto",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G_?xro",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?AZro",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??zro",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??}Vo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??yvo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??xvo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??^No",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G??Nno",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": [
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?LJdg",
+      "kind": "near_bipartite",
+      "side_mask": 45,
+      "exceptional_edges": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CNNg",
+      "kind": "near_bipartite",
+      "side_mask": 47,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?KueW",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": [
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G@Ce]W",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "graph6": "G@PC|W",
+      "kind": "near_bipartite",
+      "side_mask": 53,
+      "exceptional_edges": [
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?CR^W",
+      "kind": "near_bipartite",
+      "side_mask": 55,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@IAyw",
+      "kind": "near_bipartite",
+      "side_mask": 58,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?ABzw",
+      "kind": "near_bipartite",
+      "side_mask": 62,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??B~w",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Kq\\c",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?LsRc",
+      "kind": "near_bipartite",
+      "side_mask": 78,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?N@mS",
+      "kind": "near_bipartite",
+      "side_mask": 83,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@QIlS",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@QZCs",
+      "kind": "near_bipartite",
+      "side_mask": 89,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?DjSk",
+      "kind": "near_bipartite",
+      "side_mask": 105,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?LRc[",
+      "kind": "near_bipartite",
+      "side_mask": 113,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GGMSa[",
+      "kind": "near_bipartite",
+      "side_mask": 114,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?]uf?",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@Umf?",
+      "kind": "contains_obstruction",
+      "embeddings": [
+        {
+          "obstruction_id": "F2",
+          "vertex_map": [
+            1,
+            2,
+            5,
+            6,
+            0,
+            3,
+            4,
+            7
+          ]
+        },
+        {
+          "obstruction_id": "F3",
+          "vertex_map": [
+            3,
+            1,
+            4,
+            6,
+            0,
+            5,
+            7,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "graph6": "G?LuV_",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": [
+        [
+          4,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?LLn_",
+      "kind": "near_bipartite",
+      "side_mask": 45,
+      "exceptional_edges": [
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?Ku^_",
+      "kind": "contains_obstruction",
+      "embeddings": [
+        {
+          "obstruction_id": "F1",
+          "vertex_map": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "graph6": "G?@|uo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Ptto",
+      "kind": "near_bipartite",
+      "side_mask": 29,
+      "exceptional_edges": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G_?zto",
+      "kind": "near_bipartite",
+      "side_mask": 29,
+      "exceptional_edges": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "graph6": "G?@zto",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?@zro",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??}vo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??zvo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?]Bjg",
+      "kind": "near_bipartite",
+      "side_mask": 46,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Ku]W",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?CV^W",
+      "kind": "near_bipartite",
+      "side_mask": 55,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GIa@xw",
+      "kind": "near_bipartite",
+      "side_mask": 60,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??F~w",
+      "kind": "near_bipartite",
+      "side_mask": 63,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G_Kq\\c",
+      "kind": "near_bipartite",
+      "side_mask": 77,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@UalS",
+      "kind": "near_bipartite",
+      "side_mask": 85,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GBYKbK",
+      "kind": "near_bipartite",
+      "side_mask": 102,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@Q[rK",
+      "kind": "near_bipartite",
+      "side_mask": 102,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?Lrc[",
+      "kind": "near_bipartite",
+      "side_mask": 113,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?NNf_",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "graph6": "G?`zv_",
+      "kind": "near_bipartite",
+      "side_mask": 30,
+      "exceptional_edges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "graph6": "G?@|vo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?@zvo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G??~vo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G@TT\\W",
+      "kind": "near_bipartite",
+      "side_mask": 53,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GBj?~C",
+      "kind": "near_bipartite",
+      "side_mask": 71,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GB`jSk",
+      "kind": "near_bipartite",
+      "side_mask": 105,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?\\rc[",
+      "kind": "near_bipartite",
+      "side_mask": 113,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?@~vo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GKKu]W",
+      "kind": "near_bipartite",
+      "side_mask": 51,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GBXc{w",
+      "kind": "near_bipartite",
+      "side_mask": 57,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "GIQ|to",
+      "kind": "near_bipartite",
+      "side_mask": 29,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?B~vo",
+      "kind": "near_bipartite",
+      "side_mask": 31,
+      "exceptional_edges": []
+    },
+    {
+      "graph6": "G?~vf_",
+      "kind": "near_bipartite",
+      "side_mask": 15,
+      "exceptional_edges": []
+    }
+  ]
+}

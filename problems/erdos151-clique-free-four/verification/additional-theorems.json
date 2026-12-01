@@ -8,6 +8,10 @@
       "local_sha256": "aa3fa3af17c4f98c4b8f7872870d2c8193b0a821c8720d4c4f4038cb8a645b27",
       "replace_from": "import AllResults\n",
       "replace_to": "import StrictHall\nimport Mathlib.Combinatorics.Enumerative.DoubleCounting\n"
+    },
+    {
+      "source": "scout-local/CatalogueCertificate.lean",
+      "sha256": "d7e51718dc6c852ff4fa446ba798e0a273d452ca4e35cba6b33e5b0e479f3957"
     }
   ],
   "local_receipts": [
@@ -20,6 +24,15 @@
     "Erdos151Incidence.strict_hall_of_uniform_degree_bound",
     "Erdos151Incidence.coloring_of_uniform_degree_bound",
     "Erdos151Incidence.strict_hall_of_three_uniform_degree_le_three",
-    "Erdos151Incidence.coloring_of_three_uniform_degree_le_three"
+    "Erdos151Incidence.coloring_of_three_uniform_degree_le_three",
+    "ScoutLocal.CatalogueCertificate.nearColor",
+    "ScoutLocal.CatalogueCertificate.force_along",
+    "ScoutLocal.CatalogueCertificate.listedGood_nearBipartite",
+    "ScoutLocal.CatalogueCertificate.listedGood_adaptable",
+    "ScoutLocal.CatalogueCertificate.listedBad_violation",
+    "ScoutLocal.CatalogueCertificate.listedBad_not_adaptable",
+    "ScoutLocal.CatalogueCertificate.listedBad_fixed_certificate",
+    "ScoutLocal.CatalogueCertificate.good_array_sizes",
+    "ScoutLocal.CatalogueCertificate.bad_array_sizes"
   ]
 }
