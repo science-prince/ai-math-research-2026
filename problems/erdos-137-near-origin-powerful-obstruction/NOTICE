@@ -1,0 +1,18 @@
+This package independently formalizes a classical consequence of Bertrand's postulate.
+It does not claim to solve Erdős Problem 137 or to be the first proof of this consequence.
+
+Original problem statements and Nat.Powerful definitions:
+Copyright 2025 The Formal Conjectures Authors. Apache-2.0.
+Pinned source: google-deepmind/formal-conjectures,
+9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+
+Mathlib theorem and tactic dependencies: their respective Mathlib authors,
+Apache-2.0, revision 0df444a360eaa60ab8c11dca51a86af692955474.
+
+Comparison excerpts from lefttosolve2/open-math-agents are provenance only.
+The API credits Genbox for the parent perfect-power proof and EuclidesPinheiro
+for its R1 reduction; exact-source/current-PR retrieval limits are disclosed.
+
+Independent Proof.lean and package documentation:
+Copyright 2026 WZMStudio (GitHub science-prince, id 94740898).
+Codex-assisted formalization, released under Apache-2.0.
