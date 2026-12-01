@@ -1,0 +1,14 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin5-20261201-0023\verification\Audit-20261201-194714.lean:91:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin5-20261201-0023\verification\Audit-20261201-194714.lean:155:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'Erdos398.BrownFactorization.half_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos398.BrownFactorization.unitary_divisor_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos398.BrownFactorization.prime_power_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos398.BrownFactorization.all_prime_power_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos398.BrownFactorization.two_adic_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos398.BrownFactorization.odd_unitary_divisor_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_Erdos398_erdos_398_R3.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_Erdos398_erdos_398_R3.main' depends on axioms: [propext, Classical.choice, Quot.sound]

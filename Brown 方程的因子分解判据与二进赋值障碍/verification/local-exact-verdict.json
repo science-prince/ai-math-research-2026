@@ -1,0 +1,60 @@
+{
+  "verdict": "accepted",
+  "exit_code": 0,
+  "proof_sha256": "81ffaa5dfbd21a821f39c79965b57583178323691fe45b8473edcb6efc6f15c7",
+  "guard_sha256": "acb8505407b863b16f35d4933510945538e0d3d998cd17857cede877929b98ae",
+  "reduction_sha256": "59e8d1fa61717c0e818307d5db0ef6a3970e68d8736ec13eb514427979917661",
+  "submitted_source_sha256": "5f7d2c7af67e559139cfb14d1be1e918602a7e3f3740575b05a5033682972a2f",
+  "parent_target": "Erdos398.erdos_398",
+  "parent_type_guard": true,
+  "expanded_root_guards": true,
+  "axioms": {
+    "Erdos398.BrownFactorization.half_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos398.BrownFactorization.unitary_divisor_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos398.BrownFactorization.prime_power_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos398.BrownFactorization.all_prime_power_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos398.BrownFactorization.two_adic_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos398.BrownFactorization.odd_unitary_divisor_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_Erdos398_erdos_398_R3.initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_Erdos398_erdos_398_R3.main": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "original_import": "FormalConjectures.ErdosProblems.«398»",
+  "original_module_sha256": "bad00332795365b3d3b95594b1b169f4f88b51bd70bf71edd8227bec27bdf26a",
+  "source_log": "lean-20261201-194714.log",
+  "checked_at": "2026-12-01T11:52:23.222374+00:00",
+  "original_conjecture_solved": false
+}
