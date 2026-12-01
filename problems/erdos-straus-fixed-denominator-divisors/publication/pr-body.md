@@ -1,0 +1,7 @@
+For fixed n>2 and x≥1 with n<4x, this adds a complete necessary-and-sufficient divisor criterion for strictly ordered Erdős–Straus decompositions with first denominator x. Setting A=4x−n and B=nx, the criterion searches divisors d of B² with 0<d<B, the two integrality congruences, and Ax<B+d; y and z are reconstructed explicitly.
+
+This is an independently authored formalization of a classical factorization argument and a reusable finite-search interface. It does **not** solve the original Erdős–Straus conjecture or claim new mathematical priority. Current main at 8fcf7b0e1b45d0ab9869dae32008ad3aad86be06 and the relevant pending factorization PR #143311 were compared; neither inspected interface states this fixed-x iff result. Source snapshots and attribution are retained.
+
+Validation: Lean 4.33.1, the original pinned `FormalConjectures.ErdosProblems.«242»` import, and an independently expanded `_root_` guard passed locally. The theorem's transitive axioms are exactly `propext`, `Classical.choice`, and `Quot.sound`. Proof SHA256: `97d6c4d4bc7b3d14a5115880b86e3da126862bc30300517f556dd5504647e274`. Raw logs, dependency pin, guard, reproduction scripts and a dedicated personal CI workflow are included.
+
+Changes are confined to `problems/erdos-straus-fixed-denominator-divisors/` and its own workflow. Publication is personal-repository only per the user's instruction; no official Left to Solve PR or official verdict is required or claimed.
