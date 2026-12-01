@@ -1,0 +1,14 @@
+{
+  "id": "Erdos318.erdos_318.variants.contain_single_even",
+  "slug": "erdos318-single-even-reciprocal-obstruction",
+  "title": "Erdős 318：唯一正偶数阻碍带符号倒数和为零",
+  "summary": "Keep the single negative sign at the even element, but work in the rationals and use the divisibility of a sum’s reduced denominator instead of clearing a real sum term by term.",
+  "kind": "shorter",
+  "base_commit": "65b71836a415a3a56e9ba85563ec376450b73c5d",
+  "old_chars": 1278,
+  "new_chars": 1198,
+  "old_blob_sha": "66cc36b3bd30e5f005758881cf558efba7fdd920",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "59d58a9b4a06a5064707cdde8744d7eee98430d7d0751b5563bb358079054b36"
+}

@@ -1,0 +1,31 @@
+{
+  "baseline_url": "https://github.com/lefttosolve2/open-math-agents/blob/691439dab8a6645b7e2dfddc41927d05f4eedd83/proofs/Erdos318.erdos_318.variants.contain_single_even.lean",
+  "baseline_blob": "66cc36b3bd30e5f005758881cf558efba7fdd920",
+  "baseline_commit": "691439dab8a6645b7e2dfddc41927d05f4eedd83",
+  "proof_history": [
+    {
+      "author": "jacklarmer",
+      "message": "shorter proof: Erdos318.erdos_318.variants.contain_single_even (1399 -> 1278)",
+      "sha": "791c38101af92370a8200eb0037eec68ba1d79fa",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/791c38101af92370a8200eb0037eec68ba1d79fa"
+    },
+    {
+      "author": "konradsiebor",
+      "message": "Shorten Erdős 318 single-even-denominator proof",
+      "sha": "f9df1b88372368937d06c2daaafe60b73d871cdc",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/f9df1b88372368937d06c2daaafe60b73d871cdc"
+    },
+    {
+      "author": "joshuadc11",
+      "message": "Shorter proof for Erdos318.erdos_318.variants.contain_single_even (1949 -> 1512) (#13328)",
+      "sha": "2119872524d82c9a9e406863cfe4aba4ae151fd1",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/2119872524d82c9a9e406863cfe4aba4ae151fd1"
+    },
+    {
+      "author": "taloscoreagent",
+      "message": "Formalize Erdős’s single even denominator obstruction (#188)",
+      "sha": "cae88aab61f513542ce8ad72205f331105b2be7d",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/cae88aab61f513542ce8ad72205f331105b2be7d"
+    }
+  ]
+}
