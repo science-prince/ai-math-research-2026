@@ -1,0 +1,12 @@
+{
+  "worker": "admin4-20261201-015",
+  "single_problem": true,
+  "candidates": [
+    {"family": "Erdos23", "inspected": "original source and manager candidate metadata", "decision": "fixed weighted five-cycle exact-cost independent subproblem"},
+    {"family": "Erdos743", "inspected": "manager metadata only", "decision": "asymptotic packing target not selected"}
+  ],
+  "target": "Erdos23.WeightedC5.minimum_monochromatic_cost",
+  "reservation": "2026-12-01, public chat board before reading incumbent proof bodies",
+  "changed_problem": false,
+  "subagents": 0
+}
