@@ -1,0 +1,17 @@
+{
+  "problem": "Erdos23.blowupC5_tight",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "module": "FormalConjectures.ErdosProblems.«23»",
+  "root_guard": "example : type_of% @_root_.Erdos23.blowupC5_tight := _root_.OMA.solution",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_sha256": "ad72b73e2b7642e76ce51d2a5fab04484e2ca0bea9359f120345f3d94cd97db3",
+  "checked_at": "2026-12-01T13:51:53+08:00",
+  "scope": "local exact original import and root target"
+}
