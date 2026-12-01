@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - 'Brocard 猜想的大间隙障碍/**'
+      - 'Brocard 有限前段的短证明/**'
       - '.github/workflows/brocard-gap-obstructions.yml'
   pull_request:
     paths:
       - 'Brocard 猜想的大间隙障碍/**'
+      - 'Brocard 有限前段的短证明/**'
       - '.github/workflows/brocard-gap-obstructions.yml'
   workflow_dispatch:
 
@@ -46,6 +48,16 @@ jobs:
       - name: Independently audit every local declaration and its axioms
         working-directory: 'Brocard 猜想的大间隙障碍'
         run: bash scripts/verify.sh --audit-only
+      - name: Verify the expanded finite shorter proof and its native axioms
+        working-directory: 'Brocard 有限前段的短证明'
+        run: bash scripts/verify.sh
+      - name: Upload the finite-step axiom report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: brocard-finite-step-axioms
+          path: 'Brocard 有限前段的短证明/current-standalone.log'
+          if-no-files-found: ignore
       - name: Upload the fresh axiom report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -101,12 +101,14 @@ locked even when upstream `inputRev` records a branch name.
   parent's run of `scripts/Audit.lean`. It imported byte-identical, previously
   compiled parent objects; it was not a fresh standalone Lake build. Every
   collected axiom is in the three-name allowlist above.
-- This packaging task does **not** rerun Lean, dependency resolution, cache
-  download or GitHub CI. Source bytes, import closure, lock structure,
-  recorded axiom output and parser rejection cases are checked locally.
-  Fresh standalone dependency resolution, `lake build AllResults`, cache
-  download and hosted CI remain to be tested by the publisher. See the
-  [packaging check record](verification/package-check.json).
+- The original packaging-only check covered source bytes, import closure,
+  lock structure, recorded axiom output and parser rejection cases; see the
+  historical [packaging check record](verification/package-check.json).
+  The publisher subsequently completed a clean Linux dependency setup, rebuilt
+  all ten modules and freshly audited all 46 declarations in successful
+  [hosted CI run 46583465955](https://github.com/science-prince/ai-math-research-2026/actions/runs/46583465955)
+  at commit `a453318bb40d84ebd0b4e45b11db5deece7a1e89`. The workflow reruns
+  these checks for later changes.
 - The [CI workflow](../.github/workflows/brocard-gap-obstructions.yml) pins the
   existing repository's checkout and lean-action commits, enables the Mathlib
   cache, builds `AllResults`, then independently audits all local declarations.
