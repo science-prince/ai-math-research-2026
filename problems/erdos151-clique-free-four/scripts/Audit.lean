@@ -1,4 +1,4 @@
-import AllResults
+import CoreResults
 
 #print axioms Erdos151Topic14.H_attained
 #print axioms Erdos151Topic14.transversal_of_edge_coloring
