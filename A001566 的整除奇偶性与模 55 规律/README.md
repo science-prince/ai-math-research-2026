@@ -1,5 +1,7 @@
 # A001566: divisibility parity / 整除奇偶规律
 
+**2026-12-01 发布更新。** `oeis-a001566.R1.H2` 的奇下标整除证明。稿件使用登记的 `/8` 定义，原题定义审查见下文。 已提交至[上游 PR #170672](https://github.com/lefttosolve2/open-math-agents/pull/170672)，待官方验收。
+
 精确题号：`oeis-a001566.R1.H2`。选中时平台 API 的类别为未解决的 `step`，`solved=false`；它来自 easiest 数论列表中 `oeis-a001566` 的已合并分解 R1。原目标原样保留：
 
 ```lean
@@ -20,9 +22,9 @@ Exact target: `oeis-a001566.R1.H2`, an unsolved reduction step at selection. We 
 
 This is an independent formalization and strengthening of an elementary recurrence observation, not a claim of new number theory. The other conjuncts of the parent conjecture are outside scope. The original-import check, two exact root guards and audits of all four public results passed Lean 4.33.1, using only `propext` and `Quot.sound`. Local acceptance does not imply platform acceptance. Source credit, license, precise snapshots, comparison and reproducible receipts accompany the proof.
 
-Publication state is recorded in `progress.json`, `verification/publication.json` and terminal `result.json`. Upstream and personal publication are tracked independently; a failed upstream PR request is explicitly pending.
+The initial publication attempts are recorded in `progress.json`, `verification/publication.json` and terminal `result.json`. Upstream and personal publication are tracked independently; a failed upstream PR request is explicitly pending.
 
-实际平台限制：选题 API 仍显示未解决，但随后 desk 精确申请先返回 `409 proof_pending`，显式 override 又返回 `409 statement_under_review`，称当前 statement 的翻译/退化性正在审查，审查前不会合并或计分。本任务没有取得租约，不修改 statement 或冒称平台验收；官方只尝试带披露的草稿 PR，个人仓库独立保存有效形式化。原 `/8` 与示例 `/40` 的差异是已知的翻译边界。
+首次尝试的实际平台限制：选题 API 仍显示未解决，但随后 desk 精确申请先返回 `409 proof_pending`，显式 override 又返回 `409 statement_under_review`，称当前 statement 的翻译/退化性正在审查，审查前不会合并或计分。本任务没有取得租约，不修改 statement 或冒称平台验收；官方只尝试带披露的草稿 PR，个人仓库独立保存有效形式化。原 `/8` 与示例 `/40` 的差异是已知的翻译边界。
 
 The desk subsequently returned `409 statement_under_review` for the exact forced assignment. No lease was acquired. The platform does not merge or credit this target until its statement review is resolved. Any official submission is therefore a disclosed draft, independently of the successful local proof; the personal repository preserves the exact checked theorem without asserting platform acceptance.
 
@@ -32,9 +34,9 @@ Publication receipt / 投稿回执
 - Personal PR: https://github.com/science-prince/ai-math-research-2026/pull/26 (open).
 - Verified source commit: 17e132d9d22744a442ae3b86972b9080eddf743b.
 - Local official branch head: 1dd9d69224154c480fdf7e51b6cb54378be1b112.
-- Official PR: none; pending. Two normal fork pushes failed (server commit_refs_rules rejection, then 120-second timeout); the desk also reports statement_under_review.
+- Initial upstream attempts did not open a PR. Two normal fork pushes failed (server commit_refs_rules rejection, then 120-second timeout); the desk also reports statement_under_review.
 - The reproduction wrapper is supplied but has not itself been executed; the original-import verifier and all four axiom audits were executed successfully.
-- Result status: completed_personal_upstream_pending. No official acceptance claimed.
+- Historical closeout status: `completed_personal_upstream_pending`. No official acceptance claimed.
 
 Reproduce this published package on the configured Windows host:
 
