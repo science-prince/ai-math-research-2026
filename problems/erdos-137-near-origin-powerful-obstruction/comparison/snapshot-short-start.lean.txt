@@ -1,0 +1,22 @@
+private theorem short_start {n k : ℕ} (hk : 2 ≤ k) (hn : n < k) :
+    ∃ p : ℕ, (∏ j ∈ Icc (n+1) (n+k), j).factorization p = 1 := by
+  obtain ⟨p, hp, hlow, hhigh⟩ := Nat.exists_prime_lt_and_le_two_mul ((n+k)/2) (by omega)
+  have hI : p ∈ Icc (n+1) (n+k) := mem_Icc.mpr ⟨by omega, by omega⟩
+  refine ⟨p, ?_⟩
+  rw [Nat.factorization_prod_apply (fun j hj => by have := (mem_Icc.mp hj).1; omega)]
+  rw [sum_eq_single_of_mem p hI]
+  · exact hp.factorization_self
+  · intro j hj hne
+    apply Nat.factorization_eq_zero_of_not_dvd
+    rintro ⟨c, hc⟩
+    have hpos := (mem_Icc.mp hj).1
+    have hbig := (mem_Icc.mp hj).2
+    have hc2 : 2 ≤ c := by
+      by_contra! h
+      interval_cases c <;> simp_all
+    have hh := Nat.mul_le_mul_left p hc2
+    omega
+
+/-- The unrestricted consecutive-integer statement follows from the strong version. -/
+theorem of_strong
+    (hStrong : ∀ k l n : ℕ, 3 ≤ k → 2 ≤ l → firstPrimeAtLeast k ≤ n + k →

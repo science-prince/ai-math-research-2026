@@ -1,0 +1,48 @@
+private theorem nextPrime_spec (k : ℕ) :
+    k ≤ firstPrimeAtLeast k ∧ (firstPrimeAtLeast k).Prime := by
+  exact Nat.find_spec (Nat.exists_infinite_primes k)
+
+private theorem interval_factorization_of_unique {n k p m : ℕ}
+    (hm : m ∈ Icc (n + 1) (n + k))
+    (hunique : ∀ j ∈ Icc (n + 1) (n + k), j ≠ m → ¬ p ∣ j) :
+    (∏ j ∈ Icc (n + 1) (n + k), j).factorization p = m.factorization p := by
+  rw [Nat.factorization_prod_apply (fun j hj => by
+    have := (mem_Icc.mp hj).1
+    omega)]
+  exact sum_eq_single_of_mem m hm (fun j hj hjm =>
+    Nat.factorization_eq_zero_of_not_dvd (hunique j hj hjm))
+
+theorem short_interval (k l n : ℕ) (hk : 3 ≤ k) (hl : 2 ≤ l)
+    (hend : firstPrimeAtLeast k ≤ n + k) (hn : n ≤ k) :
+    ∃ p, k ≤ p ∧ p.Prime ∧
+      ¬ (l ∣ Nat.factorization (∏ m ∈ Icc (n + 1) (n + k), m) p) := by
+  obtain ⟨q, hq, hqlo, hqhi⟩ :=
+    Nat.exists_prime_lt_and_le_two_mul ((n + k) / 2) (by omega)
+  have hpExists : ∃ p, k ≤ p ∧ p.Prime ∧ n + k < 2 * p ∧ p ≤ n + k := by
+    by_cases hqk : k ≤ q
+    · exact ⟨q, hqk, hq, by omega, by omega⟩
+    · exact ⟨firstPrimeAtLeast k, (nextPrime_spec k).1, (nextPrime_spec k).2,
+        by have := (nextPrime_spec k).1; omega, hend⟩
+  obtain ⟨p, hpk, hp, hpbig, hpend⟩ := hpExists
+  have hpmem : p ∈ Icc (n + 1) (n + k) := mem_Icc.mpr ⟨by omega, hpend⟩
+  refine ⟨p, hpk, hp, ?_⟩
+  rw [interval_factorization_of_unique hpmem, hp.factorization_self]
+  · exact fun h => by have := Nat.le_of_dvd (by decide : 0 < 1) h; omega
+  · intro j hj hjp hdvd
+    rcases hdvd with ⟨a, ha⟩
+    have hjlo := (mem_Icc.mp hj).1
+    have hjhi := (mem_Icc.mp hj).2
+    have haPos : 0 < a := by
+      by_contra! h
+      have : a = 0 := by omega
+      simp [this] at ha
+      omega
+    have haOne : a = 1 := by
+      by_contra h
+      have htwo : 2 ≤ a := by omega
+      have := Nat.mul_le_mul_left p htwo
+      omega
+    exact hjp (by simpa [haOne] using ha)
+
+theorem long_prime_occurs_once {n k p m : ℕ} (hpk : k ≤ p)
+    (hm : m ∈ Icc (n + 1) (n + k)) (hpm : p ∣ m) :
