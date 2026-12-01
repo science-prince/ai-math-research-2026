@@ -1,0 +1,12 @@
+name = "giuga_three_prime_factor_classification"
+version = "1.0.0"
+defaultTargets = []
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"

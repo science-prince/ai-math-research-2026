@@ -1,0 +1,45 @@
+name: Giuga three-prime-factor classification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'problems/giuga-three-prime-factor-classification/**'
+      - '.github/workflows/giuga-three-prime-factor-classification.yml'
+  pull_request:
+    paths:
+      - 'problems/giuga-three-prime-factor-classification/**'
+      - '.github/workflows/giuga-three-prime-factor-classification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: 'problems/giuga-three-prime-factor-classification'
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+      - name: Verify exact theorem and allowed axioms
+        working-directory: problems/giuga-three-prime-factor-classification
+        run: bash scripts/verify.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: giuga-three-prime-factor-kernel-audit
+          path: |
+            problems/giuga-three-prime-factor-classification/verification/current-axioms.log
+            problems/giuga-three-prime-factor-classification/SHA256SUMS
+            problems/giuga-three-prime-factor-classification/proofs/Proof.lean
+          if-no-files-found: ignore
