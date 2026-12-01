@@ -1,0 +1,32 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-008\erdos-straus-fixed-denominator-divisors\verification\ExactAudit.lean:49:44: warning: Variable name `hz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-008\erdos-straus-fixed-denominator-divisors\verification\ExactAudit.lean:95:31: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Erdos242.FixedDenominator.divisor_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+{
+  "problem": "Erdos242.FixedDenominator.divisor_criterion",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "proof_sha256": "97d6c4d4bc7b3d14a5115880b86e3da126862bc30300517f556dd5504647e274",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "original_import": "FormalConjectures.ErdosProblems.«242»",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "root_guard": "\nexample (n x : ℕ) (hn : 2 < n) (hx : 1 ≤ x) (hxn : n < 4 * x) :\n    (∃ y z : ℕ, x < y ∧ y < z ∧ (4 / n : ℚ) = 1 / x + 1 / y + 1 / z) ↔\n    (∃ d : ℕ, 0 < d ∧ d < n * x ∧ d ∣ (n * x) ^ 2 ∧\n      (4 * x - n) ∣ n * x + d ∧ (4 * x - n) ∣ n * x + (n * x) ^ 2 / d ∧\n      (4 * x - n) * x < n * x + d) :=\n  _root_.Erdos242.FixedDenominator.divisor_criterion n x hn hx hxn\n#print axioms Erdos242.FixedDenominator.divisor_criterion\n",
+  "log": "lean-97d6c4d4bc7b.log",
+  "checked_at": "2026-12-01T09:53:08.895760+00:00",
+  "scope": "Independent subtheorem exact expanded root guard; not the original open conjecture"
+}
