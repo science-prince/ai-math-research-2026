@@ -1,0 +1,21 @@
+name = "erdos_moser_odd_exponents"
+defaultTargets = ["ExactAudit"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "OMAReductions"
+globs = ["OMAReductions.+"]
+
+[[lean_lib]]
+name = "ExactAudit"
