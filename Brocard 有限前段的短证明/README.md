@@ -42,6 +42,8 @@ bash scripts/verify.sh
 个人 fork 分支为 `oma/Brocard.brocard_conjecture.R2.H1-shorter`，基于
 upstream main `a744c8c505b50468e0e4c7b16082c74003680e27`。
 fork commit 为 `caddac448b98405d3afef4c996335b73d86db99d`，仅改一个证明文件。
+归档保留已编译的原始 Windows CRLF 字节；fork 的 Git blob 使用 LF。
+已逐字节核对二者仅换行不同，两个 SHA-256 分别记录在 `verification.json`。
 截至 2026-12-01 14:04（UTC+8），官方 PR 创建接口仍返回 HTTP 502；
 随后按完整 head 分支查询得到空列表。目前未取得官方 PR 或 accepted/merged。
 研究仓库 PR 不等同于官方解题记录。
