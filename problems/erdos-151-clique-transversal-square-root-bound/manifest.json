@@ -1,0 +1,23 @@
+{
+  "problem_id": "Erdos151.erdos_151.variants.sqrt_bound",
+  "proof_path": "proofs/Erdos151.erdos_151.variants.sqrt_bound.lean",
+  "proof_sha256": "e43ea1286ad7350eacc529f4ceec6e026970f1c7774e423106cffa37d50406ec",
+  "audit_sha256": "78554e1ce99dc6e55282ff8d0597d5190524f1d0e9de7ec7150a1d017a9c865e",
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "root_guard": "example : type_of% @_root_.Erdos151.erdos_151.variants.sqrt_bound := _root_.OMA.solution",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "upstream_main_comparison": {
+    "commit": "ed61455b42fa93a252f8b0c619238dcd4c17e0de",
+    "blob": "f36567023ddce7b1f41bef44c0ba8bda52134191",
+    "length": 1013
+  },
+  "effective_length": 959,
+  "publication_scope": "personal_only_per_user",
+  "upstream_required": false
+}

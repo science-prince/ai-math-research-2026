@@ -1,0 +1,31 @@
+{
+  "problem_id": "Erdos151.erdos_151.variants.sqrt_bound",
+  "claim": "Independent proof optimization of a known result; not a solution of the open parent conjecture.",
+  "main": {
+    "commit": "ed61455b42fa93a252f8b0c619238dcd4c17e0de",
+    "blob": "f36567023ddce7b1f41bef44c0ba8bda52134191",
+    "length": 1013
+  },
+  "open_pr": {
+    "number": 115275,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/115275",
+    "head": "8a73bfcf8a361f253beb6cea02c35bb77339cb96",
+    "blob": "da30e1374c874e5660fa30d51a62de0f136c624b",
+    "length": 1127,
+    "state": "open; base main confirmed by refreshed search",
+    "official_verdict": "not retrieved (metadata endpoints 503; source retrieved by Git)"
+  },
+  "candidate": {
+    "sha256": "e43ea1286ad7350eacc529f4ceec6e026970f1c7774e423106cffa37d50406ec",
+    "length": 959,
+    "local_status": "accepted: exact original import, root target, and standard axioms"
+  },
+  "lease": {
+    "http": 409,
+    "response": "already_solved",
+    "held": false
+  },
+  "advantage": "Direct finite-cardinality maximality contradiction removes the maximal-set conversion; preserves graph-theoretic dichotomy and exact statement.",
+  "publication_scope": "personal_only_per_user",
+  "upstream_required": false
+}
