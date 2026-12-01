@@ -1,0 +1,66 @@
+{
+  "verdict": "accepted",
+  "exit_code": 0,
+  "proof_sha256": "24c0e64d54e0b491b31e6af176243d7e92632ad7f7de00a30de370be79f9e505",
+  "proof_bytes": 3120,
+  "parent_root": "OeisA261307.conjecture",
+  "original_parent_proved": false,
+  "parent_guard": "exact type equality only",
+  "original_import": "FormalConjectures.OEIS.«261307»",
+  "original_module_sha256": "76d52bfd626c0463db89a43e202d9ffe21ab24d52bdae27232f7949b6564c4fa",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "root_guards": "\nexample : (type_of% @_root_.OeisA261307.conjecture) =\n    (∀ n : ℕ, 2 < n → OeisA261307.a n = 0 → Nat.Prime (7 * n + 6)) := rfl\n\nexample : ∀ n : ℕ, 0 < n → 0 < OeisA261307.a n →\n    ∃ t : ℕ, 0 < t ∧ t ≤ OeisA261307.a n ∧ OeisA261307.a (n + t) = 0 ∧\n      ∀ k : ℕ, k < t → 0 < OeisA261307.a (n + k) :=\n  @_root_.OeisA261307.Excursions.first_zero\n\nexample : ∀ n : ℕ, 0 < n → 0 < OeisA261307.a n →\n    ∃ t : ℕ, 0 < t ∧ t ≤ OeisA261307.a n ∧ OeisA261307.a (n + t) = 0 ∧\n      (∀ k : ℕ, k < t → 0 < OeisA261307.a (n + k)) ∧\n      (∑ k ∈ Finset.range t, Nat.gcd (OeisA261307.a (n + k)) (7 * (n + k) + 6)) =\n        OeisA261307.a n :=\n  @_root_.OeisA261307.Excursions.first_zero_decrement_sum\n\nexample : ∀ N : ℕ, ∃ n : ℕ, N < n ∧ OeisA261307.a n = 0 :=\n  @_root_.OeisA261307.Excursions.unbounded_zeros\n#print axioms OeisA261307.Excursions.step\n#print axioms OeisA261307.Excursions.positive_step\n#print axioms OeisA261307.Excursions.positive_decrease\n#print axioms OeisA261307.Excursions.zero_within\n#print axioms OeisA261307.Excursions.first_zero\n#print axioms OeisA261307.Excursions.sum_of_decrements\n#print axioms OeisA261307.Excursions.first_zero_decrement_sum\n#print axioms OeisA261307.Excursions.unbounded_zeros\n",
+  "axioms": {
+    "OeisA261307.Excursions.step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OeisA261307.Excursions.positive_step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OeisA261307.Excursions.positive_decrease": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OeisA261307.Excursions.zero_within": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OeisA261307.Excursions.first_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OeisA261307.Excursions.sum_of_decrements": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OeisA261307.Excursions.first_zero_decrement_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OeisA261307.Excursions.unbounded_zeros": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "audited_declarations": [
+    "OeisA261307.Excursions.step",
+    "OeisA261307.Excursions.positive_step",
+    "OeisA261307.Excursions.positive_decrease",
+    "OeisA261307.Excursions.zero_within",
+    "OeisA261307.Excursions.first_zero",
+    "OeisA261307.Excursions.sum_of_decrements",
+    "OeisA261307.Excursions.first_zero_decrement_sum",
+    "OeisA261307.Excursions.unbounded_zeros"
+  ],
+  "source_log": "lean-20261201-193529.log",
+  "exact_audit": "ExactAudit-20261201-193529.lean",
+  "exact_audit_sha256": "0b0d1389316a0fcddb3ed26ab0c131059599797c2c3191ba295808432b518a26",
+  "checked_at": "2026-12-01T11:41:17.504039+00:00",
+  "scope": "independent positive-excursion bounds and unbounded zero indices"
+}
