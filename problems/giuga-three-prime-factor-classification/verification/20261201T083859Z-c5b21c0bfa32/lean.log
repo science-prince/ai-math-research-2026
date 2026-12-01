@@ -1,0 +1,2 @@
+'AgohGiuga.ThreePrimeFactors.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgohGiuga.ThreePrimeFactors.product_eq_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-12-01T08:49:03.179255+00:00",
+  "source_request": "https://lefttosolve.com/api/problems?kind=known&sort=easiest&limit=3&offset=75",
+  "scope": "summary of the three cards actually inspected; no further candidate screening",
+  "candidates": [
+    {
+      "id": "KaplanskyUInvariant.u_invariant_values.variants.not_seven",
+      "difficulty": 30,
+      "decision": "not selected; quadratic-form infrastructure"
+    },
+    {
+      "id": "KaplanskyUInvariant.u_invariant_values.variants.not_three",
+      "difficulty": 30,
+      "decision": "not selected; quadratic-form infrastructure"
+    },
+    {
+      "id": "AgohGiuga.agoh_giuga.variants._1000_le_digits_length_of_isStrongGiuga",
+      "difficulty": 31,
+      "decision": "selected source; fixed independent three-prime local-criterion classification"
+    }
+  ]
+}
