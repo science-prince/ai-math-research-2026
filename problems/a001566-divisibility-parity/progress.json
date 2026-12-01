@@ -1,0 +1,79 @@
+{
+  "status": "completed_personal_upstream_pending",
+  "problem_id": "oeis-a001566.R1.H2",
+  "title": "A001566: divisibility parity and complete modulo 55 law",
+  "category": "open reduction step at selection; subsequent desk statement_under_review",
+  "batch": "admin5-20261201-0001",
+  "slot": "A",
+  "single_problem": true,
+  "case_dir": "E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin5-20261201-0001\\a001566-divisibility-parity",
+  "lean_verified": true,
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "upstream_pr": null,
+  "research_pr": "https://github.com/science-prince/ai-math-research-2026/pull/26",
+  "research_commit": "17e132d9d22744a442ae3b86972b9080eddf743b",
+  "blocker": "Official pending: exact desk HTTP 409 statement_under_review; no lease. First normal fork push rejected with fatal error in commit_refs_rules; second normal push timed out after 120 seconds. No official PR or acceptance obtained. No remote fork branch was verified.",
+  "scope": "Exact H2 and a stronger complete residue law for the same recurrence; parent is refuted in a different conjunct",
+  "truth_boundary": "No claim of mathematical novelty, priority, parent conjecture solution, or official acceptance",
+  "updated_at": "2026-12-01T08:22:36.544624+00:00",
+  "proof_sha256": "fa51fe3158faec99d4cadc053c7cec371682a0f85bbd0561d857cf0a82aa7cb6",
+  "validation": {
+    "problem_id": "oeis-a001566.R1.H2",
+    "verdict": "accepted",
+    "scope": "Local Lean kernel, original import, exact root and explicit target guards; not official acceptance",
+    "exit_code": 0,
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "official_base": "5d618dea283b5263c71756e37a527e264f03c011",
+    "proof_sha256": "fa51fe3158faec99d4cadc053c7cec371682a0f85bbd0561d857cf0a82aa7cb6",
+    "axioms_by_declaration": {
+      "OMA.solution": [
+        "Quot.sound",
+        "propext"
+      ],
+      "A001566DivisibilityParity.term_residues": [
+        "Quot.sound",
+        "propext"
+      ],
+      "A001566DivisibilityParity.quotient_residues": [
+        "Quot.sound",
+        "propext"
+      ],
+      "A001566DivisibilityParity.divides_iff": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "root_guard": "example : _root_.OMA.R_oeis_a001566_R1.H2 := _root_.OMA.solution",
+    "unfolded_guard": "example : ∀ k : ℕ, 55 ∣ _root_.OMA.S_oeis_a001566.a (2 * k + 1) := _root_.OMA.solution",
+    "original_sources": {
+      "statements/oeis-a001566.lean": {
+        "sha256": "100a63cf41ffe0a814c4e2bbe5eede4cfd160be67f420d30ce2fbb26a83f77a9",
+        "git_blob": "84de79ad92d2fdf3fabcde27cf0b7d81c7ec3d48"
+      },
+      "reductions/oeis-a001566.R1.lean": {
+        "sha256": "a0b84173bf7d77625b4eac7deeb2c79fe88f862ddf051a90c337b3c8ad912163",
+        "git_blob": "b5d1f24b31b639c3b91b338ebabe4e0ea25e953b"
+      }
+    },
+    "log": "verification\\20261201T080724\\original-import.log",
+    "checked_at": "2026-12-01T16:07:32.517354+08:00"
+  },
+  "research_source_commit": "17e132d9d22744a442ae3b86972b9080eddf743b",
+  "upstream_local_head": "1dd9d69224154c480fdf7e51b6cb54378be1b112",
+  "upstream_remote_head": null,
+  "category_at_selection": "open reduction step; solved=false",
+  "subagents_spawned": 0,
+  "lease": null,
+  "contribution": "Exact H2, two quotient residues and complete divisibility characterization; independent elementary formalization",
+  "package_reproduction_wrapper_executed": false,
+  "original_import_verifier_executed": true,
+  "changed_paths": [
+    "E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin5-20261201-0001",
+    "E:\\我的文件（Vibe Coding）\\AI4MATH\\聊天板.txt"
+  ],
+  "progress": "terminal; no new target, no active Lean or child agent; personal PR open; upstream bounded attempts stopped"
+}

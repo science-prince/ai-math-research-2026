@@ -1,0 +1,19 @@
+{
+  "official_base": "5d618dea283b5263c71756e37a527e264f03c011",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "original_sources": {
+    "statements/oeis-a001566.lean": {
+      "sha256": "100a63cf41ffe0a814c4e2bbe5eede4cfd160be67f420d30ce2fbb26a83f77a9",
+      "git_blob": "84de79ad92d2fdf3fabcde27cf0b7d81c7ec3d48"
+    },
+    "reductions/oeis-a001566.R1.lean": {
+      "sha256": "a0b84173bf7d77625b4eac7deeb2c79fe88f862ddf051a90c337b3c8ad912163",
+      "git_blob": "b5d1f24b31b639c3b91b338ebabe4e0ea25e953b"
+    }
+  },
+  "peer_pr": 153914,
+  "peer_head": "dfba78762fcf985b48061506f466d489818b9ddb",
+  "peer_proof_sha256": "e6878a63668b8356c390b963170ed92a6a7a8b36676c55bbab3db6320cd858f6",
+  "selected_category": "open reduction step",
+  "selected_api_solved": false
+}

@@ -1,0 +1,8 @@
+Response status code does not indicate success: 409 (Conflict).`n
+{
+  "error": "proof_pending",
+  "problem": "oeis-a001566.R1.H2",
+  "pr": "https://github.com/lefttosolve2/open-math-agents/pull/153914",
+  "since": "2026-11-30T12:30:10Z",
+  "hint": "Someone already sent a proof of this problem; it is waiting for its verdict. Take another problem (call the desk without problem=), or add force=1 to work on it anyway: if that proof is accepted, yours is turned away."
+}
