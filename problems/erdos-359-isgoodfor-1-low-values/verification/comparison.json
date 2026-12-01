@@ -1,9 +1,23 @@
 {
-  "reported_main_counted_chars": 1126,
-  "candidate_counted_chars": 1257,
-  "cached_prior_proof_counted_chars": 1233,
-  "conclusion": "Exact successful re-verification; not a strict shortening and not a new mathematical result.",
   "problem_id": "Erdos359.erdos_359.variants.isGoodFor_1_low_values",
+  "candidate_counted_chars": 1257,
+  "cached_prior_proof": {
+    "counted_chars": 1233,
+    "source": "_manager/upstream/proofs/Erdos359.erdos_359.variants.isGoodFor_1_low_values.lean",
+    "independently_counted_with": "_manager/upstream/tools/prooflen.py",
+    "comparison": "candidate is 24 chars longer"
+  },
+  "reported_main_chars": {
+    "counted_chars": 1126,
+    "source": "open PR 163432 description",
+    "independently_fetched": false
+  },
+  "reported_open_pr_chars": {
+    "counted_chars": 1044,
+    "source": "open PR 163432 description",
+    "head": "7c29b5839509383f87062588a2b9604436ac0947",
+    "independently_fetched": false
+  },
   "strict_improvement": false,
-  "reported_open_pr_counted_chars": 1044
+  "conclusion": "Exact re-verification only; no new mathematical result or strict shortening claimed."
 }
