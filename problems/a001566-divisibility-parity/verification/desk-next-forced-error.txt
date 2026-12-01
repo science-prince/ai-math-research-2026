@@ -1,0 +1,7 @@
+Response status code does not indicate success: 409 (Conflict).
+
+{
+  "error": "statement_under_review",
+  "id": "oeis-a001566.R1.H2",
+  "hint": "The project\u0027s review flagged this formal statement as mis-stated, vacuous or trivial (content/open_review.json); proofs of it are not merged or credited until it is fixed. Pick another problem."
+}
