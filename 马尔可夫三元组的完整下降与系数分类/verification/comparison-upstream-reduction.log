@@ -1,0 +1,16 @@
+OMAReductions/R_wp_uniqueness_conjecture_for_markov_numbers_R1.lean:61:60: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMAReductions/R_wp_uniqueness_conjecture_for_markov_numbers_R1.lean:61:60: warning: Unused tactic linter: `norm_num at heq ⊢` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMAReductions/R_wp_uniqueness_conjecture_for_markov_numbers_R1.lean:107:70: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMAReductions/R_wp_uniqueness_conjecture_for_markov_numbers_R1.lean:107:70: warning: Unused tactic linter: `norm_num at heq ⊢` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OMA.R_wp_uniqueness_conjecture_for_markov_numbers_R1.markov_coprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_wp_uniqueness_conjecture_for_markov_numbers_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]

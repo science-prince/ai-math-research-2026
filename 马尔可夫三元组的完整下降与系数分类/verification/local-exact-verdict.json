@@ -1,0 +1,70 @@
+{
+  "verdict": "accepted",
+  "scope": "independent exact target and original predicate bridge; not parent conjecture",
+  "checked_at": "2026-12-01T13:43:13.735507+00:00",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "proof_sha256": "bcdf535439c17251e1b79d5089d32d8d41073561fbe7ceac5726f144e9721a9f",
+  "input_sha256": {
+    "Proof.lean": "bcdf535439c17251e1b79d5089d32d8d41073561fbe7ceac5726f144e9721a9f",
+    "ExactAudit.lean": "699cdfb8b19b27e07d7e76ffb22898d8163ce6dd1b81168a1f361f38ff9c1925",
+    "OMAStatements/S_wp_uniqueness_conjecture_for_markov_numbers.lean": "8cbdf4d8be903b38e18521d0bc07ac76f41c79550ca822edb16b04537d3f7e7b",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile.toml": "e4293864c5e96f27ab65c8753a61c0cf6bb4ae42c54e08d8802e98309c27b021",
+    "lake-manifest.json": "0cb1ac4202f813abdc7239363cc6c90ed99e9723fb4635167e30dc99f4b12cfd"
+  },
+  "axioms": {
+    "MarkovHurwitz.Solution.vieta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkovHurwitz.ordered_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkovHurwitz.generation_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkovHurwitz.coefficient_classification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkovHurwitz.original_target_type_guard": [
+      "propext"
+    ],
+    "MarkovHurwitz.expanded_generation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkovHurwitz.normalized_generation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compilations": [
+    {
+      "source": "OMAStatements/S_wp_uniqueness_conjecture_for_markov_numbers.lean",
+      "exit_code": 0,
+      "log": "source-import.log"
+    },
+    {
+      "source": "Proof.lean",
+      "exit_code": 0,
+      "log": "proof.log"
+    },
+    {
+      "source": "ExactAudit.lean",
+      "exit_code": 0,
+      "log": "exact-audit.log"
+    }
+  ],
+  "original_parent_proved": false,
+  "exit_code": 0
+}

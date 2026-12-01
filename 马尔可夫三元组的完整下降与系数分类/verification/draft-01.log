@@ -1,0 +1,42 @@
+Proof.lean:93:14: error: Function expected at
+  Int.toNat_lt_toNat ?m.107
+but this term has type
+  Int.toNat ?m.105 < Int.toNat ?m.106 ↔ ?m.105 < ?m.106
+
+Note: Expected a function because this term is being applied to the argument
+  (by dsimp [d]; linarith)
+Proof.lean:93:37: error: linarith failed to find a contradiction
+k : ℤ
+n : ℕ
+ih : ∀ m < n, ∀ {x y z : ℤ}, Solution k x y z → x ≤ y → y ≤ z → (x + y + z).toNat = m → Generated k x y z
+x y z : ℤ
+h : Solution k x y z
+hxy : x ≤ y
+hyz : y ≤ z
+hn : (x + y + z).toNat = n
+hdpos : 0 < k * x * y - z
+hdy : k * x * y - z ≤ y
+hdlt : k * x * y - z < z
+d : ℤ := k * x * y - z
+hd : Solution k x y d
+a✝ : ?m.106 ≤ 0
+⊢ False
+failed
+Proof.lean:136:19: error: Type mismatch
+  ih
+has type
+  Solution k✝ x✝ y✝ z✝ → k✝ = 1 ∨ k✝ = 3
+but is expected to have type
+  k✝ = 1 ∨ k✝ = 3
+Proof.lean:137:21: error: Type mismatch
+  ih
+has type
+  Solution k✝ x✝ y✝ z✝ → k✝ = 1 ∨ k✝ = 3
+but is expected to have type
+  k✝ = 1 ∨ k✝ = 3
+Proof.lean:138:20: error: Type mismatch
+  ih
+has type
+  Solution k✝ x✝ y✝ z✝ → k✝ = 1 ∨ k✝ = 3
+but is expected to have type
+  k✝ = 1 ∨ k✝ = 3
