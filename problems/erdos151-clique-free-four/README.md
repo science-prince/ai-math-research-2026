@@ -52,6 +52,17 @@
 本地使用已核验 `AllResults` 缓存；公开源码只替换 imports，映射和两份 SHA-256 记录在
 [`verification/additional-theorems.json`](verification/additional-theorems.json)，由 CI 重新验证公开 imports。
 
+## 八顶点代表证书与完整有限计算
+
+[`scout-local/`](scout-local/README.md) 收录完整离线数据、生成器及独立验证器。
+410 个无三角形图同构类中，403 个可适配、7 个不可适配；三个边极小障碍都只有十条边。
+在本发布目录复制后重新执行独立验证器已经通过，回执为
+[`verification/local-finite-check.json`](verification/local-finite-check.json)。
+
+Lean 代表证书已改成 36 个小模块。其局部样例已在本地通过，完整表等待公开 CI；
+表不计入此前本地通过的 30 个定理。公开审计清单另包含 9 个表入口或辅助定理。
+所有代表证书也不构成“同构分类完备性已形式化”的声明，分类覆盖仍由独立计算保证。
+
 ## 复现
 
 固定 Lean **4.33.1**；Formal Conjectures commit
@@ -64,6 +75,7 @@ cd problems/erdos151-clique-free-four
 lake exe cache get
 bash scripts/verify.sh
 python3 scout-obstruction/verify_paley17.py
+python3 scout-local/verify_certificates.py
 ```
 
 `verify.sh` 构建七个核心模块及新增模块，重新输出声明清单中全部定理的公理依赖，再逐一检查。

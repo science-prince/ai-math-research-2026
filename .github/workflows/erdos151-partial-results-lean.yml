@@ -36,7 +36,7 @@ jobs:
           lake-package-directory: problems/erdos151-clique-free-four
           auto-config: 'false'
           build: 'true'
-          build-args: '+FormalConjectures.ErdosProblems.151'
+          build-args: '.lake/packages/formal_conjectures/FormalConjectures/ErdosProblems/151.lean'
           test: 'false'
           lint: 'false'
           mk_all-check: 'false'
@@ -50,6 +50,9 @@ jobs:
       - name: Reproduce the incidence diagnostic certificates
         working-directory: problems/erdos151-clique-free-four
         run: python3 scout-combinatorics/check_certificates.py
+      - name: Independently verify the eight-vertex classification
+        working-directory: problems/erdos151-clique-free-four
+        run: python3 scout-local/verify_certificates.py
       - name: Upload verification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -59,4 +62,5 @@ jobs:
             problems/erdos151-clique-free-four/verification/axioms.log
             problems/erdos151-clique-free-four/verification/ci-axioms.json
             problems/erdos151-clique-free-four/scout-obstruction/paley17-finite-check.json
+            problems/erdos151-clique-free-four/scout-local/verification.json
           if-no-files-found: ignore

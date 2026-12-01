@@ -1,0 +1,12 @@
+c c(edge)=0 gives (x_u or x_v); c(edge)=1 gives (-x_u or -x_v)
+p cnf 8 10
+2 3 0
+1 4 0
+-4 -5 0
+-3 -6 0
+5 6 0
+-2 -7 0
+5 7 0
+-1 -8 0
+6 8 0
+7 8 0

@@ -1,0 +1,221 @@
+{
+  "scope": "Finite computation and representative certificates; no Lean isomorphism-coverage proof",
+  "files": [
+    {
+      "source": "scout-local/classification.json",
+      "sha256": "41bfdf459e0aa57702578b11209f3604879a41365f73c701577855873322b9a2"
+    },
+    {
+      "source": "scout-local/compact-certificates.json",
+      "sha256": "603bf1e55d719fc85c76c7887d6f8cf3a8ad835745fffc2c54eb6062ab7a6f42"
+    },
+    {
+      "source": "scout-local/augmentation-closure.json",
+      "sha256": "313b0284c2400fb8660b0ce9dde87e797609ce2655c66858767c12b0dbd502db"
+    },
+    {
+      "source": "scout-local/obstruction-certificates.json",
+      "sha256": "36d0a34a57454c773694720df386c7eaf28a982d7db8a79cc39a575d0f242fb2"
+    },
+    {
+      "source": "scout-local/m8-deletion-analysis.json",
+      "sha256": "b560414b10c52e77ee82458ef6cab7f85ace69f3eb0cd6a507afe2db744f44c2"
+    },
+    {
+      "source": "scout-local/trianglefree8-canonical.g6",
+      "sha256": "28d51cbdbd7d903b20a34268181b3717d051e52c32f18825fea105d1372e8ead"
+    },
+    {
+      "source": "scout-local/sources.json",
+      "sha256": "e04953e8c0cf647a0a7f5d2ad268dbd211ccc389c4647fa34e4019b63e1c4353"
+    },
+    {
+      "source": "scout-local/research.py",
+      "sha256": "123ecfed81c549420c88ef5e4293aea3a43599c68b6c1a4ab66e0c5b30addbff"
+    },
+    {
+      "source": "scout-local/verify_certificates.py",
+      "sha256": "4d57a44ea64702e1e7b23eb4f8b9223e9239089474ac13bbdd0e45b185235897"
+    },
+    {
+      "source": "scout-local/generate_lean.py",
+      "sha256": "053f35c39000b06118eb46fc841647da65af6311954f4039caa58ff440103626"
+    },
+    {
+      "source": "scout-local/lean-certificate-manifest.json",
+      "sha256": "dcef27b9b3eba4a9d88114903be933c1271f13f6162db832e308f81f8a415171"
+    },
+    {
+      "source": "scout-local/F1.cnf",
+      "sha256": "f027603f7769ca69a42d397b843f15a7c8f3779cba0a15786442e99dd3ddf810"
+    },
+    {
+      "source": "scout-local/F2.cnf",
+      "sha256": "de9171997a4d1da015e0a4c03ad23ebfc7ccb0dc0fa57efc00615b4395dc2d5a"
+    },
+    {
+      "source": "scout-local/F3.cnf",
+      "sha256": "56483d5fcf555dff96664e5c6855ee4804a9f2ee1340441dfa2eaccf588090f9"
+    },
+    {
+      "source": "scout-local/data/graph8.g6",
+      "sha256": "546a249902101c97d3aa590f93e53366854bd0a6f405aa59bdb32d25c57f845a"
+    },
+    {
+      "source": "scout-local/deletion-tables/F1.bin",
+      "sha256": "d7ad121e63626f55a8332525f954ff6ff5daaf392c6c2672e53c6bcf67850b24"
+    },
+    {
+      "source": "scout-local/deletion-tables/F2.bin",
+      "sha256": "bc9a66d67998d6ab7231e42319ff60e66326b651156d9cc26d408c7b10a21217"
+    },
+    {
+      "source": "scout-local/deletion-tables/F3.bin",
+      "sha256": "a4a20094af9cb4acfe81970a481c0ea3d0f0ed73d060bba7b7c7633a7dcc20e4"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueBase.lean",
+      "sha256": "f71897f77d653efb5f7a45fd7c7beb826930f3991b769d9607c66f844e0da9f9"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueData.lean",
+      "sha256": "f7f25207917c51e861bc0e71bb2c384ae5f5eee7c1ac57b7f32ed7967802930b"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood00.lean",
+      "sha256": "b5f0d505c3ec56bb2c888d6e82bbb9a7e34f9dd6758c02eb1fbc67ab2b049995"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood01.lean",
+      "sha256": "8b77cb8bf78f0030cce7665c857e53804e2eb8c27034fd1f87ce97c2b2dabc07"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood02.lean",
+      "sha256": "4d2c9e8f36ea8b15d097a9e6bf036b7328e31c78999012189a6e2356e93080e8"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood03.lean",
+      "sha256": "85d620e5e87509b9708c8f39e5ea781481264f2cad60105a2402cad110207f83"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood04.lean",
+      "sha256": "eb24ffd1b8bd06832ca82b732a1317f3fea66241966a27355b87b3a1c6ae73f4"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood05.lean",
+      "sha256": "da91706cea92342950da378b1792cf5009302c24634ccaf53b084052b2174210"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood06.lean",
+      "sha256": "ed438451d29c5d1d3bb9a03f2e9cfa11bea40316473ebd9ca18bba8743978e48"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood07.lean",
+      "sha256": "6d1f838d97ff7426c86b98888db03a540ba4b18103eea3980617a65c6c341086"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood08.lean",
+      "sha256": "0530a31c74a9e74025e0cfd76f9e8ec5e28b1ec45be8e80c7afdf4a26be3e382"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood09.lean",
+      "sha256": "1e63564e0ba4e22fd54172b94ef5eb3e532245886b69b1dfe616b1fda18c2ccd"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood10.lean",
+      "sha256": "62b60d78672627fe4ac2efa08dbebdc332798477233eaa1b203055f3e5e30fd5"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood11.lean",
+      "sha256": "472fe1c862663339708bb858d30e1aba4da56f3165b34f992f627c60518d3eed"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood12.lean",
+      "sha256": "196e3c3ef3b2bbd3300b7febf606e34fcdf7de76361add3d254736d36d1d2142"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood13.lean",
+      "sha256": "6efa2c6fb1b7fe270c3abb584cb783d8fff6c4530a6a8d137073c44690e0d8bc"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood14.lean",
+      "sha256": "7157a89af10d64139292edcc7fd8a545d0aac876cf34158dcbec9c16721d9d89"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood15.lean",
+      "sha256": "60c628eadf47ebc35ce3bf8b24d5a041dd1a08d007a08374bb8c92a21b449575"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood16.lean",
+      "sha256": "bfc0a56893544b2011384ac6a9092b1728b36ddb491bde915f174fc6fd0a6e53"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood17.lean",
+      "sha256": "8a086fca8e0d26616d08922f6d547a13b22486cd9de42a925d042fead28d9bd4"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood18.lean",
+      "sha256": "762e3512a5b0a1ab5a37f81f1b5787bac2768591942c1e31465b691c6a16d6e4"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood19.lean",
+      "sha256": "112b6470b7aa24da23b0a350984df47f0a4e2a36b18dcaa4c91e6905cd510315"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood20.lean",
+      "sha256": "5b1a1c210fabc429a5e0a1440bc7ed68cfc646b45b0bd4654fd51d7d54d63bee"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood21.lean",
+      "sha256": "597e796c7ebc857d5f6f85ef62d55d97fec4e7197904a9817de658fb5f49653e"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood22.lean",
+      "sha256": "95011a0809dc563a6a5d326733acbc0f4a5ae5281a7df4590a7e40c8b4ce4afb"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood23.lean",
+      "sha256": "27c667b48ea0c92d406aec81e862ca4a0f488ffc98c289497aa11605f1ca2be0"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood24.lean",
+      "sha256": "3f2364add264d02b4ccf0c35b2b628a65798ee11d496c3444cf7f954aa187621"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueGood25.lean",
+      "sha256": "dc2d0d4ea4c624c9ed4feeb7acc51a50e8983947abdb7aa6027397caf9e3e0e5"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueBad00.lean",
+      "sha256": "f5b6ae67444b0823a89c816130d4f6311ba90f850afd762867ad0620eef09afb"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueBad01.lean",
+      "sha256": "2152f9327e99e2e0ca89b6f47083ab15a6e74d920389aeb8948567fca617d1e4"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueBad02.lean",
+      "sha256": "c19cdaee8f22bd7ec580cf7737315d52b24b3ad665e7661887ca02a8527668a3"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueBad03.lean",
+      "sha256": "fc50f57dffe190e6d785aac8fa9a8f213f5b8940e8fc1b103c3f2c0937e50de0"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueBad04.lean",
+      "sha256": "a59c0614e7cafa05ca43d392bd434e09e690dba2b336dcf859f6d2c41981a568"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueBad05.lean",
+      "sha256": "760abfcca0915799807fb54e8634f68a5ff04a223939c88bcb672cb9044b54a1"
+    },
+    {
+      "source": "scout-local/catalogue/CatalogueBad06.lean",
+      "sha256": "fc32ded6b532ec2a868c2c04a053e7972aef1942c8c2f92dfd3eb8345fe96d27"
+    },
+    {
+      "source": "scout-local/CatalogueCertificate.lean",
+      "sha256": "d7e51718dc6c852ff4fa446ba798e0a273d452ca4e35cba6b33e5b0e479f3957"
+    }
+  ]
+}
