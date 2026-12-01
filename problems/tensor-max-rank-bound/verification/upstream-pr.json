@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/99350",
+  "number": 99350,
+  "title": "Arxiv.0805.3777.isMaxRank_le_two_mul_isGenericRank",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math2-tensor-max-rank-bound",
+  "head_sha": "e8769e1566f1dd968155a152092fcd7fd55ee7d0",
+  "created_at": "2026-11-29T14:51:40Z",
+  "files": {
+    "proofs/Arxiv.0805.3777.isMaxRank_le_two_mul_isGenericRank.lean": "636be53ec633c0c0792910cde0ee0599cebda504"
+  },
+  "problem": "Arxiv.0805.3777.isMaxRank_le_two_mul_isGenericRank",
+  "kind": "shorter",
+  "verification_mode": "local original import",
+  "old_chars": 708,
+  "new_chars": 564,
+  "old_blob_sha": "607aacdb69e1f1bcefce7519455f22ffa1bddacc",
+  "base_commit": "1bef1e91e4f8991bcf20b11bd7a802dd0a7eceb3"
+}
