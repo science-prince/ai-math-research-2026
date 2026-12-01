@@ -1,0 +1,24 @@
+{
+  "id": "CollatzConjecture.collatz_conjecture",
+  "decl": "CollatzConjecture.collatz_conjecture",
+  "title": "Collatz conjecture",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Dynamical Systems",
+    "Number Theory"
+  ],
+  "tags": [],
+  "statement": "Now form a sequence beginning with any positive integer, where each subsequent term is obtained\nby applying the operation defined above to the previous term.\nThe **Collatz conjecture** states that for any positive integer $n$, there exists a natural number\n$m$ such that the $m$-th term of the sequence is 1.",
+  "lean": "theorem collatz_conjecture (n : ℕ) (hn : n > 0) : ∃ m, collatzStep^[m] n = 1",
+  "module": "FormalConjectures.Wikipedia.CollatzConjecture",
+  "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
+  "line": 53,
+  "ref": "https://en.wikipedia.org/wiki/Collatz_conjecture",
+  "prize": null,
+  "erdos": null,
+  "erdosState": null,
+  "forumPosts": 0,
+  "difficulty": 58
+}

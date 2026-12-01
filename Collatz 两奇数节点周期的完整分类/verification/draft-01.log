@@ -1,0 +1,11 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-012\collatz-two-odd-cycle\verification\draft-01.lean:11:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-012\collatz-two-odd-cycle\verification\draft-01.lean:14:44: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CollatzConjecture.collatz_conjecture : ∀ n > 0, ∃ m, CollatzConjecture.collatzStep^[m] n = 1
+'CollatzConjecture.TwoOddCycle.classification' depends on axioms: [propext, Classical.choice, Quot.sound]

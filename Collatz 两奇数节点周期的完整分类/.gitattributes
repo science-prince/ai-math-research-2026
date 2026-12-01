@@ -1,0 +1,4 @@
+# Preserve the exact bytes of verified sources and evidence on every platform.
+* -text whitespace=cr-at-eol
+# Public upstream evidence is intentionally retained verbatim.
+source/** whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

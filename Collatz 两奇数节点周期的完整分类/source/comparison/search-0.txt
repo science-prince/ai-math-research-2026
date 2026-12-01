@@ -1,0 +1,33 @@
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H1.R2.H1.lean:43:/-- Splitting the progression into its even and odd positions gives two odd-step
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1.lean:36:private lemma oddPart_two_mul {m : ℕ} (hm : 0 < m) : oddPart (2 * m) = oddPart m := by
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1.lean:45:private lemma oddPart_two_pow_mul : ∀ k x : ℕ, x % 2 = 1 → oddPart (2 ^ k * x) = x
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1.lean:49:    rw [pow_succ', mul_assoc, oddPart_two_mul hpos]
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1.lean:50:    exact oddPart_two_pow_mul k x hx
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1.lean:113:    have ho1 : oddPart (3 * c1 + 1) = x := by rw [hc1_eq]; exact oddPart_two_pow_mul 3 x hodd
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1.lean:114:    have ho2 : oddPart (3 * c2 + 1) = x := by rw [hc2_eq]; exact oddPart_two_pow_mul 5 x hodd
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1.lean:115:    have ho3 : oddPart (3 * c3 + 1) = x := by rw [hc3_eq]; exact oddPart_two_pow_mul 7 x hodd
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1.lean:139:    have ho1 : oddPart (3 * z1 + 1) = x := by rw [hz1_eq]; exact oddPart_two_pow_mul 2 x hodd
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1.lean:140:    have ho2 : oddPart (3 * z2 + 1) = x := by rw [hz2_eq]; exact oddPart_two_pow_mul 4 x hodd
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1.lean:141:    have ho3 : oddPart (3 * z3 + 1) = x := by rw [hz3_eq]; exact oddPart_two_pow_mul 6 x hodd
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H1.lean:53:private lemma oddPart_two_mul {m : ℕ} (hm : 0 < m) : oddPart (2 * m) = oddPart m := by
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H1.lean:71:private lemma oddPart_two_pow_mul : ∀ k x : ℕ, x % 2 = 1 → oddPart (2 ^ k * x) = x
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H1.lean:75:    rw [pow_succ', mul_assoc, oddPart_two_mul hpos]
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H1.lean:76:    exact oddPart_two_pow_mul k x hx
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H1.lean:388:      exact oddPart_two_pow_mul e x hx_odd
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R3.H1.lean:40:private lemma oddPart_two_mul {m : ℕ} (hm : 0 < m) : oddPart (2 * m) = oddPart m := by
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R3.H1.lean:58:private lemma oddPart_two_pow_mul : ∀ k x : ℕ, x % 2 = 1 → oddPart (2 ^ k * x) = x
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R3.H1.lean:62:    rw [pow_succ', mul_assoc, oddPart_two_mul hpos]
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R3.H1.lean:63:    exact oddPart_two_pow_mul k x hx
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R3.H1.lean:562:      exact oddPart_two_pow_mul e x hx_odd
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R4.H2.R1.H1.lean:59:private lemma oddPart_two_pow_mul : ∀ e y : ℕ, y % 2 = 1 → oddPart (2 ^ e * y) = y
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R4.H2.R1.H1.lean:70:      exact oddPart_two_pow_mul e y hy
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R4.H2.R1.H1.lean:76:  exact oddPart_two_pow_mul e y hy
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/Erdos1135.erdos_1135.R1.H1.R2.H1.lean:13:  have : ¬ Even (2 * w + 1) := by rw [Nat.not_even_iff_odd]; exact odd_two_mul_add_one w
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/Erdos1135.erdos_1135.R1.H1.R2.H2.lean:13:  have : ¬ Even (2 * w + 1) := by rw [Nat.not_even_iff_odd]; exact odd_two_mul_add_one w
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/Erdos1135.erdos_1135.R1.H1.R2.H3.lean:13:  have : ¬ Even (2 * w + 1) := by rw [Nat.not_even_iff_odd]; exact odd_two_mul_add_one w
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/Erdos1135.erdos_1135.R1.H2.R2.H1.lean:13:  have : ¬ Even (2 * w + 1) := by rw [Nat.not_even_iff_odd]; exact odd_two_mul_add_one w
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/Erdos1135.erdos_1135.R1.H2.R2.H2.lean:13:  have : ¬ Even (2 * w + 1) := by rw [Nat.not_even_iff_odd]; exact odd_two_mul_add_one w
+9ca7c27c5124222c80ca6003e681ada11b554e51:proofs/Erdos1135.erdos_1135.R1.H2.R2.H3.lean:13:  have : ¬ Even (2 * w + 1) := by rw [Nat.not_even_iff_odd]; exact odd_two_mul_add_one w
+9ca7c27c5124222c80ca6003e681ada11b554e51:reductions/CollatzConjecture.collatz_conjecture.R3.H1.R1.lean:49:lemma exists_two_pow_mul_odd : ∀ n : ℕ, 0 < n → ∃ v m : ℕ, n = 2 ^ v * m ∧ m % 2 = 1 := by
+9ca7c27c5124222c80ca6003e681ada11b554e51:reductions/CollatzConjecture.collatz_conjecture.R3.H1.R1.lean:100:      obtain ⟨v, m, hnm, hm_odd⟩ := exists_two_pow_mul_odd n (by omega)
+9ca7c27c5124222c80ca6003e681ada11b554e51:reductions/Erdos1135.erdos_1135.R2.lean:5:Use the shortcut map, which divides each odd output by two immediately.
