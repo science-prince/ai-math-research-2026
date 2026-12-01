@@ -1,0 +1,12 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-018\Proof.lean:157:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-018\Proof.lean:172:79: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'AgohGiuga.FourPrimeFactors.reciprocal_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgohGiuga.FourPrimeFactors.reciprocal_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgohGiuga.FourPrimeFactors.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgohGiuga.FourPrimeFactors.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgohGiuga.FourPrimeFactors.product_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgohGiuga.FourPrimeFactors.excludes_korselt' depends on axioms: [propext, Classical.choice, Quot.sound]

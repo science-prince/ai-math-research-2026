@@ -1,0 +1,32 @@
+{
+  "AgohGiuga.FourPrimeFactors.reciprocal_integer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "AgohGiuga.FourPrimeFactors.reciprocal_eq_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "AgohGiuga.FourPrimeFactors.first_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "AgohGiuga.FourPrimeFactors.classification": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "AgohGiuga.FourPrimeFactors.product_classification": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "AgohGiuga.FourPrimeFactors.excludes_korselt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

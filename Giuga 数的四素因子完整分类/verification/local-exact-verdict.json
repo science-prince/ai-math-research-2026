@@ -1,0 +1,74 @@
+{
+  "worker": "admin4-20261201-018",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "scope": "original import, parent type-only guard, fully expanded independent root classification/product/Korselt guards",
+  "problem_id": "AgohGiuga.FourPrimeFactors.classification",
+  "parent_problem_id": "AgohGiuga.agoh_giuga",
+  "source_pool": "find a proof",
+  "parent_conjecture_solved": false,
+  "registered_platform_target": false,
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "proof_sha256": "a172ebb55883241346f770f8275375e501ef28fec474cb3c2ec6b029b29f1f41",
+  "audit_sha256": "59b943aa811edf48e4d0707c4d4efaa23dd55a7968e67df77c1e5913b01b63b8",
+  "combined_sha256": "397af49927fa69ecbe7b705bfbdb6240ee347f15bd0a2fb195190cb85fccd6ce",
+  "original_source_sha256": "3f1b0a8eb82b191431f0ea9059f8e39d5a49c18a9782dcb9a11782a2e341837e",
+  "log_sha256": "b1635b3b963853ae7167caee15bff309c39d87650bb90c8516435e80188aa03e",
+  "log": "exact-final.log",
+  "axioms": {
+    "AgohGiuga.FourPrimeFactors.reciprocal_integer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AgohGiuga.FourPrimeFactors.reciprocal_eq_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AgohGiuga.FourPrimeFactors.first_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AgohGiuga.FourPrimeFactors.classification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AgohGiuga.FourPrimeFactors.product_classification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AgohGiuga.FourPrimeFactors.excludes_korselt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "checked_at": "2026-12-01T13:37:54.588+00:00",
+  "runner": {
+    "runner_pid": 33348,
+    "submitted_at": "2026-12-01T13:33:40.394+00:00",
+    "acquired_at": "2026-12-01T13:36:26.330+00:00",
+    "wait_seconds": 165.937,
+    "state": "finished",
+    "exit_code": 0,
+    "finished_at": "2026-12-01T13:37:54.588+00:00",
+    "hold_seconds": 88.25
+  },
+  "mutex": "Local\\AI4MATHSmallProblemsLeanCompiler",
+  "threads": 1,
+  "publication_scope": "personal_only_per_user",
+  "official_status": "not_required_per_user",
+  "personal_ci": "not_run",
+  "clean_dependency_build": "not_run",
+  "limitations": [
+    "Power-sum IsWeakGiuga bridge not independently formalized here.",
+    "Classical result; no mathematical novelty or shortest-proof claim.",
+    "Parent conjecture remains unresolved."
+  ]
+}
