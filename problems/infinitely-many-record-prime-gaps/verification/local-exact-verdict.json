@@ -1,0 +1,17 @@
+{
+  "problem": "MaximalPrimeGap.infinite_maximalPrimeGapIndex",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "module": "FormalConjectures.Wikipedia.MaximalPrimeGap",
+  "root_guard": "example : type_of% @_root_.MaximalPrimeGap.infinite_maximalPrimeGapIndex := _root_.OMA.solution",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_sha256": "761dfb559dd73b8a3ffb32219f9b2c049b1a19389a2d489f2bc465374f915b26",
+  "checked_at": "2026-12-01T15:04:28+08:00",
+  "scope": "local exact original import and root target"
+}
