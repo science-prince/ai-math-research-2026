@@ -29,9 +29,9 @@ Local verification used Lean 4.33.1 through the shared mutex runner. The exact r
 
 Proof SHA-256: `09a1eb0e33307776b44c023291282cd736a248f9d4cdcdba816b8715ae85650f`.
 
-The reproducible receipt is in `verification/local-exact-verdict.json`; the local runner script is in `verification/verify_local.py`.
+To repeat the check, use Lean 4.33.1 with the original import, check the declared root target, and audit OMA.solution for the three axioms listed above.
 
-核验回执位于 `verification/local-exact-verdict.json`，本地 runner 脚本位于 `verification/verify_local.py`。
+复验使用 Lean 4.33.1，保留原导入，并核对精确根目标及 OMA.solution 的传递公理。
 
 The proof has 2749 counted characters versus the 3812-character local baseline, and is an independent shorter proof relative to the existing open upstream PR #154243.
 
