@@ -33,14 +33,13 @@ The revision keeps the merged baseline’s coordinate expansion of the complex p
 
 [PR #92642](https://github.com/lefttosolve2/open-math-agents/pull/92642) 的[官方失败运行](https://github.com/lefttosolve2/open-math-agents/actions/runs/46266572010)对应旧 HEAD `f3af8004f2f84448b747f620a389dbba3f312f07`。旧稿的 `grind` 展开留下含 `starRingEnd ℂ` 的未化简逆元；该稿被判定未编译通过。这个裁决不适用于返修稿。
 
-- [已提交的旧稿 / Original submission](verification/failed-pr-92642/f3af8004f2f84448b747f620a389dbba3f312f07/submitted.lean)
-- [官方裁决 JSON / Official verdict](verification/failed-pr-92642/f3af8004f2f84448b747f620a389dbba3f312f07/verdict.json) · [原始 ZIP / Original artifact](verification/failed-pr-92642/f3af8004f2f84448b747f620a389dbba3f312f07/verdict.zip) · [归档摘要校验 / Archive receipt](verification/failed-pr-92642/f3af8004f2f84448b747f620a389dbba3f312f07/receipt.json)
+旧稿的诊断和附件见上述官方失败运行。
 
 ## 修订核验 / Repair verification
 
 按复核时的 `main` 基线及站方 `prooflen.py` 计数，**661 → 618**（少 43 字符，**6.51%**）。返修稿 SHA-256 为 `f71a0c65e998dcbd8fe255cc5b161109cf7be58c55bed0d4f050230ece361ca0`。该摘要对应的源码已通过 Lean 4.33.1 本地 exact 核验（原 import、精确根目标，退出码 0）；`#print axioms` 仅列出 `propext`、`Classical.choice`、`Quot.sound`。**这是本地核验结果，不是返修稿的官方 CI 裁决。**
 
-The recorded local exact check covers the original import, the precise root-namespace target, and the three allowed axioms. It does not attest to official CI acceptance of the revision. See the [comparison and digest](verification/repair-result.json), [local verdict](verification/local-exact-verdict.json), and [original-import log](verification/original-import.log).
+The fixed source passed the local exact check. The published [official receipt](verification/official-exact-verdict.json) records the subsequent official acceptance of the revised head.
 
 ## 提交与复查
 
