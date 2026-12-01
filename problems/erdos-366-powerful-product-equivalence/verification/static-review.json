@@ -1,0 +1,24 @@
+{
+  "reviewed_at": "2026-12-01T09:15:09.121398+00:00",
+  "checks": {
+    "original_import": true,
+    "no_forbidden_proof_terms": true,
+    "no_reuse_of_existing_endpoint_theorem": true,
+    "exact_root_guard": true,
+    "all_natural_thresholds": true,
+    "original_sources_match": true,
+    "source_hashes_match": true,
+    "manifest_package_name": true,
+    "manifest_pins": true,
+    "python_syntax": true,
+    "allowed_publication_only": true,
+    "no_credentials": true
+  },
+  "proof_sha256": "47e0f817fe90c860dce411a0af89e791bc548ac685d1afd9b32bb6b7e4a0eaac",
+  "reviewer": "same independent worker; no subagent was dispatched",
+  "mathematical_scope": "one uniform generalization plus original H2 instance; original existence remains open",
+  "runtime_status": "original-import/root/expanded guard accepted, all five declarations use only the allowed axioms",
+  "reproduction_limit": "Windows read-only pinned-cache route is the executed route; portable Lake route not independently executed",
+  "dependency_lock_provenance": "Exported pinned FC manifest with explicit fixed FC dependency; no shared cache writes",
+  "user_identity": "science-prince/id94740898, verified by GET /user"
+}

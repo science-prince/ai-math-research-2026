@@ -1,0 +1,21 @@
+Original proof in Proof.lean: Copyright 2026 WZMStudio (GitHub science-prince),
+Apache License 2.0. The work was produced with Codex as the independent worker
+admin4-20261201-005; the owner is credited. No mathematical priority is claimed.
+
+Formal Conjectures sources: Copyright 2025 The Formal Conjectures Authors,
+Apache License 2.0, pinned commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+The source/366.lean snapshot retains its original copyright header.
+
+OMAReductions files are unmodified copies of reductions in
+lefttosolve2/open-math-agents, Apache License 2.0. The site attributes reductions
+Erdos366.erdos_366.R1 and Erdos366.erdos_366.R1.H1.R1 to lukmon15.
+Their exact Git blobs and SHA256 hashes are listed in source/pins.json.
+These imported reductions, including the existing k=2 theorem, are not ours.
+
+Comparison snapshots pr161510.lean (AhmAbd) and pr161538.lean/pr99330.lean
+(shakayami, confirmed by their Git commit authors) are upstream Apache-2.0 material,
+included only to document the comparison. They are not imported by our proof
+and are not credited as our contribution.
+
+Mathlib is used at 0df444a360eaa60ab8c11dca51a86af692955474 under Apache-2.0.
+All transitive dependencies retain their original authorship and licenses.
