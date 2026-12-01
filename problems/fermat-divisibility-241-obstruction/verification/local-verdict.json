@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-12-01T16:16:23.297499+08:00",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "proof_sha256": "02ab452c9f7f32115760f2ed082ea130870e6f9e0552eda62c939947819fecb7",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "root_guard": "\nexample : ∀ k : ℕ, ((16 * 241 ^ k) ^ 4 - 1 ∣ 2 ^ (16 * 241 ^ k) - 1) →\n    (k % 3 ≠ 1 ∧ k % 5 ≠ 3 ∧ k % 7 ≠ 1) :=\n  @_root_.OMA.A000215_Residual241.necessary_congruences\n#print axioms OMA.A000215_Residual241.necessary_congruences\n#print axioms OMA.A000215_Residual241.excluded_classes\n#print axioms OMA.A000215_Residual241.original_residue_count\n#print axioms OMA.A000215_Residual241.remaining_residue_count\n#print axioms OMA.A000215_Residual241.residue_period\n",
+  "axioms": {
+    "OMA.A000215_Residual241.necessary_congruences": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.A000215_Residual241.excluded_classes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.A000215_Residual241.original_residue_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.A000215_Residual241.remaining_residue_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.A000215_Residual241.residue_period": [
+      "propext"
+    ]
+  },
+  "log": "lean-02ab452c9f7f.log",
+  "scope": "new independently stated partial theorem; not the complete platform target"
+}
