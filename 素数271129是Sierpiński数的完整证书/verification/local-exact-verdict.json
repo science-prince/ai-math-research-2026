@@ -1,0 +1,75 @@
+{
+  "verdict": "accepted",
+  "exit_code": 0,
+  "proof_sha256": "6ca722fb9088f6cdd33021140c0613207913f2ddc1759bf7b8999604ca53c687",
+  "proof_bytes": 4793,
+  "parent_root": "SierpinskiNumber.prime_sierpinski_problem",
+  "original_parent_proved": false,
+  "parent_guard": "exact type equality only",
+  "original_import": "FormalConjectures.Wikipedia.SierpinskiNumber",
+  "original_module_sha256": "5914930d3b181ca6d4473383a92bf2316274b829bf8b850e4b2d13fc4208094b",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "root_guards": "\nexample : (type_of% @_root_.SierpinskiNumber.prime_sierpinski_problem) =\n    IsLeast {k : ℕ | Nat.IsSierpinskiNumber k ∧ Nat.Prime k} 271129 := rfl\n\nexample : Nat.IsSierpinskiNumber 271129 ∧ Nat.Prime 271129 :=\n  @_root_.SierpinskiNumber.CoverCertificate.prime_sierpinski_271129\n\nexample : (¬ 2 ∣ 271129) ∧\n    (∀ n : ℕ, 1 < 271129 * 2 ^ n + 1 ∧ ¬ Nat.Prime (271129 * 2 ^ n + 1)) ∧\n    Nat.Prime 271129 := by\n  obtain ⟨hs, hp⟩ := _root_.SierpinskiNumber.CoverCertificate.prime_sierpinski_271129\n  exact ⟨hs.1, hs.2, hp⟩\n#print axioms SierpinskiNumber.CoverCertificate.row_dvd\n#print axioms SierpinskiNumber.CoverCertificate.covers_all\n#print axioms SierpinskiNumber.CoverCertificate.composite\n#print axioms SierpinskiNumber.CoverCertificate.isSierpinskiNumber\n#print axioms SierpinskiNumber.CoverCertificate.change_coefficient\n#print axioms SierpinskiNumber.CoverCertificate.progression\n#print axioms SierpinskiNumber.CoverCertificate.certificate271129\n#print axioms SierpinskiNumber.CoverCertificate.prime_sierpinski_271129\n#print axioms SierpinskiNumber.CoverCertificate.composite271129\n#print axioms SierpinskiNumber.CoverCertificate.sierpinski_progression\n",
+  "axioms": {
+    "SierpinskiNumber.CoverCertificate.row_dvd": [
+      "propext"
+    ],
+    "SierpinskiNumber.CoverCertificate.covers_all": [
+      "propext"
+    ],
+    "SierpinskiNumber.CoverCertificate.composite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SierpinskiNumber.CoverCertificate.isSierpinskiNumber": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SierpinskiNumber.CoverCertificate.change_coefficient": [
+      "propext"
+    ],
+    "SierpinskiNumber.CoverCertificate.progression": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SierpinskiNumber.CoverCertificate.certificate271129": [
+      "propext"
+    ],
+    "SierpinskiNumber.CoverCertificate.prime_sierpinski_271129": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SierpinskiNumber.CoverCertificate.composite271129": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SierpinskiNumber.CoverCertificate.sierpinski_progression": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "audited_declarations": [
+    "SierpinskiNumber.CoverCertificate.row_dvd",
+    "SierpinskiNumber.CoverCertificate.covers_all",
+    "SierpinskiNumber.CoverCertificate.composite",
+    "SierpinskiNumber.CoverCertificate.isSierpinskiNumber",
+    "SierpinskiNumber.CoverCertificate.change_coefficient",
+    "SierpinskiNumber.CoverCertificate.progression",
+    "SierpinskiNumber.CoverCertificate.certificate271129",
+    "SierpinskiNumber.CoverCertificate.prime_sierpinski_271129",
+    "SierpinskiNumber.CoverCertificate.composite271129",
+    "SierpinskiNumber.CoverCertificate.sierpinski_progression"
+  ],
+  "source_log": "lean-20261201-195142.log",
+  "exact_audit": "ExactAudit-20261201-195142.lean",
+  "exact_audit_sha256": "1280be10dbf34ce482a9da7b421b232791963ad400da8b4cb2d6576814afba33",
+  "checked_at": "2026-12-01T11:56:10.912537+00:00",
+  "scope": "independent reusable finite covering certificates and prime Sierpinski coefficient 271129"
+}
