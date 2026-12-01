@@ -1,0 +1,33 @@
+{
+  "selected_problem": "oeis-a000215",
+  "exact_partial_target": "OMA.A000215_Residual241.necessary_congruences",
+  "candidate_screening": [
+    {
+      "id": "oeis-a000695",
+      "decision": "not selected",
+      "reason": "brief reports the existing formulation is misstated"
+    },
+    {
+      "id": "oeis-a000166",
+      "decision": "not selected",
+      "reason": "read existing strong congruence reductions; no clear independent small step"
+    },
+    {
+      "id": "oeis-a000215",
+      "decision": "selected",
+      "reason": "residual 16*241^k family admits explicit new small-modulus constraints"
+    }
+  ],
+  "proof_attempts": [
+    {
+      "sha256": "36f5080878eea6d89d63f7a6bd449652aa780c2ba6040bc266b27ae67f3dbf72",
+      "verdict": "rejected",
+      "reason": "positivity tactic could not prove the natural-number one_le goal; error recovery introduced sorryAx, so this attempt was rejected"
+    },
+    {
+      "sha256": "02ab452c9f7f32115760f2ed082ea130870e6f9e0552eda62c939947819fecb7",
+      "verdict": "accepted",
+      "change": "used Nat.one_le_pow, added kernel-checked residue counts and period equivalence"
+    }
+  ]
+}

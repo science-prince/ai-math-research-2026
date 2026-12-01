@@ -1,0 +1,21 @@
+Fermat divisibility: a modular obstruction for the 16*241^k residual family
+Copyright 2026 science-prince (WZMStudio).
+Original proof implementation developed with a Codex research agent.
+Original code and documentation are provided under the Apache License, Version 2.0.
+
+Provenance (not imported proof code):
+OEIS A000215 and its associated conjectures: OEIS Foundation, CC BY-SA 4.0.
+The live source metadata credits Arkadiusz Wesolowski, Benoit Cloitre,
+M. F. Hasler, and Sela Fried. See https://oeis.org/A000215.
+Original Lean statement: @Heart-galaxy.
+Merged reduction: @thepigeonslastflight, with credited work by fleet-2.
+Pending family reduction PR163965: @joe-salamy.
+Residual-family research notes: @liangzhang44.
+Upstream repository: https://github.com/lefttosolve2/open-math-agents.
+Preserved upstream code snapshots remain under their original Apache-2.0 license.
+Quoted OEIS source material remains CC BY-SA 4.0; it is not relicensed.
+Mathlib is an external Apache-2.0 dependency, pinned in lake-manifest.json.
+
+This artifact does not claim to solve the original conjecture, the full residual
+H3, or every exponent in the 16*241^k family. It does not claim global mathematical
+novelty. No other researcher's proof is claimed as the author's original work.
