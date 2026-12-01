@@ -1,0 +1,59 @@
+name: Markov-Hurwitz complete descent
+
+on:
+  pull_request:
+    paths:
+      - '马尔可夫三元组的完整下降与系数分类/**'
+      - '.github/workflows/markov-hurwitz-descent.yml'
+  push:
+    branches: [main]
+    paths:
+      - '马尔可夫三元组的完整下降与系数分类/**'
+      - '.github/workflows/markov-hurwitz-descent.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: markov-hurwitz-descent-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Verify source hashes and root manifest
+        working-directory: '马尔可夫三元组的完整下降与系数分类'
+        run: node scripts/check-evidence.mjs
+      - name: Build pinned proof and exact original predicate bridge
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: '马尔可夫三元组的完整下降与系数分类'
+          auto-config: 'false'
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Audit seven public conclusions
+        working-directory: '马尔可夫三元组的完整下降与系数分类'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check-evidence.mjs --pins
+          lake env lean -j1 -DmaxHeartbeats=1000000 ExactAudit.lean | tee verification/axioms.log
+          node scripts/check-evidence.mjs --axioms verification/axioms.log
+      - name: Preserve actual verification results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: markov-hurwitz-descent-evidence
+          path: |
+            马尔可夫三元组的完整下降与系数分类/verification/axioms.log
+            马尔可夫三元组的完整下降与系数分类/verification/ci-verdict.json
+          if-no-files-found: ignore

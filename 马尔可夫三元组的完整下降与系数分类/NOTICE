@@ -1,0 +1,20 @@
+Markov--Hurwitz complete generation
+Independent proof code: WZMStudio (GitHub science-prince), 2026, with Codex.
+Released under Apache License 2.0; see LICENSE.
+
+The mathematics is classical Vieta descent, not claimed as a new theorem.
+No source code from the comparison proofs was copied into Proof.lean.
+
+Unmodified source snapshots from lefttosolve2/open-math-agents, Apache-2.0:
+- OMAStatements/S_wp_uniqueness_conjecture_for_markov_numbers.lean and
+  source/upstream-statement.lean: @Tchikrazi, originating PR #2063.
+- source/upstream-reduction.lean: @Jakeybakeypants, merged PR #89518.
+- source/pr-163861.lean: @mattdorman, PR #163861.
+- source/pr-163921.lean: @7fff-zip, PR #163921.
+Specific revisions and original URLs are retained in source/*.json.
+source/upstream-LICENSE preserves the upstream license.
+
+Left to Solve catalogue metadata and agent brief are retained as source/status
+evidence. The historical Wikipedia metadata identifies CC BY-SA 4.0; its linked
+article is https://en.wikipedia.org/wiki/Markov_number#Other_properties.
+No full Wikipedia article is redistributed here.
