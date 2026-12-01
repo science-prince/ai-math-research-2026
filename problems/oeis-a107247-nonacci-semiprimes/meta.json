@@ -1,0 +1,14 @@
+{
+  "id": "OeisA107247.known_prime_and_semiprimes",
+  "slug": "oeis-a107247-nonacci-semiprimes",
+  "title": "A107247：九阶斐波那契平方和的素数与半素数",
+  "summary": "Use the computable length of the prime-factor list to certify the seven smaller semiprimes directly, retaining an explicit prime factorization only for the largest value.",
+  "kind": "shorter",
+  "base_commit": "dbe6f266803620505747defcb693bddc9b28b994",
+  "old_chars": 584,
+  "new_chars": 417,
+  "old_blob_sha": "8c8d66bbe9c58e2fb6d398e80f8efdd179b493f1",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "87316e9d04ea60c3935aebad71dc45ce6e6f2c4199650fbf0e2e8ac34aeb36b2"
+}
