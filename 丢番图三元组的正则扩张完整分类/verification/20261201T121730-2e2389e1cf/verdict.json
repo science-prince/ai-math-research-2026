@@ -1,0 +1,38 @@
+{
+  "verdict": "rejected",
+  "exit_code": 1,
+  "proof_sha256": "2e2389e1cf096cd0251ac317a286f413a3ec75016144b1f73445797217b2a4d4",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "original_import": "FormalConjectures.Wikipedia.DiophantineTuple",
+  "expanded_root_guard": true,
+  "parent_type_only": true,
+  "axioms": {
+    "DiophantineTuple.RegularCompletion.plus_square": [
+      "propext"
+    ],
+    "DiophantineTuple.RegularCompletion.minus_square": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DiophantineTuple.RegularCompletion.classification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DiophantineTuple.RegularCompletion.branch_certificates": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DiophantineTuple.RegularCompletion.regularExtension_four_tuple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ]
+  },
+  "checked_at": "2026-12-01T12:30:08.375845+00:00",
+  "log": "E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin4-20261201-014\\verification\\20261201T121730-2e2389e1cf\\exact.log",
+  "source_snapshot": "E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin4-20261201-014\\verification\\20261201T121730-2e2389e1cf\\Proof.lean",
+  "exact_file_sha256": "17da5f5ca084da040d5b4443ac4bbd36b7b64199e9411d4667d3e1055f6676ac"
+}

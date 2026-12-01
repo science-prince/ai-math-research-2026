@@ -1,0 +1,23 @@
+{
+  "id": "DiophantineTuple.hasUniqueExtension_of_forall",
+  "decl": "DiophantineTuple.hasUniqueExtension_of_forall",
+  "title": "Diophantine $m$-tuples — hasUniqueExtension of forall",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "statement": "The \"strong Diophantine 5-tuple conjecture\", so-called because it implies the Diophantine\n5-tuple theorem (see `noIntegralDiophantineFiveTuple_of_hasUniqueExtensionOfForall`). [Du]",
+  "lean": "theorem hasUniqueExtension_of_forall : HasUniqueExtensionOfForall",
+  "module": "FormalConjectures.Wikipedia.DiophantineTuple",
+  "file": "FormalConjectures/Wikipedia/DiophantineTuple.lean",
+  "line": 182,
+  "ref": "https://en.wikipedia.org/wiki/Diophantine_quintuple",
+  "prize": null,
+  "erdos": null,
+  "erdosState": null,
+  "forumPosts": 0,
+  "difficulty": 58
+}

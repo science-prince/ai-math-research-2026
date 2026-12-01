@@ -1,0 +1,96 @@
+{
+  "kind": "finite independent arithmetic sanity check, not a universal proof",
+  "positive_bound": 250,
+  "positive_triple_count": 245,
+  "signed_coordinate_bound": 8,
+  "signed_root_cases": 1304,
+  "coincident_root_cases": 48,
+  "examples": [
+    [
+      1,
+      3,
+      8,
+      120,
+      0
+    ],
+    [
+      1,
+      3,
+      120,
+      1680,
+      8
+    ],
+    [
+      1,
+      8,
+      15,
+      528,
+      0
+    ],
+    [
+      1,
+      8,
+      120,
+      4095,
+      3
+    ],
+    [
+      1,
+      15,
+      24,
+      1520,
+      0
+    ],
+    [
+      1,
+      24,
+      35,
+      3480,
+      0
+    ],
+    [
+      1,
+      35,
+      48,
+      6888,
+      0
+    ],
+    [
+      1,
+      48,
+      63,
+      12320,
+      0
+    ],
+    [
+      1,
+      63,
+      80,
+      20448,
+      0
+    ],
+    [
+      1,
+      80,
+      99,
+      32040,
+      0
+    ],
+    [
+      1,
+      99,
+      120,
+      47960,
+      0
+    ],
+    [
+      1,
+      120,
+      143,
+      69168,
+      0
+    ]
+  ],
+  "all_checks_passed": true,
+  "checked_at": "2026-12-01T12:25:55.587236+00:00"
+}
