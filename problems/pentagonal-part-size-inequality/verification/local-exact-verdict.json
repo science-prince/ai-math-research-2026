@@ -1,0 +1,45 @@
+{
+  "verdict": "accepted",
+  "scope": "local exact original import and root guard, not official acceptance",
+  "problem_id": "Erdos23.erdos_23.variants.n5.R3.H1",
+  "proof_sha256": "09a1eb0e33307776b44c023291282cd736a248f9d4cdcdba816b8715ae85650f",
+  "lean": "4.33.1",
+  "exit_code": 0,
+  "axioms": {
+    "OMA.solution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pentagonal.sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pentagonal.cert": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "original_import": "import OMAReductions.R_Erdos23_erdos_23_variants_n5_R3",
+  "root_guard": "example : _root_.OMA.R_Erdos23_erdos_23_variants_n5_R3.H1 := _root_.OMA.solution",
+  "checked_at": "2026-12-01T10:30:11.038165+00:00",
+  "pins": {
+    "upstream_local_head": "95b97e6406d56770d21de280f4adb5085a369caa",
+    "fc_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean": "4.33.1",
+    "files": {
+      "proofs/Erdos23.erdos_23.variants.n5.R3.H1.lean": {
+        "sha256": "f527d5deaf1b0c1756a5f046db585db1ec44a330a6afb9e2d3cdcf1e232f2f34",
+        "local": "snapshot/main-proof.lean"
+      },
+      "reductions/Erdos23.erdos_23.variants.n5.R3.lean": {
+        "sha256": "5f9348a3b5e05ae7e1f4367725cbdea574aba4f43ee0edee28e1f4ea86f4a930",
+        "local": "OMAReductions/R_Erdos23_erdos_23_variants_n5_R3.lean"
+      },
+      "LICENSE": {
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "local": "LICENSE"
+      }
+    }
+  }
+}
