@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    subprocess.run(["lake", "build", "FormalConjectures.ErdosProblems.151"], cwd=ROOT, check=True)
+    subprocess.run(["lake", "build", "+FormalConjectures.ErdosProblems.151"], cwd=ROOT, check=True)
     core = json.loads((ROOT / "verification/bundle-inputs.json").read_text())
     sources = [entry["source"] for entry in core["sources"]] + ["CoreResults.lean"]
     additional_path = ROOT / "verification/additional-theorems.json"
