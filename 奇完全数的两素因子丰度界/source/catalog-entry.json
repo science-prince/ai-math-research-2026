@@ -1,0 +1,23 @@
+{
+  "id": "PerfectNumbers.odd_perfect_number_conjecture",
+  "decl": "PerfectNumbers.odd_perfect_number_conjecture",
+  "title": "Odd Perfect Number Conjecture.",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "statement": "**Odd Perfect Number Conjecture.**\nThe Odd Perfect Number Conjecture states that all perfect numbers are even.\n\n*Reference:*\n[Wikipedia](https://en.wikipedia.org/wiki/Perfect_number#Odd_perfect_numbers)",
+  "lean": "theorem odd_perfect_number_conjecture (n : ℕ) (hn : Perfect n) : Even n",
+  "module": "FormalConjectures.Wikipedia.PerfectNumbers",
+  "file": "FormalConjectures/Wikipedia/PerfectNumbers.lean",
+  "line": 83,
+  "ref": "https://en.wikipedia.org/wiki/Perfect_number",
+  "prize": null,
+  "erdos": null,
+  "erdosState": null,
+  "forumPosts": 0,
+  "difficulty": 58
+}

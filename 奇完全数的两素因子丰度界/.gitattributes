@@ -1,0 +1,10 @@
+*.lean text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.sha256 text eol=lf
+verification/*.log -whitespace
+source/current-main-two-prime.lean.txt -whitespace

@@ -1,0 +1,21 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-011\odd-perfect-two-prime-abundancy\verification\ExactAudit.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-011\odd-perfect-two-prime-abundancy\verification\ExactAudit.lean:51:4: error: linarith failed to find a contradiction
+case pos
+p a b : ℕ
+hp : Nat.Prime p
+hop : Odd p
+hp3 : 3 ≤ p
+hq : Nat.Prime p
+hoq : Odd p
+hq3 : 3 ≤ p
+h : 2 * ∑ d ∈ (p ^ (a + b)).divisors, d < 3 * p ^ (a + b)
+a✝ : 15 * p ^ (a + b) ≤ 8 * ∑ d ∈ (p ^ (a + b)).divisors, d
+⊢ False
+failed
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-011\odd-perfect-two-prime-abundancy\verification\ExactAudit.lean:58:69: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  heq
+of type `p = q → False`
+'PerfectNumbers.TwoPrimeFactors.abundancy_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PerfectNumbers.TwoPrimeFactors.not_perfect' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

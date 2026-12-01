@@ -1,0 +1,25 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-011\odd-perfect-two-prime-abundancy\verification\ExactAuditBaseline.lean:50:4: error: linarith failed to find a contradiction
+c p a : ℕ
+hp : Nat.Prime p
+hc : 1 ≤ c
+hcp : c ≤ p
+hc1 : ¬c = 1
+hcQ : 1 < ↑c
+hpQ : 1 < ↑p
+hcpQ : ↑c ≤ ↑p
+hratio : ↑p / (↑p - 1) ≤ ↑c / (↑c - 1)
+h : ↑(∑ d ∈ (p ^ a).divisors, d) * (↑c - 1) < ↑c * ↑(p ^ a)
+hpos : 0 < ↑(p ^ a)
+a✝ : ↑c * ↑p ^ a ≤ (↑c - 1) * ∑ x ∈ (p ^ a).divisors, ↑x
+⊢ False
+failed
+'PerfectNumbers.TwoPrimeFactors.Baseline.abundancy_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PerfectNumbers.TwoPrimeFactors.Baseline.not_perfect' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+

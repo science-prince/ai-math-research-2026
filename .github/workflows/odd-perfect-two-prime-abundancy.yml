@@ -1,0 +1,54 @@
+name: Odd perfect numbers - two-prime abundancy bound
+
+on:
+  pull_request:
+    paths:
+      - '奇完全数的两素因子丰度界/**'
+      - '.github/workflows/odd-perfect-two-prime-abundancy.yml'
+  push:
+    branches: [main]
+    paths:
+      - '奇完全数的两素因子丰度界/**'
+      - '.github/workflows/odd-perfect-two-prime-abundancy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check published source hashes
+        working-directory: '奇完全数的两素因子丰度界'
+        run: sha256sum --check proof.sha256
+      - name: Build the pinned original import
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: '奇完全数的两素因子丰度界'
+          auto-config: 'false'
+          build: 'true'
+          build-args: '.lake/packages/formal_conjectures/FormalConjectures/Wikipedia/PerfectNumbers.lean'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Verify both complete target and axiom audits
+        working-directory: '奇完全数的两素因子丰度界'
+        run: bash scripts/verify.sh
+      - name: Preserve proof and kernel evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: odd-perfect-two-prime-abundancy-evidence
+          path: |
+            奇完全数的两素因子丰度界/Proof.lean
+            奇完全数的两素因子丰度界/Baseline.lean
+            奇完全数的两素因子丰度界/proof.sha256
+            奇完全数的两素因子丰度界/verification/CI-*.lean
+            奇完全数的两素因子丰度界/verification/ci-*.log
+          if-no-files-found: warn

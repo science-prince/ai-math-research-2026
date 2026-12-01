@@ -1,0 +1,32 @@
+{
+  "target": "PerfectNumbers.TwoPrimeFactors.abundancy_bound",
+  "expanded_target": "∀ p q a b : ℕ, p.Prime → q.Prime → Odd p → Odd q → 8 * (∑ d ∈ (p ^ a * q ^ b).divisors, d) < 15 * (p ^ a * q ^ b)",
+  "metric": "Unicode code points excluding comments and whitespace; exact-target declarations and necessary called helper closure only",
+  "baseline_kind": "Adapted same-target comparison using current-main @sukhman31 natural-number helpers; not raw whole upstream proof size",
+  "baseline_declarations": [
+    "sum_divisors_prime_pow_bound",
+    "sum_divisors_prime_pow_lt",
+    "prime_power_bound",
+    "ordered_bound",
+    "abundancy_bound"
+  ],
+  "candidate_declarations": [
+    "geometric_bound",
+    "prime_power_bound",
+    "ordered_bound",
+    "abundancy_bound"
+  ],
+  "excluded": "imports, namespaces, comments, whitespace, identical not_perfect corollary; all unused upstream stronger branches",
+  "common_target_code_identical": true,
+  "baseline_characters": 2174,
+  "candidate_characters": 1293,
+  "reduction_characters": 881,
+  "reduction_percent": 40.52,
+  "candidate_sha256": "21ae307e4549b85a8e36db0905d4ab9a9b93a580f586e187509680523d79a5c6",
+  "baseline_sha256": "80e8a0a209da57b29e437d66584e9319a5cde2e135318b0286fe01073fbe7c10",
+  "limitations": [
+    "Not a global shortest-proof claim.",
+    "The upstream prime-dependent bound is more general and often numerically sharper.",
+    "No new number theory or full odd-perfect-number solution."
+  ]
+}
