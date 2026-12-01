@@ -4,19 +4,19 @@ on:
   push:
     branches: [main]
     paths:
-      - 'problems/initial-ehs-numbers/**/*.lean'
-      - 'problems/initial-ehs-numbers/lakefile.toml'
-      - 'problems/initial-ehs-numbers/lake-manifest.json'
-      - 'problems/initial-ehs-numbers/lean-toolchain'
-      - 'problems/initial-ehs-numbers/scripts/verify.sh'
+      - 'Erdős 1074 的初始 EHS 数/**/*.lean'
+      - 'Erdős 1074 的初始 EHS 数/lakefile.toml'
+      - 'Erdős 1074 的初始 EHS 数/lake-manifest.json'
+      - 'Erdős 1074 的初始 EHS 数/lean-toolchain'
+      - 'Erdős 1074 的初始 EHS 数/scripts/verify.sh'
       - '.github/workflows/initial-ehs-numbers-lean.yml'
   pull_request:
     paths:
-      - 'problems/initial-ehs-numbers/**/*.lean'
-      - 'problems/initial-ehs-numbers/lakefile.toml'
-      - 'problems/initial-ehs-numbers/lake-manifest.json'
-      - 'problems/initial-ehs-numbers/lean-toolchain'
-      - 'problems/initial-ehs-numbers/scripts/verify.sh'
+      - 'Erdős 1074 的初始 EHS 数/**/*.lean'
+      - 'Erdős 1074 的初始 EHS 数/lakefile.toml'
+      - 'Erdős 1074 的初始 EHS 数/lake-manifest.json'
+      - 'Erdős 1074 的初始 EHS 数/lean-toolchain'
+      - 'Erdős 1074 的初始 EHS 数/scripts/verify.sh'
       - '.github/workflows/initial-ehs-numbers-lean.yml'
   workflow_dispatch:
 
@@ -33,18 +33,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
         with:
-          lake-package-directory: 'problems/initial-ehs-numbers'
+          lake-package-directory: 'Erdős 1074 的初始 EHS 数'
           auto-config: "false"
           build: "false"
           test: "false"
           lint: "false"
           use-mathlib-cache: "true"
       - name: Verify source hashes, theorem and allowed axioms
-        working-directory: 'problems/initial-ehs-numbers'
+        working-directory: 'Erdős 1074 的初始 EHS 数'
         run: bash scripts/verify.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: initial-ehs-numbers-kernel-log
-          path: problems/initial-ehs-numbers/verification/current-axioms.log
+          path: 'Erdős 1074 的初始 EHS 数/verification/current-axioms.log'
           if-no-files-found: ignore
