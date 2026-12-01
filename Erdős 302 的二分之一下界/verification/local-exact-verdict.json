@@ -1,0 +1,17 @@
+{
+  "verdict": "accepted",
+  "scope": "local exact original import, exact root and expanded statement",
+  "problem_id": "Erdos302.erdos_302.variants.lower_half",
+  "proof_sha256": "73d25e0911a16c1ec23fc36cca0dfc0ba90e6532bdae08bea87a1e8cb406f677",
+  "exit_code": 0,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "source_sha256": "e21d9ae799c5ff8b9d4e5bb7edf91e99b9ddd3f63c0c791e41e608a40ff14c27",
+  "checked_at": "2026-12-01T11:10:20.475124+00:00",
+  "official_status": "not_submitted"
+}
