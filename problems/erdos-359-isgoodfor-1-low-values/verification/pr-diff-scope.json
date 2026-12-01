@@ -9,8 +9,19 @@
     "problems/erdos-359-isgoodfor-1-low-values/verification/comparison.json",
     "problems/erdos-359-isgoodfor-1-low-values/verification/exact-final.log",
     "problems/erdos-359-isgoodfor-1-low-values/verification/exact-final.log.run.json",
-    "problems/erdos-359-isgoodfor-1-low-values/verification/guarded.lean"
+    "problems/erdos-359-isgoodfor-1-low-values/verification/guarded.lean",
+    "problems/erdos-359-isgoodfor-1-low-values/verification/pr-diff-scope.json"
+  ],
+  "working_tree_files": [
+    "problems\\erdos-359-isgoodfor-1-low-values\\Proof.lean",
+    "problems\\erdos-359-isgoodfor-1-low-values\\README.md",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\axioms.txt",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\comparison.json",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\exact-final.log",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\exact-final.log.run.json",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\guarded.lean",
+    "problems\\erdos-359-isgoodfor-1-low-values\\verification\\pr-diff-scope.json"
   ],
   "unrelated_problem_ids_in_pr_diff": [],
-  "note": "The checkout contains pre-existing remote-main directories, but the PR diff contains only these Erdos359 files."
+  "note": "Local research-repo is sparse-checked to the Erdos359 directory. The PR diff also contains only this directory."
 }
