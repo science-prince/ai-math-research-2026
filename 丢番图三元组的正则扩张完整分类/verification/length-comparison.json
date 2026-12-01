@@ -1,0 +1,32 @@
+{
+  "target": "DiophantineTuple.RegularCompletion.regularExtension_four_tuple",
+  "baseline_target": "DiophantineTuple.RegularCompletionBaseline.regularExtension_four_tuple",
+  "same_expanded_statement_checked": true,
+  "baseline_attribution": "@galkatz373 PR128683 head b2ebaf4f053a5934cbdb0b8dadd8dffa6bd5a329; only two required helpers, with the same Finset adapter as candidate",
+  "method": "Unicode characters excluding whitespace and comments; whole declarations plus their necessary in-file helper closure; no imports, namespaces or audit commands",
+  "candidate_helpers": [
+    "plus_square"
+  ],
+  "baseline_helpers": [
+    "regularExtension_formula",
+    "regularExtension_sq_roots"
+  ],
+  "raw": {
+    "candidate": 2283,
+    "baseline": 2724,
+    "saved": 441,
+    "percent": 16.18942731277533
+  },
+  "normalized_helper_names": {
+    "candidate": 2247,
+    "baseline": 2634,
+    "saved": 387,
+    "percent": 14.69248291571754
+  },
+  "proof_sha256": "3120a947d506a6d552db034853c5f81451497c7c507e10e32ec4ed289fdd5d66",
+  "baseline_sha256": "2335dc3b621a333c1f9b48f134523bc4275cb79122fdaa08e1200dd2fe160f20",
+  "local_verdict": "accepted for both",
+  "log": "E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin4-20261201-014\\verification\\20261201T123534-3120a947d5\\exact.log",
+  "exclusions": "No count of the unrelated Euler-Jones, congruence, positive smaller-twin descent, five-tuple reduction, integer classification, minus-square or six-certificate declarations.",
+  "scope": "This is a shorter same-target adaptation, not a reduction of the full stronger 509-line prior PR or of the earlier regularity criterion."
+}
