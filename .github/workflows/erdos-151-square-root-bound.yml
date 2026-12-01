@@ -1,0 +1,60 @@
+name: Erdos 151 - clique transversal square-root bound
+
+on:
+  pull_request:
+    paths:
+      - 'problems/erdos-151-clique-transversal-square-root-bound/**'
+      - '.github/workflows/erdos-151-square-root-bound.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'problems/erdos-151-clique-transversal-square-root-bound/**'
+      - '.github/workflows/erdos-151-square-root-bound.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: erdos151-square-root-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Verify immutable proof and audit bytes
+        working-directory: problems/erdos-151-clique-transversal-square-root-bound
+        run: node scripts/check-evidence.mjs
+      - name: Build pinned original import
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: problems/erdos-151-clique-transversal-square-root-bound
+          auto-config: 'false'
+          build: 'true'
+          build-args: '.lake/packages/formal_conjectures/FormalConjectures/ErdosProblems/151.lean'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Check original root target and transitive axioms
+        working-directory: problems/erdos-151-clique-transversal-square-root-bound
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check-evidence.mjs --pins
+          lake env lean -j1 -M7000 Audit.lean | tee verification/axioms.log
+          node scripts/check-evidence.mjs --axioms verification/axioms.log
+      - name: Upload verification receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos-151-square-root-bound-evidence
+          path: |
+            problems/erdos-151-clique-transversal-square-root-bound/verification/axioms.log
+            problems/erdos-151-clique-transversal-square-root-bound/verification/ci-verdict.json
+          if-no-files-found: ignore
