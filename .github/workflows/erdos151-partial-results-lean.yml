@@ -36,7 +36,7 @@ jobs:
           lake-package-directory: problems/erdos151-clique-free-four
           auto-config: 'false'
           build: 'true'
-          build-args: 'FormalConjectures.ErdosProblems.151'
+          build-args: '+FormalConjectures.ErdosProblems.151'
           test: 'false'
           lint: 'false'
           mk_all-check: 'false'
