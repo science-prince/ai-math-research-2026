@@ -1,0 +1,303 @@
+[
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/.gitattributes",
+    "status": "added",
+    "sha": "e11c72b55f06e648f9ab243b05b210f5bdc3a420",
+    "additions": 1,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/.gitignore",
+    "status": "added",
+    "sha": "9a6d67469c1818ae59c37136559c6a677cf6fcc8",
+    "additions": 5,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/LICENSE",
+    "status": "added",
+    "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "additions": 202,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/NOTICE",
+    "status": "added",
+    "sha": "a284f5a90b6cfdebad1024874fb539d315bb05e8",
+    "additions": 21,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/OMAReductions/R_Erdos366_erdos_366_R1.lean",
+    "status": "added",
+    "sha": "3675fd79e627091e7db4d6434b42c15a35b8d77b",
+    "additions": 191,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/OMAReductions/R_Erdos366_erdos_366_R1_H1_R1.lean",
+    "status": "added",
+    "sha": "14a01a06ee4f148f32b187cdc3a7321112cbeebc",
+    "additions": 175,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/Proof.lean",
+    "status": "added",
+    "sha": "598dbc432c70c0ee34ef17e44fb13a6ff315a89e",
+    "additions": 100,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/README.md",
+    "status": "added",
+    "sha": "2493deaa5771bbcaf1063eff38622546afbf55e3",
+    "additions": 115,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/comparison/comparison.json",
+    "status": "added",
+    "sha": "8d0b540c9e989211da747b7c7d0f07bba40b8a28",
+    "additions": 40,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/comparison/pr-search.json",
+    "status": "added",
+    "sha": "75bc58b9f945b3e51563bf6594a8df46fc4db581",
+    "additions": 156,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/comparison/pr161510-metadata.json",
+    "status": "added",
+    "sha": "aaa7eff0b7cc57487fa6698842f5a47ad44776b4",
+    "additions": 11,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/comparison/pr161510.lean",
+    "status": "added",
+    "sha": "921229dd91f553e6e114614e1240f120fb089fc5",
+    "additions": 4,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/comparison/pr161538.lean",
+    "status": "added",
+    "sha": "691e30881d4bcecdead4cdc31b0d00ff422840fd",
+    "additions": 12,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/comparison/pr99330.lean",
+    "status": "added",
+    "sha": "691e30881d4bcecdead4cdc31b0d00ff422840fd",
+    "additions": 12,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/independent-proof.md",
+    "status": "added",
+    "sha": "7a168b6ca98f7834d7275338a95fe73828273b15",
+    "additions": 21,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/lake-manifest.json",
+    "status": "added",
+    "sha": "ea295c44d5c42b551f71ddd308e3fd121bf68119",
+    "additions": 129,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/lakefile.toml",
+    "status": "added",
+    "sha": "1ef16c166fc77d6d6bee0f613963f95696641d0e",
+    "additions": 15,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/lean-toolchain",
+    "status": "added",
+    "sha": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+    "additions": 1,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/publication/account-verified.json",
+    "status": "added",
+    "sha": "554156fda632d1b44ddb38f1242834df7e82b24f",
+    "additions": 7,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/scripts/audit_log.py",
+    "status": "added",
+    "sha": "09b157bfd4ae292d5978b3a547a25e146fa13d4b",
+    "additions": 18,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/scripts/verify.sh",
+    "status": "added",
+    "sha": "806cb7d5cec184df53c1c42ccc360f517af9ab74",
+    "additions": 11,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/source-hashes.sha256",
+    "status": "added",
+    "sha": "96eadac71512524498295b2f916b950e7c177c0d",
+    "additions": 7,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/source/366.lean",
+    "status": "added",
+    "sha": "3fc11d75b59ad83489abcb90d9c61ccbb84e991b",
+    "additions": 65,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/source/Erdos366.erdos_366.R1.H1.R1.lean",
+    "status": "added",
+    "sha": "14a01a06ee4f148f32b187cdc3a7321112cbeebc",
+    "additions": 175,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/source/Erdos366.erdos_366.R1.lean",
+    "status": "added",
+    "sha": "3675fd79e627091e7db4d6434b42c15a35b8d77b",
+    "additions": 191,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/source/fc-lake-manifest.json",
+    "status": "added",
+    "sha": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6",
+    "additions": 96,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/source/parent.json",
+    "status": "added",
+    "sha": "016d6f0b710c83580a1ef2c94a99968304e265fb",
+    "additions": 1,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/source/pins.json",
+    "status": "added",
+    "sha": "f30d6c4fe5c8b7a15c61971adb12a4ce307640b3",
+    "additions": 21,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/source/step.json",
+    "status": "added",
+    "sha": "cec8205cca12c016cb0eaa65fb6fcdaa939b481d",
+    "additions": 1,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/Proof-draft-01.lean",
+    "status": "added",
+    "sha": "728a5cee1f284cc680e1632e3b1ba58847473968",
+    "additions": 94,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/draft-01.log",
+    "status": "added",
+    "sha": "1be1332a2f49e7c364523e19b8640e65ef09f2e6",
+    "additions": 5,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/draft-01.log.run.json",
+    "status": "added",
+    "sha": "c1b67e2cf2456406cfab29a25afdc95733714f48",
+    "additions": 10,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/exact.log",
+    "status": "added",
+    "sha": "b919ee78ec2acf0ffe9b40d7301f194779cca765",
+    "additions": 8,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/exact.log.run.json",
+    "status": "added",
+    "sha": "f3532ddf6cdf6e43cba35b8017ac972747147ea4",
+    "additions": 10,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/import-366.log",
+    "status": "added",
+    "sha": "c1ce05d7ec8541cf3eea182a465943bbb8dd30cc",
+    "additions": 2,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/import-366.log.run.json",
+    "status": "added",
+    "sha": "71916eb18af4ad7cc5284e1c99f58df5a04702e2",
+    "additions": 10,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/import-R_Erdos366_erdos_366_R1.log",
+    "status": "added",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "additions": 0,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/import-R_Erdos366_erdos_366_R1.log.run.json",
+    "status": "added",
+    "sha": "55204ab0c07a07b928049d6ff8954e1afb39b4ae",
+    "additions": 10,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/import-R_Erdos366_erdos_366_R1_H1_R1.log",
+    "status": "added",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "additions": 0,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/import-R_Erdos366_erdos_366_R1_H1_R1.log.run.json",
+    "status": "added",
+    "sha": "970a4c7db742f6b443aab801ab65b61a5d997ad4",
+    "additions": 10,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/local-exact-verdict.json",
+    "status": "added",
+    "sha": "63fb5991ef98b6166f4633eb127571be2f64814f",
+    "additions": 59,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verification/static-review.json",
+    "status": "added",
+    "sha": "44a59eb86e23d964c883338aa4314467c99e8d91",
+    "additions": 24,
+    "deletions": 0
+  },
+  {
+    "filename": "problems/erdos-366-powerful-product-equivalence/verify_local.py",
+    "status": "added",
+    "sha": "81ee5beed5ccb5068827526f4f7b8745a2aea17d",
+    "additions": 81,
+    "deletions": 0
+  }
+]

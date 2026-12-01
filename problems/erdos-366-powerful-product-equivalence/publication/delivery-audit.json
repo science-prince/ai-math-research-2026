@@ -1,0 +1,17 @@
+{
+  "verified_at": "2026-12-01T09:17:50.780469+00:00",
+  "source_commit": "a326e48c50707201fa74f539c24308e5c7b81421",
+  "pr_url": "https://github.com/science-prince/ai-math-research-2026/pull/29",
+  "remote_source_sha256": "47e0f817fe90c860dce411a0af89e791bc548ac685d1afd9b32bb6b7e4a0eaac",
+  "remote_git_blob": "598dbc432c70c0ee34ef17e44fb13a6ff315a89e",
+  "local_exact_verdict": "accepted",
+  "remote_equals_verified_source": true,
+  "remote_pr_file_count": 43,
+  "scope_check": true,
+  "ci_runs_at_source_commit": 0,
+  "ci_verdict": "no_run_not_claimed",
+  "official_status": "not_required_per_user",
+  "countable": true,
+  "one_result": "uniform threshold generalization of the selected exact H2",
+  "not_solved": "Erdos366.erdos_366 original existence conjecture"
+}
