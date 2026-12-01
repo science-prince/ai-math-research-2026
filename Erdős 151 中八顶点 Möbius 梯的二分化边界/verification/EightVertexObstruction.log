@@ -1,0 +1,16 @@
+Lean phase: EightVertexObstruction
+Lean exit: 0, elapsed: 121.89 s
+Lean phase: EightVertexObstruction axiom audit
+'Erdos151Eight.graph_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Eight.edgeFinset_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Eight.graph_has_twelve_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Eight.graph_cliqueFree_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Eight.monochromatic_mk' depends on axioms: [propext, Quot.sound]
+'Erdos151Eight.every_bool_coloring_at_least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Eight.every_bool_coloring_two_monochromatic_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Eight.delete_at_most_one_not_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Eight.tightColor_monochromatic_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Eight.tightColor_has_exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Eight.delete_two_is_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Eight.sharp_boundary_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit: 0, elapsed: 80.11 s

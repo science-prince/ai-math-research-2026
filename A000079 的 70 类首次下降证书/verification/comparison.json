@@ -1,0 +1,37 @@
+{
+  "problem": "oeis-a000079.R1.H4.R1.H1",
+  "baseline_pr": 151872,
+  "baseline_head": "a6fef5b26f642442169aab602d08d36aac56010d",
+  "baseline_blob": "2de03e8b15a9f6084008f60f729cee4f32f733fc",
+  "baseline_counted_characters": 79413,
+  "candidate_counted_characters": 5001,
+  "reduction_percent": 93.7025,
+  "candidate_sha256": "341286afe9acf5fc8430be7c1e72198d9eb874a08ffc24b6f6294c9af3d6415f",
+  "coverage_change": "none: the same 70 infinite residue families",
+  "new_formal_interfaces": [
+    "general exact symbolic-iteration soundness",
+    "minimality of the first descent for every family member",
+    "least uniform ordinary-step bound: 21",
+    "first-descent contraction with fixed coefficient 6561/8192",
+    "least nonnegative additive constant for that contraction: 10433"
+  ],
+  "novelty_limit": "The affine certificate method and concrete trajectories are not claimed as new mathematics.",
+  "candidate_local_check": {
+    "source": "verification/SubmissionAudit.lean",
+    "sha256": "aee408ddbfb5a184e6183abcd1520b240229cbab4046f3a18ea2308ee8447a4a",
+    "exit_code": 0,
+    "seconds": 93.9378138,
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checked_at": "2026-12-01T13:41:25.0617467+08:00"
+  },
+  "baseline_local_check": {
+    "source": "verification/BaselineAudit.lean",
+    "sha256": "8b3fc9e0b2a242eeafb7f74c873c4604b246462bd2d5b0cc8194a71429402d1b",
+    "exit_code": 0,
+    "seconds": 368.928732,
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checked_at": "2026-12-01T14:01:30.0261561+08:00"
+  }
+}

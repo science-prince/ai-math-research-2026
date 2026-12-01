@@ -1,0 +1,18 @@
+Lean phase: BridgeLemmas
+Lean exit: 0, elapsed: 153.71 s
+Lean phase: BridgeLemmas axiom audit
+'OMA.R_oeis_a000041_R1_H1_Bridge.prime_eq_two_or_three_le' depends on axioms: [propext, Quot.sound]
+'OMA.R_oeis_a000041_R1_H1_Bridge.sq_mod_eight' depends on axioms: [propext]
+'OMA.R_oeis_a000041_R1_H1_Bridge.sq_mod_eight_of_eq' depends on axioms: [propext]
+'OMA.R_oeis_a000041_R1_H1_Bridge.prime_pow_dvd_of_dvd_of_eq_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_oeis_a000041_R1_H1_Bridge.prime_pow_dvd_of_mod_cong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a000041_R1_H1_Bridge.dvd_factorization_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a000041_R1_H1_Bridge.dvd_factorization_of_eq_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a000041_R1_H1_Bridge.even_factorization_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a000041_R1_H1_Bridge.even_factorization_of_eq_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a000041_R1_H1_Bridge.euler_criterion_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a000041_R1_H1_Bridge.euler_criterion_of_eq_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a000041_R1_H1_Bridge.reduce_H1_of_ingredients' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit: 0, elapsed: 128.36 s
