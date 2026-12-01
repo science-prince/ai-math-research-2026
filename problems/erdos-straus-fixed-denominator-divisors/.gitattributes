@@ -1,0 +1,9 @@
+Proof.lean -text
+Guard.lean -text
+proof.sha256 -text
+verification/*.log -text
+verification/ExactAudit.lean -text
+source/original-242.lean -text
+comparison/**/*.lean -text
+comparison/*.lean -text
+scripts/*.sh text eol=lf

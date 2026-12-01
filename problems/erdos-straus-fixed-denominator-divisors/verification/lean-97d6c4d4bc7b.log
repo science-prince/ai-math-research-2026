@@ -1,0 +1,13 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-008\erdos-straus-fixed-denominator-divisors\verification\ExactAudit.lean:49:44: warning: Variable name `hz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-008\erdos-straus-fixed-denominator-divisors\verification\ExactAudit.lean:95:31: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Erdos242.FixedDenominator.divisor_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
