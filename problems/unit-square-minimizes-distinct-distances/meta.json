@@ -1,0 +1,14 @@
+{
+  "id": "Erdos91.erdos_91.test.unitSquare_optimal",
+  "slug": "unit-square-minimizes-distinct-distances",
+  "title": "单位正方形使四点的不同距离数最少",
+  "summary": "Replace the Gram determinant calculation by three orthogonal contrast vectors: the two within-pair differences and the difference of pair sums. Their nonzero orthogonality contradicts the dimension bound. Compare the square directly with the infimum.",
+  "kind": "shorter",
+  "base_commit": "59cfbb1ec4a292ddf6f93116623af1b63e2cd5d9",
+  "old_chars": 2179,
+  "new_chars": 2053,
+  "old_blob_sha": "91448c78fcd00bba2d875838b00290f3cda68fbf",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "76d591de777b84a6a2995d23c1a4e66854c1157268ac82fc128dcf4d06b1244d"
+}

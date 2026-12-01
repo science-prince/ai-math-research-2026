@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/97138",
+  "number": 97138,
+  "title": "Erdos91.erdos_91.test.unitSquare_optimal",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math2-unit-square-minimizes-distinct-distances",
+  "head_sha": "4bcca07768a3bcbe1f83ad06d0861685c4db0771",
+  "created_at": "2026-11-29T14:21:16Z",
+  "files": {
+    "proofs/Erdos91.erdos_91.test.unitSquare_optimal.lean": "41dda71b103113286255ede874dbdc50f76e3090"
+  },
+  "problem": "Erdos91.erdos_91.test.unitSquare_optimal",
+  "kind": "shorter",
+  "old_chars": 2179,
+  "new_chars": 2053,
+  "old_blob_sha": "91448c78fcd00bba2d875838b00290f3cda68fbf",
+  "base_commit": "59cfbb1ec4a292ddf6f93116623af1b63e2cd5d9"
+}
