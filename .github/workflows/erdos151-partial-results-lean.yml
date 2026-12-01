@@ -1,0 +1,58 @@
+name: Erdos 151 - partial results and certificates
+
+on:
+  push:
+    branches: [main, 'research/erdos151-certified-partial-results']
+    paths:
+      - 'problems/erdos151-clique-free-four/**'
+      - '.github/workflows/erdos151-partial-results-lean.yml'
+  pull_request:
+    paths:
+      - 'problems/erdos151-clique-free-four/**'
+      - '.github/workflows/erdos151-partial-results-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: erdos151-partial-results-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check published core hashes
+        working-directory: problems/erdos151-clique-free-four
+        run: python3 scripts/check_artifacts.py
+      - name: Build the pinned Lean package
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: problems/erdos151-clique-free-four
+          auto-config: 'false'
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Audit all 23 core theorem dependencies
+        working-directory: problems/erdos151-clique-free-four
+        run: bash scripts/verify.sh --audit-only
+      - name: Independently check the Paley graph
+        working-directory: problems/erdos151-clique-free-four
+        run: python3 scout-obstruction/verify_paley17.py
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos151-partial-results-evidence
+          path: |
+            problems/erdos151-clique-free-four/verification/axioms.log
+            problems/erdos151-clique-free-four/verification/ci-axioms.json
+            problems/erdos151-clique-free-four/scout-obstruction/paley17-finite-check.json
+          if-no-files-found: ignore
