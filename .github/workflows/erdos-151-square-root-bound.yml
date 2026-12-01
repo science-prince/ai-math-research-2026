@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/check-evidence.mjs --pins
-          lake env lean -j1 -M7000 Audit.lean | tee verification/axioms.log
+          lake env lean -j1 -M12000 Audit.lean | tee verification/axioms.log
           node scripts/check-evidence.mjs --axioms verification/axioms.log
       - name: Upload verification receipts
         if: always()

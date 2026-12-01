@@ -55,7 +55,7 @@
 lake exe cache get
 lake build .lake/packages/formal_conjectures/FormalConjectures/ErdosProblems/151.lean
 node scripts/check-evidence.mjs --pins
-lake env lean -j1 -M7000 Audit.lean | tee verification/axioms.log
+lake env lean -j1 -M12000 Audit.lean | tee verification/axioms.log
 node scripts/check-evidence.mjs --axioms verification/axioms.log
 ```
 
