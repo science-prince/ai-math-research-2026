@@ -30,6 +30,14 @@ jobs:
       - name: Check the exact published proof
         working-directory: problems/erdos-straus-fixed-denominator-divisors
         run: sha256sum --check proof.sha256
+      - name: Initialize the pinned dependency manifest
+        working-directory: problems/erdos-straus-fixed-denominator-divisors
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/lean-action/ba3fdfe5c4476c925da13bf11a005ddb47e47aee/scripts/install_elan.sh | bash
+          export PATH="$HOME/.elan/bin:$PATH"
+          if [ ! -f lake-manifest.json ]; then
+            MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          fi
       - name: Build the pinned original problem import
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
@@ -51,6 +59,7 @@ jobs:
           name: erdos242-fixed-denominator-evidence
           path: |
             problems/erdos-straus-fixed-denominator-divisors/proof.sha256
+            problems/erdos-straus-fixed-denominator-divisors/lake-manifest.json
             problems/erdos-straus-fixed-denominator-divisors/verification/ci-audit.log
             problems/erdos-straus-fixed-denominator-divisors/verification/ci-result.txt
           if-no-files-found: error
