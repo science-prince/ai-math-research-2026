@@ -1,0 +1,5 @@
+# Lean output
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Verification
+Lean 4.33.1; exact-final.log exit_code=0; original import and root target guard compile.
