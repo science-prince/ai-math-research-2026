@@ -1,0 +1,14 @@
+{
+  "run": 46667254684,
+  "job": 142712480305,
+  "head": "c0bca22ebde6b5d2adeb601ad7e3fe6715b3373a",
+  "error": "Changed input: lake-manifest.json",
+  "root_cause": "Git converted CRLF manifest to LF while SHA256SUMS recorded exact CRLF bytes",
+  "local_manifest_sha256": "bf9f947d64b8d18b6a0477fdc96b7446c4928ce4eadf9ac84301a4d439264e2f",
+  "initial_git_manifest_sha256": "90f1b9bf9413fcda96a6c047c24c474dc39f1c069e849d6fac76c17dd8d831d6",
+  "same_json": true,
+  "fix": "Per-topic .gitattributes * -text; renormalize only this topic; validate every staged blob",
+  "proof_unchanged": true,
+  "initial_artifact_note": "First failed run uploaded a pre-existing local evidence-verdict.json; it is NOT evidence that CI passed. Subsequent CI writes only ci-verdict.json.",
+  "checked_at": "2026-12-01T14:29:29.245302+00:00"
+}

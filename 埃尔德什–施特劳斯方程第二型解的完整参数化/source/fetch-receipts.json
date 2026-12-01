@@ -1,0 +1,29 @@
+{
+  "time": "2026-12-01T14:01:55.605529+00:00",
+  "requests": [
+    {
+      "url": "https://lefttosolve.com/p/Erdos242.erdos_242/agent.txt",
+      "file": "agent.txt",
+      "status": 200,
+      "bytes": 13013
+    },
+    {
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits/main",
+      "file": "upstream-main.json",
+      "status": 200,
+      "bytes": 26654
+    },
+    {
+      "url": "https://api.github.com/search/issues?q=repo:lefttosolve2/open-math-agents+is:pr+Erdos242&per_page=100",
+      "file": "related-prs.json",
+      "status": 200,
+      "bytes": 102096
+    },
+    {
+      "url": "https://raw.githubusercontent.com/science-prince/ai-math-research-2026/main/README.md",
+      "file": "research-README.md",
+      "status": 200,
+      "bytes": 23965
+    }
+  ]
+}

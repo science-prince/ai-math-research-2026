@@ -1,0 +1,27 @@
+{
+  "worker": "admin4-20261201-020",
+  "single_problem": true,
+  "source_pool": "find a proof",
+  "parent": "Erdos242.erdos_242",
+  "exact_independent_target": "Erdos242.TypeII.parametrization_iff",
+  "parent_solved": false,
+  "candidate_review": [
+    {
+      "candidate": "Brocard.brocard_conjecture",
+      "decision": "not selected; analytic prime-gap problem with existing active work"
+    },
+    {
+      "candidate": "SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture",
+      "decision": "not selected; mod-20 reduction already accepted in this batch"
+    },
+    {
+      "candidate": "Erdos242.erdos_242",
+      "decision": "selected complete normalized Type II parametrization; different from the accepted fixed-first-denominator criterion"
+    }
+  ],
+  "locked_target": true,
+  "subagents": 0,
+  "publication_scope": "personal_only_per_user",
+  "upstream_required": false,
+  "reservation_record": "[2026-12-01T21:57:43.9469966+08:00][admin4-20261201-020 唯一目标预留] Erdos242.TypeII.parametrization_iff／埃尔德什–施特劳斯方程第二型解的完整参数化：对素数p，p不整除x且p整除y,z的正整数4/p三分解 iff 存在互素a,b及正c,d，x=abc、y=pacd、z=pbcd、4abcd=pd+a+b；保留严格次序条件对应b<pd、a<b。独立推导由u=y/p,v=z/p的gcd约化及素数互素整除得出，完整第二型结构接口，不是固定首分母约数判据，不解决原主猜想。快速查看Brocard、Sierpiński、Erdos242后固定此唯一目标；不再换题、不派代理；仅个人库中文根目录及公共Lean mutex。"
+}
