@@ -99,7 +99,9 @@ bash scripts/verify.sh
 仅向 `science-prince/ai-math-research-2026` 的 `problems/erdos-366-powerful-product-equivalence/` 发布。
 未创建或重试官方 PR，`official_status=not_required_per_user`。
 作者身份为 WZMStudio，GitHub `science-prince`，id `94740898`。
-真实个人仓库回执在 `publication/`；未设置此题独立 CI workflow。
+个人投稿：[PR #29](https://github.com/science-prince/ai-math-research-2026/pull/29)，状态 OPEN，尚未合并。
+源码提交：`a326e48c50707201fa74f539c24308e5c7b81421`。远端 `Proof.lean` 逐字节匹配本机 accepted 版本。
+SHA256：`47e0f817fe90c860dce411a0af89e791bc548ac685d1afd9b32bb6b7e4a0eaac`。真实回执在 `publication/`；个人 CI 查询为零条运行，未设置此题独立 workflow。
 
 ## English abstract
 
