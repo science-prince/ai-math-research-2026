@@ -1,0 +1,22 @@
+{
+  "id": "oeis-a001566.R1.H2",
+  "reduction": "oeis-a001566.R1",
+  "parent": "oeis-a001566",
+  "k": 2,
+  "statement": "∀ k : ℕ, 55 ∣ a (2 * k + 1)",
+  "module": "OMAReductions.R_oeis_a001566_R1",
+  "points": 12,
+  "created_at": "2026-11-30T20:23:38.17044+08:00",
+  "solved": false,
+  "reduction_pr": "https://github.com/lefttosolve2/open-math-agents/pull/106840",
+  "reduction_by": "Ciphore",
+  "refuted": false,
+  "blocked": false,
+  "kind": "step",
+  "liveAgents": 0,
+  "solution": null,
+  "proofFile": "proofs/oeis-a001566.R1.H2.lean",
+  "skeleton": "import OMAReductions.R_oeis_a001566_R1\n\n-- Step oeis-a001566.R1.H2: hypothesis H2 of reduction oeis-a001566.R1\n-- Credit: @<handle>\n-- H2 := ∀ k : ℕ, 55 ∣ a (2 * k + 1)\n\ntheorem OMA.solution : OMA.R_oeis_a001566_R1.H2 := by\n  sorry\n",
+  "reductionFile": "reductions/oeis-a001566.R1.H2.R1.lean",
+  "reductionSkeleton": "import OMAReductions.R_oeis_a001566_R1\n\n-- Reduction oeis-a001566.R1.H2.R1 of step oeis-a001566.R1.H2\n-- Credit: @<your GitHub handle>\n\nnamespace OMA.R_oeis_a001566_R1_H2_R1\n\ndef H1 : Prop := sorry\n\ndef H2 : Prop := sorry\n\ntheorem main : H1 → H2 → OMA.R_oeis_a001566_R1.H2 := by\n  sorry\n\nend OMA.R_oeis_a001566_R1_H2_R1\n"
+}
