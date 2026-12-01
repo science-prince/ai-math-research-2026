@@ -1,0 +1,21 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-013\Proof.lean:25:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-013\Proof.lean:37:32: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-013\Proof.lean:74:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-013\Proof.lean:86:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-013\Proof.lean:91:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-013\Proof.lean:109:32: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-013\Proof.lean:113:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

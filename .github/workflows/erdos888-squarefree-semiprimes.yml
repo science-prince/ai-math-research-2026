@@ -1,0 +1,43 @@
+name: Erdős 888 squarefree semiprime pairing
+on:
+  pull_request:
+    paths:
+      - 'Erdős 888 无平方因子半素数的平方乘积判据/**'
+      - '.github/workflows/erdos888-squarefree-semiprimes.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Erdős 888 无平方因子半素数的平方乘积判据/**'
+      - '.github/workflows/erdos888-squarefree-semiprimes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-kernel-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: 'Erdős 888 无平方因子半素数的平方乘积判据'
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+      - name: Check original imports and exact targets
+        working-directory: 'Erdős 888 无平方因子半素数的平方乘积判据'
+        run: bash verify.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: erdos888-exact-kernel-audit
+          path: |
+            Erdős 888 无平方因子半素数的平方乘积判据/verification/ci/
+            Erdős 888 无平方因子半素数的平方乘积判据/Proof.lean
+            Erdős 888 无平方因子半素数的平方乘积判据/Audit.lean
+            Erdős 888 无平方因子半素数的平方乘积判据/ExactH2.lean
+            Erdős 888 无平方因子半素数的平方乘积判据/SHA256SUMS
