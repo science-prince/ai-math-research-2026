@@ -1,18 +1,20 @@
 {
   "statement": "For A subset [0,N), no positive prime-minus-one difference implies 7*card A <= 2*N+12",
   "lean_verified": true,
-  "status": "local_exact_accepted_ready_for_personal_pr",
+  "status": "completed_personal_pr_upstream_unregistered_waiting_close",
   "fixed_at": "2026-12-01T20:10:35.1292316+08:00",
   "exact_subtarget": "Green65.PrimeMinusOneFinite.seven_block_bound",
   "agent": "admin5-20261201-0028",
   "parent_conjecture_solved": false,
   "selected_parent": "Green65.green_65.variants.prime_minus_one",
-  "personal_pr": null,
+  "personal_pr": "https://github.com/science-prince/ai-math-research-2026/pull/48",
   "upstream_pr": null,
   "candidate_count": 2,
   "local_lean_rounds": 1,
   "proof_sha256": "88661ab7ee7166d19b4c1455db9d9350592cdac6e49ce7ffc47a69781c7f90b2",
   "original_import": "FormalConjectures.GreensOpenProblems.«65»",
   "original_parent_proved": false,
-  "updated_at": "2026-12-01T12:29:14.432035+00:00"
+  "updated_at": "2026-12-01T12:29:30.065349+00:00",
+  "active_lean_jobs": 0,
+  "next_action": "Stopped; waiting for administrator closure."
 }

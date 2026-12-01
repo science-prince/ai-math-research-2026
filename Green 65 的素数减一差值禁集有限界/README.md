@@ -23,3 +23,5 @@ Proof.lean 的 SHA256：`88661ab7ee7166d19b4c1455db9d9350592cdac6e49ce7ffc47a697
 This independent Lean formalization proves an elementary finite bound for sets with no positive difference equal to a prime minus one: `card A ≤ 2 * ((N + 6) / 7)`, hence `7 * card A ≤ 2 * N + 12`. Both natural intervals `[0,N)` and integer intervals `[1,N]` are covered. The bound of two points in any seven consecutive positions is attained by `{0,3}`. Only forbidden differences 1, 2 and 6 are needed.
 
 The single local Lean 4.33.1 check passed with the original import, expanded root guards and all seven transitive axiom audits. The allowed axioms are precisely propext, Classical.choice and Quot.sound. This constant density estimate does not establish Green's power density theorem. It is an auxiliary result, with no novelty, priority, shortening, official acceptance or successful CI claim. The auxiliary theorem has no registered upstream step, so no upstream parent proof is submitted.
+
+个人 PR：https://github.com/science-prince/ai-math-research-2026/pull/48，作者 science-prince，目标 main。上游未提交；本槽已停止，等待管理员关闭。
