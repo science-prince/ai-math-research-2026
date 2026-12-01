@@ -1,0 +1,44 @@
+{
+  "problem": "AgohGiuga.agoh_giuga.variants.equivalence",
+  "title": "Agoh–Giuga 猜想两种表述的完整等价性",
+  "contribution": "shorter proof of a known complete equivalence; not a proof of the conjecture",
+  "selected_from": "easiest",
+  "difficulty": 30,
+  "author": {
+    "login": "science-prince",
+    "name": "WZMStudio",
+    "id": 94740898
+  },
+  "existing_attribution": "@ZenimXD",
+  "pr": 90043,
+  "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90043",
+  "pr_state": "open",
+  "merged_at": null,
+  "head_sha": "af34359b9f7fe29a19e251fee8e2fb52ac6f4214",
+  "proof_blob": "0133f4d145c655d34847d713d96f69e41d54709c",
+  "proof_sha256": "2ad0125d4e743e451466c904dcbf32a8dee80dbab019153ffb51e469858fd398",
+  "old_chars": 7296,
+  "new_chars": 6716,
+  "reduction_chars": 580,
+  "reduction_percent": 7.94956,
+  "official": {
+    "run": 46263182601,
+    "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46263182601",
+    "status": "completed",
+    "conclusion": "success",
+    "verdict": "accepted",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "artifact_sha256": "68e6cabf8ca8de40e1ea7f403a3e86d03d307ecc05ad9f2142a8db40c72fbec6"
+  },
+  "local_checks": {
+    "original_pinned_module": "compiled",
+    "three_changed_lemmas": "passed",
+    "full_target": "not completed locally due to shared memory and queue limits",
+    "finite_exact_sanity": "119 cases, n=2..120; supplementary only"
+  },
+  "verified_at": "2026-11-29T20:44:06+08:00"
+}

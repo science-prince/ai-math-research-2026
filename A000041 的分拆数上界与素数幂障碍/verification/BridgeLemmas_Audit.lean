@@ -1,0 +1,14 @@
+import BridgeLemmas
+
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.prime_eq_two_or_three_le
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.sq_mod_eight
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.sq_mod_eight_of_eq
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.prime_pow_dvd_of_dvd_of_eq_pow
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.prime_pow_dvd_of_mod_cong
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.dvd_factorization_pow
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.dvd_factorization_of_eq_pow
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.even_factorization_sq
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.even_factorization_of_eq_sq
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.euler_criterion_pow
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.euler_criterion_of_eq_pow
+#print axioms OMA.R_oeis_a000041_R1_H1_Bridge.reduce_H1_of_ingredients
