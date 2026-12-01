@@ -1,0 +1,43 @@
+name: A004277 consecutive prime gaps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'problems/a004277-consecutive-prime-gaps/**'
+      - '.github/workflows/a004277-prime-gaps.yml'
+  pull_request:
+    paths:
+      - 'problems/a004277-consecutive-prime-gaps/**'
+      - '.github/workflows/a004277-prime-gaps.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: 'problems/a004277-consecutive-prime-gaps'
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Verify pinned source, exact theorem and allowed axioms
+        working-directory: 'problems/a004277-consecutive-prime-gaps'
+        run: bash scripts/verify.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a004277-prime-gaps-kernel-log
+          path: problems/a004277-consecutive-prime-gaps/verification/current-axioms.log
+          if-no-files-found: ignore
