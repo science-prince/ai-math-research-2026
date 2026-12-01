@@ -1,0 +1,8 @@
+Proof.lean:11:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'Erdos366.PowerfulProduct.full_iff_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos366.PowerfulProduct.full_mul_iff_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos366.PowerfulProduct.squarefree_full_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos366.PowerfulProduct.full_product_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
