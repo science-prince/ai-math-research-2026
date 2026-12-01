@@ -58,7 +58,7 @@ original-import compilation, are inside that protected job.
   the recorded run receipt determines the actual CI status.
 
 Publication is solely to `science-prince/ai-math-research-2026` under
-`problems/lehmer-totient-three-prime-obstruction/`. No official-platform PR
+`Lehmer 欧拉函数问题的三素因子障碍/`. No official-platform PR
 was requested or submitted. `official_status=not_required_per_user`.
 
 The parent source is

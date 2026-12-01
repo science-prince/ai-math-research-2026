@@ -101,7 +101,7 @@ baseline. The comparison is scoped to this current-main specialization, not
 an exhaustive priority or shortest-proof claim.
 
 Publication is solely to `science-prince/ai-math-research-2026`, under
-`problems/sierpinski-prime-residue-reduction/`. No official PR is requested,
+`Sierpiński 猜想的模 20 素数归约/`. No official PR is requested,
 created, or required. Personal delivery receipts and remote byte comparison
 are recorded separately. A personal PR being open does not mean merged, and
 absence of CI is not described as CI success.
