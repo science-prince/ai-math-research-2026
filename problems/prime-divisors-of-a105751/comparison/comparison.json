@@ -1,0 +1,30 @@
+{
+  "problem_id": "OeisA105751.prime_divides_some_term",
+  "checked_at": "2026-12-01T15:52:08+08:00",
+  "current_main": {
+    "sha": "ed61455b42fa93a252f8b0c619238dcd4c17e0de",
+    "blob": "7339b7b95eaca909de674f550e4c19bf0fcfd0de",
+    "sha256": "499d101d630b914a54b284eb245f750becc1fa1184d89d3720f37f791ba3684b",
+    "checked_at": "2026-12-01T15:47:35+08:00"
+  },
+  "before": 1167,
+  "after": 1090,
+  "reduction_characters": 77,
+  "reduction_percent": 6.598114824335904,
+  "proof_sha256": "f6ce28fb7b04d7964b668b922be4f89971bad74d1ab59a6810bdb31fbb92894f",
+  "proof_git_blob": "3b8bd7d3a4ec7dc4d07af451cff11e43132615be",
+  "passes_official_shorter_rule": true,
+  "contribution": "shorter existing proof; no first-solve claim",
+  "change": "Replace the intermediate complex-product equality by direct floor_intCast conversion; simplify witness rewriting.",
+  "attribution": [
+    "eitanteperman: original proof",
+    "B221393: Gaussian integer pairing"
+  ],
+  "source_pool": "site API known (pinned catalogue warmup); user explicitly fixed this target",
+  "local_verdict": "accepted exact root and original import",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
