@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-12-01T06:06:16.441825+00:00",
+  "verified": true,
+  "head_sha": "48473743556f0916000ba0f800b77ebd02f5e018",
+  "run_url": "https://github.com/science-prince/ai-math-research-2026/actions/runs/46587146705",
+  "audited_names": 39,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "paley_status": "passed",
+  "finite_classification_status": "passed",
+  "catalogue_modules": 36,
+  "artifact_sha256": {
+    "scout-local\\verification.json": "e46505e0da706f5550745830873d85cb7683db509e6762992e4cdf749c89e20a",
+    "scout-obstruction\\paley17-finite-check.json": "b59c142c716160c1ccac9cb30149a5b9266b8f604c16e9d295dc93af5a358004",
+    "verification\\axioms.log": "b3acd6a7d5ece916746f8e12ad154a2279c8bfbb6e93e3a7155ed63a78afaece",
+    "verification\\ci-axioms.json": "68af1128be6037c0d556022e423d98b4fe6d671cc10dbf0f7f6fc81fcf55e8d3"
+  },
+  "scope": "CI kernel and axiom checks of explicit representatives; no Lean isomorphism-coverage proof or root solution"
+}

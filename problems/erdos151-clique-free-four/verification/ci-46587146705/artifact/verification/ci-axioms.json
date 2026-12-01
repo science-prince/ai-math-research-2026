@@ -1,0 +1,188 @@
+{
+  "verified": true,
+  "axioms": {
+    "Erdos151Topic14.H_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_edge_coloring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_defective_edge_coloring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_five_colorable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_five_colorable_off_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.counterexample_not_five_colorable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.forest_coloring_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.forest_coloring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.clause_coloring_of_forest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.clause_coloring_of_owned_parent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_triangle_forest_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.rank_parent_of_strict_hall_indexed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.coloring_of_strict_hall_indexed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.coloring_of_strict_hall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_triangle_strict_hall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151SparseEight.sparse_obstruction_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151SparseEight.not_every_triangleFree_eight_adaptable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151SparseEight.edge_minimal_nonadaptable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Paley17.paley17_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Paley17.link_adj_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Paley17.neighbor_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Paley17.not_seven_degree_elimination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Paley17.chromaticNumber_gt_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.sum_degree_eq_sum_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.degree_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.closed_and_regular_of_nonexpanding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.strict_hall_of_uniform_degree_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.coloring_of_uniform_degree_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.strict_hall_of_three_uniform_degree_le_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.coloring_of_three_uniform_degree_le_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ScoutLocal.CatalogueCertificate.nearColor": [
+      "propext"
+    ],
+    "ScoutLocal.CatalogueCertificate.force_along": [
+      "propext"
+    ],
+    "ScoutLocal.CatalogueCertificate.listedGood_nearBipartite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ScoutLocal.CatalogueCertificate.listedGood_adaptable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ScoutLocal.CatalogueCertificate.listedBad_violation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ScoutLocal.CatalogueCertificate.listedBad_not_adaptable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ScoutLocal.CatalogueCertificate.listedBad_fixed_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ScoutLocal.CatalogueCertificate.good_array_sizes": [],
+    "ScoutLocal.CatalogueCertificate.bad_array_sizes": []
+  }
+}

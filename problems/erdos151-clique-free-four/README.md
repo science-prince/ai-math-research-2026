@@ -6,6 +6,13 @@
 本仓库的研究 PR 不代表 Left to Solve 接受了原题的解答。
 当前已核对的上游目标及方法缺口见 [`UPSTREAM_STATUS.md`](UPSTREAM_STATUS.md)。
 
+公开核验已通过：[CI 46587146705](https://github.com/science-prince/ai-math-research-2026/actions/runs/46587146705)，
+对应证明提交 `48473743556f0916000ba0f800b77ebd02f5e018`。
+**45 个源码模块全部通过内核检查，39 个公开审计入口仅使用三项允许公理。**
+下载后的审计附件及独立核对记录保存在
+[`verification/ci-46587146705/`](verification/ci-46587146705/verification.json)。
+其中包含 30 个命名部分定理及 9 个代表表入口或辅助定理；39 不是独立数学新结果的数量。
+
 目标为 `Erdos151.erdos_151.variants.cliqueFree_four`：对 n 顶点 K₄-free 图 G，证明
 
 \[
@@ -23,7 +30,7 @@
 历史本地核验使用合并文件。公开 CI 分别核验原始模块，再通过 `CoreResults.lean` 汇总审计。
 验证器使用 `lean -o` 调用。此前 Linux CI 的 Lake 构建及仅生成 olean 的调用
 均在 7000 MB 阈值下报告内存异常；没有证据表明生成 C 是根因。
-当前公开研究 CI 将阈值改为 12000 MB，并记录峰值内存；完整公开核验仍待通过。
+公开研究 CI 将阈值改为 12000 MB 后完整通过，核验步骤记录的峰值 RSS 为 7,581,760 kB。
 本地历史回执使用 7000 MB。这不是站方 7 GB 限制下的解题核验。
 
 | 结果 | 关键声明 | 范围 |
@@ -61,8 +68,7 @@
 在本发布目录复制后重新执行独立验证器已经通过，回执为
 [`verification/local-finite-check.json`](verification/local-finite-check.json)。
 
-Lean 代表证书已改成 36 个小模块。Base、Data、Bad00 三个样例已在本地通过；
-Good00 已补充有限类型导入，修补版及完整表等待公开 CI；
+Lean 代表证书的全部 36 个模块及表入口已通过上述公开 CI；Good 模块缺少有限类型导入的问题已修复。
 表不计入此前本地通过的 30 个定理。公开审计清单另包含 9 个表入口或辅助定理。
 所有代表证书也不构成“同构分类完备性已形式化”的声明，分类覆盖仍由独立计算保证。
 
@@ -98,7 +104,8 @@ Bikov (2016), [arXiv:1604.03716](https://arxiv.org/abs/1604.03716), §8；
 Henning–Yeo (2013), DOI `10.1016/j.ejc.2013.04.005`, Theorem 9。
 
 原始背景报告置于 `reports/`，其中的历史路径相对于 topic14 工作目录；
-当前已核验状态以本页和 `verification/` 回执为准。未验证的有限表不计入上述 23 个定理。
+当前已核验状态以本页和 `verification/` 回执为准。旧报告中的表核验失败属于历史尝试，
+完整表的当前通过记录见上述公开 CI。
 源码按 Apache-2.0 发布，原始归属见 `LICENSE`、`NOTICE`。
 
 The universal conjecture remains open in this work. This repository publishes kernel-checked
