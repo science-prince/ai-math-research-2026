@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/98704",
+  "number": 98704,
+  "title": "BusyBeaver.BB_1",
+  "state": "open",
+  "merged_at": null,
+  "branch": "small-math2-busy-beaver-one-state",
+  "head_sha": "1b61771985dc698139102bde625a9e77d05ef0f7",
+  "created_at": "2026-11-29T14:44:49Z",
+  "files": {
+    "proofs/BusyBeaver.BB_1.lean": "14927cd4859b7574e436adc07f91c948c4932a63"
+  },
+  "problem": "BusyBeaver.BB_1",
+  "kind": "shorter",
+  "verification_mode": "local original import",
+  "old_chars": 1246,
+  "new_chars": 1176,
+  "old_blob_sha": "0053e1c828becf98188fc630f7710054deb01319",
+  "base_commit": "179a58a7582f71bd5e1001af1ebdd874be46347f"
+}

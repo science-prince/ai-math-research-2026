@@ -1,0 +1,14 @@
+{
+  "id": "BusyBeaver.BB_1",
+  "slug": "busy-beaver-one-state",
+  "title": "一状态忙海狸：BB(1) = 1",
+  "summary": "Use the known halting witness of an admissible candidate directly to rule out a perpetually blank reading direction. The two remaining transitions share a single halting-time bound rather than treating the infinite halting number separately.",
+  "kind": "shorter",
+  "base_commit": "179a58a7582f71bd5e1001af1ebdd874be46347f",
+  "old_chars": 1246,
+  "new_chars": 1176,
+  "old_blob_sha": "0053e1c828becf98188fc630f7710054deb01319",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "346ca3b5743a7b1b98520de08b895a468dc30d30507922c78ccc3d63d02df778"
+}
