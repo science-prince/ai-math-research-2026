@@ -1,0 +1,45 @@
+import CoreResults
+import IncidenceProgress
+import CatalogueCertificate
+
+#print axioms Erdos151Topic14.H_attained
+#print axioms Erdos151Topic14.transversal_of_edge_coloring
+#print axioms Erdos151Topic14.transversal_of_defective_edge_coloring
+#print axioms Erdos151Topic14.transversal_of_five_colorable
+#print axioms Erdos151Topic14.transversal_of_five_colorable_off_set
+#print axioms Erdos151Topic14.counterexample_not_five_colorable
+#print axioms Erdos151Scout.forest_coloring_below
+#print axioms Erdos151Scout.forest_coloring
+#print axioms Erdos151Scout.clause_coloring_of_forest
+#print axioms Erdos151Scout.clause_coloring_of_owned_parent
+#print axioms Erdos151Topic14.transversal_of_triangle_forest_certificate
+#print axioms Erdos151Scout.rank_parent_of_strict_hall_indexed
+#print axioms Erdos151Scout.coloring_of_strict_hall_indexed
+#print axioms Erdos151Scout.coloring_of_strict_hall
+#print axioms Erdos151Topic14.transversal_of_triangle_strict_hall
+#print axioms Erdos151SparseEight.sparse_obstruction_certificate
+#print axioms Erdos151SparseEight.not_every_triangleFree_eight_adaptable
+#print axioms Erdos151SparseEight.edge_minimal_nonadaptable
+#print axioms Erdos151Paley17.paley17_certificate
+#print axioms Erdos151Paley17.link_adj_iff
+#print axioms Erdos151Paley17.neighbor_iff
+#print axioms Erdos151Paley17.not_seven_degree_elimination
+#print axioms Erdos151Paley17.chromaticNumber_gt_five
+
+#print axioms Erdos151Incidence.sum_degree_eq_sum_card
+#print axioms Erdos151Incidence.degree_mono
+#print axioms Erdos151Incidence.closed_and_regular_of_nonexpanding
+#print axioms Erdos151Incidence.strict_hall_of_uniform_degree_bound
+#print axioms Erdos151Incidence.coloring_of_uniform_degree_bound
+#print axioms Erdos151Incidence.strict_hall_of_three_uniform_degree_le_three
+#print axioms Erdos151Incidence.coloring_of_three_uniform_degree_le_three
+
+#print axioms ScoutLocal.CatalogueCertificate.nearColor
+#print axioms ScoutLocal.CatalogueCertificate.force_along
+#print axioms ScoutLocal.CatalogueCertificate.listedGood_nearBipartite
+#print axioms ScoutLocal.CatalogueCertificate.listedGood_adaptable
+#print axioms ScoutLocal.CatalogueCertificate.listedBad_violation
+#print axioms ScoutLocal.CatalogueCertificate.listedBad_not_adaptable
+#print axioms ScoutLocal.CatalogueCertificate.listedBad_fixed_certificate
+#print axioms ScoutLocal.CatalogueCertificate.good_array_sizes
+#print axioms ScoutLocal.CatalogueCertificate.bad_array_sizes

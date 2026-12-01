@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "python_executable": "D:\\Anaconda3\\envs\\selfcontrol\\python.exe",
+  "python_version": "3.12.12 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 20:05:38) [MSC v.1929 64 bit (AMD64)]",
+  "independent_of_generator_imports": true,
+  "graph_generation_completeness_verified_by": "empty eight-vertex graph plus all 3886 triangle-free edge-addition closure isomorphisms",
+  "nonisomorphism_pair_checks_after_degree_pruning": 794,
+  "trianglefree_isomorphism_classes": 410,
+  "constructive_good_certificates": 403,
+  "embedded_bad_certificates": 7,
+  "bad_patterns_of_minimal_obstructions_exhausted": 16,
+  "deletion_assignment_table_entries_checked": 15360,
+  "bipartization_number_histogram": {
+    "0": 303,
+    "1": 100,
+    "2": 7
+  },
+  "catalogue_independent_crosscheck": true,
+  "M8_sparse_deletion_type_counts": {
+    "F3": 4,
+    "F2": 2
+  },
+  "Lean_processes_started": 0,
+  "generated_Lean_payload": {
+    "numeric_payload_independently_checked": true,
+    "format_version": 2,
+    "good_rows": 403,
+    "good_literal_statements_checked": 403,
+    "bad_rows": 7,
+    "bad_fixed_assignment_checks": 1792,
+    "edge_checked_implication_steps": 92,
+    "modules": 36,
+    "compiled": false,
+    "kernel_checked": false,
+    "separate_kernel_evidence": "../verification/catalogue-split/results.json"
+  },
+  "elapsed_seconds": 1.6113169000000198
+}

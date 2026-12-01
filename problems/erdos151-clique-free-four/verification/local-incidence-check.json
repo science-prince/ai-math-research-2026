@@ -1,0 +1,65 @@
+{
+  "scope": "Incidence bridge and coloring sufficient condition; not a solution of the universal Erdos 151 target",
+  "source": "verification/local-incidence-source.lean",
+  "source_sha256": "aa3fa3af17c4f98c4b8f7872870d2c8193b0a821c8720d4c4f4038cb8a645b27",
+  "kernel_verified": true,
+  "axiom_audit_verified": true,
+  "verified": true,
+  "reused_existing_result": false,
+  "audited_theorems": [
+    "Erdos151Incidence.sum_degree_eq_sum_card",
+    "Erdos151Incidence.degree_mono",
+    "Erdos151Incidence.closed_and_regular_of_nonexpanding",
+    "Erdos151Incidence.strict_hall_of_uniform_degree_bound",
+    "Erdos151Incidence.coloring_of_uniform_degree_bound",
+    "Erdos151Incidence.strict_hall_of_three_uniform_degree_le_three",
+    "Erdos151Incidence.coloring_of_three_uniform_degree_le_three"
+  ],
+  "axioms": {
+    "Erdos151Incidence.sum_degree_eq_sum_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.degree_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.closed_and_regular_of_nonexpanding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.strict_hall_of_uniform_degree_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.coloring_of_uniform_degree_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.strict_hall_of_three_uniform_degree_le_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Incidence.coloring_of_three_uniform_degree_le_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lean_version": "4.33.1",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "check_started_utc": "2026-12-01T13:26:59.58657+08:00",
+  "check_finished_utc": "2026-12-01T13:31:13.4625376+08:00",
+  "core_sources_unchanged": true,
+  "all_results_source_sha256": "0e04306267bb5fdf50a2433c6972a6bd81a98971af84b566fc2ee9cac2c8a674",
+  "all_results_olean_sha256": "bdfb6ab545ca66e22f112d280cdb573a1d634a7b2657b51aa6243b7f0e0d59b3",
+  "output_olean_sha256": "0b7b1a616457e23237614f3186cfcb3abf12375ad96b81e02a1aed2f1716dcc4",
+  "recorded_utc": "2026-12-01T13:31:13.6081097+08:00"
+}

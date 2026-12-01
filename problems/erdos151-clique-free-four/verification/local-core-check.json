@@ -1,0 +1,153 @@
+{
+  "scope": "Local Lean kernel check of partial results; not a proof or official verdict for the root conjecture",
+  "source": "AllResults.lean",
+  "source_sha256": "0e04306267bb5fdf50a2433c6972a6bd81a98971af84b566fc2ee9cac2c8a674",
+  "lean_version": "4.33.1",
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "started_utc": "2026-11-30T23:30:59.0497783+08:00",
+  "verified": true,
+  "audited_theorems": [
+    "Erdos151Topic14.H_attained",
+    "Erdos151Topic14.transversal_of_edge_coloring",
+    "Erdos151Topic14.transversal_of_defective_edge_coloring",
+    "Erdos151Topic14.transversal_of_five_colorable",
+    "Erdos151Topic14.transversal_of_five_colorable_off_set",
+    "Erdos151Topic14.counterexample_not_five_colorable",
+    "Erdos151Scout.forest_coloring_below",
+    "Erdos151Scout.forest_coloring",
+    "Erdos151Scout.clause_coloring_of_forest",
+    "Erdos151Scout.clause_coloring_of_owned_parent",
+    "Erdos151Topic14.transversal_of_triangle_forest_certificate",
+    "Erdos151Scout.rank_parent_of_strict_hall_indexed",
+    "Erdos151Scout.coloring_of_strict_hall_indexed",
+    "Erdos151Scout.coloring_of_strict_hall",
+    "Erdos151Topic14.transversal_of_triangle_strict_hall",
+    "Erdos151SparseEight.sparse_obstruction_certificate",
+    "Erdos151SparseEight.not_every_triangleFree_eight_adaptable",
+    "Erdos151SparseEight.edge_minimal_nonadaptable",
+    "Erdos151Paley17.paley17_certificate",
+    "Erdos151Paley17.link_adj_iff",
+    "Erdos151Paley17.neighbor_iff",
+    "Erdos151Paley17.not_seven_degree_elimination",
+    "Erdos151Paley17.chromaticNumber_gt_five"
+  ],
+  "axioms": {
+    "Erdos151Topic14.H_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_edge_coloring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_defective_edge_coloring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_five_colorable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_five_colorable_off_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.counterexample_not_five_colorable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.forest_coloring_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.forest_coloring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.clause_coloring_of_forest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.clause_coloring_of_owned_parent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_triangle_forest_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.rank_parent_of_strict_hall_indexed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.coloring_of_strict_hall_indexed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Scout.coloring_of_strict_hall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Topic14.transversal_of_triangle_strict_hall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151SparseEight.sparse_obstruction_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151SparseEight.not_every_triangleFree_eight_adaptable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151SparseEight.edge_minimal_nonadaptable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Paley17.paley17_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Paley17.link_adj_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Paley17.neighbor_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Paley17.not_seven_degree_elimination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151Paley17.chromaticNumber_gt_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "finished_utc": "2026-11-30T23:38:39.1616287+08:00"
+}
