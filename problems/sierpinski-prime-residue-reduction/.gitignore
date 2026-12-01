@@ -1,0 +1,9 @@
+.lake/
+verification/fc-oleans/
+*.olean
+*.ilean
+*.ir
+*.olean.private
+*.olean.server
+__pycache__/
+verification/reproduced-*

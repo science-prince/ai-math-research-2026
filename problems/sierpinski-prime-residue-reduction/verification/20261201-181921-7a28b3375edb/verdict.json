@@ -1,0 +1,63 @@
+{
+  "verdict": "rejected",
+  "exit_code": 1,
+  "proof_sha256": "7a28b3375edbbdf662b22d384c9539d0429cc9901d0c05265f2a59f8c077e58c",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "import": "FormalConjectures.Wikipedia.SierpinskiEgyptianFractionConjecture",
+  "root_guards": "\nexample :\n    (∀ n : ℕ, 2 ≤ n → _root_.SierpinskiEgyptianFractionConjecture.HasSierpinskiDecomposition n) ↔\n    (∀ p : ℕ, p.Prime → p % 20 = 1 →\n      _root_.SierpinskiEgyptianFractionConjecture.HasSierpinskiDecomposition p) :=\n  _root_.SierpinskiEgyptianFractionConjecture.PrimeReduction.mod_twenty\nexample {n : ℕ} (hn : 2 ≤ n)\n    (hbad : ¬ _root_.SierpinskiEgyptianFractionConjecture.HasSierpinskiDecomposition n) :\n    ∀ p : ℕ, p.Prime → p ∣ n → p % 20 = 1 :=\n  _root_.SierpinskiEgyptianFractionConjecture.PrimeReduction.counterexample_prime_factors hn hbad\n",
+  "axioms": {
+    "SierpinskiEgyptianFractionConjecture.PrimeReduction.mul_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SierpinskiEgyptianFractionConjecture.PrimeReduction.of_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SierpinskiEgyptianFractionConjecture.PrimeReduction.family_five_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SierpinskiEgyptianFractionConjecture.PrimeReduction.family_five_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SierpinskiEgyptianFractionConjecture.PrimeReduction.family_ten_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SierpinskiEgyptianFractionConjecture.PrimeReduction.family_twenty_eleven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SierpinskiEgyptianFractionConjecture.PrimeReduction.prime_nonexceptional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "SierpinskiEgyptianFractionConjecture.PrimeReduction.counterexample_prime_factors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "SierpinskiEgyptianFractionConjecture.PrimeReduction.mod_twenty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ]
+  },
+  "checked_at": "2026-12-01T10:23:23.885603+00:00",
+  "attempt": "E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin4-20261201-009\\sierpinski-prime-residue-reduction\\verification\\20261201-181921-7a28b3375edb",
+  "scope": "Independent subtheorem; original parent conjecture is not claimed.",
+  "source": "Proof.lean"
+}
