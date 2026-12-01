@@ -1,0 +1,19 @@
+{
+  "scope": "local exact original-import and root guard; not a platform verdict",
+  "problem": "Arxiv.2602.05192.finiteAdditiveConvolution_degree",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "module": "FormalConjectures.Arxiv.«2602.05192».FirstProof4",
+  "root_guard": "example : type_of% @_root_.Arxiv.«2602.05192».finiteAdditiveConvolution_degree := _root_.OMA.solution",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_sha256": "d7bd81f3274256c61fc3d0ce755a209f69f1fee069f9528fd83b4ec10fbde79d",
+  "catalog_sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+  "checked_at": "2026-11-29T21:14:58+08:00",
+  "log": "<case>\\verification\\OriginalImport.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
