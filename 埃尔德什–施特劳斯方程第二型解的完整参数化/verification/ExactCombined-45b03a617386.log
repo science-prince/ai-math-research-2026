@@ -1,0 +1,20 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-020\erdos-straus-type-ii\verification\attempts\ExactCombined-45b03a617386.lean:97:6: warning: Unused tactic linter: `change p * u = p * a * c * d` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-020\erdos-straus-type-ii\verification\attempts\ExactCombined-45b03a617386.lean:102:6: warning: Unused tactic linter: `change p * v = p * b * c * d` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Erdos242.TypeII.parametrization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos242.TypeII.parameter_recovery' depends on axioms: [propext, Quot.sound]
+'Erdos242.TypeII.parameters_unique' depends on axioms: [propext, Quot.sound]
+'Erdos242.TypeII.parameter_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos242.TypeII.ordered_parametrization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos242.TypeII.parametrization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos242.TypeII.parameter_recovery' depends on axioms: [propext, Quot.sound]
+'Erdos242.TypeII.parameters_unique' depends on axioms: [propext, Quot.sound]
+'Erdos242.TypeII.parameter_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos242.TypeII.ordered_parametrization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TypeIIExactAudit.parent_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TypeIIExactAudit.expanded_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TypeIIExactAudit.expanded_ordered_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TypeIIExactAudit.example_five' depends on axioms: [propext, Classical.choice, Quot.sound]

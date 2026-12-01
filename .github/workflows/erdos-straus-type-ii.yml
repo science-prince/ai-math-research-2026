@@ -1,0 +1,59 @@
+name: Erdos-Straus Type II complete parametrization
+
+on:
+  pull_request:
+    paths:
+      - '埃尔德什–施特劳斯方程第二型解的完整参数化/**'
+      - '.github/workflows/erdos-straus-type-ii.yml'
+  push:
+    branches: [main]
+    paths:
+      - '埃尔德什–施特劳斯方程第二型解的完整参数化/**'
+      - '.github/workflows/erdos-straus-type-ii.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: erdos-straus-type-ii-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check root manifest and source hashes
+        working-directory: '埃尔德什–施特劳斯方程第二型解的完整参数化'
+        run: node scripts/check-evidence.mjs
+      - name: Build exact original import and proof
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: '埃尔德什–施特劳斯方程第二型解的完整参数化'
+          auto-config: 'false'
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Audit nine conclusions and dependency revisions
+        working-directory: '埃尔德什–施特劳斯方程第二型解的完整参数化'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check-evidence.mjs --pins
+          lake env lean -j1 ExactAudit.lean | tee verification/axioms.log
+          node scripts/check-evidence.mjs --axioms verification/axioms.log --out verification/ci-verdict.json
+      - name: Preserve verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos-straus-type-ii-evidence
+          path: |
+            埃尔德什–施特劳斯方程第二型解的完整参数化/verification/axioms.log
+            埃尔德什–施特劳斯方程第二型解的完整参数化/verification/ci-verdict.json
+          if-no-files-found: ignore

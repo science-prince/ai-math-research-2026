@@ -1,0 +1,45 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-020\erdos-straus-type-ii\verification\attempts\ExactCombined-7044f335c2ad.lean:63:6: error: linarith failed to find a contradiction
+case h1
+p x : ℕ
+hp : Nat.Prime p
+hx : 0 < x
+hpx : ¬p ∣ x
+u : ℕ
+hy : 0 < p * u
+v : ℕ
+hz : 0 < p * v
+he : 4 / ↑p = 1 / ↑x + 1 / ↑(p * u) + 1 / ↑(p * v)
+hu : 0 < u
+hv : 0 < v
+he0 : 4 * x * (p * u) * (p * v) = p * (p * u * (p * v) + x * (p * v) + x * (p * u))
+a b : ℕ
+he1 :
+  4 * x * (a * u.gcd (b * u.gcd v)) * (b * u.gcd v) =
+    p * (a * u.gcd (b * u.gcd v)) * (b * u.gcd v) + x * (a * u.gcd (b * u.gcd v) + b * u.gcd v)
+hab : a.Coprime b
+huab : u = a * u.gcd v
+hvab : v = b * u.gcd v
+g : ℕ := u.gcd v
+hg : 0 < g
+ha : 0 < a
+hb : 0 < b
+a✝ : 4 * x * a * b * u.gcd v * u.gcd v < (p * a * b * u.gcd v + x * (a + b)) * u.gcd v
+⊢ False
+failed
+'Erdos242.TypeII.parametrization_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos242.TypeII.parameter_recovery' depends on axioms: [propext, Quot.sound]
+'Erdos242.TypeII.parameters_unique' depends on axioms: [propext, Quot.sound]
+'Erdos242.TypeII.parameter_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos242.TypeII.ordered_parametrization_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-020\erdos-straus-type-ii\verification\attempts\ExactCombined-7044f335c2ad.lean:190:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'Erdos242.TypeII.parametrization_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos242.TypeII.parameter_recovery' depends on axioms: [propext, Quot.sound]
+'Erdos242.TypeII.parameters_unique' depends on axioms: [propext, Quot.sound]
+'Erdos242.TypeII.parameter_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos242.TypeII.ordered_parametrization_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TypeIIExactAudit.parent_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TypeIIExactAudit.expanded_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TypeIIExactAudit.expanded_ordered_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TypeIIExactAudit.example_five' depends on axioms: [propext, Classical.choice, Quot.sound]

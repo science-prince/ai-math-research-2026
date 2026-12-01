@@ -1,0 +1,38 @@
+{
+  "file": "Proof.lean",
+  "proof_sha256": "925b49a1051d6314ad3260eefb2215fd190c941563469f703a99ad22aa72382f",
+  "input_sha256": "8e420eef7bf41686f0aa23421e7d1b66ead1b6212b87af38c2811904305b7b80",
+  "exit_code": 1,
+  "axioms": {
+    "Erdos242.TypeII.parametrization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "Erdos242.TypeII.parameter_recovery": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos242.TypeII.parameters_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos242.TypeII.parameter_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos242.TypeII.ordered_parametrization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ]
+  },
+  "verdict": "rejected",
+  "log": "Proof-8e420eef7bf4.log",
+  "checked_at": "2026-12-01T14:12:24.077645+00:00",
+  "lean": "4.33.1",
+  "scope": "local check, not an official platform verdict"
+}

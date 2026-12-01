@@ -1,0 +1,190 @@
+verify	Set up job	﻿2026-12-01T14:25:47.3596446Z Current runner version: '2.338.2'
+verify	Set up job	2026-12-01T14:25:47.3626430Z ##[group]Runner Image Provisioner
+verify	Set up job	2026-12-01T14:25:47.3627730Z Hosted Compute Agent
+verify	Set up job	2026-12-01T14:25:47.3628506Z Version: 20261111.635
+verify	Set up job	2026-12-01T14:25:47.3629447Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+verify	Set up job	2026-12-01T14:25:47.3630487Z Build Date: 2026-11-11T01:49:01Z
+verify	Set up job	2026-12-01T14:25:47.3631557Z Worker ID: {4bfc51dc-b6b3-44ee-bc2e-aaae2f31b70e}
+verify	Set up job	2026-12-01T14:25:47.3632597Z Region: eastus2
+verify	Set up job	2026-12-01T14:25:47.3633499Z Cloud: Azure
+verify	Set up job	2026-12-01T14:25:47.3634177Z ##[endgroup]
+verify	Set up job	2026-12-01T14:25:47.3635730Z ##[group]Operating System
+verify	Set up job	2026-12-01T14:25:47.3636370Z Ubuntu
+verify	Set up job	2026-12-01T14:25:47.3636896Z 26.04.1
+verify	Set up job	2026-12-01T14:25:47.3637384Z LTS
+verify	Set up job	2026-12-01T14:25:47.3637864Z ##[endgroup]
+verify	Set up job	2026-12-01T14:25:47.3638448Z ##[group]Runner Image
+verify	Set up job	2026-12-01T14:25:47.3639015Z Image: ubuntu-26.04
+verify	Set up job	2026-12-01T14:25:47.3639557Z Version: 20261122.9.1
+verify	Set up job	2026-12-01T14:25:47.3640569Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+verify	Set up job	2026-12-01T14:25:47.3642264Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+verify	Set up job	2026-12-01T14:25:47.3643396Z ##[endgroup]
+verify	Set up job	2026-12-01T14:25:47.3644570Z ##[group]GITHUB_TOKEN Permissions
+verify	Set up job	2026-12-01T14:25:47.3646986Z Contents: read
+verify	Set up job	2026-12-01T14:25:47.3647590Z Metadata: read
+verify	Set up job	2026-12-01T14:25:47.3648253Z ##[endgroup]
+verify	Set up job	2026-12-01T14:25:47.3650306Z Secret source: Actions
+verify	Set up job	2026-12-01T14:25:47.3651237Z Cache mode: write
+verify	Set up job	2026-12-01T14:25:47.3652248Z Prepare workflow directory
+verify	Set up job	2026-12-01T14:25:47.4214894Z Prepare all required actions
+verify	Set up job	2026-12-01T14:25:47.4321826Z Getting action download info
+verify	Set up job	2026-12-01T14:25:47.7923356Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+verify	Set up job	2026-12-01T14:25:47.8791010Z Download action repository 'leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee' (SHA:ba3fdfe5c4476c925da13bf11a005ddb47e47aee)
+verify	Set up job	2026-12-01T14:25:48.0046802Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+verify	Set up job	2026-12-01T14:25:48.2857112Z Getting action download info
+verify	Set up job	2026-12-01T14:25:48.4687989Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+verify	Set up job	2026-12-01T14:25:48.6379489Z Complete job name: verify
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-01T14:25:48.7353383Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7354916Z with:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7355542Z   repository: science-prince/ai-math-research-2026
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7360437Z   token: ***
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7360986Z   ssh-strict: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7361566Z   ssh-user: git
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7362173Z   persist-credentials: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7362810Z   clean: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7363798Z   sparse-checkout-cone-mode: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7364507Z   fetch-depth: 1
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7365076Z   fetch-tags: false
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7365684Z   show-progress: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7366264Z   lfs: false
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7366844Z   submodules: false
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7367421Z   set-safe-directory: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7368047Z   allow-unsafe-pr-checkout: false
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7369105Z env:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7369898Z   LEAN_NUM_THREADS: 1
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:48.7370735Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0153872Z Syncing repository: science-prince/ai-math-research-2026
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0158858Z ##[group]Getting Git version info
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0161497Z Working directory is '/home/runner/work/ai-math-research-2026/ai-math-research-2026'
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0165684Z [command]/usr/bin/git version
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0167365Z git version 2.56.1
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0172927Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0183814Z Temporarily overriding HOME='/home/runner/work/_temp/8d1e8e53-555c-48db-b582-2a65c18151da' before making global git config changes
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0188428Z Adding repository directory to the temporary git global config as a safe directory
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0194229Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ai-math-research-2026/ai-math-research-2026
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0427096Z Deleting the contents of '/home/runner/work/ai-math-research-2026/ai-math-research-2026'
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0432190Z ##[group]Initializing the repository
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0436289Z [command]/usr/bin/git init /home/runner/work/ai-math-research-2026/ai-math-research-2026
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0543972Z hint: Using 'master' as the name for the initial branch. This default branch name
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0547685Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0551078Z hint: to use in all of your new repositories, which will suppress this warning,
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0554066Z hint: call:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0555884Z hint:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0557944Z hint: 	git config --global init.defaultBranch <name>
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0560379Z hint:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0562760Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0566509Z hint: 'development'. The just-created branch can be renamed via this command:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0569400Z hint:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0570983Z hint: 	git branch -m <name>
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0573342Z hint:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0575300Z hint: Disable this message with "git config set advice.defaultBranchName false"
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0578506Z Initialized empty Git repository in /home/runner/work/ai-math-research-2026/ai-math-research-2026/.git/
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0585361Z [command]/usr/bin/git remote add origin https://github.com/science-prince/ai-math-research-2026
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0633531Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0637081Z ##[group]Disabling automatic garbage collection
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0639838Z [command]/usr/bin/git config --local gc.auto 0
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0679163Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0682092Z ##[group]Setting up auth
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0685488Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.0719593Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.1123324Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.1167339Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.1417480Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.1453353Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.1704758Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.1746408Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.1748667Z ##[group]Fetching the repository
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.1757068Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f2c46dac1dfd9489d3596c1fb6d1a1c04b077fac:refs/remotes/pull/56/merge
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.5233831Z From https://github.com/science-prince/ai-math-research-2026
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.5237198Z  * [new ref]         f2c46dac1dfd9489d3596c1fb6d1a1c04b077fac -> pull/56/merge
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.5244200Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.5246886Z ##[group]Determining the checkout info
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.5249506Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.5257617Z [command]/usr/bin/git sparse-checkout disable
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.5457270Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.5491604Z ##[group]Checking out the ref
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.5494351Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/56/merge
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.5998503Z Note: switching to 'refs/remotes/pull/56/merge'.
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6000268Z 
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6001457Z You are in 'detached HEAD' state. You can look around, make experimental
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6004558Z changes and commit them, and you can discard any commits you make in this
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6007035Z state without impacting any branches by switching back to a branch.
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6008492Z 
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6009396Z If you want to create a new branch to retain commits you create, you may
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6011438Z do so (now or later) by using -c with the switch command. Example:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6012614Z 
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6013247Z   git switch -c <new-branch-name>
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6014226Z 
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6014824Z Or undo this operation with:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6015591Z 
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6016053Z   git switch -
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6016679Z 
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6017677Z Turn off this advice by setting config variable advice.detachedHead to false
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6019178Z 
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6021046Z HEAD is now at f2c46da Merge c0bca22ebde6b5d2adeb601ad7e3fe6715b3373a into 56c8184cb306a19f8f195f68e841ec08a6a7df0d
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6025829Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6055607Z [command]/usr/bin/git log -1 --format=%H
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:49.6079171Z f2c46dac1dfd9489d3596c1fb6d1a1c04b077fac
+verify	Check root manifest and source hashes	﻿2026-12-01T14:25:49.6341374Z ##[group]Run node scripts/check-evidence.mjs
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.6343373Z ^[[36;1mnode scripts/check-evidence.mjs^[[0m
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.6372488Z shell: /usr/bin/bash -e {0}
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.6373830Z env:
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.6374806Z   LEAN_NUM_THREADS: 1
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.6375878Z ##[endgroup]
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8347389Z file:///home/runner/work/ai-math-research-2026/ai-math-research-2026/%E5%9F%83%E5%B0%94%E5%BE%B7%E4%BB%80%E2%80%93%E6%96%BD%E7%89%B9%E5%8A%B3%E6%96%AF%E6%96%B9%E7%A8%8B%E7%AC%AC%E4%BA%8C%E5%9E%8B%E8%A7%A3%E7%9A%84%E5%AE%8C%E6%95%B4%E5%8F%82%E6%95%B0%E5%8C%96/scripts/check-evidence.mjs:9
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8352125Z   if (sha(fs.readFileSync(name)) !== hash) throw new Error(`Changed input: ${name}`);
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8354279Z                                                  ^
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8355180Z 
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8355747Z Error: Changed input: lake-manifest.json
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8359536Z     at file:///home/runner/work/ai-math-research-2026/ai-math-research-2026/%E5%9F%83%E5%B0%94%E5%BE%B7%E4%BB%80%E2%80%93%E6%96%BD%E7%89%B9%E5%8A%B3%E6%96%AF%E6%96%B9%E7%A8%8B%E7%AC%AC%E4%BA%8C%E5%9E%8B%E8%A7%A3%E7%9A%84%E5%AE%8C%E6%95%B4%E5%8F%82%E6%95%B0%E5%8C%96/scripts/check-evidence.mjs:9:50
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8371480Z     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8373877Z     at async node:internal/modules/esm/loader:647:26
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8377343Z     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8378846Z 
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8379232Z Node.js v24.22.3
+verify	Check root manifest and source hashes	2026-12-01T14:25:49.8413045Z ##[error]Process completed with exit code 1.
+verify	Preserve verification evidence	﻿2026-12-01T14:25:49.8611513Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+verify	Preserve verification evidence	2026-12-01T14:25:49.8613519Z with:
+verify	Preserve verification evidence	2026-12-01T14:25:49.8614544Z   name: erdos-straus-type-ii-evidence
+verify	Preserve verification evidence	2026-12-01T14:25:49.8616442Z   path: 埃尔德什–施特劳斯方程第二型解的完整参数化/verification/axioms.log
+verify	Preserve verification evidence	埃尔德什–施特劳斯方程第二型解的完整参数化/verification/evidence-verdict.json
+verify	Preserve verification evidence	
+verify	Preserve verification evidence	2026-12-01T14:25:49.8618367Z   if-no-files-found: ignore
+verify	Preserve verification evidence	2026-12-01T14:25:49.8619487Z   compression-level: 6
+verify	Preserve verification evidence	2026-12-01T14:25:49.8620552Z   overwrite: false
+verify	Preserve verification evidence	2026-12-01T14:25:49.8621558Z   include-hidden-files: false
+verify	Preserve verification evidence	2026-12-01T14:25:49.8622635Z env:
+verify	Preserve verification evidence	2026-12-01T14:25:49.8623697Z   LEAN_NUM_THREADS: 1
+verify	Preserve verification evidence	2026-12-01T14:25:49.8624739Z ##[endgroup]
+verify	Preserve verification evidence	2026-12-01T14:25:50.0341089Z (node:2401) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Preserve verification evidence	2026-12-01T14:25:50.0344076Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Preserve verification evidence	2026-12-01T14:25:50.0396458Z Multiple search paths detected. Calculating the least common ancestor of all paths
+verify	Preserve verification evidence	2026-12-01T14:25:50.0437558Z The least common ancestor is /home/runner/work/ai-math-research-2026/ai-math-research-2026/埃尔德什–施特劳斯方程第二型解的完整参数化/verification. This will be the root directory of the artifact
+verify	Preserve verification evidence	2026-12-01T14:25:50.0441752Z With the provided path, there will be 1 file uploaded
+verify	Preserve verification evidence	2026-12-01T14:25:50.0445066Z Artifact name is valid!
+verify	Preserve verification evidence	2026-12-01T14:25:50.0446717Z Root directory input is valid!
+verify	Preserve verification evidence	2026-12-01T14:25:50.2507233Z Beginning upload of artifact content to blob storage
+verify	Preserve verification evidence	2026-12-01T14:25:50.2713503Z (node:2401) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+verify	Preserve verification evidence	2026-12-01T14:25:50.3004259Z Uploaded bytes 1068
+verify	Preserve verification evidence	2026-12-01T14:25:50.3184201Z Finished uploading artifact content to blob storage!
+verify	Preserve verification evidence	2026-12-01T14:25:50.3186928Z SHA256 digest of uploaded artifact zip is fe89e680b26c7c98106ac5bd207ad6023d80cbec21e34d2d31e0a8ec289bfd4d
+verify	Preserve verification evidence	2026-12-01T14:25:50.3189825Z Finalizing artifact upload
+verify	Preserve verification evidence	2026-12-01T14:25:50.7040164Z Artifact erdos-straus-type-ii-evidence.zip successfully finalized. Artifact ID 15497081629
+verify	Preserve verification evidence	2026-12-01T14:25:50.7043733Z Artifact erdos-straus-type-ii-evidence has been successfully uploaded! Final size is 1068 bytes. Artifact ID is 15497081629
+verify	Preserve verification evidence	2026-12-01T14:25:50.7048324Z Artifact download URL: https://github.com/science-prince/ai-math-research-2026/actions/runs/46667254684/artifacts/15497081629
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-01T14:25:50.7387202Z Post job cleanup.
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.8295871Z [command]/usr/bin/git version
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.8338071Z git version 2.56.1
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.8378076Z Temporarily overriding HOME='/home/runner/work/_temp/d8b9917c-a0e6-460f-a826-7030822fbc9d' before making global git config changes
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.8382961Z Adding repository directory to the temporary git global config as a safe directory
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.8386699Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ai-math-research-2026/ai-math-research-2026
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.8431838Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.8469748Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.8767984Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.8800093Z http.https://github.com/.extraheader
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.8808326Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.8862320Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.9196226Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-01T14:25:50.9203863Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Complete job	﻿2026-12-01T14:25:50.9712750Z Cleaning up orphan processes
+verify	Complete job	2026-12-01T14:25:51.0274972Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

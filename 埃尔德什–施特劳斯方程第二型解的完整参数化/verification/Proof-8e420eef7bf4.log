@@ -1,0 +1,63 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-020\erdos-straus-type-ii\Proof.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-020\erdos-straus-type-ii\Proof.lean:60:6: error: linarith failed to find a contradiction
+case h1
+p x : ℕ
+hp : Nat.Prime p
+hx : 0 < x
+hpx : ¬p ∣ x
+u : ℕ
+hy : 0 < p * u
+v : ℕ
+hz : 0 < p * v
+he : 4 / ↑p = 1 / ↑x + 1 / ↑(p * u) + 1 / ↑(p * v)
+hu : 0 < u
+hv : 0 < v
+he0 : 4 * x * (p * u) * (p * v) = p * (p * u * (p * v) + x * (p * v) + x * (p * u))
+he1 : 4 * x * u * v = p * u * v + x * (u + v)
+a b : ℕ
+hab : a.Coprime b
+huab : u = a * u.gcd v
+hvab : v = b * u.gcd v
+g : ℕ := u.gcd v
+hg : 0 < g
+ha : 0 < a
+hb : 0 < b
+a✝ : 4 * x * a * b * u.gcd v * u.gcd v < (p * a * b * u.gcd v + x * (a + b)) * u.gcd v
+⊢ False
+failed
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-020\erdos-straus-type-ii\Proof.lean:71:26: error: linarith failed to find a contradiction
+p x : ℕ
+hp : Nat.Prime p
+hx : 0 < x
+hpx : ¬p ∣ x
+u : ℕ
+hy : 0 < p * u
+v : ℕ
+hz : 0 < p * v
+he : 4 / ↑p = 1 / ↑x + 1 / ↑(p * u) + 1 / ↑(p * v)
+hu : 0 < u
+hv : 0 < v
+he0 : 4 * x * (p * u) * (p * v) = p * (p * u * (p * v) + x * (p * v) + x * (p * u))
+he1 : 4 * x * u * v = p * u * v + x * (u + v)
+a b : ℕ
+hab : a.Coprime b
+huab : u = a * u.gcd v
+hvab : v = b * u.gcd v
+g : ℕ := u.gcd v
+hg : 0 < g
+ha : 0 < a
+hb : 0 < b
+he2 : 4 * x * a * b * g = p * a * b * g + x * (a + b)
+hcop : (a * b).Coprime (a + b)
+c : ℕ
+hxc : x = a * b * c
+a✝ : c ≤ 0
+⊢ False
+failed
+'Erdos242.TypeII.parametrization_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos242.TypeII.parameter_recovery' depends on axioms: [propext, Quot.sound]
+'Erdos242.TypeII.parameters_unique' depends on axioms: [propext, Quot.sound]
+'Erdos242.TypeII.parameter_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos242.TypeII.ordered_parametrization_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,97 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 142712480305,
+      "run_id": 46667254684,
+      "workflow_name": "Erdos-Straus Type II complete parametrization",
+      "head_branch": "erdos-straus-type-ii-parametrization",
+      "run_url": "https://api.github.com/repos/science-prince/ai-math-research-2026/actions/runs/46667254684",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWAGUBs8AAAAhOlOiMQ",
+      "head_sha": "c0bca22ebde6b5d2adeb601ad7e3fe6715b3373a",
+      "url": "https://api.github.com/repos/science-prince/ai-math-research-2026/actions/jobs/142712480305",
+      "html_url": "https://github.com/science-prince/ai-math-research-2026/actions/runs/46667254684/job/142712480305",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-01T14:25:44Z",
+      "started_at": "2026-12-01T14:25:46Z",
+      "completed_at": "2026-12-01T14:25:52Z",
+      "name": "verify",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-01T14:25:47Z",
+          "completed_at": "2026-12-01T14:25:48Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-01T14:25:48Z",
+          "completed_at": "2026-12-01T14:25:49Z"
+        },
+        {
+          "name": "Check root manifest and source hashes",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 3,
+          "started_at": "2026-12-01T14:25:49Z",
+          "completed_at": "2026-12-01T14:25:49Z"
+        },
+        {
+          "name": "Build exact original import and proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-01T14:25:49Z",
+          "completed_at": "2026-12-01T14:25:49Z"
+        },
+        {
+          "name": "Audit nine conclusions and dependency revisions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-01T14:25:49Z",
+          "completed_at": "2026-12-01T14:25:49Z"
+        },
+        {
+          "name": "Preserve verification evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-01T14:25:49Z",
+          "completed_at": "2026-12-01T14:25:50Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-01T14:25:50Z",
+          "completed_at": "2026-12-01T14:25:50Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-01T14:25:50Z",
+          "completed_at": "2026-12-01T14:25:51Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/science-prince/ai-math-research-2026/check-runs/142712480305",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000145,
+      "runner_name": "GitHub Actions 1000000145",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
