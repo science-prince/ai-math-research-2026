@@ -1,0 +1,113 @@
+{
+  "scope": "Eight-vertex Mobius ladder diagnostic; no assertion about Erdos 151 or adaptive colorability",
+  "source": "E:\\我的文件（Vibe Coding）\\AI4MATH\\topic12\\EightVertexObstruction.lean",
+  "source_sha256": "a41ac073d0177c2983cfabf7085ddb4e58b87633f7801b834bc0167e2575cb0f",
+  "python_executable": "D:\\Anaconda3\\envs\\selfcontrol\\python.exe",
+  "checked_utc": "2026-11-30T12:57:09.823462+00:00",
+  "numeric_sanity_passed": true,
+  "lean_kernel_verified": false,
+  "kernel_status": "Pending main-agent scheduled invocation of topic12/verify.ps1",
+  "proof_authority": "The diagnostic is not a proof certificate. The Lean source must pass kernel compilation and an axiom audit.",
+  "vertex_count": 8,
+  "edge_count": 12,
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "triangles": [],
+  "coloring_count": 256,
+  "monochromatic_edge_histogram": {
+    "2": 8,
+    "3": 16,
+    "4": 18,
+    "5": 48,
+    "6": 72,
+    "7": 48,
+    "8": 28,
+    "9": 16,
+    "12": 2
+  },
+  "minimum_monochromatic_edges": 2,
+  "tight_coloring": [
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false
+  ],
+  "tight_monochromatic_edges": [
+    [
+      0,
+      7
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "minimum_bipartizing_edge_deletions": 2,
+  "forbidden_source_tokens": [],
+  "public_theorems": [
+    "Erdos151Eight.graph_adj_iff",
+    "Erdos151Eight.edgeFinset_eq",
+    "Erdos151Eight.graph_has_twelve_edges",
+    "Erdos151Eight.graph_cliqueFree_three",
+    "Erdos151Eight.monochromatic_mk",
+    "Erdos151Eight.every_bool_coloring_at_least_two",
+    "Erdos151Eight.every_bool_coloring_two_monochromatic_edges",
+    "Erdos151Eight.delete_at_most_one_not_bipartite",
+    "Erdos151Eight.tightColor_monochromatic_edges",
+    "Erdos151Eight.tightColor_has_exactly_two",
+    "Erdos151Eight.delete_two_is_bipartite",
+    "Erdos151Eight.sharp_boundary_certificate"
+  ]
+}

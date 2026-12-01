@@ -1,0 +1,100 @@
+{
+  "status": "locally_verified",
+  "not_an_official_upstream_verdict": true,
+  "problem": "oeis-a000079.R1.H4.R1.H1",
+  "target": "OMA.R_oeis_a000079_R1_H4_R1.H1",
+  "proof_sha256": "341286afe9acf5fc8430be7c1e72198d9eb874a08ffc24b6f6294c9af3d6415f",
+  "lint": {
+    "file": "proofs/oeis-a000079.R1.H4.R1.H1.lean",
+    "type": "step",
+    "problem": "oeis-a000079.R1.H4.R1.H1",
+    "ok": true,
+    "kind": "step",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a000079_R1_H4_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a000079_R1_H4_R1.H1",
+    "prerequisite": "reductions/oeis-a000079.R1.H4.R1.lean",
+    "needsReduction": "oeis-a000079.R1.H4.R1"
+  },
+  "lean": {
+    "source": "verification/SubmissionAudit.lean",
+    "sha256": "aee408ddbfb5a184e6183abcd1520b240229cbab4046f3a18ea2308ee8447a4a",
+    "exit_code": 0,
+    "seconds": 93.9378138,
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checked_at": "2026-12-01T13:41:25.0617467+08:00"
+  },
+  "axioms": {
+    "OMA.HailstoneCertificate.trace_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OMA.HailstoneCertificate.trace_descent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OMA.HailstoneCertificate.drops_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OMA.HailstoneCertificate.stays_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OMA.HailstoneCertificate.firstDrop_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OMA.HailstoneCertificate.contracts_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.HailstoneCertificate.schedule_checked": [],
+    "OMA.HailstoneCertificate.first_descent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.HailstoneCertificate.sharp_witness": [],
+    "OMA.HailstoneCertificate.optimal_uniform_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.HailstoneCertificate.contraction_witness": [],
+    "OMA.HailstoneCertificate.optimal_contraction_constant": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OMA.solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependencies": [
+    {
+      "file": "statements/oeis-a000079.lean",
+      "sha256": "fea3f1f66c761d8acc2d289bbb8dbeae22566ed74fe52374c581242e32217ec4"
+    },
+    {
+      "file": "reductions/oeis-a000079.R1.lean",
+      "sha256": "13b6554f48959c47b38ef9a55cc4aa704a2fc541e3096030a14f7cbd1794c10e"
+    },
+    {
+      "file": "reductions/oeis-a000079.R1.H4.R1.lean",
+      "sha256": "54c97a05c8028a97930c15c9e4ba867e42195d26547ef3830d37b44bdb964f2a"
+    }
+  ],
+  "stronger_results": [
+    "exact affine trace for every natural family parameter",
+    "exact first descent on all 70 residue classes",
+    "least uniform bound is 21 ordinary hailstone steps",
+    "8192*T^k(n) <= 6561*n + 10433 at the first descent",
+    "10433 is the least nonnegative additive constant for those first descents"
+  ]
+}

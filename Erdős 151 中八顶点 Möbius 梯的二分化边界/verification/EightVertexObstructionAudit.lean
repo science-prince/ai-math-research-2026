@@ -1,0 +1,14 @@
+import EightVertexObstruction
+
+#print axioms Erdos151Eight.graph_adj_iff
+#print axioms Erdos151Eight.edgeFinset_eq
+#print axioms Erdos151Eight.graph_has_twelve_edges
+#print axioms Erdos151Eight.graph_cliqueFree_three
+#print axioms Erdos151Eight.monochromatic_mk
+#print axioms Erdos151Eight.every_bool_coloring_at_least_two
+#print axioms Erdos151Eight.every_bool_coloring_two_monochromatic_edges
+#print axioms Erdos151Eight.delete_at_most_one_not_bipartite
+#print axioms Erdos151Eight.tightColor_monochromatic_edges
+#print axioms Erdos151Eight.tightColor_has_exactly_two
+#print axioms Erdos151Eight.delete_two_is_bipartite
+#print axioms Erdos151Eight.sharp_boundary_certificate

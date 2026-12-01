@@ -1,0 +1,22 @@
+[
+  {
+    "id": 15313501830,
+    "node_id": "MDg6QXJ0aWZhY3QxNTMxMzUwMTgzMA==",
+    "name": "verdict",
+    "size_in_bytes": 538,
+    "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/artifacts/15313501830",
+    "archive_download_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/artifacts/15313501830/zip",
+    "expired": false,
+    "digest": "sha256:a93361857116192d01849fc0ad59857ad942ae27401815897a23473e331522de",
+    "created_at": "2026-11-29T13:51:28Z",
+    "updated_at": "2026-11-29T13:51:28Z",
+    "expires_at": "2027-02-27T13:46:31Z",
+    "workflow_run": {
+      "id": 46269232926,
+      "repository_id": 1471973920,
+      "head_repository_id": 1476419842,
+      "head_branch": "topic10-heilbronn-triangle-upper-bound",
+      "head_sha": "141ca34333e330403116a063a2cb8978bd7effa3"
+    }
+  }
+]

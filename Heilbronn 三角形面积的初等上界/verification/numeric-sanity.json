@@ -1,0 +1,7 @@
+{
+  "scope": "supplementary exact-rational finite checks, not a theorem proof",
+  "integer_parameters": "all n=7..100000",
+  "rational_configurations": 320,
+  "seed": 20261129,
+  "result": "passed"
+}
