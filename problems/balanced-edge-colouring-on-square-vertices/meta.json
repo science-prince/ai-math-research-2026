@@ -1,0 +1,14 @@
+{
+  "id": "Erdos617.erdos_617.variants.r2",
+  "slug": "balanced-edge-colouring-on-square-vertices",
+  "title": "平方顶点数的平衡边染色",
+  "summary": "Keep the finite-field slope colouring, but pass the colliding intercept fibres as subtype witnesses directly. The nonzero horizontal difference follows from product and subtype equality: equal first coordinates plus equal intercept force equal second coordinates, a contradiction. This discharges the denominator condition separately from the intercept calculation.",
+  "kind": "shorter",
+  "base_commit": "bf1cb43eea88cd732a3da64b256c0e49818df837",
+  "old_chars": 671,
+  "new_chars": 632,
+  "old_blob_sha": "997dda4475b49e29dbbb5687a4f5dbcc549dfd7c",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": "385e3ddcc2ae2de55674c299adc4bb78b7516985cde8ff5f0b6c5aed72c5b120"
+}
