@@ -1,0 +1,6 @@
+# Keep exact checked source/evidence bytes on every platform.
+*.lean -text
+verification/local/* -text
+*.sh text eol=lf
+*.awk text eol=lf
+*.sha256 text eol=lf

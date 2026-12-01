@@ -15,6 +15,7 @@ Enjoy the charm of AI4Math
 - [Nisan 布尔函数的敏感度](Nisan%20%E5%B8%83%E5%B0%94%E5%87%BD%E6%95%B0%E7%9A%84%E6%95%8F%E6%84%9F%E5%BA%A6/README.md)
 - [C₆ 的围长](C%E2%82%86%20%E7%9A%84%E5%9B%B4%E9%95%BF/README.md)
 - [Erdős 292 的乘法封闭性](Erd%C5%91s%20292%20%E7%9A%84%E4%B9%98%E6%B3%95%E5%B0%81%E9%97%AD%E6%80%A7/README.md)
+- [Brocard 猜想的大间隙障碍](Brocard%20%E7%8C%9C%E6%83%B3%E7%9A%84%E5%A4%A7%E9%97%B4%E9%9A%99%E9%9A%9C%E7%A2%8D/README.md)：10 个 Lean 模块，含失例的加权计数与条件性尾部准则；完整猜想仍未解决。
 
 ## 验证与复现
 

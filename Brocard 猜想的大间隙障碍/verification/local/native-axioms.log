@@ -1,0 +1,56 @@
+'BrocardStrengthening.primeFreeRun_to_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocardFailure_has_primeFree_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocardFailure_produces_long_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.nth_prime_succ_gap_at_least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.fourBlock_has_primeFree_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.fourBlock_produces_consecutive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.adaptive_four_blocks_fit' depends on axioms: [propext, Quot.sound]
+'BrocardStrengthening.adaptive_length_lower_bound' depends on axioms: [propext, Quot.sound]
+'BrocardStrengthening.brocardFailure_has_adaptive_primeFree_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrocardStrengthening.brocardFailure_produces_adaptive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocardFailure_produces_adaptive_long_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrocardStrengthening.nth_brocard_failure_produces_long_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.nth_brocard_of_no_long_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.nth_brocard_failure_produces_adaptive_long_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrocardStrengthening.squareBlockStart' depends on axioms: [propext]
+'BrocardStrengthening.squareBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.ConsecutivePrimeGap' depends on axioms: [propext]
+'BrocardStrengthening.squareBlockStart_lt_square' depends on axioms: [propext, Quot.sound]
+'BrocardStrengthening.squareBlock_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.odd_primes_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.squareBlocks_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocardFailure_block_in_long_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.weighted_blocks_le_gap_interiors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.finite_failures_charged_to_long_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.exists_prime_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.nextPrimeAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.nextPrimeAbove_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.nextPrimeAbove_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.consecutive_gap_right_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.consecutive_gap_first_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.longGapStarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.longGapInteriorMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.longGapInteriorMass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.gap_interiors_le_canonical_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.finite_failures_le_canonical_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.no_failures_of_small_gap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.nth_prime_image_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.finite_indexed_failures_charged_to_long_gaps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrocardStrengthening.brocardIntervalPrimeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocardFailureIndices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocardFailureCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.mem_brocardFailureIndices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocard_failure_count_le_gap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocard_on_prime_range_of_small_gap_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrocardStrengthening.prime_within_43_below_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocard_tail_of_square_root_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
