@@ -1,0 +1,13 @@
+{
+  "status": "blocked_by_catalogue_preflight",
+  "local_lean_verdict": "accepted",
+  "proof_sha256": "73d25e0911a16c1ec23fc36cca0dfc0ba90e6532bdae08bea87a1e8cb406f677",
+  "shared_lint_errors": [
+    "unknown problem or step id Erdos302.erdos_302.variants.lower_half"
+  ],
+  "live_problem_api": "HTTP 403 error code 1010",
+  "current_catalog_fetch": "GitHub GraphQL HTTP 502",
+  "upstream_pr": null,
+  "note": "No ineligible upstream PR created. Fixed FC source already contains a proof of the root theorem.",
+  "checked_at": "2026-12-01T11:28:11.830916+00:00"
+}
