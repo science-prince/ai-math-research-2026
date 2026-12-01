@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-01T13:36:26.240380+00:00",
+  "scope": "comparison sources only; no original conjecture proof",
+  "results": [
+    {
+      "file": "upstream-reduction.lean",
+      "source_sha256": "2a33284efbb12e17d3144e06ae64c2e1fd26397541bc8d704ca24684dc7cb05d",
+      "exit_code": 0,
+      "verdict": "accepted",
+      "axioms": {
+        "OMA.R_wp_uniqueness_conjecture_for_markov_numbers_R1.markov_coprime": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_wp_uniqueness_conjecture_for_markov_numbers_R1.main": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "log": "comparison-upstream-reduction.log"
+    },
+    {
+      "file": "pr-163861.lean",
+      "source_sha256": "d022f19b7550d107285c1316070f26c5d47022966656ab8d477329a8c50c2eb0",
+      "exit_code": 0,
+      "verdict": "accepted",
+      "axioms": {
+        "OMA.solution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "log": "comparison-pr-163861.log"
+    },
+    {
+      "file": "pr-163921.lean",
+      "source_sha256": "a8459100615b2dd577803f555f0fe53621a5de2afbc215f3c26e87775679be15",
+      "exit_code": 0,
+      "verdict": "accepted",
+      "axioms": {
+        "OMA.MarkovTwicePrimePower.complete": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.solution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "log": "comparison-pr-163921.log"
+    }
+  ],
+  "all_accepted": true
+}

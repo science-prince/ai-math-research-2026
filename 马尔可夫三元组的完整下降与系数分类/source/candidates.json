@@ -1,0 +1,20 @@
+{
+  "selection_date": "2026-12-01",
+  "candidate_count": 1,
+  "candidates": [
+    {
+      "source_id": "wp-uniqueness-conjecture-for-markov-numbers",
+      "source_pool": "find a proof",
+      "selected": true,
+      "exact_independent_target": "MarkovHurwitz.generation_iff",
+      "reason": "Vieta descent gives a complete finite-generation characterization for all positive coefficients, with coefficient classification as a corollary; useful prerequisite for the coefficient-3 uniqueness question.",
+      "nontrivial_scope": "All positive integral triples and all positive integral coefficients; two seed orbits, positivity, reverse implication, termination by sum, and exact source-predicate bridge.",
+      "parent_conjecture_proved": false,
+      "new_mathematics_claimed": false,
+      "independent_attempt": "Proof.lean was written before reading main reduction or PR proof bodies; initial Lean errors and genuine correction logs are retained. Search-result descriptions already indicated prior coefficient-3 descent and tree results."
+    }
+  ],
+  "no_second_problem": true,
+  "site_lease": null,
+  "reservation": "append-only public board, admin4-20261201-017"
+}
