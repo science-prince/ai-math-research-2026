@@ -47,6 +47,27 @@ def main():
     for name in names:
         assert set(receipt["axioms"][name]) <= ALLOWED, name
     print("Core source hashes and 23 local axiom receipts verified.")
+    additional_path = ROOT / "verification/additional-theorems.json"
+    if additional_path.exists():
+        additional = json.loads(additional_path.read_text())
+        for entry in additional["sources"]:
+            assert sha(ROOT / entry["source"]) == entry["sha256"], entry["source"]
+            if "local_source" in entry:
+                original = (ROOT / entry["local_source"]).read_bytes()
+                assert hashlib.sha256(original).hexdigest() == entry["local_sha256"]
+                before, after = entry["replace_from"].encode(), entry["replace_to"].encode()
+                assert original.startswith(before)
+                assert after + original[len(before):] == (ROOT / entry["source"]).read_bytes()
+        for path in additional.get("local_receipts", []):
+            local = json.loads((ROOT / path).read_text())
+            assert local["verified"] and local["axiom_audit_verified"]
+            assert sha(ROOT / local["source"]) == local["source_sha256"]
+            for name in local["audited_theorems"]:
+                assert name in additional["theorems"]
+                assert set(local["axioms"][name]) <= ALLOWED
+        names = names + additional["theorems"]
+        assert len(names) == len(set(names))
+        print(f"Additional published sources verified; {len(names)} total audit targets.")
     if args.axioms:
         log = args.axioms.read_text(encoding="utf-8")
         results = {}
@@ -64,7 +85,7 @@ def main():
             results[name] = axioms
         output = ROOT / "verification/ci-axioms.json"
         output.write_text(json.dumps({"verified": True, "axioms": results}, indent=2) + "\n")
-        print("Fresh Lean audit verified: 23 theorems; only the three allowed axioms.")
+        print(f"Fresh Lean audit verified: {len(names)} theorems; only the three allowed axioms.")
 
 
 if __name__ == "__main__":

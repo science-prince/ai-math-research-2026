@@ -1,0 +1,11 @@
+Lean phase: IncidenceProgress
+'Erdos151Incidence.sum_degree_eq_sum_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Incidence.degree_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Incidence.closed_and_regular_of_nonexpanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Incidence.strict_hall_of_uniform_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Incidence.coloring_of_uniform_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151Incidence.strict_hall_of_three_uniform_degree_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos151Incidence.coloring_of_three_uniform_degree_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit: 0, elapsed: 95.21 s

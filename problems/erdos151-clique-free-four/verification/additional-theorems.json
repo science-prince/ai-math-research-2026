@@ -1,0 +1,25 @@
+{
+  "scope": "Additional verified partial theorems; no universal root solution",
+  "sources": [
+    {
+      "source": "IncidenceProgress.lean",
+      "sha256": "7bb7e9055608769cbeafbc813588da26888fca1d415c8db549347322731e2cf1",
+      "local_source": "verification/local-incidence-source.lean",
+      "local_sha256": "aa3fa3af17c4f98c4b8f7872870d2c8193b0a821c8720d4c4f4038cb8a645b27",
+      "replace_from": "import AllResults\n",
+      "replace_to": "import StrictHall\nimport Mathlib.Combinatorics.Enumerative.DoubleCounting\n"
+    }
+  ],
+  "local_receipts": [
+    "verification/local-incidence-check.json"
+  ],
+  "theorems": [
+    "Erdos151Incidence.sum_degree_eq_sum_card",
+    "Erdos151Incidence.degree_mono",
+    "Erdos151Incidence.closed_and_regular_of_nonexpanding",
+    "Erdos151Incidence.strict_hall_of_uniform_degree_bound",
+    "Erdos151Incidence.coloring_of_uniform_degree_bound",
+    "Erdos151Incidence.strict_hall_of_three_uniform_degree_le_three",
+    "Erdos151Incidence.coloring_of_three_uniform_degree_le_three"
+  ]
+}
