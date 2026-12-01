@@ -21,4 +21,9 @@ python3 scout-local/verify_certificates.py
 
 `../scripts/verify.sh` 将顺序核验这些模块并审计公开定理；
 Python 的 `verification.json` 自身不是 Lean verdict。
-发布时的本地表检查尚未完成，完整表的公开核验以对应 CI 与审计 artifact 为准。
+本地表样例检查没有覆盖完整表；随后完整 36 模块已在
+[CI 46587146705](https://github.com/science-prince/ai-math-research-2026/actions/runs/46587146705)
+通过内核检查，下载并核对的公理审计见
+[`../verification/ci-46587146705/`](../verification/ci-46587146705/verification.json)。
+Python 回执中的 `compiled: false` 仅说明该 Python 进程没有启动 Lean；
+Lean 核验依据是独立的 CI 和审计附件。
