@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-12-01T08:59:30.108394+00:00",
+  "main": "acbc019d7793b39a45a1fa7b7c6d19d0a94a047e",
+  "main_exact_proof_file_present": false,
+  "main_exact_theorem_present_in_reduction": true,
+  "main_exact_theorem": "OMA.R_Erdos366_erdos_366_R1_H1_R1.twist_endpoint_reconstruction",
+  "current_target": "OMA.R_Erdos366_erdos_366_R1_H1_R1.H2",
+  "contribution": "Generalizes the squarefree transfer and neighboring product equivalence to every natural k.",
+  "not_a_shorter_proof_claim": true,
+  "not_a_new_solution_to_Erdos366": true,
+  "baselines": [
+    {
+      "pr": 161510,
+      "head": "6de32fe052cac7193a8c797c85758d5c60fafa91",
+      "blob": "921229dd91f553e6e114614e1240f120fb089fc5",
+      "sha256": "4db2d7abc33666999f67c6310f6159213420186b9d58ee2925f3be2c1bc33f96",
+      "bytes": 181,
+      "proof_method": "exact imported twist_endpoint_reconstruction",
+      "general_threshold_parameter": false
+    },
+    {
+      "pr": 161538,
+      "head": "6fc9e9360dd4e45c609f8f830c3412ea0103d0df",
+      "blob": "691e30881d4bcecdead4cdc31b0d00ff422840fd",
+      "sha256": "42e28ea2c2b0cb943c281fe650a130faf303b9c74bc38ef4298d0bd9a56c5533",
+      "bytes": 513,
+      "proof_method": "exact imported twist_endpoint_reconstruction",
+      "general_threshold_parameter": false
+    },
+    {
+      "pr": 99330,
+      "head": "bc61dc26f35d586edd4c5a055bc67e4224d8593e",
+      "blob": "691e30881d4bcecdead4cdc31b0d00ff422840fd",
+      "sha256": "42e28ea2c2b0cb943c281fe650a130faf303b9c74bc38ef4298d0bd9a56c5533",
+      "bytes": 513,
+      "proof_method": "exact imported twist_endpoint_reconstruction",
+      "general_threshold_parameter": false
+    }
+  ]
+}

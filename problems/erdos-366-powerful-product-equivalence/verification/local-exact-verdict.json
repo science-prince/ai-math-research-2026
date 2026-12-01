@@ -1,0 +1,59 @@
+{
+  "verdict": "accepted",
+  "scope": "local exact original-import/root guard and five declarations",
+  "problem_id": "Erdos366.erdos_366.R1.H1.R1.H2",
+  "proof_sha256": "47e0f817fe90c860dce411a0af89e791bc548ac685d1afd9b32bb6b7e4a0eaac",
+  "exit_code": 0,
+  "axioms": {
+    "Erdos366.PowerfulProduct.full_iff_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos366.PowerfulProduct.full_mul_iff_of_coprime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos366.PowerfulProduct.squarefree_full_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos366.PowerfulProduct.full_product_equivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.solution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "checked_at": "2026-12-01T09:12:06.635014+00:00",
+  "official_status": "not_required_per_user",
+  "root_guard": "example : _root_.OMA.R_Erdos366_erdos_366_R1_H1_R1.H2 := _root_.OMA.solution",
+  "lean": "leanprover/lean4:v4.33.1",
+  "pins": {
+    "upstream_main": "acbc019d7793b39a45a1fa7b7c6d19d0a94a047e",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "leanprover/lean4:v4.33.1",
+    "dependencies": [
+      {
+        "path": "reductions/Erdos366.erdos_366.R1.lean",
+        "module": "OMAReductions.R_Erdos366_erdos_366_R1",
+        "git_blob": "3675fd79e627091e7db4d6434b42c15a35b8d77b",
+        "sha256": "ac4316583330b4a17c1c8625ef25301f322ba244cc0f1a734470f18e3f707f91"
+      },
+      {
+        "path": "reductions/Erdos366.erdos_366.R1.H1.R1.lean",
+        "module": "OMAReductions.R_Erdos366_erdos_366_R1_H1_R1",
+        "git_blob": "14a01a06ee4f148f32b187cdc3a7321112cbeebc",
+        "sha256": "0630fc522bd162ecdb050e4c00abe99ad8916eacd5472c1a6f146cc1adf19e76"
+      }
+    ],
+    "main_exact_proof_tree_entry": ""
+  }
+}
