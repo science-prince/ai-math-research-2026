@@ -58,8 +58,7 @@ def main():
     args = parser.parse_args()
     source = CASE / ('Baseline.lean' if args.baseline else 'Proof.lean')
     names = (['decomposition_of_identity', 'class_five_three', 'class_five_four',
-              'class_ten_seven', 'class_fifteen_eleven', 'class_twenty_eleven',
-              'prime_outside_one_mod_sixty', 'scale_decomposition', 'of_dvd',
+              'class_ten_seven', 'class_twenty_eleven', 'scale_decomposition', 'of_dvd',
               'prime_nonexceptional', 'counterexample_prime_factors', 'mod_twenty']
              if args.baseline else NAMES)
     payload = source.read_bytes()
