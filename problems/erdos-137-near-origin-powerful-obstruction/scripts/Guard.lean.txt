@@ -1,0 +1,14 @@
+
+example (n k : ℕ) (hk : 2 ≤ k) (hnk : n ≤ k) :
+    ∃ p : ℕ, p.Prime ∧ (n + k) / 2 < p ∧ p ≤ n + k ∧
+      (∏ x ∈ Finset.Ioc n (n + k), x).factorization p = 1 :=
+  _root_.Erdos137.NearOrigin.prime_multiplicity_one n k hk hnk
+
+example : (type_of% @_root_.Erdos137.erdos_137) ↔
+    ∃ k ≥ 3, ∃ n > k, (∏ x ∈ Finset.Ioc n (n + k), x).Powerful :=
+  _root_.Erdos137.NearOrigin.problem_iff_far_from_origin
+
+#print axioms Erdos137.NearOrigin.prime_multiplicity_one
+#print axioms Erdos137.NearOrigin.not_powerful
+#print axioms Erdos137.NearOrigin.offset_gt_length
+#print axioms Erdos137.NearOrigin.problem_iff_far_from_origin

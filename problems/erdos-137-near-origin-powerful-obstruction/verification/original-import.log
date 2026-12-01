@@ -1,0 +1,7 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-006\erdos-137-near-origin-powerful-obstruction\verification\OriginalImport.lean:10:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'Erdos137.NearOrigin.prime_multiplicity_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos137.NearOrigin.not_powerful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos137.NearOrigin.offset_gt_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos137.NearOrigin.problem_iff_far_from_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
