@@ -1,0 +1,27 @@
+{
+  "target": "Brocard.brocard_conjecture.R2.H1",
+  "zero_based_index_min": 1,
+  "zero_based_index_exclusive_max": 40,
+  "lean": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream_main": "a744c8c505b50468e0e4c7b16082c74003680e27",
+  "proof_source_sha256": "febefdd7d1e0b447d06f43a75de5c66893c839af7ca4988a86ae8e84c27db998",
+  "main_characters": 9351,
+  "candidate_characters": 1842,
+  "standalone_exit_code": 0,
+  "original_import_audit": "passed",
+  "official_pr_created": false,
+  "root_conjecture_proved": false,
+  "first_table_and_witness_credit": "dogaozden",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "root_type_of_guard_passed": true,
+  "original_import_exit_code": 0,
+  "official_fork_commit": "caddac448b98405d3afef4c996335b73d86db99d",
+  "official_committed_source_sha256": "d96c8ffb999b65388594314776054b6593f6737bffc1690add67bcc0ff98c466",
+  "official_source_identical_modulo_CRLF": true
+}

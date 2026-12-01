@@ -1,0 +1,15 @@
+Lean 4.33.1; -j 1 -M 7000; mutex Local\AI4MATHSmallProblemsLeanCompiler
+Started: 2026-12-01T13:00:21.8484369+08:00
+'BrocardStrengthening.fourBlock_has_primeFree_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.fourBlock_produces_consecutive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.adaptive_four_blocks_fit' depends on axioms: [propext, Quot.sound]
+'BrocardStrengthening.adaptive_length_lower_bound' depends on axioms: [propext, Quot.sound]
+'BrocardStrengthening.brocardFailure_has_adaptive_primeFree_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrocardStrengthening.brocardFailure_produces_adaptive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocardFailure_produces_adaptive_long_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exit code: 0
+Finished: 2026-12-01T13:00:37.7966175+08:00

@@ -1,0 +1,15 @@
+'BrocardStrengthening.nth_brocard_failure_produces_long_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.nth_brocard_failure_produces_adaptive_long_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrocardStrengthening.finite_failures_charged_to_long_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.finite_indexed_failures_charged_to_long_gaps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrocardStrengthening.finite_failures_le_canonical_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocard_failure_count_le_gap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocard_on_prime_range_of_small_gap_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrocardStrengthening.prime_within_43_below_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardStrengthening.brocard_tail_of_square_root_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,124 @@
+{
+  "checked_at": "2026-12-01T13:24:33.7647383+08:00",
+  "toolchain": "Lean 4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler_options": [
+    "-j",
+    "1",
+    "-M",
+    "7000"
+  ],
+  "integration_exit_code": 0,
+  "integration_log": "AllResults.log",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "conjecture_proved": false,
+  "analytic_big_o_formalized": false,
+  "square_root_gap_condition_proved": false,
+  "submission_made": false,
+  "artifacts": [
+    {
+      "module": "PrimeGapFromBrocardFailure",
+      "source": "PrimeGapFromBrocardFailure.lean",
+      "source_sha256": "BA7FCFF8F7797EA52D3412F77C450C3134BEC1FB86B1F267B96E5B7929D66F2C",
+      "object_sha256": "317B938378B23D7F4C3721C45C3455B9C793804AA9F53C5FC6DF693315107A6C",
+      "object_bytes": 560960,
+      "source_modified": "2026-11-30T15:55:03.6566154Z",
+      "object_modified": "2026-12-01T04:53:23.2323220Z",
+      "log": "PrimeGapFromBrocardFailure.log"
+    },
+    {
+      "module": "NthPrimeBridge",
+      "source": "NthPrimeBridge.lean",
+      "source_sha256": "98557C78511D19A83DB8DCFDD598E7F744967E99E322106CE2ABDA8697388F49",
+      "object_sha256": "F088CCE62E4CCEBABB50478B23EAB34C32B97652B2218F4FD904AF680FCFE78C",
+      "object_bytes": 66416,
+      "source_modified": "2026-11-30T16:05:37.8896525Z",
+      "object_modified": "2026-12-01T04:58:16.2052753Z",
+      "log": "NthPrimeBridge.log"
+    },
+    {
+      "module": "AdaptiveBlock",
+      "source": "AdaptiveBlock.lean",
+      "source_sha256": "4FF6D870EE69009AC527A906DBDEFF6B1D7DFE26405FB7F67249321214190BD4",
+      "object_sha256": "EF2D3D8C6969E556F9E7AAEF5EA1CA09854BA49C431B41B6581F0D11F9DFBCCC",
+      "object_bytes": 531920,
+      "source_modified": "2026-12-01T05:00:03.0720476Z",
+      "object_modified": "2026-12-01T05:00:37.5677285Z",
+      "log": "AdaptiveBlock.log"
+    },
+    {
+      "module": "NthPrimeConsequence",
+      "source": "NthPrimeConsequence.lean",
+      "source_sha256": "241F4E26B10FBF367492BB0A5CAB5653C9C53FF2C79C2F32827298A962664703",
+      "object_sha256": "066B678C41C0C0EE1C153E3AD4C58D7F18ACCC38395A944D544EB64995A55E35",
+      "object_bytes": 129200,
+      "source_modified": "2026-12-01T05:02:47.2324575Z",
+      "object_modified": "2026-12-01T05:03:01.0434390Z",
+      "log": "NthPrimeConsequence.log"
+    },
+    {
+      "module": "FiniteCharging",
+      "source": "FiniteCharging.lean",
+      "source_sha256": "4611D2B626A338F5B74E58A1FD5930A5E53EB4E5EA6CEB880BF71137793339FB",
+      "object_sha256": "91F50834D20026ADBFC3FA070BBED5FCBD712E42FE96A694A3EFB3746950AE48",
+      "object_bytes": 403840,
+      "source_modified": "2026-12-01T04:55:02.9709074Z",
+      "object_modified": "2026-12-01T04:55:16.7799855Z",
+      "log": "FiniteCharging.log"
+    },
+    {
+      "module": "CanonicalGapSum",
+      "source": "CanonicalGapSum.lean",
+      "source_sha256": "AB8B67401148B452077AB25FD812AEFEEB05F396AC613FEDFFFC146D1EC68680",
+      "object_sha256": "D8A6478265747B404126F0A4D424B44264D66F128E11A52ACC6890A48BAE5DE0",
+      "object_bytes": 145792,
+      "source_modified": "2026-12-01T04:58:06.5305494Z",
+      "object_modified": "2026-12-01T04:58:41.6767326Z",
+      "log": "CanonicalGapSum.log"
+    },
+    {
+      "module": "IndexedCharging",
+      "source": "IndexedCharging.lean",
+      "source_sha256": "2D7C3FE3ADC2F7870CF649D31677BF09F96E0D0325565391EA0145E636AF30D5",
+      "object_sha256": "FCCB156234094C0A7610AD4DD497ECA26B2546A0C840F3DF59DBDEBF6194DB56",
+      "object_bytes": 86632,
+      "source_modified": "2026-12-01T04:57:52.3332542Z",
+      "object_modified": "2026-12-01T04:58:29.4255153Z",
+      "log": "IndexedCharging.log"
+    },
+    {
+      "module": "BrocardFailureCount",
+      "source": "BrocardFailureCount.lean",
+      "source_sha256": "8674F55FB3DE7044D3A233796ECA8C31E116DE5A46B94703AE5109EE44939EE1",
+      "object_sha256": "037CA27653757DE24762DFE3892FF69F04B954C0C40FF35E5D9E7C67E3EEBA23",
+      "object_bytes": 98264,
+      "source_modified": "2026-12-01T04:59:18.1729906Z",
+      "object_modified": "2026-12-01T04:59:39.9292199Z",
+      "log": "BrocardFailureCount.log"
+    },
+    {
+      "module": "SquareRootGapCriterion",
+      "source": "SquareRootGapCriterion.lean",
+      "source_sha256": "CF7F74086A53E6C1CB21FE1FA096894BB93408B3253F0DAC272B6E74EA205981",
+      "object_sha256": "1557098F80253B3C9CD593D478598131E9612E91446261D073B3389AA728C497",
+      "object_bytes": 940384,
+      "source_modified": "2026-12-01T05:13:19.9602408Z",
+      "object_modified": "2026-12-01T05:13:55.7506487Z",
+      "log": "SquareRootGapCriterion.log"
+    },
+    {
+      "module": "AllResults",
+      "source": "AllResults.lean",
+      "source_sha256": "558BF7C20A3948B479012992BCF2DD13C758D128EBA6B3818833DFEE78CC2463",
+      "object_sha256": "4D0E3BE11AB4FEE33669A868AEBFB1C2D82D7B894922AC3EB0CAB7B0109DD055",
+      "object_bytes": 2240,
+      "source_modified": "2026-12-01T05:14:42.8306051Z",
+      "object_modified": "2026-12-01T05:15:08.2101001Z",
+      "log": "AllResults.log"
+    }
+  ]
+}

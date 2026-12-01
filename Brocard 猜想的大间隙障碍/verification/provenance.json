@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-12-01T13:26:35.7806013+08:00",
+  "research_repository": "science-prince/ai-math-research-2026",
+  "source_origin": "AI4MATH/topic11/brocard-conjecture/verification (workspace-relative provenance label; not a package link)",
+  "source_provenance": "Original topic11 implementation, not copied from external proof source, as supplied by the task owner; no novelty claim.",
+  "copy_method": "Byte-identical copies, verified by direct byte comparison and SHA-256.",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "dependency_lock": {
+    "constructed_from": "Clean Mathlib HEAD lake-manifest.json plus top-level Mathlib entry; all eight transitive entries inherited.",
+    "upstream_manifest_sha256": "56f0aa1ff2fe546d0356da6f12f15c1242a3a6d6199315ec9860be9c31209453",
+    "matches_existing_repository_transitive_revisions": true,
+    "lake_resolution_run": false,
+    "cache_download_run": false,
+    "hosted_ci_run": false
+  },
+  "parent_manifest": {
+    "file": "local/verification-manifest.json",
+    "checked_at": "2026-12-01T13:24:33.7647383+08:00",
+    "recorded_integration_exit_code": 0,
+    "sha256": "320ac69c1662fc354d003675ef62ca560145035f499d431d24fbc3cbc91724ef",
+    "scope": "Current ten-module source and parent-object manifest; all ten source and object hashes verified locally. Compiled objects are not bundled."
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "native_audit": {
+    "file": "scripts/Audit.lean",
+    "method": "Lean.collectAxioms for every explicit local theorem/definition; throws on non-allowlisted Name, then #print axioms for independent log parsing.",
+    "declaration_count": 46,
+    "new_audit_lean_run_by_packager": false,
+    "verified_by_parent": true,
+    "exit_code": 0,
+    "started": "2026-12-01T13:23:08.1663931+08:00",
+    "finished": "2026-12-01T13:25:11.8682437+08:00",
+    "mode": "native audit using byte-identical previously compiled local objects",
+    "receipt": "local/native-audit-receipt.json",
+    "receipt_sha256": "e8d74cef397fa84901d9511376fad6a87d7b2232082b65adac78c6780a791c2d",
+    "log": "local/native-axioms.log",
+    "log_sha256": "8725178df9749da7937ac22a3d2980cc0771d5eec41e2b88e33d3873cbb81af8",
+    "audit_source_sha256": "062829d954e8d61bf9ab231513aec0d8facca7ef6873c279e321176df3e48efc",
+    "evidence_boundary": "Parent external runner executed this native 46-declaration audit using previously compiled parent objects whose source and object hashes match the manifest. No fresh standalone Lake build or dependency resolution was run by the packager.",
+    "portability": "Receipt already used relative paths; copied byte-for-byte without redaction."
+  },
+  "status": {
+    "partial_results_only": true,
+    "brocard_proved": false,
+    "analytic_big_o_formalized": false,
+    "square_root_gap_condition_proved": false,
+    "square_root_gap_condition_is_axiom": false,
+    "tail_index_lower_bound": 40,
+    "no_remote_action_by_packager": true,
+    "lean_run_by_packager": false
+  },
+  "artifacts": [
+    {
+      "module": "PrimeGapFromBrocardFailure",
+      "source": "PrimeGapFromBrocardFailure.lean",
+      "source_sha256": "ba7fcff8f7797ea52d3412f77c450c3134bec1fb86b1f267b96e5b7929d66f2c",
+      "source_bytes": 7207,
+      "log": "local/PrimeGapFromBrocardFailure.log",
+      "log_sha256": "133927e33a1b26432bdf3286acfa3a26bf8c46b370de62fc6e96a612f4fc1014",
+      "check_basis": "Source matches current ten-module manifest; parent object hash also checked without executing Lean. Saved module and integration axiom logs preserved.",
+      "matches_current_parent_manifest": true,
+      "parent_object_hash_checked": true
+    },
+    {
+      "module": "NthPrimeBridge",
+      "source": "NthPrimeBridge.lean",
+      "source_sha256": "98557c78511d19a83db8dcfdd598e7f744967e99e322106ce2abda8697388f49",
+      "source_bytes": 1066,
+      "log": "local/NthPrimeBridge.log",
+      "log_sha256": "0667e4822b09d7b7cdd1eead0a2f43b9eca8c2dcf2319ea3219968193aed6008",
+      "check_basis": "Source matches current ten-module manifest; parent object hash also checked without executing Lean. Saved module and integration axiom logs preserved.",
+      "matches_current_parent_manifest": true,
+      "parent_object_hash_checked": true
+    },
+    {
+      "module": "AdaptiveBlock",
+      "source": "AdaptiveBlock.lean",
+      "source_sha256": "4ff6d870ee69009ac527a906dbdeff6b1d7dfe26405fb7f67249321214190bd4",
+      "source_bytes": 7726,
+      "log": "local/AdaptiveBlock.log",
+      "log_sha256": "b951ffc945a779c18f45c9cd34938c74f7c6ecfd9ccd649c71886fabe42e9a67",
+      "check_basis": "Source matches current ten-module manifest; parent object hash also checked without executing Lean. Saved module and integration axiom logs preserved.",
+      "matches_current_parent_manifest": true,
+      "parent_object_hash_checked": true
+    },
+    {
+      "module": "NthPrimeConsequence",
+      "source": "NthPrimeConsequence.lean",
+      "source_sha256": "241f4e26b10fbf367492bb0a5cab5653c9c53ff2c79c2f32827298a962664703",
+      "source_bytes": 2855,
+      "log": "local/NthPrimeConsequence.log",
+      "log_sha256": "f26601b445f6f4cfb79ccd0faccb99045226d267354842fb5d7b6e39e768fd87",
+      "check_basis": "Source matches current ten-module manifest; parent object hash also checked without executing Lean. Saved module and integration axiom logs preserved.",
+      "matches_current_parent_manifest": true,
+      "parent_object_hash_checked": true
+    },
+    {
+      "module": "FiniteCharging",
+      "source": "FiniteCharging.lean",
+      "source_sha256": "4611d2b626a338f5b74e58a1fd5930a5e53eb4e5ea6ceb880bf71137793339fb",
+      "source_bytes": 7383,
+      "log": "local/FiniteCharging.log",
+      "log_sha256": "d27fda2a01185ffc5e081a95290f96d824e7599bf144c77173ae357616f41dc4",
+      "check_basis": "Source matches current ten-module manifest; parent object hash also checked without executing Lean. Saved module and integration axiom logs preserved.",
+      "matches_current_parent_manifest": true,
+      "parent_object_hash_checked": true
+    },
+    {
+      "module": "CanonicalGapSum",
+      "source": "CanonicalGapSum.lean",
+      "source_sha256": "ab8b67401148b452077ab25fd812aefeeb05f396ac613fedfffc146d1ec68680",
+      "source_bytes": 5174,
+      "log": "local/CanonicalGapSum.log",
+      "log_sha256": "96597b4239c1b3d44764db2a3545d4474b04b4e2132a8387bc864b3bdd10eee0",
+      "check_basis": "Source matches current ten-module manifest; parent object hash also checked without executing Lean. Saved module and integration axiom logs preserved.",
+      "matches_current_parent_manifest": true,
+      "parent_object_hash_checked": true
+    },
+    {
+      "module": "IndexedCharging",
+      "source": "IndexedCharging.lean",
+      "source_sha256": "2d7c3fe3adc2f7870cf649d31677bf09f96e0d0325565391ea0145e636af30d5",
+      "source_bytes": 3644,
+      "log": "local/IndexedCharging.log",
+      "log_sha256": "26fb1deb169ed0dbd5de8fb635b11708d9f01e0219b223645004fade29bf5df3",
+      "check_basis": "Source matches current ten-module manifest; parent object hash also checked without executing Lean. Saved module and integration axiom logs preserved.",
+      "matches_current_parent_manifest": true,
+      "parent_object_hash_checked": true
+    },
+    {
+      "module": "BrocardFailureCount",
+      "source": "BrocardFailureCount.lean",
+      "source_sha256": "8674f55fb3de7044d3a233796eca8c31e116de5a46b94703ae5109ee44939ee1",
+      "source_bytes": 3414,
+      "log": "local/BrocardFailureCount.log",
+      "log_sha256": "8efc479492636cdf69adfe74cd8593c02d94454cc8580db7287bdcaab98d0ef3",
+      "check_basis": "Source matches current ten-module manifest; parent object hash also checked without executing Lean. Saved module and integration axiom logs preserved.",
+      "matches_current_parent_manifest": true,
+      "parent_object_hash_checked": true
+    },
+    {
+      "module": "SquareRootGapCriterion",
+      "source": "SquareRootGapCriterion.lean",
+      "source_sha256": "cf7f74086a53e6c1cb21fe1fa096894bb93408b3253f0dac272b6e74ea205981",
+      "source_bytes": 3474,
+      "log": "local/SquareRootGapCriterion.log",
+      "log_sha256": "2da426ef0718614458ca0fb34837f2ea6284d67e07e7ec1791a602c252b06632",
+      "check_basis": "Source matches current ten-module manifest; parent object hash also checked without executing Lean. Saved module and integration axiom logs preserved.",
+      "matches_current_parent_manifest": true,
+      "parent_object_hash_checked": true
+    },
+    {
+      "module": "AllResults",
+      "source": "AllResults.lean",
+      "source_sha256": "558bf7c20a3948b479012992bcf2dd13c758d128eba6b3818833dfee78cc2463",
+      "source_bytes": 823,
+      "log": "local/AllResults.log",
+      "log_sha256": "b17e2e1a8e09ac8f85905907393cb590ba5779fe716cb3c3bc74e0ace9204547",
+      "check_basis": "Source matches current ten-module manifest; parent object hash also checked without executing Lean. Saved module and integration axiom logs preserved.",
+      "matches_current_parent_manifest": true,
+      "parent_object_hash_checked": true
+    }
+  ]
+}
