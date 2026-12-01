@@ -1,7 +1,7 @@
 {
   "verdict": "accepted",
   "exit_code": 0,
-  "proof_sha256": "60ec16b39c021fbf1a8cc5f57901e3350cc31bc67bd3f484eced6db9a34c94be",
+  "proof_sha256": "73d07c292d5c29f3ae2a6aa94a8ae20e47186fe21a2f2171297830fdc4db8b85",
   "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "toolchain": "leanprover/lean4:v4.33.1",
   "import": "FormalConjectures.Wikipedia.SierpinskiEgyptianFractionConjecture",
@@ -27,17 +27,7 @@
       "Quot.sound",
       "propext"
     ],
-    "SierpinskiEgyptianFractionConjecture.PrimeReduction.class_fifteen_eleven": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
     "SierpinskiEgyptianFractionConjecture.PrimeReduction.class_twenty_eleven": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "SierpinskiEgyptianFractionConjecture.PrimeReduction.prime_outside_one_mod_sixty": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -68,8 +58,8 @@
       "propext"
     ]
   },
-  "checked_at": "2026-12-01T10:38:05.080001+00:00",
-  "attempt": "E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin4-20261201-009\\sierpinski-prime-residue-reduction\\verification\\20261201-182802-60ec16b39c02",
+  "checked_at": "2026-12-01T10:59:28.782031+00:00",
+  "attempt": "E:\\我的文件（Vibe Coding）\\AI4MATH\\小题狂练\\admin4-20261201-009\\sierpinski-prime-residue-reduction\\verification\\20261201-185414-73d07c292d5c",
   "scope": "Independent subtheorem; original parent conjecture is not claimed.",
   "source": "Baseline.lean"
 }
