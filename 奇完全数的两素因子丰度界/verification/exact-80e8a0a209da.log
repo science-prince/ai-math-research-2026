@@ -1,0 +1,2 @@
+'PerfectNumbers.TwoPrimeFactors.Baseline.abundancy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectNumbers.TwoPrimeFactors.Baseline.not_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]

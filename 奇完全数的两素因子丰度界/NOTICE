@@ -1,0 +1,23 @@
+Proof.lean, adapters, audit scripts, and explanatory text:
+Copyright 2026 WZMStudio (GitHub science-prince), Apache-2.0.
+
+The two helpers sum_divisors_prime_pow_bound and sum_divisors_prime_pow_lt
+retained verbatim in Baseline.lean are credited to @sukhman31.
+Their source is lefttosolve2/open-math-agents, proof
+PerfectNumbers.odd_perfect_number_conjecture.R1.H1.R1.H1.lean,
+current-main commit 8fdda7356db0e103319dec0f73c5d97ad98b79f7, Apache-2.0.
+Baseline.lean keeps only these called helpers, a necessary adapter,
+and exactly the same common target/corollary code as Proof.lean.
+
+The archived rational-baseline.lean.txt retains sigma_pp_lt verbatim from @ivillar,
+PerfectNumbers.odd_perfect_number_conjecture.R1.H2.R1.H1.lean,
+snapshot commit 95b97e6406d56770d21de280f4adb5085a369caa, Apache-2.0.
+It is a secondary comparison, not the primary reported improvement.
+
+The original PerfectNumbers statement snapshot belongs to The Formal Conjectures
+Authors, Copyright 2025, Apache-2.0, at pinned formal-conjectures commit
+9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+
+This is a Lean proof simplification and classical-result formalization.
+It is not a solution of the odd perfect number conjecture and does not claim
+mathematical novelty or first formalization of the qualitative exclusion.
