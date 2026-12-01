@@ -1,0 +1,29 @@
+{
+  "verdict": "rejected",
+  "exit_code": 1,
+  "proof_sha256": "bbdbe0f1993d1717f8b8cec57e2a1527aafe6e883f919bfc29252ad4b1658130",
+  "checked_at": "2026-12-01T08:37:08.369350+00:00",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "scope": "standalone independent subtheorem; exact expanded root guard",
+  "imports": [
+    "Mathlib"
+  ],
+  "axioms": {
+    "AgohGiuga.ThreePrimeFactors.classification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "AgohGiuga.ThreePrimeFactors.product_eq_thirty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ]
+  },
+  "log": "verification\\20261201T083505Z-bbdbe0f1993d\\lean.log",
+  "official_status": "not_required_per_user"
+}

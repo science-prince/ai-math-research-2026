@@ -1,0 +1,23 @@
+[
+  "D:\\Anaconda3\\envs\\selfcontrol\\python.exe",
+  "-X",
+  "utf8",
+  "E:\\\u6211\u7684\u6587\u4ef6\uff08Vibe Coding\uff09\\AI4MATH\\\u5c0f\u9898\u72c2\u7ec3\\_manager\\lean_runner.py",
+  "--cwd",
+  "E:\\\u6211\u7684\u6587\u4ef6\uff08Vibe Coding\uff09\\AI4MATH\\\u5c0f\u9898\u72c2\u7ec3\\admin4-20261201-004\\giuga-three-prime-factor-classification",
+  "--log",
+  "E:\\\u6211\u7684\u6587\u4ef6\uff08Vibe Coding\uff09\\AI4MATH\\\u5c0f\u9898\u72c2\u7ec3\\admin4-20261201-004\\giuga-three-prime-factor-classification\\verification\\20261201T083859Z-c5b21c0bfa32\\lean.log",
+  "--timeout",
+  "300",
+  "--wait-timeout",
+  "5400",
+  "--dedupe-key",
+  "giuga-three-prime-factor:c5b21c0bfa323d6e1019ddc518ce7bfdbdce5a903ad45bc4b17f00188aac354a",
+  "--lean",
+  "--",
+  "-j1",
+  "-M9000",
+  "-DmaxHeartbeats=600000",
+  "-DautoImplicit=false",
+  "E:\\\u6211\u7684\u6587\u4ef6\uff08Vibe Coding\uff09\\AI4MATH\\\u5c0f\u9898\u72c2\u7ec3\\admin4-20261201-004\\giuga-three-prime-factor-classification\\verification\\20261201T083859Z-c5b21c0bfa32\\Proof.lean"
+]

@@ -1,0 +1,3 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-004\giuga-three-prime-factor-classification\verification\20261201T083505Z-bbdbe0f1993d\Proof.lean:67:27: error: No goals to be solved
+'AgohGiuga.ThreePrimeFactors.classification' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AgohGiuga.ThreePrimeFactors.product_eq_thirty' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
