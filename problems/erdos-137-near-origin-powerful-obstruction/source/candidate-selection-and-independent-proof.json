@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-12-01T17:11:46.9018226+08:00",
+  "chosen_id": "Erdos137.NearOrigin.prime_multiplicity_one",
+  "candidates": [
+    {
+      "decision": "briefly inspected source; three-prime classification already completed by this batch; not reserved",
+      "id": "AgohGiuga.agoh_giuga.variants._1000_le_digits_length_of_isStrongGiuga"
+    },
+    {
+      "decision": "source/API inspected; deep Diophantine cases, already solved; not reserved",
+      "id": "Erdos672.erdos_672.variants.oblath"
+    },
+    {
+      "decision": "selected near-origin prime-multiplicity-one obstruction; fixed before comparison of existing proof bodies",
+      "id": "Erdos137.erdos_137"
+    }
+  ],
+  "independent_argument": "Set M=n+k and m=floor(M/2). For k>=2 and n<=k, m>=1 and n<=m. Bertrand supplies m<p<=2m<=M. Consequently M<2p, p is an interval factor, and no other interval factor is divisible by p. The product has p-adic exponent 1 and is not powerful. Hence the original existential question is equivalent to its restriction n>k.",
+  "attribution": "Bertrand postulate and elementary valuation argument; independent formalization, no mathematical novelty claim",
+  "original_conjecture_solved": false
+}

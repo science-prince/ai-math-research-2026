@@ -1,0 +1,33 @@
+{
+  "scope": "independent subtheorem, original import, explicit root guards; not the main conjecture",
+  "problem_id": "Erdos137.NearOrigin.prime_multiplicity_one",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "proof_sha256": "1467db29efe5e5f06e057147e7c1e78ac976f6405f993468e32131eff5250014",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "original_module": "FormalConjectures.ErdosProblems.\u00ab137\u00bb",
+  "axioms_by_theorem": {
+    "Erdos137.NearOrigin.prime_multiplicity_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos137.NearOrigin.not_powerful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos137.NearOrigin.offset_gt_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos137.NearOrigin.problem_iff_far_from_origin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "checked_at": "2026-12-01T09:15:21.976623+00:00"
+}
