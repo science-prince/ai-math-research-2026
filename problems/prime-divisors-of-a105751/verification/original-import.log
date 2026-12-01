@@ -1,0 +1,4 @@
+E:\我的文件（Vibe Coding）\AI4MATH\小题狂练\admin4-20261201-a\prime-divisors-of-a105751\verification\OriginalImport.lean:7:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
