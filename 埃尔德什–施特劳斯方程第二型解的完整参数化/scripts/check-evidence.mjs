@@ -46,6 +46,8 @@ if (index >= 0) {
   const verdict = {verdict:'accepted', inputs:expected, axioms, log:logName, log_sha256:sha(fs.readFileSync(logName)),
     checked_at:new Date().toISOString(), scope:'Source hashes, ten dependency pins and nine printed axiom audits'};
   fs.mkdirSync('verification', {recursive:true});
-  fs.writeFileSync('verification/evidence-verdict.json', JSON.stringify(verdict,null,2)+'\n');
+  const outIndex = process.argv.indexOf('--out');
+  const output = outIndex < 0 ? 'verification/evidence-verdict.json' : process.argv[outIndex+1];
+  fs.writeFileSync(output, JSON.stringify(verdict,null,2)+'\n');
 }
 console.log(`Verified ${Object.keys(expected).length} source hashes and ${Object.keys(pins).length} dependency pins`);

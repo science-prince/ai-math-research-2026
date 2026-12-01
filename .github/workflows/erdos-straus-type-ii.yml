@@ -47,7 +47,7 @@ jobs:
           set -euo pipefail
           node scripts/check-evidence.mjs --pins
           lake env lean -j1 ExactAudit.lean | tee verification/axioms.log
-          node scripts/check-evidence.mjs --axioms verification/axioms.log
+          node scripts/check-evidence.mjs --axioms verification/axioms.log --out verification/ci-verdict.json
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -55,5 +55,5 @@ jobs:
           name: erdos-straus-type-ii-evidence
           path: |
             埃尔德什–施特劳斯方程第二型解的完整参数化/verification/axioms.log
-            埃尔德什–施特劳斯方程第二型解的完整参数化/verification/evidence-verdict.json
+            埃尔德什–施特劳斯方程第二型解的完整参数化/verification/ci-verdict.json
           if-no-files-found: ignore
