@@ -1,0 +1,26 @@
+{
+  "id": "Erdos242.erdos_242",
+  "decl": "Erdos242.erdos_242",
+  "title": "Erdős Problem 242",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [
+    "number theory",
+    "unit fractions"
+  ],
+  "statement": "For every $n>2$ there exist distinct integers $1 ≤ x < y < z$\nsuch that $\\frac 4 n = \\frac 1 x + \\frac 1 y + \\frac 1 z$.",
+  "lean": "theorem erdos_242 (n : ℕ) (hn : 2 < n) :\n    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧\n      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z",
+  "module": "FormalConjectures.ErdosProblems.«242»",
+  "file": "FormalConjectures/ErdosProblems/242.lean",
+  "line": 40,
+  "ref": "https://www.erdosproblems.com/242",
+  "prize": null,
+  "erdos": 242,
+  "erdosState": "falsifiable",
+  "forumPosts": 18,
+  "difficulty": 52
+}

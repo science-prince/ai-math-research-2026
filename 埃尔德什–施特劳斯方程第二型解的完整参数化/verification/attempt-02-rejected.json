@@ -1,0 +1,62 @@
+{
+  "file": "ExactCombined.lean",
+  "proof_sha256": "13e16c85f3c16413760217c1b1f5c345e19116d3c5b49a37a16d615eb96838b8",
+  "input_sha256": "7044f335c2ad2cb70fb59e1176f40bcf93f3046db1142288a64dd6bf6d0b485a",
+  "exit_code": 1,
+  "axioms": {
+    "Erdos242.TypeII.parametrization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "Erdos242.TypeII.parameter_recovery": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos242.TypeII.parameters_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos242.TypeII.parameter_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos242.TypeII.ordered_parametrization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "TypeIIExactAudit.parent_type": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TypeIIExactAudit.expanded_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "TypeIIExactAudit.expanded_ordered_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "TypeIIExactAudit.example_five": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "verdict": "rejected",
+  "log": "ExactCombined-7044f335c2ad.log",
+  "snapshot": "verification/attempts/ExactCombined-7044f335c2ad.lean",
+  "source_unchanged": true,
+  "checked_at": "2026-12-01T14:17:45.577525+00:00",
+  "lean": "4.33.1",
+  "scope": "local check, not an official platform verdict"
+}
