@@ -33,7 +33,7 @@
 
 上游提交预检被共享官方 lint 拒绝，原因是目录不包含该 ID（unknown problem or step id）；站点问题 API 读取另被 HTTP 403 拒绝。读取当前 main 的完整 catalog 亦遇 HTTP 502。故目前只有个人研究仓库归档，未创建不符合 checker 目录的上游 PR；不计作 Left to Solve accepted 或双仓成果。该选择误将已有证明的 FC 根定理视为可投稿目录小题，属于本次选题错误；保留真实核验成果和失败回执，不更换目标。
 
-用户指定的个人仓库存放位置为 main 根目录下的实际题名目录 Erdős 302 的二分之一下界/。PR 和远端文件读回状态记于 verification/research-pr.json；不要把本机 Lean accepted、PR open、CI accepted 与 merged 混同。
+用户指定的个人仓库存放位置为 main 根目录下的实际题名目录 Erdős 302 的二分之一下界/。PR 和远端文件读回状态记于 verification/research-pr.json；不要把Lean accepted、PR open、CI accepted 与 merged 混同。
 
 ## 复现
 

@@ -55,3 +55,7 @@ bash verify.sh
 The theorem characterizes square products of four squarefree semiprimes by the three equal-product pairings. The ordered corollary proves exactly the existing H2 reduction, and the finite-set interface supplies the rigidity condition required by the semiprime lower-bound construction. The mathematics is known. The contribution is a smaller direct Lean proof and explicit interfaces, not an original solution of the parent asymptotic theorem.
 
 The construction is credited to Stijn Cambie and Zachary Weisenberg in Formal Conjectures. Steven Enamakel (`senamakel`) supplied the platform reduction, OrangeHeadz supplied the merged H2 proof, and the stronger prime-or-semiprime framework is credited in the retained main excerpt to the `plby/lean-proofs` authors. See `SOURCES.md` and `NOTICE` for exact pinned sources and license attribution.
+
+## 单文件投稿稿
+
+在保留原始归约导入的单文件中复用了已核验的半素数证明。对照主线为 5115 个有效字符，压缩后为 4715 个字符。精确 H2 根目标和传递公理已通过 Lean 验证。[提交源码](submission/Erdos888.erdos_888.variants.semiprimes.R1.H2.lean) · [验证记录](verification/submission-exact-verdict.json) · [投稿对照](../%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md)

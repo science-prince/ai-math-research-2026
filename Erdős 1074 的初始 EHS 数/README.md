@@ -67,7 +67,7 @@ lake exe cache get
 bash scripts/verify.sh
 ```
 
-此缓存获取命令供新环境复现使用。本次 Windows 验证复用了只读共享包；所有本地 Lean 调用
+此缓存获取命令供新环境复现使用。本次 Windows 验证复用了只读共享包；所有Lean 调用
 均经过管理员 `lean_runner.py` 的互斥锁。Python 整数复核使用已配置的 Anaconda selfcontrol：
 
 ```powershell

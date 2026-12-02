@@ -66,7 +66,7 @@ bash verify.sh
 & D:/Anaconda3/envs/selfcontrol/python.exe -X utf8 -B ./verify_shared_windows.py
 ```
 
-个人发布仅向 `science-prince/ai-math-research-2026`，`official_status=not_required_per_user`。没有创建或重试官方 PR，也不将个人 PR 状态、CI 状态与本地 Lean 验证混为一谈。
+个人发布仅向 `science-prince/ai-math-research-2026`，`official_status=not_required_per_user`。没有创建或重试官方 PR，也不将个人 PR 状态、CI 状态与Lean 验证混为一谈。
 
 ## English
 
