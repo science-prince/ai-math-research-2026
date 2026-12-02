@@ -42,7 +42,7 @@ p\text{ 为素数},\ p\equiv a\equiv1\pmod4,\ p\nmid m,\ n=p^a m^2.
   原 Euler 定理同时有 `type_of%` 守卫与完全展开的整数同余守卫。
 * 父猜想仅检查类型，不调用其占位证明。本稿五个公开入口的传递公理审计
   仅允许 `propext`、`Classical.choice`、`Quot.sound`，不含 `sorryAx`。
-* 所有本机 Lean 编译经共享 `lean_runner.py` 和公共 Windows mutex；
+* 所有Lean 编译经共享 `lean_runner.py` 和公共 Windows mutex；
   模块核验显式 `-j1`。真实日志、失败尝试和 SHA256 清单均随包保存。
 * 没有创建官方 PR；`official_status=not_required_per_user`。
   本稿没有专属个人 CI，因此不声称 CI 通过或空缓存依赖构建已经执行。

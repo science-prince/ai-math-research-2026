@@ -4,6 +4,10 @@
 
 Prove infinitude by unboundedness of the image of the record-index set under primeGap. This removes the initial-segment maximum and index-bound contradiction, and merges the factorial prime-free-interval argument into a direct gap contradiction. The original import and exact root target are unchanged. This is a simplification of an existing proof, not a new solution of an open conjecture.
 
-对照的有效字符数为原主线 1068、本稿 945、已复核的同题稿 992。 [同题 PR #120519](https://github.com/lefttosolve2/open-math-agents/pull/120519)
+更新后的稿件为 920 个有效字符。对照官方主线为 992 字符，同题在审稿为 932 字符。 [在审 PR #169932](https://github.com/lefttosolve2/open-math-agents/pull/169932)
 
-已列入上游提交队列。 Lean 4.33.1 本机检查涵盖原始 import、精确根目标与公理。工具链和依赖版本见回执。 [精确检查回执](verification/local-exact-verdict.json)
+新版已通过 Lean 4.33.1 验证，涵盖原始 import、精确根目标与公理。工具链和依赖版本见回执。 [精确检查回执](verification/local-exact-verdict.json)
+
+## 投稿跟踪
+
+两个仓库的即时核对结果见[投稿对照](../%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md)。

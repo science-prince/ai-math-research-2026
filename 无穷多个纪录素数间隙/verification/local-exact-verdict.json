@@ -1,4 +1,5 @@
 {
+  "scope": "exact original import, root-qualified target and transitive axioms",
   "problem": "MaximalPrimeGap.infinite_maximalPrimeGapIndex",
   "verdict": "accepted",
   "exit_code": 0,
@@ -11,7 +12,8 @@
     "Quot.sound",
     "propext"
   ],
-  "proof_sha256": "761dfb559dd73b8a3ffb32219f9b2c049b1a19389a2d489f2bc465374f915b26",
-  "checked_at": "2026-12-01T15:04:28+08:00",
-  "scope": "local exact original import and root target"
+  "proof_sha256": "b4ce686c745d98167377b78bc33f48ab7028ec9a0c0c4bfaa0d39be5ecf98936",
+  "catalog_sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+  "checked_at": "2026-12-02T21:55:00+08:00",
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
 }

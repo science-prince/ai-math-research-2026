@@ -1,0 +1,16 @@
+{
+  "problem": "Erdos888.erdos_888.variants.semiprimes.R1.H2",
+  "verdict": "accepted",
+  "exit_code": 0,
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "scope": "single-file submission with original reduction import and exact root-namespace guard",
+  "proof_sha256": "41f80f9c4d02887863d344cb2b9dbf81b323a0f6b00a797d296fdafbf9645064",
+  "prerequisite": "reductions/Erdos888.erdos_888.variants.semiprimes.R1.lean",
+  "prerequisite_blob": "87b5e265a821459834457abed7d3cc8bbf4a3c1f",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "log": "C:\\Users\\24061\\AppData\\Local\\Temp\\ai4math-recon-h2-668dbd4e\\Audit.lean:25:8: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nC:\\Users\\24061\\AppData\\Local\\Temp\\ai4math-recon-h2-668dbd4e\\Audit.lean:37:32: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nC:\\Users\\24061\\AppData\\Local\\Temp\\ai4math-recon-h2-668dbd4e\\Audit.lean:74:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\24061\\AppData\\Local\\Temp\\ai4math-recon-h2-668dbd4e\\Audit.lean:86:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\24061\\AppData\\Local\\Temp\\ai4math-recon-h2-668dbd4e\\Audit.lean:91:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\24061\\AppData\\Local\\Temp\\ai4math-recon-h2-668dbd4e\\Audit.lean:109:32: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\24061\\AppData\\Local\\Temp\\ai4math-recon-h2-668dbd4e\\Audit.lean:113:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
