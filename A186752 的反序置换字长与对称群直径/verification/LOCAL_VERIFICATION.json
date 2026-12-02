@@ -1,0 +1,25 @@
+{
+  "date_utc": "2026-12-02T05:02:39.8285862Z",
+  "python": "Python 3.12.12",
+  "script": "verify_reversal.py",
+  "sha256": "bc8eceb2020d6381c2a64928a4feb34ff1b4aab5980beb4cddfade7bc412aba0",
+  "command": "python -I -B verify_reversal.py",
+  "exit": 0,
+  "elapsed_seconds": 1.931,
+  "output": [
+    "n=4..128: block words, lengths, core/final endpoints and RR witness passed.",
+    "n=4 i=1: printed 7, XLLXR -> 1432. n=5 i=4: printed 9, XRXLXLLX",
+    "12345 -> 21345 -> 52134 -> 25134 -> 51342 -> 15342 -> 53421 -> 34215 -> 43215",
+    "n\tstates\treversal\twitness\tdiameter",
+    "1\t1\t0\t-\t0",
+    "2\t2\t1\t-\t1",
+    "3\t6\t2\t-\t2",
+    "4\t24\t4\t6\t6",
+    "5\t120\t8\t10\t10",
+    "6\t720\t13\t15\t15",
+    "7\t5040\t19\t21\t21",
+    "8\t40320\t26\t28\t28",
+    "9\t362880\t34\t36\t36",
+    "n=10, bidirectional BFS: reversal = 43"
+  ]
+}
