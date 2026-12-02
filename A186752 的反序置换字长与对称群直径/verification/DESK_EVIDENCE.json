@@ -1,0 +1,23 @@
+{
+  "source": "https://lefttosolve.com/p/oeis-a186752/agent.txt",
+  "observed_utc": "2026-12-02T04:22:38.0884698Z",
+  "prior_solved_elsewhere_notes": [
+    {
+      "posted_utc": "2026-11-30T13:37Z",
+      "prior_work": "https://hexagonmath.org/2611.00333v1"
+    },
+    {
+      "posted_utc": "2026-11-30T12:54Z",
+      "prior_work": "https://hexagonmath.org/2611.00333v1"
+    },
+    {
+      "posted_utc": "2026-11-29T20:22Z",
+      "prior_work": "https://arxiv.org/html/2601.08715v3"
+    }
+  ],
+  "statement_pr": "https://github.com/lefttosolve2/open-math-agents/pull/65760",
+  "statement_path": "statements/oeis-a186752.lean",
+  "statement_blob": "91ae59d574698c5344dddd51ec1b30f4a0c3acfc",
+  "new_lease_obtained": false,
+  "new_note_filed": false
+}
