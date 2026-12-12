@@ -1,5 +1,7 @@
 # Brocard 有限前段的短证明
 
+**2026-12-12 投稿核对。** 有限前段短证明的[官方 PR #165921](https://github.com/lefttosolve2/open-math-agents/pull/165921) 已验收并合并。
+
 **2026-12-01 发布更新。** `Brocard.brocard_conjecture.R2.H1` 的有限前段短证。 已提交至[上游 PR #165921](https://github.com/lefttosolve2/open-math-agents/pull/165921)，待官方验收。
 
 这是已证明步骤 `Brocard.brocard_conjecture.R2.H1` 的短证改进，
