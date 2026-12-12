@@ -1,5 +1,7 @@
 # Erdős 888：无平方因子半素数的平方乘积判据
 
+**2026-12-12 投稿核对。** 精确 H2 的单文件稿已通过 Lean 验证，已发出[官方批次 PR #271452](https://github.com/lefttosolve2/open-math-agents/pull/271452)，待官方裁决。
+
 本稿是已有组合结论的直接 Lean 短证明，精确覆盖平台归约步骤 `Erdos888.erdos_888.variants.semiprimes.R1.H2`，另公开无序情形的充要条件和原题 `RequiredCondition` 接口。不是新的数学定理，也不认领 Erdős 888 或其半素数渐近下界的首次证明。
 
 设每个 (a,b,c,d) 都是两个**不同**素数的乘积。本稿证明

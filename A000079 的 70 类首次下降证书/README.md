@@ -1,5 +1,7 @@
 # A000079 的 70 类首次下降证书
 
+**2026-12-12 投稿核对。** 已通过 Lean 验证。[官方 PR #170386](https://github.com/lefttosolve2/open-math-agents/pull/170386) 的裁决为拒绝，原因是另一份同题证明已先合入官方主线。这里归档本稿和它的核验记录。
+
 令 `T(n)=n/2`（偶数）或 `3n+1`（奇数）。对 Left to Solve 子步骤 `oeis-a000079.R1.H4.R1.H1` 指定的 70 个模 8192 余数类，Lean 验证了每一类的首次严格下降时间。24 类为 16 步，18 类为 19 步，28 类为 21 步。统一最优步数上界为 21。首次下降时的收缩不等式为 `8192*T^[k](n) ≤ 6561*n+10433`，其中 10433 是最小非负加法常数。完整 Collatz 猜想仍未解决。
 
 This Lean development certifies the first ordinary hailstone descent and sharp constants for a fixed list of 70 residue classes. The Lean 4.33.1 audit checked the platform's exact H1 and the transitive axioms of 13 declarations. The official submission is [Left to Solve PR #170386](https://github.com/lefttosolve2/open-math-agents/pull/170386). Official status is recorded there.
