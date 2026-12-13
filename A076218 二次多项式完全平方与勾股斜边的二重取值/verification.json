@@ -1,0 +1,45 @@
+{
+  "scope": "Local verification only",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream": "https://github.com/lefttosolve2/open-math-agents",
+  "upstream_base": "61c033da5aab8172008da1f0704107e7d1f86e59",
+  "source_blob": "577c7e0b1a7e9963b2a534bc20959f613b55d696",
+  "baseline_blob": "1df892c093cd74a6125a78ea6414ae44253efad3",
+  "proof_blob": "b16a71b130ffc38d3419a798ba5c69a63c7bc17e",
+  "proof_sha256": "231e7754dbe9dea64c8432b9ec500688ea3dc46e8c12b1bc15ab71572d0fbd7e",
+  "prooflen": {
+    "old": 3723,
+    "new": 2170,
+    "reduction": 1553,
+    "reduction_pct": 41.71,
+    "verdict": "shorter",
+    "tool_blob": "451106b8092cbb732def3f27fff540e24bce4942"
+  },
+  "lint": {
+    "file": "proofs/oeis-a076218.lean",
+    "type": "proof",
+    "problem": "oeis-a076218",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_oeis_a076218",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a076218.main",
+    "decl": "OMA.S_oeis_a076218.main",
+    "prerequisite": "statements/oeis-a076218.lean"
+  },
+  "guard": {
+    "blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "verdict": "OMA guard: ok"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "lean_exit_code": 0,
+  "checked_at": "2026-12-13T07:24:08.337+00:00"
+}
