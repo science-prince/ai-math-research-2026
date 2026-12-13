@@ -1,0 +1,37 @@
+name: Mathar's six-term recurrence for A177200
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'A177200 初值为 9 的卷积数列与 Mathar 六项递推/**'
+      - '.github/workflows/a177200-mathar.yml'
+  pull_request:
+    paths:
+      - 'A177200 初值为 9 的卷积数列与 Mathar 六项递推/**'
+      - '.github/workflows/a177200-mathar.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-lean-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: 'A177200 初值为 9 的卷积数列与 Mathar 六项递推'
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Check exact target and axioms
+        working-directory: 'A177200 初值为 9 的卷积数列与 Mathar 六项递推'
+        run: bash scripts/verify.sh
