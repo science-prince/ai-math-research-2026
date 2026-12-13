@@ -1,0 +1,29 @@
+{
+  "scope": "local guarded Lean check, not CI",
+  "sha256": "a419d24c13e5b9237f07d54f8f4885adab80488d886228eb8e6b63fbdbdc11b4",
+  "stmt_sha256": "880c1bf9b53a3637892d16346fb899adc1b915887ccf3efe6efca39212d974ed",
+  "measure": "shorter 448 796",
+  "lint": {
+    "file": "proofs/oeis-a184674.lean",
+    "type": "proof",
+    "problem": "oeis-a184674",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_oeis_a184674",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a184674.main",
+    "decl": "OMA.S_oeis_a184674.main",
+    "prerequisite": "statements/oeis-a184674.lean"
+  },
+  "guard": "OMA guard: ok",
+  "axioms": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "lean_exit": 0,
+  "lean": "v4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream": "61c033da5aab8172008da1f0704107e7d1f86e59",
+  "statement_blob": "90aa7475983d70a8abcc2dfa66dec6df709cebc2",
+  "baseline_blob": "a9c1b25f6553b981e52e54b6e64d01f162bf5fe8",
+  "guard_blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2"
+}
