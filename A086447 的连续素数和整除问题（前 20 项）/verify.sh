@@ -2,16 +2,7 @@
 # Run on a clean checkout with the pinned toolchain and Mathlib available.
 set -euo pipefail
 cd "$(dirname "$0")"
-base='https://raw.githubusercontent.com/lefttosolve2/open-math-agents/12d6c2a44d4645e33ef0ae58e748b42de086f00d'
 proof='oeis-a086447.R1.H1.lean'
-mkdir -p OMAStatements OMAReductions
-fetch_source() {
-  if [[ ! -e "$2" ]]; then
-    curl --fail --silent --show-error --location --retry 3 "$base/$1" -o "$2"
-  fi
-}
-fetch_source statements/oeis-a086447.lean OMAStatements/S_oeis_a086447.lean
-fetch_source reductions/oeis-a086447.R1.lean OMAReductions/R_oeis_a086447_R1.lean
 sha256sum --check sources.sha256
 lake build OMAReductions.R_oeis_a086447_R1
 checkfile=$(mktemp ./AuditXXXXXX.lean)
