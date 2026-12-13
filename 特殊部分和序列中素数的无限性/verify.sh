@@ -23,10 +23,14 @@ if grep -Ew 'axiom|sorry|sorryAx|unsafe|admit|opaque|native_decide|implemented_b
 (cd "$work" && sha256sum -c -) < "$v/generated.sha256"
 node "$v/check.mjs" "$v/reduction.jsonl"
 if [[ ${1:-} == --recorded ]]; then exit 0; fi
-[[ $# == 0 ]]
+[[ $# -le 1 ]]
 mkdir -p "$work/OMAStatements"
 module=OMAStatements/S_oeis_a174989
-curl -fsSL --retry 2 --max-time 75 "$raw/statements/oeis-a174989.lean" -o "$work/$module.lean"
+if [[ $# == 1 ]]; then
+  cp -- "$1" "$work/$module.lean"
+else
+  curl -fsSL --max-time 75 "$raw/statements/oeis-a174989.lean" -o "$work/$module.lean"
+fi
 printf '%s  %s\n' ee0ddbc1bea88b7e7a1c1c0764bca5a12169a55029c12d402854ebdc834caa9e "$work/$module.lean" | sha256sum -c -
 export LEAN_PATH="$work:$LEAN_PATH"
 opts=(-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false)
