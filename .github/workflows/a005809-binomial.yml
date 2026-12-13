@@ -1,0 +1,36 @@
+name: 二项式系数的素性判定同余式 · Lean 归约
+on:
+  pull_request:
+    paths:
+      - '二项式系数的素性判定同余式/**'
+      - '.github/workflows/a005809-binomial.yml'
+  push:
+    branches: [main]
+    paths:
+      - '二项式系数的素性判定同余式/**'
+      - '.github/workflows/a005809-binomial.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reduction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: '二项式系数的素性判定同余式'
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Check both implications, the R3 guard and nine axiom reports
+        working-directory: '二项式系数的素性判定同余式'
+        run: lake env bash verify.sh
