@@ -1,0 +1,56 @@
+{
+  "sha256": "6bb8b99c80e6fce78c0f17c456d4151a08c7c2044d83c5aa1e8ab08eaa4c92e5",
+  "proof_blob": "b72703ee45471dabce8add323a2eae32b9e20a30",
+  "source_blob": "09e8d5e933b62e18ab8e634ed7eded257c2c4e82",
+  "source_sha256": "338a863782df4011716bbc5ecfe77f3d4356f62f2a11a20edd8f6b49b9916bba",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "measure": "shorter 461 584",
+  "lint": {
+    "file": "proofs/oeis-a182079.lean",
+    "type": "proof",
+    "problem": "oeis-a182079",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_oeis_a182079",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a182079.main",
+    "decl": "OMA.S_oeis_a182079.main",
+    "prerequisite": "statements/oeis-a182079.lean"
+  },
+  "guard": "OMA guard: ok",
+  "axioms": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "lean_exit": 0,
+  "warnings": 0,
+  "scope": "Local check with upstream guard, original module, explicit theorem type and axiom report",
+  "lean": "4.33.1",
+  "base_commit": "e163a8a8b002557fd045e360d29aba5a088f4b23",
+  "prior_proofs": [
+    {
+      "pr": 10450,
+      "blob": "de597d636fcc3bc652b597fac34865f4c24f24e8",
+      "length": 1954
+    },
+    {
+      "pr": 41482,
+      "blob": "eebff2db76e02a1316a127f9b8258048e929cad2",
+      "length": 1806
+    },
+    {
+      "pr": 46853,
+      "blob": "4791bb52fb33887315997bfc495d93d4bd6ac51b",
+      "length": 584
+    },
+    {
+      "pr": 50888,
+      "blob": "a6d90bfd5240ca47e63f6dd79125c11567160b0d",
+      "length": 1687
+    },
+    {
+      "pr": 21972,
+      "blob": "086b9cedea1cbe82fed680f1c6a3b9975dac6667",
+      "length": 3031
+    }
+  ]
+}
