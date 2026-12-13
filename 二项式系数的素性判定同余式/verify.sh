@@ -10,7 +10,7 @@ rev=75fdddd41954a6a56f0435bb98f3950a2d11dee1
 fetch_pinned() {
   local path=$1 dest=$2 sha=$3
   if [[ ! -s "$dest" ]]; then
-    curl -fsSL --retry 3 --max-time 90 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$rev/$path" -o "$dest.part"
+    curl -fsSL --max-time 90 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$rev/$path" -o "$dest.part"
     printf '%s  %s\n' "$sha" "$dest.part" | sha256sum -c -
     mv -- "$dest.part" "$dest"
   fi
@@ -19,10 +19,10 @@ fetch_pinned() {
 stmt=OMAStatements/S_oeis_a005809
 proof=oeis-a005809.R3.lean
 fetch_pinned statements/oeis-a005809.lean "$work/$stmt.lean" 77073c451415eafcb06c71bc77a81b6158e3c4522369082f64bcb164f7e3b218
-fetch_pinned tools/oma_guard.lean "$work/oma_guard.lean" 026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f
+printf '%s  %s\n' 026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f oma_guard.lean.inc | sha256sum -c -
 {
   head -n 1 "$proof"
-  tail -n +2 "$work/oma_guard.lean"
+  tail -n +2 oma_guard.lean.inc
   printf '\n'
   tail -n +2 "$proof"
   printf '\n'
