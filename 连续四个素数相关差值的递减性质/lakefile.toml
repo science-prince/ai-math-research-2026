@@ -1,0 +1,11 @@
+name = "a096380"
+defaultTargets = ["OMAStatements"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "OMAStatements"
+roots = ["OMAStatements.S_oeis_a096380"]

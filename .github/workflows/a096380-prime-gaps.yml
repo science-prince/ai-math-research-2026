@@ -1,0 +1,54 @@
+name: 连续四个素数相关差值的递减性质 · A096380 归约
+
+on:
+  pull_request:
+    paths:
+      - '连续四个素数相关差值的递减性质/**'
+      - '.github/workflows/a096380-prime-gaps.yml'
+  push:
+    branches: [main]
+    paths:
+      - '连续四个素数相关差值的递减性质/**'
+      - '.github/workflows/a096380-prime-gaps.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reduction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Read the upstream statement and guard at the audited revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: e71eb566d5be5bb73514159b6dee2faab71a330c
+          persist-credentials: false
+          path: '连续四个素数相关差值的递减性质/.verification/upstream'
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/oeis-a096380.lean
+            /tools/oma_guard.lean
+      - name: Verify source hashes and replay the local reduction audit
+        working-directory: '连续四个素数相关差值的递减性质'
+        run: bash verify.sh --prepare
+      - name: Build the original statement with pinned Mathlib
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: '连续四个素数相关差值的递减性质'
+          auto-config: 'false'
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Compile the conditional reduction and check its guard and axioms
+        working-directory: '连续四个素数相关差值的递减性质'
+        run: bash verify.sh --audit-only
