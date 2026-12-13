@@ -1,0 +1,53 @@
+{
+  "scope": "Local Lean kernel verification, not a remote CI verdict",
+  "checked_at": "2026-12-13T13:27:04.663+00:00",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream_base": "9f949b9c032cb345c23f0315c1b732e9bc038c34",
+  "statement_sha256": "9d8f6da22675f4d955ca126f537e574a871cdf54c01c84d79525611aba941f55",
+  "proof_sha256": "d36b31f5fda414b4f67480120f4019101301bf151fb9e9ba58380810f7805bab",
+  "previous_proof_sha256": "86913c0ff47b1d46ceae9c899753d1e28e054fe34e5ab152db84a361edc93c64",
+  "lint": {
+    "file": "proofs/mo-134432.lean",
+    "type": "proof",
+    "problem": "mo-134432",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_mo_134432",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_134432.main",
+    "decl": "OMA.S_mo_134432.main",
+    "prerequisite": "statements/mo-134432.lean"
+  },
+  "merged_lint": {
+    "ok": true,
+    "checked": [
+      "OMAStatements/S_mo_134432.lean"
+    ],
+    "errors": []
+  },
+  "prooflen": "shorter 22132 24852",
+  "exit_code": 0,
+  "official_guard_and_axiom_parser": "OK",
+  "messages": [
+    "OMA guard: ok",
+    "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "official_statement_guard": "#oma_guard proof OMA.solution @OMA.S_mo_134432.main",
+  "proof_blob": "33a428a5b2054817f19195752a8663289240d7a4",
+  "base_blobs": {
+    "proofs/mo-134432.lean": "1bfb0b8df3439e2f0333b7b89364f57dd0ff0f12",
+    "statements/mo-134432.lean": "9f72715d54a4af989d683a3bb6ab4177c93524d8",
+    "tools/oma.sh": "989b8df974a79e117b141310fbd0b533accd1568",
+    "tools/prooflen.py": "451106b8092cbb732def3f27fff540e24bce4942",
+    "tools/oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "tools/lint.py": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5",
+    "tools/check.sh": "864d75360e4a66aa0722620cab84810742953221"
+  },
+  "reduction_percent": "10.94",
+  "saved": 2720,
+  "audit_sha256": "1b7950f2fedc399f98098b6aa11047364d4f78cb92cc376f643345b220f340c1",
+  "audit_line": 737
+}
