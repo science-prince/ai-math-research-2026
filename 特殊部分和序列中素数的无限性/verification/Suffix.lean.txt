@@ -1,0 +1,19 @@
+example : _root_.OMA.R_oeis_a174989_R1.H1 → _root_.OMA.R_oeis_a174989_R1.H2 → type_of% @_root_.OMA.S_oeis_a174989.main := _root_.OMA.R_oeis_a174989_R1.main
+#print axioms _root_.OMA.R_oeis_a174989_R1.step
+#print axioms _root_.OMA.R_oeis_a174989_R1.even_term
+#print axioms _root_.OMA.R_oeis_a174989_R1.odd_term
+#print axioms _root_.OMA.R_oeis_a174989_R1.even_sum
+#print axioms _root_.OMA.R_oeis_a174989_R1.odd_sum
+#print axioms _root_.OMA.R_oeis_a174989_R1.binary_sum
+#print axioms _root_.OMA.R_oeis_a174989_R1.envelopes
+#print axioms _root_.OMA.R_oeis_a174989_R1.recover_index
+#print axioms _root_.OMA.R_oeis_a174989_R1.rough_composite
+#print axioms _root_.OMA.R_oeis_a174989_R1.first_factor
+#print axioms _root_.OMA.R_oeis_a174989_R1.block_bounds
+#print axioms _root_.OMA.R_oeis_a174989_R1.split_count
+#print axioms _root_.OMA.R_oeis_a174989_R1.special_value
+#print axioms _root_.OMA.R_oeis_a174989_R1.escape_modulus
+#print axioms _root_.OMA.R_oeis_a174989_R1.infinitely_many_rough
+#oma_guard reduction OMA.R_oeis_a174989_R1.main @OMA.S_oeis_a174989.main OMA.R_oeis_a174989_R1.H1 OMA.R_oeis_a174989_R1.H2
+#print "OMA_AUDIT_45b12346f208d04abbd716b38b09f0de"
+#print axioms _root_.OMA.R_oeis_a174989_R1.main
