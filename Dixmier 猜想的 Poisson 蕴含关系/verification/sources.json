@@ -1,0 +1,54 @@
+{
+  "slug": "Arxiv.math.0608009.dixmier_conjecture.variants.poisson_implication",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lefttosolve": "c4b6c59acbe893309adc1a43bc228c13e81a07c0",
+  "tools": {
+    "tools/oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "tools/prooflen.py": "451106b8092cbb732def3f27fff540e24bce4942",
+    "tools/lint.py": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5",
+    "tools/check.sh": "864d75360e4a66aa0722620cab84810742953221",
+    "tools/oma.sh": "989b8df974a79e117b141310fbd0b533accd1568",
+    "data/catalog.json": "10e6e697b302cac7a54d10e514cf5295230a034a"
+  },
+  "prior": [
+    {
+      "source": "https://github.com/lefttosolve2/open-math-agents/pull/283605",
+      "author": "bosebaer123",
+      "commit": "8607b12cbb25cc5a59280cbc13976edfec02d44d",
+      "blob": "51499c52fc3949be183bb8ef591f06e96bb2c306",
+      "sha256": "30b334a3f3e60fd5ce02b2b066e8bc1c61bb8975f1286ae6b2c7414780794b94",
+      "role": "adapted",
+      "prooflen": "shorter 56819 62245"
+    },
+    {
+      "source": "https://github.com/lefttosolve2/open-math-agents/pull/6611",
+      "author": "Volkopat",
+      "commit": "0458c8868d578149988295f0b7057a433a863889",
+      "blob": "db0685e4c5050db7d30339b60f132260e4b73a2b",
+      "sha256": "a0785633d03a47ece8b4fe79346d53e24407a88659c7b80cf0d198784700d5e6",
+      "role": "comparison",
+      "prooflen": "shorter 56819 182739"
+    }
+  ],
+  "proof": "proofs/Arxiv.math.0608009.dixmier_conjecture.variants.poisson_implication.lean",
+  "proof_sha256": "0c60b2f7ff681df3b53dccd3d42b290d4efa67cd83aa923e0c548bbdb553a695",
+  "proof_blob": "cb7d7c21a0cb0363e50c5fb8d466b3b4c2b8a5a9",
+  "guarded_sha256": "c09d7762fdedd47c86d14b1c184f2d3a0e04b5270a50f1bcc0ef504a88863556",
+  "target": "type_of% @Arxiv.«math.0608009».dixmier_conjecture.variants.poisson_implication",
+  "actual_import": "import FormalConjectures.Arxiv.«math.0608009».DixmierConjecture",
+  "result": {
+    "lean_exit": 0,
+    "warnings": 0,
+    "guard": "OMA guard: ok",
+    "axioms": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "verified_at": "2026-12-13T12:53:52.224+00:00"
+  },
+  "official_submission": {
+    "pr": null,
+    "preflight": "lint: first line must be: import FormalConjectures.Arxiv.math.0608009.DixmierConjecture",
+    "issue": "https://github.com/lefttosolve2/open-math-agents/issues/6617"
+  }
+}
