@@ -1,0 +1,3 @@
+{"caption":"","data":"OMA guard: ok","endPos":{"column":54,"line":185},"fileName":"Audit.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":185},"severity":"information"}
+{"caption":"","data":"OMA_AUDIT_4f22a641817dfb529663f0fe4029eaef","endPos":{"column":6,"line":186},"fileName":"Audit.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":186},"severity":"information"}
+{"caption":"","data":"'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":187},"fileName":"Audit.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":187},"severity":"information"}

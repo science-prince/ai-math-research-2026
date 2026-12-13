@@ -1,0 +1,14 @@
+{
+  "file": "proofs/oeis-a180291.lean",
+  "type": "proof",
+  "problem": "oeis-a180291",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "imports": "OMAStatements.S_oeis_a180291",
+  "errors": [],
+  "target": "type_of% @OMA.S_oeis_a180291.main",
+  "decl": "OMA.S_oeis_a180291.main",
+  "prerequisite": "statements/oeis-a180291.lean"
+}
