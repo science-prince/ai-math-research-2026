@@ -1,0 +1,52 @@
+{
+  "scope": "Conditional R3 only. Both hypotheses open.",
+  "revision": "v1",
+  "checked": "2026-12-13T14:08:26.311+00:00",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "upstream_base": "75fdddd41954a6a56f0435bb98f3950a2d11dee1",
+  "statement_sha256": "77073c451415eafcb06c71bc77a81b6158e3c4522369082f64bcb164f7e3b218",
+  "proof_sha256": "3a986e2bef4cf361f2f3e38a11cfbcf1850a9abc4d5667112a638d1c75f0da01",
+  "lint": {
+    "file": "reductions/oeis-a005809.R3.lean",
+    "type": "reduction",
+    "problem": "oeis-a005809.R3",
+    "hypotheses": [
+      "∀ p : ℕ, p.Prime → 128 ≤ p →\n    (∑ i ∈ Ico 1 p, let w := (i : ZMod (p^4))⁻¹ * ((p-i : ℕ) : ZMod (p^4))⁻¹; w - 3*(p : ZMod (p^4))^2*w^2) ≠ 0",
+      "∀ n : ℕ, 1 < n → n.primeFactors.Nontrivial → ¬3 ∣ n →\n    (∀ p ∈ n.primeFactors, ((Ico 1 (Nat.log p (3*n)+1)).filter (fun i =>\n       p ^ i ≤ n % p ^ i + (2*n) % p ^ i)).card = 0) →\n    (∀ p ∈ n.primeFactors, 2 < p →\n      let m := n / p^n.factorization p\n      11 < m ∧ p < 2^m ∧ (3*m).choose m ≡ 3 [MOD p^3]) →\n    ∃ p ∈ n.primeFactors,\n      ¬ (3*(n/p)).choose (n/p) * (if p=2 then 1+2^(3*n.factorization p-1) else 1)\n          ≡ 3 [MOD (p^n.factorization p)^3]"
+    ],
+    "module": "OMAReductions.R_oeis_a005809_R3",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_oeis_a005809_R3.main",
+    "imports": "OMAStatements.S_oeis_a005809",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a005809.main",
+    "decl": "OMA.S_oeis_a005809.main",
+    "prerequisite": "statements/oeis-a005809.lean"
+  },
+  "merged_lint": {
+    "ok": true,
+    "checked": [
+      "OMAStatements/S_oeis_a005809.lean"
+    ],
+    "errors": []
+  },
+  "exit_code": 0,
+  "official_guard_and_axiom_parser": "OK",
+  "guard": "OMA guard: ok",
+  "warnings": 0,
+  "messages": [
+    "'OMA.R_oeis_a005809_R3.mod_nine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a005809_R3.multiples_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a005809_R3.paired_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a005809_R3.cofactor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a005809_R3.no_carries' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a005809_R3.below_128' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a005809_R3.primePower_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a005809_R3.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a005809_R3.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
