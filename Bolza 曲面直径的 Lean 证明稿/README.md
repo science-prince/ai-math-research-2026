@@ -4,6 +4,6 @@
 
 ## 审核状态
 
-官方主线已有证明。当前稿 24311 字符，在审同题 PR #264714 的稿件为 7416 字符。此次留档。
+同题已有更短的在审稿 [#264683](https://github.com/lefttosolve2/open-math-agents/pull/264683)（11486 字符），个人仓留档。
 
 [原样源码](proofs/mo-138244.lean) · [版本记录](verification/provenance.json)

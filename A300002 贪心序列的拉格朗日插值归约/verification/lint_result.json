@@ -1,0 +1,19 @@
+{
+  "file": "reductions/oeis-a300002.R2.lean",
+  "type": "reduction",
+  "problem": "oeis-a300002.R2",
+  "hypotheses": [
+    "∀ a : ℕ → ℕ, OMA.S_oeis_a300002.IsLexEarliest a →\n    ∀ y : ℕ, 1 ≤ y → y ≤ 9 → ∃ n : ℕ, n ≤ 12 ∧ a n = y",
+    "∀ a : ℕ → ℕ, OMA.S_oeis_a300002.IsLexEarliest a →\n    Function.Injective a →\n    (∀ n : ℕ, a n ≤ 2 ^ n) →\n    ∀ y N₀ : ℕ, 10 ≤ y →\n      (∀ m : ℕ, 1 ≤ m → m < y → ∃ n : ℕ, a n = m) →\n      (∀ n : ℕ, a n ≠ y) →\n      (∀ n : ℕ, N₀ ≤ n → y < a n) →\n      ∃ n : ℕ, N₀ ≤ n ∧\n        ∀ S : Finset ℕ, S ⊆ Finset.range n → 2 ≤ S.card →\n          (Lagrange.interpolate S (fun i => (i : ℚ)) (fun i => (a i : ℚ))).eval (n : ℚ) ≠ (y : ℚ)"
+  ],
+  "module": "OMAReductions.R_oeis_a300002_R2",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_oeis_a300002_R2.main",
+  "imports": "OMAStatements.S_oeis_a300002",
+  "errors": [],
+  "target": "type_of% @OMA.S_oeis_a300002.main",
+  "decl": "OMA.S_oeis_a300002.main",
+  "prerequisite": "statements/oeis-a300002.lean"
+}
