@@ -1,0 +1,59 @@
+{
+  "scope": "Local guarded Lean 4.33.1 verification",
+  "revision": "v1",
+  "checked": "2026-12-13T13:45:44.748+00:00",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "upstream_base": "73da64feddc9262694bf850954aca02783bb1772",
+  "statement_sha256": "b7a326853a239ff0a23bf317a56c8796ff422d2d06d231b571a8ef3fb51c21f5",
+  "proof_sha256": "d26881acae029b453ceca071d3689f75fe3266d5d748fc78bdba3c688914a390",
+  "proof_blob": "ed586f083c0fcc8e803f477e78675dac496c14f3",
+  "lint": {
+    "file": "proofs/mo-132585.lean",
+    "type": "proof",
+    "problem": "mo-132585",
+    "ok": true,
+    "kind": "open",
+    "polarity": "disproof",
+    "theorem": "OMA.disproof",
+    "imports": "OMAStatements.S_mo_132585",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_132585.main",
+    "decl": "OMA.S_mo_132585.main",
+    "prerequisite": "statements/mo-132585.lean"
+  },
+  "merged_lint": {
+    "ok": true,
+    "checked": [
+      "OMAStatements/S_mo_132585.lean"
+    ],
+    "errors": []
+  },
+  "prooflen": {
+    "main": {
+      "oid": "e2cd5e814ce357533e47ceb2d186061ef0a01278",
+      "old": 118736,
+      "new": 102722,
+      "saved": 16014,
+      "percent": 13.49
+    },
+    "239279": {
+      "oid": "9ca055185d7fd3a869a12802b9a78798f4809c96",
+      "old": 181203,
+      "new": 102722,
+      "saved": 78481,
+      "percent": 43.31
+    }
+  },
+  "exit_code": 0,
+  "warnings": 0,
+  "official_guard_and_axiom_parser": "OK",
+  "messages": [
+    "'Mo132585Disproof.stationary_slice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mo132585Disproof.slice_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Mo132585Disproof.parabolic_taylor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "OMA guard: ok",
+    "'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
