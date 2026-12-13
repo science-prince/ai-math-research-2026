@@ -1,0 +1,36 @@
+name: 特殊部分和序列中素数的无限性 · 条件归约与固定界筛法
+on:
+  pull_request:
+    paths:
+      - '特殊部分和序列中素数的无限性/**'
+      - '.github/workflows/a174989.yml'
+  push:
+    branches: [main]
+    paths:
+      - '特殊部分和序列中素数的无限性/**'
+      - '.github/workflows/a174989.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reduction-and-fixed-sieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: '特殊部分和序列中素数的无限性'
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Verify the conditional target, unconditional lemmas and axiom reports
+        working-directory: '特殊部分和序列中素数的无限性'
+        run: lake env bash verify.sh
