@@ -1,0 +1,123 @@
+{
+  "cases": 524,
+  "terms": 2810,
+  "max_error_case": {
+    "n": 3,
+    "B": 1,
+    "terms": 3,
+    "major": 1.49913703,
+    "model": 1.08565785,
+    "max_square_error": 0.80065383,
+    "aggregate_error": 0.41347918
+  },
+  "samples": [
+    {
+      "n": 1024,
+      "B": 2,
+      "terms": 7,
+      "major": 4.13220504,
+      "model": 4.14310452,
+      "max_square_error": 1.00060693,
+      "aggregate_error": 0.01089948
+    },
+    {
+      "n": 4095,
+      "B": 2,
+      "terms": 7,
+      "major": 6.85919547,
+      "model": 6.87692122,
+      "max_square_error": 0.99222168,
+      "aggregate_error": 0.01772576
+    },
+    {
+      "n": 6561,
+      "B": 3,
+      "terms": 15,
+      "major": 8.44780658,
+      "model": 8.46758104,
+      "max_square_error": 1.00008793,
+      "aggregate_error": 0.01977447
+    },
+    {
+      "n": 16384,
+      "B": 3,
+      "terms": 17,
+      "major": 6.53923437,
+      "model": 6.56445979,
+      "max_square_error": 1.15700459,
+      "aggregate_error": 0.02522542
+    },
+    {
+      "n": 21679,
+      "B": 3,
+      "terms": 17,
+      "major": 7.41707791,
+      "model": 7.34774352,
+      "max_square_error": 1.00938888,
+      "aggregate_error": 0.06933439
+    },
+    {
+      "n": 65535,
+      "B": 3,
+      "terms": 15,
+      "major": 20.75097593,
+      "model": 20.83670688,
+      "max_square_error": 1.04183857,
+      "aggregate_error": 0.08573095
+    },
+    {
+      "n": 65536,
+      "B": 4,
+      "terms": 23,
+      "major": 11.4539553,
+      "model": 11.44601837,
+      "max_square_error": 1.00003402,
+      "aggregate_error": 0.00793693
+    },
+    {
+      "n": 65537,
+      "B": 4,
+      "terms": 23,
+      "major": 31.72438628,
+      "model": 31.60393362,
+      "max_square_error": 0.99808175,
+      "aggregate_error": 0.12045266
+    },
+    {
+      "n": 99999,
+      "B": 4,
+      "terms": 23,
+      "major": 26.23968694,
+      "model": 26.18201544,
+      "max_square_error": 0.87535955,
+      "aggregate_error": 0.0576715
+    },
+    {
+      "n": 262145,
+      "B": 4,
+      "terms": 23,
+      "major": 55.94863992,
+      "model": 55.84646967,
+      "max_square_error": 1.25824948,
+      "aggregate_error": 0.10217025
+    },
+    {
+      "n": 390625,
+      "B": 5,
+      "terms": 37,
+      "major": 25.38198897,
+      "model": 25.39462609,
+      "max_square_error": 1.00000565,
+      "aggregate_error": 0.01263712
+    },
+    {
+      "n": 500000,
+      "B": 5,
+      "terms": 39,
+      "major": 74.57026154,
+      "model": 74.53503309,
+      "max_square_error": 1.20957596,
+      "aggregate_error": 0.03522845
+    }
+  ]
+}
