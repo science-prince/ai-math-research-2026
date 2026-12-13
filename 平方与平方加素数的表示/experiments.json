@@ -1,0 +1,142 @@
+{
+  "limit": 1000000,
+  "exceptions": [
+    10,
+    34,
+    58,
+    85,
+    91,
+    130,
+    214,
+    226,
+    370,
+    526,
+    706,
+    730,
+    771,
+    1255,
+    1351,
+    1414,
+    1906,
+    2986,
+    3676,
+    9634,
+    21679
+  ],
+  "grid_cases": 2057,
+  "max_grid_error": 1.421e-14,
+  "arc_samples": [
+    {
+      "n": 0,
+      "representations": 0,
+      "major_frequencies": 0,
+      "major": 0.0,
+      "minor": 0.0
+    },
+    {
+      "n": 2,
+      "representations": 1,
+      "major_frequencies": 3,
+      "major": 0.9236068,
+      "minor": 0.0763932
+    },
+    {
+      "n": 10,
+      "representations": 0,
+      "major_frequencies": 3,
+      "major": 1.21512714,
+      "minor": -1.21512714
+    },
+    {
+      "n": 255,
+      "representations": 4,
+      "major_frequencies": 3,
+      "major": 2.52200515,
+      "minor": 1.47799485
+    },
+    {
+      "n": 256,
+      "representations": 1,
+      "major_frequencies": 7,
+      "major": 2.54449542,
+      "minor": -1.54449542
+    },
+    {
+      "n": 257,
+      "representations": 6,
+      "major_frequencies": 7,
+      "major": 2.85417201,
+      "minor": 3.14582799
+    },
+    {
+      "n": 2048,
+      "representations": 13,
+      "major_frequencies": 7,
+      "major": 5.34830366,
+      "minor": 7.65169634
+    },
+    {
+      "n": 9634,
+      "representations": 0,
+      "major_frequencies": 17,
+      "major": 5.32451018,
+      "minor": -5.32451018
+    },
+    {
+      "n": 21679,
+      "representations": 0,
+      "major_frequencies": 17,
+      "major": 7.41707791,
+      "minor": -7.41707791
+    },
+    {
+      "n": 65535,
+      "representations": 20,
+      "major_frequencies": 15,
+      "major": 20.75097593,
+      "minor": -0.75097593
+    },
+    {
+      "n": 65536,
+      "representations": 0,
+      "major_frequencies": 23,
+      "major": 11.4539553,
+      "minor": -11.4539553
+    },
+    {
+      "n": 65537,
+      "representations": 60,
+      "major_frequencies": 23,
+      "major": 31.72438628,
+      "minor": 28.27561372
+    },
+    {
+      "n": 99999,
+      "representations": 12,
+      "major_frequencies": 23,
+      "major": 26.23968694,
+      "minor": -14.23968694
+    },
+    {
+      "n": 262144,
+      "representations": 0,
+      "major_frequencies": 23,
+      "major": 20.17247529,
+      "minor": -20.17247529
+    },
+    {
+      "n": 262145,
+      "representations": 50,
+      "major_frequencies": 23,
+      "major": 55.94863992,
+      "minor": -5.94863992
+    }
+  ],
+  "scaling_checks": 1050621,
+  "prefix_checks": 955533,
+  "largest_error_fraction": 0.748938829,
+  "at": [
+    1020,
+    1021
+  ]
+}
