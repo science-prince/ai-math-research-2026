@@ -1,0 +1,14 @@
+{
+  "pr": "https://github.com/lefttosolve2/open-math-agents/pull/285714",
+  "head": "b7239461fd7bb1bb93ff6d8f415accd5ff728f86",
+  "proof_blob": "b5ae292e86c0326ae39cba897fa7246de55e57cf",
+  "file": "reductions/oeis-a005809.R3.lean",
+  "run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/49120193726/job/151099513207",
+  "completed_at": "2026-12-13T14:17:53Z",
+  "conclusion": "success",
+  "artifact_id": 16679145495,
+  "archive_digest": "sha256:9666550d367341ab07e2f7155e1c59cd501f0b785425f4db488f8634e974f49e",
+  "type": "reduction",
+  "verdict": "accepted",
+  "scope": "Conditional reduction only. H1 and H2 remain open."
+}
