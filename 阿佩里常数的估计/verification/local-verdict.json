@@ -1,0 +1,39 @@
+{
+  "scope": "Local guarded Lean 4.33.1 verification",
+  "revision": "v4",
+  "checked": "2026-12-13T13:50:29.609+00:00",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream_base": "bb1fdc74075a78a9928903b15f9802b2c085048d",
+  "statement_sha256": "3fc13cad38266c53f1ad41309e5047fde1741183eae8a7e0986bf899f477b56f",
+  "proof_sha256": "4bbe2d66138e358e38d6511b65847f33c9f065dc0c4900db11ea68aeebc53a83",
+  "lint": {
+    "file": "proofs/mse-511378.lean",
+    "type": "proof",
+    "problem": "mse-511378",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_mse_511378",
+    "errors": [],
+    "target": "type_of% @OMA.S_mse_511378.main",
+    "decl": "OMA.S_mse_511378.main",
+    "prerequisite": "statements/mse-511378.lean"
+  },
+  "merged_lint": {
+    "ok": true,
+    "checked": [
+      "OMAStatements/S_mse_511378.lean"
+    ],
+    "errors": []
+  },
+  "prooflen": 1501,
+  "exit_code": 0,
+  "official_guard_and_axiom_parser": "OK",
+  "messages": [
+    "'OMA.apery' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "OMA guard: ok",
+    "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
