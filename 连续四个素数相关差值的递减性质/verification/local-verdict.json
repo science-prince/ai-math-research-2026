@@ -1,0 +1,153 @@
+{
+  "status": "verified reduction only",
+  "root_solved_in_lean": false,
+  "remaining_input": "OMA.R_oeis_a096380_R1.H1",
+  "discharged": "OMA.R_oeis_a096380_R1.H2",
+  "lean": "4.33.1",
+  "upstream": "e71eb566d5be5bb73514159b6dee2faab71a330c",
+  "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "statement_sha256": "50812ef837ecf44462e16a0bac9c23d45d5738b838907b0db09e19eca8d59cbc",
+  "source_sha256": "7889a16ab5207c3a83f1582b3d53cbaccf0daa33c32aba1f5912bc6aaa8a416f",
+  "exit_code": 0,
+  "guard": "#oma_guard reduction OMA.R_oeis_a096380_R1.main @OMA.S_oeis_a096380.main OMA.R_oeis_a096380_R1.H1 OMA.R_oeis_a096380_R1.H2",
+  "parser": "OK",
+  "axioms": {
+    "OMA.R_oeis_a096380_R1.drop_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.gap_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.runs_of_dyadic_tuples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.of_superincreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.blocking": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.composite_tail": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.one_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.choose_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.window_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.arbitrarily_large_drops": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.of_four_hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.large_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.record_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.beats_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.record_insufficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.drop_at_27": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.lift_residues": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.weighted_hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.weighted_drops": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.four_hits_of_progression_clusters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.R_oeis_a096380_R1.main": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "warnings": [],
+  "finished_at": "2026-12-13T14:50:37.408+00:00",
+  "lint": {
+    "file": "reductions/oeis-a096380.R1.lean",
+    "type": "reduction",
+    "problem": "oeis-a096380.R1",
+    "hypotheses": [
+      "∃ k : ℕ, 4 ≤ k ∧ ∀ Q b : ℕ, 0 < Q →\n    (∀ p : ℕ, p.Prime → ∃ t : ℕ, ∀ i : ℕ, 1 ≤ i → i ≤ k → ¬ p ∣ Q * t + b + 2 ^ i) →\n    ∀ N : ℕ, ∃ t > N, ∃ i j l r : ℕ, 1 ≤ i ∧ i < j ∧ j < l ∧ l < r ∧ r ≤ k ∧\n      (Q * t + b + 2 ^ i).Prime ∧ (Q * t + b + 2 ^ j).Prime ∧\n      (Q * t + b + 2 ^ l).Prime ∧ (Q * t + b + 2 ^ r).Prime",
+      "∀ W L : ℕ, ∃ Q b : ℕ, 0 < Q ∧ (∀ s ≤ W, (b + s).Coprime Q) ∧\n    ∀ u : ℕ, W < u → u ≤ W + L → ∃ q : ℕ, q.Prime ∧ q ∣ Q ∧ q ∣ b + u"
+    ],
+    "module": "OMAReductions.R_oeis_a096380_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_oeis_a096380_R1.main",
+    "imports": "OMAStatements.S_oeis_a096380",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a096380.main",
+    "decl": "OMA.S_oeis_a096380.main",
+    "prerequisite": "statements/oeis-a096380.lean"
+  },
+  "merged_lint": {
+    "ok": true,
+    "checked": [
+      "OMAStatements/S_oeis_a096380.lean"
+    ],
+    "errors": []
+  }
+}
