@@ -1,0 +1,40 @@
+{
+  "scope": "Local Lean kernel and upstream statement guard. No remote verdict inferred.",
+  "problem": "oeis-a180291",
+  "kind": "shorter proof",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lefttosolve_baseline": "61c033da5aab8172008da1f0704107e7d1f86e59",
+  "target": "type_of% @OMA.S_oeis_a180291.main",
+  "import": "OMAStatements.S_oeis_a180291",
+  "root": "OMA.solution",
+  "prerequisite": "statements/oeis-a180291.lean",
+  "lint_ok": true,
+  "merged_lint_ok": true,
+  "guard": "OMA guard: ok",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean_exit": 0,
+  "completed_utc": "2026-12-13T07:22:49.924+00:00",
+  "length": {
+    "metric": "tools/prooflen.py",
+    "before": 2704,
+    "after": 1288,
+    "saved": 1416,
+    "percentage": 52.37,
+    "shorter": true
+  },
+  "sha256": {
+    "proofs/oeis-a180291.lean": "7144ae546f983d5870c99fac8f6b3a90ede323d62d7be1b609af3f52149fa5ab",
+    "statements/oeis-a180291.lean": "a8566baf6b93f9394471c16180d443f4d4dc44bf6a51f91ecb43fe98ba31be87",
+    "original_proof": "f058ec7b5ff345d11d8ccf1774c5397dc05fb7cbcaa66a23b5803f5264b6e65a",
+    "tools/oma_guard.lean": "026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f",
+    "tools/lint.py": "645bbcc96e42ac63cff41ed7d66c285e5e08a56fed3b77a5731b5b5557f6f044",
+    "tools/prooflen.py": "2b5a264e2d8732d1d51abac5ac1aa288c6fe5ab362f49298e2eb039bc05daeda",
+    "audit.log": "004b01953a8e60b1e01ed0be26bc9dd3ef5415064201419af57f3db163e4abea"
+  }
+}
