@@ -1,0 +1,33 @@
+{
+  "pr": 285571,
+  "head": "1002ce142751cea6b98974b6d937268ea689833e",
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-13T13:54:52Z",
+    "display_title": "check-proof #285571",
+    "head_branch": "proof/oeis-a083514-r1-h1-r2-20261213",
+    "head_sha": "1002ce142751cea6b98974b6d937268ea689833e",
+    "html_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/49118131195",
+    "id": 49118131195,
+    "name": "check-proof #285571",
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-13T13:58:09Z"
+  },
+  "artifact": {
+    "digest": "sha256:840a4e5a2c6feb02eb92a5caefd6d7e1c952c4683f5d42b670e2a3854c342ecf",
+    "expired": false,
+    "id": 16677249129,
+    "name": "verdict",
+    "size_in_bytes": 752,
+    "workflow_run": {
+      "head_branch": "proof/oeis-a083514-r1-h1-r2-20261213",
+      "head_repository_id": 1476419842,
+      "head_sha": "1002ce142751cea6b98974b6d937268ea689833e",
+      "id": 49118131195,
+      "repository_id": 1471973920
+    }
+  },
+  "verdict": "accepted",
+  "verified": true
+}
