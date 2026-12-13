@@ -4,7 +4,7 @@
 
 ## 审核状态
 
-批次已准备，官方投稿尚待确认。
+已提交至[官方 PR #282394](https://github.com/lefttosolve2/open-math-agents/pull/282394)，等待逐文件裁决。
 
 已通过 Lean 验证，涵盖原导入、根目标和公理审计。 [验收记录](verification/exact-verdict.json)
 

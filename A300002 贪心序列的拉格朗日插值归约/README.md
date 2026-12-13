@@ -6,6 +6,6 @@ Gemini 原稿使用 R1。同题另一份在审 R1 按稀疏与稠密插值支集
 
 ## 验证与投稿
 
-已通过 Lean 验证（归约定理，记录来自 Gemini）；已复核官方 lint 和前置。 批次已准备，官方投稿尚待确认。
+已通过 Lean 验证（归约定理，记录来自 Gemini）；已复核官方 lint 和前置。 已提交至[官方 PR #282394](https://github.com/lefttosolve2/open-math-agents/pull/282394)，等待逐文件裁决。
 
 [Left to Solve 题目](https://lefttosolve.com/p/oeis-a300002) · [Lean 源码](reductions/oeis-a300002.R2.lean) · [Lint 记录](verification/lint_result.json)

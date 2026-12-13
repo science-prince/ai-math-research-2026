@@ -4,7 +4,7 @@
 
 ## 验证与投稿
 
-已通过 Lean 验证（沿用 Gemini 的编译与公理记录）。 批次已准备，官方投稿尚待确认。
+已通过 Lean 验证（沿用 Gemini 的编译与公理记录）。 已提交至[官方 PR #282394](https://github.com/lefttosolve2/open-math-agents/pull/282394)，等待逐文件裁决。
 
 [Left to Solve 题目](https://lefttosolve.com/p/OeisA181078.a_4) · [Lean 源码](proofs/OeisA181078.a_4.lean) · [Lint 记录](verification/lint_result.json)
 
