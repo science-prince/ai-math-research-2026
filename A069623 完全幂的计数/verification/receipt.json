@@ -1,0 +1,42 @@
+{
+  "problem": "oeis-a069623",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "83937707bd736be235e4bd4d3f81da1f5e2218aee0d871e457362f42f10e7bad",
+  "statement_sha256": "5cbfc8e34d51776fa57cba429fe1f17bfc86da42be978ee361e0c4c3ae387bb3",
+  "guard_sha256": "026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f",
+  "guard": "OMA guard: ok",
+  "goal": "type_of% @OMA.S_oeis_a069623.main",
+  "theorem": "OMA.solution",
+  "imports": "OMAStatements.S_oeis_a069623",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "exit_code": 0,
+  "lint": true,
+  "result": "local verification passed",
+  "verified_utc": "2026-12-13T07:29:10.031+00:00",
+  "upstream_revision": "12d6c2a44d4645e33ef0ae58e748b42de086f00d",
+  "proof_file": "proofs/oeis-a069623.lean",
+  "guard_file": "tools/oma_guard.lean",
+  "comparison": {
+    "prooflen_sha256": "2b5a264e2d8732d1d51abac5ac1aa288c6fe5ab362f49298e2eb039bc05daeda",
+    "main": {
+      "pr": 223158,
+      "blob": "59a013784215aa1dc6c49a2f9047dab8c3fc6144",
+      "count": 3455
+    },
+    "alternate": {
+      "pr": 17097,
+      "blob": "7f2b332e33e291c2a7e92d58da51638c2fcc2cad",
+      "count": 2804
+    },
+    "submission": 1757
+  },
+  "guard_command": "#oma_guard proof OMA.solution @OMA.S_oeis_a069623.main",
+  "extra_type_check": "example : type_of% @_root_.OMA.S_oeis_a069623.main := _root_.OMA.solution",
+  "local_lean": "lean --json Check_exact3.lean"
+}
