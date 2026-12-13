@@ -1,0 +1,39 @@
+name: A086447 least lengths of consecutive prime sums
+
+on:
+  pull_request:
+    paths:
+      - 'A086447 的连续素数和整除问题（前 20 项）/**'
+      - '.github/workflows/a086447-least-prime-sums.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'A086447 的连续素数和整除问题（前 20 项）/**'
+      - '.github/workflows/a086447-least-prime-sums.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: 'A086447 的连续素数和整除问题（前 20 项）'
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Check the exact H1 theorem, minimality and axioms
+        working-directory: 'A086447 的连续素数和整除问题（前 20 项）'
+        run: bash verify.sh
