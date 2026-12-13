@@ -1,0 +1,8 @@
+example : type_of% @_root_.OMA.S_oeis_a180319.main := _root_.OMA.solution
+open _root_.OMA.S_oeis_a180319 in
+example : (∀ n : ℕ, 1 < n → (a n : ℤ) = 4 * (4 - 9 * n + 4 * n ^ 2)) ∧
+    (∀ n : ℕ, 4 < n →
+      (a n : ℤ) = 3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)) ∧
+    (PowerSeries.mk (fun n => if n = 0 then (0 : ℚ) else (a n : ℚ)) * (1 - PowerSeries.X) ^ 3 =
+      4 * PowerSeries.X ^ 2 * (2 + 7 * PowerSeries.X - PowerSeries.X ^ 2)) := _root_.OMA.solution
+#print axioms _root_.OMA.solution
