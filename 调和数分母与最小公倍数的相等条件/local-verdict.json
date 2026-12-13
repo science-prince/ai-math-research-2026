@@ -1,0 +1,61 @@
+{
+  "scope": "Conditional reduction only, H1 and H2 unproved",
+  "revision": "v4",
+  "checked": "2026-12-13T13:03:56.205+00:00",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream_base": "9c5460f73f4824f319c6817a4020b40e1a52a3e4",
+  "statement_sha256": "59c7ff3d0d8c1072694b7a103fe6302686d5b475c18b204bd651e261ba7c7688",
+  "proof_sha256": "f2ccd0e0fc1163c7bd6bc3c1199c98dd37f7052760e0f8f2718f2d7d2b26dd5a",
+  "lint": {
+    "file": "reductions/oeis-a098464.R1.lean",
+    "type": "reduction",
+    "problem": "oeis-a098464.R1",
+    "hypotheses": [
+      "∀ M : ℕ, ∃ X ≥ M, ∃ S : Finset (ℕ × ℕ), X / (Nat.log 2 X)^2 < S.card ∧\n    ∀ z ∈ S, let a := z.1; let p := z.2;\n      X ≤ p ∧ p < 2*X ∧ p.Prime ∧ 2 ≤ a ∧ a ≤ p ∧ p ≤ 2*a ∧\n      (p : ℤ) ∣ (harmonic (a-1)).num ∧\n      ∀ q : ℕ, q.Prime → q ≤ a*p → p < q ^ Nat.log q (a*p) →\n        ¬ (q : ℤ) ∣ (harmonic (a*p / q ^ Nat.log q (a*p))).num",
+      "∃ M : ℕ, ∀ X ≥ M, ∀ S : Finset (ℕ × ℕ),\n    (∀ z ∈ S, let a := z.1; let p := z.2;\n      X ≤ p ∧ p < 2*X ∧ p.Prime ∧ 2 ≤ a ∧ a ≤ p ∧ p ≤ 2*a ∧\n      (p : ℤ) ∣ (harmonic (a-1)).num ∧\n      ∃ q b r e c : ℕ, q.Prime ∧ q < p ∧ a ≤ b ∧ b < q ∧ b*q < a*p ∧\n        (q : ℤ) ∣ (harmonic b).num ∧ r.Prime ∧ r ≠ q ∧ 1 ≤ e ∧ 2 ≤ c ∧ c < r ∧ c < q ∧\n        a*p < c*r^e ∧ c*r^e < (b+1)*q ∧ (b+1)*q < (c+1)*r^e ∧\n        (r : ℤ) ∣ (harmonic c).num) → S.card ≤ X / (Nat.log 2 X)^2"
+    ],
+    "module": "OMAReductions.R_oeis_a098464_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_oeis_a098464_R1.main",
+    "imports": "OMAStatements.S_oeis_a098464",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a098464.main",
+    "decl": "OMA.S_oeis_a098464.main",
+    "prerequisite": "statements/oeis-a098464.lean"
+  },
+  "merged_lint": {
+    "ok": true,
+    "checked": [
+      "OMAStatements/S_oeis_a098464.lean"
+    ],
+    "errors": []
+  },
+  "exit_code": 0,
+  "official_guard_and_axiom_parser": "OK",
+  "messages": [
+    "'OMA.R_oeis_a098464_R1.numDvd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.digit_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.mem_iff_digits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.next_clear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.exit_clear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.start_has_exit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.exit_prime_unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.infinite_iff_starts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.narrow_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.endpoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.previous_bad' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.strict_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.exit_unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.count_starts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.square_clear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.same_block' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.new_block' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.start_or_chain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a098464_R1.chain_bound_of_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "OMA guard: ok",
+    "'OMA.R_oeis_a098464_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
