@@ -1,0 +1,41 @@
+{
+  "sha256": "e51e84c4cce552514ff7d5bdf661dac149e547d5ee928a41c0f1a14882e82674",
+  "original_import": "import FormalConjectures.Arxiv.math.0608009.DixmierConjecture",
+  "original_body_sha256": "03ab68a3b4ec04affcb38aebefebc86436e0b0fd0b443efec13282db6d1c49ee",
+  "proof": "proofs/Arxiv.math.0608009.dixmier_conjecture.variants.poisson_implication.lean",
+  "lint": {
+    "file": "proofs/Arxiv.math.0608009.dixmier_conjecture.variants.poisson_implication.lean",
+    "type": "proof",
+    "problem": "Arxiv.math.0608009.dixmier_conjecture.variants.poisson_implication",
+    "ok": true,
+    "kind": "known",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "FormalConjectures.Arxiv.math.0608009.DixmierConjecture",
+    "errors": [],
+    "target": "type_of% @Arxiv.«math.0608009».dixmier_conjecture.variants.poisson_implication",
+    "decl": "Arxiv.«math.0608009».dixmier_conjecture.variants.poisson_implication"
+  },
+  "first_error": {
+    "caption": "",
+    "data": "unexpected identifier after decimal point; consider parenthesizing the number",
+    "endPos": null,
+    "fileName": "ExactCatalogImportFull.lean",
+    "isSilent": false,
+    "keepFullRange": true,
+    "kind": "[anonymous]",
+    "pos": {
+      "column": 36,
+      "line": 1
+    },
+    "severity": "error"
+  },
+  "run": {
+    "submitted_at": "2026-12-13T12:55:07.248+00:00",
+    "acquired_at": "2026-12-13T12:56:09.073+00:00",
+    "state": "finished",
+    "exit_code": 1,
+    "finished_at": "2026-12-13T12:56:09.343+00:00"
+  },
+  "reproduce": "Replace only line 1 in the proof with original_import. All remaining bytes match the compiled source."
+}
