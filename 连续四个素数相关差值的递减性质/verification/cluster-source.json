@@ -1,0 +1,26 @@
+{
+  "repo": "google-deepmind/formal-papers",
+  "commit": "6fbdced1be1cb1154052f19f5ca64052e32dc819",
+  "earliest_file_commit": "73c76b4ba5589d4214cc55baeacc7d3984d29c86",
+  "both_toolchains": "leanprover/lean4:v4.36.0",
+  "checked_at": "2026-12-13T22:39:00.493725+08:00",
+  "sources": {
+    "PaperLib/NumberTheory/CongruentPrimes/ProgressionClusters.lean": {
+      "sha": "820d49a9703c2858dc52e8e12bff7ec0d106085e",
+      "bytes": 72376
+    },
+    "PaperLib/NumberTheory/BoundedPrimeGaps/Basic.lean": {
+      "sha": "0aac064e0cd9f2a48b3a3395361cb4a98df48037",
+      "bytes": 19897
+    },
+    "lean-toolchain": {
+      "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+      "bytes": 25
+    }
+  },
+  "declaration": "Nat.maynard_tao_admissible_prime_clusters_modEq",
+  "unfolded_definition": "Finset.IsPrimeAdmissible",
+  "unfolded_signature_matches": true,
+  "external_library_compiled_here": false,
+  "cluster_file_sha256": "677aa4c9691fb81396aedeb4626d427e52f57855ed672550e1183330c55ceefa"
+}
