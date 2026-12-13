@@ -34,6 +34,19 @@ $$
 
 独立复核时，检出 [上游固定版本](https://github.com/lefttosolve2/open-math-agents/tree/bb1fdc74075a78a9928903b15f9802b2c085048d)，将本目录的 `proofs/mo-132087.lean` 替换到相同路径。使用摘要所列的 formal-conjectures 和 Mathlib 版本，在独立环境按 [官方检查脚本](https://github.com/lefttosolve2/open-math-agents/blob/bb1fdc74075a78a9928903b15f9802b2c085048d/tools/check.sh) 运行 `tools/check.sh proofs/mo-132087.lean verdict.json`。比较长度时把替换前后的文件依次传给 `tools/prooflen.py`。
 
+## 独立验证
+
+在本题目录使用 Lean 4.33.1 及清单锁定的 Mathlib 运行以下命令。已有匹配缓存时可跳过第一行。
+
+~~~bash
+lake exe cache get
+lake env bash verify.sh
+~~~
+
+脚本校验文件摘要，将[上游题面原件](verification/upstream/mo-132087.lean.txt)在临时目录中编译为唯一导入模块，随后重建与本机已验证版本逐字相同的检查文件。原件含上游待证声明的占位，检查只引用它的类型。脚本还从原件抽取完整命题，用独立的 Lean 示例验证两部分结论，并核对官方 guard 和公理输出。只运行 `bash verify.sh --prepare` 即可在离线状态检查文件与重建结果，无需启动 Lean。
+
+可分别查看[上游短证 PR #285863](https://github.com/lefttosolve2/open-math-agents/pull/285863) 和[本题独立 CI](https://github.com/science-prince/ai-math-research-2026/pull/144/checks)。两处的检查与合并状态独立。
+
 ## 署名和许可
 
 [Clement 在 MathOverflow 提问](https://mathoverflow.net/questions/132087)。[CydeWeys](https://github.com/lefttosolve2/open-math-agents/pull/170289) 提交原始陈述和首证。[julianibarz](https://lefttosolve.com/r/24708#proofs/mo-132087.lean) 的伸缩法是本稿的直接基础。WZMStudio（science-prince）使用 Codex 完成这次缩短。此前的[正弦振荡稿](https://github.com/science-prince/ai-math-research-2026/pull/72) 保留在原路径。Lean 代码按 [Apache 2.0](LICENSE) 发布，保留[上游声明](NOTICE)。
