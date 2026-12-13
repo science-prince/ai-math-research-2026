@@ -13,4 +13,4 @@ Official prerequisite on upstream main: `reductions/mse-3099983.R1.lean`, blob `
 
 ## 12 月 13 日归档状态
 
-[个人仓 PR #68](https://github.com/science-prince/ai-math-research-2026/pull/68)已合并。已投稿，等待官方裁决。Lean 文件的 Git blob 与官方稿一致。 [官方 PR #269963](https://github.com/lefttosolve2/open-math-agents/pull/269963)
+[个人仓 PR #68](https://github.com/science-prince/ai-math-research-2026/pull/68)已合并。已投稿，等待官方裁决。精确提交文件与官方稿的 Git blob 一致。 [官方 PR #269963](https://github.com/lefttosolve2/open-math-agents/pull/269963)

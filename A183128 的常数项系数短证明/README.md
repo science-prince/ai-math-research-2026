@@ -6,4 +6,4 @@ Counted code: 185 → 158 characters (14.59%). Full upstream checker and exact s
 
 ## 12 月 13 日归档状态
 
-[个人仓 PR #78](https://github.com/science-prince/ai-math-research-2026/pull/78)已合并。已投稿，等待官方裁决。版本与验证详情见两个 PR。 [官方 PR #272331](https://github.com/lefttosolve2/open-math-agents/pull/272331)
+[个人仓 PR #78](https://github.com/science-prince/ai-math-research-2026/pull/78)已合并。已投稿，等待官方裁决。精确提交文件与官方稿的 Git blob 一致。 [官方 PR #272331](https://github.com/lefttosolve2/open-math-agents/pull/272331)

@@ -6,4 +6,4 @@ The exact Lean file passed the upstream local checker, exact-statement guard and
 
 ## 12 月 13 日归档状态
 
-[个人仓 PR #71](https://github.com/science-prince/ai-math-research-2026/pull/71)已合并。已投稿，等待官方裁决。版本与验证详情见两个 PR。 [官方 PR #270287](https://github.com/lefttosolve2/open-math-agents/pull/270287)
+[个人仓 PR #71](https://github.com/science-prince/ai-math-research-2026/pull/71)已合并。已投稿，等待官方裁决。精确提交文件与官方稿的 Git blob 一致。 [官方 PR #270287](https://github.com/lefttosolve2/open-math-agents/pull/270287)

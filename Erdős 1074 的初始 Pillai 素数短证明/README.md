@@ -22,4 +22,4 @@ SHA-256 of the checked proof: `afcdefaf7e510ed090f4c396bee297ee3f9967bc6e5a918f4
 
 ## 12 月 13 日归档状态
 
-[个人仓 PR #61](https://github.com/science-prince/ai-math-research-2026/pull/61)已合并。官方已验收并合并。Lean 文件的 Git blob 与官方稿一致。 [官方 PR #268901](https://github.com/lefttosolve2/open-math-agents/pull/268901)
+[个人仓 PR #61](https://github.com/science-prince/ai-math-research-2026/pull/61)已合并。官方已验收并合并。精确提交文件与官方稿的 Git blob 一致。 [官方 PR #268901](https://github.com/lefttosolve2/open-math-agents/pull/268901)

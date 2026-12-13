@@ -12,4 +12,4 @@ Exact frozen file passed the upstream official Lean 4 checker and exact-statemen
 
 ## 12 月 13 日归档状态
 
-[个人仓 PR #63](https://github.com/science-prince/ai-math-research-2026/pull/63)已合并。已投稿，等待官方裁决。Lean 文件的 Git blob 与官方稿一致。 [官方 PR #269880](https://github.com/lefttosolve2/open-math-agents/pull/269880)
+[个人仓 PR #63](https://github.com/science-prince/ai-math-research-2026/pull/63)已合并。已投稿，等待官方裁决。精确提交文件与官方稿的 Git blob 一致。 [官方 PR #269880](https://github.com/lefttosolve2/open-math-agents/pull/269880)

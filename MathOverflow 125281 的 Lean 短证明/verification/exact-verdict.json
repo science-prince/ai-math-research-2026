@@ -1,0 +1,11 @@
+{
+  "verdict": "accepted",
+  "scope": "exact upstream import and root target, with transitive axiom audit",
+  "lean": "4.33.1",
+  "proof_sha256": "cd0386ae25cced5c646a2addea0b4678370d9f92195d4671807c3b1865bbe22e",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

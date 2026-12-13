@@ -13,4 +13,4 @@ Official prerequisite on upstream main: `statements/oeis-a004062.lean`, blob `0d
 
 ## 12 月 13 日归档状态
 
-[个人仓 PR #69](https://github.com/science-prince/ai-math-research-2026/pull/69)已合并。已投稿，等待官方裁决。Lean 文件的 Git blob 与官方稿一致。 [官方 PR #269969](https://github.com/lefttosolve2/open-math-agents/pull/269969)
+[个人仓 PR #69](https://github.com/science-prince/ai-math-research-2026/pull/69)已合并。已投稿，等待官方裁决。精确提交文件与官方稿的 Git blob 一致。 [官方 PR #269969](https://github.com/lefttosolve2/open-math-agents/pull/269969)

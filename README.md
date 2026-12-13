@@ -115,9 +115,9 @@ Enjoy the charm of AI4Math
 | [A337065 的 Lean 题面](A337065%20%E7%9A%84%20Lean%20%E9%A2%98%E9%9D%A2/README.md) | Gemini 命题形式化 | 归档题面及有限项核对说明 | 校验源码哈希；Lean 结果见 Gemini 交付记录。[官方 PR #273094](https://github.com/lefttosolve2/open-math-agents/pull/273094) |
 | [A358684 第七项的模素数证书](A358684%20%E7%AC%AC%E4%B8%83%E9%A1%B9%E7%9A%84%E6%A8%A1%E7%B4%A0%E6%95%B0%E8%AF%81%E4%B9%A6/README.md) | 合并并归档对应 Lean 研究 | 精确命题与源码见题目说明 | 原验证说明见项目，官方裁决见 PR。[官方记录](https://github.com/lefttosolve2/open-math-agents/pull/272635) |
 | [A368630 的第一项短证明](A368630%20%E7%9A%84%E7%AC%AC%E4%B8%80%E9%A1%B9%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 9255 → 5383 字符 | 校验源码哈希；Lean 结果见 Gemini 交付记录 |
-| [A368630 的第二项短证明](A368630%20%E7%9A%84%E7%AC%AC%E4%BA%8C%E9%A1%B9%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 5006 → 3811 字符 | 校验源码哈希；Lean 结果见 Gemini 交付记录 |
-| [A396843 的第三项短证明](A396843%20%E7%9A%84%E7%AC%AC%E4%B8%89%E9%A1%B9%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 3944 → 2969 字符 | 校验源码哈希；Lean 结果见 Gemini 交付记录 |
-| [A396843 的第二项短证明](A396843%20%E7%9A%84%E7%AC%AC%E4%BA%8C%E9%A1%B9%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 3737 → 2409 字符 | 校验源码哈希；Lean 结果见 Gemini 交付记录 |
+| [A368630 的第二项短证明](A368630%20%E7%9A%84%E7%AC%AC%E4%BA%8C%E9%A1%B9%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 5006 → 3811 字符 | 已通过 Lean 验证 |
+| [A396843 的第三项短证明](A396843%20%E7%9A%84%E7%AC%AC%E4%B8%89%E9%A1%B9%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 3944 → 2969 字符 | 已通过 Lean 验证 |
+| [A396843 的第二项短证明](A396843%20%E7%9A%84%E7%AC%AC%E4%BA%8C%E9%A1%B9%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 3737 → 2409 字符 | 已通过 Lean 验证 |
 | [A₅ 循环子群计数短证明](A%E2%82%85%20%E5%BE%AA%E7%8E%AF%E5%AD%90%E7%BE%A4%E8%AE%A1%E6%95%B0%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | 合并并归档对应 Lean 研究 | 549 → 511 字符 | 原验证说明见项目，官方裁决见 PR。[官方记录](https://github.com/lefttosolve2/open-math-agents/pull/270881) |
 | [Bolza 曲面直径的 Lean 证明稿](Bolza%20%E6%9B%B2%E9%9D%A2%E7%9B%B4%E5%BE%84%E7%9A%84%20Lean%20%E8%AF%81%E6%98%8E%E7%A8%BF/README.md) | Gemini 精确目标证明稿 | 37034 → 24311 字符 | 校验源码哈希；Lean 结果见 Gemini 交付记录 |
 | [coP 等于 P 的短证明](coP%20%E7%AD%89%E4%BA%8E%20P%20%E7%9A%84%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | 合并并归档对应 Lean 研究 | 297 → 264 字符 | 原验证说明见项目，官方裁决见 PR。[官方记录](https://github.com/lefttosolve2/open-math-agents/pull/270287) |
@@ -132,9 +132,9 @@ Enjoy the charm of AI4Math
 | [Erdős 723 十一阶以内素数幂分类短证明](Erd%C5%91s%20723%20%E5%8D%81%E4%B8%80%E9%98%B6%E4%BB%A5%E5%86%85%E7%B4%A0%E6%95%B0%E5%B9%82%E5%88%86%E7%B1%BB%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | 合并并归档对应 Lean 研究 | 精确命题与源码见题目说明 | 原验证说明见项目，官方裁决见 PR。[官方记录](https://github.com/lefttosolve2/open-math-agents/pull/272692) |
 | [H¹ 收敛速率的光滑反例短证明](H%C2%B9%20%E6%94%B6%E6%95%9B%E9%80%9F%E7%8E%87%E7%9A%84%E5%85%89%E6%BB%91%E5%8F%8D%E4%BE%8B%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | 合并并归档对应 Lean 研究 | 12,128 → 10,074 字符 | 原验证说明见项目，官方裁决见 PR。[官方记录](https://github.com/lefttosolve2/open-math-agents/pull/270515) |
 | [Math Stack Exchange 548549 的 H1 短证明](Math%20Stack%20Exchange%20548549%20%E7%9A%84%20H1%20%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 2838 → 1235 字符 | 校验源码哈希；Lean 结果见 Gemini 交付记录。[官方 PR #273094](https://github.com/lefttosolve2/open-math-agents/pull/273094) |
-| [MathOverflow 125281 的 Lean 短证明](MathOverflow%20125281%20%E7%9A%84%20Lean%20%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 22525 → 14282 字符 | 校验源码哈希；Lean 结果见 Gemini 交付记录 |
+| [MathOverflow 125281 的 Lean 短证明](MathOverflow%20125281%20%E7%9A%84%20Lean%20%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 22525 → 14282 字符 | 已通过 Lean 验证 |
 | [MathOverflow 131481 的 Cholesky 界](MathOverflow%20131481%20%E7%9A%84%20Cholesky%20%E7%95%8C/README.md) | 合并并归档对应 Lean 研究 | 精确命题与源码见题目说明 | 原验证说明见项目，官方裁决见 PR。[官方记录](https://github.com/lefttosolve2/open-math-agents/pull/269948) |
-| [MathOverflow 148627 的 Lean 短证明](MathOverflow%20148627%20%E7%9A%84%20Lean%20%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 25435 → 15036 字符 | 校验源码哈希；Lean 结果见 Gemini 交付记录 |
+| [MathOverflow 148627 的 Lean 短证明](MathOverflow%20148627%20%E7%9A%84%20Lean%20%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 25435 → 15036 字符 | 已通过 Lean 验证 |
 | [P 包含于 BPP 的短证明](P%20%E5%8C%85%E5%90%AB%E4%BA%8E%20BPP%20%E7%9A%84%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | 合并并归档对应 Lean 研究 | 6,394 → 6,044 字符 | 原验证说明见项目，官方裁决见 PR。[官方记录](https://github.com/lefttosolve2/open-math-agents/pull/270743) |
 | [二进二阶矩下界短证明](%E4%BA%8C%E8%BF%9B%E4%BA%8C%E9%98%B6%E7%9F%A9%E4%B8%8B%E7%95%8C%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | 合并并归档对应 Lean 研究 | 精确命题与源码见题目说明 | 原验证说明见项目，官方裁决见 PR。[官方记录](https://github.com/lefttosolve2/open-math-agents/pull/271986) |
 | [拉马努金 τ(2) 的 389 字符短证明](%E6%8B%89%E9%A9%AC%E5%8A%AA%E9%87%91%20%CF%84%282%29%20%E7%9A%84%20389%20%E5%AD%97%E7%AC%A6%E7%9F%AD%E8%AF%81%E6%98%8E/README.md) | Gemini 精确目标证明稿 | 449 → 389 字符 | 校验源码哈希；Lean 结果见 Gemini 交付记录。[官方 PR #272340](https://github.com/lefttosolve2/open-math-agents/pull/272340) |
