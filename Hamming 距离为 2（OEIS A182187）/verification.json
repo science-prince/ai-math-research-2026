@@ -1,0 +1,42 @@
+{
+  "sha256": "310e986c1327891ba9dd5fc259d3da606ab8c43f8a9fb3b959fc5badf73304b6",
+  "stmt_sha256": "d2661222b35bf4255336fdcea9cad48d3f07273256c349e66cb2f3345957677a",
+  "guard": "OMA guard: ok",
+  "axioms": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "lean_exit": 0,
+  "lint": {
+    "file": "proofs/oeis-a182187.lean",
+    "type": "proof",
+    "problem": "oeis-a182187",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_oeis_a182187",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a182187.main",
+    "decl": "OMA.S_oeis_a182187.main",
+    "prerequisite": "statements/oeis-a182187.lean"
+  },
+  "lean": "v4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream": "42e8ec279a94d662478405811e3d9e6aed3cda5f",
+  "statement_blob": "9af16b739f88c4c49076ccb53c011fddaf3bc889",
+  "proof_blob": "26f71f46a814cd5e4a8ede56acf2d6eacddd508f",
+  "prooflen": 1662,
+  "baseline": {
+    "blob": "fde26840e55b1be643cda34b9c4f9af59ab30721",
+    "prooflen": 3103
+  },
+  "pr245484": {
+    "blob": "f2289b509644cfd600d6cd8ccfb60f9c260067e4",
+    "prooflen": 2827
+  },
+  "upstream_check": {
+    "id": 150999032617,
+    "run_id": 49088377620,
+    "head_sha": "2f5a41e8c4f08ab608da9d0012e1c855bd4e2b4c",
+    "conclusion": "success"
+  },
+  "upstream_pr": 282780
+}
