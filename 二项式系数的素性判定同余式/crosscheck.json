@@ -1,0 +1,49 @@
+{
+  "limit": 10000,
+  "positive_indices_passing_mod_9": [
+    1,
+    3,
+    9,
+    27,
+    81,
+    243,
+    729,
+    2187,
+    6561
+  ],
+  "multiples_of_three_checked": 3333,
+  "primes_5_to_limit": 1227,
+  "vanishing_sums": [],
+  "examples": [
+    [
+      5,
+      430
+    ],
+    [
+      7,
+      1064
+    ],
+    [
+      11,
+      6908
+    ],
+    [
+      13,
+      8801
+    ]
+  ],
+  "large_primes": [
+    {
+      "p": 16843,
+      "D_mod_p4": 378415294834080,
+      "D_over_p2_mod_p": 3323,
+      "B_minus_3_over_p4_mod_p": 13064
+    },
+    {
+      "p": 2124679,
+      "D_mod_p4": 6294343797157702489013923,
+      "D_over_p2_mod_p": 1624374,
+      "B_minus_3_over_p4_mod_p": 1871292
+    }
+  ]
+}
