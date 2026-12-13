@@ -1,0 +1,307 @@
+{
+ "B": 4294967296,
+ "terms": 266950356,
+ "runs": 1476,
+ "direct_checks": 2641,
+ "bands": {
+  "4": {
+   "unsieved": 2,
+   "wide_clear": 1,
+   "squares": 1,
+   "old_loss": 0,
+   "secondary_loss": 0,
+   "last_loss": 0,
+   "any_loss": 0,
+   "threshold": 1,
+   "direct": 1,
+   "recoverable": 0,
+   "failures": 0,
+   "unique_destinations": 1
+  },
+  "8": {
+   "unsieved": 3,
+   "wide_clear": 1,
+   "squares": 0,
+   "old_loss": 0,
+   "secondary_loss": 0,
+   "last_loss": 0,
+   "any_loss": 0,
+   "threshold": 0,
+   "direct": 1,
+   "recoverable": 0,
+   "failures": 0,
+   "unique_destinations": 1
+  },
+  "16": {
+   "unsieved": 6,
+   "wide_clear": 3,
+   "squares": 3,
+   "old_loss": 0,
+   "secondary_loss": 0,
+   "last_loss": 0,
+   "any_loss": 0,
+   "threshold": 1,
+   "direct": 3,
+   "recoverable": 0,
+   "failures": 0,
+   "unique_destinations": 3
+  },
+  "32": {
+   "unsieved": 11,
+   "wide_clear": 2,
+   "squares": 2,
+   "old_loss": 1,
+   "secondary_loss": 0,
+   "last_loss": 0,
+   "any_loss": 0,
+   "threshold": 1,
+   "direct": 2,
+   "recoverable": 0,
+   "failures": 0,
+   "unique_destinations": 2
+  },
+  "64": {
+   "unsieved": 17,
+   "wide_clear": 6,
+   "squares": 2,
+   "old_loss": 0,
+   "secondary_loss": 0,
+   "last_loss": 0,
+   "any_loss": 0,
+   "threshold": 1,
+   "direct": 6,
+   "recoverable": 0,
+   "failures": 0,
+   "unique_destinations": 6
+  },
+  "128": {
+   "unsieved": 28,
+   "wide_clear": 6,
+   "squares": 5,
+   "old_loss": 1,
+   "secondary_loss": 0,
+   "last_loss": 0,
+   "any_loss": 0,
+   "threshold": 2,
+   "direct": 5,
+   "recoverable": 1,
+   "failures": 0,
+   "unique_destinations": 5
+  },
+  "256": {
+   "unsieved": 57,
+   "wide_clear": 14,
+   "squares": 12,
+   "old_loss": 1,
+   "secondary_loss": 0,
+   "last_loss": 0,
+   "any_loss": 0,
+   "threshold": 4,
+   "direct": 14,
+   "recoverable": 0,
+   "failures": 0,
+   "unique_destinations": 14
+  },
+  "512": {
+   "unsieved": 110,
+   "wide_clear": 13,
+   "squares": 8,
+   "old_loss": 3,
+   "secondary_loss": 0,
+   "last_loss": 0,
+   "any_loss": 0,
+   "threshold": 6,
+   "direct": 13,
+   "recoverable": 0,
+   "failures": 0,
+   "unique_destinations": 13
+  },
+  "1024": {
+   "unsieved": 215,
+   "wide_clear": 29,
+   "squares": 19,
+   "old_loss": 7,
+   "secondary_loss": 1,
+   "last_loss": 1,
+   "any_loss": 1,
+   "threshold": 10,
+   "direct": 29,
+   "recoverable": 0,
+   "failures": 0,
+   "unique_destinations": 29
+  },
+  "2048": {
+   "unsieved": 392,
+   "wide_clear": 13,
+   "squares": 7,
+   "old_loss": 7,
+   "secondary_loss": 0,
+   "last_loss": 0,
+   "any_loss": 0,
+   "threshold": 16,
+   "direct": 13,
+   "recoverable": 0,
+   "failures": 0,
+   "unique_destinations": 13
+  },
+  "4096": {
+   "unsieved": 674,
+   "wide_clear": 88,
+   "squares": 58,
+   "old_loss": 17,
+   "secondary_loss": 0,
+   "last_loss": 0,
+   "any_loss": 0,
+   "threshold": 28,
+   "direct": 85,
+   "recoverable": 3,
+   "failures": 0,
+   "unique_destinations": 85
+  },
+  "8192": {
+   "unsieved": 1296,
+   "wide_clear": 158,
+   "squares": 106,
+   "old_loss": 32,
+   "secondary_loss": 2,
+   "last_loss": 2,
+   "any_loss": 2,
+   "threshold": 48,
+   "direct": 151,
+   "recoverable": 7,
+   "failures": 0,
+   "unique_destinations": 152
+  },
+  "16384": {
+   "unsieved": 2370,
+   "wide_clear": 187,
+   "squares": 116,
+   "old_loss": 60,
+   "secondary_loss": 4,
+   "last_loss": 4,
+   "any_loss": 4,
+   "threshold": 83,
+   "direct": 184,
+   "recoverable": 3,
+   "failures": 0,
+   "unique_destinations": 184
+  },
+  "32768": {
+   "unsieved": 4564,
+   "wide_clear": 246,
+   "squares": 160,
+   "old_loss": 89,
+   "secondary_loss": 2,
+   "last_loss": 2,
+   "any_loss": 2,
+   "threshold": 145,
+   "direct": 243,
+   "recoverable": 3,
+   "failures": 0,
+   "unique_destinations": 243
+  }
+ },
+ "failed": [],
+ "recovered": [
+  [
+   161,
+   199,
+   32041
+  ],
+  [
+   3999,
+   4201,
+   16801801
+  ],
+  [
+   3527,
+   6133,
+   21631801
+  ],
+  [
+   3892,
+   7019,
+   27321529
+  ],
+  [
+   5274,
+   9623,
+   50758480
+  ],
+  [
+   5471,
+   10313,
+   56428487
+  ],
+  [
+   9023,
+   9059,
+   81739681
+  ],
+  [
+   8382,
+   9859,
+   82646281
+  ],
+  [
+   8668,
+   15569,
+   134954689
+  ],
+  [
+   10373,
+   16111,
+   167125629
+  ],
+  [
+   12965,
+   14009,
+   181629529
+  ],
+  [
+   18528,
+   30319,
+   561766602
+  ],
+  [
+   19921,
+   30553,
+   608658241
+  ],
+  [
+   20101,
+   30763,
+   618393805
+  ],
+  [
+   36602,
+   38639,
+   1414286449
+  ],
+  [
+   36349,
+   39419,
+   1432849609
+  ],
+  [
+   28298,
+   50993,
+   1443027668
+  ],
+  [
+   49547,
+   70439,
+   3490091929
+  ],
+  [
+   61425,
+   67273,
+   4132304089
+  ],
+  [
+   63832,
+   65537,
+   4183373041
+  ]
+ ]
+}
