@@ -1,0 +1,27 @@
+{
+  "checked": "2026-12-13T14:47:06.644+00:00",
+  "lean": "4.33.1",
+  "file": "Band.lean",
+  "sha256": "7469a13af5d6f543caf69e059d0bb837b1cf8f20f3f50de48887f55a66fed7bb",
+  "module": "OMAStatements.S_oeis_a098464",
+  "statement_sha256": "59c7ff3d0d8c1072694b7a103fe6302686d5b475c18b204bd651e261ba7c7688",
+  "exit_code": 0,
+  "warnings": 0,
+  "axioms": [
+    "'HarmonicBands.cleared_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.residue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.cleared_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.gap_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.strip_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.strip_loss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.rich_bands' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.raw_supply' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.square_loss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.near_supply' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.width_is_prime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.small_digit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HarmonicBands.partial_supply' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "scope": "Auxiliary results only. The two estimates for the full sieve and the original conjecture remain open."
+}
