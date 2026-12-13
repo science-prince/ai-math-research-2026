@@ -1,0 +1,40 @@
+{
+  "scope": "Local guarded Lean 4.33.1 verification",
+  "revision": "v1",
+  "checked": "2026-12-13T13:47:58.970+00:00",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream_base": "73da64feddc9262694bf850954aca02783bb1772",
+  "statement_sha256": "4d6a289018a31498126c7fe444536ccb32230d5352353c4e3215888e68a21a70",
+  "proof_sha256": "4d2302eea54b14b52098a6b903635c66903dc88c84f077bbbd3372722ff94470",
+  "lint": {
+    "file": "proofs/mo-130830.lean",
+    "type": "proof",
+    "problem": "mo-130830",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_mo_130830",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_130830.main",
+    "decl": "OMA.S_mo_130830.main",
+    "prerequisite": "statements/mo-130830.lean"
+  },
+  "merged_lint": {
+    "ok": true,
+    "checked": [
+      "OMAStatements/S_mo_130830.lean"
+    ],
+    "errors": []
+  },
+  "prooflen": 1291,
+  "exit_code": 0,
+  "official_guard_and_axiom_parser": "OK",
+  "messages": [
+    "'OMA.S_mo_130830.moment_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.S_mo_130830.square_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "OMA guard: ok",
+    "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

@@ -1,0 +1,35 @@
+name: E8 系列 Clebsch–Gordan 数值性质 · Lean
+on:
+  pull_request:
+    paths:
+      - 'E8 系列 Clebsch–Gordan 数值性质/**'
+      - '.github/workflows/e8-clebsch-gordan.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'E8 系列 Clebsch–Gordan 数值性质/**'
+      - '.github/workflows/e8-clebsch-gordan.yml'
+permissions:
+  contents: read
+jobs:
+  exact-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: 'E8 系列 Clebsch–Gordan 数值性质'
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'true'
+      - name: Compile the original target and check the guard and all three axiom reports
+        working-directory: 'E8 系列 Clebsch–Gordan 数值性质'
+        run: lake env bash verify.sh
