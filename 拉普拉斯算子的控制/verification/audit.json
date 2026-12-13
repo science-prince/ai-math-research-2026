@@ -1,0 +1,53 @@
+{
+  "id": "mo-132087",
+  "upstream": "bb1fdc74075a78a9928903b15f9802b2c085048d",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "statement_blob": "1dec0546198ad864a9ebc7fa31062f5442d6e6fa",
+  "statement_sha256": "f4e28a84fb8d45657e9ac920ec311e76bf93bb184070dd2bad53629354e5a0a1",
+  "proof_blob": "082eb11c31c5aa4f8fe2dca1639def436af17b95",
+  "proof_sha256": "ac96ee2994284713dbd8f490173dec53981ddb7a8b02260acf2dcc6a6a22b9ab",
+  "baseline_blob": "46bc2ee9a49889c8642832612f444edf9493f7e8",
+  "tools": {
+    "tools/lint.py": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5",
+    "tools/prooflen.py": "451106b8092cbb732def3f27fff540e24bce4942",
+    "tools/oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "tools/oma.sh": "989b8df974a79e117b141310fbd0b533accd1568",
+    "tools/check.sh": "864d75360e4a66aa0722620cab84810742953221"
+  },
+  "lengths": {
+    "baseline": 7276,
+    "replacement": 4335,
+    "pr270515": 10074
+  },
+  "lint": {
+    "file": "proofs/mo-132087.lean",
+    "type": "proof",
+    "problem": "mo-132087",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_mo_132087",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_132087.main",
+    "decl": "OMA.S_mo_132087.main",
+    "prerequisite": "statements/mo-132087.lean"
+  },
+  "statement_lint": {
+    "ok": true,
+    "checked": [
+      "OMAStatements/S_mo_132087.lean"
+    ],
+    "errors": []
+  },
+  "checked_utc": "2026-12-13T14:14:07.227+00:00",
+  "guard": "OMA guard: ok",
+  "axioms": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "lean_exit": 0,
+  "proof_warnings": 0,
+  "matching_root_types": true,
+  "harness_sha256": "b6a33c9be3539869c1b606d2d8cbf47176569465a71a90e0c284721cc3ad047b",
+  "log_sha256": "dde7a2cb110bbd87b006ad0bca6e434225d0c4aad454410f582b7b9c0c33f340"
+}
