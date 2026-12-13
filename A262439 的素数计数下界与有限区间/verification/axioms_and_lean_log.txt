@@ -1,0 +1,8 @@
+EXIT_CODE=0
+STDOUT:
+'_private._stdin.0.cheb_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.small_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.real_step_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STDERR:
+
