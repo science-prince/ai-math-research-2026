@@ -1,0 +1,14 @@
+{
+  "file": "proofs/oeis-a069623.lean",
+  "type": "proof",
+  "problem": "oeis-a069623",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "imports": "OMAStatements.S_oeis_a069623",
+  "errors": [],
+  "target": "type_of% @OMA.S_oeis_a069623.main",
+  "decl": "OMA.S_oeis_a069623.main",
+  "prerequisite": "statements/oeis-a069623.lean"
+}
