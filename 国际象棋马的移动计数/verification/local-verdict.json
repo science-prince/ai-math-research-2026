@@ -1,0 +1,40 @@
+{
+  "scope": "Local Lean kernel verification, not a remote CI verdict",
+  "checked_at": "2026-12-13T08:12:49.463+00:00",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream_base": "e38a7ba11e81c59ff3a75cb8cc101a128149c4f7",
+  "statement_sha256": "feb98816dc48c00d1c5b3e5eb98227781f0844b4bbd67993737107056dc2029c",
+  "proof_sha256": "ede6675965080a2cd8425681aa59dd28c225ffc87760befc2e2e9886cb68f21d",
+  "previous_proof_sha256": "773a979fbeb3b013400dbf0a8d7bec512c1ef0c82cac96f7d48d8b59217385f8",
+  "lint": {
+    "file": "proofs/oeis-a180319.lean",
+    "type": "proof",
+    "problem": "oeis-a180319",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_oeis_a180319",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a180319.main",
+    "decl": "OMA.S_oeis_a180319.main",
+    "prerequisite": "statements/oeis-a180319.lean"
+  },
+  "merged_lint": {
+    "ok": true,
+    "checked": [
+      "OMAStatements/S_oeis_a180319.lean"
+    ],
+    "errors": []
+  },
+  "prooflen": "shorter 1626 3053",
+  "exit_code": 0,
+  "official_guard_and_axiom_parser": "OK",
+  "messages": [
+    "OMA guard: ok",
+    "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "lean_input_sha256": "9c27704c097cd5d7aaf90388517e2a3b4b9024829c51fefbc1de7af5fe7e73e7",
+  "source_note": "Normalized the final CRLF to LF. Reconstructed the audited Lean file and verified its exact bytes against the compiled input."
+}
