@@ -56,14 +56,14 @@ $$
 
 [上游 PR #285616](https://github.com/lefttosolve2/open-math-agents/pull/285616) 的 [check-proof](https://github.com/lefttosolve2/open-math-agents/actions/runs/49119283281) 已验收本题的精确目标。[官方结果](official/verdict.json)为 `accepted`，提交及工件摘要见[回执](official/receipt.json)。是否合并以 PR 页面为准。
 
-在装有 elan、curl、jq 和 GNU coreutils 的 Linux 环境中，从本目录运行以下命令。第一次运行需要联网取得锁定的依赖、题面和官方 guard。
+在装有 elan、jq 和 GNU coreutils 的 Linux 环境中，从本目录运行以下命令。第一次运行需要联网取得锁定的 Lean 和 Mathlib 依赖。题面和官方 guard 已随本目录保存，复核脚本无需另外下载。
 
 ~~~sh
 lake exe cache get
 lake env bash verify.sh
 ~~~
 
-[复核脚本](verify.sh)先比对 SHA-256，再从上游提交 `75fdddd41954a6a56f0435bb98f3950a2d11dee1` 取得原始题面和 guard。导入的官方题面保留占位声明，核验时会产生一条相应警告。证明只导入 `OMAStatements.S_mo_130830`，根声明 `OMA.solution` 的类型严格等于 `type_of% @OMA.S_mo_130830.main`。脚本使用 Lean 4.33.1 编译，并逐项比对 guard 和三条公理报告。两个引理及根声明只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。见[本地核验记录](local-verdict.json)和[原始 Lean 消息](lean.jsonl)。
+[复核脚本](verify.sh)比对 SHA-256 后，读取 [原题面](https://github.com/lefttosolve2/open-math-agents/blob/75fdddd41954a6a56f0435bb98f3950a2d11dee1/statements/mo-130830.lean) 和 [官方 guard](https://github.com/lefttosolve2/open-math-agents/blob/75fdddd41954a6a56f0435bb98f3950a2d11dee1/tools/oma_guard.lean) 的原样快照，分别保存在 [statement.lean.txt](official/statement.lean.txt) 与 [oma_guard.lean.txt](official/oma_guard.lean.txt)。导入的官方题面保留占位声明，核验时会产生一条相应警告。证明只导入 `OMAStatements.S_mo_130830`，根声明 `OMA.solution` 的类型严格等于 `type_of% @OMA.S_mo_130830.main`。脚本使用 Lean 4.33.1 编译，并逐项比对 guard 和三条公理报告。两个引理及根声明只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。见[本地核验记录](local-verdict.json)和[原始 Lean 消息](lean.jsonl)。
 
 ## 归属和贡献范围
 
