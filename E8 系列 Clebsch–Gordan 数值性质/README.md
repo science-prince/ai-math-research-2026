@@ -52,8 +52,19 @@ $$
 
 生成测试数据。由两个维数和与一阶矩解出 $a,b,c$，再独立核对二阶矩、乘积、平方根与交换 $(a,x),(b,y)$ 后的符号。两组题面对应 $(2,30)$ 和 $(1,30)$，平方根由参数计算，预期值仅作最后的对照。全部 2,000 组不同的有理数数据通过，其中列出 10 组整数样例。[实测输出](samples.txt)含这 10 组及误写 3785 的失败对照。参数族只用于算术测试，未证明每组数据都对应实际的李群表示。
 
-## 核验和贡献范围
+## 怎样复核 Lean 证明
 
-[上游 PR](https://github.com/lefttosolve2/open-math-agents/pull/285616)与本目录使用同一份证明。可在上游仓库提交 73da64feddc9262694bf850954aca02783bb1772、匹配 formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53 的环境中，将本目录的 mo-130830.lean 放到 proofs/，按[官方复核流程](https://github.com/lefttosolve2/open-math-agents/blob/73da64feddc9262694bf850954aca02783bb1772/VERIFY.md)检查。唯一导入是 OMAStatements.S_mo_130830，根声明为 OMA.solution，类型与原题完全相同。见[本地核验记录](local-verdict.json)和[原始 Lean 消息](lean.jsonl)。Lean 4.33.1、官方 lint、guard 和公理核验均通过，两引理和根目标只依赖 propext、Classical.choice、Quot.sound。官方验收和合并状态以 PR 实际记录为准。
+[上游 PR #285616](https://github.com/lefttosolve2/open-math-agents/pull/285616) 的 [check-proof](https://github.com/lefttosolve2/open-math-agents/actions/runs/49119283281) 已验收本题的精确目标。[官方结果](official/verdict.json)为 `accepted`，提交及工件摘要见[回执](official/receipt.json)。是否合并以 PR 页面为准。
 
-原问来自 [Hauke Reddmann](https://mathoverflow.net/questions/130830)。[Genbox 的题面](https://github.com/lefttosolve2/open-math-agents/pull/81206)明确限定为两个实例。检查到的 20 份在审稿直接验证固定数字，包括 [Kaarssteun](https://github.com/lefttosolve2/open-math-agents/pull/120043) 和 [peva3](https://github.com/lefttosolve2/open-math-agents/pull/199945)。本稿按上游 prooflen.py 计 1291 字符，所见最短稿为 90 字符。贡献在于两条条件引理以及它们对原题的统一推导，不主张首解或短证。证明署名 WZMStudio（science-prince），使用 Apache-2.0，附 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+在装有 elan、curl、jq 和 GNU coreutils 的 Linux 环境中，从本目录运行以下命令。第一次运行需要联网取得锁定的依赖、题面和官方 guard。
+
+~~~sh
+lake exe cache get
+lake env bash verify.sh
+~~~
+
+[复核脚本](verify.sh)先比对 SHA-256，再从上游提交 `75fdddd41954a6a56f0435bb98f3950a2d11dee1` 取得原始题面和 guard。导入的官方题面保留占位声明，核验时会产生一条相应警告。证明只导入 `OMAStatements.S_mo_130830`，根声明 `OMA.solution` 的类型严格等于 `type_of% @OMA.S_mo_130830.main`。脚本使用 Lean 4.33.1 编译，并逐项比对 guard 和三条公理报告。两个引理及根声明只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。见[本地核验记录](local-verdict.json)和[原始 Lean 消息](lean.jsonl)。
+
+## 归属和贡献范围
+
+原问来自 [Hauke Reddmann](https://mathoverflow.net/questions/130830)。[Genbox 的题面](https://github.com/lefttosolve2/open-math-agents/pull/81206)明确限定为两个实例。上游投稿前核对的 20 份在审稿直接验证固定数字，包括 [Kaarssteun](https://github.com/lefttosolve2/open-math-agents/pull/120043) 和 [peva3](https://github.com/lefttosolve2/open-math-agents/pull/199945)。本稿按上游 prooflen.py 计 1291 字符，所见最短稿为 90 字符。贡献在于两条条件引理以及它们对原题的统一推导，不主张首解或短证。证明署名 WZMStudio（science-prince），使用 Apache-2.0，附 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
