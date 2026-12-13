@@ -1,0 +1,41 @@
+{
+  "source": "lefttosolve2/open-math-agents",
+  "revision": "5c8c34c1e53a0fe083bb50bd3a3e9a78865035e9",
+  "counter_sha256": "2b5a264e2d8732d1d51abac5ac1aa288c6fe5ab362f49298e2eb039bc05daeda",
+  "candidate_sha256": "4f32428f14e96036677a2e3d74a7a49c70188d6d90d6a6a2d729b1879dce24a9",
+  "comparisons": [
+    {
+      "author": "scipher888",
+      "ref": "5c8c34c1e53a0fe083bb50bd3a3e9a78865035e9",
+      "source": "Receipt 11444, 7d4e69c79389b5c1aada1fe45c597ee3c2c07c40",
+      "baseline_sha256": "9b5079df06f331da153cb6a13917d011c3111baefff5d68f5d7d852fc7a728c9",
+      "before": 2613,
+      "after": 1572,
+      "saved": 1041,
+      "percent_saved": 39.84,
+      "result": "shorter"
+    },
+    {
+      "author": "Genbox",
+      "ref": "001e93c330a5e5458c7e8ce88d7cc6da286d54b9",
+      "source": "PR 17810",
+      "baseline_sha256": "be50302429e611a4507d0cc9e369d23feff165bff31b024e6b606b4fc829a2b8",
+      "before": 3215,
+      "after": 1572,
+      "saved": 1643,
+      "percent_saved": 51.1,
+      "result": "shorter"
+    },
+    {
+      "author": "KoaOkano",
+      "ref": "7f31ae8da9abf98e1e4f4c0f607fd81f2b467da3",
+      "source": "PR 17819",
+      "baseline_sha256": "e276389d79ae79108f57d5ff4363cd321fc375dfe96d347abe5c24f262c2c656",
+      "before": 2778,
+      "after": 1572,
+      "saved": 1206,
+      "percent_saved": 43.41,
+      "result": "shorter"
+    }
+  ]
+}

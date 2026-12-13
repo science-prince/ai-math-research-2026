@@ -1,0 +1,37 @@
+name: Even denominators in an infinite Farey row (OEIS A078008)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Even denominators in an infinite Farey row (OEIS A078008)/**'
+      - '.github/workflows/farey-denominators-a078008.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Even denominators in an infinite Farey row (OEIS A078008)/**'
+      - '.github/workflows/farey-denominators-a078008.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  farey-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: 'Even denominators in an infinite Farey row (OEIS A078008)'
+          auto-config: 'false'
+          build: 'false'
+          lint: 'false'
+          test: 'false'
+          use-mathlib-cache: 'true'
+      - name: Verify the pinned statement, theorem type and axioms
+        working-directory: 'Even denominators in an infinite Farey row (OEIS A078008)'
+        run: bash scripts/verify.sh
