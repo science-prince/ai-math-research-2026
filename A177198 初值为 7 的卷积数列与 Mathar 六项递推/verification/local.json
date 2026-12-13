@@ -1,0 +1,25 @@
+{
+  "problem": "oeis-a177198",
+  "imports": "OMAStatements.S_oeis_a177198",
+  "target": "type_of% @OMA.S_oeis_a177198.main",
+  "theorem": "OMA.solution",
+  "statement_sha256": "14397045e04890d88f5a08e29dfedbf1cb2ac5979ee451ba5b06d9dd70387a74",
+  "proof_sha256": "89cc7b838a40dec96a343646ff821f28f89e24f8db8e5c45b5bfbf56eb44ad20",
+  "lengths": "shorter 2475 4724",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "left_to_solve_base": "61c033da5aab8172008da1f0704107e7d1f86e59",
+  "source_blob": "3779c5a7e7a87d2b49ef437994a36813d70e37f6",
+  "previous_proof_blob": "d89999169ab9a3f9175173ea8569848475fbbd34",
+  "guard_blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+  "lint_blob": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5",
+  "length_script_blob": "451106b8092cbb732def3f27fff540e24bce4942",
+  "local_only": true,
+  "exit_code": 0,
+  "finished_utc": "2026-12-13T07:33:59.034+00:00",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
