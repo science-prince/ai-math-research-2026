@@ -1,0 +1,38 @@
+{
+  "scope": "Local Lean kernel verification, not a remote CI verdict",
+  "checked_at": "2026-12-13T07:25:13.032+00:00",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream_base": "61c033da5aab8172008da1f0704107e7d1f86e59",
+  "statement_sha256": "8716a3910b47472b2a75f638cc223e4f99f455080cc12aba307dc4797f6eeb70",
+  "proof_sha256": "5bf1c9a1e12af90c9f2960746e8479293d65e0473f2cd69eb767e6c23b4e8dc7",
+  "previous_proof_sha256": "4ef8dbc8f4111ec015fa49db7fa8b91225c090209193c33a636b07836e64bd4e",
+  "lint": {
+    "file": "proofs/oeis-a073783.lean",
+    "type": "proof",
+    "problem": "oeis-a073783",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_oeis_a073783",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a073783.main",
+    "decl": "OMA.S_oeis_a073783.main",
+    "prerequisite": "statements/oeis-a073783.lean"
+  },
+  "merged_lint": {
+    "ok": true,
+    "checked": [
+      "OMAStatements/S_oeis_a073783.lean"
+    ],
+    "errors": []
+  },
+  "prooflen": "shorter 1094 2676",
+  "exit_code": 0,
+  "official_guard_and_axiom_parser": "OK",
+  "messages": [
+    "OMA guard: ok",
+    "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
