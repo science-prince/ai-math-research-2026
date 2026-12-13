@@ -30,4 +30,4 @@ The upstream local official verifier accepted this exact registered proof (2026-
 
 ## 12 月 13 日归档状态
 
-[个人仓 PR #67](https://github.com/science-prince/ai-math-research-2026/pull/67)已合并。已投稿，等待官方裁决。Lean 文件的 Git blob 与官方稿一致。 [官方 PR #269948](https://github.com/lefttosolve2/open-math-agents/pull/269948)
+[个人仓 PR #67](https://github.com/science-prince/ai-math-research-2026/pull/67)已合并。已投稿，等待官方裁决。精确提交文件与官方稿的 Git blob 一致。 [官方 PR #269948](https://github.com/lefttosolve2/open-math-agents/pull/269948)

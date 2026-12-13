@@ -22,4 +22,4 @@ Lean proof source is provided under Apache-2.0, retaining upstream attribution.
 
 ## 12 月 13 日归档状态
 
-[个人仓 PR #59](https://github.com/science-prince/ai-math-research-2026/pull/59)已合并。官方已验收并合并。Lean 文件的 Git blob 与官方稿一致。 [官方 PR #268827](https://github.com/lefttosolve2/open-math-agents/pull/268827)
+[个人仓 PR #59](https://github.com/science-prince/ai-math-research-2026/pull/59)已合并。官方已验收并合并。精确提交文件与官方稿的 Git blob 一致。 [官方 PR #268827](https://github.com/lefttosolve2/open-math-agents/pull/268827)
