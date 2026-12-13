@@ -1,0 +1,31 @@
+{
+  "max_fifth_prime": 10000000,
+  "prime_count": 664579,
+  "windows": 664575,
+  "decreases": 56122,
+  "first": {
+    "n": 27,
+    "primes": [
+      103,
+      107,
+      109,
+      113,
+      127
+    ],
+    "current": 206,
+    "following": 202
+  },
+  "max_drop": 128,
+  "first_max_index": 566211,
+  "longest_decreasing_run_steps": 3,
+  "first_run_start_index": 26162,
+  "run_primes": [
+    301991,
+    301993,
+    301997,
+    301999,
+    302009,
+    302053,
+    302111
+  ]
+}
