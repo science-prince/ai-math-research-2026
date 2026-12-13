@@ -1,0 +1,6 @@
+name = "composite_gaps"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
