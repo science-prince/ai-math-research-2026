@@ -56,7 +56,7 @@ lake exe cache get
 lake env bash verify.sh
 ```
 
-[验证脚本](./verify.sh) 校验本目录文件，按固定提交取回题面及官方 guard，校验哈希并重建本地实测的审计文件。它编译原模块，核对两个方向的类型、guard 及九条公理报告。原模块会产生题面占位警告。专用 CI 在本题目录和对应工作流变更时执行同一脚本。
+[验证脚本](./verify.sh) 校验本目录文件，按固定提交取回题面，并用[本地副本](./oma_guard.lean.inc)载入[上游官方 guard](https://github.com/lefttosolve2/open-math-agents/blob/75fdddd41954a6a56f0435bb98f3950a2d11dee1/tools/oma_guard.lean)。副本逐字节保留原文件及其 Apache-2.0 许可。脚本分别校验两者的哈希，重建本地实测的审计文件。若已下载[原题面](https://github.com/lefttosolve2/open-math-agents/blob/75fdddd41954a6a56f0435bb98f3950a2d11dee1/statements/oeis-a005809.lean)，可将它放在本目录的 `.verify/OMAStatements/S_oeis_a005809.lean` 供离线使用。它编译原模块，核对两个方向的类型、guard 及九条公理报告。原模块会产生题面占位警告。专用 CI 在本题目录和对应工作流变更时执行同一脚本。
 
 - 本地用 Lean 4.33.1、formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`、mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。原导入为 `OMAStatements.S_oeis_a005809`，根归约为 `OMA.R_oeis_a005809_R3.main`。原题模块中用于注册题目的占位没有进入归约的证明依赖。
 - [回执](./local-verdict.json) 记录源文件哈希、上游版本、官方 lint、guard 和公理检查。共核对 8 个公开辅助定理和归约主定理，公理限于 `propext`、`Classical.choice`、`Quot.sound`。见 [Lean 日志](./lean.jsonl) 和 [校验和](./SHA256SUMS)。
