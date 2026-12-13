@@ -1,0 +1,51 @@
+{
+  "file": "reductions/oeis-a083514.R1.H1.R2.lean",
+  "target": "OMA.R_oeis_a083514_R1.H1",
+  "kind": "equivalent reduction only",
+  "root": "OMA.R_oeis_a083514_R1_H1_R2.main",
+  "upstream": "57889e416bae2215a96fde189ed823321b3e04f6",
+  "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "lean_exit": 0,
+  "guard": "OMA guard: ok",
+  "command": "#oma_guard reduction OMA.R_oeis_a083514_R1_H1_R2.main OMA.R_oeis_a083514_R1.H1 OMA.R_oeis_a083514_R1_H1_R2.H1 OMA.R_oeis_a083514_R1_H1_R2.H2",
+  "parser": "OK",
+  "lint": {
+    "file": "reductions/oeis-a083514.R1.H1.R2.lean",
+    "type": "reduction",
+    "problem": "oeis-a083514.R1.H1.R2",
+    "hypotheses": [
+      "∀ u r : ℕ, r = 47 ∨ r = 730 → ∀ x : ℝ,\n  ((1024 * u + r : ℕ) : ℝ) + 1 ≤ x → x ≤ ((1024 * u + r : ℕ) : ℝ) + 2 →\n    ∃ j : ℕ, ∀ m : ℤ, 1 / 4 < |x * (4 / 3) ^ j / 3 - m|",
+      "∀ u : ℕ, ∀ x : ℝ,\n  ((1024 * u + 718 : ℕ) : ℝ) + 1 ≤ x → x ≤ ((1024 * u + 718 : ℕ) : ℝ) + 2 →\n    ∃ j : ℕ, ∀ m : ℤ, 1 / 4 < |x * (4 / 3) ^ j / 3 - m|"
+    ],
+    "module": "OMAReductions.R_oeis_a083514_R1_H1_R2",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_oeis_a083514_R1_H1_R2.main",
+    "imports": "OMAReductions.R_oeis_a083514_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a083514_R1.H1",
+    "prerequisite": "reductions/oeis-a083514.R1.lean",
+    "needsReduction": "oeis-a083514.R1"
+  },
+  "axioms": {
+    "orbit": "'OMA.R_oeis_a083514_R1_H1_R2.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "return_iff": "'OMA.R_oeis_a083514_R1_H1_R2.return_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "window": "'OMA.R_oeis_a083514_R1_H1_R2.window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "finite_test": "'OMA.R_oeis_a083514_R1_H1_R2.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "unique_parameter": "'OMA.R_oeis_a083514_R1_H1_R2.unique_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "escape_iff": "'OMA.R_oeis_a083514_R1_H1_R2.escape_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "skip_iff": "'OMA.R_oeis_a083514_R1_H1_R2.skip_iff' depends on axioms: [propext]",
+    "compress": "'OMA.R_oeis_a083514_R1_H1_R2.compress' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "sum_triples": "'OMA.R_oeis_a083514_R1_H1_R2.sum_triples' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "survivor_count": "'OMA.R_oeis_a083514_R1_H1_R2.survivor_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "branch_count": "'OMA.R_oeis_a083514_R1_H1_R2.branch_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "converse": "'OMA.R_oeis_a083514_R1_H1_R2.converse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "main": "'OMA.R_oeis_a083514_R1_H1_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "sha256": "18653fe798b78fc35df729d5b3f3efeba00d0ad7efb62feb44b38dff3e4ee69c",
+  "blob": "91fef4f130894bcc336cfc67aa0a1c3f686f58e9",
+  "log": "logs/OMASubmission_18653fe798b7.jsonl",
+  "warnings": 0
+}
