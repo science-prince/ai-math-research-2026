@@ -1,0 +1,76 @@
+{
+  "reduction": [
+    {
+      "line": 495,
+      "data": "'OMA.R_oeis_a174989_R1.step' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 496,
+      "data": "'OMA.R_oeis_a174989_R1.even_term' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 497,
+      "data": "'OMA.R_oeis_a174989_R1.odd_term' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 498,
+      "data": "'OMA.R_oeis_a174989_R1.even_sum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 499,
+      "data": "'OMA.R_oeis_a174989_R1.odd_sum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 500,
+      "data": "'OMA.R_oeis_a174989_R1.binary_sum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 501,
+      "data": "'OMA.R_oeis_a174989_R1.envelopes' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 502,
+      "data": "'OMA.R_oeis_a174989_R1.recover_index' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 503,
+      "data": "'OMA.R_oeis_a174989_R1.rough_composite' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 504,
+      "data": "'OMA.R_oeis_a174989_R1.first_factor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 505,
+      "data": "'OMA.R_oeis_a174989_R1.block_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 506,
+      "data": "'OMA.R_oeis_a174989_R1.split_count' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 507,
+      "data": "'OMA.R_oeis_a174989_R1.special_value' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 508,
+      "data": "'OMA.R_oeis_a174989_R1.escape_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 509,
+      "data": "'OMA.R_oeis_a174989_R1.infinitely_many_rough' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "line": 510,
+      "data": "OMA guard: ok"
+    },
+    {
+      "line": 511,
+      "data": "OMA_AUDIT_45b12346f208d04abbd716b38b09f0de"
+    },
+    {
+      "line": 512,
+      "data": "'OMA.R_oeis_a174989_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "k": 1,
+    "X": 8,
+    "rough": 3,
+    "primes": 3,
+    "pairs": 0,
+    "squares": 0,
+    "independently_scanned_pairs": 3,
+    "lower_margin": 4,
+    "upper_margin": 8
+  },
+  {
+    "k": 2,
+    "X": 64,
+    "rough": 8,
+    "primes": 7,
+    "pairs": 1,
+    "squares": 0,
+    "independently_scanned_pairs": 120,
+    "lower_margin": 0,
+    "upper_margin": 54
+  },
+  {
+    "k": 3,
+    "X": 512,
+    "rough": 77,
+    "primes": 54,
+    "pairs": 23,
+    "squares": 1,
+    "independently_scanned_pairs": 6023,
+    "lower_margin": 412,
+    "upper_margin": 167
+  },
+  {
+    "k": 4,
+    "X": 4096,
+    "rough": 404,
+    "primes": 253,
+    "pairs": 151,
+    "squares": 0,
+    "independently_scanned_pairs": 313998,
+    "lower_margin": 2368,
+    "upper_margin": 1076
+  },
+  {
+    "k": 5,
+    "X": 32768,
+    "rough": 2585,
+    "primes": 1602,
+    "pairs": 983,
+    "squares": 0,
+    "independently_scanned_pairs": 16614924,
+    "lower_margin": 18932,
+    "upper_margin": 8193
+  },
+  {
+    "k": 6,
+    "X": 262144,
+    "rough": 18615,
+    "primes": 11394,
+    "pairs": 7221,
+    "squares": 0,
+    "independently_scanned_pairs": null,
+    "lower_margin": 184616,
+    "upper_margin": 45514
+  }
+]

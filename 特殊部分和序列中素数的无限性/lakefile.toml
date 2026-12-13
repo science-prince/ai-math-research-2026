@@ -1,0 +1,6 @@
+name = "a174989"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"

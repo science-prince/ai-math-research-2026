@@ -1,0 +1,57 @@
+{
+  "scope": "Conditional reduction only, H1 and H2 unproved",
+  "revision": "v3",
+  "checked": "2026-12-13T14:49:21.264+00:00",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream_base": "09a0e7053c1abbe37a1dab3aed16250a8620df4d",
+  "statement_sha256": "ee0ddbc1bea88b7e7a1c1c0764bca5a12169a55029c12d402854ebdc834caa9e",
+  "proof_sha256": "6de350ea2a0a821707d62ee4dff70751b1df58fbce65a86c51c08470f418c61a",
+  "lint": {
+    "file": "reductions/oeis-a174989.R1.lean",
+    "type": "reduction",
+    "problem": "oeis-a174989.R1",
+    "hypotheses": [
+      "∀ B : ℕ, ∃ k : ℕ, B < k ∧\n    let t : ℕ := 2 ^ k\n    t ^ 3 ≤ 4 * k * ((Ico (t ^ 3) (2 * t ^ 3)).filter fun n => t ^ 2 ≤ (a174989 n).minFac).card",
+      "∃ K : ℕ, ∀ k : ℕ, K ≤ k →\n    let t : ℕ := 2 ^ k\n    5 * k * ((Ico (t ^ 2) (t ^ 4) ×ˢ Ico (t ^ 2) (t ^ 4)).filter fun z : ℕ × ℕ =>\n        z.1.Prime ∧ z.2.Prime ∧ z.1 ≤ z.2 ∧\n        let m := z.1 * z.2\n        let n := (Nat.sqrt (24 * m + 1) - 3) / 2\n        n ∈ Ico (t ^ 3) (2 * t ^ 3) ∧\n        6 * m = n ^ 2 + 3 * n +\n          ∑ j ∈ range (3 * k + 1), (n / 2 ^ j % 2) * (n / 2 ^ j + 1)).card ≤ t ^ 3"
+    ],
+    "module": "OMAReductions.R_oeis_a174989_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_oeis_a174989_R1.main",
+    "imports": "OMAStatements.S_oeis_a174989",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a174989.main",
+    "decl": "OMA.S_oeis_a174989.main",
+    "prerequisite": "statements/oeis-a174989.lean"
+  },
+  "merged_lint": {
+    "ok": true,
+    "checked": [
+      "OMAStatements/S_oeis_a174989.lean"
+    ],
+    "errors": []
+  },
+  "exit_code": 0,
+  "official_guard_and_axiom_parser": "OK",
+  "messages": [
+    "'OMA.R_oeis_a174989_R1.step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.even_term' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.odd_term' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.even_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.odd_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.binary_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.envelopes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.recover_index' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.rough_composite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.first_factor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.block_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.split_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.special_value' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.escape_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.R_oeis_a174989_R1.infinitely_many_rough' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "OMA guard: ok",
+    "'OMA.R_oeis_a174989_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
