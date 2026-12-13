@@ -55,14 +55,14 @@ $$
 
 ## 复现与核验
 
-在装有 Elan、Git、curl 与 GNU coreutils 的 Linux 环境进入本目录，运行
+在装有 Elan、Git 与 GNU coreutils 的 Linux 环境进入本目录，运行
 
 ```bash
 lake exe cache get
 lake env bash verify.sh
 ```
 
-脚本按固定版本获取[官方题面](https://github.com/lefttosolve2/open-math-agents/blob/bb1fdc74075a78a9928903b15f9802b2c085048d/statements/mse-511378.lean)，也可预置同版 `OMAStatements/S_mse_511378.lean`。运行 `bash verify.sh --prepare` 可单独核对文件哈希和组装后的检查文件。依赖锁定为 Lean 4.33.1 及对应的 Mathlib。
+[随附的原始题面](verification/upstream/mse-511378.lean.txt)与[上游固定版本](https://github.com/lefttosolve2/open-math-agents/blob/bb1fdc74075a78a9928903b15f9802b2c085048d/statements/mse-511378.lean) 逐字节一致。依赖就绪后，脚本直接读取该文本副本，核对 SHA-256 并在临时目录中构建原题模块，无须再次下载题面。运行 `bash verify.sh --prepare` 可单独核对文件哈希和组装后的检查文件。依赖锁定为 Lean 4.33.1 及对应的 Mathlib。
 
 证明仅导入 `OMAStatements.S_mse_511378`。`OMA.apery` 给出更强的估计，`OMA.solution` 逐项推出原目标。脚本在原导入之后插入[上游 guard](verification/oma_guard.lean)，再检查根命名空间的类型和两个定理的公理。题面自身保留待证占位，两条定理的公理只有 `propext`、`Classical.choice`、`Quot.sound`。本地核验、个人仓 CI、上游验收与合并各有独立记录。
 

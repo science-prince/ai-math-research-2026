@@ -12,13 +12,7 @@ cleanup() {
 }
 mkdir "$work/OMAStatements"
 trap cleanup EXIT
-if [[ -f "$module.lean" ]]; then
-  cp -- "$module.lean" "$work/$module.lean"
-else
-  curl -fsSL --retry 2 --max-time 90 \
-    'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/bb1fdc74075a78a9928903b15f9802b2c085048d/statements/mse-511378.lean' \
-    -o "$work/$module.lean"
-fi
+cp -- "verification/upstream/mse-511378.lean.txt" "$work/$module.lean"
 printf '%s  %s\n' '3fc13cad38266c53f1ad41309e5047fde1741183eae8a7e0986bf899f477b56f' "$work/$module.lean" | sha256sum -c -
 {
   head -n 1 "$proof"
