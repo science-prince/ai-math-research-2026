@@ -80,5 +80,4 @@ if __name__ == '__main__':
     for k in range(1,7):
         results.append(measure(k))
         print(results[-1],flush=True)
-    Path('counts.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf8', newline='
-')
+    Path('counts.json').write_bytes((json.dumps(results,indent=2)+chr(10)).encode('utf8'))
