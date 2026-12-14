@@ -1,0 +1,38 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Cached base: 17 compiled modules and 249 generated subcovers; object hashes stored separately.
+build Quartz08.lean 458436e20f65e4d6355c722276c09eb4fe3c6c3d7bc6bab9b6d08634a822ea1d
+
+exit 0; elapsed 0.52 s; process peak up to 500020 KiB
+build Fwd08.lean 5071d71d37a02a8aeaa8051319f15417a79261d91e90f0d9a1df00c6488b7761
+
+exit 0; elapsed 0.377 s; process peak up to 500020 KiB
+build Gap08.lean cdcf56973ecfda04d37557fad135075855a3f22af9d279981d26a0d65f4dd735
+
+exit 0; elapsed 0.487 s; process peak up to 500020 KiB
+build Aperture.lean 535ce426516b7099eb0164ee781dd83f0f39af330a70faea97d5114783196e7a
+'Detached08.firstND' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detached08.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0; elapsed 1.58 s; process peak up to 541344 KiB
+build GapBridge.lean d5e450e645bfedaa1688d8120f5d2798d8224bb16b54a31024a23fe0b2b3275a
+'Gap08.inSample' depends on axioms: [propext, Quot.sound]
+'Gap08.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap08.forbid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap08.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap08.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0; elapsed 6.333 s; process peak up to 610312 KiB
+Validated 378 kernel-checked objects against generated sources and a byte-identical rebuilt Gap08 object.
+build GapTotal98.lean e484f00fa23cb3595fdc5e9423a204ebd0dcf851b474190de7bc99b951e61fad
+'Gap08.span98' depends on axioms: [propext, Quot.sound]
+'Gap08.result100' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0; elapsed 6.891 s; process peak up to 700808 KiB
+build Eight08.lean d4dcafa683c377769f2dc64ab9a411b31f8d3cbcdca728e41a0a6ae414a6d431
+'Gap08.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap08.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0; elapsed 0.396 s; process peak up to 700808 KiB
+leanchecker -v GapTotal98
+replaying GapTotal98
+exit 0
+leanchecker -v Eight08
+replaying Eight08
+exit 0
+PASS: 100 <= leastBound 8 <= 169. No proof of the unrestricted sequence.
