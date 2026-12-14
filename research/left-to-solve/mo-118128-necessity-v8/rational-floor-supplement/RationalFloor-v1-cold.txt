@@ -1,0 +1,24 @@
+MO118128-RationalFloor-v1.zip 82130 1c31be120e2e7455d6f266ad0f6e1c4eab1fa67cc53d494492017f86dffb5e2a
+Unzipped into an empty directory. python3 -I -B verify.py
+Manifest: OK
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean -j1 -DwarningAsError=true -o EventualCore.olean EventualCore.lean
+'Mirror59.Pencil.PolyCF.polynomialNecessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.PolyCF.quantize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.PolyCF.splitRounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.PolyCF.reblock' depends on axioms: [propext, Quot.sound]
+'Mirror59.Pencil.PolyCF.segmentedNecessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.PolyCF.roundedNecessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.PolyCF.exactRounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.PolyCF.eventualFloorNecessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0; 53.349s
+leanchecker -v --fresh EventualCore
+replaying EventualCore with --fresh
+exit 0; 102.548s
+Recomputing the finite arithmetic diagnostic.
+cases 1008 remainder signs {-1: 399, 0: 206, 1: 403}
+nontrivial strides 585 max stride 5764801
+rational tail samples 18620 plus example n=3..499
+PASS: finite floor and sampled polynomial-stride checks only.
+PASSED: strict abstract Lean proof, fresh replay and finite diagnostic. Not a stock OMA result.
+exit 0
