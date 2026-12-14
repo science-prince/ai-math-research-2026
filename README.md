@@ -6,7 +6,7 @@ Enjoy the charm of AI4Math
 
 ## 投稿对照
 
-[查看个人仓与 Left to Solve 的逐题对照](%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md)。表中分别记录已上传、已通过 Lean 验证、官方验收及合并。 12 月 13 日 Gemini 两批成果和补投结果见对照表。12 月 14 日新增 36 项 Gemini 4 Neon 研究（35 项归约、1 项子命题证明），官方批次分支已推送，但当前 GitHub 集成创建跨仓 PR 返回 403；[打开待提交分支](https://github.com/lefttosolve2/open-math-agents/compare/main...science-prince:open-math-agents:gemini-2026-12-14-batch-36?expand=1)，尚未取得官方 PR 编号。
+[查看个人仓与 Left to Solve 的逐题对照](%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md)。表中分别记录已上传、已通过 Lean 验证、官方验收及合并。 12 月 13 日 Gemini 两批成果和补投结果见对照表。12 月 14 日新增 36 项 Gemini 4 Neon 研究（35 项归约、1 项子命题证明），[个人仓 PR #150](https://github.com/science-prince/ai-math-research-2026/pull/150)；官方批次分支已推送，但当前 GitHub 集成创建跨仓 PR 返回 403；[打开待提交分支](https://github.com/lefttosolve2/open-math-agents/compare/main...science-prince:open-math-agents:gemini-2026-12-14-batch-36?expand=1)，尚未取得官方 PR 编号。
 
 ## 成果索引
 
