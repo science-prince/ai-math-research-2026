@@ -1,0 +1,30 @@
+MO118128-Spectrum-v1.zip 36353 7d084d7844d9559b4ac02414a0afc97ec9ef896c0ebf36cfcd5d2b5ea3bf6c4e
+Unzipped into an empty directory. python3 -I -B verify.py
+Manifest: OK
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean -j1 -DwarningAsError=true -o SpectralCore.olean SpectralCore.lean
+'SignedTransport59.Layout.movingNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransport59.Layout.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransport59.Layout.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransport59.Layout.fingerprint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransport59.Layout.universalSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0; 23.295s
+leanchecker -v --fresh SpectralCore
+replaying SpectralCore with --fresh
+exit 0; 81.657s
+Recomputing the finite arithmetic diagnostic.
+Independent exact rational enclosure, no transfer recurrence; finite diagnostic only.
+(1,1) finite L, C, m, M, positive slope multiplicities: (3, 1, 2, 1, {2: 1})
+(1,2) finite L, C, m, M, positive slope multiplicities: (6, 3, 2, 2, {2: 2})
+(1,3) finite L, C, m, M, positive slope multiplicities: (9, 5, 2, 3, {2: 2, 18: 1})
+(3,1) finite L, C, m, M, positive slope multiplicities: (9, 5, 2, 3, {2: 3})
+(1,4) finite L, C, m, M, positive slope multiplicities: (8, 7, 1, 2, {1: 2})
+(4,3) finite L, C, m, M, positive slope multiplicities: (28, 23, 1, 6, {1: 4, 9: 2})
+(5,7) finite L, C, m, M, positive slope multiplicities: (189, 69, 2, 35, {2: 35})
+(7,5) finite L, C, m, M, positive slope multiplicities: (161, 69, 2, 35, {2: 25, 98: 10})
+(45,1) finite L, C, m, M, positive slope multiplicities: (245, 89, 2, 45, {2: 45})
+(8,7) finite L, C, m, M, positive slope multiplicities: (196, 111, 1, 28, {1: 28})
+u*v<=64, pairs: 211 certified digits: 873301 phases: 329770 max finite fitted L: 369
+All checks passed. This is NOT an infinite-period proof or an OMA verdict.
+PASSED: strict abstract Lean proof, fresh replay and finite diagnostic. Not a stock OMA result.
+exit 0
