@@ -1,0 +1,73 @@
+OK: file hashes and compiler logs for 21 modules.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Scale67
+'Continuants.wholeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuants.nowrap' depends on axioms: [propext, Quot.sound]
+'Continuants.manyColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuants.comparison' depends on axioms: [propext, Quot.sound]
+'Continuants.compressArcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Walk67
+'Bulk67.liftLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.chooseMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Right67
+'Bulk67.rightBounds' depends on axioms: [propext, Quot.sound]
+'Bulk67.liftRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mass67
+'Bulk67.productMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Count67
+'Bulk67.toRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.totalBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grove67
+'Bulk67.grove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.macroscopic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Strings67
+'Bulk67.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.ffExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.cassini' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Block67
+'Bulk67.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Band67
+'Bulk67.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.costStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.precisionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rack67
+'Bulk67.rackCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tune67
+'Bulk67.planLen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.tune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.tuneUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Power67
+'Bulk67.ffCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.planCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Peel67
+'Bulk67.decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Align67
+'Bulk67.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.markHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pairs67
+'Bulk67.rowLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.pairLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Window67
+'Bulk67.fromRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.budget' depends on axioms: [propext, Quot.sound]
+'Bulk67.outputBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Shrink67
+'Bulk67.sourcePool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.pressureShrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.shrinking' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Distinct67
+'Bulk67.rowInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.dotDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Actual67
+'Bulk67.outputsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.rowDenominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.manyDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Uniform67
+'Bulk67.sharpPrecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.uniformDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Endpoint67
+'Bulk67.Endpoint.evalCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.Endpoint.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bulk67.Endpoint.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 21 source modules; local Lean verification only, not OMA acceptance.
