@@ -1,0 +1,73 @@
+lean --version exit 0 seconds 0.055
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0834dbb55119636debff3edcdddab1992d9b3e79805fdb694944e6f442c79403 Budget62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Budget62.olean Budget62.lean exit 0 seconds 2.893
+'Prefix62.core_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.root_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+570145defbda306e2e2cc13dbd345f2cd59ec4b089302a0f1a3438428a1e77aa Core62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Core62.olean Core62.lean exit 0 seconds 0.872
+'Prefix62.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.budgeted' depends on axioms: [propext, Classical.choice, Quot.sound]
+2bdcef9f73832fd70da9a7bc1bd1498f5d01713282e650cb01aeda730af5956a Host62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Host62.olean Host62.lean exit 0 seconds 1.12
+'Prefix62.handshake' depends on axioms: [propext, Quot.sound]
+'Prefix62.Built.two' depends on axioms: [propext, Quot.sound]
+a94462a333d0719ad4adc742abe6d4ae5b110a452f1cd41811e4de53c9c5923f Grow62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Grow62.olean Grow62.lean exit 0 seconds 0.588
+'Prefix62.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.image_degree' depends on axioms: [propext]
+313c13c492312a4615674f13f6b9510081b9e58baa58256d823a7ed4452d645b Pack62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Pack62.olean Pack62.lean exit 0 seconds 1.187
+'Prefix62.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+6fcbcc27d2584df96b44c5b6df518e3731943cfe9ecc4c63bd75921a294fffd6 Sharp62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Sharp62.olean Sharp62.lean exit 0 seconds 0.538
+'Prefix62.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+cf2db2b7627d98dcf9c70d860d04dc580deb3d996312c6b5fc54057c9cece09c Remainder62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Remainder62.olean Remainder62.lean exit 0 seconds 0.669
+'Prefix62.residual_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b4fa6ac131a7395f6df00da5c10e3a9342b2531b6ef515a3a7a7d1afdd035db Transfer62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Transfer62.olean Transfer62.lean exit 0 seconds 0.704
+'Prefix62.tail_count' depends on axioms: [propext, Quot.sound]
+'Prefix62.sharp_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.conditional_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.conditional_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Budget62 exit 0 seconds 1.336
+replaying Budget62
+leanchecker -v Core62 exit 0 seconds 0.569
+replaying Core62
+leanchecker -v Host62 exit 0 seconds 0.516
+replaying Host62
+leanchecker -v Grow62 exit 0 seconds 0.39
+replaying Grow62
+leanchecker -v Pack62 exit 0 seconds 0.756
+replaying Pack62
+leanchecker -v Sharp62 exit 0 seconds 0.457
+replaying Sharp62
+leanchecker -v Remainder62 exit 0 seconds 0.439
+replaying Remainder62
+leanchecker -v Transfer62 exit 0 seconds 0.47
+replaying Transfer62
+python3 -I -B examples.py exit 0 seconds 1.362
+m 2 n 2 all unlabelled choices 1 max peak 1
+m 3 n 4 all unlabelled choices 1 max peak 2
+m 4 n 6 all unlabelled choices 2 max peak 3
+m 5 n 8 all unlabelled choices 6 max peak 4
+m 6 n 10 all unlabelled choices 36 max peak 5
+m 7 n 12 all unlabelled choices 396 max peak 6
+m 8 n 14 all unlabelled choices 9108 max peak 7
+star (m,n,q,maximum load) (10, 17, 1, 9)
+path (m,n,q,maximum load) (10, 17, 1, 9)
+random (m,n,q,maximum load) (10, 17, 1, 9)
+star (m,n,q,maximum load) (20, 36, 2, 19)
+path (m,n,q,maximum load) (20, 36, 2, 19)
+random (m,n,q,maximum load) (20, 36, 2, 19)
+star (m,n,q,maximum load) (40, 74, 4, 39)
+path (m,n,q,maximum load) (40, 74, 4, 39)
+random (m,n,q,maximum load) (40, 74, 4, 39)
+star (m,n,q,maximum load) (60, 112, 6, 59)
+path (m,n,q,maximum load) (60, 112, 6, 59)
+random (m,n,q,maximum load) (60, 112, 6, 59)
+PASS: list-model prefix and conditional transfer only; not an official checker result.

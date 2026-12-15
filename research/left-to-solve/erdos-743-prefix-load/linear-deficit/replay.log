@@ -1,0 +1,92 @@
+base sha256 122ab0e7fb945b8d1631258eba40dbc9b498fc5a62bcb1263c39b7f0a1cf0355
+lean --version exit 0 seconds 0.089
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0834dbb55119636debff3edcdddab1992d9b3e79805fdb694944e6f442c79403 Budget62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Budget62.olean Budget62.lean exit 0 seconds 3.134
+'Prefix62.core_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.root_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+570145defbda306e2e2cc13dbd345f2cd59ec4b089302a0f1a3438428a1e77aa Core62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Core62.olean Core62.lean exit 0 seconds 0.896
+'Prefix62.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.budgeted' depends on axioms: [propext, Classical.choice, Quot.sound]
+2bdcef9f73832fd70da9a7bc1bd1498f5d01713282e650cb01aeda730af5956a Host62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Host62.olean Host62.lean exit 0 seconds 1.307
+'Prefix62.handshake' depends on axioms: [propext, Quot.sound]
+'Prefix62.Built.two' depends on axioms: [propext, Quot.sound]
+a94462a333d0719ad4adc742abe6d4ae5b110a452f1cd41811e4de53c9c5923f Grow62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Grow62.olean Grow62.lean exit 0 seconds 0.712
+'Prefix62.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.image_degree' depends on axioms: [propext]
+313c13c492312a4615674f13f6b9510081b9e58baa58256d823a7ed4452d645b Pack62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Pack62.olean Pack62.lean exit 0 seconds 1.296
+'Prefix62.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+6fcbcc27d2584df96b44c5b6df518e3731943cfe9ecc4c63bd75921a294fffd6 Sharp62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Sharp62.olean Sharp62.lean exit 0 seconds 0.595
+'Prefix62.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+cf2db2b7627d98dcf9c70d860d04dc580deb3d996312c6b5fc54057c9cece09c Remainder62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Remainder62.olean Remainder62.lean exit 0 seconds 1.085
+'Prefix62.residual_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b4fa6ac131a7395f6df00da5c10e3a9342b2531b6ef515a3a7a7d1afdd035db Transfer62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Transfer62.olean Transfer62.lean exit 0 seconds 0.756
+'Prefix62.tail_count' depends on axioms: [propext, Quot.sound]
+'Prefix62.sharp_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.conditional_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.conditional_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+01b78ccce274363784872c848d8dde3d275750a88cad4cc800cf7b90899ba303 GainBudget62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o GainBudget62.olean GainBudget62.lean exit 0 seconds 2.496
+'Prefix62.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.later' depends on axioms: [propext, Quot.sound]
+'Prefix62.Allow.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.large_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+2ae9d85c4c82b85f2d2154c3a2cd59b8dcdefb58778df764b162adfe0c1db90b GainSteps62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o GainSteps62.olean GainSteps62.lean exit 0 seconds 1.303
+'Prefix62.get_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.reserved_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+22521a9bf6f1017c5e1065d67b492d6c5205e16534207da7ea470be383d14de3 Gain62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Gain62.olean Gain62.lean exit 0 seconds 0.824
+'Prefix62.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.rational_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.linear_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Budget62 exit 0 seconds 1.763
+replaying Budget62
+leanchecker -v Core62 exit 0 seconds 0.66
+replaying Core62
+leanchecker -v Host62 exit 0 seconds 0.742
+replaying Host62
+leanchecker -v Grow62 exit 0 seconds 0.461
+replaying Grow62
+leanchecker -v Pack62 exit 0 seconds 0.711
+replaying Pack62
+leanchecker -v Sharp62 exit 0 seconds 0.457
+replaying Sharp62
+leanchecker -v Remainder62 exit 0 seconds 0.498
+replaying Remainder62
+leanchecker -v Transfer62 exit 0 seconds 0.572
+replaying Transfer62
+leanchecker -v GainBudget62 exit 0 seconds 1.339
+replaying GainBudget62
+leanchecker -v GainSteps62 exit 0 seconds 0.748
+replaying GainSteps62
+leanchecker -v Gain62 exit 0 seconds 0.546
+replaying Gain62
+python3 -I -B examples.py exit 0 seconds 3.48
+first 1999 m, budget checks 1999000
+models star path double recursive mixed
+m q n 2 0 2 peak / vertices peeled (cumulative) (1, 0) (1, 0) (1, 0) (1, 0) (1, 0)
+m q n 8 0 14 peak / vertices peeled (cumulative) (7, 9) (7, 7) (7, 12) (7, 12) (7, 9)
+m q n 9 1 15 peak / vertices peeled (cumulative) (8, 12) (8, 11) (8, 16) (8, 12) (8, 17)
+m q n 17 2 30 peak / vertices peeled (cumulative) (16, 46) (16, 56) (16, 70) (16, 61) (16, 58)
+m q n 25 3 45 peak / vertices peeled (cumulative) (24, 102) (24, 127) (24, 163) (24, 141) (24, 124)
+m q n 32 3 59 peak / vertices peeled (cumulative) (31, 167) (31, 209) (31, 265) (31, 260) (31, 185)
+m q n 60 7 111 peak / vertices peeled (cumulative) (59, 604) (59, 795) (59, 1003) (59, 975) (59, 833)
+m q n 100 12 186 peak / vertices peeled (cumulative) (99, 1694) (99, 2322) (99, 2862) (99, 2782) (99, 2142)
+m q n 150 18 280 peak / vertices peeled (cumulative) (149, 3827) (149, 5090) (149, 6520) (149, 6477) (149, 5369)
+m q n 200 24 374 peak / vertices peeled (cumulative) (199, 6817) (199, 9154) (199, 11640) (199, 11479) (199, 9505)
+m q n 512 63 959 peak / vertices peeled (cumulative) (511, 44907) (511, 61614) (511, 77171) (511, 76205) (511, 63849)
+m=10000 threshold only; q,n 1240 18758
+PASS: integer and constructed examples; these are not formal proof steps.
+PASS: 11 source builds and 11 kernel replays; standalone list model only.

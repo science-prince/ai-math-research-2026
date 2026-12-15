@@ -1,0 +1,136 @@
+base sha256 122ab0e7fb945b8d1631258eba40dbc9b498fc5a62bcb1263c39b7f0a1cf0355 linear sha256 bb65ac16b1c2ec35f96168e80ff19f7f1cce885df2ebdba5b8d0e6b80a3883aa
+lean --version exit 0 seconds 0.068
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0834dbb55119636debff3edcdddab1992d9b3e79805fdb694944e6f442c79403 Budget62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Budget62.olean Budget62.lean exit 0 seconds 2.758
+'Prefix62.core_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.root_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+570145defbda306e2e2cc13dbd345f2cd59ec4b089302a0f1a3438428a1e77aa Core62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Core62.olean Core62.lean exit 0 seconds 0.862
+'Prefix62.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.budgeted' depends on axioms: [propext, Classical.choice, Quot.sound]
+2bdcef9f73832fd70da9a7bc1bd1498f5d01713282e650cb01aeda730af5956a Host62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Host62.olean Host62.lean exit 0 seconds 1.245
+'Prefix62.handshake' depends on axioms: [propext, Quot.sound]
+'Prefix62.Built.two' depends on axioms: [propext, Quot.sound]
+a94462a333d0719ad4adc742abe6d4ae5b110a452f1cd41811e4de53c9c5923f Grow62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Grow62.olean Grow62.lean exit 0 seconds 0.577
+'Prefix62.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.image_degree' depends on axioms: [propext]
+313c13c492312a4615674f13f6b9510081b9e58baa58256d823a7ed4452d645b Pack62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Pack62.olean Pack62.lean exit 0 seconds 1.521
+'Prefix62.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+6fcbcc27d2584df96b44c5b6df518e3731943cfe9ecc4c63bd75921a294fffd6 Sharp62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Sharp62.olean Sharp62.lean exit 0 seconds 0.846
+'Prefix62.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+cf2db2b7627d98dcf9c70d860d04dc580deb3d996312c6b5fc54057c9cece09c Remainder62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Remainder62.olean Remainder62.lean exit 0 seconds 0.922
+'Prefix62.residual_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b4fa6ac131a7395f6df00da5c10e3a9342b2531b6ef515a3a7a7d1afdd035db Transfer62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Transfer62.olean Transfer62.lean exit 0 seconds 0.984
+'Prefix62.tail_count' depends on axioms: [propext, Quot.sound]
+'Prefix62.sharp_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.conditional_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.conditional_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+01b78ccce274363784872c848d8dde3d275750a88cad4cc800cf7b90899ba303 GainBudget62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o GainBudget62.olean GainBudget62.lean exit 0 seconds 2.884
+'Prefix62.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.later' depends on axioms: [propext, Quot.sound]
+'Prefix62.Allow.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.large_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+2ae9d85c4c82b85f2d2154c3a2cd59b8dcdefb58778df764b162adfe0c1db90b GainSteps62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o GainSteps62.olean GainSteps62.lean exit 0 seconds 1.583
+'Prefix62.get_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.reserved_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+22521a9bf6f1017c5e1065d67b492d6c5205e16534207da7ea470be383d14de3 Gain62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Gain62.olean Gain62.lean exit 0 seconds 1.054
+'Prefix62.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.rational_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.linear_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+518fdaf56c99c44db0c95036f80841fae7d2e390a773d1e662f5ea0305180f12 FinTree62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o FinTree62.olean FinTree62.lean exit 0 seconds 1.144
+'Prefix62.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+911e60aa6ce907a914606014b4153724796e3af7d40ef2fcf38111535ccc7525 FinEquiv62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o FinEquiv62.olean FinEquiv62.lean exit 0 seconds 0.773
+'Prefix62.ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+325dda9897535e54d2b86001693a9edb36e74defb41f42221b673e40f632bf00 FinMaps62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o FinMaps62.olean FinMaps62.lean exit 0 seconds 1.236
+'Prefix62.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+8ccfee44183f3288b706d87b909b37cb6bb4ae128ee96757876493bc976c4214 Finite62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Finite62.olean Finite62.lean exit 0 seconds 0.506
+'Prefix62.union_iff' depends on axioms: [propext]
+'Prefix62.finite_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+8c286c1cefd8f4c67745bfbc92643572501450bc218542aba62fcba2212f6a40 Inventory62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Inventory62.olean Inventory62.lean exit 0 seconds 0.802
+'Prefix62.Represents.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+b8f6928b9b26f50e3b3b1c25b1be55ffabe6f7f173020fee11e8c5590df4a96a Reach62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Reach62.olean Reach62.lean exit 0 seconds 0.436
+'Prefix62.tree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.graph_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.reach_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+0ad9b63d90b7e98ace0d49e8e35e8f214f92d70e9a17e41f2fc43a82354114bf NoBypass62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o NoBypass62.olean NoBypass62.lean exit 0 seconds 0.4
+'Prefix62.TreeTest.bridges' depends on axioms: [propext, Classical.choice, Quot.sound]
+0cdf605b1689d6a41b57ebf482011cec1fd5b5c463ae2736b47907d0c23f432e FinBridges62.lean
+lean -j1 -M1100 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o FinBridges62.olean FinBridges62.lean exit 0 seconds 0.445
+'Prefix62.bridge_iff_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.bridge_iff_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix62.bridge_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Budget62 exit 0 seconds 1.545
+replaying Budget62
+leanchecker -v Core62 exit 0 seconds 0.617
+replaying Core62
+leanchecker -v Host62 exit 0 seconds 0.633
+replaying Host62
+leanchecker -v Grow62 exit 0 seconds 0.614
+replaying Grow62
+leanchecker -v Pack62 exit 0 seconds 0.706
+replaying Pack62
+leanchecker -v Sharp62 exit 0 seconds 0.501
+replaying Sharp62
+leanchecker -v Remainder62 exit 0 seconds 0.531
+replaying Remainder62
+leanchecker -v Transfer62 exit 0 seconds 0.512
+replaying Transfer62
+leanchecker -v GainBudget62 exit 0 seconds 1.304
+replaying GainBudget62
+leanchecker -v GainSteps62 exit 0 seconds 0.9
+replaying GainSteps62
+leanchecker -v Gain62 exit 0 seconds 0.565
+replaying Gain62
+leanchecker -v FinTree62 exit 0 seconds 0.505
+replaying FinTree62
+leanchecker -v FinEquiv62 exit 0 seconds 0.619
+replaying FinEquiv62
+leanchecker -v FinMaps62 exit 0 seconds 0.586
+replaying FinMaps62
+leanchecker -v Finite62 exit 0 seconds 0.443
+replaying Finite62
+leanchecker -v Inventory62 exit 0 seconds 0.424
+replaying Inventory62
+leanchecker -v Reach62 exit 0 seconds 0.464
+replaying Reach62
+leanchecker -v NoBypass62 exit 0 seconds 0.413
+replaying NoBypass62
+leanchecker -v FinBridges62 exit 0 seconds 0.428
+replaying FinBridges62
+python3 -I -B examples.py exit 0 seconds 2.656
+k 0 symmetric relations 1 loops allowed True trees 0
+k 1 symmetric relations 2 loops allowed True trees 1
+k 2 symmetric relations 8 loops allowed True trees 1
+k 3 symmetric relations 64 loops allowed True trees 3
+k 4 symmetric relations 1024 loops allowed True trees 16
+k 5 symmetric relations 32768 loops allowed True trees 125
+k 6 symmetric relations 32768 loops allowed False trees 1296
+m 2 n 2 all labelled families 1
+m 3 n 4 all labelled families 3
+m 4 n 6 all labelled families 48
+m 5 n 8 all labelled families 6000
+PASS: finite examples only; not used by Lean.
+PASS: 19 source builds and 19 kernel replays; relation-level Fin theorem, not Mathlib.
