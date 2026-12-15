@@ -43,4 +43,4 @@ workflows:
       - lean-kernel:
           filters:
             branches:
-              only: ci/lean-circleci-pilot
+              only: circleci-project-setup
