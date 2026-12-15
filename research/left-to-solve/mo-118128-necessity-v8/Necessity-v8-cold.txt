@@ -1,0 +1,13 @@
+Archive MO118128-Necessity-v8.zip 67603 bytes e8af710968af19804099576b4741a7401e1284bfb24ab1bef7c23bbdeeb168c8
+Archive entries 9 CRC ok unique paths ok
+Manifest checks 8 SHA256SUMS 4f552b183d89db91f2a999c21a3173719f34772e29c98a8ab715d88a2ed30d8f
+Lean sources 1 lines 6496 bytes 240827
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Fresh temporary extraction and compilation; NO cached project oleans. This is NOT leanchecker --fresh and NOT the official stock checker.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checked 8 digests. No Mathlib and no official verifier.
+lean -j1 -DwarningAsError=true -o NecessityCore.olean NecessityCore.lean
+'AffineGeometry59.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Conditional replay finished. Not an official verifier result.
+EXIT 0
