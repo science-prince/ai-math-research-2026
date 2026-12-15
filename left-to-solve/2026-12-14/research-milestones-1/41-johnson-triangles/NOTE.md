@@ -1,6 +1,6 @@
 # A facial exchange for orientable triangular embeddings of Johnson graphs
 
-**Research note, 2026-12-14.** The finite witnesses in this directory stand alone. Only the order-eight instance has been checked in Lean, using its own finite dart representation. The general arguments are ordinary mathematics, not an official Left to Solve submission. No priority assertion is made.
+**Research note, 2026-12-14.** The finite witnesses in this directory stand alone. At the time of this original note, only the order-eight instance had been checked in Lean, using its own finite dart representation. See the December 15 addendum at the end for four independently replayable certificates. The general arguments are ordinary mathematics, not an official Left to Solve submission. No priority assertion is made.
 
 ## 1. Results and their precise scope
 
@@ -156,3 +156,8 @@ Apply [Gould and Kelly, Theorem 1.4](https://arxiv.org/pdf/2511.11375#page=4) wi
 On exponents, the two involutions $x\mapsto-x$ and $C$ split the labels into orbits of six for these field sizes: inversion, translation by one and conjugate involutions have no fixed ratio outside zero and one, and an order-three fixed point would require $r^2+r+1=0$. Choose one of the two alternating sign classes per orbit. Search for an exact cover of the positive exponents by distinct zero-sum triples, then test the two cyclic orders of each chosen row in combinations until the matching test succeeds. This is a search heuristic, not an existence argument for unlisted field sizes.
 
 For order 8192 it helped to search first modulo Frobenius $x\mapsto2x$ on exponents. For each orbit representative triple, include all 13 simultaneous doubles. The initial lifted matching had 13 components; changing individual row orientations, now no longer enforcing Frobenius invariance, joined them into one. The final verifier needs no trust in that search or its intermediate claims: the complete 1,365 rows are provided and checked directly.
+
+
+## Addendum: four independently checked finite triangulations (2026-12-15)
+
+[Standalone Lean 4.33.1 rotation archive](Johnson41-finite-rotation-15-25-56-105.zip) additionally gives explicit triangular drawings of J(n,2) at n=8,9,11,13, proving exact orientable genera 15,25,56,105 respectively with the Euler lower bound. The n=8 check is an independent replication of the original instance, not a new value. The n=11 and n=13 rotations preserve the full cyclic translation. Lean checks the combinatorial certificate; the standard rotation-system correspondence supplies its topological interpretation. No claims of priority or of resolving either general reduction leaf. SHA-256 `b5e83e3db1905b18d5be2d02277d278e009c37556cf6bb5e519ec580965f2da0`.
