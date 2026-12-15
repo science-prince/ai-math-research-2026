@@ -1,0 +1,80 @@
+lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit 0; 0.057 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Reach.olean Reach.lean
+exit 0; 1.330 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Tags.olean Tags.lean
+exit 0; 0.318 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Blocks.olean Blocks.lean
+exit 0; 2.360 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Lift.olean Lift.lean
+exit 0; 0.933 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Exact.olean Exact.lean
+exit 0; 0.448 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Part0.olean Part0.lean
+exit 0; 17.253 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Part1.olean Part1.lean
+exit 0; 18.335 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Part2.olean Part2.lean
+exit 0; 17.101 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Part3.olean Part3.lean
+exit 0; 16.358 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Part4.olean Part4.lean
+exit 0; 14.712 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Part5.olean Part5.lean
+exit 0; 16.479 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Part6.olean Part6.lean
+exit 0; 17.260 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Part7.olean Part7.lean
+exit 0; 25.122 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o All.olean All.lean
+exit 0; 0.388 s
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Bound.olean Bound.lean
+'Forty.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forty.lowerExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0; 0.323 s
+leanchecker -v Reach
+replaying Reach
+exit 0; 0.783 s
+leanchecker -v Tags
+replaying Tags
+exit 0; 0.457 s
+leanchecker -v Blocks
+replaying Blocks
+exit 0; 2.200 s
+leanchecker -v Lift
+replaying Lift
+exit 0; 0.481 s
+leanchecker -v Exact
+replaying Exact
+exit 0; 0.382 s
+leanchecker -v Part0
+replaying Part0
+exit 0; 15.702 s
+leanchecker -v Part1
+replaying Part1
+exit 0; 16.795 s
+leanchecker -v Part2
+replaying Part2
+exit 0; 15.646 s
+leanchecker -v Part3
+replaying Part3
+exit 0; 16.576 s
+leanchecker -v Part4
+replaying Part4
+exit 0; 22.595 s
+leanchecker -v Part5
+replaying Part5
+exit 0; 21.307 s
+leanchecker -v Part6
+replaying Part6
+exit 0; 29.464 s
+leanchecker -v Part7
+replaying Part7
+exit 0; 25.251 s
+leanchecker -v All
+replaying All
+exit 0; 0.646 s
+leanchecker -v Bound
+replaying Bound
+exit 0; 0.442 s
