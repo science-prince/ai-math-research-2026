@@ -1,0 +1,46 @@
+version: 2.1
+jobs:
+  lean-kernel:
+    docker:
+      - image: cimg/base:stable
+    resource_class: medium
+    steps:
+      - checkout
+      - run:
+          name: Replay the Erdős 743 restricted-family regression proof
+          no_output_timeout: 6m
+          command: |
+            set -euo pipefail
+            proof=ci/lean-smoke/AllForks.lean
+            printf '%s  %s\n' 4064e41c6c08ec009f6028cb0b50e33382821b2a78c32b2b40ffdc14f811f0e0 "$proof" | sha256sum -c
+            if grep -wEn 'sorry|sorryAx|admit|axiom|unsafe|implemented_by|native_decide|extern|partial' "$proof"; then
+              exit 1
+            fi
+            tmp=$(mktemp -d)
+            trap 'rm -rf "$tmp"' EXIT
+            curl -fsSL --max-time 240 -o "$tmp/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+            printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$tmp/lean.tar.zst" | sha256sum -c
+            if ! command -v zstd >/dev/null; then
+              sudo apt-get update -qq
+              sudo apt-get install -y zstd
+            fi
+            tar --zstd -xf "$tmp/lean.tar.zst" -C "$tmp"
+            cp "$proof" "$tmp/AllForks.lean"
+            cd "$tmp"
+            export PATH="$tmp/lean-4.33.1-linux/bin:$PATH"
+            export LEAN_PATH="$tmp"
+            lean --version | grep '4.33.1'
+            lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o AllForks.olean AllForks.lean | tee lean.log
+            grep -F 'ForkAll62.tiles' lean.log
+            if grep -E 'depends on axioms:' lean.log | grep -vE 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then
+              exit 1
+            fi
+            leanchecker -v AllForks
+            echo CIRCLECI_LEAN_KERNEL_PASS
+workflows:
+  lean-pilot:
+    jobs:
+      - lean-kernel:
+          filters:
+            branches:
+              only: ci/lean-circleci-pilot
