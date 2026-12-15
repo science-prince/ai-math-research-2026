@@ -225,3 +225,9 @@ Fibonacci.lean.
   replacement for any certified finite-prefix computation.
 
 Archive SHA-256: `8abbcb6274e17d7ffe02703ad8df538388b6193b59f77b396f6c9ffe4c95ddbc`.
+
+## Deterministic companion certificate (December 15)
+
+[The rank-tree and powers-of-three archive](Fibonacci-Rank-Tree-Three.zip) independently replays 23 Lean 4.33.1 modules. For any 8<n<m with φ(F_m)≤φ(F_n), it guarantees a prime divisor p of the index m with p<2⌊log₂m⌋. It proves strict separation from every earlier index for m=q^a with prime q≥5, and for m=3^a except possibly the adjacent pair with odd a. The package gives a weighted criterion applying to many composite indices. This is separate from the asymptotic proof above and neither settles the universal problem nor submits an official leaf.
+
+SHA-256 `284a5f66083ec0c7a2754e0f754fa7c614cb417765d8f77939214cf6b5c137f9`.
