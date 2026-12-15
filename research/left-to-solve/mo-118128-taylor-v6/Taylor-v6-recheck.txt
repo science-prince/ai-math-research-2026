@@ -1,0 +1,127 @@
+Archive MO118128-Taylor-v6.zip 127626 bytes 2c9983a17fad8df7234c491bfdfb3415e55fad1a4f2b1d788582028f45c49af9
+Archive entries 85 CRC ok unique paths ok
+Manifest checks 84 SHA256SUMS 1e2cea656ef48467d17810aa386f4f842c31ee16db119dfcf4eb682eebe0ac69
+Lean sources 33 lines 5502 bytes 200397
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Fresh temporary extraction and compilation; NO cached project oleans. This is NOT leanchecker --fresh and NOT the official stock checker.
+Mirror 'Mirror59.forceDenominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.forceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Peak 'Mirror59.sharpLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.sharpUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.fullTwo' depends on axioms: [propext, Quot.sound]
+
+Height 'Mirror59.Row.lowerHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Row.lowerTwo' depends on axioms: [propext, Quot.sound]
+'Mirror59.Row.upperHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Sample 'Mirror59.Sample.finiteHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Symbol 'Mirror59.Symbol.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Symbol.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Multilinear 'Mirror59.Symbol.scaleOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Symbol.replaceDescending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Symbol.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Minor 'Mirror59.Det.detAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Det.detSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Det.determinantBound' depends on axioms: [propext, Quot.sound]
+'Mirror59.Symbol.everyMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Interpolation 'Mirror59.Symbol.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Symbol.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Top 'Mirror59.Pencil.Deg.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.Deg.mul' depends on axioms: [propext, Quot.sound]
+'Mirror59.Pencil.noDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NoTransport 'Mirror59.Pencil.noTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Alternating 'Mirror59.Pencil.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.traceless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.bothTransfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.nilCleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gauge 'Mirror59.Pencil.Gauge.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.Gauge.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.Gauge.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Polynomial 'Mirror59.Pencil.Poly.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.Poly.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Division 'Mirror59.Pencil.divide' depends on axioms: [propext, Quot.sound]
+'Mirror59.Pencil.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.MP.hasLead' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Primitive 'Mirror59.Pencil.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Projective 'Mirror59.Pencil.fixedRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.passPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.noProjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.noPencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Bridge 'Mirror59.Pencil.rankOneConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.lineDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.Gauge.lambertBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.Gauge.changeScale' depends on axioms: [propext, Quot.sound]
+'Mirror59.Pencil.Gauge.lineGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.Gauge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.Gauge.rigidityFromSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Wedge 'Mirror59.Pencil.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.annihilateA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.commonKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.singularRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Degree 'Mirror59.Pencil.Cap.initial' depends on axioms: [propext, Quot.sound]
+'Mirror59.Pencil.boundWedge' depends on axioms: [propext, Quot.sound]
+
+Extract 'Mirror59.Pencil.lineOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.planeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.lineThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.extractSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Comparison 'Mirror59.Pencil.binomialToPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.finiteBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.integralOfComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Horner 'Mirror59.Pencil.hornerWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Controller 'Mirror59.Pencil.repeatTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.integralOfTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Words 'Mirror59.Pencil.CF.blockLead' depends on axioms: [propext, Quot.sound]
+'Mirror59.Pencil.CF.blockBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Denominator 'Mirror59.Pencil.CF.Prefix.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.CF.Prefix.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.CF.Prefix.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Crossed 'Mirror59.Pencil.CF.determinantError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.CF.padBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.CF.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Regular 'Mirror59.Pencil.CF.integralOfRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Taylor 'Mirror59.Pencil.Taylor.numBound' depends on axioms: [propext, Quot.sound]
+'Mirror59.Pencil.Taylor.uniform' depends on axioms: [propext, Quot.sound]
+
+Beta 'Mirror59.Pencil.Taylor.remStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.Taylor.coeffSmall' depends on axioms: [propext, Quot.sound]
+
+Tail 'Mirror59.Pencil.Taylor.linearG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.Taylor.remainderStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Small 'Mirror59.Pencil.Taylor.smallRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Estimates 'Mirror59.Pencil.Taylor.factorialWins' depends on axioms: [propext, Quot.sound]
+'Mirror59.Pencil.Taylor.firstBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Track 'Mirror59.Pencil.Taylor.pade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror59.Pencil.Taylor.integralOfTracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+local conditional replay finished; no official verifier invoked
+EXIT 0
