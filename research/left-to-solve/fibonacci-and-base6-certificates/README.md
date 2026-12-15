@@ -7,4 +7,6 @@ These are separate, restricted results from the Left to Solve work. They share d
 
 - **Fibonacci quotient at p = 37 and sharp range through p = 40 (task 12).** The 274-digit quotient at n = 37 is prime; all 35 earlier indices n = 2 to 36 yield composite quotients for this exponent. Over odd prime exponents p ≤ 40, the least uniform upper bound for the index of a prime quotient is 37. The nested order argument uses four integer polynomial certificates to avoid assuming an auxiliary 723-bit cofactor is prime. SHA-256 `4919515fd2c2ec583d403ab2c623debbf04a75690c9e2e2490c877f4fee4419b`.
 
+- **Exact finite repunit count from cubic moments (tasks 19/20).** For any integer base b≥2 and exponent block [L,U) with U≤2L, assign weight 1/m to a prime power p^m and 0 otherwise. The floor of the sum of cubed weights is the exact prime repunit count in the block. The artifact also gives a global recovery formula. This does not estimate the moments asymptotically, prove infinitude, or give a speedup. SHA-256 `3d904b8118cc06c5545066f17cf59aa3c3c77853443b38a0414e4f5337de1950`.
+
 Each archive contains Lean 4.33.1 sources, a clean replay script, exact checksums and a replay log. All passed Lean and independent `leanchecker`; these Init results have not been submitted to the official checker as solutions.
