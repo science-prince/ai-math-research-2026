@@ -1,0 +1,11 @@
+=== 1. STRICT COMPILE ===
+Command: lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o .lake/build/lib/lean/OMAReductions/R_oeis_a375345_R1_H1_R1.olean OMAReductions/R_oeis_a375345_R1_H1_R1.lean
+STRICT_EXIT=0
+
+=== 2. AXIOM AUDIT ===
+'OMA.R_oeis_a375345_R1_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_EXIT=0
+
+=== 3. LINT.PY --CODE ===
+{"ok": true, "checked": ["/tmp/oma_verify/OMAReductions/R_oeis_a375345_R1_H1_R1.lean"], "errors": []}
+LINT_EXIT=0

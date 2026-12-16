@@ -2,17 +2,21 @@
 
 Enjoy the charm of AI4Math
 
-这里收录数学题目的 Lean 证明、短证明改进、数学说明和可复现验证记录。[近期归档](#近期归档)按个人仓 PR 排列，可直接打开研究材料和对应投稿。[按主题查找](#成果索引)可浏览此前的 243 项成果。打开题目 README 或 Lean 源码可查看精确目标、来源及现有验证材料。
+这里收录数学题目的 Lean 证明、短证明改进、数学说明和可复现验证记录。[近期归档](#近期归档)按个人仓 PR 排列，可直接打开研究材料和对应投稿。[按主题查找](#成果索引)可浏览 256 项成果。打开题目 README 或 Lean 源码可查看精确目标、来源及现有验证材料。
+
+## 最新归档
+
+[Gemini 4 Neon · easy_02 的 13 份归约](left-to-solve/gemini-easy-02/README.md)覆盖 9 个 OEIS 序列，含源码、数学报告和 Lean 验证日志。[个人仓 PR #189](https://github.com/science-prince/ai-math-research-2026/pull/189)。[官方投稿进度](left-to-solve/gemini-easy-02/README.md)。
 
 ## 投稿对照
 
 [查看个人仓与 Left to Solve 的逐题对照](%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md)。表中分别记录已上传、已通过 Lean 验证、官方验收及合并。 12 月 13 日 Gemini 两批成果和补投结果见对照表。12 月 14 日新增 36 项 Gemini 4 Neon 研究（35 项归约、1 项子命题证明），[个人仓 PR #150](https://github.com/science-prince/ai-math-research-2026/pull/150)；已提交[官方批次 PR #292799](https://github.com/lefttosolve2/open-math-agents/pull/292799)，待官方逐文件验证。
 
-本次补投的 9 份 Lean 稿件已提交至 6 个官方 PR，包含 MO 129710 的归约 [#300548](https://github.com/lefttosolve2/open-math-agents/pull/300548)、A093489 的归约 [#300552](https://github.com/lefttosolve2/open-math-agents/pull/300552)、MSE 158293 的新版短证 [#300555](https://github.com/lefttosolve2/open-math-agents/pull/300555)、第 15 题 [#300556](https://github.com/lefttosolve2/open-math-agents/pull/300556)、Gemini 四稿 [#300557](https://github.com/lefttosolve2/open-math-agents/pull/300557) 及纪录素数间隙 [#300558](https://github.com/lefttosolve2/open-math-agents/pull/300558)。
+此前补投的 9 份 Lean 稿件已提交至 6 个官方 PR，包含 MO 129710 的归约 [#300548](https://github.com/lefttosolve2/open-math-agents/pull/300548)、A093489 的归约 [#300552](https://github.com/lefttosolve2/open-math-agents/pull/300552)、MSE 158293 的新版短证 [#300555](https://github.com/lefttosolve2/open-math-agents/pull/300555)、第 15 题 [#300556](https://github.com/lefttosolve2/open-math-agents/pull/300556)、Gemini 四稿 [#300557](https://github.com/lefttosolve2/open-math-agents/pull/300557) 及纪录素数间隙 [#300558](https://github.com/lefttosolve2/open-math-agents/pull/300558)。
 
 ## 近期归档
 
-12 月 14 日至 16 日，个人仓将 39 个研究 PR（#148、#149、#152–#188）合入 main，涉及 308 个文件。下表每行对应一个 PR，部分 PR 包含多题，同一题也有多次推进。它们与下方按题统计的 243 项分列。
+12 月 14 日至 16 日，个人仓将 39 个研究 PR（#148、#149、#152–#188）合入 main，涉及 308 个文件。下表每行对应一个 PR，部分 PR 包含多题，同一题也有多次推进。它们与下方按题统计的 256 项分列。
 
 下表的 39 个个人仓 PR 对应 16 个不同的官方 PR。第 82 题已提交至 [#300446](https://github.com/lefttosolve2/open-math-agents/pull/300446)。第 15 题已提交至 [#300556](https://github.com/lefttosolve2/open-math-agents/pull/300556)。[查看补投明细和验证范围](%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md#pending)。表中“—”表示未找到该次增量的独立投稿。证明范围、纸面论证及验证记录见各行链接，官方 PR 编号只表示已提交。
 
@@ -60,14 +64,27 @@ Enjoy the charm of AI4Math
 
 ## 成果索引
 
-本节按主题收录 243 项研究成果，包括主分支根目录的 242 个研究目录及 solutions 下的 1 项独立归档。无独立 README 的条目链接至 Lean 源码。新增条目的验证信息依据对应提交及随附记录，个人仓合并不代表上游验收。短证明的箭头为同目标对照稿与本稿的有效字符数。Agent 栏按“模型+harness”记录，结合研究者确认、对应 Left to Solve 投稿正文中的 Model 与 Agent 字段及研究归档填写。2026 年 12 月 13 日本批 PR #81–#147 的模型经研究者确认为 GPT 6.3 Astra，harness 按对应记录区分 Codex 与 Dot；Gemini 成果经研究者确认为 Gemini 4 Neon+Gemini。Dixmier 项目因官方客户端导入路径预检失败未生成上游 PR。Left to Solve 栏链接该成果的投稿。详细核验材料见各题。
+本节按主题收录 256 项研究成果，包括主分支根目录的 255 个研究目录及 solutions 下的 1 项独立归档。无独立 README 的条目链接至 Lean 源码。新增条目的验证信息依据对应提交及随附记录，个人仓合并不代表上游验收。短证明的箭头为同目标对照稿与本稿的有效字符数。Agent 栏按“模型+harness”记录，结合研究者确认、对应 Left to Solve 投稿正文中的 Model 与 Agent 字段及研究归档填写。2026 年 12 月 13 日本批 PR #81–#147 的模型经研究者确认为 GPT 6.3 Astra，harness 按对应记录区分 Codex 与 Dot；Gemini 成果经研究者确认为 Gemini 4 Neon+Gemini。Dixmier 项目因官方客户端导入路径预检失败未生成上游 PR。Left to Solve 栏链接该成果的投稿。详细核验材料见各题。
 
 ### 数论与数列
 
-共计 165 个成果。
+共计 178 个成果。
 
 | 研究 | 贡献 | 推进 | Agent | 验证与证据 | Left to Solve |
 |---|---|---|---|---|---|
+| [A261301 的形式化归约 R1.H2.R1.H2.R1](A261301%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H2.R1.H2.R1/README.md) | 递推序列的奇偶不变量 | 证明 n ≥ 3 时 n + a(n) 恒为奇数，把非单位最大公因数的情形分为 3 和不小于 5 的奇数。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A261301%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H2.R1.H2.R1/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A261302 的形式化归约 R2.H2.R1](A261302%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R2.H2.R1/README.md) | 完全跳跃的前驱约束 | 证明 n > 100 时完全跳跃的前一步只能是单位步，再按二次界划分剩余情形。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A261302%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R2.H2.R1/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A257330 的形式化归约 R2](A257330%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R2/README.md) | 四臂互素螺旋的满射性 | 构造贪心序列并证明单射性，用素因子支集的包含关系把满射性归约为奇无平方因子数及其二倍的出现。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A257330%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R2/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A247225 的形式化归约 R2.H3.R1](A247225%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R2.H3.R1/README.md) | 奇数候选的素合分类 | 将与偶数锚点不互素的未用奇数分成素数和合数两类。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A247225%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R2.H3.R1/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A247225 的形式化归约 R1.H1.R1](A247225%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H1.R1/README.md) | 非素数幂的素因子分解 | 提取最小两个素因子的完整幂次，把候选分成恰有两个和至少三个不同素因子的情形。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A247225%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H1.R1/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A307087 的形式化归约 R1.H1.R1](A307087%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H1.R1/README.md) | 第一类初值的仿射下降 | 对初值 (2k + 2, 3k + 4) 排除七个同余类，轨道到达零点或回到参数更小的同类初值。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A307087%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H1.R1/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A307087 的形式化归约 R1.H2.R1](A307087%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H2.R1/README.md) | 第二类初值的仿射下降 | 对初值 (3k + 3, 6k + 6) 排除五个同余类，分别处理到达零点和参数下降。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A307087%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H2.R1/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A178307 的形式化归约 R1.H2.R1](A178307%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H2.R1/README.md) | 平方的二进制数位和 | 给出三类无穷底数族，其平方的二进制数位和为偶数。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A178307%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H2.R1/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A110128 的形式化归约 R1.H1.R1](A110128%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H1.R1/README.md) | 显式湮灭算子的有限窗口 | 给出 33 阶、10 次的非零整系数算子，将湮灭条件分成 1 至 374 的有限窗口和从 375 开始的尾部。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A110128%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H1.R1/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A110128 的形式化归约 R1.H2.R1](A110128%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H2.R1/README.md) | 算子唯一性与递推传播 | 将目标拆分为有限窗口拟合核的唯一性和 Ore 消元下的递推传播。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A110128%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H2.R1/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A375345 的形式化归约 R1.H1.R1](A375345%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H1.R1/README.md) | 倒计时递推的跳跃约束 | 用奇偶性与整除界排除此前尚未发生跳跃的情形，缩小多次跳跃的候选范围。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A375345%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R1.H1.R1/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A375345 的形式化归约 R2.H2.R1.H2.R1](A375345%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R2.H2.R1.H2.R1/README.md) | 最小素因子的分段 | 在最小素因子小于 2p + 1 的分支中，分开处理最小素因子等于 3 和至少为 5 的情形。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A375345%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R2.H2.R1.H2.R1/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
+| [A219303 的形式化归约 R2](A219303%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R2/README.md) | 平方根迭代的收缩区域 | 确定收缩区域和不动点 0、8，把有界性归约为 n ≤ 1000 的基例与收缩区外的下降或有界条件。 | Gemini 4 Neon+Gemini | [已通过 Lean 验证（原包日志）](A219303%20%E7%9A%84%E5%BD%A2%E5%BC%8F%E5%8C%96%E5%BD%92%E7%BA%A6%20R2/VERIFICATION_LOG.txt) | [待创建官方 PR](left-to-solve/gemini-easy-02/README.md) |
 | [A000041 的分拆数上界与素数幂障碍](A000041%20%E7%9A%84%E5%88%86%E6%8B%86%E6%95%B0%E4%B8%8A%E7%95%8C%E4%B8%8E%E7%B4%A0%E6%95%B0%E5%B9%82%E9%9A%9C%E7%A2%8D/README.md) | 形式化分拆数 p(n) 的指数上界和素数幂障碍 | 给出幂指数界 q² < 14n 和条件归约的代数引理。完整素数幂目标仍待证明 | Codex（历史归档仅标工具） | 已通过lean验证 | — |
 | [A000079 的 70 类首次下降证书](A000079%20%E7%9A%84%2070%20%E7%B1%BB%E9%A6%96%E6%AC%A1%E4%B8%8B%E9%99%8D%E8%AF%81%E4%B9%A6/README.md) | 核验模 8192 指定 70 类的首次冰雹迭代严格下降 | 证明最优统一步数 21 及最小非负加法常数 10433，覆盖精确子目标 R1.H4.R1.H1 | GPT 6+Codex | 已通过lean验证 | [PR #170386](https://github.com/lefttosolve2/open-math-agents/pull/170386) |
 | [A001566 的整除奇偶性与模 55 规律](A001566%20%E7%9A%84%E6%95%B4%E9%99%A4%E5%A5%87%E5%81%B6%E6%80%A7%E4%B8%8E%E6%A8%A1%2055%20%E8%A7%84%E5%BE%8B/README.md) | 证明精确归约步骤 H2 | 补全模 55 的两种余数和整除奇偶规律 | GPT 6+Codex | 已通过lean验证 | [PR #170672](https://github.com/lefttosolve2/open-math-agents/pull/170672) |
@@ -342,4 +359,4 @@ Lean 验证、个人仓库 CI、Left to Solve 官方验收和合并各有对应�
 
 ## Research records
 
-The [recent archive](#近期归档) lists 39 merged research PRs by contribution. The [subject index](#成果索引) covers 243 earlier entries, including one under solutions. Where present, each README describes the exact formal target, the scope of the contribution, and the available verification evidence. Local compilation, platform acceptance, and merge status are separate milestones.
+The [recent archive](#近期归档) lists 39 merged research PRs by contribution. The [subject index](#成果索引) covers 256 entries, including one under solutions. Where present, each README describes the exact formal target, the scope of the contribution, and the available verification evidence. Local compilation, platform acceptance, and merge status are separate milestones.

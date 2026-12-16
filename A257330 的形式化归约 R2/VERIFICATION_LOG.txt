@@ -1,0 +1,6 @@
+Lean 4.33.1 + Mathlib 4.33.1 Kernel Verification:
+- `lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false OMAReductions/R_oeis_a257330_R2.lean` -> EXIT=0
+- `lake build OMAReductions.R_oeis_a257330_R2` -> [3007/3007] Built (28s)
+- `#print axioms OMA.R_oeis_a257330_R2.main` -> [propext, Classical.choice, Quot.sound]
+- `tools/lint.py` -> ok: true, errors: []
+- `tools/lint.py --code` -> ok: true, errors: []

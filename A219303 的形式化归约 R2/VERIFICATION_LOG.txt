@@ -1,0 +1,14 @@
+=== oeis-a219303.R2 Verification Log (2026-12-15) ===
+Target: OMA.S_oeis_a219303.main
+File: reductions/oeis-a219303.R2.lean
+Module: OMAReductions.R_oeis_a219303_R2
+
+1. Strict Lean 4.33.1 + Mathlib 4.33.1 compilation:
+   Command: "$LEAN_BIN" -DautoImplicit=false -DrelaxedAutoImplicit=false -o /tmp/oma_verify/.lake/build/lib/lean/OMAReductions/R_oeis_a219303_R2.olean /tmp/oma_verify/OMAReductions/R_oeis_a219303_R2.lean
+   Result: COMPILE_EXIT=0 (zero errors, zero warnings).
+
+2. Axiom audit (#print axioms OMA.R_oeis_a219303_R2.main):
+   'OMA.R_oeis_a219303_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+3. Official lint.py check (tools/lint.py from lefttosolve2/open-math-agents main):
+   {"file": "reductions/oeis-a219303.R2.lean", "type": "reduction", "problem": "oeis-a219303.R2", "hypotheses": ["∀ n : ℕ, n ≤ 1000 → ∃ B : ℕ, ∀ k : ℕ, g^[k] n ≤ B", "∀ n : ℕ, 1000 < n → Nat.sqrt n + 1 < n - Nat.sqrt n ^ 2 →\n    (∃ k : ℕ, 1 ≤ k ∧ g^[k] n < n) ∨ (∃ B : ℕ, ∀ k : ℕ, g^[k] n ≤ B)"], "module": "OMAReductions.R_oeis_a219303_R2", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_oeis_a219303_R2.main", "imports": "OMAStatements.S_oeis_a219303", "errors": [], "target": "type_of% @OMA.S_oeis_a219303.main", "decl": "OMA.S_oeis_a219303.main"}
