@@ -6,6 +6,9 @@ Enjoy the charm of AI4Math
 
 ## 最新归档
 
+[easy_03 的 11 份独立成果](left-to-solve/easy03/README.md)覆盖 7 个原始成果包，每项均已单独合并个人仓 PR。官方 11 个独立分支及投稿入口见该索引，子目标依赖和投稿冲突已逐项标注。
+
+
 [Gemini 4 Neon · easy_02 的 13 份归约](left-to-solve/gemini-easy-02/README.md)覆盖 9 个 OEIS 序列，含源码、数学报告和 Lean 验证日志。[个人仓 PR #189](https://github.com/science-prince/ai-math-research-2026/pull/189)。[13 个独立 PR 投稿入口](left-to-solve/gemini-easy-02/README.md#individual)。
 
 ## 投稿对照
