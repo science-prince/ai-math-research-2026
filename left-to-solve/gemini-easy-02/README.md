@@ -2,7 +2,7 @@
 
 Gemini 4 Neon+Gemini 在 `easy_02` 第 11–19 题中完成 13 份 Lean 归约，覆盖 9 个 OEIS 序列。每份归约均附原包的 Lean 4.33.1 验证日志。子目标仍需分别证明。
 
-个人仓归档。官方投稿状态待更新。
+[个人仓 PR #189](https://github.com/science-prince/ai-math-research-2026/pull/189)。13 份 Lean 源码已上传为 [fork 中的独立提交](https://github.com/science-prince/open-math-agents/commit/f3ed8e30838692e21f69a71ebe51c83dd4d5cbcb)。GitHub 暂未将该提交关联至投稿分支，尚无官方 PR。
 
 | 编号 | 归约 | 主要进展 | 材料 |
 |---|---|---|---|
