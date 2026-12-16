@@ -2,17 +2,17 @@
 
 Enjoy the charm of AI4Math
 
-这里收录数学题目的 Lean 证明、短证明改进、数学说明和可复现验证记录。[近期归档](#近期归档)按个人仓 PR 排列，可直接打开研究材料和对应投稿。[按主题查找](#成果索引)可浏览256 项成果。打开题目 README 或 Lean 源码可查看精确目标、来源及现有验证材料。
+这里收录数学题目的 Lean 证明、短证明改进、数学说明和可复现验证记录。[近期归档](#近期归档)按个人仓 PR 排列，可直接打开研究材料和对应投稿。[按主题查找](#成果索引)可浏览 256 项成果。打开题目 README 或 Lean 源码可查看精确目标、来源及现有验证材料。
 
 ## 最新归档
 
-[Gemini 4 Neon · easy_02 的 13 份归约](left-to-solve/gemini-easy-02/README.md)覆盖 9 个 OEIS 序列，含源码、数学报告和 Lean 验证日志。个人仓归档。[官方投稿进度](left-to-solve/gemini-easy-02/README.md)。
+[Gemini 4 Neon · easy_02 的 13 份归约](left-to-solve/gemini-easy-02/README.md)覆盖 9 个 OEIS 序列，含源码、数学报告和 Lean 验证日志。[个人仓 PR #189](https://github.com/science-prince/ai-math-research-2026/pull/189)。[官方投稿进度](left-to-solve/gemini-easy-02/README.md)。
 
 ## 投稿对照
 
 [查看个人仓与 Left to Solve 的逐题对照](%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md)。表中分别记录已上传、已通过 Lean 验证、官方验收及合并。 12 月 13 日 Gemini 两批成果和补投结果见对照表。12 月 14 日新增 36 项 Gemini 4 Neon 研究（35 项归约、1 项子命题证明），[个人仓 PR #150](https://github.com/science-prince/ai-math-research-2026/pull/150)；已提交[官方批次 PR #292799](https://github.com/lefttosolve2/open-math-agents/pull/292799)，待官方逐文件验证。
 
-本次补投的 9 份 Lean 稿件已提交至 6 个官方 PR，包含 MO 129710 的归约 [#300548](https://github.com/lefttosolve2/open-math-agents/pull/300548)、A093489 的归约 [#300552](https://github.com/lefttosolve2/open-math-agents/pull/300552)、MSE 158293 的新版短证 [#300555](https://github.com/lefttosolve2/open-math-agents/pull/300555)、第 15 题 [#300556](https://github.com/lefttosolve2/open-math-agents/pull/300556)、Gemini 四稿 [#300557](https://github.com/lefttosolve2/open-math-agents/pull/300557) 及纪录素数间隙 [#300558](https://github.com/lefttosolve2/open-math-agents/pull/300558)。
+此前补投的 9 份 Lean 稿件已提交至 6 个官方 PR，包含 MO 129710 的归约 [#300548](https://github.com/lefttosolve2/open-math-agents/pull/300548)、A093489 的归约 [#300552](https://github.com/lefttosolve2/open-math-agents/pull/300552)、MSE 158293 的新版短证 [#300555](https://github.com/lefttosolve2/open-math-agents/pull/300555)、第 15 题 [#300556](https://github.com/lefttosolve2/open-math-agents/pull/300556)、Gemini 四稿 [#300557](https://github.com/lefttosolve2/open-math-agents/pull/300557) 及纪录素数间隙 [#300558](https://github.com/lefttosolve2/open-math-agents/pull/300558)。
 
 ## 近期归档
 
