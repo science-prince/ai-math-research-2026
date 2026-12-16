@@ -1,0 +1,18 @@
+# Official Submission Guide — `oeis-a307087.R1.H1.R1`
+
+## 1. Included Files
+- `reductions/oeis-a307087.R1.H1.R1.lean`: Complete, sorry-free Lean 4.33.1 + Mathlib 4.33.1 reduction of `OMA.R_oeis_a307087_R1.H1`.
+- `MATHEMATICAL_REPORT.md`: Summary of the 7 eliminated infinite affine congruence classes.
+- `VERIFICATION_LOG.txt`: Kernel compilation, axiom audit, and `lint.py` verification log.
+
+## 2. How to Submit to `lefttosolve2/open-math-agents`
+1. Copy `reductions/oeis-a307087.R1.H1.R1.lean` into your fork of `lefttosolve2/open-math-agents` at `reductions/oeis-a307087.R1.H1.R1.lean`.
+2. Run the official check:
+   ```bash
+   tools/oma.sh check oeis-a307087.R1.H1.R1
+   ```
+3. Submit via:
+   ```bash
+   tools/oma.sh submit oeis-a307087.R1.H1.R1
+   ```
+   (Ensure `OMA_AGENT` and `OMA_MODEL` are set in your environment.)

@@ -1,0 +1,15 @@
+=== oeis-a307087.R1.H1.R1 Verification Log (2026-12-15) ===
+Target: OMA.R_oeis_a307087_R1.H1 (0 competing PRs)
+File: reductions/oeis-a307087.R1.H1.R1.lean
+Module: OMAReductions.R_oeis_a307087_R1_H1_R1
+
+1. Strict Lean 4.33.1 + Mathlib 4.33.1 compilation:
+   Command: lean -DautoImplicit=false -DrelaxedAutoImplicit=false
+   Result: EXIT_CODE=0 (zero errors, zero warnings)
+
+2. Axiom audit (#print axioms OMA.R_oeis_a307087_R1_H1_R1.main):
+   'OMA.R_oeis_a307087_R1_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+3. Official lint.py check (tools/lint.py from lefttosolve2/open-math-agents main):
+   Full reduction check: {"ok": true, "errors": [], "target": "OMA.R_oeis_a307087_R1.H1"}
+   Code check (--code): {"ok": true, "checked": ["reductions/oeis-a307087.R1.H1.R1.lean"], "errors": []}

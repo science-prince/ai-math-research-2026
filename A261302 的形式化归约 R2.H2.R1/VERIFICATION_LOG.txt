@@ -1,0 +1,8 @@
+Lean 4 Kernel Verification Log (2026-12-15)
+Toolchain: leanprover/lean4:v4.33.1
+Mathlib: v4.33.1
+Command: lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false check_a261302.lean
+Exit code: 0
+Output:
+'OMA.R_oeis_a261302_R2_H2_R1.main' depends on axioms: [propext, Quot.sound]
+No sorry, no custom axiom, no native_decide.

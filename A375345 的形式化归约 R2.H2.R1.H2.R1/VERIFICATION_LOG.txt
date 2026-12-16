@@ -1,0 +1,11 @@
+=== 1. Lean 4.33.1 Strict Kernel Check ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+STRICT_COMPILE_EXIT=0
+
+=== 2. Axiom Audit ===
+'OMA.R_oeis_a375345_R2_H2_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOM_EXIT=0
+
+=== 3. Official lint.py --code Check ===
+{"ok": true, "checked": ["OMAReductions/R_oeis_a375345_R2_H2_R1_H2_R1.lean"], "errors": []}
+LINT_CODE_EXIT=0
