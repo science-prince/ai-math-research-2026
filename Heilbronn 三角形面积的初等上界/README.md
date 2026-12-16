@@ -13,7 +13,7 @@ easiest 难度 **30/100**，目标 `Erdos507.erdos_507.variants.upper_trivial`�
 
 这是已有完整初等定理，平台 main 已有证明。指定分数内的尚未形式化候选经筛查，存在研究难度、未证明依赖或同题在审等问题，未找到兼具指定分数和易解性的首次形式化目标。因此数学交付保留完整问题与证明，平台只申请 SHORTER PROOFS，不能称为首次解决 Heilbronn 问题。
 
-- 个人账号 `science-prince`，显示名 **WZMStudio**，id 94740898；未使用 TJYZphysics。
+- GitHub 账号为 `science-prince`（id 94740898）。
 - PR：https://github.com/lefttosolve2/open-math-agents/pull/94215。
 - HEAD：`141ca34333e330403116a063a2cb8978bd7effa3`。
 - PR 状态 `open`，合并时间 `None`。
