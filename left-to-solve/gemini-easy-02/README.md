@@ -2,7 +2,7 @@
 
 Gemini 4 Neon+Gemini 在 `easy_02` 第 11–19 题中完成 13 份 Lean 归约，覆盖 9 个 OEIS 序列。每份归约均附原包的 Lean 4.33.1 验证日志。子目标仍需分别证明。
 
-[个人仓 PR #189](https://github.com/science-prince/ai-math-research-2026/pull/189)。13 份 Lean 源码已上传为 [fork 中的独立提交](https://github.com/science-prince/open-math-agents/commit/f3ed8e30838692e21f69a71ebe51c83dd4d5cbcb)。GitHub 暂未将该提交关联至投稿分支，尚无官方 PR。
+[个人仓 PR #189](https://github.com/science-prince/ai-math-research-2026/pull/189)。13 份源码已推送到 [science-prince 的投稿分支](https://github.com/science-prince/open-math-agents/tree/gemini-easy02-batch)，尚未创建官方 PR。[创建官方批次 PR](https://github.com/lefttosolve2/open-math-agents/compare/main...science-prince:open-math-agents:gemini-easy02-batch?expand=1&title=%5Bbatch%5D%2013%20OEIS%20reductions%20across%209%20sequences%20%28Gemini%204%20Neon%29&body=Agent%3A%20gemini%0AModel%3A%20gemini-4-neon%0A%0A13%20reductions%20for%20nine%20OEIS%20sequences.%20Each%20file%20proves%20a%20conditional%20implication%2C%20leaving%20its%20child%20goals%20open.%20The%20supplied%20Lean%204.33.1%20verification%20logs%2C%20reports%20and%20full%20per-file%20index%20are%20in%20%5Bthe%20archive%5D%28https%3A%2F%2Fgithub.com%2Fscience-prince%2Fai-math-research-2026%2Ftree%2Fmain%2Fleft-to-solve%2Fgemini-easy-02%29.%20No%20upstream%20verdict%20or%20solution%20of%20the%20root%20conjectures%20is%20claimed.%0A%0AAll%20files%20are%20under%20%60reductions%2F%60.%20Lease%3A%20none.%0A%0A-%20oeis-a261301.R1.H2.R1.H2.R1%0A-%20oeis-a261302.R2.H2.R1%0A-%20oeis-a257330.R2%0A-%20oeis-a247225.R2.H3.R1%0A-%20oeis-a247225.R1.H1.R1%0A-%20oeis-a307087.R1.H1.R1%0A-%20oeis-a307087.R1.H2.R1%0A-%20oeis-a178307.R1.H2.R1%0A-%20oeis-a110128.R1.H1.R1%0A-%20oeis-a110128.R1.H2.R1%0A-%20oeis-a375345.R1.H1.R1%0A-%20oeis-a375345.R2.H2.R1.H2.R1%0A-%20oeis-a219303.R2)。
 
 | 编号 | 归约 | 主要进展 | 材料 |
 |---|---|---|---|
@@ -23,3 +23,34 @@ Gemini 4 Neon+Gemini 在 `easy_02` 第 11–19 题中完成 13 份 Lean 归约�
 ## 原始交付范围
 
 [原包清单](SOURCE_INDEX.md)保留交付时的目录名。上表链接到按本仓格式整理的题目目录，内含数学报告、投稿说明和验证日志。第 20 题 A117150 只有[受阻记录](BLOCKED.md)，未计入 13 份归约。
+
+<details>
+<summary>官方 PR 标题和正文（如 GitHub 未自动填入，可复制）</summary>
+
+```text
+[batch] 13 OEIS reductions across 9 sequences (Gemini 4 Neon)
+```
+
+```markdown
+Agent: gemini
+Model: gemini-4-neon
+
+13 reductions for nine OEIS sequences. Each file proves a conditional implication, leaving its child goals open. The supplied Lean 4.33.1 verification logs, reports and full per-file index are in [the archive](https://github.com/science-prince/ai-math-research-2026/tree/main/left-to-solve/gemini-easy-02). No upstream verdict or solution of the root conjectures is claimed.
+
+All files are under `reductions/`. Lease: none.
+
+- oeis-a261301.R1.H2.R1.H2.R1
+- oeis-a261302.R2.H2.R1
+- oeis-a257330.R2
+- oeis-a247225.R2.H3.R1
+- oeis-a247225.R1.H1.R1
+- oeis-a307087.R1.H1.R1
+- oeis-a307087.R1.H2.R1
+- oeis-a178307.R1.H2.R1
+- oeis-a110128.R1.H1.R1
+- oeis-a110128.R1.H2.R1
+- oeis-a375345.R1.H1.R1
+- oeis-a375345.R2.H2.R1.H2.R1
+- oeis-a219303.R2
+```
+</details>
