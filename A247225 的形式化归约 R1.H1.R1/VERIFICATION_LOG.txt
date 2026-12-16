@@ -1,0 +1,19 @@
+=== oeis-a247225.R1.H1.R1 Verification Log (2026-12-15) ===
+Target: OMA.R_oeis_a247225_R1.H1 (0 competing PRs, 14 pts)
+File: reductions/oeis-a247225.R1.H1.R1.lean
+Module: OMAReductions.R_oeis_a247225_R1_H1_R1
+
+1. Parent module compilation:
+   Command: lake build OMAReductions.R_oeis_a247225_R1
+   Result: Build completed successfully (3008 jobs).
+
+2. Strict Lean 4.33.1 + Mathlib 4.33.1 single-file compilation:
+   Command: "$LEAN_BIN" -DautoImplicit=false -DrelaxedAutoImplicit=false -o /tmp/oma_verify/.lake/build/lib/lean/OMAReductions/R_oeis_a247225_R1_H1_R1.olean /tmp/oma_verify/OMAReductions/R_oeis_a247225_R1_H1_R1.lean
+   Result: COMPILE_EXIT=0 (zero errors, zero warnings).
+
+3. Axiom audit (#print axioms OMA.R_oeis_a247225_R1_H1_R1.main):
+   'OMA.R_oeis_a247225_R1_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+   Result: AUDIT_EXIT=0 (standard axioms only; no sorry, no extra axiom, no native_decide).
+
+4. Official lint.py check (tools/lint.py from lefttosolve2/open-math-agents main):
+   {"file": "reductions/oeis-a247225.R1.H1.R1.lean", "type": "reduction", "problem": "oeis-a247225.R1.H1.R1", "hypotheses": ["∀ p q s t : ℕ, p.Prime → q.Prime → p < q → 0 < s → 0 < t →\n    (∀ i, 1 ≤ i → a i ≠ p ^ s * q ^ t) →\n    ∀ N, ∃ i ≥ N, Nat.Coprime (p * q) (a i) ∧ Nat.Coprime (p * q) (a (i + 1))", "∀ m : ℕ,\n    (∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ p < q ∧ q < r ∧\n      p ∣ m ∧ q ∣ m ∧ r ∣ m) →\n    (∀ i, 1 ≤ i → a i ≠ m) →\n    ∀ N, ∃ i ≥ N, Nat.Coprime m (a i) ∧ Nat.Coprime m (a (i + 1))"], "module": "OMAReductions.R_oeis_a247225_R1_H1_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_oeis_a247225_R1_H1_R1.main", "imports": "OMAReductions.R_oeis_a247225_R1", "errors": [], "target": "OMA.R_oeis_a247225_R1.H1", "prerequisite": "reductions/oeis-a247225.R1.lean", "needsReduction": "oeis-a247225.R1"}

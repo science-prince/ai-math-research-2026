@@ -1,0 +1,13 @@
+=== Lean 4.33.1 Strict Kernel Check ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false OMAReductions/R_oeis_a178307_R1_H2_R1.lean
+EXIT=0 (zero errors, zero warnings)
+
+=== Axiom Audit ===
+#print axioms OMA.R_oeis_a178307_R1_H2_R1.main
+'OMA.R_oeis_a178307_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Official lint.py --code Check ===
+$ python3 /tmp/oma_verify/lint.py --code reductions/oeis-a178307.R1.H2.R1.lean
+{"ok": true, "checked": ["reductions/oeis-a178307.R1.H2.R1.lean"], "errors": []}
+LINT_CODE_EXIT=0

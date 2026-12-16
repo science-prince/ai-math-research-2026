@@ -1,0 +1,4 @@
+Lean 4.33.1 Strict Compile (-DautoImplicit=false -DrelaxedAutoImplicit=false): EXIT=0 (45.3s)
+Axiom Audit (#print axioms OMA.R_oeis_a110128_R1_H1_R1.main): [propext, Classical.choice, Quot.sound]
+Official lint.py (full catalog check): {"ok": true, "errors": [], "target": "OMA.R_oeis_a110128_R1.H1"}
+Official lint.py --code: {"ok": true, "errors": []}

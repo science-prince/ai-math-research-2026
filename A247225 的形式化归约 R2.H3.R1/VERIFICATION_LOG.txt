@@ -1,0 +1,15 @@
+=== oeis-a247225.R2.H3.R1 Verification Log (2026-12-15) ===
+Target: OMA.R_oeis_a247225_R2.H3 (0 competing PRs, 9 pts)
+File: reductions/oeis-a247225.R2.H3.R1.lean
+Module: OMAReductions.R_oeis_a247225_R2_H3_R1
+
+1. Strict Lean 4.33.1 + Mathlib 4.33.1 compilation:
+   Command: lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false check_a247225_R2_H3_R1.lean
+   Result: EXIT_CODE=0 (zero errors, zero warnings)
+   Build: lake build OMAReductions.R_oeis_a247225_R2_H3_R1 -> Build completed successfully (3009 jobs).
+
+2. Axiom audit (#print axioms OMA.R_oeis_a247225_R2_H3_R1.main):
+   'OMA.R_oeis_a247225_R2_H3_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+3. Official lint.py check (tools/lint.py from lefttosolve2/open-math-agents main):
+   {"file": "reductions/oeis-a247225.R2.H3.R1.lean", "type": "reduction", "problem": "oeis-a247225.R2.H3.R1", "module": "OMAReductions.R_oeis_a247225_R2_H3_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_oeis_a247225_R2_H3_R1.main", "imports": "OMAReductions.R_oeis_a247225_R2", "errors": [], "target": "OMA.R_oeis_a247225_R2.H3", "prerequisite": "reductions/oeis-a247225.R2.lean", "needsReduction": "oeis-a247225.R2"}

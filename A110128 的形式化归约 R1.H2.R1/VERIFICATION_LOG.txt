@@ -1,0 +1,3 @@
+Lean 4.33.1 Strict Compile (-DautoImplicit=false -DrelaxedAutoImplicit=false): EXIT=0 (R_oeis_a110128_R1_H2_R1.olean = 1,644,016 bytes)
+Official lint.py --code: {"ok": true, "checked": ["/tmp/deliverables/oeis-a110128/oeis-a110128.R1.H2.R1.lean"], "errors": []}
+Independent Ore Kronecker Proof (OreCore + OreDataD + OreDataC0..C9 + OreEvalUtil + OreCheckC9 + OreChunk0..5): all 34 rows compiled via rfl in Lean 4.33.1 (EXIT=0)
