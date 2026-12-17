@@ -1,0 +1,19 @@
+{
+  "file": "reductions/oeis-a224274.R1.H2.R1.H2.R1.lean",
+  "type": "reduction",
+  "problem": "oeis-a224274.R1.H2.R1.H2.R1",
+  "hypotheses": [
+    "∀ p e : ℕ, p.Prime → 5 ≤ p → 2 ≤ e →\n    ¬ (OMA.S_oeis_a224274.a (p ^ e) ≡ 1 [MOD (p ^ e) ^ 3])",
+    "∀ n : ℕ, 2 ≤ n → Odd n → ¬ n.Prime →\n    (∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ n ∧ q ∣ n) →\n    (∀ p e m j : ℕ, p.Prime → 0 < e → ¬ p ∣ m → n = p ^ e * m → 0 < j →\n      (m - 1) % p ^ j + (3 * m) % p ^ j < p ^ j) →\n    ¬ (OMA.S_oeis_a224274.a n ≡ 1 [MOD n ^ 3])"
+  ],
+  "module": "OMAReductions.R_oeis_a224274_R1_H2_R1_H2_R1",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_oeis_a224274_R1_H2_R1_H2_R1.main",
+  "imports": "OMAReductions.R_oeis_a224274_R1_H2_R1",
+  "errors": [],
+  "target": "OMA.R_oeis_a224274_R1_H2_R1.H2",
+  "prerequisite": "reductions/oeis-a224274.R1.H2.R1.lean",
+  "needsReduction": "oeis-a224274.R1.H2.R1"
+}
