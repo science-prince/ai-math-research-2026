@@ -1,0 +1,14 @@
+{
+  "file": "proofs/oeis-a271671.lean",
+  "type": "proof",
+  "problem": "oeis-a271671",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "imports": "OMAStatements.S_oeis_a271671",
+  "errors": [],
+  "target": "type_of% @OMA.S_oeis_a271671.main",
+  "decl": "OMA.S_oeis_a271671.main",
+  "prerequisite": "statements/oeis-a271671.lean"
+}
