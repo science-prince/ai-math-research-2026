@@ -19,3 +19,8 @@ For base-five repunits, each prime value gives exactly 1/4 to a weighted sum ove
 The three inner ZIPs contain proofs, source acknowledgements, hash manifests and replay scripts. Extract each separately, use the pinned prebuilt Mathlib and Lean 4.33.1, verify SHA256SUMS, and run replay.sh. The MSE 158293 finite calculation also uses g++ and GMP. Independent MSE 158293 and A004061 replay logs are included. Local check outcomes: A004061 8 modules including the supplemental threshold; A020495 3 standalone modules plus isolated mirror/candidate, 9 standard-axiom audits; MSE 158293 11 modules, 56 standard-axiom audits, and exact finite replay.
 
 The official-statement import and current reduction slot must be checked before considering official submission. No upstream PR or acceptance is asserted here.
+
+
+## Upstream submission update (2026-12-17)
+
+Personal archive [#210](https://github.com/science-prince/ai-math-research-2026/pull/210) is merged. The related A020495 diagonal-ratio reduction was filed as [official PR #303346](https://github.com/lefttosolve2/open-math-agents/pull/303346), open at the status check. The archive's isolated-mirror replay is not an official verdict; the submitted file and the archived auxiliary results must be assessed separately. No filing is claimed for the other two research stages.
