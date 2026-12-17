@@ -1,0 +1,19 @@
+{
+  "file": "reductions/oeis-a220848.R2.H1.R1.lean",
+  "type": "reduction",
+  "problem": "oeis-a220848.R2.H1.R1",
+  "hypotheses": [
+    "∀ m : ℕ, 1024 < m → Odd m → 7 ≤ m.divisors.card → Odd m.divisors.card →\n    let A := OMA.S_oeis_a220848.a m\n    let p := Nat.nthRoot 3 A\n    m < p ^ 2 → p.Prime → A ≠ 1 + p + p ^ 3",
+    "∀ m : ℕ, 1024 < m → Even m → 7 ≤ m.divisors.card → ¬ 12 ∣ m →\n    let A := OMA.S_oeis_a220848.a m\n    let p := Nat.nthRoot 3 A\n    m < p ^ 2 → p.Prime → A ≠ 1 + p + p ^ 3"
+  ],
+  "module": "OMAReductions.R_oeis_a220848_R2_H1_R1",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_oeis_a220848_R2_H1_R1.main",
+  "imports": "OMAReductions.R_oeis_a220848_R2",
+  "errors": [],
+  "target": "OMA.R_oeis_a220848_R2.H1",
+  "prerequisite": "reductions/oeis-a220848.R2.lean",
+  "needsReduction": "oeis-a220848.R2"
+}
