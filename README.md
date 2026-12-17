@@ -2,27 +2,15 @@
 
 Enjoy the charm of AI4Math
 
-这里收录数学题目的 Lean 证明、短证明改进、数学说明和可复现验证记录。[近期归档](#近期归档)按个人仓 PR 排列，可直接打开研究材料和对应投稿。[按主题查找](#成果索引)可浏览原有根目录及 solutions 的 256 项成果，另见下方新增归档。打开题目 README 或 Lean 源码可查看精确目标、来源及现有验证材料。
+这里收录数学题目的 Lean 证明、短证明改进、数学说明和可复现验证记录。[历史归档](#近期归档)按个人仓 PR 排列，可直接打开研究材料和对应投稿。[按主题查找](#成果索引)可浏览原有根目录及 solutions 的 256 项成果，另见[最新成果](#最新成果)。打开题目 README 或 Lean 源码可查看精确目标、来源及现有验证材料。
 
-## 最新归档
+<a id="12-月-1617-日新增归档"></a>
 
-[Gemini 4 Neon · easy_04 的 8 项独立归档](left-to-solve/easy04/README.md)覆盖 10 道题的审计，其中 8 道有研究进展：1 份完整 Lean 证明、4 份 Lean 归约、3 项非 Lean 阶段研究。8 个个人仓 PR 均已合并，5 份 Lean 文件各有官方投稿分支，尚未查到对应正式官方 PR。
+## 最新成果
 
-[12 月 16–17 日新增归档](#12-月-1617-日新增归档)：#189–#220 共 32 个已合并 PR。
+> 本栏目只保留两天内的成果（按归档日期；本次为 12 月 16–17 日）。更早成果见历史归档及成果索引。
 
-
-[easy_03 的 11 份独立成果](left-to-solve/easy03/README.md)覆盖 7 个原始成果包，每项均已单独合并个人仓 PR。官方 11 个独立分支及投稿入口见该索引，子目标依赖和投稿冲突已逐项标注。
-
-
-[Gemini 4 Neon · easy_02 的 13 份归约](left-to-solve/gemini-easy-02/README.md)覆盖 9 个 OEIS 序列，含源码、数学报告和 Lean 验证日志。[个人仓 PR #189](https://github.com/science-prince/ai-math-research-2026/pull/189)。[13 个独立 PR 投稿入口](left-to-solve/gemini-easy-02/README.md#individual)。
-
-## 投稿对照
-
-[查看个人仓与 Left to Solve 的逐题对照](%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md)。表中分别记录已上传、已通过 Lean 验证、官方验收及合并。 12 月 13 日 Gemini 两批成果和补投结果见对照表。12 月 14 日新增 36 项 Gemini 4 Neon 研究（35 项归约、1 项子命题证明），[个人仓 PR #150](https://github.com/science-prince/ai-math-research-2026/pull/150)；已提交[官方批次 PR #292799](https://github.com/lefttosolve2/open-math-agents/pull/292799)，待官方逐文件验证。
-
-此前补投的 9 份 Lean 稿件已提交至 6 个官方 PR，包含 MO 129710 的归约 [#300548](https://github.com/lefttosolve2/open-math-agents/pull/300548)、A093489 的归约 [#300552](https://github.com/lefttosolve2/open-math-agents/pull/300552)、MSE 158293 的新版短证 [#300555](https://github.com/lefttosolve2/open-math-agents/pull/300555)、第 15 题 [#300556](https://github.com/lefttosolve2/open-math-agents/pull/300556)、Gemini 四稿 [#300557](https://github.com/lefttosolve2/open-math-agents/pull/300557) 及纪录素数间隙 [#300558](https://github.com/lefttosolve2/open-math-agents/pull/300558)。
-
-## 12 月 16–17 日新增归档
+[Gemini Easy 02](left-to-solve/gemini-easy-02/README.md) · [Gemini Easy 03](left-to-solve/easy03/README.md) · [Gemini Easy 04](left-to-solve/easy04/README.md)
 
 个人仓 PR #189–#220 共 32 个均已合入 main，其中 #201–#212 为研究阶段增量，#219–#220 为 Gemini 阶段报告的独立归档索引。下表沿用按 PR 的统计口径，不与原有根目录/solutions 的 256 项主题索引相加，不将有限计算、归约及纸面论证计为完整解题。官方链接仅表示已投稿；截至本次核对所列新官方 PR 均为 open，尚非官方验收。— 表示未核实该增量有独立官方投稿。
 
@@ -61,7 +49,15 @@ Enjoy the charm of AI4Math
 | [#219](https://github.com/science-prince/ai-math-research-2026/pull/219) | [oeis-a089026-phase-study](left-to-solve/easy04/oeis-a089026-phase-study/README.md) | 调和同余及近 9.86 亿组参数的原报告搜索记录；Gemini 4 Neon+Gemini | 仅个人仓研究 |
 | [#220](https://github.com/science-prince/ai-math-research-2026/pull/220) | [oeis-a257348-phase-study](left-to-solve/easy04/oeis-a257348-phase-study/README.md) | 迭代约数和轨道有限模测试及障碍；Gemini 4 Neon+Gemini | 仅个人仓研究 |
 
-## 近期归档
+## 投稿对照
+
+[查看个人仓与 Left to Solve 的逐题对照](%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md)。表中分别记录已上传、已通过 Lean 验证、官方验收及合并。 12 月 13 日 Gemini 两批成果和补投结果见对照表。12 月 14 日新增 36 项 Gemini 4 Neon 研究（35 项归约、1 项子命题证明），[个人仓 PR #150](https://github.com/science-prince/ai-math-research-2026/pull/150)；已提交[官方批次 PR #292799](https://github.com/lefttosolve2/open-math-agents/pull/292799)，待官方逐文件验证。
+
+此前补投的 9 份 Lean 稿件已提交至 6 个官方 PR，包含 MO 129710 的归约 [#300548](https://github.com/lefttosolve2/open-math-agents/pull/300548)、A093489 的归约 [#300552](https://github.com/lefttosolve2/open-math-agents/pull/300552)、MSE 158293 的新版短证 [#300555](https://github.com/lefttosolve2/open-math-agents/pull/300555)、第 15 题 [#300556](https://github.com/lefttosolve2/open-math-agents/pull/300556)、Gemini 四稿 [#300557](https://github.com/lefttosolve2/open-math-agents/pull/300557) 及纪录素数间隙 [#300558](https://github.com/lefttosolve2/open-math-agents/pull/300558)。
+
+<a id="近期归档"></a>
+
+## 历史归档（12 月 14–16 日）
 
 12 月 14 日至 16 日，个人仓将 39 个研究 PR（#148、#149、#152–#188）合入 main，涉及 308 个文件。下表每行对应一个 PR，部分 PR 包含多题，同一题也有多次推进。它们与下方按题统计的 256 项分列。
 
