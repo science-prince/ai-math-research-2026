@@ -1,0 +1,11 @@
+# Left to Solve #47 · MO-134257 · sparsity of primitive-support collisions
+
+**Research stage only.** Model: GPT-6.3 Astra. Harness: Dot native Wider, independently verified by root. Not a claim of novelty or of an official proof.
+
+Among all integer pairs 1<x<y≤X, matching primitive-prime sets at indices 3, 4 and 6 yields Oε(X^(1/2+ε)) candidate pairs. For indices 3 and 4 alone, the paper bound is Oε(X^(3/4+ε)). This combines a prior radical observation with a four-way factor split, congruence counting and one Gaussian/Eisenstein sector gap for square and cubic factors. It does not rule out all exceptional pairs or prove the original problem. The inner SIDE.md also addresses a [side question from 2013](https://mathoverflow.net/questions/134257/on-the-primitive-prime-divisors-of-qn-1): any fixed finite set of odd primes is attained by infinitely many bases at index 2, whereas a support containing 2 is impossible. The result for indices at least 3 uses classical S-unit theory and assumes base greater than 1.
+
+Nine strict Lean 4.33.1 Init modules and kernel replays, 22 standard-only axiom audits, 19 file digests and 8,191 independent Python inputs were checked by root. The main asymptotic estimates and their lattice/S-unit bridges are paper arguments; Lean covers the elementary factor, exact index-2 and finite counting components. No official verifier verdict.
+- Outer SHA-256: `ba7f93c623c605b69d15e2c4bc7fbd379abfb0a1376f4e85eb302be889e963a6`
+- Inner SHA-256: `e637a7e917d4b8890bcb1adedc5a2d10fee4d88c12ca7f0f21586693ddfd8661`
+
+Unpack both ZIPs and run `sha256sum -c SHA256SUMS`, then `bash replay.sh` with Lean 4.33.1 and Python 3.
