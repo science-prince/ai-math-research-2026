@@ -1,0 +1,63 @@
+AUDIT.md: OK
+Cut.lean: OK
+Orbit.lean: OK
+PROOF.md: OK
+README.md: OK
+SOURCES.md: OK
+Streams.lean: OK
+angles.h: OK
+audit.py: OK
+counts.tsv: OK
+direct.cpp: OK
+make_angles.py: OK
+replay.log: OK
+replay.py: OK
+shape.cpp: OK
+verify.h: OK
+witnesses.sha256: OK
+'Shapes.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shapes.atMostOne' depends on axioms: [propext, Quot.sound]
+'Shapes.excludesRepeat' depends on axioms: [propext, Quot.sound]
+replaying Orbit
+'Sweep.interpolate' depends on axioms: [propext, Quot.sound]
+'Sweep.star' does not depend on any axioms
+'Sweep.shiftingBase' depends on axioms: [propext, Quot.sound]
+replaying Streams
+'Cut.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.lower' depends on axioms: [propext, Quot.sound]
+'Cut.capacityLine' depends on axioms: [propext, Quot.sound]
+'Cut.exactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.pairedStep' depends on axioms: [propext, Quot.sound]
+replaying Cut
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Shapes.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shapes.atMostOne' depends on axioms: [propext, Quot.sound]
+'Shapes.excludesRepeat' depends on axioms: [propext, Quot.sound]
+'Sweep.interpolate' depends on axioms: [propext, Quot.sound]
+'Sweep.star' does not depend on any axioms
+'Sweep.shiftingBase' depends on axioms: [propext, Quot.sound]
+'Cut.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.lower' depends on axioms: [propext, Quot.sound]
+'Cut.capacityLine' depends on axioms: [propext, Quot.sound]
+'Cut.exactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.pairedStep' depends on axioms: [propext, Quot.sound]
+Regenerated shape tables q=5..39 agree with the frozen counts and checksums
+literal n=4 size=7 mono=6 monoL=4 OK
+literal n=6 size=28 mono=12 monoL=10 OK
+literal n=8 size=114 mono=32 monoL=30 OK
+literal n=10 size=466 mono=96 monoL=94 OK
+literal n=12 size=1891 mono=318 monoL=316 OK
+literal n=14 size=7645 mono=1098 monoL=1096 OK
+literal n=16 size=30841 mono=3858 monoL=3856 OK
+literal n=18 size=124174 mono=13800 monoL=13798 OK
+literal n=20 size=499319 mono=49942 monoL=49940 OK
+literal n=22 size=2005972 mono=182364 monoL=182362 OK
+literal n=24 size=8053063 mono=671094 monoL=671092 OK
+literal n=26 size=32311666 mono=2485536 monoL=2485534 OK
+literal n=28 size=129589531 mono=9256398 monoL=9256396 OK
+Python shape audit q=5..39: 23832 ordered gap words; all rotations individually checked
+Literal witness hashes + popcounts n=4..28 and independent predecessor scan n=22: OK
+All 38 count rows: Burnside, capacity and dimension formulas OK
+Regenerating q=41..79 (several minutes)
+All 38 shape tables and checksums match; q through 79 verified
+PASS full
