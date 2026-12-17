@@ -19,3 +19,7 @@
 - `q116/A183128-column-polynomial-moments.zip`  SHA-256: `2ae469447f8f6841e5b06707ba57ab4ab14b5b0753d6909dac388fd5abe2cc54`
 
 Bundle SHA-256: `b9c5dc9388a145e207bb081e974fd09e46f74ba71acb602212c530fadf959de1`.
+
+## Upstream submission update (2026-12-17)
+
+Personal archive [#202](https://github.com/science-prince/ai-math-research-2026/pull/202) is merged. The matching #5 shorter proof is filed as [#302387](https://github.com/lefttosolve2/open-math-agents/pull/302387), and the #62 four-tag reduction as [#302459](https://github.com/lefttosolve2/open-math-agents/pull/302459). Both were open at the status check. These links do not establish upstream acceptance or cover the other research packages.
