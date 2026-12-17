@@ -1,6 +1,6 @@
 # easy_04 独立成果
 
-5 份 Lean 文件与 1 份数值研究报告已分别建立并合并个人仓 PR。5 个官方投稿分支各含一份 Lean 文件，作者及提交者均为 science-prince。点击“创建 PR”可打开预填标题和正文的官方投稿页面。
+Gemini 4 Neon+Gemini：第 31–40 题共 10 道，8 道有研究进展（1 份完整 Lean 证明、4 份归约、3 项非 Lean 阶段研究），8 个个人仓 PR #213–#220 均已合并。原始交付包 24 个文件已逐项比对个人仓 Git blob，全部一致。#31 已有他人解决，#32 因已有外部解答跳过。5 个官方投稿分支各含一份 Lean 文件，作者及提交者均为 science-prince。截至 2026-12-17 核对，5 个 fork 分支存在，未查到对应的正式官方 PR。点击“创建 PR”可打开预填标题和正文的官方投稿页面。
 
 原始交付包将 5 份 Lean 文件的本地检查标记为 accepted，并附独立审阅报告。官方 CI 与验收状态以各 PR 为准。数值研究没有对应可投稿的 Lean 文件。
 
@@ -12,7 +12,8 @@
 | [`oeis-a249943.R1.H2.R1`](oeis-a249943.R1.H2.R1/README.md) | 建立入列下标与界的联系，证明前 19 项并将剩余情况按奇偶性和素合性拆分。 | [#216](https://github.com/science-prince/ai-math-research-2026/pull/216) | [创建独立 PR](https://github.com/lefttosolve2/open-math-agents/compare/main...science-prince:open-math-agents:easy04-oeis-a249943-R1-H2-R1?expand=1&title=Reduction%3A%20oeis-a249943.R1.H2.R1&body=This%20PR%20contains%20%60reductions%2Foeis-a249943.R1.H2.R1.lean%60.%20The%20supplied%20Lean%204.33.1%20verification%20record%20reports%20accepted.%20The%20exact%20statement%2C%20scope%20and%20review%20record%20are%20archived%20at%20https%3A%2F%2Fgithub.com%2Fscience-prince%2Fai-math-research-2026%2Ftree%2Fmain%2Fleft-to-solve%2Feasy04%2Foeis-a249943.R1.H2.R1.%20This%20is%20a%20conditional%20reduction%2C%20with%20its%20remaining%20hypotheses%20stated%20in%20the%20source.) |
 | [`oeis-a308009.R1`](oeis-a308009.R1/README.md) | 构造移动最小值归约，将目标分成三个假设。 | [#217](https://github.com/science-prince/ai-math-research-2026/pull/217) | [创建独立 PR](https://github.com/lefttosolve2/open-math-agents/compare/main...science-prince:open-math-agents:easy04-oeis-a308009-R1?expand=1&title=Reduction%3A%20oeis-a308009.R1&body=This%20PR%20contains%20%60reductions%2Foeis-a308009.R1.lean%60.%20The%20supplied%20Lean%204.33.1%20verification%20record%20reports%20accepted.%20The%20exact%20statement%2C%20scope%20and%20review%20record%20are%20archived%20at%20https%3A%2F%2Fgithub.com%2Fscience-prince%2Fai-math-research-2026%2Ftree%2Fmain%2Fleft-to-solve%2Feasy04%2Foeis-a308009.R1.%20This%20is%20a%20conditional%20reduction%2C%20with%20its%20remaining%20hypotheses%20stated%20in%20the%20source.) |
 | [`oeis-a243700-numerical-study`](oeis-a243700-numerical-study/README.md) | 归档有限数值计算结果与第七条斜率的猜想。 | [#218](https://github.com/science-prince/ai-math-research-2026/pull/218) | 未提供可投稿的 Lean 文件 |
-
+| [`oeis-a089026-phase-study`](oeis-a089026-phase-study/README.md) | 近 9.86 亿组参数的报告搜索记录与调和同余研究障碍；无独立可复现程序。 | [#219](https://github.com/science-prince/ai-math-research-2026/pull/219) | 仅个人仓阶段研究 |
+| [`oeis-a257348-phase-study`](oeis-a257348-phase-study/README.md) | 迭代约数和轨道的有限模排查，仅适用于被测试模数。 | [#220](https://github.com/science-prince/ai-math-research-2026/pull/220) | 仅个人仓阶段研究 |
 
 ## 数值研究的结论范围
 
