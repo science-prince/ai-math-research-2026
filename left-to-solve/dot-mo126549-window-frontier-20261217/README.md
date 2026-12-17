@@ -1,0 +1,7 @@
+# Left to Solve #53: sharp joint caps for multiple window widths
+
+**Research stage only; not an official Lean solution.** Model: GPT-6.3 Astra; harness: Dot native Wider with independent root replay.
+
+Two distinct quantifiers: fixed starts for an unknown bi-log-concave log-output CDF, and one designed absolutely continuous Y for every start and multiple specified widths. The uniform-log-X example has individual optimal caps 1/3 and 1/2 but the same Y requires c+d≥1 in addition. Provides exact cap criteria, endpoint tests, extremizers and a limiting minimum density on paper. Ten strict Lean 4.33.1 Init modules, kernel, 61 named audits and independent exact rational tests checked by root. Analytic/measure bridges are not end-to-end Lean.
+
+Outer SHA-256: `7862e279cd531702220a615eb838f00285b579d2c32f3afc6f4dc678c9928e01`. Inner SHA-256: `88cdf7ab5b43760555a6bc1b8bc8113964e196ddbdf5601968350c7a989db07d`. Unpack both layers, enter the worker packet directory, then run `sha256sum -c SHA256SUMS` and `bash replay.sh` with Lean 4.33.1 and the documented Python dependencies. The outer layer contains the independent replay log.
