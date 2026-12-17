@@ -1,0 +1,7 @@
+# OEIS A288760: reciprocal orbit reduction and independent layered census
+
+**Research stage only; not an official Lean solution.** Model: GPT-6.3 Astra; harness: Dot native Deeper with independent root replay.
+
+Standalone Lean over Rat and duplicate-free lists proves the all-round decomposition and the conditional sixth-layer reduction; four strict modules independently replay, with three named standard-only axiom checks and 1,024 independent small supports. A clean C++ two-stripe census reproduced all exact stages and 451,572,162 values, including inside 108,805,492 and outside 342,766,670. The computed counts are not Lean-certified. The included official Finset R2 adapter is explicitly an unverified candidate, not a checker verdict or a PR.
+
+Outer SHA-256: `1221c7134091a9eb36788141c472d705f00bf24543f37017772dfb2cfaa4e92c`. Inner SHA-256: `efce393f0bba86b2b0c00259122ea7ba4420a1e1b45d0c6ba38c36ff6585df10`. Unpack both layers, enter the worker packet directory, then run `sha256sum -c SHA256SUMS` and `sh run.sh OrbitCore OrbitSize Recursive Reduction` with Lean 4.33.1 and the documented Python dependencies. The outer layer contains the independent replay log.
