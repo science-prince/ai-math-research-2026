@@ -2,11 +2,13 @@
 
 Enjoy the charm of AI4Math
 
-这里收录数学题目的 Lean 证明、短证明改进、数学说明和可复现验证记录。[近期归档](#近期归档)按个人仓 PR 排列，可直接打开研究材料和对应投稿。[按主题查找](#成果索引)可浏览 256 项成果。打开题目 README 或 Lean 源码可查看精确目标、来源及现有验证材料。
+这里收录数学题目的 Lean 证明、短证明改进、数学说明和可复现验证记录。[近期归档](#近期归档)按个人仓 PR 排列，可直接打开研究材料和对应投稿。[按主题查找](#成果索引)可浏览原有根目录及 solutions 的 256 项成果，另见下方新增归档。打开题目 README 或 Lean 源码可查看精确目标、来源及现有验证材料。
 
 ## 最新归档
 
-[easy_04 的 6 项独立归档](left-to-solve/easy04/README.md)包含 5 份 Lean 成果和 1 份数值报告。每项有独立个人仓 PR，5 份 Lean 文件各有官方投稿分支。
+[Gemini 4 Neon · easy_04 的 8 项独立归档](left-to-solve/easy04/README.md)覆盖 10 道题的审计，其中 8 道有研究进展：1 份完整 Lean 证明、4 份 Lean 归约、3 项非 Lean 阶段研究。8 个个人仓 PR 均已合并，5 份 Lean 文件各有官方投稿分支，尚未查到对应正式官方 PR。
+
+[12 月 16–17 日新增归档](#12-月-1617-日新增归档)：#189–#220 共 32 个已合并 PR。
 
 
 [easy_03 的 11 份独立成果](left-to-solve/easy03/README.md)覆盖 7 个原始成果包，每项均已单独合并个人仓 PR。官方 11 个独立分支及投稿入口见该索引，子目标依赖和投稿冲突已逐项标注。
@@ -19,6 +21,45 @@ Enjoy the charm of AI4Math
 [查看个人仓与 Left to Solve 的逐题对照](%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md)。表中分别记录已上传、已通过 Lean 验证、官方验收及合并。 12 月 13 日 Gemini 两批成果和补投结果见对照表。12 月 14 日新增 36 项 Gemini 4 Neon 研究（35 项归约、1 项子命题证明），[个人仓 PR #150](https://github.com/science-prince/ai-math-research-2026/pull/150)；已提交[官方批次 PR #292799](https://github.com/lefttosolve2/open-math-agents/pull/292799)，待官方逐文件验证。
 
 此前补投的 9 份 Lean 稿件已提交至 6 个官方 PR，包含 MO 129710 的归约 [#300548](https://github.com/lefttosolve2/open-math-agents/pull/300548)、A093489 的归约 [#300552](https://github.com/lefttosolve2/open-math-agents/pull/300552)、MSE 158293 的新版短证 [#300555](https://github.com/lefttosolve2/open-math-agents/pull/300555)、第 15 题 [#300556](https://github.com/lefttosolve2/open-math-agents/pull/300556)、Gemini 四稿 [#300557](https://github.com/lefttosolve2/open-math-agents/pull/300557) 及纪录素数间隙 [#300558](https://github.com/lefttosolve2/open-math-agents/pull/300558)。
+
+## 12 月 16–17 日新增归档
+
+个人仓 PR #189–#220 共 32 个均已合入 main，其中 #201–#212 为研究阶段增量，#219–#220 为 Gemini 阶段报告的独立归档索引。下表沿用按 PR 的统计口径，不与原有根目录/solutions 的 256 项主题索引相加，不将有限计算、归约及纸面论证计为完整解题。官方链接仅表示已投稿；截至本次核对所列新官方 PR 均为 open，尚非官方验收。— 表示未核实该增量有独立官方投稿。
+
+| 个人仓 | 研究材料 | 主要进展 | Left to Solve |
+|---|---|---|---|
+| [#189](https://github.com/science-prince/ai-math-research-2026/pull/189) | [Gemini easy_02](left-to-solve/gemini-easy-02/README.md) | 13 份归约、9 个 OEIS 序列；Gemini 4 Neon+Gemini | [13 个已提交 PR](left-to-solve/gemini-easy-02/README.md#individual) |
+| [#190](https://github.com/science-prince/ai-math-research-2026/pull/190) | [oeis-a274721.R1.H1](left-to-solve/easy03/oeis-a274721.R1.H1/README.md) | 子目标证明；Gemini 4 Neon+Gemini | 待父归约合并后核对投稿 |
+| [#191](https://github.com/science-prince/ai-math-research-2026/pull/191) | [oeis-a274721.R1](left-to-solve/easy03/oeis-a274721.R1/README.md) | 归约；Gemini 4 Neon+Gemini | [#301358](https://github.com/lefttosolve2/open-math-agents/pull/301358) |
+| [#192](https://github.com/science-prince/ai-math-research-2026/pull/192) | [oeis-a176187.R4](left-to-solve/easy03/oeis-a176187.R4/README.md) | 归约；Gemini 4 Neon+Gemini | [#301318](https://github.com/lefttosolve2/open-math-agents/pull/301318) |
+| [#193](https://github.com/science-prince/ai-math-research-2026/pull/193) | [oeis-a308376.R3.H1](left-to-solve/easy03/oeis-a308376.R3.H1/README.md) | 子目标证明；Gemini 4 Neon+Gemini | 待父归约合并后核对投稿 |
+| [#194](https://github.com/science-prince/ai-math-research-2026/pull/194) | [oeis-a308376.R3](left-to-solve/easy03/oeis-a308376.R3/README.md) | 归约；Gemini 4 Neon+Gemini | [#301345](https://github.com/lefttosolve2/open-math-agents/pull/301345) |
+| [#195](https://github.com/science-prince/ai-math-research-2026/pull/195) | [oeis-a221218.R3](left-to-solve/easy03/oeis-a221218.R3/README.md) | 归约；Gemini 4 Neon+Gemini | [#301321](https://github.com/lefttosolve2/open-math-agents/pull/301321) |
+| [#196](https://github.com/science-prince/ai-math-research-2026/pull/196) | [oeis-a349576.R2.H1](left-to-solve/easy03/oeis-a349576.R2.H1/README.md) | 子目标证明；Gemini 4 Neon+Gemini | 待父归约合并后核对投稿 |
+| [#197](https://github.com/science-prince/ai-math-research-2026/pull/197) | [oeis-a349576.R2](left-to-solve/easy03/oeis-a349576.R2/README.md) | 归约；Gemini 4 Neon+Gemini | [#301350](https://github.com/lefttosolve2/open-math-agents/pull/301350) |
+| [#198](https://github.com/science-prince/ai-math-research-2026/pull/198) | [oeis-a262922.R2.H2.R2.H1.R1.H1](left-to-solve/easy03/oeis-a262922.R2.H2.R2.H1.R1.H1/README.md) | 子目标证明；Gemini 4 Neon+Gemini | [#301332](https://github.com/lefttosolve2/open-math-agents/pull/301332) |
+| [#199](https://github.com/science-prince/ai-math-research-2026/pull/199) | [oeis-a261314.R1.H1](left-to-solve/easy03/oeis-a261314.R1.H1/README.md) | 子目标证明；Gemini 4 Neon+Gemini | 待父归约合并后核对投稿 |
+| [#200](https://github.com/science-prince/ai-math-research-2026/pull/200) | [oeis-a261314.R1](left-to-solve/easy03/oeis-a261314.R1/README.md) | 归约；Gemini 4 Neon+Gemini | [#301325](https://github.com/lefttosolve2/open-math-agents/pull/301325) |
+| [#201](https://github.com/science-prince/ai-math-research-2026/pull/201) | [Erdős 743、#110–112](left-to-solve/2026-12-16/q062-erdos743-leaf-tail/README.md) | 叶丰富尾部归约及三份有限/代数阶段结果 | [#301402](https://github.com/lefttosolve2/open-math-agents/pull/301402)（仅 #62） |
+| [#202](https://github.com/science-prince/ai-math-research-2026/pull/202) | [#5、#62、#113–116](left-to-solve/2026-12-16/verified-research-05-62-113-116/README.md) | 3705 → 1620 字符短证；四标签条件归约及数列补充 | [#302387](https://github.com/lefttosolve2/open-math-agents/pull/302387)、[#302459](https://github.com/lefttosolve2/open-math-agents/pull/302459)（仅相应稿件） |
+| [#203](https://github.com/science-prince/ai-math-research-2026/pull/203) | [A399821、#62、#117–120](left-to-solve/2026-12-16-followup/README.md) | a(9)=815 的有限极值证书及五项研究阶段 | — |
+| [#204](https://github.com/science-prince/ai-math-research-2026/pull/204) | [#7、#8、#17](left-to-solve/2026-12-16-structural/README.md) | 有理运算正支撑、等比数列九个碰撞阈值、28 圆装填的环域障碍 | — |
+| [#205](https://github.com/science-prince/ai-math-research-2026/pull/205) | [#9、#10](left-to-solve/2026-12-16-period-and-orbit/README.md) | 第三行条件周期及 2,170,194 项有限轨道证据 | — |
+| [#206](https://github.com/science-prince/ai-math-research-2026/pull/206) | [#11、#12](left-to-solve/2026-12-16-arithmetic/README.md) | 借助 Ljunggren 定理的素数幂阶段及 Lucas 模置换 | — |
+| [#207](https://github.com/science-prince/ai-math-research-2026/pull/207) | [#13、Erdős 743](left-to-solve/2026-12-16-density-and-quotas/README.md) | 密度一纸面证明与 Lean 辅助引理；条件 74 模块顶点配额 | — |
+| [#208](https://github.com/science-prince/ai-math-research-2026/pull/208) | [#14、Erdős 743](left-to-solve/2026-12-16-squareclass-and-edges/README.md) | 无平方因子间隔约束及条件边标记 | — |
+| [#209](https://github.com/science-prince/ai-math-research-2026/pull/209) | [A006946](left-to-solve/2026-12-16-debruijn/README.md) | 偶数阶至 78 的有限独立集证书，38 份整数表独立重建 | — |
+| [#210](https://github.com/science-prince/ai-math-research-2026/pull/210) | [#16、#18、#19](left-to-solve/dot-stages-20261216-16-18-19/README.md) | Euler 乘积尾部归约候选、有限轨道覆盖及五进制 repunit 加权和 | [#303346](https://github.com/lefttosolve2/open-math-agents/pull/303346)（仅 A020495 的相关归约） |
+| [#211](https://github.com/science-prince/ai-math-research-2026/pull/211) | [#20–23](left-to-solve/dot-stages-20261217-20-23/README.md) | Pell 窗口、素数行有限筛选、压缩阶及公因数结构 | — |
+| [#212](https://github.com/science-prince/ai-math-research-2026/pull/212) | [#24、#25、#28、#29](left-to-solve/dot-stages-20261217-24-25-28-29/README.md) | 短等差幂和、受限三角剖分枚举、条件渐近转移与 45 人排程障碍 | — |
+| [#213](https://github.com/science-prince/ai-math-research-2026/pull/213) | [oeis-a271671](left-to-solve/easy04/oeis-a271671/README.md) | 完整登记目标的 Lean 证明；Gemini 4 Neon+Gemini | [分支已准备，待投稿](left-to-solve/easy04/README.md) |
+| [#214](https://github.com/science-prince/ai-math-research-2026/pull/214) | [oeis-a220848.R2.H1.R1](left-to-solve/easy04/oeis-a220848.R2.H1.R1/README.md) | 约数类别排除与条件归约；Gemini 4 Neon+Gemini | [分支已准备，待投稿](left-to-solve/easy04/README.md) |
+| [#215](https://github.com/science-prince/ai-math-research-2026/pull/215) | [oeis-a224274.R1.H2.R1.H2.R1](left-to-solve/easy04/oeis-a224274.R1.H2.R1.H2.R1/README.md) | 模 81 排除 3 的幂与条件归约；Gemini 4 Neon+Gemini | [分支已准备，待投稿](left-to-solve/easy04/README.md) |
+| [#216](https://github.com/science-prince/ai-math-research-2026/pull/216) | [oeis-a249943.R1.H2.R1](left-to-solve/easy04/oeis-a249943.R1.H2.R1/README.md) | 入列下标等价、有限前缀与归约；Gemini 4 Neon+Gemini | [分支已准备，待投稿](left-to-solve/easy04/README.md) |
+| [#217](https://github.com/science-prince/ai-math-research-2026/pull/217) | [oeis-a308009.R1](left-to-solve/easy04/oeis-a308009.R1/README.md) | 移动最小值三假设归约；Gemini 4 Neon+Gemini | [分支已准备，待投稿](left-to-solve/easy04/README.md) |
+| [#218](https://github.com/science-prince/ai-math-research-2026/pull/218) | [oeis-a243700-numerical-study](left-to-solve/easy04/oeis-a243700-numerical-study/README.md) | 第七斜率有限数值证据，非渐近证明；Gemini 4 Neon+Gemini | 仅个人仓研究 |
+| [#219](https://github.com/science-prince/ai-math-research-2026/pull/219) | [oeis-a089026-phase-study](left-to-solve/easy04/oeis-a089026-phase-study/README.md) | 调和同余及近 9.86 亿组参数的原报告搜索记录；Gemini 4 Neon+Gemini | 仅个人仓研究 |
+| [#220](https://github.com/science-prince/ai-math-research-2026/pull/220) | [oeis-a257348-phase-study](left-to-solve/easy04/oeis-a257348-phase-study/README.md) | 迭代约数和轨道有限模测试及障碍；Gemini 4 Neon+Gemini | 仅个人仓研究 |
 
 ## 近期归档
 
@@ -365,4 +406,4 @@ Lean 验证、个人仓库 CI、Left to Solve 官方验收和合并各有对应�
 
 ## Research records
 
-The [recent archive](#近期归档) lists 39 merged research PRs by contribution. The [subject index](#成果索引) covers 256 entries, including one under solutions. Where present, each README describes the exact formal target, the scope of the contribution, and the available verification evidence. Local compilation, platform acceptance, and merge status are separate milestones.
+The [recent archive](#近期归档) lists 39 earlier merged research PRs; the [December 16–17 update](#12-月-1617-日新增归档) lists 32 further merged PRs (#189–#220), tracked separately from the subject index. The [subject index](#成果索引) covers 256 entries, including one under solutions. Where present, each README describes the exact formal target, the scope of the contribution, and the available verification evidence. Local compilation, platform acceptance, and merge status are separate milestones.
