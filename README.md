@@ -2,13 +2,13 @@
 
 Enjoy the charm of AI4Math
 
-这里收录数学题目的 Lean 证明、短证明改进、数学说明和可复现验证记录。[历史归档](#近期归档)按个人仓 PR 排列，可直接打开研究材料和对应投稿。[按主题查找](#成果索引)可浏览原有根目录及 solutions 的 256 项成果，另见[最新成果](#最新成果)。打开题目 README 或 Lean 源码可查看精确目标、来源及现有验证材料。
+这里收录数学题目的 Lean 证明、短证明改进、数学说明和可复现验证记录。[按主题查找](#成果索引)可浏览原有根目录及 solutions 的 256 项成果，另见[最新成果](#最新成果)。打开题目 README 或 Lean 源码可查看精确目标、来源及现有验证材料。
 
 <a id="12-月-1617-日新增归档"></a>
 
 ## 最新成果
 
-> 本栏目只保留两天内的成果（按归档日期；本次为 12 月 16–17 日）。更早成果见历史归档及成果索引。
+> 本栏目只保留两天内的成果（按归档日期；本次为 12 月 16–17 日）。更早成果见成果索引及投稿对照。
 
 [Gemini Easy 02](left-to-solve/gemini-easy-02/README.md) · [Gemini Easy 03](left-to-solve/easy03/README.md) · [Gemini Easy 04](left-to-solve/easy04/README.md)
 
@@ -54,56 +54,6 @@ Enjoy the charm of AI4Math
 [查看个人仓与 Left to Solve 的逐题对照](%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md)。表中分别记录已上传、已通过 Lean 验证、官方验收及合并。 12 月 13 日 Gemini 两批成果和补投结果见对照表。12 月 14 日新增 36 项 Gemini 4 Neon 研究（35 项归约、1 项子命题证明），[个人仓 PR #150](https://github.com/science-prince/ai-math-research-2026/pull/150)；已提交[官方批次 PR #292799](https://github.com/lefttosolve2/open-math-agents/pull/292799)，待官方逐文件验证。
 
 此前补投的 9 份 Lean 稿件已提交至 6 个官方 PR，包含 MO 129710 的归约 [#300548](https://github.com/lefttosolve2/open-math-agents/pull/300548)、A093489 的归约 [#300552](https://github.com/lefttosolve2/open-math-agents/pull/300552)、MSE 158293 的新版短证 [#300555](https://github.com/lefttosolve2/open-math-agents/pull/300555)、第 15 题 [#300556](https://github.com/lefttosolve2/open-math-agents/pull/300556)、Gemini 四稿 [#300557](https://github.com/lefttosolve2/open-math-agents/pull/300557) 及纪录素数间隙 [#300558](https://github.com/lefttosolve2/open-math-agents/pull/300558)。
-
-<a id="近期归档"></a>
-
-## 历史归档（12 月 14–16 日）
-
-12 月 14 日至 16 日，个人仓将 39 个研究 PR（#148、#149、#152–#188）合入 main，涉及 308 个文件。下表每行对应一个 PR，部分 PR 包含多题，同一题也有多次推进。它们与下方按题统计的 256 项分列。
-
-下表的 39 个个人仓 PR 对应 16 个不同的官方 PR。第 82 题已提交至 [#300446](https://github.com/lefttosolve2/open-math-agents/pull/300446)。第 15 题已提交至 [#300556](https://github.com/lefttosolve2/open-math-agents/pull/300556)。[查看补投明细和验证范围](%E6%8A%95%E7%A8%BF%E5%AF%B9%E7%85%A7.md#pending)。表中“—”表示未找到该次增量的独立投稿。证明范围、纸面论证及验证记录见各行链接，官方 PR 编号只表示已提交。
-
-| 个人仓 | 研究材料 | 主要进展 | Left to Solve |
-|---|---|---|---|
-| [#148](https://github.com/science-prince/ai-math-research-2026/pull/148) | [Erdős 1107](research/left-to-solve/erdos1107-eventual-p2/Erdos1107.erdos_1107.variants.two.R2.H2.R2.H2.lean) | 在指定同余条件下证明 p²s 的三项平方满数分解，完成 R2.H2.R2.H2。 | [#292165](https://github.com/lefttosolve2/open-math-agents/pull/292165) |
-| [#149](https://github.com/science-prince/ai-math-research-2026/pull/149) | [MO 126549](lefttosolve/t53-mo-126549/README.md) | 区间概率上界的证明从 344 缩至 266 字符。 | [#292465](https://github.com/lefttosolve2/open-math-agents/pull/292465) |
-| [#152](https://github.com/science-prince/ai-math-research-2026/pull/152) | [六份 Astra 稿件](lefttosolve/2026-12-14-astra-verified-6/README.md) | Busy Beaver、A046052、A180638 三份短证，Erdős 23 两个子步骤及 A228803 的条件归约。 | [#292825](https://github.com/lefttosolve2/open-math-agents/pull/292825) |
-| [#153](https://github.com/science-prince/ai-math-research-2026/pull/153) | [Erdős 1057](lefttosolve/t66-agp-r2/README.md) | AGP 下界的 R1.H1.R2 归约。 | [#293088](https://github.com/lefttosolve2/open-math-agents/pull/293088) |
-| [#154](https://github.com/science-prince/ai-math-research-2026/pull/154) | [MO 134257](left-to-solve/2026-12-14/mo-134257-shorter/README.md) | 分别缩短 R1 两条分支的证明。 | [#293100](https://github.com/lefttosolve2/open-math-agents/pull/293100) |
-| [#155](https://github.com/science-prince/ai-math-research-2026/pull/155) | [二进制剩余与有限 Collatz 路径](left-to-solve/2026-12-14/mse-binary-collatz/README.md) | MSE 214319 的 R2 归约及 MSE 5038841 的有限步证明（665 → 396）。 | [#293650](https://github.com/lefttosolve2/open-math-agents/pull/293650) |
-| [#156](https://github.com/science-prince/ai-math-research-2026/pull/156) | [完美长方体等四题](left-to-solve/2026-12-14/research-milestones-1/README.md) | 素数幂界、Johnson 图的有限旋转模型、五个连续粗数和奇数因子和约束。 | — |
-| [#157](https://github.com/science-prince/ai-math-research-2026/pull/157) | [排列、装填与幂差](left-to-solve/2026-12-14/research-milestones-2/README.md) | A004061 的有限分类、A023393 的受限装填、A230563 的七次幂间隔与 MO 111422 的因子统计。 | — |
-| [#158](https://github.com/science-prince/ai-math-research-2026/pull/158) | [三个登记目标](research-milestones/2026-12-15-verified/README.md) | 完美长方体 R2、MSE 3202090 的 R2 归约，以及 MO 131787 的闭包上界。 | [#294609](https://github.com/lefttosolve2/open-math-agents/pull/294609)、[#294676](https://github.com/lefttosolve2/open-math-agents/pull/294676)、[#294733](https://github.com/lefttosolve2/open-math-agents/pull/294733) |
-| [#159](https://github.com/science-prince/ai-math-research-2026/pull/159) | [奇数项链等四题](research-milestones/2026-12-15-verified-b/README.md) | 第 15 题的有限奇数阶界、MO 141953 的嵌套归约及 MO 111562、116884 的短证。 | [#300556](https://github.com/lefttosolve2/open-math-agents/pull/300556)、[#295338](https://github.com/lefttosolve2/open-math-agents/pull/295338)、[#294743](https://github.com/lefttosolve2/open-math-agents/pull/294743) |
-| [#160](https://github.com/science-prince/ai-math-research-2026/pull/160) | [MO 141744](research/left-to-solve/mo-141744-quartic-289/README.md) | 对 R2.H2 三角形导出四次筛选条件和分母界 289。 | — |
-| [#161](https://github.com/science-prince/ai-math-research-2026/pull/161) | [A228803](research/left-to-solve/oeis-a228803-shrinking-windows/README.md) | 收缩窗口内分母的互异性。 | — |
-| [#162](https://github.com/science-prince/ai-math-research-2026/pull/162) | [MO 118128](research/left-to-solve/mo-118128-taylor-v6/README.md) | Taylor 误差界和整数矩阵模型中的条件整性。 | — |
-| [#163](https://github.com/science-prince/ai-math-research-2026/pull/163) | [MO 118128](research/left-to-solve/mo-118128-necessity-v8/README.md) | 第八版必要条件的 Lean 核心和有理数取整补充。 | — |
-| [#164](https://github.com/science-prince/ai-math-research-2026/pull/164) | [A259544](research/left-to-solve/oeis-a259544-seven-and-barrier/README.md) | 七点配置分类及扩展障碍。 | — |
-| [#165](https://github.com/science-prince/ai-math-research-2026/pull/165) | [Erdős 743](research/left-to-solve/erdos-743-prefix-load/README.md) | 树装填前缀、负载上界和三角形吸收器，投稿对应 R3.H1.R2。 | [#297272](https://github.com/lefttosolve2/open-math-agents/pull/297272) |
-| [#166](https://github.com/science-prince/ai-math-research-2026/pull/166) | [A288760](research/left-to-solve/oeis-a288760-forty-million/README.md) | 第六轮至少产生 40,414,560 个不同值。 | — |
-| [#167](https://github.com/science-prince/ai-math-research-2026/pull/167) | [有限算术证书](research/left-to-solve/fibonacci-and-base6-certificates/README.md) | Fibonacci 幂商素性、六进制重复数字素数和区间计数。 | — |
-| [#168](https://github.com/science-prince/ai-math-research-2026/pull/168) | [MSE 1595838](research/left-to-solve/fibonacci-totient-collision-sparsity/README.md) | Fibonacci 欧拉函数碰撞对的稀疏性估计。 | — |
-| [#169](https://github.com/science-prince/ai-math-research-2026/pull/169) | [A006018](left-to-solve/2026-12-15/09-a006018-conditional-orbits/README.md) | 第三行的条件周期性与轨道奇偶性。 | — |
-| [#170](https://github.com/science-prince/ai-math-research-2026/pull/170) | [A020495](left-to-solve/2026-12-15/16-a020495-short-windows/README.md) | 短窗口中的高斯涨落和逐点上界。 | — |
-| [#171](https://github.com/science-prince/ai-math-research-2026/pull/171) | [MSE 158293](left-to-solve/2026-12-15/18-mse-158293-nonautomatic/README.md) | 固定轨道编码的非自动性。 | — |
-| [#172](https://github.com/science-prince/ai-math-research-2026/pull/172) | [四项补充](left-to-solve/2026-12-15/evening-supplements) | 方格和、素数行、Markov 基数及 Erdős 23 的掩码压缩。 | — |
-| [#173](https://github.com/science-prince/ai-math-research-2026/pull/173) | [四项补充](left-to-solve/2026-12-15/late-supplements) | 正切例外、重复数字合数块、双因子预条件及随机矩阵相位。 | — |
-| [#174](https://github.com/science-prince/ai-math-research-2026/pull/174) | [几何、编码与谱估计](left-to-solve/research/2026-12-15-dec15-geometry-coding-and-spectral/README.md) | 八个研究包，涵盖一般位置、环上相位、导频局部性和素数核心等。 | — |
-| [#175](https://github.com/science-prince/ai-math-research-2026/pull/175) | [序数、球面与小数](left-to-solve/research/2026-12-15-dec15-ordinal-sphere-and-decimals/README.md) | 序数塔的奇偶性、球面刚性及十进制贪心算法。 | — |
-| [#176](https://github.com/science-prince/ai-math-research-2026/pull/176) | [圆映射与素数间隙](left-to-solve/research/2026-12-15-dec15-weak-circles-wheel18/README.md) | 弱保圆条件、纤维碰撞和间隙 18 的有限界。 | — |
-| [#177](https://github.com/science-prince/ai-math-research-2026/pull/177) | [第 82 题 · A392406 终止性](left-to-solve/research/2026-12-15-termination82/README.md) | 任意非空整数种子都将停止。七次上界指有效阶段转换次数。精确题面的验证记录见 #186。 | [#300446](https://github.com/lefttosolve2/open-math-agents/pull/300446) |
-| [#178](https://github.com/science-prince/ai-math-research-2026/pull/178) | [第 82 题 · 极值公式](left-to-solve/research/2026-12-16-exact-maximum82/README.md) | 给定种子长度时的最大追加次数，另附三项研究。 | — |
-| [#179](https://github.com/science-prince/ai-math-research-2026/pull/179) | [A081053 等四题](left-to-solve/research/2026-12-16-dhr-seven/README.md) | DHR 筛给出至多七个不同素因子的界，另附三个补充结果。 | — |
-| [#180](https://github.com/science-prince/ai-math-research-2026/pull/180) | [双截断筛等三题](left-to-solve/research/2026-12-16-two-cutoff/README.md) | 素数幂筛、流式编辑边界及 A341516 的固定迭代增长。 | — |
-| [#181](https://github.com/science-prince/ai-math-research-2026/pull/181) | [A081053 与 Vassiliev 不变量](left-to-solve/research/2026-12-16-p4-vassiliev/README.md) | 四素因子界的例外集估计及增长界。 | — |
-| [#182](https://github.com/science-prince/ai-math-research-2026/pull/182) | [A335297](left-to-solve/research/2026-12-16-close-midpoints/README.md) | 近距离 Goldbach 中点密度的双侧界。 | — |
-| [#183](https://github.com/science-prince/ai-math-research-2026/pull/183) | [A223730](left-to-solve/research/2026-12-16-a223730-ten-exceptions/README.md) | 本原非零三平方表示的十个例外，收录纸面证明。 | — |
-| [#184](https://github.com/science-prince/ai-math-research-2026/pull/184) | [Erdős 743、A158110 与 A181076](left-to-solve/2026-12-16-deeper-wider/README.md) | 叶边切换、赋值规律和本原平移轨道。 | — |
-| [#185](https://github.com/science-prince/ai-math-research-2026/pull/185) | [arXiv 1609.08688](left-to-solve/2026-12-16-maximalLength-four/README.md) | maximalLength_four 的证明从 962 缩至 776 字符。 | [#299339](https://github.com/lefttosolve2/open-math-agents/pull/299339) |
-| [#186](https://github.com/science-prince/ai-math-research-2026/pull/186) | [A181078 与第 82 题](left-to-solve/2026-12-16-moments-and-runs/README.md) | 矩问题的不定性及 A392406 的本地官方验证记录，注明已有等价证明。 | [#300446](https://github.com/lefttosolve2/open-math-agents/pull/300446) |
-| [#187](https://github.com/science-prince/ai-math-research-2026/pull/187) | [Erdős 743 与 A181082](left-to-solve/2026-12-16-deterministic-and-modular/README.md) | 确定性森林叠加和模任意整数的非最终周期性。 | — |
-| [#188](https://github.com/science-prince/ai-math-research-2026/pull/188) | [Erdős 743 与 A181084](left-to-solve/2026-12-16-static-stars-prime-tower/README.md) | 静态星形模板归约及素数幂同余提升。投稿只覆盖归约，有限子目标 H2 尚待上游登记。 | [#299397](https://github.com/lefttosolve2/open-math-agents/pull/299397) |
 
 ## 成果索引
 
@@ -402,4 +352,4 @@ Lean 验证、个人仓库 CI、Left to Solve 官方验收和合并各有对应�
 
 ## Research records
 
-The [recent archive](#近期归档) lists 39 earlier merged research PRs; the [December 16–17 update](#12-月-1617-日新增归档) lists 32 further merged PRs (#189–#220), tracked separately from the subject index. The [subject index](#成果索引) covers 256 entries, including one under solutions. Where present, each README describes the exact formal target, the scope of the contribution, and the available verification evidence. Local compilation, platform acceptance, and merge status are separate milestones.
+The [latest results](#最新成果) section lists the research PRs archived within the last two days, tracked separately from the subject index. The [subject index](#成果索引) covers 256 entries, including one under solutions. Where present, each README describes the exact formal target, the scope of the contribution, and the available verification evidence. Local compilation, platform acceptance, and merge status are separate milestones.
