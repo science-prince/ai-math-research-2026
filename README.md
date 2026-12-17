@@ -6,6 +6,9 @@ Enjoy the charm of AI4Math
 
 ## 最新归档
 
+[easy_04 的 6 项独立归档](left-to-solve/easy04/README.md)包含 5 份 Lean 成果和 1 份数值报告。每项有独立个人仓 PR，5 份 Lean 文件各有官方投稿分支。
+
+
 [easy_03 的 11 份独立成果](left-to-solve/easy03/README.md)覆盖 7 个原始成果包，每项均已单独合并个人仓 PR。官方 11 个独立分支及投稿入口见该索引，子目标依赖和投稿冲突已逐项标注。
 
 
