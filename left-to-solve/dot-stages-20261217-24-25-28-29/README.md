@@ -1,0 +1,10 @@
+# Left to Solve scoped stages: 24, 25, 28 and 29
+
+No new original conjecture is claimed solved. The root replays and each inner package document exact scope. Items 26 and 27 were skipped: their displayed goals are reflexive or repeat a finite built-in table, not the knot-invariant generating-function conjectures posed by the original sources.
+
+- [24: A230563](https://lefttosolve.com/p/oeis-a230563). For n ≥ 4 and positive coprime N,d, three-term sums of n-th powers from {N,N+d,…,N+dH} are injective on multisets when n³H⁵<N². This bound is uniform in d; it is not an unrestricted result. Four Lean modules and 105 theorem axiom audits passed.
+- [25: A007030](https://lefttosolve.com/p/oeis-a007030). Within the subclass with 18 vertices, exactly nine degree-three vertices, and independence number nine, two exact algorithms enumerate 56,320 abstract sphere-triangulation classes, 39,636 non-Hamiltonian. Positive tours and explicit negative certificates cover every class and were replayed. Lean verifies seven structural modules, not the full enumeration or the original count. The official problem is held for review.
+- [28: A199812](https://lefttosolve.com/p/oeis-a199812). Lean verifies a conditional, reversible two-term transfer of a rooted-tree asymptotic expansion, and the corresponding successive-ratio limit (eventually from below, not necessarily monotone). Numerical constants derive from the known analytic expansion; the official count-to-tree and analytic bridges remain unproved in Lean.
+- [29: MSE 69325](https://lefttosolve.com/p/mse-69325). The held official 25-person target is not refiled. For the broader 45-person question, an 11-round perfect schedule allows any fixed nine people to occupy nine distinct groups in at most five rounds. Thus an 11-round schedule cannot preserve even six rounds all built from the same transversal design. This is not an unrestricted impossibility proof. Ten rounds are already known publicly; the archive claims only the stated obstruction.
+
+Each archive includes its attribution, checksum and replay instructions. No official PR or score is claimed here.
