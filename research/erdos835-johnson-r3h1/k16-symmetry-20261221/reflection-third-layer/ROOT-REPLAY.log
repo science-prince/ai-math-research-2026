@@ -1,0 +1,15 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+15 edge factors, 7 exact triangle partitions
+6817 blocks; 76416 touched stars; assigned-completion histogram [(1, 61880), (2, 13328), (17, 1208)]
+109072 induced star assignments, translation and reflection equivariance pass
+'ReflectionRigid.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectionRigid.antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectionRigid.atMostOneFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J835Checks.row0' does not depend on any axioms
+'J835Checks.row1' does not depend on any axioms
+'J835Checks.row2' does not depend on any axioms
+'J835Checks.row3' does not depend on any axioms
+'J835Checks.row4' does not depend on any axioms
+'J835Checks.row5' does not depend on any axioms
+'J835Checks.row6' does not depend on any axioms
+'J835Checks.factors' does not depend on any axioms
