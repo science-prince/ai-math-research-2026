@@ -1,0 +1,13 @@
+r_max,extra,new_covered,all_H2
+5,14393,22606,86580
+16,229621,466159,2476500
+32,595557,1614538,10656100
+64,1389842,5575050,43738500
+128,3132855,20055860,176796100
+csv: s then T_3...T_rank; sha256=463ff8f176a29b5eec9c0a94ecba9afb38a4b14c35841aed20311d7ace28f512
+r=5, k=41: cutoff=264, old=278, top=279, extra=14
+r=5, k=300: cutoff=1935, old=2033, top=2092, extra=98
+r=10, k=300: cutoff=4066, old=4199, top=4335, extra=133
+r=16, k=41: cutoff=910, old=930, top=939, extra=20
+r=128, k=41: cutoff=7543, old=7569, top=7659, extra=26
+r=128, k=300: cutoff=55119, old=55322, top=57258, extra=203
