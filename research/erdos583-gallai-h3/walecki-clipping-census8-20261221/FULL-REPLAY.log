@@ -1,0 +1,17 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'E583.star_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E583.clipped_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E583.clipped_zero_universal' depends on axioms: [propext, Quot.sound]
+canonical degrees: 2,352 cases, 5,380,984 unordered edges checked
+relabeled stars: 2,924 cases, 483,344 unordered edges checked
+second-center terminal clips: 3,022 cases, 583,105 unordered edges checked
+scope discrepancy: 5,040 cyclic orders (0 fixed) verified; graph is Hamiltonian
+old Walecki maximal-run obstruction on K7+leaf: {6: 4320, 7: 720}
+new 4 paths for K7 plus leaf adjacent to 0: [(7, 0, 2, 5, 3, 4, 6, 1), (1, 3, 0, 4, 5, 6, 2), (2, 4, 1, 5, 0, 6, 3), (0, 1, 2, 3)]
+all orbits 12346; labelled masks 268435456; connected orbits 11117 (251548592 labelled); literal H3 orbits 11092 (251405700 labelled)
+exact path numbers 1–4: 1 1424 8408 1284
+Certified all orbit representatives are non-isomorphic and exhaust the labelled domain: 12346 classes, 268435456 labelled
+Certified catalogue coverage by independently checked disjoint orbit sizes: 11117 connected classes, 251548592 labelled
+Literal H3 target subset: 11092 classes, 251405700 labelled
+Witness path counts (upper bound check only): {1: 1, 2: 1424, 3: 8408, 4: 1284}
+H3 witness path counts (upper bound check only): {2: 1423, 3: 8407, 4: 1262}
