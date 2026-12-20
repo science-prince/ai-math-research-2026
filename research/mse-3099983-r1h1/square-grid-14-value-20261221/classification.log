@@ -1,0 +1,4 @@
+Both independent 14-level enumerators give the same 310 rank maps.
+Exact row spaces by rectangle's 0-based index quadruple: [((0, 1, 2, 3), 84), ((0, 1, 2, 4), 36), ((0, 1, 3, 4), 70), ((0, 2, 3, 4), 36), ((1, 2, 3, 4), 84)]
+The AP4-free example has these 14 values: [0, 1, 2, 4, 5, 8, 13, 14, 15, 17, 18, 26, 27, 28]
+All 8 magic-line coefficient sums are zero.
