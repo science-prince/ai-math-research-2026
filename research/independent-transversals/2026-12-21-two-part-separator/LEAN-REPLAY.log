@@ -1,0 +1,9 @@
+'TwoPartSeparator.pairLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPartSeparator.phiAntitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPartSeparator.costIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPartSeparator.scalarGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPartSeparator.capEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPartSeparator.symmetricEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPartSeparator.asymmetricExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPartSeparator.maskedExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPartSeparator.samePairExample' does not depend on any axioms

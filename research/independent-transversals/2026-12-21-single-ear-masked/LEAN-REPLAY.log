@@ -1,0 +1,5 @@
+'SingleEar.maskedOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleEar.axisChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleEar.biChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleEar.factorChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleEar.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
