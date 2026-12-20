@@ -1,0 +1,1 @@
+- The unrestricted graph conjecture remains open. Some densely attached two- and three-page books remain outside the class. The full graph assembly is paper-level, not stock OMA.

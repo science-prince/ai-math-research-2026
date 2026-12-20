@@ -1,0 +1,2 @@
+- All four-page or larger book blocks now allow arbitrary cut parts. Restricted three-page and diamond patterns also improve.
+- Root replay: eleven rational Lean theorems; exact 212,878 cap cases, 1,583,718 matching/mark root cases, 1,680 fractional templates (51,344 tests).
