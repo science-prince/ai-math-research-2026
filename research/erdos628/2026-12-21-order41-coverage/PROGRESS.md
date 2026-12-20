@@ -1,0 +1,4 @@
+- Rechecked the official wide H2 live TXT; this is one restricted clique/parameter branch.
+- Incomparability forces every pair bucket to have ≥2 vertices; 70 order-40 relaxed records become 4.
+- Exact 3-bucket mask inventory proves caps 2 and 1 for the two needed slack-pair types; all four surviving records are excluded. Thus restricted minimum order ≥41.
+- Python replays the exhaustive masks and exact four records. Lean checks scalar and global finite arithmetic, not the graph or the whole H2. No official PR.
