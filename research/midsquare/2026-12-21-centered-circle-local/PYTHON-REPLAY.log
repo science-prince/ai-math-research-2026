@@ -1,0 +1,16 @@
+5 allowed unit-precision rows 0 double targets [9] allowed squared-radius residues mod p² 1
+7 allowed unit-precision rows 2 double targets [] allowed squared-radius residues mod p² 8
+11 allowed unit-precision rows 1 double targets [] allowed squared-radius residues mod p² 11
+13 allowed unit-precision rows 1 double targets [134] allowed squared-radius residues mod p² 14
+19 allowed unit-precision rows 3 double targets [] allowed squared-radius residues mod p² 57
+23 allowed unit-precision rows 8 double targets [] allowed squared-radius residues mod p² 162
+29 allowed unit-precision rows 6 double targets [441] allowed squared-radius residues mod p² 147
+31 allowed unit-precision rows 12 double targets [] allowed squared-radius residues mod p² 342
+37 allowed unit-precision rows 10 double targets [743] allowed squared-radius residues mod p² 370
+43 allowed unit-precision rows 9 double targets [] allowed squared-radius residues mod p² 387
+53 allowed unit-precision rows 15 double targets [250] allowed squared-radius residues mod p² 744
+15270635 total direct coordinate pairs; R=1/48 mod 5 succeeds, mod 25 fails.
+constructed double lift 5 3 [4, 0, 2, 0]
+constructed double lift 5 11/13 [2, 0, 2, 0]
+constructed double lift 13 50 [2, 0, 2, 0]
+constructed double lift 13 7/10 [2, 0, 2, 0]
