@@ -1,0 +1,52 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+== Geometric core ==
+'WiderSubstitution.prime_iff_literal_deletions' depends on axioms: [propext, Quot.sound]
+'WiderSubstitution.substitution_prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Finite Lean certificates ==
+'WiderFinite.exceptional_sharp_model' depends on axioms: [propext]
+'WiderFinite.symmetric_prefix' depends on axioms: [propext]
+'WiderFinite.growth_thresholds' depends on axioms: [propext]
+'WiderFinite.direct_products' depends on axioms: [propext]
+'WiderFinite.cutoff_10' depends on axioms: [propext]
+'WiderFinite.exceptional_three' depends on axioms: [propext]
+'WiderFinite.doubling_short_bases' depends on axioms: [propext]
+'WiderFinite.small_cubes' depends on axioms: [propext]
+
+== Independent Python enumeration ==
+rank-word DP vs direct prime-face checks (all words, n=1..8): 1020
+rank-word DP vs independent enumeration: all words n=1..13
+S(1)..S(11): [1, 2, 6, 13, 32, 92, 218, 576, 1698, 4300, 11770]
+all 4 truth sets in dimension 1: maximum 1
+all 16 truth sets in dimension 2: maximum 2
+all 256 truth sets in dimension 3: maximum 6
+all 65536 truth sets in dimension 4: maximum 13
+section-projection union, all truth sets n=1..4: 65812
+growth closes (a,b)=(8,3), exact numerator=18
+  direct margin (3,3): -4
+  direct margin (4,3): 14
+  direct margin (5,3): 26
+  direct margin (6,3): 24
+  direct margin (7,3): 390
+growth closes (a,b)=(6,4), exact numerator=82
+  direct margin (4,4): 49
+  direct margin (5,4): 160
+growth closes (a,b)=(6,5), exact numerator=312
+  direct margin (5,5): 674
+growth closes (a,b)=(7,6), exact numerator=752
+  direct margin (6,6): 3306
+growth closes (a,b)=(7,7), exact numerator=6708
+growth closes (a,b)=(8,8), exact numerator=40158
+growth closes (a,b)=(9,9), exact numerator=140994
+spot check symmetric product comparison: 31,375 size pairs, sole failure (3,3)
+all 224 substitution pairs, inner a=2, outer b=2: maximum 4, first h,g=(6, 6)
+all 3584 substitution pairs, inner a=2, outer b=3: maximum 10, first h,g=(6, 126)
+all 4064 substitution pairs, inner a=3, outer b=2: maximum 8, first h,g=(24, 6)
+all 65024 substitution pairs, inner a=3, outer b=3: maximum 18, first h,g=(24, 126)
+non-signable witness n=4: 5 maximal faces, binate, no exposed-endpoint orientation
+non-signable witness n=5: 10 maximal faces, binate, no exposed-endpoint orientation
+non-signable witness n=6: 20 maximal faces, binate, no exposed-endpoint orientation
+non-signable witness n=7: 40 maximal faces, binate, no exposed-endpoint orientation
+non-signable witness n=8: 80 maximal faces, binate, no exposed-endpoint orientation
+PASS all independent exact checks.
