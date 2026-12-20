@@ -1,0 +1,5 @@
+- Complete mathematically scoped one-distinguished-subclass equality theorem: P_n = S_n for every n≥1, and for n≥91 every maximizer is symmetric after optional distinguished-bit complement.
+- New key steps: exact weighted shifted-prefix compression; all-residues sharp central multinomial layout with a strict deficit; 12 positive-polynomial tail certificates; two optimal prefixes glued into one symmetric full-weight set.
+- Exact Python bridge 1–90 with additional direct through 103. Replayed 2,118,704 central layouts, 1,395 prefixes, 360 factorial-ratio cross-checks, and six large recurrence comparisons through n=900. This does not simply extend the finite test range.
+- Lean 4.33.1 verifies 12 base inequalities, 12 coefficientwise tables and polynomial evaluation, plus the geometric arithmetic. The structural paper proof and finite max-DP itself are not kernel formalized.
+- Live exact R1.H2 at 21:56 UTC is the unrestricted fully-binate target; not solved here. No stock OMA proof or submission.
