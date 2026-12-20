@@ -1,0 +1,2 @@
+- Checked 24 finite modular tables; every survivor pool is empty. Each row proves simultaneous modular-gap classes exclude equality for every starting index. See CHECKPOINT.md and ROOT-REPLAY.log.
+- Lean symbolic transfer and all finite arithmetic for 5–16 and 18 passed a fresh root replay; widths 17 and 19–28 are claimed only via the paper bridge and exact Python here.
