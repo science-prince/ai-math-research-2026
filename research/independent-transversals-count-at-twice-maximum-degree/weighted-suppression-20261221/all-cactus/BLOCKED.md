@@ -1,0 +1,3 @@
+- The sharp bound 2d^n is proved here for weighted cactus interaction graphs only, not for general part-interaction graphs.
+- Real weighted block assembly, quantitative articulation improvement, and the cactus induction are paper arguments. Local Lean verifies four rational inequalities, plus the separately frozen triple checkpoint verifies the full rational path-row budget, compatibility reversal and pointwise update. No stock OMA checker, proof, reduction, lease or publication.
+- This does not provide a general triangle or degree-two singleton suppression in an arbitrary surrounding graph, or the proposed unrestricted two-intermediate total effective-mass bound.
