@@ -1,0 +1,6 @@
+'MinimalBipartiteLink.exactScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimalBipartiteLink.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimalBipartiteLink.sharpenMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearPentagon.deficits' depends on axioms: [propext, Quot.sound]
+'NearPentagon.adjacentContacts' depends on axioms: [propext, Quot.sound]
+'NearPentagon.distantContacts' depends on axioms: [propext, Quot.sound]
