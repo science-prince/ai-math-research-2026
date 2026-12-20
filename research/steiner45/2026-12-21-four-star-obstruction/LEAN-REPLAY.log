@@ -1,0 +1,8 @@
+'SteinerFourStar.fourMaskOrbits' depends on axioms: [propext]
+'SteinerFourStar.fiveMaskOrbits' depends on axioms: [propext]
+'SteinerFourStar.smallOrbitLengths' depends on axioms: [propext]
+'SteinerFourStar.avoidTable' depends on axioms: [propext]
+'SteinerFourStar.allowedOrbitCollision' depends on axioms: [propext]
+'SteinerFourStar.uniqueFifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerFourStar.capAfterExcludedCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerFourStar.residualCounts' does not depend on any axioms
