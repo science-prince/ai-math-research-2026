@@ -1,0 +1,1 @@
+Open: nontransitive or asymmetric Steiner systems, and existence/nonexistence under either of the two regular abelian groups. This is not an original-target proof. Group-theoretic reduction is not fully Lean formalized.
