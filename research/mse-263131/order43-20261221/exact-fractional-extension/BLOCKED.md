@@ -1,0 +1,2 @@
+- Integer exact cover remains open, even for this fixed design's one-point extension.
+- Two-point projections inconclusive. No evidence of global existence, nonexistence or stock formalization of the registered S(6,9,45).
