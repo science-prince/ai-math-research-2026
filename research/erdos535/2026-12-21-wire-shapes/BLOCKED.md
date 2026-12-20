@@ -1,0 +1,1 @@
+The Euclidean spectral geometry theorem used here is not available as a permissible stock import for the official exact H1 file. This archive checks auxiliary arithmetic and documents a paper consequence, not a replacement Lean proof. No official PR.
