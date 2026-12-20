@@ -1,0 +1,11 @@
+wider-1221-r43-odd-linked-extremal/StarCut.lean:13:31: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'StarCut.large_component_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarCut.two_internal_edges' depends on axioms: [propext, Quot.sound]
+'StarCut.match_gap_length' depends on axioms: [propext, Quot.sound]
+'StarCut.match_gap_sum' depends on axioms: [propext, Quot.sound]
+'StarCut.boundary_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
