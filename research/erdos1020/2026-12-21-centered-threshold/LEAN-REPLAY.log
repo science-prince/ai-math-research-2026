@@ -1,0 +1,7 @@
+'ErdosMatchingCentered.centered_pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosMatchingCentered.shifted_pair_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosMatchingCentered.graph_lower_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosMatchingCentered.rank_shift_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosMatchingCentered.rank_all_rational' does not depend on any axioms
+'ErdosMatchingCentered.recursive_memory_irrelevant' depends on axioms: [propext, Quot.sound]
+'ErdosMatchingCentered.all_slope_certificates' does not depend on any axioms
