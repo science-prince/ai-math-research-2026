@@ -1,0 +1,1 @@
+The surviving symmetry profiles are necessary, not known to occur. The S(6,9,45) existence question remains open in this work; no full official stock theorem or OMA validation. The order-7 restriction already appeared in our earlier stage.
