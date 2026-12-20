@@ -1,0 +1,1 @@
+The global exact-cover feasibility in all nine regular skeletons remains open in this stage. The local extension per six-orbit does not resolve pairwise compatibility or assemble a design. Non-point-transitive cases are not restricted by this argument. No stock Left to Solve proof.

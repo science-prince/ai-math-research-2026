@@ -1,0 +1,4 @@
+C15 full triple orbits: 30 admissible: 12
+cyclic quotient systems: [((0, 1, 4), (0, 2, 8)), ((0, 1, 4), (0, 2, 9)), ((0, 1, 12), (0, 2, 8)), ((0, 1, 12), (0, 2, 9))] two multiplier classes: [(0, 3), (1, 2)]
+elementary simultaneous quotient skeletons: [((0, 0, 0, 0), 16), ((0, 0, 0, 1), 48), ((0, 0, 1, 1), 96), ((0, 0, 3, 1), 16), ((0, 1, 1, 1), 48), ((0, 1, 1, 2), 16), ((1, 1, 1, 1), 16)]
+short-block witnesses checked: [('cyclic', 0, 35), ('cyclic', 1, 35), ('elementary', (0, 0, 0, 0), 125), ('elementary', (0, 0, 0, 1), 125), ('elementary', (0, 0, 1, 1), 125), ('elementary', (0, 0, 3, 1), 125), ('elementary', (0, 1, 1, 1), 125), ('elementary', (0, 1, 1, 2), 125), ('elementary', (1, 1, 1, 1), 125)]
