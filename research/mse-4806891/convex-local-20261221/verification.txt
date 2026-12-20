@@ -1,0 +1,14 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'MidsquareLocal.noPattern5' depends on axioms: [propext, Quot.sound]
+'MidsquareLocal.noPattern13' depends on axioms: [propext, Quot.sound]
+'MidsquareLocal.pattern17' depends on axioms: [propext, Quot.sound]
+'MidsquareLocal.noSquareClass17' depends on axioms: [propext, Quot.sound]
+'MidsquareLocal.scopeWitness148' does not depend on any axioms
+'MidsquareLocal.sourceScopeWitness49202' does not depend on any axioms
+'MidsquareBridge.cornerDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidsquareBridge.rootOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidsquareBridge.kiteShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidsquareBridge.shiftedKiteToTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Scope: 11 original exact squared-diagonal rows, 4 exterior caps ([2, 3, 7, 9]); additional e=148 checked.
+Local conditions: 90 root/prime pairs checked, 16 independently checked by direct search; 57 finite lifts.
+Kite algebra: 625 rational identity checks.
