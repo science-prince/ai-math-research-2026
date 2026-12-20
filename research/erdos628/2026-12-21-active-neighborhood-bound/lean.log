@@ -1,0 +1,5 @@
+'ActiveNeighbourhood.clique_counts' depends on axioms: [propext]
+'ActiveNeighbourhood.saturated_cliques' depends on axioms: [propext]
+'ActiveNeighbourhood.seven_residual' depends on axioms: [propext, Quot.sound]
+'ActiveNeighbourhood.triangle_free_not_short_odd' depends on axioms: [propext, Quot.sound]
+'ActiveNeighbourhood.bipartite_shores' depends on axioms: [propext, Classical.choice, Quot.sound]
