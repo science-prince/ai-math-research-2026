@@ -1,0 +1,4 @@
+- The original sharp count of at least 2d^n for arbitrary part interaction graphs remains open. The present result is a weighted local three-internal-part replacement, including all d, not a full proof or disproof.
+- The unrestricted total effective-mass bound for a two-internal-part path is neither assumed nor proved. Previous binary rounding and alternating-cycle obstructions still stand.
+- Same-endpoint petals, isolated unbalanced degree-two parts and dense quotient cores are not resolved by this replacement.
+- No official OMA submission or OMA verifier run. The paper proof proves the graph-level local result; read VERIFICATION.txt for the precise scope of independent exact checks and Lean.
