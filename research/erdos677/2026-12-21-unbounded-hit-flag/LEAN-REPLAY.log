@@ -1,0 +1,8 @@
+'Erdos677HitFlag.high_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos677HitFlag.high_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos677HitFlag.k10_p3' does not depend on any axioms
+'Erdos677HitFlag.k12_p3' does not depend on any axioms
+'Erdos677HitFlag.k12_p5' does not depend on any axioms
+'Erdos677HitFlag.k10_new_beyond_reflection' depends on axioms: [propext, Quot.sound]
+'Erdos677HitFlag.k12_new_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos677HitFlag.k10_new_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
