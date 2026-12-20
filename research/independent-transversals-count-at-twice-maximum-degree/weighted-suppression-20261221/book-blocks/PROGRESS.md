@@ -1,0 +1,4 @@
+- Selected Value List 2 #3, the sharp width-2d independent-transversal count (live LTS target open).
+- Proved a new weighted lower bound for isolated book graphs, and checked its applicability to bare theta graphs through the earlier path-elimination theorem.
+- Rooted poles and pages obey explicit lower envelopes. Together with the cactus block induction these cover block-trees with arbitrary books of at least six pages and selected smaller attached books and diamonds. Every connected multi-block graph in that class has at least (9/4)d^n transversals.
+- Rational list/scalar core is Lean-checked; proof assembly over weighted graphs remains on paper. See BOOKS.md, HANDOFF.md, VERIFICATION.txt.
