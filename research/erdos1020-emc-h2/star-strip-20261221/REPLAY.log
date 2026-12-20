@@ -1,0 +1,24 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Recorded verification: fresh build of RatioCore, 26 anchor modules, RatioAll, Binomial, RankInduction; independent rebuild of Scope and imported theorem audit.
+260 s values; 2378 exact blocks, including 260 infinite tails
+tail starts min, max: 368 127103
+slope min, max: 1449 1482
+40 1482 [(2, 2), (3, 4), (5, 9), (10, 19), (20, 40), (41, 87), (88, 202), (203, 572), (573, 7442), (7443, None)]
+60 1469 [(2, 2), (3, 4), (5, 9), (10, 19), (20, 40), (41, 86), (87, 199), (200, 548), (549, 3173), (3174, None)]
+99 1459 [(2, 2), (3, 5), (6, 11), (12, 24), (25, 52), (53, 117), (118, 295), (296, 1065), (1066, None)]
+199 1451 [(2, 2), (3, 5), (6, 11), (12, 23), (24, 49), (50, 108), (109, 255), (256, 737), (738, 8425), (8426, None)]
+299 1449 [(2, 2), (3, 5), (6, 11), (12, 24), (25, 53), (54, 126), (127, 368), (369, 4883), (4884, None)]
+31 source modules checked (all 26 certificate chunks).
+'E1020.Chain.ratio' depends on axioms: [propext, Quot.sound]
+'E1020.ratio_all' depends on axioms: [propext, Quot.sound]
+'E1020.transpose_ratio' depends on axioms: [propext, Quot.sound]
+'E1020.star_induction' depends on axioms: [propext, Quot.sound]
+'E1020.firstCovered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1020.strict_upper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1020.window_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1020.covered_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1020.chosen_examples' does not depend on any axioms
+'E1020.bucket_obstruction_5_41' does not depend on any axioms
+15,600 (r,k) pairs for 5≤r≤64; 4,185,208 covered / 43,738,500 H2 parameter triples (9.57%), counted by integer interval lengths
+31,200 direct binomial coefficient gate checks; 4,756 exact rational interval endpoint/large-tail checks
+Verified sample crossing: (r,k,n)=(5,41,224); numerical bucket gate is false, not an EMC counterexample.
