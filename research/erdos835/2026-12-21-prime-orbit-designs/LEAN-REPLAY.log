@@ -1,0 +1,6 @@
+'JohnsonOrbitQuotients.q5_design_count' depends on axioms: [propext]
+'JohnsonOrbitQuotients.q7_design_count' depends on axioms: [propext]
+'JohnsonOrbitQuotients.q3_cover' depends on axioms: [propext]
+'JohnsonOrbitQuotients.q3_sharp_star_profile' depends on axioms: [propext]
+'JohnsonOrbitQuotients.at_least_one_mono_through_triple' depends on axioms: [propext, Quot.sound]
+'JohnsonOrbitQuotients.k36_exclusion_arithmetic' does not depend on any axioms
