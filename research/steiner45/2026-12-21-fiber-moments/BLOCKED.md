@@ -1,0 +1,1 @@
+No simultaneous regular-group orbit exact cover found. Realizability of the residual group-divisible design with translated triple uniqueness, both regular branches, all nonregular designs, and official stock verification remain open.
