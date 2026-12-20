@@ -1,0 +1,54 @@
+Average.lean: OK
+PairMoment.lean: OK
+Product.lean: OK
+FourParts.lean: OK
+Dense4.lean: OK
+Assembly.lean: OK
+Count.lean: OK
+Graph.lean: OK
+Choice.lean: OK
+gen_dense.py: OK
+gen_assembly.py: OK
+replay.sh: OK
+CHECKPOINT.md: OK
+PROGRESS.md: OK
+BLOCKED.md: OK
+REPLAY.log: OK
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+[PASS] generated sources match, byte for byte
+[PASS] Average.lean
+'PairMoment.pair_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMoment.pair_rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS] PairMoment.lean
+'FourAverage.wedge_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS] Product.lean
+'FourParts.check64' does not depend on any axioms
+'FourParts.pairCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourParts.deficitSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourParts.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourParts.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS] FourParts.lean
+[PASS] Dense4.lean
+Assembly.lean:569:22: warning: This simp argument is unused:
+  col_mean
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [row_mean] at U0
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Assembly.lean:575:13: warning: This simp argument is unused:
+  row_mean
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [col_mean] at U3
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FourAssembly.four_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS] Assembly.lean
+'FourFiniteCount.four_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS] Count.lean
+'FourFinGraph.count_four_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS] Graph.lean
+'FourChoice.from_to' depends on axioms: [propext, Quot.sound]
+'FourChoice.choices_counted' depends on axioms: [propext, Quot.sound]
+[PASS] Choice.lean
