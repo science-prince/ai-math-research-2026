@@ -1,0 +1,7 @@
+'DenseCoreBranches.trimmedDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseCoreBranches.uniformTrim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseCoreBranches.coreSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseCoreBranches.fourProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseCoreBranches.fourMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseCoreBranches.fewerMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseCoreBranches.fewerMarkedJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
