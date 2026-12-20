@@ -1,0 +1,2 @@
+PASS: 320 exact general/saturated tests and 5 tight cycles; 15 direct whole-graph comparisons.
+Counts by number of overloaded columns: {'saturated': [80, 0, 0], 'overloaded': [0, 75, 5], 'two-overloads': [0, 23, 57], 'generic': [7, 51, 22]}
