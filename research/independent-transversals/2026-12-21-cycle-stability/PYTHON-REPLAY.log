@@ -1,0 +1,3 @@
+n=6 d=4 quotient=9 R=6 A=6 B=12 baseline=8192 certified=10112 actual=12950
+n=6 d=5 quotient=15 R=18 A=18 B=36 baseline=31250 certified=36650 actual=69870
+338 exact graph-count comparisons (336 sampled cases plus 2 saturated witnesses); alternate counts for both witnesses; finite pin checks for n=4..30.

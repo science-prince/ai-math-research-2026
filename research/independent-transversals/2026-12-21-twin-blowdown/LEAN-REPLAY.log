@@ -1,0 +1,7 @@
+'TwinBlowDown.threeSlopeChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBlowDown.chooseEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBlowDown.boundScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBlowDown.strictScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinBlowDown.pathWordCount' does not depend on any axioms
+'TwinBlowDown.baseDeletedEdgeGap' does not depend on any axioms
+'TwinBlowDown.c24Witness' depends on axioms: [propext]

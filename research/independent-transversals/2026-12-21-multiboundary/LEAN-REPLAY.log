@@ -1,0 +1,8 @@
+'MultiBoundary.productUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiBoundary.pairTrim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiBoundary.phiRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiBoundary.chordRatioCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiBoundary.gapBetween' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiBoundary.reciprocalChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiBoundary.uniformBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiBoundary.fourCoreFactor' depends on axioms: [propext, Classical.choice, Quot.sound]

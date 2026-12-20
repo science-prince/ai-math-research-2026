@@ -1,0 +1,3 @@
+- Original independent-transversal conjecture remains open; this is exactly the balanced 3+3 reduced-degree-2 case and its even-d twin-divisible blow-ups, not arbitrary 3+3 or all n. The arbitrary twin-free case and greater reduced degrees are unresolved.
+- The fixed-margin repartition can use column sums only when they are fixed; extending to varying class totals by a dummy row is not justified by three-slope concavity. Unequal twin class sizes cannot be rounded to multiples of q without further hypotheses.
+- Full graph-to-Lean bridge, kernel verification of the two exhaustive orbit computations, scientific novelty check across all recent preprints, and official OMA validation have not been established. No GitHub action.
