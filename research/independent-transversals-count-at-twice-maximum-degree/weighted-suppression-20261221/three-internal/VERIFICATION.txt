@@ -1,0 +1,53 @@
+Exact reproducibility, local only
+From priority-20261221/transversals-averaging:
+$ node check_triple.js
+{
+  "paths": 3946,
+  "rows": 60868,
+  "brutePairs": 4032,
+  "positiveRows": 2274,
+  "positiveTightRows": 231,
+  "quantitativeStrictRows": 1771,
+  "extreme": {
+    "alpha0": 11716,
+    "alpha1": 18929,
+    "E0": 2224,
+    "E1": 2368
+  },
+  "byBranch": {
+    "light_high": 18299,
+    "light_low": 20637,
+    "heavy": 21932
+  },
+  "posByBranch": {
+    "light_high": 1145,
+    "light_low": 721,
+    "heavy": 408
+  },
+  "sampleFamilies": {
+    "all_width2_integral": 317,
+    "tight_mode_paths": 9,
+    "binary_witness_extensions": 160,
+    "alternating_witness_extensions": 480,
+    "seeded_integer_numerator_paths": 2800,
+    "perturbed_tight_paths": 180
+  }
+}
+$ ../../../toolchain/lean-4.33.1-linux/bin/lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ ../../../toolchain/lean-4.33.1-linux/bin/lean AveragingCore.lean
+'TransversalAveraging.positive_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.pointwise_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.scalar_discharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.convex_positive_chord_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.light_high_averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.interpolate_message' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.light_low_averaged_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.light_message_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.first_message_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.heavy_pointwise_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.two_heavy_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.three_internal_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.reverse_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransversalAveraging.replacement_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local source scan: no sorry, native_decide, admitted proof, or custom axiom.
