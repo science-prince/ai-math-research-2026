@@ -1,0 +1,2 @@
+- Restricted mixed quadratic/interval and pure coset obstructions. Orthogonal to any unrestricted-palette bound.
+- Lean finite sign witness/rational arithmetic and exact Python sample replay passed.
