@@ -1,0 +1,3 @@
+'LinkArithmetic.baseline' depends on axioms: [propext, Quot.sound]
+'LinkArithmetic.even_threshold' depends on axioms: [propext, Quot.sound]
+'LinkArithmetic.odd_threshold' depends on axioms: [propext, Quot.sound]
