@@ -1,0 +1,5 @@
+# Exact stdout for ./fast 23 3 and ./fast 24 3.
+n=23 raw=80475685 after_degrees=238682 survivors=0 has_high=0 max_same4_defect=0 uncached_rows=19907
+
+n=24 raw=366272762 after_degrees=3701034 survivors=0 has_high=0 max_same4_defect=0 uncached_rows=130338
+
