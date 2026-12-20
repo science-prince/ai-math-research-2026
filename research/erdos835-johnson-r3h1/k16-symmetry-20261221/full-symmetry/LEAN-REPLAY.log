@@ -1,0 +1,9 @@
+'JohnsonFullSymmetry.factor_both_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonFullSymmetry.nonregular_factor_small' depends on axioms: [propext, Quot.sound]
+'JohnsonFullSymmetry.not_regular_fixed_count' depends on axioms: [propext, Quot.sound]
+'JohnsonFullSymmetry.no_degree_18' depends on axioms: [propext]
+'JohnsonFullSymmetry.no_degree_19' depends on axioms: [propext]
+'JohnsonFullSymmetry.jordan_size_gap' does not depend on any axioms
+'JohnsonFullSymmetry.multiplier_four_certificate' does not depend on any axioms
+'JohnsonFullSymmetry.sylow_count_unique' depends on axioms: [propext, Quot.sound]
+'JohnsonFullSymmetry.matching_stabilizer_free' depends on axioms: [propext, Classical.choice, Quot.sound]
