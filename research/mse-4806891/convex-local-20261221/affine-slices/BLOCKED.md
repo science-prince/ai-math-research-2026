@@ -1,0 +1,1 @@
+- Arbitrary midsquare existence over Q remains open. Local realizability and joint weak approximation do not imply rational distances, nor settle the official exact target.
