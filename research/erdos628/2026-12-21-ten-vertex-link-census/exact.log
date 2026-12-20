@@ -1,0 +1,20 @@
+type 1 max degree 7 triangles 18 3-color partitions [(2, 4, 4)]
+type 2 max degree 6 triangles 15 3-color partitions [(3, 3, 4)]
+type 3 max degree 6 triangles 16 3-color partitions [(3, 3, 4)]
+type 4 max degree 6 triangles 18 3-color partitions [(3, 3, 4)]
+type 5 max degree 6 triangles 20 3-color partitions [(3, 3, 4)]
+type 6 max degree 6 triangles 16 3-color partitions [(3, 3, 4)]
+type 7 max degree 6 triangles 15 3-color partitions [(3, 3, 4)]
+type 8 max degree 6 triangles 18 3-color partitions [(3, 3, 4)]
+type 9 max degree 6 triangles 14 3-color partitions [(2, 4, 4)]
+type 10 max degree 6 triangles 14 3-color partitions [(3, 3, 4)]
+type 11 max degree 5 triangles 12 3-color partitions [(3, 3, 4)]
+type 12 max degree 5 triangles 12 3-color partitions [(3, 3, 4), (3, 3, 4)]
+normalized branch (1, 4, 4) feasible 0 0
+normalized branch (2, 3, 4) feasible 48 144
+normalized branch (3, 2, 4) feasible 1368 288
+normalized branch (3, 3, 3) feasible 2052 1296
+normalized branch (4, 1, 4) feasible 648 0
+normalized branch (4, 2, 3) feasible 2232 10944
+chi=3 representative multiplicities [48, 360, 144, 720, 288, 288, 360, 720, 108, 432, 2592, 288]
+triangle-free 14-vertex fixture and all 14 rainbow deletions: OK
