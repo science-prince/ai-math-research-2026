@@ -1,0 +1,9 @@
+local cap 4 0 0 <= 8; left orbits 230; full right branches 27; budget breaks 168
+local cap 4 0 1 <= 6; left orbits 230; full right branches 264; budget breaks 407
+local cap 4 0 2 <= 8; left orbits 230; full right branches 294; budget breaks 445
+local cap 4 1 1 <= 6; left orbits 736; full right branches 248; budget breaks 804
+local cap 4 1 2 <= 8; left orbits 736; full right branches 236; budget breaks 834
+local cap 4 2 2 <= 8; left orbits 2197; full right branches 225; budget breaks 1969
+local cap 5 0 1 <= 15; left orbits 863; full right branches 56; budget breaks 804
+local cap 5 0 2 <= 19; left orbits 863; full right branches 7; budget breaks 710
+local cap 5 1 1 <= 15; left orbits 4571; full right branches 211; budget breaks 4570
