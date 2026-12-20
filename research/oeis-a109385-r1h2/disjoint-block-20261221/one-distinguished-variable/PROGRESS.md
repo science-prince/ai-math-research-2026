@@ -1,0 +1,2 @@
+- Exact bounded-symmetry DP agrees with symmetric extremum in all tested dimensions 2–121.
+- Uniform upper bound gives exponentially small relative gap in the same subclass; Lean verifies abstract cofactor separation and arithmetic.
