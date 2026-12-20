@@ -1,0 +1,5 @@
+'FourSiteStability.stability_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSiteStability.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSiteStability.strict_but_nonspectral_fixture' does not depend on any axioms
+'FourSiteStability.rhombus_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSiteStability.shifted_square_side_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
