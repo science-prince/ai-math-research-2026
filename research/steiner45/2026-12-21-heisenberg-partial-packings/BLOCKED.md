@@ -1,0 +1,1 @@
+In each packing the nonfree six-sets are simultaneously covered, but most ordinary six-sets remain uncovered. Existence in the full order-27 branch, all other group actions, and the original target remain open. Python exact certificate, not a formalization of the whole design.
