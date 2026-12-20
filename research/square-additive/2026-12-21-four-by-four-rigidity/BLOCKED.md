@@ -1,0 +1,1 @@
+The zero-corner 18-value and 19-value square-additive arrays are not constructed; no arbitrary 5×5 lower bound is proved by this stage. The graph of rank branches is exact Python, not stock OMA or Lean validated. A separate ≤15-values argument is still pending review and is not included here.

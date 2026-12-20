@@ -1,0 +1,5 @@
+ranks (4, 4, 11) terminals 252 visits 22339
+frontier (4, 4, 11) terminals 16 visits 17784
+ranks (4, 5, 13) terminals 991 visits 266525
+frontier (4, 5, 13) terminals 991 visits 282622
+both traversals verify 4x4 gaps and all 25 (subset,rectangle) spaces for 4x5; five AP4-free integer witnesses passed
