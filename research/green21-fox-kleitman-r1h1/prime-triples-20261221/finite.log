@@ -1,0 +1,12 @@
+H1: 23 (1, 2, 7) min positive dilate sum 10
+distinct True edges 374 anchored layer counts [1, 21, 159, 392, 185] alpha 5 lower 5
+explicit partition; exact chi 5 [[1, 2, 3, 5, 11], [4, 6, 7, 9, 18], [8, 10, 15, 20, 21], [12, 13, 14, 17, 22], [16, 19]]
+direct combination check passed 23 True
+distinct False edges 440 anchored layer counts [1, 15, 45, 14] alpha 4 lower 6
+explicit partition; exact chi 6 [[1, 2, 8, 22], [3, 6, 17, 20], [4, 5, 9, 13], [7, 10, 21], [11, 12, 19], [14, 15, 16, 18]]
+direct combination check passed 23 False
+H1: 37 (1, 2, 23) min positive dilate sum 15
+distinct True edges 1116 anchored layer counts [1, 35, 502, 3215, 8155, 6508, 987] alpha 7 lower 6
+explicit partition; exact chi 6 [[1, 7, 8, 13, 14, 15, 16], [2, 3, 4, 5, 10, 11, 24], [6, 17, 19, 20, 21, 22, 27], [9, 23, 26, 28, 29, 34], [12, 18, 30, 33, 35, 36], [25, 31, 32]]
+distinct False edges 1224 anchored layer counts [1, 29, 274, 867, 755, 120] alpha 6 lower 6
+explicit partition; exact chi 6 [[1, 2, 4, 8, 14, 19], [3, 11, 13, 27, 31, 32], [5, 10, 17, 20, 21, 34], [6, 15, 23, 25, 26, 30], [7, 12, 18, 22, 24, 28], [9, 16, 29, 33, 35, 36]]
