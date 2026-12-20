@@ -1,0 +1,2 @@
+# Still open
+H1 needs a bound uniform both in the prime and the normalized coefficient triple (or a family with proven unbounded chromatic number). The fixed-family Lean theorem, bounded-complexity interval obstruction, explicit logarithmic bound, and finite cases do not settle that question. A bounded-palette construction may use arbitrarily many intervals and need not be of the obstructed form; allowing that is already sufficient for the single witness family. No official OMA check, public submission, or publication claim was made.
