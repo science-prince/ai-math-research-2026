@@ -1,0 +1,1 @@
+- Wider parameters and 54 surviving relaxed profiles at order 38 remain. No whole H2, no stock OMA adapter.
