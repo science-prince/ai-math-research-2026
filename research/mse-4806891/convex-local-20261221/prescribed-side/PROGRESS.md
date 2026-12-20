@@ -1,0 +1,1 @@
+- Exact local classification of the coordinate side and independent finite-field shift lemma. Lean arithmetic necessary conditions replayed, exact Python lift/CRT samples replayed.
