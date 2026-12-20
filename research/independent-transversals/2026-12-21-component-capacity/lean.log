@@ -1,0 +1,5 @@
+'ComponentCapacity.log2_lower_rational' does not depend on any axioms
+'ComponentCapacity.three_part_power' does not depend on any axioms
+'ComponentCapacity.five_part_power' does not depend on any axioms
+'ComponentCapacity.triangle_fixture' depends on axioms: [propext, Quot.sound]
+'ComponentCapacity.mixed_fixture' depends on axioms: [propext, Quot.sound]
