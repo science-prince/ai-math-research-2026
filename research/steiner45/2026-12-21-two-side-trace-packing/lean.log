@@ -1,0 +1,4 @@
+'SteinerTraceOrbit.witnessTypes' depends on axioms: [propext]
+'SteinerTraceOrbit.witnessOrbits' depends on axioms: [propext]
+'SteinerTraceOrbit.witnessAnchorOverlap' depends on axioms: [propext]
+'SteinerTraceOrbit.layerCounts' does not depend on any axioms
