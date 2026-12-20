@@ -1,0 +1,16 @@
+Verification in Dot cloud, 2026-12-20
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, exit 0:
+  Wider.Steiner43.mass_eq_countP: [propext, Quot.sound]
+  Wider.Steiner43.no_two_reflections: [propext, Quot.sound]
+  Wider.Steiner43.order7_no_large_fixed_count: no axioms
+  Wider.Steiner43.sylow11_impossible: [propext]
+verify_packing.py exit 0:
+  exact index, order-7, Sylow-11 and reflection arithmetic
+  35 seeds, 1505 blocks, 126420 unique six-sets, all 4515 C3-invariant six-sets
+Independent solver construction check explicitly tested all 1131760 block pairs for intersections <=5.
+derivative_projection.py exit 0:
+  574-block Steiner triple-coverage verified
+  103320 uncovered four-sets, 288504 allowed seven-sets
+  262/708 orbits; uncovered-four-set options range 74..142
+  LP numerical feasible; MILP time limit 45 s, no primal solution or certificate
+No official submission, lease, public write, or Codex app/CLI/Work.
