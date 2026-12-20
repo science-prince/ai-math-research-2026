@@ -1,0 +1,2 @@
+- Unrestricted four-part case proved on paper for all d, with equality class and stability inequality. This extends beyond all previous block-structure restrictions.
+- Lean scalar/pointwise checks and root Python exact replay; no stock graph-to-scalar port.
