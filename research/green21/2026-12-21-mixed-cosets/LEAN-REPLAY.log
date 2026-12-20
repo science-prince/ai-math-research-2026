@@ -1,0 +1,7 @@
+'Green21MixedCosets.positive_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green21MixedCosets.negative_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green21MixedCosets.perturb_sum' depends on axioms: [propext, Quot.sound]
+'Green21MixedCosets.disjoint_positive' depends on axioms: [propext, Quot.sound]
+'Green21MixedCosets.disjoint_negative' depends on axioms: [propext, Quot.sound]
+'Green21MixedCosets.wrap_margin' depends on axioms: [propext, Quot.sound]
+'Green21MixedCosets.survivor_budget' depends on axioms: [propext, Quot.sound]
