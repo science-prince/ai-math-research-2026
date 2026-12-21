@@ -1,0 +1,11 @@
+'ExcessStem.excess_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExcessStem.positive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExcessStem.square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExcessStem.one_short_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExcessStem.short_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExcessStem.hall_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExcessStem.hall_large_in_one_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExcessStem.limited_thin_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExcessStem.cover45_gates' does not depend on any axioms
+'ExcessStem.cover44_gates' does not depend on any axioms
+'ExcessStem.official_benchmark' does not depend on any axioms
