@@ -1,0 +1,3 @@
+'R74AlmostMagic.affinePairCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R74AlmostMagic.magicEightLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R74AlmostMagic.positiveOfTwo' depends on axioms: [propext, Quot.sound]
