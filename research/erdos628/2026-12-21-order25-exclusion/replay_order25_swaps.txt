@@ -1,0 +1,117 @@
+// Erdős 628 order-25 adjacent-anchor obstruction: independent finite replay.
+// Usage: node replay_order25_swaps.js path/to/verify_order25_profiles.txt
+'use strict';
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { createHash } = require('node:crypto');
+const assert = require('node:assert/strict');
+
+const base = fs.readFileSync(process.argv[2], 'utf8');
+assert.equal(createHash('sha256').update(base).digest('hex'),
+  'e97007b2dc3a3174b8761b7316467caf53f8395adb13677aa0e33a1f12ec017b');
+const profiles = vm.runInNewContext(base + '\n;out.sols',
+  {console: {log() {}}}, {timeout: 30000});
+assert.equal(profiles.length, 255);
+
+const bit = i => 1 << i;
+const labels = [0,1,2,3,4];
+const pc = m => m ? 1 + pc(m & (m-1)) : 0;
+const pairs = labels.flatMap(i => labels.slice(i+1).map(j => [i,j,bit(i)|bit(j)]));
+const triples = Array.from({length:32}, (_,m)=>m).filter(m=>pc(m)===3);
+const noSingleton = (c,i) => c[bit(i)]===0;
+const defects = (c,i) => c.reduce((sum,n,m)=>sum+((m&bit(i)) ? n : 0),0);
+
+// A pair configuration consists only of the directions that use a
+// double-defect vertex. Deduplication merges compatible (zero dirs)
+// with incompatible zero dirs when both give the same coverage.
+function countAssignments(c, mode) {
+  const d = labels.map(i => 24 - defects(c,i));
+  const options = pairs.map(([i,j,m]) => {
+    const ai = !noSingleton(c,i), aj = !noSingleton(c,j);
+    if (!ai && !aj) return [0];
+    if (!ai || !aj) return c[m] ? [0, ai ? 1 : 2] : [0];
+    const o = new Set([0]); // compatible swaps: no direction
+    for (let dirs=0; dirs<4; dirs++) {
+      if (pc(dirs)>c[m]) continue;
+      // Incompatible swaps: i→j is missing iff q_j has the
+      // unshared ridge at Q_i; that q_j then has G-degree 16.
+      if (mode==='interior-only' && dirs!==3) continue;
+      if (mode==='degree-aware' &&
+          ((!(dirs&1) && d[j]!==16) || (!(dirs&2) && d[i]!==16))) continue;
+      o.add(dirs);
+    }
+    return [...o];
+  });
+  const out = [0,0,0,0,0]; // off-diagonal bit masks of double columns
+  let matches = 0;
+  function go(k) {
+    if (k===pairs.length) {
+      for (const i of labels) if (!noSingleton(c,i)) {
+        for (const [,,pair] of pairs) if (!(pair&bit(i))) {
+          if (out[i] & (31 ^ pair ^ bit(i))) continue;
+          if (triples.some(m=>c[m] && (m&bit(i)) && !(m&pair))) continue;
+          return;
+        }
+      }
+      matches++;
+      return;
+    }
+    const [i,j] = pairs[k];
+    for (const dirs of options[k]) {
+      if (dirs&1) out[i] ^= bit(j);
+      if (dirs&2) out[j] ^= bit(i);
+      go(k+1);
+      if (dirs&1) out[i] ^= bit(j);
+      if (dirs&2) out[j] ^= bit(i);
+    }
+  }
+  go(0);
+  return matches;
+}
+
+const shapes = {}, monitors = {
+  boundaryWithoutDegrees: 0, boundaryWithDegrees: 0,
+  interiorWithOnlyInteriorNeighbors: 0, interiorWithDegrees: 0,
+};
+for (const c of profiles) {
+  assert.equal(c.length, 32);
+  assert.equal(c.reduce((a,b)=>a+b),20);
+  assert.equal(c[0],0);
+  assert(c.every((n,m)=>pc(m)<=3 || n===0));
+  const x = labels.map(i=>c[bit(i)]).join('');
+  const t = triples.reduce((a,m)=>a+c[m],0);
+  const pairTotal = pairs.reduce((a,[,,m])=>a+c[m],0);
+  const excess = pairTotal - pairs.length;
+  assert(pairs.every(([,,m])=>c[m]===1 || c[m]===2));
+  const shape = [x,t,pairTotal,excess].join('/');
+  shapes[shape] = (shapes[shape]||0)+1;
+  if (x==='01111') {
+    assert.deepEqual(labels.map(i=>24-defects(c,i)), [16,17,17,17,17]);
+    assert.equal(t,0);
+    assert.equal(pairTotal,16);
+    assert(pairs.filter(([i])=>i===0).every(([,,m])=>c[m]===2));
+    const lower = countAssignments(c,'relaxed');
+    const upper = countAssignments(c,'degree-aware');
+    assert.equal(lower,2); // positive control: before preserving degrees
+    assert.equal(upper,0);
+    monitors.boundaryWithoutDegrees += lower;
+    monitors.boundaryWithDegrees += upper;
+  } else {
+    assert.equal(x,'11111');
+    assert(t>=0 && t<=2);
+    assert.equal(excess,5-t);
+    const upper = countAssignments(c,'interior-only');
+    assert.equal(upper,0);
+    monitors.interiorWithOnlyInteriorNeighbors += upper;
+    monitors.interiorWithDegrees += countAssignments(c,'degree-aware');
+  }
+}
+assert.deepEqual(shapes, {
+  '01111/0/16/6':3,'11111/0/15/5':72,
+  '11111/1/14/4':150,'11111/2/13/3':30,
+});
+assert.deepEqual(monitors,{
+  boundaryWithoutDegrees:6,boundaryWithDegrees:0,
+  interiorWithOnlyInteriorNeighbors:0,interiorWithDegrees:0,
+});
+console.log(JSON.stringify({shapes,monitors}));

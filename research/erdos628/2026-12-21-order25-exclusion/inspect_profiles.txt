@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict');
+const pop=n=>n.toString(2).split('1').length-1;
+assert.equal(out.sols.length,255);
+const interior=[0,0,0]; let boundary=0;
+for(const c of out.sols){
+ const all=[...Array(31)].map((_,i)=>i+1);
+ const x=[0,1,2,3,4].map(i=>c[1<<i]);
+ const did=(k)=>all.filter(i=>pop(i)===k).reduce((s,i)=>s+c[i],0);
+ const deg=[0,1,2,3,4].map(i=>24-all.filter(d=>d&(1<<i)).reduce((s,d)=>s+c[d],0));
+ assert.equal(did(4)+did(5),0);
+ if(x[0]===0){
+  assert.deepEqual(x,[0,1,1,1,1]); assert.deepEqual(deg,[16,17,17,17,17]);
+  assert.equal(did(2),16); assert.equal(did(3),0);
+  const tail=all.filter(d=>pop(d)===2 && !(d&1));
+  assert.equal(tail.reduce((s,d)=>s+c[d],0),8);
+  assert(tail.every(d=>c[d]>=1)); boundary++;
+ }else{
+  assert.deepEqual(x,[1,1,1,1,1]);
+  const t=did(3); assert(t<=2);
+  assert.equal(did(2),15-t);
+  assert(all.filter(d=>pop(d)===2).every(d=>c[d]>=1));
+  interior[t]++;
+ }
+}
+assert.equal(boundary,3); assert.equal(interior.reduce((x,y)=>x+y,0),252);
+console.log(JSON.stringify({boundary,interiorByTripleCount:interior}));
