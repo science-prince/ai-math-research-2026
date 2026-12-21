@@ -1,0 +1,1 @@
+Unrestricted n=5 with mean tau<1 is not settled. The unconditional CL triangle charge fails by single triangle + disjoint Kdd (CL/ET=6/d). The original all-n,d target remains open; no official Lean target is imported or claimed verified.

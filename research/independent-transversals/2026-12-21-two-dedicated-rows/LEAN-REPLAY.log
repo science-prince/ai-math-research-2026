@@ -1,0 +1,5 @@
+'TwoDedicatedRows.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDedicatedRows.symmetricAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDedicatedRows.asymmetricAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDedicatedRows.symmetricConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDedicatedRows.asymmetricConstant' depends on axioms: [propext, Classical.choice, Quot.sound]

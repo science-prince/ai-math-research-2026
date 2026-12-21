@@ -1,0 +1,1 @@
+Lean 4.33.1: `lean --trust=0 --stdin < SevenNoRainbowFour.lean`. Python: `python3 -I verify.py`. Both ran independently in the attached workspace, using standard axioms only and no external writes. The graph proof is written, not a full target check.

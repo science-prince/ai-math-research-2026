@@ -1,0 +1,5 @@
+'FourParts.check64' does not depend on any axioms
+'FourParts.pairCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourParts.deficitSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourParts.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourParts.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]

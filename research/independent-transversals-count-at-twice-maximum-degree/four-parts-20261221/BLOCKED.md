@@ -1,0 +1,2 @@
+- Full registered theorem for arbitrary part count, including n>=5, remains open here.
+- No stock Lean port of graph-to-scalar averaging or of the equality structure. Do not present this as a full exact-target solution.

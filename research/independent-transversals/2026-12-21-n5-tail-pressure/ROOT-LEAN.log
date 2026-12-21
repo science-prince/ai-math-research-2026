@@ -1,0 +1,8 @@
+'TriangleTailPressureMasks.literal_triangles' does not depend on any axioms
+'TriangleTailPressureMasks.all_masks_fast' depends on axioms: [propext]
+'TriangleTailPressureMasks.all_masks' depends on axioms: [propext]
+'TriangleTailPressureMasks.pointwise' depends on axioms: [propext, Quot.sound]
+'TriangleTailPressureScalar.baseP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleTailPressureScalar.tiltedP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleTailPressureScalar.planeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleTailPressureScalar.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]

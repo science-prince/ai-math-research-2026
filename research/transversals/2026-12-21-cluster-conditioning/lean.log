@@ -1,0 +1,6 @@
+'ClusterDeletion.weighted_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterDeletion.cavity_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterDeletion.singleton_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterDeletion.triangle_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterDeletion.five_clique_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterDeletion.no_positive_scalar_cavity' depends on axioms: [propext, Classical.choice, Quot.sound]

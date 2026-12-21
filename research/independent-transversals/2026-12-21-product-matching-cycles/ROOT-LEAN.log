@@ -1,0 +1,9 @@
+'ProductMatchingCycles.fixedPointForms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductMatchingCycles.derivativeNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductMatchingCycles.cavityGainDenominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductMatchingCycles.budgetProductStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductMatchingCycles.bernoulliLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductMatchingCycles.q3Comparison' does not depend on any axioms
+'ProductMatchingCycles.cubicFactor' does not depend on any axioms
+'ProductMatchingCycles.q4Base' does not depend on any axioms
+'ProductMatchingCycles.literalFixture' does not depend on any axioms

@@ -1,0 +1,1 @@
+General 3+3 remains open: the support must admit six complete component bins before this argument. More general twin-class compression is a direction, not an established graph-wide lower bound. No GitHub submission was attempted while the connector was rate-limited.

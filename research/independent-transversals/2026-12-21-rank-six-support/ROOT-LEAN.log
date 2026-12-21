@@ -1,0 +1,5 @@
+'RankSixSupport.coefficients_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSixSupport.interface_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSixSupport.pair_moment_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSixSupport.paper_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankSixSupport.nine_check' does not depend on any axioms

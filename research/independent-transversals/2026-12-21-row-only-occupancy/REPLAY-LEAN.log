@@ -1,0 +1,9 @@
+Pinned Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6; pinned dependency oleans from the prior project setup, no recompilation of the official statement. Commands used --stdin --trust=0.
+Counting.lean exit 0
+'R72SignedEnergy.compatible_card' depends on axioms: [propext, choice, Quot.sound]
+'R72SignedEnergy.occupancy_double_count' depends on axioms: [propext, choice, Quot.sound]
+'R72SignedEnergy.average_occupancy_weight' depends on axioms: [propext, choice, Quot.sound]
+'R72SignedEnergy.from_good_cuts' depends on axioms: [propext, choice, Quot.sound]
+Occupancy.lean exit 0
+'R72Occupancy.noHit_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R72Occupancy.occupied_at_least_half' depends on axioms: [propext, Classical.choice, Quot.sound]

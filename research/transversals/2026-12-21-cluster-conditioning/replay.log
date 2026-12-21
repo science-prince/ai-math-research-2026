@@ -1,0 +1,11 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'ClusterDeletion.weighted_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterDeletion.cavity_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterDeletion.singleton_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterDeletion.triangle_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterDeletion.five_clique_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterDeletion.no_positive_scalar_cavity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Large fixture: exact interface 63/512 with degree 256 and negative singleton matching sum -881/262144
+Scaled K5: enumerated 32768 choices; 9368 valid; exact per-label marginal 1/8
+Small fixture asymmetric = False ; internally valid [36, 36, 36] ; exact maximum outward probability sum 1/8 ; full count 38610
+Small fixture asymmetric = True ; internally valid [39, 39, 36] ; exact maximum outward probability sum 25/169 ; full count 44361

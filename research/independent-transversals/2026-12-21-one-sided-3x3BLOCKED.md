@@ -1,0 +1,1 @@
+Still open here: six-part general graphs, including 3+3 graphs without a dedicated side, arbitrary n, and the exact stock OMA verification. No full official proof submitted. Numerical tests support the argument but are not proof.

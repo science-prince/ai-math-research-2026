@@ -1,0 +1,78 @@
+type 1 1 1 1 1 1 1 1 1 1 1 1; left 1; cases 5775; minimum 1536; equality 0
+type 1 1 1 1 1 1 1 1 1 1 2; left 2; cases 11550; minimum 1206; equality 0
+type 1 1 1 1 1 1 1 1 1 3; left 3; cases 17325; minimum 1130; equality 0
+type 1 1 1 1 1 1 1 1 2 2; left 6; cases 34650; minimum 896; equality 0
+type 1 1 1 1 1 1 1 1 4; left 6; cases 34650; minimum 992; equality 0
+type 1 1 1 1 1 1 1 2 3; left 11; cases 63525; minimum 848; equality 0
+type 1 1 1 1 1 1 1 5; left 8; cases 46200; minimum 905; equality 0
+type 1 1 1 1 1 1 2 2 2; left 12; cases 69300; minimum 640; equality 0
+type 1 1 1 1 1 1 2 4; left 25; cases 144375; minimum 736; equality 0
+type 1 1 1 1 1 1 3 3; left 13; cases 75075; minimum 796; equality 0
+type 1 1 1 1 1 1 6; left 24; cases 138600; minimum 768; equality 0
+type 1 1 1 1 1 2 2 3; left 30; cases 173250; minimum 588; equality 0
+type 1 1 1 1 1 2 5; left 41; cases 236775; minimum 666; equality 0
+type 1 1 1 1 1 3 4; left 35; cases 202125; minimum 684; equality 0
+type 1 1 1 1 1 7; left 45; cases 259875; minimum 674; equality 0
+type 1 1 1 1 2 2 2 2; left 17; cases 98175; minimum 384; equality 0
+type 1 1 1 1 2 2 4; left 61; cases 352275; minimum 480; equality 0
+type 1 1 1 1 2 3 3; left 45; cases 259875; minimum 560; equality 0
+type 1 1 1 1 2 6; left 95; cases 548625; minimum 564; equality 0
+type 1 1 1 1 3 5; left 61; cases 352275; minimum 615; equality 0
+type 1 1 1 1 4 4; left 41; cases 236775; minimum 576; equality 0
+type 1 1 1 1 8; left 108; cases 623700; minimum 586; equality 0
+type 1 1 1 2 2 2 3; left 45; cases 259875; minimum 408; equality 0
+type 1 1 1 2 2 5; left 85; cases 490875; minimum 440; equality 0
+type 1 1 1 2 3 4; left 125; cases 721875; minimum 486; equality 0
+type 1 1 1 2 7; left 170; cases 981750; minimum 486; equality 0
+type 1 1 1 3 3 3; left 23; cases 132825; minimum 530; equality 0
+type 1 1 1 3 6; left 124; cases 716100; minimum 516; equality 0
+type 1 1 1 4 5; left 102; cases 589050; minimum 528; equality 0
+type 1 1 1 9; left 209; cases 1206975; minimum 506; equality 0
+type 1 1 2 2 2 2 2; left 14; cases 80850; minimum 288; equality 0
+type 1 1 2 2 2 4; left 69; cases 398475; minimum 352; equality 0
+type 1 1 2 2 3 3; left 71; cases 410025; minimum 396; equality 0
+type 1 1 2 2 6; left 152; cases 877800; minimum 387; equality 0
+type 1 1 2 3 5; left 175; cases 1010625; minimum 427; equality 0
+type 1 1 2 4 4; left 103; cases 594825; minimum 420; equality 0
+type 1 1 2 8; left 304; cases 1755600; minimum 406; equality 0
+type 1 1 3 3 4; left 81; cases 467775; minimum 450; equality 0
+type 1 1 3 7; left 195; cases 1126125; minimum 432; equality 0
+type 1 1 4 6; left 180; cases 1039500; minimum 434; equality 0
+type 1 1 5 5; left 83; cases 479325; minimum 460; equality 0
+type 1 1 10; left 377; cases 2177175; minimum 430; equality 0
+type 1 2 2 2 2 3; left 29; cases 167475; minimum 272; equality 0
+type 1 2 2 2 5; left 67; cases 386925; minimum 304; equality 0
+type 1 2 2 3 4; left 136; cases 785400; minimum 324; equality 0
+type 1 2 2 7; left 185; cases 1068375; minimum 314; equality 0
+type 1 2 3 3 3; left 39; cases 225225; minimum 360; equality 0
+type 1 2 3 6; left 237; cases 1368675; minimum 348; equality 0
+type 1 2 4 5; left 201; cases 1160775; minimum 350; equality 0
+type 1 2 9; left 409; cases 2361975; minimum 334; equality 0
+type 1 3 3 5; left 84; cases 485100; minimum 386; equality 0
+type 1 3 4 4; left 85; cases 490875; minimum 388; equality 0
+type 1 3 8; left 271; cases 1565025; minimum 361; equality 0
+type 1 4 7; left 225; cases 1299375; minimum 362; equality 0
+type 1 5 6; left 199; cases 1149225; minimum 381; equality 0
+type 1 11; left 525; cases 3031875; minimum 354; equality 0
+type 2 2 2 2 2 2; left 7; cases 40425; minimum 128; equality 8
+type 2 2 2 2 4; left 28; cases 161700; minimum 192; equality 0
+type 2 2 2 3 3; left 34; cases 196350; minimum 240; equality 0
+type 2 2 2 6; left 67; cases 386925; minimum 228; equality 0
+type 2 2 3 5; left 97; cases 560175; minimum 268; equality 0
+type 2 2 4 4; left 66; cases 381150; minimum 256; equality 0
+type 2 2 8; left 174; cases 1004850; minimum 248; equality 0
+type 2 3 3 4; left 81; cases 467775; minimum 290; equality 0
+type 2 3 7; left 195; cases 1126125; minimum 279; equality 0
+type 2 4 6; left 180; cases 1039500; minimum 280; equality 0
+type 2 5 5; left 83; cases 479325; minimum 302; equality 0
+type 2 10; left 377; cases 2177175; minimum 268; equality 0
+type 3 3 3 3; left 13; cases 75075; minimum 320; equality 0
+type 3 3 6; left 81; cases 467775; minimum 310; equality 0
+type 3 4 5; left 117; cases 675675; minimum 314; equality 0
+type 3 9; left 243; cases 1403325; minimum 298; equality 0
+type 4 4 4; left 33; cases 190575; minimum 320; equality 0
+type 4 8; left 207; cases 1195425; minimum 298; equality 0
+type 5 7; left 165; cases 952875; minimum 309; equality 0
+type 6 6; left 103; cases 594825; minimum 308; equality 0
+type 12; left 499; cases 2881725; minimum 284; equality 0
+TOTAL types 77 cases 51507225 minimum 128 equality 8 strict-min 192 non-C4-min 192 independent-checks 260

@@ -1,0 +1,6 @@
+Root replay 2026-12-20 21:42 UTC, Dot cloud, fresh C++17 -O3 compilations and Lean 4.33.1.
+Original worker manifest SHA256 7b239b90eb3d62a677fbc4b25e530aac11e88701c9cb818513b8d521d666015c matched before proof-note typography fixes.
+Both generated logs byte-identical to archives, and the first 77 lines of both mutually identical.
+77 types; 51,507,225 representatives; min 128; equality 8 representatives; next distinct 192; 260 literal audits.
+Python fixtures and Lean auxiliary logs byte-identical to archives.
+Coverage audit: two perfect-matchings representation covers all 2-regular completions including parallel duplicates; independent checker's generated-group BFS exhausts every left balanced word, right masks have one representative per color permutation.
