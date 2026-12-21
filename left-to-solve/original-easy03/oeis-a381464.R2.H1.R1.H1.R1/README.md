@@ -4,11 +4,11 @@
 
 - 个人仓：[原始入库提交](https://github.com/science-prince/ai-math-research-2026/commit/ab44deb522858fea5f054e8a89ad0573b7ec14c0)，已在 main。
 - 官方投稿（2026-12-22 核对）：[#330833](https://github.com/lefttosolve2/open-math-agents/pull/330833) · open（未合并）。
-- 验证范围：原包 lint / 审计；未执行 live Lean。归约及子目标证明不等于整个开放问题已解决。
-- 官方稿版本：[Lean 源码](official-pr-330833/reductions/oeis-a381464.R2.H1.R1.H1.R1.lean) · Git blob `aa1f5142006abdfb1bc8392b3eed84171f5cc550`；官方稿与原归档不同，已独立保存，原稿未替换。
-- 原归档源码：[Lean 文件](reductions/oeis-a381464.R2.H1.R1.H1.R1.lean)。
+- 验证范围：原包 lint / 审计；未执行 live Lean。归约及子目标证明不等于整个开放问题已解决。 此处原包记录仅针对修复前稿件，不能作为当前修订稿已通过编译的证据。
+- 当前主源码：[Lean 源码](reductions/oeis-a381464.R2.H1.R1.H1.R1.lean) · Git blob `aa1f5142006abdfb1bc8392b3eed84171f5cc550`；2026-12-22 已用官方 PR #330833 的修订版替换个人仓旧稿，经 blob SHA 核对一致。
+- 修复前原稿：[历史稿件（仅追溯）](pre-repair-pr-330833/reductions/oeis-a381464.R2.H1.R1.H1.R1.lean.txt) · Git blob `398038185b2ee170443a62da394cac43aae82ee0`；[官方稿快照](official-pr-330833/reductions/oeis-a381464.R2.H1.R1.H1.R1.lean) 保留。
 
-> 以下保留原始归档与验证说明；投稿状态以本页顶部核对记录为准。
+> 根据仓库负责人确认，原稿曾存在问题，修订后仅更新了官方 PR；本次回同步至个人仓主源码。以下原始归档与审计说明仅为历史记录，不是修订稿的重新编译或验收回执。
 
 Original easy03 批次归约。原包称官方 lint 通过、独立审计完成，但 live Lean 编译未执行。官方验收以实际投稿结果为准。
 - 源码：[`reductions/oeis-a381464.R2.H1.R1.H1.R1.lean`](reductions/oeis-a381464.R2.H1.R1.H1.R1.lean)
