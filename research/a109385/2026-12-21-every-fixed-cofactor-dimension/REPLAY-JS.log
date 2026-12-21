@@ -1,0 +1,17 @@
+rank contrasts (all starts, two balanced centers when applicable, three earlier masks): 1170 past old band: 99 varied earlier: 390
+caps 4 0 older cutoff 0 literal candidates 1 coefficients high first 1 symmetric masks 1
+caps 4 1 older cutoff 1 literal candidates 2 coefficients high first 1,4 symmetric masks 2,3
+caps 4 2 older cutoff 2 literal candidates 1 coefficients high first 2,8,12 symmetric masks 6
+caps 4 3 older cutoff 2 literal candidates 48 coefficients high first 3,12,18,13 symmetric masks 13
+caps 4 4 older cutoff 3 literal candidates 4 coefficients high first 6,24,36,24,7 symmetric masks 29
+caps 4 5 older cutoff 3 literal candidates 264 coefficients high first 10,40,60,40,11,4 symmetric masks 58,59
+caps 5 0 older cutoff 0 literal candidates 1 coefficients high first 1 symmetric masks 1
+caps 5 1 older cutoff 1 literal candidates 2 coefficients high first 1,5 symmetric masks 2,3
+caps 5 2 older cutoff 2 literal candidates 1 coefficients high first 2,10,20 symmetric masks 6
+caps 5 3 older cutoff 2 literal candidates 3072 coefficients high first 3,15,30,31 symmetric masks 13
+caps 5 4 older cutoff 3 literal candidates 64 coefficients high first 6,30,60,60,31 symmetric masks 29
+caps 5 5 older cutoff 3 literal candidates 266240 coefficients high first 10,50,100,100,51,15 symmetric masks 58,59
+caps 5 6 older cutoff 4 literal candidates 512 coefficients high first 20,100,200,200,100,21,5 symmetric masks 122,123
+caps 5 2 older cutoff 2 literal candidates 1 coefficients high first 2,10,20 symmetric masks 6
+caps 5 7: exact branch/tie at b=2 after 96 literal root/top checks [[35,[[0,7],[1,7],[2,7],[3,7]]],[37,[[6,7]]]] symmetric final mask 246 coefficients high first 35,175,350,350,175,37,10,20
+caps 4 2 older cutoff -1 literal candidates 131072 coefficients high first 2,8,12 symmetric masks 6

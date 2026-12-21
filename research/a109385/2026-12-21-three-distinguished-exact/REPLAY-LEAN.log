@@ -1,0 +1,7 @@
+'WiderLexPrefix.bandArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderLexPrefix.exceptionalRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderLexPrefix.adjacentGap' depends on axioms: [propext, Quot.sound]
+'WiderLexPrefix.d3TailFits' depends on axioms: [propext, Quot.sound]
+'WiderLexPrefix.chooseStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderLexPrefix.chooseNonincrease' depends on axioms: [propext, Quot.sound]
+'WiderLexPrefix.allBoundaryNodes' does not depend on any axioms
