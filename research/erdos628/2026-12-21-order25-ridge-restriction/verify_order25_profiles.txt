@@ -1,0 +1,151 @@
+// Erdős 628 conditional order-25 anchor-profile replay. No actual graph is enumerated.
+const out=(function(){
+const Fs=[[6,57,513,306,170,90,928,848,712,452],[14,57,561,259,166,86,928,848,712,452],[14,49,553,277,170,86,928,848,712,452],[14,49,553,261,162,86,928,848,712,452],[14,49,521,261,162,82,928,848,712,452],[14,561,297,149,42,86,928,840,708,450],[14,561,281,149,46,82,928,840,708,450],[14,561,281,133,38,82,928,840,708,450],[14,897,193,113,616,344,60,774,674,402],[14,389,195,113,616,344,60,774,674,400],[30,57,561,291,135,78,928,848,712,452],[30,561,297,165,99,30,912,840,708,450]];
+const pc=x=>{let p=0;while(x){x&=x-1;p++}return p};
+const V=Array.from({length:32},(_,i)=>i), bits=x=>V.filter(i=>x&(1<<i));
+const pattern=new Set();
+for(let F of Fs){for(let a=0;a<10;a++)for(let b=0;b<10;b++)if(b!==a&&!(F[a]&(1<<b)))for(let c=0;c<10;c++)if(c!==a&&c!==b&&!((F[a]|F[b])&(1<<c))){
+ let arr=new Int8Array(8);
+ for(let i=0;i<10;i++)if(i!==a&&i!==b&&i!==c){
+  const m=((F[i]>>a)&1)+2*((F[i]>>b)&1)+4*((F[i]>>c)&1);if(!m)throw Error("clique");arr[m]++
+ }
+ let key=0;for(let m=1;m<=7;m++)key+=arr[m]<<(3*(m-1));pattern.add(key);
+}}
+const P=V.filter(m=>pc(m)==2), T=V.filter(m=>pc(m)==3), E=V.filter(m=>pc(m)>=3);
+const pidx=P.map(bits);const tids=T.map(s=>{const list=[];let w=bits(s),map=[];for(let m=1;m<=7;m++){const n=((m&1)<<w[0])+(((m>>1)&1)<<w[1])+(((m>>2)&1)<<w[2]);map.push(n);}return map;});
+const six=V.slice(0,5).map(i=>P.filter(p=>!(p>>i&1)).map(p=>p));
+const pcache=V.map(pc), memberships=V.map(bits), anti=new Int8Array(5), cnt=new Int8Array(32);
+const stages=Array(8).fill(0), sols=[], xfreq={};const n=25,cap=n-17;
+const cache=new Map();
+function group3(pool,owned,need){
+ if(!owned)return true;let a=31-Math.clz32(owned&-owned),rest=owned&(owned-1);
+ for(let bs=rest;bs;bs&=bs-1){const b=31-Math.clz32(bs&-bs);
+  for(let cs=bs&(bs-1);cs;cs&=cs-1){const c=31-Math.clz32(cs&-cs);
+   const A=pool[a], B=pool[b], C=pool[c];
+   if(((A[0]|B[0]|C[0])&need)!==need || (A[1]==B[1]&&A[2]==2)||(A[1]==C[1]&&A[2]==2)||(B[1]==C[1]&&B[2]==2))continue;
+   if(pc(A[1]|B[1]|C[1])<3)continue; // outside of i, common seen count <=1; full missed union incl i >=4
+   if(group3(pool,rest^(1<<b)^(1<<c),need))return true;
+  }
+ }return false;
+}
+function colCover(i,m){let out=0;for(let e=0;e<6;e++)if(!(m&six[i][e]))out|=1<<e;return out}
+function row(i,x,pool,names){
+  if(pool.length<3*x)return false;
+  let id=i+':'+x+':'+names.join(',');
+  if(cache.has(id))return cache.get(id);
+  let cover=0;for(let p of pool)cover|=p[0];
+  if(cover!==63){cache.set(id,false);return false;}
+  const full=(1<<pool.length)-1;
+  for(let k=0;k<=full;k++)if(pc(k)===pool.length-3*x){
+    let s=0;for(let q=k;q;q&=q-1)s|=pool[31-Math.clz32(q&-q)][0];
+    if(group3(pool,full^k,63^s)){cache.set(id,true);return true;}
+  }
+  cache.set(id,false);return false;
+}
+function witnesses(x){
+ const opts=[];
+ for(let i=0;i<5;i++)if(x[i]){
+  const pair=P.filter(p=>p&(1<<i));
+  const used=Array(4).fill(0), np=pair.map(p=>cnt[p]), hi=E.filter(p=>p&(1<<i));
+  const opts0=[];
+  function opt(k){
+   if(k===4){
+    if(opts0.some(prev=>prev.every((v,z)=>v<=used[z])))return;
+    let pool=[],names=[];
+    function add(p,c){names.push(c); for(let j=0;j<c;j++)pool.push([colCover(i,p),p^(1<<i),pcache[p]]);}
+    for(let j=0;j<4;j++)add(pair[j],used[j]);
+    for(let m of hi)add(m,cnt[m]);
+    if(row(i,x[i],pool,names)) opts0.push([...used]);
+    return;
+   }
+   const oi=31-Math.clz32(pair[k]^(1<<i));
+   for(let z=x[oi]?0:np[k];z<=np[k];z++){used[k]=z;opt(k+1)}
+  }
+  opt(0);if(!opts0.length)return false;opts.push([pair,opts0]);
+ }
+ opts.sort((u,v)=>u[1].length-v[1].length);
+ const cv=Array.from(cnt);
+ function mopts(i){
+  if(i===opts.length)return true;
+  const [ps,os]=opts[i];
+  for(let o of os)if(o.every((v,k)=>v<=cv[ps[k]])){
+   for(let j=0;j<4;j++)cv[ps[j]]-=o[j];
+   if(mopts(i+1))return true;
+   for(let j=0;j<4;j++)cv[ps[j]]+=o[j];
+  }return false;
+ }
+ return mopts(0);
+}
+function test(x){
+ stages[0]++;
+ for(let i=0;i<5;i++)if(anti[i]<4*x[i])return;
+ stages[1]++;
+ for(let l=0;l<10;l++){
+   const m=tids[l];let sum=0,key=0;
+   for(let j=0;j<7;j++){sum+=cnt[m[j]];key+=cnt[m[j]]<<(3*j);}
+   if(sum===7&&!pattern.has(key))return;
+   for(let i of memberships[T[l]]){
+    let z=0;for(let d of m)if(d&(1<<i))z+=cnt[d];
+    if(z===1)return;
+   }
+ }
+ stages[2]++;
+ for(let i=0;i<5;i++){
+   for(let j=0;j<5;j++)if(i!==j){
+     let high=0,low=0;
+     for(let d=1;d<32;d++)if(d&(1<<i)&&!(d&(1<<j))){
+      high+=cnt[d];if(pc(d)<=3)low+=cnt[d];
+     }
+     if(low&&high<3)return;
+   }
+ }
+ stages[3]++;
+ if(!witnesses(x))return;
+ stages[4]++;xfreq[x.join(',')]=(xfreq[x.join(',')]||0)+1;
+ sols.push(Array.from(cnt));
+}
+function dist(x,k,s){
+ if(k===E.length){if(!s)test(x);return;}
+ let m=E[k],val=cnt[m],max=s;for(let i of memberships[m])if(cap-anti[i]<max)max=cap-anti[i];
+ let min=k===E.length-1?s:0;
+ for(let a=min;a<=max;a++){
+  cnt[m]=val+a;for(let i of memberships[m])anti[i]+=a;
+  dist(x,k+1,s-a);
+  for(let i of memberships[m])anti[i]-=a;
+ }
+ cnt[m]=val;
+}
+function pairs(x,k,s){
+ if(k===10){
+  let rest=s;
+  for(let l=0;l<10;l++){
+   let m=tids[l],base=0;for(let j=0;j<6;j++)base+=cnt[m[j]];
+   let z=Math.max(0,7-base);rest-=z;cnt[T[l]]=z;
+   if(rest<0)return;
+  }
+  for(let m of T)for(let i of memberships[m])anti[i]+=cnt[m];
+  if(anti.every(v=>v<=cap)&&x.every((v,i)=>anti[i]+rest>=4*v)){
+   dist(x,0,rest);
+  }
+  for(let m of T)for(let i of memberships[m])anti[i]-=cnt[m];
+  return;
+ }
+ const m=P[k], [i,j]=pidx[k],p0=Math.max(0,3-x[i]-x[j]);
+ for(let z=p0;z<=Math.min(s,cap-anti[i],cap-anti[j]);z++){
+  cnt[m]=z;anti[i]+=z;anti[j]+=z;pairs(x,k+1,s-z);anti[i]-=z;anti[j]-=z;
+ }
+ cnt[m]=0;
+}
+function choose(x,k,f){
+ if(k===5){if(x.reduce((a,x)=>a+x,0)>=4){pairs(x,0,f);trace.push([x.join(""),stages.slice()]);}return;}
+ for(let a=k?x[k-1]:0;a<=Math.min(Math.floor(cap/4),f);a++){
+  x[k]=a;cnt[1<<k]=a;anti[k]=a;choose(x,k+1,f-a);
+ }
+ cnt[1<<k]=0;anti[k]=0;
+}
+const trace=[];choose(Array(5).fill(0),0,20);
+return {pattern:pattern.size,stages,sols,xfreq,trace};
+})();
+const expected=[2963524,46817,2601,2601,255,0,0,0];
+if(out.pattern!==91||out.xfreq['0,1,1,1,1']!==3||out.xfreq['1,1,1,1,1']!==252||Object.keys(out.xfreq).length!==2||JSON.stringify(out.stages)!==JSON.stringify(expected))throw Error("replay count mismatch");
+console.log(JSON.stringify({minimalPatterns:out.pattern,stages:out.stages,privateProfiles:out.xfreq}));

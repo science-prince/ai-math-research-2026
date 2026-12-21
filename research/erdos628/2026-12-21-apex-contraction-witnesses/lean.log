@@ -1,0 +1,5 @@
+'ApexContraction.mono_of_two_color_star' depends on axioms: [propext, Quot.sound]
+'ApexContraction.descend_coloring' depends on axioms: [Classical.choice]
+'ApexContraction.ascend_coloring' does not depend on any axioms
+'ApexContraction.odd_hole_complement_budget' depends on axioms: [propext, Quot.sound]
+'ApexContraction.contraction_complement_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

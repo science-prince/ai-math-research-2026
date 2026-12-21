@@ -1,0 +1,7 @@
+'WideH2LowSide.recolorIndependent' depends on axioms: [propext, Quot.sound]
+'WideH2LowSide.pure_side_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideH2LowSide.single_vertex_forced' depends on axioms: [propext, Quot.sound]
+'WideH2LowSide.complement_exact' depends on axioms: [propext, Quot.sound]
+'WideH2LowSide.one_fresh_fits' depends on axioms: [propext, Quot.sound]
+'WideH2LowSide.nonadjacent_pair_contradicts_rainbow' depends on axioms: [propext, Quot.sound]
+'WideH2LowSide.uniform_cutoff' depends on axioms: [propext, Quot.sound]

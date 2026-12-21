@@ -1,0 +1,17 @@
+# Seven nonneighbors outside every five-clique
+
+Restricted stage for [Erdős 628 wide H2](https://lefttosolve.com/p/Erdos628.erdos_628.R1.H2.R1.H1.R1.H2/agent.txt). Suppose $G$ has chromatic number eight, clique number five, and no partition into induced subgraphs of chromatic numbers at least three and six. If $q$ lies in a triangle but in no five-clique, it has at least seven nonneighbors besides itself. By the preceding result it has at least 23 active neighbors (edges at $q$ lying in triangles), so **if such a vertex exists**, $|G|\ge31$. We do not assume criticality or assert a global bound on the order of all counterexamples.
+
+Let $A=V(G)\setminus N[q]$. Let $B,U$ be the nonisolates and isolates in $G[N(q)]$; $U$ is independent and anticomplete to $B$. The graph on $B$ has an edge and is $K_4$-free. For an edge $uv$ of $B$, its full common link $H$ has minimum degree at least five and incomparable open neighborhoods by the preceding edge-link result (it is triangle-bearing). Set $Z=N_H(q)$ and $A_H=A\cap V(H)$. The set $Z$ is independent (an edge would complete a five-clique with $u,v,q$), and $|Z|\ge5$. Each $z\in Z$ can only see vertices in $\{q\}\cup A_H$ inside $H$. If $|A_H|\le4$, minimum degree forces equality and identical neighborhoods for all $z$, a contradiction. Thus every edge of $B$ has at least five common neighbors in $A$.
+
+If $|A|=5$ this makes $A$ complete to $B$, since each vertex of $B$ lies on an edge there. If $|A|=6$, each vertex of $B$ misses at most one $A$ vertex. If some $u$ on an edge $uv$ misses $a\in A$, then $A_H=A\setminus\{a\}$. Every $z\in Z$ is adjacent to $u$ in $B$, and the edge $uz$ needs five common $A$ neighbors; all must be in $A_H$. This again makes all $Z$ neighborhoods inside $H$ equal. Thus $|A|\le6$ forces a complete join of $A,B$ (the previous five-common-neighbor condition already excludes smaller $A$).
+
+The join requires $\chi(A)+\chi(B)$ colors, and its palette suffices for the whole graph: give $q$ an $A$ color and the independent set $U$ a $B$ color. Thus $\chi(A)+\chi(B)=8$. As $B$ contains an edge, $\omega(A)\le3$. If $A$ were independent, a clique meeting $U$ would have at most two vertices (at most one in $U$, all others in the independent $A\cup\{q\}$), and a clique avoiding $U$ would have size at most $\omega(B)+1\le4$. Hence $\chi(A)\ge2$. It is at most four: to color a $K_4$-free graph on six vertices, pair one nonedge, then another in the remaining four, giving at most four classes. On five vertices one nonedge is enough.
+
+* If $\chi(A)=2$, take an edge of $A$ and a vertex $b\in B$ as a triangle. Outside, $q$ is joined to $B-b$, whose chromatic number is at least five since $\chi(B)=6$.
+* If $\chi(A)=3$, take $A$ as the 3-side. Outside, $q$ is joined to $B$ of chromatic number five.
+* If $\chi(A)=4$, then $A$ has a triangle $T$: any triangle-free graph on at most six vertices is bipartite or has an induced five-cycle with at most one outside vertex adjacent to at most two cycle vertices, so three colors suffice. Moreover $A-T$ is not independent, since otherwise each of its vertices could use a missed triangle color by $K_4$-freeness. Take $T$ as the 3-side; outside, an edge of $A-T$ is joined with $B$ of chromatic number four.
+
+All cases give a forbidden split, proving the assertion. This is an independently reviewed paper proof, not a stock OMA validation.
+
+The Lean auxiliary replays only the integer implication from the two counts.

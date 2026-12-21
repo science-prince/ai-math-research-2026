@@ -1,0 +1,6 @@
+'Erdos628Order25Swaps.six_without_triples' depends on axioms: [propext]
+'Erdos628Order25Swaps.one_column_covers_at_most_three' depends on axioms: [propext]
+'Erdos628Order25Swaps.two_triples_cannot_replace_second_column' depends on axioms: [propext, Quot.sound]
+'Erdos628Order25Swaps.boundary_rows_exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos628Order25Swaps.omission_in_three_columns' depends on axioms: [propext, Quot.sound]
+'Erdos628Order25Swaps.interior_direction_budget' depends on axioms: [propext, Quot.sound]

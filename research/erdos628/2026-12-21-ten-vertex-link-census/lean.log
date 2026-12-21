@@ -1,0 +1,4 @@
+'TenVertexLink.listed_colors' depends on axioms: [propext]
+'TenVertexLink.degree_and_triangle_profiles' depends on axioms: [propext]
+'TenVertexLink.anchor_minimal_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenVertexLink.cycle_fixture' depends on axioms: [propext, Quot.sound]

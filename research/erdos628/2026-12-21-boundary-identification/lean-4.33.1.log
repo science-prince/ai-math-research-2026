@@ -1,0 +1,10 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'BoundaryIdentification.multiClasses_le_excess' depends on axioms: [propext, Quot.sound]
+'BoundaryIdentification.colorful_boundary' depends on axioms: [propext, Quot.sound]
+'BoundaryIdentification.one_singleton' depends on axioms: [propext, Quot.sound]
+'BoundaryIdentification.spare_colors' depends on axioms: [propext, Quot.sound]
+'BoundaryIdentification.no_all_neighbors_fit' depends on axioms: [propext, Quot.sound]
+'BoundaryIdentification.separate_order_and_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryIdentification.same_parameter_smaller' depends on axioms: [propext, Quot.sound]
+'BoundaryIdentification.exact_size_accounting' depends on axioms: [propext, Quot.sound]
+'BoundaryIdentification.boundary_order_threshold' depends on axioms: [propext, Quot.sound]
