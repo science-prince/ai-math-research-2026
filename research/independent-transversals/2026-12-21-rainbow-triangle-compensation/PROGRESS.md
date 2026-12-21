@@ -1,0 +1,1 @@
+Scoped result: n=5 adjacent-rank inequality and split-cycle rigidity when mean tau across actual rainbow triangles is >=1; in particular all d<=3. Pointwise repair kernel-checked, independent literal-mask Python checker and two graph fixtures passed. Prior no-rainbow result applies to all d. No GitHub writes or official submission performed.

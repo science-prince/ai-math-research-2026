@@ -1,0 +1,15 @@
+Both Lean processes exited 0.
+'FivePartRigidity.literal_lists' does not depend on any axioms
+'FivePartRigidity.fast_all' depends on axioms: [propext]
+'FivePartRigidity.literal_all' depends on axioms: [propext]
+'FivePartRigidity.pointwise' depends on axioms: [propext, Quot.sound]
+
+'FivePartScalar.complementProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePartScalar.cMinusHeavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePartScalar.heavyStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePartScalar.budgetLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePartScalar.budgetHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePartScalar.extraAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePartScalar.fiveIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePartScalar.ratioIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePartScalar.lowStrict' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+1,024 literal patterns: {'Wu strict': 888, 'triangle-free masks': 388, 'ratio strict triangle-free': 332} {'Wu zero wedge': 30, 'ratio zero wedge': 30}
+tight cycle 1 A4/A5 25 2 heavy 0 high triple False
+tight cycle 2 A4/A5 400 64 heavy 0 high triple False
+tight cycle 3 A4/A5 2025 486 heavy 0 high triple False
+tight cycle 4 A4/A5 6400 2048 heavy 0 high triple False
+tight cycle 5 A4/A5 15625 6250 heavy 0 high triple False
+heavy low 2 A4/A5 416 128 heavy 1 high triple False
+heavy high 2 A4/A5 584 280 heavy 1 high triple True
+heavy low 4 A4/A5 6656 4096 heavy 1 high triple False
+heavy high 4 A4/A5 9920 9856 heavy 1 high triple True
+heavy low 8 A4/A5 106496 131072 heavy 1 high triple False
+heavy high 8 A4/A5 163328 329728 heavy 1 high triple True
+{'random graphs': 180, 'rainbow triangle': 26, 'three-way heavy high branch': 0}
