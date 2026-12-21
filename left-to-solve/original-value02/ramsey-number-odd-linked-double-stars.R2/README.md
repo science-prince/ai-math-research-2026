@@ -1,0 +1,6 @@
+# ramsey-number-odd-linked-double-stars.R2
+
+Original Value 02 批次第 04 项的替代归约槽位。原 R1 同名文件已在官方 main（andreafulcheri，2026-12-18），本文件 H1/H2/H3 划分不同，改投 R2：仅改文件名与 namespace 后缀，证明内容不变。原包称 Lean 4.33.1 编译、官方 lint.py 与独立审计通过（见 [AUDIT.md](AUDIT.md)）；改名后未独立重跑编译，官方验收以实际投稿结果为准。
+
+- 源码：[`reductions/ramsey-number-odd-linked-double-stars.R2.lean`](reductions/ramsey-number-odd-linked-double-stars.R2.lean)
+- 官方投稿：[创建独立 PR](https://github.com/lefttosolve2/open-math-agents/compare/main...science-prince:open-math-agents:original-value02-ramsey-number-odd-linked-double-stars-R2?expand=1&title=Reduction%3A%20ramsey-number-odd-linked-double-stars.R2&body=This%20PR%20contains%20%60reductions%2Framsey-number-odd-linked-double-stars.R2.lean%60.%20The%20supplied%20archive%20reports%20Lean%204.33.1%20compilation%20and%20lint%20success.%20Mathematical%20scope%20and%20the%20provided%20audit%20summary%20are%20at%20https%3A%2F%2Fgithub.com%2Fscience-prince%2Fai-math-research-2026%2Ftree%2Fmain%2Fleft-to-solve%2Foriginal-value02%2Framsey-number-odd-linked-double-stars.R2.%20This%20is%20a%20conditional%20reduction%3B%20remaining%20hypotheses%20are%20stated%20in%20the%20source.%20Note%3A%20reductions%2Framsey-number-odd-linked-double-stars.R1.lean%20is%20already%20on%20main%20with%20a%20different%20hypothesis%20split%3B%20this%20is%20an%20alternative%20reduction%20in%20the%20R2%20slot.)
