@@ -1,0 +1,1 @@
+Run `node verify.js` (no dependencies/writes) and the pinned `lean --threads=1 --trust=0 --stdin < TriangleFreeBoundary.lean` with the local Mathlib package paths; the paper proof depends on the earlier V2 defect-one cover lemma, not on any untrusted checker. No official proof or submission.
