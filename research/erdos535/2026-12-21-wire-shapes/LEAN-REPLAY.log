@@ -1,0 +1,6 @@
+'WireShapes.disphenoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireShapes.coordinateNonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireShapes.crossCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireShapes.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireShapes.zeroCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireShapes.square_pair_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
