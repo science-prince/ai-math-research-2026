@@ -1,0 +1,69 @@
+"use strict";
+const A=(x)=>{if(!x)throw Error("failed check")};
+function data(R,k){
+ const d=Array(k).fill(0), w=Array.from({length:k},()=>Array(k).fill(0));
+ for(const t of R){const s=[];for(let j=0;j<k;j++)if(t>>>j&1)s.push(j);
+ A(s.length<=2);for(const j of s)d[j]++;if(s.length===2){w[s[0]][s[1]]++;w[s[1]][s[0]]++;}}
+ return {d,w};
+}
+function verify(R,p,n,m){
+ const k=p+1,q=R.length,{d,w}=data(R,k);A(d.every(a=>a<=p-1));
+ const ids=Array.from({length:k},(_,i)=>i).sort((a,b)=>d[a]-d[b]||a-b),z=[];
+ for(let a=0,b=k-1;a<=b;){z.push(ids[b--]);if(a<=b)z.push(ids[a++]);}
+ function ok(P,i){const x=P[i];
+  if(i===p&&w[P[0]][x]>p-2)return false;
+  if(i>=1){const a=P[i-1];if(d[a]+d[x]-w[a][x]>q-2)return false;}
+  if(i>=3){const [a,b,c]=P.slice(i-3,i);if(w[a][c]+w[b][c]+w[b][x]>q-3)return false;}
+  return true;
+ }
+ const good=P=>P.every((_,i)=>ok(P,i)); let P=z;
+ if(!good(z)){
+  if(k>=8||k===7&&q>=11){
+   for(let i=1;i<p;i++)if(d[z[i]]===d[z[p]]&&w[z[0]][z[i]]<=p-2){[z[i],z[p]]=[z[p],z[i]];break;}
+   A(good(z));
+  }else{
+   P=[];
+   function rec(mask){if(P.length===k)return true;
+    for(const x of ids)if(!(mask>>>x&1)){P.push(x);if(ok(P,P.length-1)&&rec(mask|(1<<x)))return true;P.pop();}
+    return false;
+   }
+   A(rec(0));
+  }
+ }
+ const masks=[];for(let j=0;j<p;j++)masks.push((1<<P[j])|(1<<P[j+1]));
+ for(let j=0;j<n;j++)masks.push(1<<P[0]);for(let j=0;j<m;j++)masks.push(1<<P[p]);A(masks.length===q);
+ const match=Array(q).fill(-1);
+ function augment(i,S){for(let j=0;j<q;j++)if(!S[j]&&!(R[j]&masks[i])){S[j]=true;if(match[j]<0||augment(match[j],S)){match[j]=i;return true;}}return false;}
+ for(let j=0;j<q;j++)A(augment(j,Array(q).fill(false)));
+ A(new Set(match).size===q&&match.every((x,j)=>x>=0&&!(masks[x]&R[j])));
+ return {P,match};
+}
+function ex(p,n,m,tgt=null){
+ const k=p+1,q=p+n+m,R=Array(q),types=[];
+ if(!tgt){types.push([]);for(let j=0;j<k;j++)types.push([j]);}
+ for(let i=0;i<k;i++)for(let j=i+1;j<k;j++)if(!tgt||tgt[i]&&tgt[j])types.push([i,j]);
+ const d=Array(k).fill(0);const masks=types.map(s=>s.reduce((x,y)=>x|(1<<y),0));let count=0;
+ function rec(pos,l){if(pos===q){if(tgt?d.some((x,i)=>x!==tgt[i]):d.some((x,i)=>i&&x<d[i-1]))return;
+   verify(R,p,n,m);count++;return;}
+  for(let i=l;i<types.length;i++){const t=types[i];if(t.some(x=>d[x]>=(tgt?tgt[x]:p-1)))continue;
+   for(const x of t)d[x]++;R[pos]=masks[i];rec(pos+1,i);for(const x of t)d[x]--;
+  }
+ }
+ rec(0,0);return count;
+}
+const counts=[2,3,4,5].map(p=>ex(p,2,2));A(counts.join()==="8,167,5575,104816");console.log("sorted left degree exhaustive right multisets",counts);
+const bd=[ex(5,2,2,[4,4,4,3,3,0]),ex(6,2,2,[4,4,4,4,4,0,0])];A(bd.join()==="101,158");console.log("boundary",bd);
+let r=0x26061221;function rand(n){r^=r<<13;r^=r>>>17;r^=r<<5;return(r>>>0)%n;}
+let ct=0;
+for(const p of [2,3,4,5,6,7,8,9,11,14,18,24])for(const [n,m] of [[2,2],[3,2],[7,4],[20,2]])for(let t=0;t<100;t++){
+ const q=p+n+m,k=p+1,R=Array(q).fill(0),d=Array(k).fill(0),steps=1+rand(2*q);
+ for(let i=0;i<2*steps;i++){const x=t%4===0?rand(1+Math.floor(k/2)):rand(k),y=rand(q);if(d[x]<p-1&&!(R[y]&(1<<x))&&!(R[y]&(R[y]-1))){d[x]++;R[y]|=1<<x;}}
+ verify(R,p,n,m);ct++;
+}
+console.log("seeded",ct);
+let gap=0;
+for(let i=0;i<128;i++){const V=Array.from({length:7},(_,i)=>i).filter(j=>i>>j&1);if(V.length!==4)continue;
+ const R=Array.from({length:7},(_,j)=>V.reduce((b,x,k)=>x===j||x===(j+1)%7?b|1<<k:b,0));
+ A(R.some(x=>x&(x-1))&&data(R,4).d.every(a=>a===2));const f=verify(R,3,2,2);
+ if(gap===0)console.log("fixture",{V,R,...f});gap++;
+}console.log("C7 subcuts",gap);

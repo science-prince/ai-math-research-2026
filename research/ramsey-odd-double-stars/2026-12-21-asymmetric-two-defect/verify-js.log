@@ -1,0 +1,16 @@
+sorted left degree exhaustive right multisets [ 8, 167, 5575, 104816 ]
+boundary [ 101, 158 ]
+seeded 4800
+fixture {
+  V: [ 0, 1, 2, 3 ],
+  R: [
+    3, 6, 12, 8,
+    0, 0,  1
+  ],
+  P: [ 3, 0, 2, 1 ],
+  match: [
+    3, 0, 6, 5,
+    1, 4, 2
+  ]
+}
+C7 subcuts 35

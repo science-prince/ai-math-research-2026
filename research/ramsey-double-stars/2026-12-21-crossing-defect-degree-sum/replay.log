@@ -1,0 +1,7 @@
+'OddLinkedCut.capacity' depends on axioms: [propext, Quot.sound]
+'OddLinkedCut.insertBudget' depends on axioms: [propext, Quot.sound]
+'OddLinkedCut.residualFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLinkedCut.retainsOriginal' depends on axioms: [propext, Quot.sound]
+'OddLinkedCut.componentBudget' depends on axioms: [propext, Quot.sound]
+[('mixed_random', 882), ('p2_all_matchings', 229), ('p3_all_legal', 36737), ('saturated_blocks', 462), ('zero_caps', 18)]
+[('edge_insertions', 155975), ('forced_leaves', 5188), ('saturated_components', 62589), ('switches', 41719)]
