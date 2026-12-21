@@ -1,0 +1,5 @@
+Every four-label graph and all actual edge orders: 1957 canonical trees: 8088 leaf deletions: 18024 star/path 5544 12480
+Exact sparse-triangle scalar/part-deficit trials: 7381 36180
+Exact sparse-triangle witnesses (d, with bulk, deficit, demand, S): [(10, False, Fraction(297, 50), Fraction(79, 30000), Fraction(22283, 25)), (10, True, Fraction(27, 50), Fraction(79, 30000), Fraction(3723, 200)), (40, False, Fraction(4797, 800), Fraction(829, 7680000), Fraction(1433123, 1600)), (40, True, Fraction(117, 800), Fraction(829, 7680000), Fraction(73653, 12800))]
+Literal n=9 graphs: 47 triples/quadruples/A5/A6/trees3/trees4/equalities: 320544 2392992 6391341 15672474 656 615 8
+Literal n=8 graphs: 44 triples/quadruples/A5/A6/trees3/trees4/equalities: 197568 1219680 2328404 4043857 596 591 6
