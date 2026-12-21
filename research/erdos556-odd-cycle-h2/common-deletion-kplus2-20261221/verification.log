@@ -1,0 +1,13 @@
+size profiles: 10877 A-min ordered, center scenarios: 674777
+k=4 sorted sizes: [(3, 8, 8, 8), (4, 7, 8, 8), (5, 6, 8, 8), (5, 7, 7, 8), (6, 6, 7, 8), (6, 7, 7, 7)]
+activity masks: 256 exact all-covered diagonals: 2
+exact-length distinct-vertex path templates: 770
+explicit non-Gallai strictness examples: 1; deletion subsets checked: 3304
+'Erdos556CommonDeletionAudit.profile_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos556CommonDeletionAudit.length_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos556CommonDeletionAudit.bipartite_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos556CommonDeletionAudit.activity_diagonal' does not depend on any axioms
+'Erdos556CommonDeletionAudit.no_green_in_a_b' does not depend on any axioms
+'Erdos556CommonDeletionAudit.blue_cycle_witness' does not depend on any axioms
+'Erdos556CommonDeletionAudit.matching_certificate' does not depend on any axioms
+'Erdos556CommonDeletionAudit.core_bipartite_certificate' does not depend on any axioms
