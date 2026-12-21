@@ -1,0 +1,6 @@
+'ReturningSpill.light_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturningSpill.augment_bound' depends on axioms: [propext, Quot.sound]
+'ReturningSpill.half_slot_difference' depends on axioms: [propext, Quot.sound]
+'ReturningSpill.other_group_below_half' depends on axioms: [propext, Quot.sound]
+'ReturningSpill.edges_chain' does not depend on any axioms
+'ReturningSpill.return_edges' does not depend on any axioms

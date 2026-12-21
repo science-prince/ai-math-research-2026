@@ -1,0 +1,5 @@
+'MatchedFibres.partialInj_bind' depends on axioms: [propext]
+'MatchedFibres.no_late_start' depends on axioms: [propext]
+'MatchedFibres.follow_partialInj' depends on axioms: [propext]
+'MatchedFibres.endpoint_budget' depends on axioms: [propext, Quot.sound]
+'MatchedFibres.dense_matching_fixture' depends on axioms: [propext, Classical.choice, Quot.sound]

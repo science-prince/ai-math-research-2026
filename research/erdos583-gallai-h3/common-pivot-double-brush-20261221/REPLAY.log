@@ -1,0 +1,15 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'E583.Pivot.double_brush_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E583.Pivot.brush_connected_from_two' depends on axioms: [propext, Quot.sound]
+'E583.Pivot.brush_degree_at_least_three' depends on axioms: [propext, Quot.sound]
+'E583.Pivot.eraseAll_H3_premise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E583.Pivot.eraseAll_disjoint_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+All orders 8..128 even: 61 complete/full examples, 915 seeded subset/switch checks.
+Ordinary-Walecki run formula checked on 1525 cyclic orders, including 61 sharp witnesses.
+n=8: 256 masks, 127 literally H3; all exact valid covers; every cyclic-label test also directly enumerated.
+n=10: 1024 masks, 743 literally H3; all exact valid covers.
+n=12: 4096 masks, 3513 literally H3; all exact valid covers.
+n=14: 16384 masks, 15340 literally H3; all exact valid covers.
+n=8 labels=5040 min=4 canon_min_labelings=8 witness_label_perm=0,2,5,3,1,7,6,4 histogram 4:8 5:40 6:464 7:1440 8:2104 9:888 10:96
+n=10 labels=362880 min=6 canon_min_labelings=96 witness_label_perm=0,1,4,2,5,9,6,8,7,3 histogram 6:96 7:4032 8:21600 9:64896 10:102816 11:106848 12:53088 13:9504
+n=12 labels=39916800 min=8 canon_min_labelings=4608 witness_label_perm=0,2,5,3,6,4,1,7,9,11,10,8 histogram 8:4608 9:62208 10:656640 11:3197952 12:9874944 13:14379264 14:8934912 15:2469888 16:336384

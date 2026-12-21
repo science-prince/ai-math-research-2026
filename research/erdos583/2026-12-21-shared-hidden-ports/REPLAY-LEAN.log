@@ -1,0 +1,8 @@
+'SharedPorts.arm_separate' does not depend on any axioms
+'SharedPorts.cap_arm_no_interface' does not depend on any axioms
+'SharedPorts.pair_glue_simple' depends on axioms: [propext, Quot.sound]
+'SharedPorts.doubled_lift_overlap' depends on axioms: [propext, Quot.sound]
+'SharedPorts.absorb_disconnected' depends on axioms: [propext, Quot.sound]
+'SharedPorts.shared_size_parity' depends on axioms: [propext, Quot.sound]
+'SharedPorts.near_full_leafless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPorts.at_most_one_heavy' depends on axioms: [propext, Quot.sound]

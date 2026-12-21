@@ -1,0 +1,4 @@
+'FixedShifts.noOddAlternation' depends on axioms: [propext, Quot.sound]
+'FixedShifts.oddGoodCut' depends on axioms: [propext, Quot.sound]
+'FixedShifts.boundedIntervalAnti' depends on axioms: [propext, Quot.sound]
+'FixedShifts.complementDegree' depends on axioms: [propext, Quot.sound]

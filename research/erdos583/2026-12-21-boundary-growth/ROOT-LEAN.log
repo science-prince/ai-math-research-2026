@@ -1,0 +1,15 @@
+'Erdős583BoundaryGrowth.newLeftPrefix' depends on axioms: [propext]
+'Erdős583BoundaryGrowth.translatedStep' depends on axioms: [propext, Quot.sound]
+'Erdős583BoundaryGrowth.leftOnlyFreshEdges' depends on axioms: [propext, Quot.sound]
+'Erdős583BoundaryGrowth.twoOverlapUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdős583BoundaryGrowth.oppositePrefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdős583BoundaryGrowth.leftArcsClosed' depends on axioms: [propext, Quot.sound]
+'Erdős583BoundaryGrowth.antipodalArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdős583BoundaryGrowth.sumSpanEq' depends on axioms: [propext]
+'Erdős583BoundaryGrowth.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdős583BoundaryGrowth.primarySpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdős583BoundaryGrowth.extendedSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdős583BoundaryGrowth.preservingArcUpdate' depends on axioms: [propext, Quot.sound]
+'Erdős583BoundaryGrowth.asymmetricArcUpdate' depends on axioms: [propext, Quot.sound]
+'Erdős583BoundaryGrowth.seedInventory' does not depend on any axioms
+'Erdős583BoundaryGrowth.allRightAtoms' does not depend on any axioms

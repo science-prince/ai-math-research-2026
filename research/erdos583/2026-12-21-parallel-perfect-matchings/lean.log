@@ -1,0 +1,12 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'MultiMatch.track_nodup' depends on axioms: [propext, Quot.sound]
+'MultiMatch.track_disjoint' depends on axioms: [propext, Quot.sound]
+'MultiMatch.track_avoids_root_fibre' depends on axioms: [propext, Quot.sound]
+'MultiMatch.graft_simple' depends on axioms: [propext, Quot.sound]
+'MultiMatch.opposite_roots_disjoint' depends on axioms: [propext, Quot.sound]
+'MultiMatch.opposite_roots_cover' depends on axioms: [propext, Quot.sound]
+'MultiMatch.nonempty_prefix_root' depends on axioms: [propext]
+'MultiMatch.sparse_cycle_root_budget' depends on axioms: [propext, Quot.sound]
+'MultiMatch.crossing_degree_equation' depends on axioms: [propext, Quot.sound]
+'MultiMatch.even_degree_after_matching' depends on axioms: [propext, Quot.sound]
+Lean exit 0

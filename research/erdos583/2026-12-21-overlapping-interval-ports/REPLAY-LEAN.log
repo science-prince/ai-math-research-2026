@@ -1,0 +1,7 @@
+'OverlapPorts.portFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapPorts.portOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapPorts.portTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapPorts.portThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapPorts.windowMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapPorts.exactWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapPorts.allJunctionCertificates' does not depend on any axioms

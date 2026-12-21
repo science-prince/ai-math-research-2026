@@ -1,0 +1,1 @@
+The path partition applies to even-clique covers admitting the stated orientation and overload guards. No general construction of those covers is given for the official graph class. No stock H3 verification or full solution.

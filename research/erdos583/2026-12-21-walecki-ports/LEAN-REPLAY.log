@@ -1,0 +1,7 @@
+'EvenCliquePorts.half_shift_avoids' depends on axioms: [propext, Quot.sound]
+'EvenCliquePorts.overload_account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCliquePorts.cut_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCliquePorts.cut_cycle_preserves_edges' depends on axioms: [propext]
+'EvenCliquePorts.glue_trace' depends on axioms: [propext]
+'EvenCliquePorts.glue_nodup' depends on axioms: [propext, Quot.sound]
+'EvenCliquePorts.choose_spill_around_one' depends on axioms: [propext, Quot.sound]

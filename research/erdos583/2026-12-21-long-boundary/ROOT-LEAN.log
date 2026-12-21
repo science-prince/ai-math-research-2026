@@ -1,0 +1,14 @@
+'Erdos583LongBoundary.centralTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos583LongBoundary.donorTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos583LongBoundary.centralSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos583LongBoundary.donorSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos583LongBoundary.zigSumClass' depends on axioms: [propext, Quot.sound]
+'Erdos583LongBoundary.threeRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos583LongBoundary.overlapOnly' depends on axioms: [propext, Quot.sound]
+'Erdos583LongBoundary.oldBoundaryPrefix' depends on axioms: [propext]
+'Erdos583LongBoundary.exactSlack' depends on axioms: [propext, Quot.sound]
+'Erdos583LongBoundary.capsKeepDistance' depends on axioms: [propext, Quot.sound]
+'Erdos583LongBoundary.boundedStepArcs' depends on axioms: [propext, Quot.sound]
+'Erdos583LongBoundary.allFourSeeds' does not depend on any axioms
+'Erdos583LongBoundary.allFourOldSmall' does not depend on any axioms
+'Erdos583LongBoundary.largeGraftControls' does not depend on any axioms

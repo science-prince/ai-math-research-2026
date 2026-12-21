@@ -1,0 +1,6 @@
+'TrailVoltage.wrap_lt' depends on axioms: [propext, Quot.sound]
+'TrailVoltage.wrap_inj' depends on axioms: [propext, Quot.sound]
+'TrailVoltage.antipodal_tracks_disjoint' depends on axioms: [propext, Quot.sound]
+'TrailVoltage.translate_inj' depends on axioms: [propext, Quot.sound]
+'TrailVoltage.greedy_budget' depends on axioms: [propext, Quot.sound]
+'TrailVoltage.signed_gap' depends on axioms: [propext, Quot.sound]

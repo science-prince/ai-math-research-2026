@@ -1,0 +1,7 @@
+'WaleckiRouting.trace_glue' depends on axioms: [propext]
+'WaleckiRouting.disjoint_shore_glue' depends on axioms: [propext, Quot.sound]
+'WaleckiRouting.parked_edges' depends on axioms: [propext]
+'WaleckiRouting.zip_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WaleckiRouting.rotated_edge_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WaleckiRouting.retained_chain_overload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WaleckiRouting.even_path_count' depends on axioms: [propext, Quot.sound]
