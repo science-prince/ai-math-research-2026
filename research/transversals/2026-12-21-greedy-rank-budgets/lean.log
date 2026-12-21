@@ -1,0 +1,5 @@
+'GreedyRank.residual_pair' depends on axioms: [propext, Quot.sound]
+'GreedyRank.budgetPositive' depends on axioms: [propext, Quot.sound]
+'GreedyRank.eightFifthsProduct' does not depend on any axioms
+'GreedyRank.eightFifthsThreshold' does not depend on any axioms
+'GreedyRank.seventeenTenthsThreshold' does not depend on any axioms
