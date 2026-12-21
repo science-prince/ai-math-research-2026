@@ -1,0 +1,5 @@
+'MidsquareSlice.horizontal' depends on axioms: [propext, Quot.sound]
+'MidsquareSlice.vertical' depends on axioms: [propext, Quot.sound]
+'MidsquareSlice.steep' depends on axioms: [propext, Quot.sound]
+'MidsquareSlice.moderate' depends on axioms: [propext, Quot.sound]
+'MidsquareSlice.moderate_zero_intercept' depends on axioms: [propext, Quot.sound]

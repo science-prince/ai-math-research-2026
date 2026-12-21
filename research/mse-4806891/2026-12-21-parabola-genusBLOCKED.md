@@ -1,0 +1,1 @@
+The original rational-distance existence question remains open here. Individual parabola finiteness does not give nonexistence, a uniform count, or an effective list. No official exact stock theorem was submitted.

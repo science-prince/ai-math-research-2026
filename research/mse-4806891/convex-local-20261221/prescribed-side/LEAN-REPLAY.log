@@ -1,0 +1,4 @@
+'MidsquareLocal.scan2' does not depend on any axioms
+'MidsquareLocal.lift2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidsquareLocal.lift3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidsquareLocal.necessary12' depends on axioms: [propext, Classical.choice, Quot.sound]

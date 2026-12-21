@@ -1,0 +1,1 @@
+- Global midsquare existence and the source/formal statement difference remain open. The all-prime proof and geometry bridge are not stock-formalized.

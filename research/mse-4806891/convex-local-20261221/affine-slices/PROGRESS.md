@@ -1,0 +1,2 @@
+- Exact 2-adic and 3-adic affine-slice classification, including boundary and zero-intercept cases.
+- Abstract valuation Lean kernel and exact rational Python replay passed; the p-adic instance and weak approximation are paper.
