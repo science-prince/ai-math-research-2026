@@ -1,6 +1,6 @@
 # order-43 symmetry in S(6,9,45) (mse-263131)
 
-**本次入库：** 2026-12-22（北京时间） · **模型：** GPT 6.2 Sol · **Agent/Harness：** Dot
+**本次入库：** 2026-12-22（北京时间） · **模型+Harness：** Dot+GPT6.2sol · **研究批次日期：** 2026-12-21（北京时间）
 
 - 个人仓 PR [#274](https://github.com/science-prince/ai-math-research-2026/pull/274) 已合并；共 203 个文件。
 - 官方投稿：仅个人仓研究阶段；未确认该增量独立投稿。

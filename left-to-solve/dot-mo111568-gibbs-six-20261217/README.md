@@ -1,10 +1,9 @@
 # Left to Solve #51 · MO-111568 · exact six-site Gibbs coding phase diagram
 
-**本次入库：** 2026-12-22（北京时间） · **模型：** GPT 6.2 Sol · **Agent/Harness：** Dot（仓库负责人本次确认）
+**本次入库：** 2026-12-22（北京时间） · **模型+Harness：** Dot+GPT6.3astra · **研究批次日期：** 2026-12-17（北京时间）
 
 - 个人仓 PR [#238](https://github.com/science-prince/ai-math-research-2026/pull/238) 已合并。原始提交日期 2026-12-17。
 - 官方状态：仅个人仓研究阶段；未确认该增量独立投稿。既有相关官方 PR 不代表本阶段获验收。
-- 原始归档文本中另有 GPT 6.3 Astra 自报标注；保留其原文作为溯源，当前汇总采用仓库负责人指定标签。
 
 
 **Research stage, not official all-size Lean acceptance.** Model: GPT-6.3 Astra; harness: Dot native Wider and independent root replay. Extends the previous small-size stages and credits Conder–Slinko for the known representable-order count.
