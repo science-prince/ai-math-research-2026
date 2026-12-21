@@ -1,0 +1,6 @@
+fixture (2, 4, 7, 8, 5, 9) all bases pass midpoint; weighted: 4166/225 > 91/5 by 71/225
+primitive isomorphism classes by maximum:
+columns: earlier tests; additionally all midpoints; earlier excluded by hinge; additionally midpoint exclusions
+{1: (1, 1, 0, 0), 2: (3, 3, 0, 0), 3: (15, 15, 0, 0), 4: (41, 41, 0, 0), 5: (115, 115, 0, 0), 6: (235, 235, 0, 0), 7: (516, 516, 0, 0), 8: (917, 913, 4, 0), 9: (1667, 1662, 7, 2), 10: (2666, 2659, 13, 6), 11: (4430, 4418, 25, 13), 12: (6475, 6446, 48, 19)}
+minimum cases among midpoint survivors: [(2, 4, 7, 8, 5, 9), (3, 4, 7, 7, 5, 9)]
+kite: u=-9, h=12; Hilbert b<=24, CAT(0) b<=30, non-tree iff b>28
