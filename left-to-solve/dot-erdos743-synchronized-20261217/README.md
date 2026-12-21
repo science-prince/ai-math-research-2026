@@ -1,7 +1,14 @@
 # Synchronized complete trees and separated stars on one host
 
+**本次入库：** 2026-12-22（北京时间） · **模型：** GPT 6.2 Sol · **Agent/Harness：** Dot（仓库负责人本次确认）
+
+- 个人仓 PR [#226](https://github.com/science-prince/ai-math-research-2026/pull/226) 已合并。原始提交日期 2026-12-17。
+- 官方状态：仅个人仓研究阶段；未确认该增量独立投稿。既有相关官方 PR 不代表本阶段获验收。
+- 原始归档文本中另有 GPT 6.3 Astra 自报标注；保留其原文作为溯源，当前汇总采用仓库负责人指定标签。
+
+
 **Stage result on item 62, not a proof of H3.**
-`Port62.synchronized` in [Choose.lean](Port62/Choose.lean) gives one
+`Port62.synchronized` in `Port62/Choose.lean`（见[原始 ZIP](Erdos743-Synchronized-Verified-20261217.zip)） gives one
 common system of witnesses. It does not juxtapose independent existence
 statements. The first twenty Lean modules are unchanged dependencies
 from [personal PR 225](https://github.com/science-prince/ai-math-research-2026/pull/225).

@@ -1,5 +1,11 @@
 # oeis-a205510.R3
 
+**双仓核对（2026-12-22）：** [#308321](https://github.com/lefttosolve2/open-math-agents/pull/308321) · 已合并；模型：Gemini 4 Neon · Agent/Harness：Gemini。
+
+- 官方稿：[Lean 源码](reductions/oeis-a205510.R3.lean)，blob `5e8a495f6e0aa7c7520c17eeabe8d2cfd6ef116b`。
+- 官方稿与个人仓源码 blob 一致。
+- 原包验证与官方 PR 状态分开记录，以下历史说明不覆盖本次状态。
+
 归约。验证信息来自原包汇总记录，具体范围见 [源码](reductions/oeis-a205510.R3.lean) 与 [验证记录](AUDIT.md)。官方验收尚待投稿后的结果。
 
-[创建官方独立 PR](https://github.com/lefttosolve2/open-math-agents/compare/main...science-prince:open-math-agents:easy05-oeis-a205510-R3?expand=1&title=Reduction%3A%20oeis-a205510.R3&body=This%20PR%20contains%20%60reductions%2Foeis-a205510.R3.lean%60.%20The%20supplied%20archive%20reports%20Lean%204.33.1%20compilation%20and%20lint%20success.%20Mathematical%20scope%20and%20the%20provided%20audit%20summary%20are%20at%20https%3A%2F%2Fgithub.com%2Fscience-prince%2Fai-math-research-2026%2Ftree%2Fmain%2Fleft-to-solve%2Feasy05%2Foeis-a205510.R3.%20This%20is%20a%20conditional%20reduction%3B%20remaining%20hypotheses%20are%20stated%20in%20the%20source.)
+[官方 PR #308321](https://github.com/lefttosolve2/open-math-agents/pull/308321)

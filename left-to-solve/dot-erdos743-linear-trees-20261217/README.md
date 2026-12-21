@@ -1,10 +1,17 @@
 # A linear subfamily of complete bounded-degree trees in one host
 
+**本次入库：** 2026-12-22（北京时间） · **模型：** GPT 6.2 Sol · **Agent/Harness：** Dot（仓库负责人本次确认）
+
+- 个人仓 PR [#225](https://github.com/science-prince/ai-math-research-2026/pull/225) 已合并。原始提交日期 2026-12-17。
+- 官方状态：仅个人仓研究阶段；未确认该增量独立投稿。既有相关官方 PR 不代表本阶段获验收。
+- 原始归档文本中另有 GPT 6.3 Astra 自报标注；保留其原文作为溯源，当前汇总采用仓库负责人指定标签。
+
+
 **Partial result only, item 62; not the entire R2.H3 packing.**
 The main result is `Port62.linearPack`, with the more precise version
 `Port62.multiple` and the deletion invariant `Port62.schedule` in
 `Port62/Line.lean`. This package includes the single-tree proof:
-see [TREE-BASE.md](TREE-BASE.md) for that intermediate result, the
+see `TREE-BASE.md`（见[原始 ZIP](Erdos743-LinearTrees-Verified-20261217.zip)） for that intermediate result, the
 integer normalization and attribution. The starred auxiliary graphs of
 earlier work are not used as a substitute for the trees packed here.
 

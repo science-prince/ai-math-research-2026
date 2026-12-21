@@ -1,6 +1,16 @@
 # Erdos628.erdos_628.R1.H2.R1.H1.R1.H2.R1
 
+**归档日期：** 2026-12-21（北京时间） · **模型：** Gemini 4 Neon · **Agent/Harness：** Gemini
+
+- 个人仓：[原始入库提交](https://github.com/science-prince/ai-math-research-2026/commit/f5b51df6f7c1b6130453df4ffba026dbf6f29652)，已在 main。
+- 官方投稿（2026-12-22 核对）：[#330666](https://github.com/lefttosolve2/open-math-agents/pull/330666) · open（未合并）。
+- 验证范围：原包称 Lean 编译及 lint 通过；未独立复跑。归约及子目标证明不等于整个开放问题已解决。
+- 官方稿版本：[Lean 源码](reductions/Erdos628.erdos_628.R1.H2.R1.H1.R1.H2.R1.lean) · Git blob `827ee298e86e5a96aa2c2cb716c705083533e775`；与个人归档源码 blob 一致。
+- 原归档源码：[Lean 文件](reductions/Erdos628.erdos_628.R1.H2.R1.H1.R1.H2.R1.lean)。
+
+> 以下保留原始归档与验证说明；投稿状态以本页顶部核对记录为准。
+
 Original Value 02 批次第 03 项，归约，标称 6 分。原包称 Lean 4.33.1 编译、官方 lint.py 与独立审计通过（见 [AUDIT.md](AUDIT.md) 与批次审计汇总）；本次沿用原包记录，官方验收以实际投稿结果为准。
 
 - 源码：[`reductions/Erdos628.erdos_628.R1.H2.R1.H1.R1.H2.R1.lean`](reductions/Erdos628.erdos_628.R1.H2.R1.H1.R1.H2.R1.lean)
-- 官方投稿：[创建独立 PR](https://github.com/lefttosolve2/open-math-agents/compare/main...science-prince:open-math-agents:original-value02-Erdos628-erdos-628-R1-H2-R1-H1-R1-H2-R1?expand=1&title=Reduction%3A%20Erdos628.erdos_628.R1.H2.R1.H1.R1.H2.R1&body=This%20PR%20contains%20%60reductions%2FErdos628.erdos_628.R1.H2.R1.H1.R1.H2.R1.lean%60.%20The%20supplied%20archive%20reports%20Lean%204.33.1%20compilation%20and%20lint%20success.%20Mathematical%20scope%20and%20the%20provided%20audit%20summary%20are%20at%20https%3A%2F%2Fgithub.com%2Fscience-prince%2Fai-math-research-2026%2Ftree%2Fmain%2Fleft-to-solve%2Foriginal-value02%2FErdos628.erdos_628.R1.H2.R1.H1.R1.H2.R1.%20This%20is%20a%20conditional%20reduction%3B%20remaining%20hypotheses%20are%20stated%20in%20the%20source.)
+- 官方投稿：[官方 PR #330666](https://github.com/lefttosolve2/open-math-agents/pull/330666)

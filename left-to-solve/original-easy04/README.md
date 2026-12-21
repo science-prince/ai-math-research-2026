@@ -1,18 +1,23 @@
-# Original Easy 04 的 10 项独立归档
+# original-easy04 · 10 项逐题归档
 
 原包 8 个验证包、10 份 Lean 文件：8 份归约与 2 份子目标证明。原包称官方 lint.py 通过、独立审计 APPROVED，但 live Lean 编译未执行；本次沿用这些记录并如实披露，官方验收以实际投稿结果为准。
 
 10 个 Lean 投稿分支各只包含一份文件，基点为官方 main。2 份子目标证明等对应父归约合并后提交。oeis-a186253.R1.H1.R1 有竞品 batch PR #253599（open，未合并）。
 
-| 成果 | 类型 | 个人仓 | 官方投稿 | 依赖 |
-|---|---|---|---|---|
-| [`mse-5049175.R2.H1.R1`](mse-5049175.R2.H1.R1/README.md) | 归约 | [已归档](mse-5049175.R2.H1.R1/) | [官方 PR #330729](https://github.com/lefttosolve2/open-math-agents/pull/330729) | 原包称 lint/审计通过，live 编译未执行 |
-| [`mse-5049175.R2.H1.R1.H1`](mse-5049175.R2.H1.R1.H1/README.md) | 子目标证明 | [已归档](mse-5049175.R2.H1.R1.H1/) | [创建独立 PR](https://github.com/lefttosolve2/open-math-agents/compare/main...science-prince:open-math-agents:original-easy04-mse-5049175-R2-H1-R1-H1?expand=1&title=Proof%3A%20mse-5049175.R2.H1.R1.H1&body=This%20PR%20contains%20%60proofs%2Fmse-5049175.R2.H1.R1.H1.lean%60.%20The%20supplied%20archive%20reports%20official%20lint.py%20success%20and%20independent%20audit%20approval%3B%20live%20Lean%20compilation%20was%20not%20executed%20in%20the%20source%20package.%20Mathematical%20scope%20and%20audit%20record%20are%20at%20https%3A%2F%2Fgithub.com%2Fscience-prince%2Fai-math-research-2026%2Ftree%2Fmain%2Fleft-to-solve%2Foriginal-easy04%2Fmse-5049175.R2.H1.R1.H1.%0A%0APrerequisite%3A%20mse-5049175.R2.H1.R1%20must%20first%20be%20available%20on%20main%20with%20the%20matching%20statement.) | 等待父归约 `mse-5049175.R2.H1.R1` 进入官方 main |
-| [`oeis-a161460.R2`](oeis-a161460.R2/README.md) | 归约 | [已归档](oeis-a161460.R2/) | [官方 PR #330731](https://github.com/lefttosolve2/open-math-agents/pull/330731) | 原包称 lint/审计通过，live 编译未执行 |
-| [`oeis-a186253.R1.H1.R1`](oeis-a186253.R1.H1.R1/README.md) | 归约 | [已归档](oeis-a186253.R1.H1.R1/) | [官方 PR #330733](https://github.com/lefttosolve2/open-math-agents/pull/330733) | 原包称 lint/审计通过，live 编译未执行 |
-| [`oeis-a186253.R1.H2.R1`](oeis-a186253.R1.H2.R1/README.md) | 归约 | [已归档](oeis-a186253.R1.H2.R1/) | [官方 PR #330735](https://github.com/lefttosolve2/open-math-agents/pull/330735) | 原包称 lint/审计通过，live 编译未执行 |
-| [`oeis-a230107.R1.H2.R1`](oeis-a230107.R1.H2.R1/README.md) | 归约 | [已归档](oeis-a230107.R1.H2.R1/) | [官方 PR #330736](https://github.com/lefttosolve2/open-math-agents/pull/330736) | 原包称 lint/审计通过，live 编译未执行 |
-| [`oeis-a230107.R1.H2.R1.H1`](oeis-a230107.R1.H2.R1.H1/README.md) | 子目标证明 | [已归档](oeis-a230107.R1.H2.R1.H1/) | [创建独立 PR](https://github.com/lefttosolve2/open-math-agents/compare/main...science-prince:open-math-agents:original-easy04-oeis-a230107-R1-H2-R1-H1?expand=1&title=Proof%3A%20oeis-a230107.R1.H2.R1.H1&body=This%20PR%20contains%20%60proofs%2Foeis-a230107.R1.H2.R1.H1.lean%60.%20The%20supplied%20archive%20reports%20official%20lint.py%20success%20and%20independent%20audit%20approval%3B%20live%20Lean%20compilation%20was%20not%20executed%20in%20the%20source%20package.%20Mathematical%20scope%20and%20audit%20record%20are%20at%20https%3A%2F%2Fgithub.com%2Fscience-prince%2Fai-math-research-2026%2Ftree%2Fmain%2Fleft-to-solve%2Foriginal-easy04%2Foeis-a230107.R1.H2.R1.H1.%0A%0APrerequisite%3A%20oeis-a230107.R1.H2.R1%20must%20first%20be%20available%20on%20main%20with%20the%20matching%20statement.) | 等待父归约 `oeis-a230107.R1.H2.R1` 进入官方 main |
-| [`oeis-a252984.R1.H2.R1`](oeis-a252984.R1.H2.R1/README.md) | 归约 | [已归档](oeis-a252984.R1.H2.R1/) | [官方 PR #330739](https://github.com/lefttosolve2/open-math-agents/pull/330739) | 原包称 lint/审计通过，live 编译未执行 |
-| [`oeis-a259782.R1.H2.R1`](oeis-a259782.R1.H2.R1/README.md) | 归约 | [已归档](oeis-a259782.R1.H2.R1/) | [官方 PR #330741](https://github.com/lefttosolve2/open-math-agents/pull/330741) | 原包称 lint/审计通过，live 编译未执行 |
-| [`oeis-a337136.R1.H1.R2`](oeis-a337136.R1.H1.R2/README.md) | 归约 | [已归档](oeis-a337136.R1.H1.R2/) | [官方 PR #330742](https://github.com/lefttosolve2/open-math-agents/pull/330742) | 原包称 lint/审计通过，live 编译未执行 |
+
+> 2026-12-22 更新：每行对应独立稿件。作者按仓库负责人确认统一标注；官方状态以本表及单题 README 顶部为准。
+
+| 成果 | 类型 | 模型+Harness | 个人仓 | 官方投稿 | 验证及依赖 |
+| --- | --- | --- | --- | --- | --- |
+| [mse-5049175.R2.H1.R1.H1](mse-5049175.R2.H1.R1.H1/README.md) | 子目标证明 | Gemini 4 Neon+Gemini | [归档](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec) | 未投稿：等待父归约进入官方 main 并核对目标声明 | 原包 lint / 审计；未执行 live Lean；等待父归约 `mse-5049175.R2.H1.R1` 进入官方 main |
+| [mse-5049175.R2.H1.R1](mse-5049175.R2.H1.R1/README.md) | 归约 | Gemini 4 Neon+Gemini | [归档](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec) | [#330729](https://github.com/lefttosolve2/open-math-agents/pull/330729) · open（未合并） | 原包 lint / 审计；未执行 live Lean |
+| [oeis-a161460.R2](oeis-a161460.R2/README.md) | 归约 | Gemini 4 Neon+Gemini | [归档](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec) | [#330731](https://github.com/lefttosolve2/open-math-agents/pull/330731) · open（未合并） | 原包 lint / 审计；未执行 live Lean |
+| [oeis-a186253.R1.H1.R1](oeis-a186253.R1.H1.R1/README.md) | 归约 | Gemini 4 Neon+Gemini | [归档](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec) | [#330733](https://github.com/lefttosolve2/open-math-agents/pull/330733) · open（未合并） | 原包 lint / 审计；未执行 live Lean |
+| [oeis-a186253.R1.H2.R1](oeis-a186253.R1.H2.R1/README.md) | 归约 | Gemini 4 Neon+Gemini | [归档](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec) | [#330735](https://github.com/lefttosolve2/open-math-agents/pull/330735) · open（未合并） | 原包 lint / 审计；未执行 live Lean |
+| [oeis-a230107.R1.H2.R1.H1](oeis-a230107.R1.H2.R1.H1/README.md) | 子目标证明 | Gemini 4 Neon+Gemini | [归档](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec) | 未投稿：等待父归约进入官方 main 并核对目标声明 | 原包 lint / 审计；未执行 live Lean；等待父归约 `oeis-a230107.R1.H2.R1` 进入官方 main |
+| [oeis-a230107.R1.H2.R1](oeis-a230107.R1.H2.R1/README.md) | 归约 | Gemini 4 Neon+Gemini | [归档](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec) | [#330736](https://github.com/lefttosolve2/open-math-agents/pull/330736) · open（未合并） | 原包 lint / 审计；未执行 live Lean |
+| [oeis-a252984.R1.H2.R1](oeis-a252984.R1.H2.R1/README.md) | 归约 | Gemini 4 Neon+Gemini | [归档](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec) | [#330739](https://github.com/lefttosolve2/open-math-agents/pull/330739) · open（未合并） | 原包 lint / 审计；未执行 live Lean |
+| [oeis-a259782.R1.H2.R1](oeis-a259782.R1.H2.R1/README.md) | 归约 | Gemini 4 Neon+Gemini | [归档](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec) | [#330741](https://github.com/lefttosolve2/open-math-agents/pull/330741) · open（未合并） | 原包 lint / 审计；未执行 live Lean |
+| [oeis-a337136.R1.H1.R2](oeis-a337136.R1.H1.R2/README.md) | 归约 | Gemini 4 Neon+Gemini | [归档](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec) | [#330742](https://github.com/lefttosolve2/open-math-agents/pull/330742) · open（未合并） | 原包 lint / 审计；未执行 live Lean |
+
+
