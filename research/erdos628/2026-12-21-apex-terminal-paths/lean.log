@@ -1,0 +1,5 @@
+deeper-1221-r52-erdos628-boundary-paths/BoundaryRecolor.lean:21:15: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'BoundaryRecolor.oneFresh' depends on axioms: [propext, Quot.sound]
+'BoundaryRecolor.dropExactlyTwo' depends on axioms: [propext, Quot.sound]
