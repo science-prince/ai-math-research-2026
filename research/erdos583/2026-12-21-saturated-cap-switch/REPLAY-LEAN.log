@@ -1,0 +1,10 @@
+'CapSwitch.drop_virtual_inventory' depends on axioms: [propext]
+'CapSwitch.left_cap_inventory' depends on axioms: [propext]
+'CapSwitch.right_cap_inventory' does not depend on any axioms
+'CapSwitch.split_rows_simple' depends on axioms: [propext, Quot.sound]
+'CapSwitch.subdivision_simple' depends on axioms: [propext, Quot.sound]
+'CapSwitch.replace_one_by_two' depends on axioms: [propext, Quot.sound]
+'CapSwitch.bridge_even_budget' depends on axioms: [propext, Quot.sound]
+'CapSwitch.bridge_light_odd_budget' depends on axioms: [propext, Quot.sound]
+'CapSwitch.strict_double' depends on axioms: [propext, Quot.sound]
+'CapSwitch.balanced_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
