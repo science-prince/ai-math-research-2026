@@ -1,0 +1,5 @@
+'OddLinkedCut.capacity' depends on axioms: [propext, Quot.sound]
+'OddLinkedCut.insertBudget' depends on axioms: [propext, Quot.sound]
+'OddLinkedCut.residualFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLinkedCut.retainsOriginal' depends on axioms: [propext, Quot.sound]
+'OddLinkedCut.componentBudget' depends on axioms: [propext, Quot.sound]
