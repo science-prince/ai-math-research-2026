@@ -1,0 +1,3 @@
+- Proved unbounded clique-link lower bound for the stated clique branch.
+- Root exact enumeration and uniform-price separation independently rerun: no necessary inventory through order 37; 54 relaxed at 38.
+- Lean abstract price rule passed; graph proof and integer cap search remain outside the stock kernel.

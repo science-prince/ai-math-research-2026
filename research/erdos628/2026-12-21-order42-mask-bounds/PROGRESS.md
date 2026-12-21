@@ -1,0 +1,3 @@
+- This continuation excludes order 41 in the (3,6,4,8) branch, raising the prior restricted lower bound from 41 to 42.
+- New facts: no t=2 at slack zero; sharper (0,2,3) cap zero by exact shape and twin containment; nine 4/5-bucket caps by exact finite search.
+- Global Lean arithmetic and replay logs preserved, without stock formalization or upstream submission.
