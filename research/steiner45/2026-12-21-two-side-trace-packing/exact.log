@@ -1,0 +1,4 @@
+orbit sizes and trace-allowed types [((4, 4, 27), 588), ((4, 5, 27), 588), ((5, 4, 27), 588)] [((4, 4), 327), ((4, 5), 15), ((5, 4), 15)]
+all clique sizes 0..7: [1, 357, 14754, 94818, 77874, 5508, 36, 0] mixed profile: [((2, 0, 1), 30), ((2, 1, 0), 30), ((3, 0, 0), 94758)]
+second full 6/7 search agrees; literal six-orbit trace witness: [13839, 14130, 38700, 39649, 39987, 40078]
+required fresh orbits / affected blocks: (330, 11591) if mixed trace: (333, 11672)

@@ -1,0 +1,1 @@
+This is an exact packing of a strict subset. The residual free-orbit coverage, other branches of the design problem, and the official original existence theorem remain open. No full Lean verification.

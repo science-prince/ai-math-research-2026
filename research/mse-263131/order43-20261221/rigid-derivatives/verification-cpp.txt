@@ -1,0 +1,13 @@
+5-orbits 18278 internally legal 4048 masks 2024 pairs 8 multiplier classes 1
+multiplier stabilizer 1 10 16 18 37
+multipliers to literature pair 4 23 25 31 40
+3-orbits 260 6-orbits 109668 internally legal 6-orbits 76648
+pair {0,7,9,12,20} {0,1,15,19,25}: no exact cover; 20 old rows, 240 remaining rows, 8406 options. Depth=[nodes,too_few,empty,branches,solved] [1,0,0,605,0] [605,0,0,24444,0] [24444,0,7768,31480,0] [31480,355,31123,2,0] [2,1,1,0,0] 
+pair {0,7,9,12,20} {0,6,10,24,25}: no exact cover; 20 old rows, 240 remaining rows, 8406 options. Depth=[nodes,too_few,empty,branches,solved] [1,0,0,605,0] [605,0,0,24444,0] [24444,0,7751,31517,0] [31517,333,31184,0,0] 
+pair {0,8,11,13,20} {0,1,15,19,25}: no exact cover; 20 old rows, 240 remaining rows, 8406 options. Depth=[nodes,too_few,empty,branches,solved] [1,0,0,605,0] [605,0,0,24444,0] [24444,0,7786,31372,0] [31372,364,31008,0,0] 
+pair {0,8,11,13,20} {0,6,10,24,25}: no exact cover; 20 old rows, 240 remaining rows, 8406 options. Depth=[nodes,too_few,empty,branches,solved] [1,0,0,605,0] [605,0,0,24444,0] [24444,0,7769,31554,0] [31554,340,31213,1,0] [1,1,0,0,0] 
+pair {0,2,8,17,22} {0,7,10,11,23}: no exact cover; 20 old rows, 240 remaining rows, 8406 options. Depth=[nodes,too_few,empty,branches,solved] [1,0,0,605,0] [605,0,0,24444,0] [24444,0,7779,31424,0] [31424,308,31113,3,0] [3,2,1,0,0] 
+pair {0,2,8,17,22} {0,12,13,16,23}: no exact cover; 20 old rows, 240 remaining rows, 8406 options. Depth=[nodes,too_few,empty,branches,solved] [1,0,0,605,0] [605,0,0,24444,0] [24444,0,7774,31447,0] [31447,353,31093,1,0] [1,0,1,0,0] 
+pair {0,5,14,20,22} {0,7,10,11,23}: no exact cover; 20 old rows, 240 remaining rows, 8406 options. Depth=[nodes,too_few,empty,branches,solved] [1,0,0,605,0] [605,0,0,24444,0] [24444,0,7749,31436,0] [31436,339,31096,1,0] [1,1,0,0,0] 
+pair {0,5,14,20,22} {0,12,13,16,23}: no exact cover; 20 old rows, 240 remaining rows, 8406 options. Depth=[nodes,too_few,empty,branches,solved] [1,0,0,605,0] [605,0,0,24444,0] [24444,0,7814,31376,0] [31376,352,31021,3,0] [3,2,1,0,0] 
+PASS: all 8 exact-cover problems exhausted; 452017 total nodes.

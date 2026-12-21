@@ -1,0 +1,3 @@
+- A fixed four-subset in an order-5 row forces a 5-GDD of type 4^10 with an additional translated uniqueness condition on its 720 outside triple incidences. Exact triple-orbit capacity gives n432+n4311≤16.
+- An exact nine-moment identity forces n321111≥14 and makes the occupation-count profile vector unique when equality holds. Aggregate equality witnesses in both regular cases are not Steiner designs.
+- Exact Python and Lean 4.33.1 replay; no official conclusion or GitHub submission.

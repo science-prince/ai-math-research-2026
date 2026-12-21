@@ -1,0 +1,4 @@
+- Conditional on a regular C45 or C5×C3² action, reduced the Steiner S(6,9,45) question to 2+7 short-skeleton cases. Each is an explicit residual exact-cover instance modulo translations.
+- Verified constructive local witnesses for every residual six-set orbit separately, across all nine cases; no single-orbit obstruction.
+- The nine C5-cosets force two additional full G-orbits. Exact paired relative phase counts (all permit actual partial 90-block augmentation); directional exclusions disjoint.
+- Lean kernel verified finite quotient/multiplier/generator orbit/arithmetic facts; Python and C++ independently replay classification and local witness data. No full proof, no stock/OMA validation and no GitHub action.

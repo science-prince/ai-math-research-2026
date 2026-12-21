@@ -1,0 +1,8 @@
+'Steiner45QuotientSkeleton.systemsExactly' depends on axioms: [propext]
+'Steiner45QuotientSkeleton.scalarOrbits' depends on axioms: [propext]
+'Steiner45QuotientSkeleton.getsGenerators' depends on axioms: [propext]
+'Steiner45QuotientSkeleton.tables' depends on axioms: [propext]
+'Steiner45QuotientSkeleton.orbitSizes' depends on axioms: [propext]
+'Steiner45QuotientSkeleton.orbitPartition' depends on axioms: [propext]
+'Steiner45QuotientSkeleton.orbitClosed' depends on axioms: [propext]
+'Steiner45QuotientSkeleton.residualSizes' does not depend on any axioms

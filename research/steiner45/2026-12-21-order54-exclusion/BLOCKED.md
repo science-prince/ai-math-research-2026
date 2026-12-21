@@ -1,0 +1,1 @@
+Only the automorphism orders in the 27-divisibility branch are classified; order 27 remains possible from this obstruction alone. Python and Lean verify explicit forced block certificates, not the complete abstract group classification or official OMA.

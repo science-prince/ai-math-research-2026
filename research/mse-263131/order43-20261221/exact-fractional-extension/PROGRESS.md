@@ -1,0 +1,2 @@
+- Exact full-space fractional feasibility and exact optimal common candidate lower weight for the fixed D; rebuilt via 262×708 quotient and separately checked on all original rows.
+- All 36 independent triple orbit checks pass. Lean abstract rational duality and Python fixed-basis verification independently replayed.
