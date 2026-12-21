@@ -1,0 +1,60 @@
+RatioCore.lean: OK
+Binomial.lean: OK
+RankInduction.lean: OK
+Scope.lean: OK
+certificate/Anchors100.lean: OK
+certificate/Anchors110.lean: OK
+certificate/Anchors120.lean: OK
+certificate/Anchors130.lean: OK
+certificate/Anchors140.lean: OK
+certificate/Anchors150.lean: OK
+certificate/Anchors160.lean: OK
+certificate/Anchors170.lean: OK
+certificate/Anchors180.lean: OK
+certificate/Anchors190.lean: OK
+certificate/Anchors200.lean: OK
+certificate/Anchors210.lean: OK
+certificate/Anchors220.lean: OK
+certificate/Anchors230.lean: OK
+certificate/Anchors240.lean: OK
+certificate/Anchors250.lean: OK
+certificate/Anchors260.lean: OK
+certificate/Anchors270.lean: OK
+certificate/Anchors280.lean: OK
+certificate/Anchors290.lean: OK
+certificate/Anchors40.lean: OK
+certificate/Anchors50.lean: OK
+certificate/Anchors60.lean: OK
+certificate/Anchors70.lean: OK
+certificate/Anchors80.lean: OK
+certificate/Anchors90.lean: OK
+certificate/RatioAll.lean: OK
+generate.py: OK
+verify_math.py: OK
+replay.sh: OK
+CHECKPOINT.md: OK
+PROGRESS.md: OK
+BLOCKED.md: OK
+REPLAY.log: OK
+sources/PROVENANCE.md: OK
+sources/EXACT-TARGET.txt: OK
+stock/OMAAdapter.pending.lean: OK
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+260 s values; 2378 exact blocks, including 260 infinite tails
+tail starts min, max: 368 127103
+slope min, max: 1449 1482
+40 1482 [(2, 2), (3, 4), (5, 9), (10, 19), (20, 40), (41, 87), (88, 202), (203, 572), (573, 7442), (7443, None)]
+60 1469 [(2, 2), (3, 4), (5, 9), (10, 19), (20, 40), (41, 86), (87, 199), (200, 548), (549, 3173), (3174, None)]
+99 1459 [(2, 2), (3, 5), (6, 11), (12, 24), (25, 52), (53, 117), (118, 295), (296, 1065), (1066, None)]
+199 1451 [(2, 2), (3, 5), (6, 11), (12, 23), (24, 49), (50, 108), (109, 255), (256, 737), (738, 8425), (8426, None)]
+299 1449 [(2, 2), (3, 5), (6, 11), (12, 24), (25, 53), (54, 126), (127, 368), (369, 4883), (4884, None)]
+'E1020.Chain.ratio' depends on axioms: [propext, Quot.sound]
+26 anchor modules checked
+'E1020.ratio_all' depends on axioms: [propext, Quot.sound]
+'E1020.transpose_ratio' depends on axioms: [propext, Quot.sound]
+'E1020.star_induction' depends on axioms: [propext, Quot.sound]
+'E1020.covered_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1020.bucket_obstruction_5_41' does not depend on any axioms
+15,600 (r,k) pairs for 5≤r≤64; 4,185,208 covered / 43,738,500 H2 parameter triples (9.57%), counted by integer interval lengths
+31,200 direct binomial coefficient gate checks; 4,756 exact rational interval endpoint/large-tail checks
+Verified sample crossing: (r,k,n)=(5,41,224); numerical bucket gate is false, not an EMC counterexample.

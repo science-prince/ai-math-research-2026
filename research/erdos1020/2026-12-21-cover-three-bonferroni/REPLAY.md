@@ -1,0 +1,7 @@
+# Replay and scope
+
+- Suggested local directory: wider-erdos1020-cover-three-bonferroni/
+- `python -I verify_criterion.py`: all three benchmark polynomials with exact Fraction arithmetic and Bernstein coefficients; fixed M=41 n=211..224; 260/260 rank-five first star/clique crossovers; code asserts official endpoint constraints and verifies both sides of each first crossover.
+- `python -I verify_boards.py`: independent augmenting-path matching compared with exhaustive literal injective assignments on 69,904 boards (at most four rows and columns), plus 480 designed/randomized Hall-shell fixtures at m=7 and 288 at m=41, including all eight dispatch categories, double replacements, and sharp support-family examples. These are independent finite tests, not the general proof.
+- Lean 4.33.1 `lean --trust=0 CoverThree.lean`: eight theorems. Checks all 34 Bernstein coefficient signs as strict, strict gate inequalities, crossover numbers, the two interior Hall budget inequalities, and Bonferroni sign. The benchmark arithmetic theorem about the original numerical comparison has no axioms; remaining proofs use at most standard propext, Classical.choice, Quot.sound. No sorry, custom axioms, or native_decide.
+- The written Hall classification, witness replacement, Kruskal–Katona, and averaging remain paper arguments; no full Lean theorem for the conditional hypergraph statement and no OMA check/official submission. Residual at the benchmark: cover number >=44. No external writes by this agent.

@@ -1,0 +1,12 @@
+260 exact slope certificates; uniform gain >=2 at L=5100.
+s=40, L=2: exact=152, old_affine=159, new_affine=184
+s=40, L=3: exact=207, old_affine=218, new_affine=242
+s=40, L=4: exact=264, old_affine=278, new_affine=300
+s=299, L=4: exact=1935, old_affine=2033, new_affine=2201
+s=40, L=127: exact=7543, old_affine=7569, new_affine=7586
+s=299, L=127: exact=55119, old_affine=55322, new_affine=55469
+s=40, L=5100: exact=302189, old_affine=302368, new_affine=302236
+s=299, L=5100: exact=2207961, old_affine=2209880, new_affine=2209877
+s=40, L=1000000: exact=59249191, old_affine=59280040, new_affine=59250061
+s=299, L=1000000: exact=432906732, old_affine=433251299, new_affine=433221450
+32760 archived (s,r) endpoints match the single-gate formula.
