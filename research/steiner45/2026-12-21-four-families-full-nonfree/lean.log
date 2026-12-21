@@ -1,0 +1,4 @@
+'SteinerR43.four_exterior_partitions' depends on axioms: [propext]
+'SteinerR43.spill_saturation' depends on axioms: [propext, Quot.sound]
+'SteinerR43.two_spill_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerR43.witness_arithmetic' does not depend on any axioms
