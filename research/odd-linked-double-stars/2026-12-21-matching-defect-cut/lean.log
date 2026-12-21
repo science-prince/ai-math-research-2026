@@ -1,0 +1,7 @@
+'OddStarMatchingCut.wide_cut' depends on axioms: [propext, Quot.sound]
+'OddStarMatchingCut.wedge_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddStarMatchingCut.wedge_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddStarMatchingCut.five_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddStarMatchingCut.red_residual' depends on axioms: [propext, Quot.sound]
+'OddStarMatchingCut.matching_bad_slots' depends on axioms: [propext, Quot.sound]
+'OddStarMatchingCut.two_bad_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
