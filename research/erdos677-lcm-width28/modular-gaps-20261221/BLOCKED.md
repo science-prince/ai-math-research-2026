@@ -1,0 +1,1 @@
+- Gaps outside the selected classes are unrestricted by this certificate. Full official leaf and a complete Lean formalization of the valuation/LCM bridge not checked.

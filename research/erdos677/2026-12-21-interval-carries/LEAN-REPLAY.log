@@ -1,0 +1,6 @@
+'IntervalCarries.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalCarries.splitDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalCarries.lowDigitCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalCarries.nextCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalCarries.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalCarries.carry_unit' depends on axioms: [propext, Quot.sound]

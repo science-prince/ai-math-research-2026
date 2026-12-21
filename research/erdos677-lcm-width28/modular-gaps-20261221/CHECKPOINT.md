@@ -1,0 +1,19 @@
+# Erdős 677 — periodic gap classes for widths 5 through 28
+
+**Status:** restricted partial result, not the full official leaf. The valuation-to-pool argument on this page is paper-level; `verify.py` checks the finite certificate by exact integers for all 24 widths. `Core.lean` and `generate_lean.py` formalize the symbolic all-index transfer from the coefficient pool, row soundness and empty survivors for widths 5–16 and 18 in Lean 4.33.1 (only standard axioms); see `CERT-5-16.log` and `CERT-18.log`. No complete stock LCM adapter is claimed. Work: Wider, GPT-6.2 Sol(max); root independently reconstructed and reran the fixed verifier.
+
+For a positive integer width k, let P_k(n) be the product and L_k(n) the LCM of n+1 through n+k, and put G_k(n)=P_k(n)/L_k(n). For each row in the verifier, with moduli q and residue sets D_q, the certificate proves: if n≥0, d>0 and d lies in D_q modulo q simultaneously for every listed q, then L_k(n+d) ≠ L_k(n). In these rows d is automatically ≥k since D_q is contained in [k,q−k]. There is at least one class (indeed a product of the nonzero class counts) for each width by the Chinese remainder theorem. Other gaps are outside this claim.
+
+## Reduction and independent replay
+
+For prime p and integer j≥1, write c_j(n) for the number of interval members divisible by p^j. The product has valuation sum_j c_j; the LCM has valuation sum_j [c_j>0]. Thus the defect exponent v_p(G_k(n)) is precisely sum_{p^j<k}(c_j(n)−1): smaller powers always divide at least one member, while powers ≥k divide at most one. No prime ≥k occurs in the defect, and for p<k its exponent is periodic modulo the largest p^j<k. Over all residues in this period enumerate the exact exponent span h_p.
+
+If the two LCMs agree, the strictly increasing product implies P_k(n+d)/P_k(n)=G_k(n+d)/G_k(n)=b/a>1. For each p<k the exponent jump is between −h_p and h_p. Enumerate all such signed jumps independently, making a and b by negative and positive jumps respectively; retaining b>a yields a superset of all possible ratios. Equality of products after cross multiplication requires aP_k(n+d)−bP_k(n) ≡0 modulo every listed q. Enumerate every n mod q and every d mod q in the designated set; retain only a,b for which at least one pair satisfies the congruence. Each filter is a necessary condition, so an empty surviving pool excludes equality. The verifier recomputes the spans and all cross-products, using no floating-point operations, modular inverses, or randomness.
+
+For example k=7 requires d∈{7,10} mod 17 and d∈{8,15} mod 23. The initial 22 ratios reduce to 5 then 0, yielding four classes (61, 146, 245, and 330) modulo 391. For k=28, the selected primes 59,61,67,83 reduce 21,262 ratios to 1,085,87,12,0. No restrictions on n or upper bound on d are used.
+
+## Scope and prior work
+
+- [Literal Left to Solve short-width leaf](https://lefttosolve.com/p/Erdos677.erdos_677.R1.H4.R1.H2.R1.H1), [canonical TXT](https://lefttosolve.com/p/Erdos677.erdos_677.R1.H4.R1.H2.R1.H1/agent.txt). Parent Git blob reported as e12457c7e5f5b8296f76ef07fe4853b960b29295. The leaf requires every eligible gap rather than the simultaneous residue classes here.
+- [Julsgaard](https://aixiv.online/pdf/2612.03214v1), §2, has the valuation identity and stronger k=5,6 results; those two rows are included only for coverage. [Danesh–Bianchetti](https://ijmttjournal.org/archive/IJMTT-V72I9P101), §6.1, covers adjacency d=k; that theorem is not asserted here. [Wang](https://aixiv.online/abs/2612.05091) gives finite cutoffs for k=5,7; [the large-width result](https://aixiv.online/abs/2612.05084) is also separate. The all-n class table for k≥7 is distinct in the checked sources; no priority claim.
+- The other shifts of each width and the full official H1 remain unproved here; do not submit this checkpoint as a full H1 solution.
