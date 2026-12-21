@@ -1,0 +1,3 @@
+- Exact finite H1 input p=59, coefficients (1,16,55): chi=8 with repeats, hence any uniform H1 bound C>=8; independent-set size 8 and no 9 are exact Python; an independent discovery C++ DFS agreed.
+- Lean 4.33.1 checks input subsums/height, explicit 8-class partition and avoidance, and the general soundness of the direct checked search. The concrete lower-bound certificate is not yet kernel-checked.
+- The distinct-only version has independence number 11; we make no new chromatic lower bound for the distinct-only version.

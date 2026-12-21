@@ -1,0 +1,7 @@
+'Green21Finite59.certPartition' does not depend on any axioms
+'Green21Finite59.certClasses' does not depend on any axioms
+'Green21Finite59.validClass' depends on axioms: [propext, Quot.sound]
+'Green21Finite59.validSubsum' depends on axioms: [propext]
+'Green21Finite59.exactHeight' does not depend on any axioms
+'Green21Finite59.noExt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green21Finite59.excludeAnchoredNineIfChecked' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+Full H1 open. The concrete anchored no-9 Lean check was killed on the original monolithic reduction; it is intentionally not asserted by the shipped proof. Partition/upper witness, H1 finite input checks and conditional search soundness do pass. No official submission or verifier.

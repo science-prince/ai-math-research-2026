@@ -1,0 +1,7 @@
+'QuadraticBins.witness_geometry' does not depend on any axioms
+'QuadraticBins.allSign32' does not depend on any axioms
+'QuadraticBins.chosen' depends on axioms: [propext, Quot.sound]
+'QuadraticBins.no_wrap' depends on axioms: [propext]
+'QuadraticBins.disjoint_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBins.factor_check' does not depend on any axioms
+'QuadraticBins.sign_factor_check' does not depend on any axioms

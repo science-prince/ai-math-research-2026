@@ -1,0 +1,3 @@
+- Combined additive-cut/multiplicative-coset obstruction now covers every admissible index at most p^(1/4)/2 (fixed number of cuts and frequencies, sufficiently large primes). The same atom contains a distinct triple in each coset.
+- Exact Python replays: three robust geometric fixtures and 23 Fourier alias instances across p=19,29,31,41,43,53,59, including higher/quartic cosets. The auxiliary Fourier algebra replay uses small exact finite fields only.
+- Lean 4.33.1 checks seven arithmetic sublemmas; Fourier bounds and combinatorial assembly are paper-level.

@@ -1,0 +1,1 @@
+- Arbitrary colorings of the exact arity-three H1 remain open. Jacobi identities and field/interval assembly are paper-level; no stock verifier run.
