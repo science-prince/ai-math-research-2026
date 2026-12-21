@@ -1,0 +1,3 @@
+'rainbow_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'absent_apex_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'forced_port_per_label' depends on axioms: [propext, Classical.choice, Quot.sound]

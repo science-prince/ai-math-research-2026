@@ -1,0 +1,50 @@
+const text = x => console.log(JSON.stringify(x));
+function check(ok){if(!ok)throw Error("failed");}
+function fresh(t,d){
+  const P=Array(t).fill(-1), rep=Array(d), C=Array(t);
+  let count=0;
+  function rec(i){
+    if(i<t){for(let c=-1;c<d;c++){P[i]=c;rec(i+1);}return;}
+    rep.fill(-1);
+    for(let s=0;s<t;s++) if(P[s]>=0&&rep[P[s]]<0)rep[P[s]]=s;
+    if(rep.includes(-1))return;
+    let next=d;
+    for(let s=0;s<t;s++) C[s]=(P[s]>=0&&rep[P[s]]===s)?P[s]:next++;
+    check(next===t&&new Set(C).size===t&&C.every(c=>0<=c&&c<t));
+    for(let s=0;s<t;s++)for(let b=0;b<d;b++)if(P[s]!==b)check(C[s]!==b);
+    count++;
+  }
+  rec(0);return count;
+}
+function checkPorts(t,L){
+  const all=(1<<t)-1;
+  function canAssign(i,used){
+    if(i===t)return used!==all;
+    for(let m=L[i];m;m&=m-1)if(canAssign(i+1,used|(m&-m)))return true;
+    return false;
+  }
+  let forced=0;
+  for(const c of L)if((c&(c-1))===0)forced|=c;
+  check(canAssign(0,0)===(forced!==all));
+  return +(forced===all);
+}
+for(let t=1;t<=4;t++){
+  const L=Array(t).fill(0);let cases=0, obstructions=0;
+  function rec(i){
+    if(i===t){cases++;obstructions+=checkPorts(t,L);return;}
+    for(let m=1;m<(1<<t);m++){L[i]=m;rec(i+1);}
+  }
+  rec(0);text({t,cases,obstructions});
+}
+let L=Array(7).fill(0), crowns=0, neighbourExtensions=0;
+function perms(i,used){
+  if(i===7){
+    check(checkPorts(7,L)===1);crowns++;
+    for(let u=0;u<7;u++)for(let b=1;b<128;b<<=1)if(!(L[u]&b)){
+      L[u]|=b;check(checkPorts(7,L)===0);L[u]^=b;neighbourExtensions++;
+    }
+    return;
+  }
+  for(let b=1;b<128;b<<=1)if(!(used&b)){L[i]=b;perms(i+1,used|b);}
+}
+perms(0,0);text({t:7,crowns,neighbourExtensions,fresh2:fresh(7,2),fresh5:fresh(7,5)});
