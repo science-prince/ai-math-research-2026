@@ -1,0 +1,12 @@
+# Independent Reviewer Audit Summary (All 6 Verified Deliverables)
+
+Every verified Lean 4.33.1 reduction underwent an independent adversarial review covering target signature alignment, strict compilation, axiom purity, forbidden-token hygiene, official `lint.py` compliance, mathematical soundness, and hypothesis non-vacuousness.
+
+| # | Deliverable | Pts | Reviewer Verdict | Key Audit Findings & Post-Audit Actions |
+| :--- | :--- | :---: | :--- | :--- |
+| 01 | `Green31.green_31.variants.abelian.R2.H2.R1.lean` | 27 | **PASS** | Zero issues. Unconditionally proves bounded-index even-rank elementary abelian subgroup case (`p = 2` cubic, odd `p` parabola). Verified `H1` (`(ZMod 4)^14`) and `H2` (`(ZMod 4)^20`) witnesses. |
+| 02 | `independent-transversals-count-at-twice-maximum-degree.R1.lean` | 56 | **PASS WITH MINOR SUGGESTIONS** | Zero mathematical/hygiene bugs. Unconditionally proves `n=1` base case, `crossGraph` reduction, analytic transform, and weighted switching involution; empirical Python check verified `H2` on 5 graphs. |
+| 03 | `Erdos628.erdos_628.R1.H2.R1.H1.R1.H2.R1.lean` | 6 | **PASS WITH MINOR SUGGESTIONS** | Zero mathematical/hygiene bugs. Unconditionally proves `clique_succ_of_h2`, `common_not_isClique`, `common_cliqueFree_diff`; verified `C_5`-join witnesses for `H1` and `H2`. |
+| 04 | `ramsey-number-odd-linked-double-stars.R1.lean` | 56 | **PASS WITH MINOR SUGGESTIONS** | Zero mathematical/hygiene bugs. Unconditionally proves path-reversal symmetry, connectivity, bipartition sizes, and both exact Ramsey lower bounds. **Action taken**: added docstring justification for `H2` (`m = 2` minimal leaf-set base case) vs `H3` (`m ≥ 3`). |
+| 05 | `Erdos583.erdos_583.R3.H2.R1.H3.R1.lean` | 8 | **PASS WITH MINOR SUGGESTIONS** | Unconditionally proves Gallai's path decomposition bound for all finite acyclic graphs (`2 * D.card ≤ |Odd(G)| ≤ n`). **Bug caught & fixed**: module docstring previously cited 3-cube `Q_3` (which is Hamiltonian) as an `H1` witness; replaced with the **Petersen graph** (`n = 10`, connected, 3-regular, cyclic, non-Hamiltonian). |
+| 06 | `Erdos931.erdos_931.variants.additional_condition.R3.H2.R1.lean` | 17 | **PASS WITH MINOR SUGGESTIONS** | Zero mathematical/hygiene bugs. Unconditionally proves small-box discharge, `second_block_prime_free`, tight doubling window, and `(2k₁ + k₂ - 3)`-smoothness; verified concrete witnesses for `H1` and `H2`. **Action taken**: added docstring note that doubled-prime containment automatically implies the prime-separation clause from `R3.H2`. |
