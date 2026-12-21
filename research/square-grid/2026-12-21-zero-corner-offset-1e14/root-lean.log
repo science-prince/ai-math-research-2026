@@ -1,0 +1,10 @@
+'TranslatedZeroGrid.quarticSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedZeroGrid.factorDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedZeroGrid.forwardCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedZeroGrid.scaledDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedZeroGrid.heightTransfer' depends on axioms: [propext, Quot.sound]
+'TranslatedZeroGrid.mod4Side' does not depend on any axioms
+'TranslatedZeroGrid.mod3Side' does not depend on any axioms
+'TranslatedZeroGrid.fixtureLegOrders' does not depend on any axioms
+'TranslatedZeroGrid.fixtureLift' does not depend on any axioms
+'TranslatedZeroGrid.fixtureNonEdge' does not depend on any axioms

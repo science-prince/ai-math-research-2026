@@ -1,0 +1,3 @@
+- Sharp AP4-free 3×5, 4×5 and 4×4 bounds checked; at 4×4 equality the affine space forces translated rectangles.
+- <=17-value gcd and square residue constraints; conditional 18-value stripe/magic-square consequences.
+- Lean residue and stripe-cost kernel proof passed. Complete H1 not solved.

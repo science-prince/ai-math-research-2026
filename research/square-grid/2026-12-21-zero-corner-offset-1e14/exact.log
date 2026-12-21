@@ -1,0 +1,12 @@
+fixture cutoffs: 14 literal triples through 10**6: 432
+N= 100000000000000 mode= inverse restricted primes= (3, 5, 11, 13, 19, 29, 37, 43, 53, 59, 61, 67, 83, 101, 107, 109)
+generation: {'raw': 2656739, 'admissible': 2656739}
+t multiplicity: {1: 8601755, 2: 22394, 3: 11} total records: 8646576 cross tests: 22427
+hits: 0 first hits: []
+the (t,u) little-endian uint64 transcript SHA256: f8cb77c44537b0ace6c02097c608f573d8a1f2c2a9067fff6eb1ceda48aa9572
+fixture cutoffs: 14 literal triples through 10**6: 432
+N= 100000000000000 mode= wedge restricted primes= (3, 5, 11, 13, 19, 29, 37, 43, 53, 59, 61, 67, 83, 101, 107, 109)
+generation: {'wedge': 17610831, 'raw': 2656739, 'admissible': 2656739}
+t multiplicity: {1: 8601755, 2: 22394, 3: 11} total records: 8646576 cross tests: 22427
+hits: 0 first hits: []
+the (t,u) little-endian uint64 transcript SHA256: f8cb77c44537b0ace6c02097c608f573d8a1f2c2a9067fff6eb1ceda48aa9572

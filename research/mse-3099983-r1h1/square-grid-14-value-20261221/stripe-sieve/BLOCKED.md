@@ -1,0 +1,2 @@
+- No exclusion or construction for the complete 5×5 square-additive grid. The magic-square deduction needs the stated opposite, nonconstant exceptional stripes.
+- No stock OMA verification; the two exact rectangle enumerations are separate from the Lean arithmetic.
