@@ -1,0 +1,6 @@
+'LinkBudget.count_rearrange' depends on axioms: [propext, Quot.sound]
+'LinkBudget.one_witness_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinkBudget.pair_budget' depends on axioms: [propext, Quot.sound]
+'LinkBudget.strict_two_side' depends on axioms: [propext, Quot.sound]
+'LinkBudget.branch_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinkBudget.prior_link_three' depends on axioms: [propext, Quot.sound]
