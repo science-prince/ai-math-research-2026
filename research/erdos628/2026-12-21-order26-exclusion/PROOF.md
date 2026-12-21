@@ -1,0 +1,33 @@
+# Order 26 in the five-clique branch of Erdős 628
+
+This is a restricted finite exclusion, not a proof of the registered H2. Suppose a graph on 26 vertices has chromatic number 8, clique number 5, and no induced vertex partition with parts of chromatic numbers at least 3 and 6. Label any five-clique $Q$ with five coordinates. For every nonempty $D ⊆ Q$, let $c_D$ be the number of outsiders with exact set of missed anchor vertices $D$. Let $X_i$ be the singleton defect bin, $x_i=|X_i|$, and let $B_i$ be the union of the other bins whose defects contain $i$. Members of $X_i$ are independent, since two adjacent ones with their four common anchors make a six-clique.
+
+## First-stage profiles
+
+Use the preceding order-25 ridge restriction with 21 outsiders and defect-degree cap 9, as follows. Every anchor vertex belongs to a triangle and has at least 16 neighbors by the earlier graph lemma, hence misses at most $25-16=9$ others. For an anchor triangle omitting $i,j$, its common link contains $2+x_i+x_j+c_{\{i,j\}}$ points, which must be at least 5 by the triangle recoloring argument below. Every anchor edge is on a triangle; the preceding edge-link bound requires at least ten points in its link, yielding minimum defect subtotal seven for each complementary triple. At equality, use the 91 ordered-anchor profiles from the twelve possible ten-point links. The order-25 proof's other escape and row-allocation tests continue to be necessary; it is the degree cap and outside inventory, not the statements of those tests, that change. In particular $4x_i ≤ 9$ and $x_i ≤ 2$.
+ 
+The triangle recoloring argument is as follows. For every triangle $T$, the remaining induced graph has chromatic number exactly 5: it has at most 5 by the no-split premise and at least 5 by the full chromatic number 8. In any proper five-coloring of that graph every class meets the common link of $T$. If not, each vertex of the missing class can be assigned the color of a vertex of $T$ it does not see, using only the other four colors outside $T$ and the three colors of $T$, contradicting chromatic number 8. Thus any vertex outside $T$ that misses one member of $T$ has a distinct nonneighbor in the common link, obtained from its color class. Call this an escape.
+
+## Swap constraints
+
+For each owner $p ∈ X_i$, swap $q_i$ out and $p$ in. Keep all other coordinates fixed; use coordinate $i$ for the incoming vertex. The singleton bin $i$ has the same size before and after: both sizes count the other extensions of the same retained four-clique. For a nonempty defect mask $U$ on the four retained labels, all vertices counted by $c_U+c_{U ∪ {i}}$ remain outsiders and have the same defect on those labels. Therefore
+$$
+ c_U+c_{U ∪ {i}}=c'_U+c'_{U ∪ {i}}.
+$$
+Let $S_p=N(p) ∩ B_i$ and $s_U$ count its vertices from old bin $U ∪ {i}$. Exactly $c'_U$ vertices in the retained-label marginal see $p$, so $0 ≤ c'_U-s_U ≤ c_U$.
+
+Three further necessary tests on these choices:
+
+1. For each pair of retained anchors, the triangle on that pair and $p$ allows escape from $q_i$. A witness sees that pair and $p$, misses $q_i$, and lies in $B_i$ because $X_i$ is independent. Thus $S_p$ must witness every pair.
+2. Escaping twice at $q_i$ from this starting triangle, replacing its two anchor vertices one by one, gives an outside triangle $p,u,v$ with $u,v ∈ B_i$. In a proper five-coloring after removing it, all anchors are present; every other owner in $X_i$ has the color of $q_i$. That color meets the triangle link, yielding $r_1 ∈ B_i$ adjacent to $p,u,v$ but to no other owner. Apply this again to the triangles $p,u,r_1$, then $p,r_1,r_2$. The result $r_1,r_2,r_3$ is a triangle in $S_p$, exclusive to $p$ among the owners in $X_i$. Two of these cannot share a singleton retained-defect mask, since they, $p$, and the three retained anchors they see then form a six-clique. The union of their retained-defect masks also has size at least three: otherwise all three, $p$, and two retained anchors would form a six-clique. These tests do not assume that any subset passing them is a genuine triangle.
+3. For distinct positive rows $i,j$, the degree of $p ∈ X_i$ into $X_j$ is precisely $c'_{\{j\}}-s_{\{j\}}$. At each pair of rows there must be a common 0–1 incidence matrix with both sets of owner degrees. In addition no physical double-defect vertex from bin ${i,j}$ can be chosen by any owner in both rows. The bipartite common link of the anchor triangle omitting $i,j$ puts $X_i$ with $q_i$, and $X_j$ with $q_j$, on opposite sides: each vertex of $X_i$ sees $q_j$, and each vertex of $X_j$ sees $q_i$. One vertex adjacent to an owner on each side is impossible in this bipartite link.
+
+## Why synchronous filtering proves an exclusion
+
+The first-stage list labels each array initially with sorted $x_i$. Its closure under all label permutations contains the array of every ordered five-clique in every hypothetical graph. For each candidate array, require the existence of a permitted neighbor subset and a permitted successor array for every owner. Test a single, common choice of those subsets and successors against all conditions above. For a physical double-defect bin, independently label its copies by distinct integers, fixed across rows. Actual adjacency realizes at least one tested choice, with no condition requiring its successors to be distinct. Hence if all ordered cliques in a graph have their arrays in the incoming list, all also lie in the retained list. Repeating with the retained list remains valid. An empty list is incompatible with a graph having clique number 5.
+
+The source and exact log separately establish the finite counts. The search does not assert existence of any graph realizing a retained array and is not a Lean certificate of the full original problem.
+
+## Reproduction and conclusion
+
+Run `node < verify_order26.txt`. The candidate construction enumerates 37,764,795 count arrays after the elementary pair/triple floors and caps (the lower bound on their singleton sum is three, from 70 ≤ 6m + 3(21−m)). The subsequent filters leave 4,030,922, 121,538, 121,538 and 5,347 sorted-singleton records. Closing under label permutations and identifying identical arrays gives 5,852 labeled arrays in 96 orbits. Every array initially has individually feasible owner choices. Coupling the two rows with the binary incidence test and shared double-copy test leaves 90 arrays in two orbits, and a second synchronous pass leaves zero. Thus there is no graph of order 26 under these hypotheses; together with the prior order-25 exclusion and earlier bounds, any counterexample in this branch has at least 27 vertices. Other choices of clique or chromatic number are not covered.
