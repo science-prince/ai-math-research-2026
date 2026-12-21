@@ -1,0 +1,8 @@
+'AllFixedPrefix.localBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFixedPrefix.lateEarlier' depends on axioms: [propext, Quot.sound]
+'AllFixedPrefix.adjacentNotMix' depends on axioms: [propext, Quot.sound]
+'AllFixedPrefix.chooseStrictUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFixedPrefix.chooseWeakDown' depends on axioms: [propext, Quot.sound]
+'AllFixedPrefix.forcedTerm' depends on axioms: [propext, Quot.sound]
+'AllFixedPrefix.termUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFixedPrefix.strictWitness' depends on axioms: [propext, Classical.choice, Quot.sound]

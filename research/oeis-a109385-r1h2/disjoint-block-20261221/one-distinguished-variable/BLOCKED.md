@@ -1,0 +1,1 @@
+- Complete H2 for arbitrary binate functions is unresolved. Exact equality above n=121 in this subclass is unestablished here.

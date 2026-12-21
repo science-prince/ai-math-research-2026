@@ -1,0 +1,7 @@
+m mod 3: 0 profiles: 11875 equality: 3 [(-2, 1, (-1, 0), (-1, 0), 0, -1), (-1, 0, (0, -1), (0, -1), 1, -2), (-1, 1, (0, 0), (0, 0), 1, -1)]
+m mod 3: 1 profiles: 16957 equality: 1 [(-1, 1, (0, 0), (0, 0), 1, -1)]
+m mod 3: 2 profiles: 20692 equality: 3 [(-1, 1, (0, 0), (0, 0), 1, -1), (-1, 2, (0, 1), (0, 1), 1, 0), (0, 1, (1, 0), (1, 0), 2, -1)]
+tail factorial bases and ratio polynomials: 12 + 12
+'TwoCofactorTail.baseTable' does not depend on any axioms
+'TwoCofactorTail.stepTable' depends on axioms: [propext]
+'TwoCofactorTail.allPolynomialSteps' depends on axioms: [propext, Quot.sound]

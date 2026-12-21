@@ -1,0 +1,4 @@
+'CofactorExact.baseTable' does not depend on any axioms
+'CofactorExact.stepTable' depends on axioms: [propext]
+'CofactorExact.allPolynomialSteps' depends on axioms: [propext, Quot.sound]
+'CofactorExact.nearPower' depends on axioms: [propext, Quot.sound]
