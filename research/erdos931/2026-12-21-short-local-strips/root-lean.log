@@ -1,0 +1,7 @@
+'Erdos931DoublingStrip.twice_of_incidence' depends on axioms: [propext, Quot.sound]
+'Erdos931DoublingStrip.signed_offset_bounds' depends on axioms: [propext, Quot.sound]
+'Erdos931DoublingStrip.divides_residual' depends on axioms: [propext]
+'Erdos931DoublingStrip.width_three_middle_residuals' does not depend on any axioms
+'Erdos931DoublingStrip.finite_catalogue_strip_count' does not depend on any axioms
+'Erdos931DoublingStrip.three_or_four_of_twice' depends on axioms: [propext, Quot.sound]
+'Erdos931DoublingStrip.unmatched_two_in_three_halves_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
