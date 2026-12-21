@@ -1,0 +1,8 @@
+'TwoDistinguishedTails.largeMargins' does not depend on any axioms
+'TwoDistinguishedTails.smallMargins' does not depend on any axioms
+'TwoDistinguishedTails.smallTail' does not depend on any axioms
+'TwoDistinguishedTails.largeLateTail' does not depend on any axioms
+'TwoDistinguishedTails.largeTail' depends on axioms: [propext, Quot.sound]
+'TwoDistinguishedTails.largeRatio' depends on axioms: [propext, Quot.sound]
+'TwoDistinguishedTails.smallRatio' depends on axioms: [propext, Quot.sound]
+'TwoDistinguishedTails.centralCap' depends on axioms: [propext, Quot.sound]
