@@ -1,0 +1,8 @@
+'JohnsonDegree.insert_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonDegree.exchange_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonDegree.choose_cast_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonDegree.star_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonDegree.lift_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonDegree.star_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonDegree.extension_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonDegree.eigen_mod' depends on axioms: [propext, Classical.choice, Quot.sound]

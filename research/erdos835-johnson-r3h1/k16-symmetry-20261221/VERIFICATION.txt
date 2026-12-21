@@ -1,0 +1,9 @@
+Prime-order point types: (prime, point cycles, fixed points, possible color cycle counts)
+(2, 15, 2, (8,))
+(2, 16, 0, (0, 1, 2, 3, 4, 5, 6, 7))
+(3, 10, 2, (5,))
+(5, 6, 2, (3,))
+(7, 4, 4, (2,))
+(17, 1, 15, (1,))
+Local construction: 2057 blocks, 256 rainbow stars, 14280 two-completion checks
+'JohnsonK16.exact_filter_table' does not depend on any axioms

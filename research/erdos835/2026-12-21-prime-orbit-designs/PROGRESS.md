@@ -1,0 +1,3 @@
+- New general fixed-orbit descent: q^(2m)1^(2a), 1<=2a<q, r=a+1 fixed colors. In the stated exactness regimes r must be prime and m+1 a power of r. Examples exclude 7^8 1^4 at k=30 and 7^10 1^2 at k=36; these are point symmetry exclusions, not exclusions of arbitrary colorings.
+- At k=16 the q=5 fixed quotient gives 12 labelled 2-(6,3,2) half-designs and strict normalizer parity coupling; q=7 gives one Latin-square type and a three-way sign constraint. At q=3 every invariant binary quotient has at least 30 monochromatic four-stars; exact model witnesses attain 30 with the full modular incidence requirements.
+- Lean 6 auxiliary declarations replay and exact independent Python work passed. Full Johnson H1 remains unresolved; nothing was submitted upstream.

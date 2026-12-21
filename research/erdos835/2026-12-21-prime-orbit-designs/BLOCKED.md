@@ -1,0 +1,1 @@
+The exact registered H1 remains open. A coloring need not admit any of these point symmetries. At k=16 these are restrictions on the invariant part only; extension to the noninvariant vertices and full star conditions is not proved. No stock verification.

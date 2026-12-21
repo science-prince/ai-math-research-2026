@@ -1,0 +1,5 @@
+k=8 masks=28 independent_triples=3276 equality_cube_edges=1024 nonzero_near_masks=4
+k=10 masks=45 independent_triples=14190 equality_cube_edges=5120 nonzero_near_masks=4
+k=12 masks=66 independent_triples=45760 equality_cube_edges=24576 nonzero_near_masks=4
+k=16 masks=120 independent_triples=280840 equality_cube_edges=524288 nonzero_near_masks=4
+single-extension parity pairs=308; k=16 ordered near profiles: 240 with at most 8 dichromatic

@@ -1,0 +1,3 @@
+- The property of admitting a compatible 17-cycle is not assumed by the actual whole Johnson target.
+- 98 remaining third-layer omitted-pair slices and all higher layers uncolored in this witness.
+- No stock OMA adapter or full registered H1 result.

@@ -1,0 +1,2 @@
+- Full color-symmetry group conditional on a compatible 17-cycle is C17 or D34.
+- Exact Python generator/order replay and nine Lean arithmetic/matching lemmas. Transitive-group classification and graph reasoning are paper.

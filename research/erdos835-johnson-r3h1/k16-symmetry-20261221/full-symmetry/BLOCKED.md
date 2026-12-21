@@ -1,0 +1,2 @@
+- Assumes a proper 17-coloring with a compatible point 17-cycle; does not prove it exists or cannot exist. Other values of k and arbitrary colorings are not addressed.
+- No stock OMA proof. The bounded third-layer searches were inconclusive.

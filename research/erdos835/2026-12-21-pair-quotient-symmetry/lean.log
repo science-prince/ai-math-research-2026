@@ -1,0 +1,10 @@
+'PairQuotient.count_of_positive_entries' depends on axioms: [propext, Quot.sound]
+'PairQuotient.fixed_free_swap_profile' depends on axioms: [propext, Quot.sound]
+'PairQuotient.square_profile' depends on axioms: [propext, Quot.sound]
+'PairQuotient.no_fourth_power_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairQuotient.order_four_fixed_profile' depends on axioms: [propext, Quot.sound]
+'PairQuotient.involution_star_filter' does not depend on any axioms
+'PairQuotient.five_subset_count_obstruction' depends on axioms: [propext, Quot.sound]
+'PairQuotient.orbit_length_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairQuotient.plane_fixture' depends on axioms: [propext]
+'PairQuotient.no_three_plane_coset_cover' depends on axioms: [propext]

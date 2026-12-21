@@ -1,0 +1,76 @@
+function verify(k){
+ const T=[[0,9345,33048,6180,16920,0],[33060,0,10305,0,5250,8520],[6273,33300,0,16680,0,6180],[9240,0,5250,0,33300,24585],[6210,16680,0,10305,0,33810],[0,4740,9240,36870,18465,0]];
+ const assert=p=>{if(!p)throw Error('check failed')};
+ const parity=x=>{let t=0;while(x){x&=x-1;t^=1}return t};
+ const small=[];
+ for(let x=0;x<64;x++){
+   let p=[];
+   for(let i=0;i<6;i++){
+     let targets=[];
+     for(let j=0;j<6;j++)if(i!==j){
+       let z=0,n=0;for(let l=0;l<6;l++)if(l!==i&&l!==j)z|=((x>>l)&1)<<n++;
+       if((T[i][j]>>z)&1)targets.push(j);
+     }
+     assert(targets.length===1);p.push(targets[0]);
+   }
+   assert(new Set(p).size===6);small.push(p);
+ }
+ const audit=(P,u)=>{
+   let count=0;
+   for(let x=0;x<P.length;x++)for(let i=0;i<u;i++){
+     assert(P[x][i]!==i&&P[x][i]!==P[x^(P.length-1)][i]);
+     for(let b=0;b<u;b++){
+       assert((P[x][i]===P[x^(1<<b)][i])===(b===i||b===P[x][i]));count++;
+     }
+   }
+   return count;
+ };
+ const a6=audit(small,6),U=k-4,all=(1<<U)-1;
+ assert(U===6||U===12);
+ const big=U===6?small:Array.from({length:4096},(_,x)=>{
+   const a=x&63,b=x>>6;
+   return small[a^(63*parity(b))].concat(small[b^(63*parity(a))].map(j=>j+6));
+ });
+ const aU=audit(big,U);
+ const F=x=>{const p=parity(x&15);return 2*p+parity((x>>4)^(x&(p?10:12)))};
+ const G=(i,j,x)=>{
+   const e=(1<<i)|(1<<j);
+   if(e===3||e===12)return 1^parity(x);
+   if(e===5)return 2+(1^parity(x));
+   if(e===10)return 2+parity(x);
+   if(i<4||j<4)return -1;
+   const w=x&15,z=x>>4,a=i-4,b=j-4,g=2*(1-parity(w));
+   if(!(w&8))return big[z][a]===b?g:big[z^all][a]===b?g+1:-1;
+   return big[z^all][b]===a?g:big[z][b]===a?g+1:-1;
+ };
+ const full=[];
+ for(let x=0;x<(1<<k);x++){
+   let b=0;for(let l=0;l<k;l++)b|=1<<(2*l+((x>>l)&1));full.push(b);
+ }
+ const colored=new Map(),counts=[0,0,0,0];
+ const record=(b,c)=>{assert(!colored.has(b));colored.set(b,c);counts[c]++};
+ for(let x=0;x<(1<<k);x++)record(full[x],F(x));
+ for(let i=0;i<k;i++)for(let j=0;j<k;j++)if(i!==j){
+   const e=(1<<i)|(1<<j),Ei=1<<(2*i),Ej=1<<(2*j+1);
+   for(let x=0;x<(1<<k);x++)if(!(x&e)){
+     const c=G(i,j,x);if(c>=0)record((full[x]^Ei)|Ej,c);
+   }
+ }
+ const mask=k===16?-1:(1<<(2*k))-1;
+ let edges=0,stars=0;
+ for(const [b,c] of colored){
+   assert(colored.get(mask^b)===c);
+   for(let I=b;I;I&=I-1)for(let J=mask^b;J;J&=J-1){
+     const cc=colored.get(b^(I&-I)^(J&-J));assert(cc!==c);
+     if(cc!==undefined)edges++;
+   }
+ }
+ for(let x=0;x<(1<<k);x++)for(let i=0;i<k;i++)if(!(x&(1<<i))){
+   const B=full[x]^(1<<(2*i)),D=full[x]|(1<<(2*i+1));let L=0,R=0;
+   for(let I=mask^B;I;I&=I-1){const c=colored.get(B|(I&-I));if(c!==undefined){assert(!(L&(1<<c)));L|=1<<c}}
+   for(let I=D;I;I&=I-1){const c=colored.get(D^(I&-I));if(c!==undefined){assert(!(R&(1<<c)));R|=1<<c}}
+   assert(L===15&&R===15);stars+=2;
+ }
+ return {k,a6,aU,counts,total:colored.size,orientedKnownAdjacencies:edges,stars};
+}
+for(const k of [10,16])console.log(JSON.stringify(verify(k)));

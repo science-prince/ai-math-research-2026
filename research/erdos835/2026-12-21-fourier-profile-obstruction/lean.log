@@ -1,0 +1,5 @@
+'ProfileBudget.independentParities' does not depend on any axioms
+'ProfileBudget.sumThree' does not depend on any axioms
+'ProfileBudget.densityBound' depends on axioms: [propext, Quot.sound]
+'ProfileBudget.profileDoubleCount' depends on axioms: [propext, Quot.sound]
+'ProfileBudget.nearBound' depends on axioms: [propext, Quot.sound]

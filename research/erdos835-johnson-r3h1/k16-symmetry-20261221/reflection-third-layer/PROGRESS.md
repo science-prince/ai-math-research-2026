@@ -1,0 +1,2 @@
+- Conditional normalizer bound after a 17-cycle, with abstract Lean matching rigidity.
+- Exact reflection-compatible partial coloring of 6,817 blocks. Seven third-layer certificates and direct independent Python incidence checks; no official verification.
