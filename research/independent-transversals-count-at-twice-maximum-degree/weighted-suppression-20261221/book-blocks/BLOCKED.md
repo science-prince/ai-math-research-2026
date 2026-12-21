@@ -1,0 +1,2 @@
+- Non-book dense blocks and more densely marked small books not covered. Exact official arbitrary graph target remains open; no OMA verifier, publication, or claimed full official solution.
+- Earlier rooted cycle induction and weighted path replacement are reused as explicitly named paper results. Current local Lean proof verifies book arithmetic but not those earlier graph proofs or the mixed graph assembly.

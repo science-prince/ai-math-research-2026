@@ -1,0 +1,7 @@
+'BookChordMass.capSqList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookChordMass.chordPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookChordMass.smallChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookChordMass.largeChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookChordMass.sharpBranches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookChordMass.equalityGapSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookChordMass.equalityGapLarge' depends on axioms: [propext, Classical.choice, Quot.sound]

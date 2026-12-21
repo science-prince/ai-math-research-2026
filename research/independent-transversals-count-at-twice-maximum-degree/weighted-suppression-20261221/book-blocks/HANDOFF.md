@@ -1,0 +1,5 @@
+# Book-block tranche: handoff
+- Live exact target: https://lefttosolve.com/p/independent-transversals-count-at-twice-maximum-degree. Its main statement fixes maximum degree exactly d. The partial results here use the stronger "at most d" hypothesis on the stated subclasses.
+- Public predecessors: Buys–Kang–Ozeki [Conj. 3.1](https://arxiv.org/abs/2407.04367), Cames van Batenburg–Haxell–Kang–Wdowinski [Conj. 4](https://arxiv.org/abs/2611.21966) with n≤3 case and a weaker general bound. The LTS page displayed 0 active and no verified solution. No exact full PR identified in public-title search. No broad novelty/priority assertion.
+- Internal prior proof snapshots (unchanged): personal research PR #275, weighted path suppression folder transversals-averaging and all-cactus folder transversals-all-cactus. The degree-two reductions and rooted cycle block proof in those snapshots are used explicitly, not replaced by a claim of new re-verification.
+- Replay with `LEAN_BIN=/path/to/lean ./replay.sh` from this directory; requires Python 3 and Lean 4.33.1 Std. `sha256sum -c SHA256SUMS`.

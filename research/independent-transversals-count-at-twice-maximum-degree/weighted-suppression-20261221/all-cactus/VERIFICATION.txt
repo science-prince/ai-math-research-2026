@@ -1,0 +1,31 @@
+All-cactus local verification; the weighted graph and block proof is in PROGRESS.md.
+From priority-20261221/transversals-all-cactus:
+$ node check_cactus.js
+{
+  "templates": 1133,
+  "weighted": 729,
+  "integral": 404,
+  "rootedOrientedBranches": 14632,
+  "fixedRootChoices": 73178,
+  "tightFixedRootChoices": 3,
+  "bruteGraphs": 270,
+  "bruteBranches": 1080,
+  "types": {
+    "bridge": 2248,
+    "cycle_bare": 1966,
+    "triangle_one_mark": 1282,
+    "long_cycle_one_adjacent": 2608,
+    "cycle_one_interior": 3723,
+    "cycle_multiple_marks": 2805
+  },
+  "marksWithMultipleChildBlocks": 3854
+}
+$ ../../../toolchain/lean-4.33.1-linux/bin/lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ ../../../toolchain/lean-4.33.1-linux/bin/lean CactusArithmetic.lean
+'CactusArithmetic.penultimate_compensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CactusArithmetic.triangle_marked_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CactusArithmetic.triangle_marked_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CactusArithmetic.bare_branch_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean here checks four rational scalar inequalities. See the frozen path checkpoint for its separate graph-kernel row verification.
+Local source scan: no sorry, native_decide, admitted proof, or custom axiom.

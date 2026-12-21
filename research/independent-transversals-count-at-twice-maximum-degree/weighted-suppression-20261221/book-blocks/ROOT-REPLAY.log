@@ -1,0 +1,23 @@
+BOOKS.md: OK
+HANDOFF.md: OK
+PROGRESS.md: OK
+BLOCKED.md: OK
+BookArithmetic.lean: OK
+verify_books.py: OK
+replay.sh: OK
+VERIFICATION.txt: OK
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'BookArithmetic.bonferroni' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookArithmetic.capped_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookArithmetic.capped_sum_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookArithmetic.pole_max_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookArithmetic.pole_max_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookArithmetic.page_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookArithmetic.chord_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookArithmetic.scale_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookArithmetic.marked_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BookArithmetic.sparse_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+972 seeded exact book templates, 8 additional tight book templates
+7776 pole choices, 22464 page choices, 21600 all-marked and 8640 sparse-mark envelope checks (seeded)
+144 brute mixed-block examples; 4224 capped square test tuples
+No numerical tolerances. All tests are supplemental, not an exhaustive graph theorem.
