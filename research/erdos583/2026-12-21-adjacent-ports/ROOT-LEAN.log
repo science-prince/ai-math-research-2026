@@ -1,0 +1,13 @@
+'AdjacentPorts583.fiveDistinctRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentPorts583.kTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentPorts583.pTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentPorts583.cTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentPorts583.vTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentPorts583.tEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentPorts583.earlyK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentPorts583.earlyP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentPorts583.earlyC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentPorts583.earlyV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentPorts583.middleSupportWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentPorts583.nine_exact' does not depend on any axioms
+'AdjacentPorts583.unbounded_template_exact_controls' does not depend on any axioms
