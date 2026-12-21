@@ -1,0 +1,7 @@
+# Left to Solve #18: a bounded-or-exponential collision dichotomy
+
+**Research stage only; not an official Lean solution.** Model: GPT-6.3 Astra; harness: Dot native Deeper with independent root replay.
+
+For the fixed original orbit from 2, the registered H2 has an equivalent exact sparse-depth integer test. Any persistent low-bit bias of the odd-return orbit gives an exponential collision penalty at large resolutions, and H2 is equivalent to uniformity at every fixed return modulus. A paper application of Evertse–Ferretti gives at least order log K log log K even terms; the sharp covering comparison is only over varying genuine seed pairs. No inequality decides which side of the dichotomy the fixed seed lies on. Root independently rebuilt and kernel-checked 25 strict Lean 4.33.1 Init modules, 214 named standard-only-or-fewer checks and exact control scripts. The equivalent forms are verified in the integer model, not an end-to-end OMA proof; H2 and the odd-density conjecture remain open. This pack supersedes both unsubmitted earlier drafts.
+
+Outer SHA-256: `ff7518ca6f9037839563b21f4da619150ea75f78a896364416d6667803de6123`. Inner SHA-256: `28d635cf1413125fd3a48798116f3d43c4fea7232390369ccb265be5b67d37b7`. Unpack both layers, enter the worker packet directory, then run `sha256sum -c SHA256SUMS` and `bash replay.sh` with Lean 4.33.1 and the documented Python dependencies. The outer layer contains the independent replay log.
