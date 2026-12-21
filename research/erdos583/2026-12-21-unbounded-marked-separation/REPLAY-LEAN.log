@@ -1,0 +1,10 @@
+'AntipodalCyclePorts.prefix_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntipodalCyclePorts.odd_left_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntipodalCyclePorts.odd_right_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntipodalCyclePorts.high_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntipodalCyclePorts.low_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntipodalCyclePorts.low_collision_old_pin' does not depend on any axioms
+'AntipodalCyclePorts.parity_bridge_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntipodalCyclePorts.left_half_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntipodalCyclePorts.second_left_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntipodalCyclePorts.triple_length_and_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
