@@ -1,0 +1,7 @@
+strict r=5, M=41, n=224 gate: M theta=164/179, 18536992160000 > 11239665258721
+clique=2802350040; star at n=223: 2774119998; star at n=224: 2829198008
+cover <= 42 gate at r=5, M=41 within H2: n=209..248
+rank-five crossover points satisfying the conditional gate: 260/260
+exhaustive M=5 empty-column boards modulo column placement: low=2325, tight=10626
+seeded and adversarial M=5..14 boards: low=716, tight=1374
+normalized shadow/low-hole charge exact fraction checks: 310 families

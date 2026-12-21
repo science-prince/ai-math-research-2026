@@ -1,0 +1,11 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'WiderCoverTwo.square_hall_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderCoverTwo.square_hall_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderCoverTwo.square_hall_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderCoverTwo.interior_hall_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderCoverTwo.tight_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderCoverTwo.large_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderCoverTwo.low_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderCoverTwo.shadow_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderCoverTwo.rank_five_h2_parameters' does not depend on any axioms
+'WiderCoverTwo.rank_five_power_gate' does not depend on any axioms

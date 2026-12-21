@@ -1,0 +1,8 @@
+literal compatible T 0 10625 joint coefficients [Fraction(1, 1), Fraction(28, 5), Fraction(116, 25), Fraction(69, 125)]
+literal compatible T 1 10626 joint coefficients [Fraction(1, 1), Fraction(18, 5), Fraction(46, 25), Fraction(14, 125)]
+rank 5, s=40, n 206 gate (0, 0, (1, False))
+rank 5, s=40, n 207 gate (0, 0, (1, False))
+rank 5, s=40, n 208 gate (0, 0, (1, True))
+rank 5, s=40, n 209 gate (1, 1, (1, True))
+rank 5, s=40, n 210 gate None
+30492 2135 28357 0 [(5, 203), (6, 327), (7, 272), (8, 235), (9, 205), (10, 185), (11, 175), (12, 159), (13, 144), (14, 111), (15, 72), (16, 47)]
