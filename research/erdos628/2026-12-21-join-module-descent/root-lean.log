@@ -1,0 +1,7 @@
+'Erdos628Join.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos628Join.promote' depends on axioms: [propext, Quot.sound]
+'Erdos628Join.swap_room' depends on axioms: [propext, Quot.sound]
+'Erdos628Join.swap_remainder' depends on axioms: [propext, Quot.sound]
+'Erdos628Join.smaller_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos628Join.boundary_no_join' depends on axioms: [propext, Quot.sound]
+'Erdos628Join.two_hard_components' depends on axioms: [propext, Quot.sound]
