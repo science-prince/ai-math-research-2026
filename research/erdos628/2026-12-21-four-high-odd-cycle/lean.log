@@ -1,0 +1,3 @@
+'FourHigh.oldColorTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourHigh.odd_gap' depends on axioms: [propext, Quot.sound]
+'FourHigh.four_high_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
