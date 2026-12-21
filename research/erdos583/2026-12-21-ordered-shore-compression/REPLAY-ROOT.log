@@ -1,0 +1,15 @@
+2 {'connected': 1, 'cuts': 1, 'exact_unrestricted': 1, 'profiles': 1}
+3 {'connected': 4, 'cuts': 6, 'exact_unrestricted': 3, 'lifted_nonminimum': 3, 'profiles': 3}
+4 {'adaptive_only': 4, 'connected': 38, 'cuts': 64, 'exact_unrestricted': 21, 'lifted_nonminimum': 20, 'matching': 13, 'profiles': 34, 'strict': 12}
+5 {'adaptive_only': 73, 'combined': 24, 'connected': 728, 'cuts': 1208, 'exact_unrestricted': 278, 'hidden': 36, 'lifted_nonminimum': 465, 'matching': 223, 'profiles': 501, 'strict': 234}
+6 {'adaptive_only': 2440, 'combined': 48, 'connected': 26704, 'cuts': 40820, 'exact_unrestricted': 6174, 'hidden': 282, 'lifted_nonminimum': 11822, 'matching': 8503, 'profiles': 14677, 'strict': 8891}
+TOTAL {'adaptive_only': 2517, 'combined': 72, 'connected': 27475, 'cuts': 42099, 'exact_unrestricted': 6477, 'hidden': 318, 'lifted_nonminimum': 12310, 'matching': 8739, 'profiles': 15216, 'strict': 9137}
+all-even shore {'k': 4, 'crossings': 2, 'vertices': 10, 'edges': 18, 'simple_paths': 5}
+all-even shore {'k': 4, 'crossings': 4, 'vertices': 10, 'edges': 19, 'simple_paths': 5}
+all-even shore {'k': 6, 'crossings': 2, 'vertices': 14, 'edges': 38, 'simple_paths': 7}
+all-even shore {'k': 6, 'crossings': 6, 'vertices': 14, 'edges': 40, 'simple_paths': 7}
+all-even shore {'k': 8, 'crossings': 4, 'vertices': 18, 'edges': 67, 'simple_paths': 9}
+mixed hidden+restored [(5, 3, 1, 4, 2), (4, 3, 2, 0, 1), (7, 6, 5, 4)] ordinary optimum 2
+paired-port reverse obstruction 8 [(5, 4, 3, 2, 1, 0, 6), (5, 0, 7)]
+paired-port reverse obstruction 10 [(7, 6, 5, 4, 3, 2, 1, 0, 8), (7, 0, 9)]
+paired-port reverse obstruction 12 [(9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 10), (9, 0, 11)]
