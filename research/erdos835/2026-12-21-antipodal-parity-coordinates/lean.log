@@ -1,0 +1,5 @@
+'JohnsonAntipodalParity.quarterWeightPolarization' depends on axioms: [propext, Quot.sound]
+'JohnsonAntipodalParity.antipodalPairHalf' depends on axioms: [propext, Quot.sound]
+'JohnsonAntipodalParity.simplexKernelOnlyConstant' depends on axioms: [propext]
+'JohnsonAntipodalParity.differentColorParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonAntipodalParity.middleExteriorSplits' depends on axioms: [propext, Quot.sound]

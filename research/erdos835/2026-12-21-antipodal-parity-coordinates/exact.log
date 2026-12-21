@@ -1,0 +1,9 @@
+binary ranks 2 2 0 2
+binary ranks 4 20 6 8
+binary ranks 6 252 110 32
+literal matching Gram 2 4
+literal matching Gram 4 64
+literal matching Gram 6 1024
+literal matching Gram 8 16384
+k16 all complementary and two classes noncomplementary unions 32768 65536
+k16 exact H,Hfix,J,quotient,blocks/class 155117520 77575144 77542376 32768 35357670
