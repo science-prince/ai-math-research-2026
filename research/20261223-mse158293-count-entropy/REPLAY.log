@@ -1,0 +1,13 @@
+Haar type and terminal refinement: 131070 residues, 6762 parity words, 152 type cells, 8190 edge cylinders
+Explicit distinct gap words and terminal flags: 32766
+Exact rational EOO cycle and 2016 doubly stochastic second-order cut tables
+500 independent exact triangular/window comparisons; 17825 exact residue/block identities
+Growing-block example: 8000 deterministic boundary and exact type-family checks
+Seed 2 finite odd count: 43705/65536; fixed-depth count statistics:
+ L=4: support=3, centered square x10^9 floor=24296548, count energy x10^6 floor=1030279
+ L=8: support=5, centered square x10^9 floor=10849979, count energy x10^6 floor=1018622
+ L=16: support=8, centered square x10^9 floor=5069024, count energy x10^6 floor=1010399
+ L=32: support=13, centered square x10^9 floor=2458926, count energy x10^6 floor=1006459
+ L=64: support=17, centered square x10^9 floor=1188828, count energy x10^6 floor=1004229
+ L=128: support=22, centered square x10^9 floor=584983, count energy x10^6 floor=1004898
+All independent checks passed.
