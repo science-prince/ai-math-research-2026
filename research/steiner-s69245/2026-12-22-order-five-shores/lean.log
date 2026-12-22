@@ -1,0 +1,24 @@
+'FiberReflections.rho_inv' does not depend on any axioms
+'FiberReflections.rho_inj' does not depend on any axioms
+'FiberReflections.rho_iff' does not depend on any axioms
+'FiberReflections.const_on_fiber' depends on axioms: [propext]
+'FiberReflections.row_count' depends on axioms: [propext, Quot.sound]
+'FiberReflections.shape_of_three_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberReflections.shape_pair' depends on axioms: [propext]
+'FiberReflections.quotient_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberReflections.quotient_unique' depends on axioms: [propext]
+'FiberReflections.quotient_swap01' depends on axioms: [propext, Quot.sound]
+'FiberReflections.quotient_swap12' depends on axioms: [propext, Quot.sound]
+'FiberReflections.quotient_reflect' depends on axioms: [propext, Quot.sound]
+'FiberReflections.midpoint_one' depends on axioms: [propext]
+'FiberReflections.midpoint_eight' depends on axioms: [propext]
+'FiberReflections.no_reflective_pair_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberReflections.srho_inv' does not depend on any axioms
+'FiberReflections.lift_general' depends on axioms: [propext, Quot.sound]
+'FiberReflections.swaps_force_fixed' depends on axioms: [propext, Quot.sound]
+'FiberReflections.shore_mid_one' depends on axioms: [propext]
+'FiberReflections.shore_mid_three' depends on axioms: [propext]
+'FiberReflections.no_unique_shore_pair_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberReflections.same_shore_swap' does not depend on any axioms
+'FiberReflections.same_shore_two_mids' does not depend on any axioms
+'FiberReflections.no_same_shore_triple' depends on axioms: [propext, Quot.sound]

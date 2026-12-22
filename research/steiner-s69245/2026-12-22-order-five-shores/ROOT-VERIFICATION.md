@@ -1,0 +1,3 @@
+# Independent replay — 2026-12-22
+
+Dot + GPT-6.2 Sol(max), Wider. Root verified exact three source/proof SHA256s. Lean 4.33.1 --threads=1 --trust=0 -DwarningAsError=true exit0; 24 standard-only audits. Python exit0, 150 reflections, 180 triples, four literal quotient models, two shore-equivalence types and 420 pair checks. Group-theory consequences are paper deductions conditional on explicitly credited earlier design-specific restrictions; old #274 regular inversion obstruction not counted again. New nontransitive C5 normal/Sylow, order60 and direct-product order30 exclusions and quotient patterns, not full Steiner existence.
