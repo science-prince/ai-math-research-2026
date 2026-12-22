@@ -1,0 +1,14 @@
+d=0: e=2, w=1, carries=1, last-check p=0, block=0; units e=2, u=1, block=0
+d=1: e=3, w=31, carries=137, last-check p=-278, block=1248285322359396433470507544582; units e=2, u=1, block=1
+d=2: e=2, w=10, carries=18, last-check p=-13, block=2839506173; units e=2, u=3, block=284
+d=3: e=3, w=3, carries=3, last-check p=270, block=370; units e=3, u=2, block=37
+d=4: e=2, w=10, carries=18, last-check p=-25, block=4691358025; units e=3, u=1, block=4
+d=5: e=2, w=10, carries=18, last-check p=-16, block=5802469136; units e=2, u=1, block=5
+d=6: e=3, w=3, carries=3, last-check p=459, block=629; units e=2, u=1, block=6
+d=7: e=2, w=10, carries=18, last-check p=-58, block=7283950618; units e=2, u=3, block=729
+d=8: e=2, w=10, carries=18, last-check p=-19, block=8765432099; units e=2, u=6, block=876544
+d=9: e=3, w=1, carries=1, last-check p=729, block=9; units e=3, u=1, block=9
+Signed carry classes: 235
+Power fixtures (direct exact division, with occupied zero cases): 30333
+Literal 1..10,000 sanity; known terms and occupied-prefix/target checks: 27 880
+Deterministic replay SHA-256: a5383bb63419e8c93831178df4a02f4a9d9540ee539fbc400419829670d8dbb9

@@ -1,0 +1,1 @@
+The exact parent and both open registered digit-alphabet steps still require a full proof. Long-run and sparse-minority pruning cannot eliminate all lengths or all words. No official submission is warranted by this stage. No duplicate, modified target, or unstated Lean verifier result is claimed.

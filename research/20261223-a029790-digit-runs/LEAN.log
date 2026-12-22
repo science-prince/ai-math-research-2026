@@ -1,0 +1,20 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Command: lean --threads=1 --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false Core.lean
+'DecimalPowerRuns.carryTable' depends on axioms: [propext, Quot.sound]
+'DecimalPowerRuns.certifiedCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.strictCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.unitCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.carryBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.repeatSuffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.digit_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.forcedPowerDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.realRunBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.unitTable' depends on axioms: [propext, Quot.sound]
+'DecimalPowerRuns.initialRunBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.anyRunBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.prefixState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.minorityLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.capGeometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.minorityBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalPowerRuns.actualLengthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0
