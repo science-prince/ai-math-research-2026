@@ -1,0 +1,8 @@
+n 1 functions 4 binate 0 orientable 4 binate-orientable 0 orientable-maximizers 3 dimension bound 1 defect-charge events 0
+n 2 functions 16 binate 2 orientable 16 binate-orientable 2 orientable-maximizers 6 dimension bound 2 defect-charge events 4
+n 3 functions 256 binate 50 orientable 244 binate-orientable 50 orientable-maximizers 4 dimension bound 6 defect-charge events 348
+n 4 functions 65536 binate 34226 orientable 36164 binate-orientable 18678 orientable-maximizers 16 dimension bound 13 defect-charge events 443472
+985: disallowed by triangle 0-2-3-0, no oppositely signed parallel edges
+6648: diamond-closed binate and nonconvex connected truth component (8, 12, 4, 5, 7, 3, 11)
+hybrid 2154 fixtures, 1669 orientation-compatible, 549 average ties; frustrated four-bit 985 rescued with one distinguished coordinate
+Python exit=0

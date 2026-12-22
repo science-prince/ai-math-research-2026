@@ -1,0 +1,17 @@
+'Diamond109385.walk_swap' depends on axioms: [propext, Quot.sound]
+'Diamond109385.walk_perm' depends on axioms: [propext, Quot.sound]
+'Diamond109385.walk_fills' depends on axioms: [propext, Quot.sound]
+'Diamond109385.cube_from_walk' depends on axioms: [propext, Quot.sound]
+'Diamond109385.walk_from_cube' depends on axioms: [propext]
+'Diamond109385.prime_right_gap' depends on axioms: [propext, Quot.sound]
+'Diamond109385.prime_left_gap' depends on axioms: [propext, Quot.sound]
+'Diamond109385.parity_of_path'' does not depend on any axioms
+'Diamond109385.consistent_iff_no_odd_closed_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diamond109385.local_oriented_iff_signed' depends on axioms: [propext, Quot.sound]
+'Diamond109385.binate3_orientable' depends on axioms: [propext]
+'Diamond109385.binate4_obstruction' depends on axioms: [propext]
+'Diamond109385.binate4_diamond_nonconvex_witness' depends on axioms: [propext]
+'Diamond109385.cofactor_diamond' does not depend on any axioms
+'Diamond109385.joint_prime_projects' depends on axioms: [propext, Quot.sound]
+'Diamond109385.signed_bulk_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit=0
