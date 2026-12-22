@@ -1,0 +1,9 @@
+# Sources and priority
+
+- [Original MathOverflow thread and Deedlit's normalization](https://mathoverflow.net/a/103653) and [OEIS A199812](https://oeis.org/A199812). The original subject is ordinal exponentiation, not transcendental-real exponentiation. The ordinal encoding and normalized lexicographic order are prior work.
+- [Left to Solve A199812](https://lefttosolve.com/p/oeis-a199812), checked 2026-12-22 UTC: the registered theorem is the asymptotic for the **number of distinct labels**. The page says “Proof accepted · statement being verified” for [@dzako's official PR #298576](https://github.com/lefttosolve2/open-math-agents/pull/298576). Statement review is a separate step.
+- [A255170](https://lefttosolve.com/p/oeis-a255170), [official PR #91390](https://github.com/lefttosolve2/open-math-agents/pull/91390), and personal [#175](https://github.com/science-prince/ai-math-research-2026/pull/175) / [#212](https://github.com/science-prince/ai-math-research-2026/pull/212) concern range size and its known asymptotic transfer.
+- [Personal PR #351](https://github.com/science-prince/ai-math-research-2026/pull/351), fetched at head `8b3f6d24836323de56be27f28251b5eae912a8fb`, open on 2026-12-22 UTC. Credits the fixed-fibre rational series, cap injections, and stretched-exponential maximum with a factor-n prefactor gap. The sharp coefficient, positive decoration factorization, high-branch loss, and bounded-germ local limit here are the follow-up, not a repeat of that stage.
+- The Chebyshev sine identity, elementary geometric sums, the standard continuity theorem for Laplace transforms of nonnegative random variables, and Stirling's approximation are classical.
+
+Scope checking does not claim an exhaustive priority search for this follow-up. No new official submission is indicated for this distinct target.
