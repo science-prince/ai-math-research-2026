@@ -1,0 +1,5 @@
+difference-constraint instances=5000 feasible= 4096 window optima= 83205 pin families= 16384
+brute grids=480 feasible= 290 feasible paths= 1515
+minimum cap grids=1300, positive threshold= 1240
+monotone transports= 350 exact rational checks= 350970
+uniform [2,3], beta=2, K=1/2, interval [1,3], naive 1, exact (0, Fraction(1, 2)) ; minimum feasible K=1/4
