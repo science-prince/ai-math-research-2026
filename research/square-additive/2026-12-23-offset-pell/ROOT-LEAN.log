@@ -1,0 +1,21 @@
+'SquareAdditiveOffset.factor_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareAdditiveOffset.cross_mean' depends on axioms: [propext, Quot.sound]
+'SquareAdditiveOffset.congruent_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareAdditiveOffset.triangle_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareAdditiveOffset.pell_norm_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareAdditiveOffset.euclid_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareAdditiveOffset.euclid_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareAdditiveOffset.costs_3' does not depend on any axioms
+'SquareAdditiveOffset.costs_5' does not depend on any axioms
+'SquareAdditiveOffset.costs_7' does not depend on any axioms
+'SquareAdditiveOffset.costs_11' does not depend on any axioms
+'SquareAdditiveOffset.costs_13' does not depend on any axioms
+'SquareAdditiveOffset.costs_17' does not depend on any axioms
+'SquareAdditiveOffset.costs_19' does not depend on any axioms
+'SquareAdditiveOffset.costs_23' does not depend on any axioms
+'SquareAdditiveOffset.costs_43' does not depend on any axioms
+'SquareAdditiveOffset.costs_59' does not depend on any axioms
+'SquareAdditiveOffset.square_mul_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareAdditiveOffset.zero_cross_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareAdditiveOffset.offset_odd_orientation' does not depend on any axioms
+'SquareAdditiveOffset.universal_divisor_value' does not depend on any axioms
