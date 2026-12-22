@@ -1,0 +1,3 @@
+exact baselines 36 with no direct class kill 18 direct-vs-bordered matrices 360 crossover and derivative tests 360 extrapolation tests 180 closed form cycle tests 240 signed extremal allocations 48
+maximum exact ||Y−Y*||₁/σ among sampled matrices: 33.568392103
+representative initial class column and mass (theta=epsilon/(epsilon+delta)): [('0', ['0', '0', '0', '0', '0', '0'], '0'), ('1/16', ['114/402797', '171/6847549', '0', '0', '0', '0'], '2109/6847549'), ('1/2', ['306/8845', '27/8845', '0', '0', '0', '0'], '333/8845'), ('16/17', ['46512/91055', '4104/91055', '0', '0', '0', '0'], '50616/91055'), ('1', ['34/37', '3/37', '0', '0', '0', '0'], '1')]
