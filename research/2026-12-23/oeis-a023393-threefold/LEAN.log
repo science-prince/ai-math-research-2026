@@ -1,0 +1,23 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'A023393Threefold.bisect_ok' does not depend on any axioms
+'A023393Threefold.angle_ok' does not depend on any axioms
+'A023393Threefold.angle_cap' depends on axioms: [propext, Quot.sound]
+'A023393Threefold.hiCut_sorted' depends on axioms: [propext, Quot.sound]
+'A023393Threefold.in_lo_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Threefold.in_hi_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Threefold.valid_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Threefold.orbit_rotate0' depends on axioms: [propext, Quot.sound]
+'A023393Threefold.orbit_rotate1' depends on axioms: [propext, Quot.sound]
+'A023393Threefold.orbit_rotate2' depends on axioms: [propext, Quot.sound]
+'A023393Threefold.count_add_center' depends on axioms: [propext, Quot.sound]
+'A023393Threefold.count_no_center' depends on axioms: [propext, Quot.sound]
+'A023393Threefold.centeredValidated' does not depend on any axioms
+'A023393Threefold.noncenterValidated' does not depend on any axioms
+'A023393Threefold.centeredProfileImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Threefold.noncenterProfileImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Threefold.witness27_size' does not depend on any axioms
+'A023393Threefold.witness25_size' does not depend on any axioms
+'A023393Threefold.witness27_checks' does not depend on any axioms
+'A023393Threefold.witness25_checks' does not depend on any axioms
+'A023393Threefold.strict27_margin' does not depend on any axioms
+'A023393Threefold.strict25_margin' does not depend on any axioms
