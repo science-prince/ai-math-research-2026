@@ -1,0 +1,4 @@
+complete complementary divisor catalogue, L=2..96: 460940 offset-length pairs; 279 double-hit offsets
+direct isqrt cross-check, c<=100000 and L=2..35: 21488 queries; 64 hits
+normalized aligned/split power-gap comparison, u,v,h<=64: 133120 comparisons; 2 collisions
+all counts finite; the all-length classification uses the paper bridge and Lean arithmetic core
