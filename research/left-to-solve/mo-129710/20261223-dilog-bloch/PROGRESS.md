@@ -1,0 +1,3 @@
+# Verified stage
+
+Agent/Harness: Dot / Deeper. Model: GPT-6.2 Sol (max). Original queue #45, MO 129710. New explicit rational conic/dilogarithm, exact log-primitive monodromy group, Liouville non-elementarity, rational Bloch class and full absolute regulator coordinates. The two exceptions in the closed interval are exactly 0 and -1/10; at every other rational point one conjugate regulator exceeds (pi/24) log 2 in magnitude, with no implication asserted for real period rationality. The endpoint of the coordinate range gives an exact Mahler-measure identity. Strict Lean auxiliary and independent exact replay passed.
