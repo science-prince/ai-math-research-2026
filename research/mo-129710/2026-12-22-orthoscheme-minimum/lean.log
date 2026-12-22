@@ -1,0 +1,16 @@
+Lean 4.33.1 local pinned Mathlib, --threads=1 --trust=0 --stdin; exit 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'AcuteOrthoscheme.gram_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AcuteOrthoscheme.determinant_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AcuteOrthoscheme.determinant_le_neg_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AcuteOrthoscheme.all_conjugates_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AcuteOrthoscheme.acute_window_negative_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AcuteOrthoscheme.gram_det_pi_div_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AcuteOrthoscheme.acute_window_sharp_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AcuteOrthoscheme.sharpness_at_two_sevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AcuteOrthoscheme.conditional_nonrational_window' depends on axioms: [propext, Classical.choice, Quot.sound]
