@@ -1,0 +1,3 @@
+# Progress entry
+
+Original #71 A271082 distinct follow-up, GPT-6.2 Sol (max), Dot/Wider. Conditional on actually terminating trails (or explicitly constructing a terminating family). Complete joint Newton-portrait classification at 2 and 3, with all legal 2-valuations and residual sides and arbitrary unit digits of the unique 3-adic escaping root when the leading valuation is fixed positive. Pinned core Lean auxiliary audits 24, independent exact checks passed; local-field theorem is paper-only. Prior #161468, #229274, #275481 and personal #340 checked and credited. No remote writes or official acceptance, and no claim to have resolved original #71.
