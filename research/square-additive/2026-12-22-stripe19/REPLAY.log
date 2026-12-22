@@ -1,0 +1,30 @@
+Local, native Dot terminal, 2026-12-22 UTC. Exit code 0.
+Reproduction: lean --version; lean --trust=0 --stdin < Stripe19.lean; python3 verify.py
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Stripe19.step_div3_div4' depends on axioms: [propext, Quot.sound]
+'Stripe19.square_ap_step24' depends on axioms: [propext, Quot.sound]
+'Stripe19.scaled4_step96' depends on axioms: [propext, Quot.sound]
+'Stripe19.scaled9_step216' depends on axioms: [propext, Quot.sound]
+'Stripe19.common_step864' depends on axioms: [propext, Quot.sound]
+'Stripe19.roots_step864' depends on axioms: [propext, Quot.sound]
+'Stripe19.crt_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe19.four_cell_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe19.six_cell_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe19.common_gap_ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe19.touching_gaps_ap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe19.split44_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe19.split43_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe19.split33_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe19.magic_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe19.scaled_ap_of_shared_gap' depends on axioms: [propext, Quot.sound]
+'Stripe19.scaled_ap_of_four_shared_gaps' depends on axioms: [propext, Quot.sound]
+'Stripe19.split33_collisions_force_864' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe19.no_square_leg_square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe19.common_step864_arithmetic_sharp' does not depend on any axioms
+2x2 rank limit 3: equality spaces {3: 1}, 4 states
+2x3 rank limit 5: equality spaces {5: 3}, 17 states
+2x4 rank limit 6: equality spaces {6: 2}, 29 states
+3x3 rank limit 6: equality spaces {6: 1}, 31 states
+3x4 rank limit 8: equality spaces {8: 4}, 222 states
+4x4 rank limit 10: equality spaces {9: 1, 10: 1}, 1965 states
+3x5 rank limit 9: equality spaces {}, 338 states
