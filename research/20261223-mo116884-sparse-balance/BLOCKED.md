@@ -1,0 +1,1 @@
+Exact official finite inequality is already proved on main; not a new solution. The sparse limit theorems are not formalized. Direct live problem/brief endpoint unavailable in this check, clearly separated from the observed source on main.
