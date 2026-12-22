@@ -1,0 +1,4 @@
+'Edge.threshold_ge' does not depend on any axioms
+'Edge.shortTwoGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.pinResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.perfect_cuboid_prime_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
