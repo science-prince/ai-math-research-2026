@@ -1,0 +1,5 @@
+Python stdlib fixed-fixture replay; exit 0
+rank patterns: 25 one-cut, 2 genuinely alternating
+sharp 1-and-2 example: 14 outside signs, middle upper bound at 3/2 = -166219/500000
+shared/repeated-component example: root 1 and 10 independently checked signs
+double normalized zero at 0: exact log moments 0, 0, -36 in units log(2)^j
