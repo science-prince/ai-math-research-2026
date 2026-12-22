@@ -1,0 +1,6 @@
+python ReplayThreeColors.py
+Exit code: 0
+template profiles=72, genuinely_three_color=18; marks: {'direct': 1116, 'indirect': 36}
+fixtures=20034, stricter-than-previous-uniform-defects=16695, cross_rows=612360, monochromatic_cycle_edges=253764
+routes: {'inner': 12030, 'triangle': 552, 'missing_hue': 540, 'direct': 6696, 'indirect_small': 36, 'indirect': 180}
+local half-defect obstruction verified for each k=2..100
