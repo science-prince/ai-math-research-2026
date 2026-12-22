@@ -1,0 +1,3 @@
+# Independent replay — 2026-12-22
+
+Dot + GPT-6.2 Sol(max), Deeper. Root matched all three exact source/proof SHA256s. Lean 4.33.1 --threads=1 --trust=0 -DwarningAsError=true exit0, 15 audits (11 propext only, four no axioms); Python exit0: 20736 fan tuples,396 covering,360 connected,45360 labeled disconnected skeletons,64 normalized lifts and 32 connected-witness lifts;10944+5472=16416 point pairs checked. Unsigned automorphism order8, eight free orbits of normalized masks; marked centralizer order2. General structural split and connection to Johnson problem are paper arguments, not full official H1. Involution-marked only, not unmarked classification, no full original solution.

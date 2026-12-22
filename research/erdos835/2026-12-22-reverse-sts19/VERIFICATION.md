@@ -1,0 +1,7 @@
+# Exact verification scope
+
+- Checkpoint: December 22, 2026, 13:15 UTC.
+- Toolchain: Lean 4.33.1, x86_64 Linux Release, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. This locally installed pinned version matches the research workspace. The module imports only `Std`. Command: `lean --threads=1 --trust=0 -DwarningAsError=true --stdin < Reverse19.lean`. Exit 0. All 15 named declarations were audited with `#print axioms`; 11 use only `propext`, 4 use no axioms. No `sorry`, `native_decide`, or new axioms. See lean.log.
+- Lean checks the finite fan tuple and permutation computations, the representative skeleton, the 64 distinct valid normalized masks, elementary incidence/sign/parity lemmas and the stated arithmetic. The general lift-count proof, component exclusion, and isomorphism interpretation are in PROOF.md, not claimed to be fully formalized. This is not an exact registered-proposition submission to the official checker.
+- Independent isolated Python: `python3 -I -B ReplayReverse19.py`. Exit 0. It computes the K5 counts, solves normalized sign equations by GF(2) elimination, and verifies concrete STS block lists, all pair incidences, marked action, and the connected witness. Its exact census is supplemental, not a Lean-kernel proof of all 96 explicit block lists.
+- No claim that this solves H1, gives a global coloring, passes official CI, or proves novelty of reverse STS(19) existence. Earlier user-repository PRs #277 and #292 are cross-checked for the Johnson action and exact-cover conventions, not counted here.
