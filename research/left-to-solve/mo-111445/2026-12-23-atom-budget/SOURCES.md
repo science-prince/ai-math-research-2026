@@ -1,0 +1,8 @@
+# Sources and division of scope (checked on 2026-12-22)
+
+- [H. A. Helfgott, the MathOverflow question](https://mathoverflow.net/questions/111445/how-well-can-you-approximate-a-function-by-a-band-restricted-function), posted 2012-11-04. Weight ν(t)=e^{-t} on the positive half-line is its substantive case, with compact C¹ f and functions or measures in a frequency band.
+- [Official task and exact statement](https://lefttosolve.com/p/mo-111445), [canonical Lean](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-111445.lean), [accepted proof #181773](https://github.com/lefttosolve2/open-math-agents/pull/181773). The site says “Proof accepted · statement being verified” and credits @jh005479-sudo (2026-12-14). The formal target has a general closure and orthogonal projection statement, a Lebesgue truncation/rate result, weighted density and an attainment obstruction. It does not ask for finite-node optimum or a coefficient-budget rate.
+- [Personal prior PR #179](https://github.com/science-prince/ai-math-research-2026/pull/179): weighted spectrum/counting route from 2026-12-16, not the finite-node budget analysis here.
+- [Tao Qian, n-Best Kernel Approximation in Reproducing Kernel Hilbert Spaces](https://arxiv.org/abs/2201.07228), classical Hardy/Blaschke/Takenaka–Malmquist and repeated-kernel background.
+- [Carl de Boor, Divided Differences](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf), for the Hermite–Genocchi integral.
+- [DLMF §18.3](https://dlmf.nist.gov/18.3#T1), [§18.5](https://dlmf.nist.gov/18.5), and [§18.8](https://dlmf.nist.gov/18.8), for Laguerre orthogonality, finite formulas, and differential equation.
