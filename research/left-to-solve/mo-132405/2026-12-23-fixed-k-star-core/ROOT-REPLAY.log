@@ -1,0 +1,3 @@
+SMALL {'equal_characteristic_samples': 162, 'full_vs_schur_inertias': 253, 'hub_subset_budgets': 1538, 'tree_shapes': 23}
+PROFILE {'profiles': 192, 'ordered_nonzero_root_brackets': 936, 'equal_characteristic_samples': 2448, 'upper_diagnostic_third_order_scaled_error_ceiling': 1260426873}
+STAR5 {'orders': [192, 768, 3072, 12288], 'exact_compared_profiles': 152, 'exact_root_brackets': 608, 'max_deficit_bracket_width': '1/72057594037927936'}
