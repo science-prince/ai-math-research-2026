@@ -1,0 +1,3 @@
+# Remaining scope
+
+The on-main declaration OMA.S_oeis_a081053.main asks eventual representation of *all* admissible nonsquares, not a distribution or an almost-all assertion. The previous literature and this packet do not solve that declaration. We neither extend the exact finite census nor claim the known exceptions are exhaustive. No official proof PR. Quantile and tail results refer to the limit of the normalized counts with fixed offsets, not to growing thresholds, arbitrary shifts or unrestricted prime counts. A limiting law positive almost surely does not exclude finitely or infinitely many exact zero counts in the original problem. No negative-moment claim for actual counts.

@@ -1,0 +1,34 @@
+'PrimeSquareLaw.incrementIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.nonsquareNumerator' depends on axioms: [propext]
+'PrimeSquareLaw.squareNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.meanZeroCleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.varianceCleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.characterRootBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.covarianceCleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.shiftedCovarianceCleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.negativeOneSameSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.negativeOneOpposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.negativeOneNonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.extremaProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.oddSquareOne' depends on axioms: [propext]
+'PrimeSquareLaw.nonmultipleSquareThree' depends on axioms: [propext, Quot.sound]
+'PrimeSquareLaw.oddPairEven' depends on axioms: [propext]
+'PrimeSquareLaw.exceptionalClassThree' depends on axioms: [propext, Quot.sound]
+'PrimeSquareLaw.sumScaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.sumAppended' depends on axioms: [propext]
+'PrimeSquareLaw.independentGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.singletonCenterCancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareLaw.exactShift5' does not depend on any axioms
+'PrimeSquareLaw.exactShift7' does not depend on any axioms
+'PrimeSquareLaw.exactShift11' does not depend on any axioms
+'PrimeSquareLaw.exactShift13' does not depend on any axioms
+'PrimeSquareLaw.exactShift17' does not depend on any axioms
+'PrimeSquareLaw.exactShift19' does not depend on any axioms
+'PrimeSquareLaw.exactShift23' does not depend on any axioms
+'PrimeSquareLaw.obstructionsExactlyModSix' does not depend on any axioms
+'PrimeSquareLaw.lagSixFiveFactor' does not depend on any axioms
+'PrimeSquareLaw.lagThirtyFiveFactor' does not depend on any axioms
+'PrimeSquareLaw.tailUpperProof' does not depend on any axioms
+'PrimeSquareLaw.tailLowerProof' does not depend on any axioms
+'PrimeSquareLaw.integrationComparison' does not depend on any axioms
+'PrimeSquareLaw.positiveTailBound' does not depend on any axioms
