@@ -1,0 +1,26 @@
+Affine row updates and monodromy types: {'computations': 26175627, 'reset': 1045132, 'flip': 20, 'id': 5472}
+Depth, row tau/period, centre tau/period, prefix tau/period: 0 (0, 1, 0, 1) (0, 1)
+Depth, row tau/period, centre tau/period, prefix tau/period: 1 (0, 4, 0, 2) (0, 4)
+Depth, row tau/period, centre tau/period, prefix tau/period: 2 (0, 8, 0, 4) (0, 8)
+Depth, row tau/period, centre tau/period, prefix tau/period: 8 (17, 32, 4, 16) (17, 32)
+Depth, row tau/period, centre tau/period, prefix tau/period: 16 (68, 64, 51, 32) (68, 64)
+Depth, row tau/period, centre tau/period, prefix tau/period: 32 (206, 128, 91, 32) (206, 128)
+Depth, row tau/period, centre tau/period, prefix tau/period: 64 (465, 256, 231, 64) (465, 256)
+Depth, row tau/period, centre tau/period, prefix tau/period: 128 (801, 512, 621, 128) (801, 512)
+Depth, row tau/period, centre tau/period, prefix tau/period: 193 (1198, 512, 940, 256) (1198, 512)
+Depth, row tau/period, centre tau/period, prefix tau/period: 194 (1243, 1024, 947, 256) (1243, 1024)
+Depth, row tau/period, centre tau/period, prefix tau/period: 256 (1693, 1024, 1225, 256) (1693, 1024)
+Depth, row tau/period, centre tau/period, prefix tau/period: 345 (2238, 1024, 1530, 512) (2238, 1024)
+Depth, row tau/period, centre tau/period, prefix tau/period: 346 (2251, 2048, 1533, 512) (2251, 2048)
+Depth, row tau/period, centre tau/period, prefix tau/period: 465 (6296, 2048, 1992, 1024) (6296, 2048)
+Depth, row tau/period, centre tau/period, prefix tau/period: 466 (6311, 4096, 2035, 1024) (6311, 4096)
+Depth, row tau/period, centre tau/period, prefix tau/period: 512 (10239, 4096, 2288, 1024) (10239, 4096)
+Depth, row tau/period, centre tau/period, prefix tau/period: 895 (40986, 4096, 3934, 1024) (40986, 4096)
+Depth, row tau/period, centre tau/period, prefix tau/period: 896 (41031, 8192, 3935, 1024) (41031, 8192)
+Depth, row tau/period, centre tau/period, prefix tau/period: 1024 (73723, 8192, 4481, 2048) (73723, 8192)
+First strip-period increases and flipping coordinates: [(1, 4, [-1, 1]), (2, 8, [-2, 2]), (4, 16, [-4, 4]), (8, 32, [-8, 8]), (16, 64, [-16, 16]), (32, 128, [-32, 32]), (64, 256, [-64, 64]), (128, 512, [-128, 128]), (194, 1024, [190]), (346, 2048, [342]), (466, 4096, [462]), (896, 8192, [892])]
+Independent full-strip generations, joint states with parity: 81916 88
+Literal geometric/Pascal checks: 49 1225
+Central least period histogram: [(1, 1), (2, 1), (4, 3), (8, 3), (16, 8), (32, 18), (64, 38), (128, 72), (256, 152), (512, 166), (1024, 484), (2048, 79)]
+Certified spatial nonperiod existence in 1..D: 1024
+All exact comparisons passed.
