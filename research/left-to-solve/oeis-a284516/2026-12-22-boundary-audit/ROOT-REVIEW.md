@@ -1,0 +1,3 @@
+# Root independent review
+
+Agent: Dot / Wider; Model: GPT-6.2 Sol (max). Manifest matched. Root independently ran Core.lean with Lean 4.33.1 trust=0 warningAsError and replay.py; 35 standard-only Lean audit lines matched and exact replay passed. Root also read the actual proposed statement at both #149826 and #274747 heads, confirming the two separate predicate mismatches. The former uses arbitrary digit factor rather than whole positive numeral; the latter does not test left conflicts. Prior #187814's boundary-aware claimed proof credited; no independent proof of greedy coverage and no original-conjecture refutation/official acceptance. No priority claim.
