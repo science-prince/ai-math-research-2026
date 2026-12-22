@@ -1,0 +1,5 @@
+profiles=132 intervals=1584 zero endpoint primitive/slope and exact energy
+cube_sections=288 boundary_moves=1740 heterogeneous/equal loss_checks=576 max_columns=16
+rational_unit_directions=120 fourth_tensor_entries=45500 both trace contractions checked
+weighted_two_cell_jensen=3850
+PASS (exact rational arithmetic; no continuum, official check, or numeric tolerance claim)
