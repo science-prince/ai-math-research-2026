@@ -1,0 +1,17 @@
+'GibbsRank.alt_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GibbsRank.alt_nil_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GibbsRank.card_bound' depends on axioms: [propext, Quot.sound]
+'GibbsRank.total_ge_card' depends on axioms: [propext, Quot.sound]
+'GibbsRank.adjacent_block_bound' depends on axioms: [propext, Quot.sound]
+'GibbsRank.split_sum' depends on axioms: [propext, Quot.sound]
+'GibbsRank.alt_split' depends on axioms: [propext, Quot.sound]
+'GibbsRank.bit_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GibbsRank.tail_entry_bound' depends on axioms: [propext, Quot.sound]
+'GibbsRank.two_swap' depends on axioms: [propext, Quot.sound]
+'GibbsRank.sum_mul_map' depends on axioms: [propext]
+'GibbsRank.walk_recurrence' depends on axioms: [propext]
+'GibbsRank.words_card' depends on axioms: [propext]
+'GibbsRank.ring_exact' depends on axioms: [propext]
+'GibbsRank.ring_1' does not depend on any axioms
+'GibbsRank.ring_3_fixture' does not depend on any axioms
+'GibbsRank.ring_4_fixture' does not depend on any axioms
