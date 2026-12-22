@@ -1,0 +1,11 @@
+'GolfBiplane.lattice_det_nonsquare' depends on axioms: [propext, Quot.sound]
+'GolfBiplane.mod3_two_square' does not depend on any axioms
+'GolfBiplane.mod3_square_zero' does not depend on any axioms
+'GolfBiplane.triple_sq' depends on axioms: [propext]
+'GolfBiplane.mod3_all_zero' depends on axioms: [propext, Quot.sound]
+'GolfBiplane.no_biplane29_equation_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GolfBiplane.no_biplane29_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GolfBiplane.seven_groups_of_six' does not depend on any axioms
+'GolfBiplane.players_never_repeat' does not depend on any axioms
+'GolfBiplane.counting_upper' depends on axioms: [propext, Quot.sound]
+'GolfBiplane.form22_nonsquare' depends on axioms: [propext, Quot.sound]
