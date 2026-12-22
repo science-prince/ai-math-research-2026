@@ -1,0 +1,63 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+pi [3.141592653589780,3.141592653589800] delta [0.334896158439370,0.334896158439390] gamma_doubled [0.951764499320820,0.951764499320850] shell count <= 18
+outer m 14 regular [41.909243816806610,41.909243816807702] max long >=1 41480355367490063/1000000000000000
+outer m 15 regular [42.058009986626665,42.058009986627835] max long >=1 41593354050828733/1000000000000000
+outer m 16 regular [42.180038564190624,42.180038564191168] max long >=1 8336939524351101/200000000000000
+inner with outer deficit m 15 cells 1234 min margin 0.0379392625346787 total upper [40.238330100618996,40.238330100631614]
+inner with outer deficit m 16 cells 1234 min margin 0.0164736092682685 total upper [41.657633679345585,41.657633679350937]
+m=17 two extremal upper bounds [41.843720981548070,41.843720981548208] [41.855513059361118,41.855513059361256]
+m=18 upper bound [41.602659866933016,41.602659866933154]
+PASS: all shell cases contradicted.
+centres 38 unordered pairs 703
+max squared scaled norm numerator 3593589930 / 100000000
+min squared scaled distance numerator 404129705 / 100000000
+'RadiusSeven.radialProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiusSeven.cutRadiusIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiusSeven.sumEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiusSeven.impossible15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiusSeven.impossible16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiusSeven.impossible1718' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiusSeven.witnessCount' does not depend on any axioms
+'RadiusSeven.witnessNorm' depends on axioms: [propext, Quot.sound]
+'RadiusSeven.witnessSep' does not depend on any axioms
+'RadiusSeven.witnessMargin' does not depend on any axioms
+'RadiusSevenLedger.check0' does not depend on any axioms
+'RadiusSevenLedger.check1' does not depend on any axioms
+'RadiusSevenLedger.check2' does not depend on any axioms
+'RadiusSevenLedger.check3' does not depend on any axioms
+'RadiusSevenLedger.check4' does not depend on any axioms
+'RadiusSevenLedger.check5' does not depend on any axioms
+'RadiusSevenLedger.check6' does not depend on any axioms
+'RadiusSevenLedger.check7' does not depend on any axioms
+'RadiusSevenLedger.check8' does not depend on any axioms
+'RadiusSevenLedger.check9' does not depend on any axioms
+'RadiusSevenLedger.check10' does not depend on any axioms
+'RadiusSevenLedger.check11' does not depend on any axioms
+'RadiusSevenLedger.check12' does not depend on any axioms
+'RadiusSevenLedger.check13' does not depend on any axioms
+'RadiusSevenLedger.check14' does not depend on any axioms
+'RadiusSevenLedger.check15' does not depend on any axioms
+'RadiusSevenLedger.check16' does not depend on any axioms
+'RadiusSevenLedger.check17' does not depend on any axioms
+'RadiusSevenLedger.check18' does not depend on any axioms
+'RadiusSevenLedger.check19' does not depend on any axioms
+'RadiusSevenLedger.check20' does not depend on any axioms
+'RadiusSevenLedger.check21' does not depend on any axioms
+'RadiusSevenLedger.check22' does not depend on any axioms
+'RadiusSevenLedger.check23' does not depend on any axioms
+'RadiusSevenLedger.check24' does not depend on any axioms
+'RadiusSevenLedger.check25' does not depend on any axioms
+'RadiusSevenLedger.check26' does not depend on any axioms
+'RadiusSevenLedger.check27' does not depend on any axioms
+'RadiusSevenLedger.check28' does not depend on any axioms
+'RadiusSevenLedger.check29' does not depend on any axioms
+'RadiusSevenLedger.check30' does not depend on any axioms
+'RadiusSevenLedger.check31' does not depend on any axioms
+'RadiusSevenLedger.check32' does not depend on any axioms
+'RadiusSevenLedger.check33' does not depend on any axioms
+'RadiusSevenLedger.check34' does not depend on any axioms
+'RadiusSevenLedger.check35' does not depend on any axioms
+'RadiusSevenLedger.check36' does not depend on any axioms
+'RadiusSevenLedger.check37' does not depend on any axioms
+'RadiusSevenLedger.check38' does not depend on any axioms
+'RadiusSevenLedger.countCells' does not depend on any axioms
