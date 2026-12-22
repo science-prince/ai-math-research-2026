@@ -1,0 +1,8 @@
+Literal raw-word vs event-jump checks: 4092
+n=1: onset/detection 6 / 7
+Exhaustive unjumped vs event-jump states: 1048572
+Finite detection / lag table: [(2, 6, 2), (3, 6, 2), (4, 8, 3), (5, 10, 4), (6, 14, 5), (7, 16, 6), (8, 18, 7), (9, 20, 8), (10, 22, 9), (11, 24, 10), (12, 26, 11), (13, 28, 12), (14, 32, 13), (15, 36, 14), (16, 40, 15), (17, 44, 16), (18, 48, 17), (19, 52, 18)]
+Parametric exact onset/detection witnesses: 262
+Boundary raw replays: 731 matched and 22 nonmatching
+Larger exact sampled states: 10400
+All comparisons passed.
