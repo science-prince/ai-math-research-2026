@@ -1,0 +1,24 @@
+Python 3.12.16
+exact random/basis fixtures 473
+boundary n 6 coefficient 0.366025641026
+boundary n 24 coefficient 0.366025403784
+boundary n 96 coefficient 0.366025403784
+boundary replay 12 exact solutions; limit enclosed between 0.366025403784 and 0.366025403784
+critical endpoint n 12 D/(h*endpoint_sq) 0.54122872555
+critical endpoint n 48 D/(h*endpoint_sq) 0.397509610754
+critical endpoint n 192 D/(h*endpoint_sq) 0.37336942065
+critical endpoint n 768 D/(h*endpoint_sq) 0.367830835232
+ideal normalized coefficient n 12 4.28176659265
+ideal normalized coefficient n 48 3.25834535034
+ideal normalized coefficient n 192 3.06188775183
+ideal normalized coefficient n 768 3.01531494955
+ideal normalized coefficient n 1536 3.00764460356
+winding N^.75 n 48 w 1 F_N 131.414903404 gap 2.56867963692 gap*N^2/K^2 92.472466929
+winding N^.75 n 243 w 3 F_N 325.311555592 gap 1.03800920842 gap*N^2/K^2 84.078745882
+winding N^.75 n 768 w 7 F_N 1749.72087225 gap 0.139417928475 gap*N^2/K^2 20.0761817004
+winding N^.75 n 1875 w 14 F_N 6998.62803997 gap 0.201060917317 gap*N^2/K^2 45.2387063963
+winding cN n 48 w 1 F_N 131.414903404 gap 2.56867963692 gap*N^2/K^2 164.395496763
+winding cN n 243 w 3 F_N 325.311555592 gap 1.03800920842 gap*N^2/K^2 66.4325893389
+winding cN n 768 w 11 F_N 2721.71798997 gap 0.15271289465 gap*N^2/K^2 9.77362525759
+winding cN n 1875 w 26 F_N 21254.5888829 gap 0.23797420189 gap*N^2/K^2 15.230348921
+All exact checks passed.
