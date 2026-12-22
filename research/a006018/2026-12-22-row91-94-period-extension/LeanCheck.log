@@ -1,0 +1,26 @@
+Lean checker: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'NimBoundaryAudit.available_iff_not_used' does not depend on any axioms
+'NimBoundaryAudit.mex_iff_least_available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NimBoundaryAudit.mul_period' depends on axioms: [propext, Quot.sound]
+'NimBoundaryAudit.period_remainder' depends on axioms: [propext, Quot.sound]
+'NimBoundaryAudit.least_period_dvd' depends on axioms: [propext, Quot.sound]
+'NimBoundaryAudit.addperiod_as_displacement' depends on axioms: [propext, Quot.sound]
+'NimBoundaryAudit.pure_copy_guards' does not depend on any axioms
+'_private._stdin.0.NimBoundaryAudit.seed_mex_test' depends on axioms: [propext, Quot.sound]
+'_private._stdin.0.NimBoundaryAudit.seed_boundary_test' does not depend on any axioms
+'NimBoundaryAudit.match_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NimBoundaryAudit.pure_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NimBoundaryAudit.tripod_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NimBoundaryAudit.boundary_self_inv' depends on axioms: [propext]
+'NimBoundaryAudit.boundary_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NimBoundaryAudit.tripod_mex_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NimBoundaryAudit.canonical_adaptor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NimBoundaryAudit.canonical_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NimBoundaryAudit.eq_of_same_history' depends on axioms: [propext, Quot.sound]
+'NimBoundaryAudit.block_interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NimBoundaryAudit.seed_symmetric' depends on axioms: [propext]
+'_private._stdin.0.NimBoundaryAudit.seed_finite' depends on axioms: [propext, Quot.sound]
+'NimBoundaryAudit.seed_range' depends on axioms: [propext, Quot.sound]
+'NimBoundaryAudit.center_two_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NimBoundaryAudit.bridge_periods' depends on axioms: [propext, Quot.sound]
+'CopyPairAudit.phase_update_sound' depends on axioms: [propext]
