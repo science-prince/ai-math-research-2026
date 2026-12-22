@@ -1,0 +1,27 @@
+Lean version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+'ModularColorLift.exact_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularColorLift.lift_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularColorLift.factor_val2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularColorLift.three_distinct_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularColorLift.tri_124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularColorLift.upper_124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularColorLift.height_lower_bound' depends on axioms: [propext, Quot.sound]
+'ModularColorLift.height_attains' depends on axioms: [propext, Quot.sound]
+'ModularColorLift.hard_gate_124' depends on axioms: [propext, Quot.sound]
+'_private._stdin.0.ModularColorLift.quotient124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularColorLift.tag_decode' depends on axioms: [propext, Quot.sound]
+'ModularColorLift.thirteen_124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularColorLift.a_five_band_obstruction' does not depend on any axioms
+'ModularColorLift.three_chain_period' depends on axioms: [propext, Quot.sound]
+'ModularColorLift.no_three_of_return' depends on axioms: [propext, Quot.sound]
+'ModularColorLift.no_three_17' depends on axioms: [propext, Quot.sound]
+'ModularColorLift.coefficient_guard_124' depends on axioms: [propext, Quot.sound]
+'ModularColorLift.equal_band_sharpness31' depends on axioms: [propext]
+Lean exit 0
+general transfer: modulus/coefficient cases 20930 large 19654 small 1276
+general transfer: tuples checked 5828048 modular solutions 185256 max abs quotient 9
+13-color replay: moduli 138 unit pairs 1121952 solution triples 836904 max colors used 13
+positive lifts: odd moduli 5..501; multipliers checked 62748
+three-color obstruction: 21 fixed primes, forced adjacent/skip pairs 2136
+p=31: equal widths 1..5 ambiguous; six bands single-anchor
+Python exit 0
