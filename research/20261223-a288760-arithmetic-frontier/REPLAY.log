@@ -1,0 +1,14 @@
+round 0 count 1
+round 1 count 3
+round 2 count 6
+round 3 count 24
+frontier 3 Q 16 shells 5 4 odd-den 3 smallest nonunit 2/3 largest noninteger 9/2
+round 4 count 300
+frontier 4 Q 256 shells 5 5 odd-den 27 smallest nonunit 3/64 largest noninteger 81/2
+round 5 count 37761
+frontier 5 Q 65536 shells 5 5 odd-den 3483 smallest nonunit 3/16384 largest noninteger 16384/3
+round-six high shell candidates checked 377668 shells 5 5
+round-six exact numerical fringe 3/1073741824 1073741824/3 pair operations 115 431
+round-six odd denominator witness 8192/114134427 odd cap 114134427
+Maximum denominators in recent frontier: 32768 2147483648
+All exact replays passed.
