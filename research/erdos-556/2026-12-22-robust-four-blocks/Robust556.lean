@@ -231,7 +231,7 @@ structure Route (k : Nat) (E : Fin 4 → Fin 4 → Prop) (a z : Fin 4) (len : Na
   close_cap : ∀ j, word.getLast? = some j → (a::z::word).count j ≤ k
   good : Chain E a z word
 
-def direct_route {k : Nat} (hk : 4 ≤ k) {E : Fin 4 → Fin 4 → Prop}
+def direct_route {k : Nat} (hk : 2 ≤ k) {E : Fin 4 → Fin 4 → Prop}
     (hS : Sym E) {a b : Fin 4} (hab : E a b) (hne : a ≠ b) :
     Route k E a b (2*k-2) := by
   have hlen := bounce_length a b (k-1)
@@ -250,7 +250,7 @@ def direct_route {k : Nat} (hk : 4 ≤ k) {E : Fin 4 → Fin 4 → Prop}
     omega
   · simpa only [List.append_nil] using bounce_chain E hab (hS _ _ hab) [] hab (k-1)
 
-def three_route {k : Nat} (hk : 4 ≤ k) {E : Fin 4 → Fin 4 → Prop}
+def three_route {k : Nat} (hk : 2 ≤ k) {E : Fin 4 → Fin 4 → Prop}
     (hS : Sym E) {a b c z : Fin 4}
     (hab : E a b) (hbc : E b c) (hcz : E c z)
     (d₁ : a ≠ b) (d₂ : a ≠ c) (d₃ : a ≠ z)
@@ -273,7 +273,7 @@ def three_route {k : Nat} (hk : 4 ≤ k) {E : Fin 4 → Fin 4 → Prop}
     omega
   · exact bounce_chain E hab (hS _ _ hab) [b,c] ⟨hab,hbc,hcz⟩ _
 
-def triangle_route {k : Nat} (hk : 4 ≤ k) {E : Fin 4 → Fin 4 → Prop}
+def triangle_route {k : Nat} (hk : 2 ≤ k) {E : Fin 4 → Fin 4 → Prop}
     (hS : Sym E) {a b c : Fin 4}
     (hab : E a b) (hbc : E b c) (hca : E c a)
     (d₁ : a ≠ b) (d₂ : a ≠ c) (d₃ : b ≠ c) :
@@ -366,7 +366,7 @@ private theorem lift_cycle {k : Nat} {C : VWithApex k → VWithApex k → Shade}
   change ((s::l).map some).Nodup
   exact (List.nodup_cons.mpr ⟨hs,hn⟩).map some (fun _ _ h he => h (Option.some.inj he))
 
-private theorem lift_apex {k : Nat} (hk : 4 ≤ k) {C : VWithApex k → VWithApex k → Shade}
+private theorem lift_apex {k : Nat} (hk : 2 ≤ k) {C : VWithApex k → VWithApex k → Shade}
     (S : ColSym C) {color : Bool} {s t : Vertex (2*k)} {l : List (Vertex (2*k))}
     (hl : l.length = 2*k-2) (hn : l.Nodup) (hs : s ∉ l) (ht : t ∉ l) (hst : s ≠ t)
     (hp : Chain (fun a b => BitEdges C color a b = true) s t l)
@@ -410,7 +410,7 @@ def GreenSpans {k : Nat} (C : VWithApex k → VWithApex k → Shade) :=
     (s::l++[t]).length = 2*k ∧ (s::l++[t]).Nodup ∧
       s.1 = g ∧ t.1 = g ∧ Chain (fun a b => C (some a) (some b) = .green) s t l
 
-theorem robust_cycle {k d : Nat} (hk : 4 ≤ k) (hd : 2*d ≤ k)
+theorem robust_cycle {k d : Nat} (hk : 2 ≤ k) (hd : 2*d ≤ k)
     (t : Template) (C : VWithApex k → VWithApex k → Shade) (S : ColSym C)
     (H : ∀ color, Dense (BitEdges C color) (Follow t color) d)
     (Hgreen : GreenSpans C) : MonoCycle C (2*k+1) := by
@@ -498,7 +498,7 @@ private theorem chain_clique {A : Type} {E : A → A → Prop} {s t : A} {l : Li
       ih (List.nodup_cons.mp hn).2
         (fun a ha b hb => hall a (List.mem_cons_of_mem _ ha) b (List.mem_cons_of_mem _ hb))⟩
 
-theorem span_of_clique {k : Nat} (hk : 4 ≤ k)
+theorem span_of_clique {k : Nat} (hk : 2 ≤ k)
     {C : VWithApex k → VWithApex k → Shade} (H : GreenCliques C) : GreenSpans C := by
   intro g
   let v := (List.finRange (2*k)).map (fun i => (g,i))
@@ -529,7 +529,7 @@ theorem span_of_clique {k : Nat} (hk : 4 ≤ k)
         (show (g,b.2) = b from Prod.ext hbg.symm rfl) ▸
         H g a.2 b.2 (fun h => hne (Prod.ext (hag.trans hbg.symm) h)))
 
-theorem robust_cycle_cliques {k d : Nat} (hk : 4 ≤ k) (hd : 2*d ≤ k)
+theorem robust_cycle_cliques {k d : Nat} (hk : 2 ≤ k) (hd : 2*d ≤ k)
     (t : Template) (C : VWithApex k → VWithApex k → Shade) (S : ColSym C)
     (H : ∀ color, Dense (BitEdges C color) (Follow t color) d)
     (Hgreen : GreenCliques C) : MonoCycle C (2*k+1) :=
@@ -543,5 +543,103 @@ theorem robust_C9 (t : Template) (C : VWithApex 4 → VWithApex 4 → Shade) (S 
 #print axioms span_of_clique
 #print axioms robust_cycle_cliques
 #print axioms robust_C9
+
+/-- At k=1 the same four-block class need not force C3. -/
+def TinyTemplate : Template := ⟨true, false, true, true, false, false⟩
+
+def index9 : VWithApex 1 → Fin 9
+  | none => 8
+  | some (g,i) => ⟨2*g.val+i.val, by omega⟩
+
+def shade9 (x y : Fin 9) : Shade :=
+  if hx : x.val = 8 then
+    if y.val = 8 then .green else .rb (decide (4 ≤ y.val))
+  else if hy : y.val = 8 then .rb (decide (4 ≤ x.val))
+  else
+    let g : Fin 4 := ⟨x.val/2, by omega⟩
+    let j : Fin 4 := ⟨y.val/2, by omega⟩
+    if g = j then .green else .rb (TinyTemplate.edge g j)
+
+def TinyColor (x y : VWithApex 1) : Shade := shade9 (index9 x) (index9 y)
+
+private theorem index9_injective {x y : VWithApex 1} (h : index9 x = index9 y) : x = y := by
+  cases x with
+  | none =>
+    cases y with
+    | none => rfl
+    | some y =>
+      rcases y with ⟨g,i⟩
+      have hval := congrArg Fin.val h
+      change 8 = 2*g.val+i.val at hval
+      omega
+  | some x =>
+    rcases x with ⟨a,i⟩
+    cases y with
+    | none => exact (by
+        have hval := congrArg Fin.val h
+        change 2*a.val+i.val = 8 at hval
+        omega)
+    | some y =>
+      rcases y with ⟨b,j⟩
+      have hval := congrArg Fin.val h
+      change 2*a.val+i.val = 2*b.val+j.val at hval
+      have hag : a = b := Fin.ext (by omega)
+      have hig : i = j := Fin.ext (by omega)
+      simp [hag,hig]
+
+theorem tiny_symmetry : ColSym TinyColor := by
+  intro x y
+  exact (show ∀ a b : Fin 9, shade9 a b = shade9 b a from by decide) (index9 x) (index9 y)
+
+theorem tiny_green_cliques : GreenCliques TinyColor := by
+  intro g i j h
+  exact (show ∀ (g : Fin 4) (i j : Fin 2), i ≠ j →
+    TinyColor (some (g,i)) (some (g,j)) = .green from by decide) g i j h
+
+private instance (t : Template) (b : Bool) (g j : Fin 4) :
+    Decidable (Follow t b g j) := by unfold Follow; infer_instance
+
+theorem tiny_zero_defects : ∀ color, Dense (BitEdges TinyColor color) (Follow TinyTemplate color) 0 := by
+  intro color v j h
+  obtain ⟨g,i⟩ := v
+  exact (show ∀ (b : Bool) (g : Fin 4) (i : Fin 2) (j : Fin 4), Follow TinyTemplate b g j →
+    (Bad (BitEdges TinyColor b) (g,i) j).length ≤ 0 from by decide) color g i j h
+
+private theorem tiny_no_triangle :
+    ∀ x y z : Fin 9, x ≠ y → y ≠ z → z ≠ x →
+      shade9 x y = shade9 y z → shade9 y z ≠ shade9 z x := by decide
+
+theorem tiny_no_C3 : ¬ MonoCycle TinyColor 3 := by
+  intro h
+  obtain ⟨color,s,l,hl,hn,hc⟩ := h
+  cases l with
+  | nil => simp at hl
+  | cons x xs =>
+    cases xs with
+    | nil => simp at hl
+    | cons y ys =>
+      cases ys with
+      | nil =>
+        have hsx : s ≠ x := by
+          intro hh
+          exact (List.nodup_cons.mp hn).1 (by simp [hh])
+        have hsy : s ≠ y := by
+          intro hh
+          exact (List.nodup_cons.mp hn).1 (by simp [hh])
+        have hxy : x ≠ y := by
+          intro hh
+          exact (List.nodup_cons.mp (List.nodup_cons.mp hn).2).1 (by simp [hh])
+        obtain ⟨e₁,e₂,e₃⟩ := hc
+        exact tiny_no_triangle _ _ _
+          (fun h => hsx (index9_injective h))
+          (fun h => hxy (index9_injective h))
+          (fun h => hsy (index9_injective h).symm)
+          (e₁.trans e₂.symm) (e₂.trans e₃.symm)
+      | cons z zs => simp at hl
+
+#print axioms tiny_symmetry
+#print axioms tiny_green_cliques
+#print axioms tiny_zero_defects
+#print axioms tiny_no_C3
 
 end OddCycle556

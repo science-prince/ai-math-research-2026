@@ -1,4 +1,6 @@
-seed=55620261222; k=4,5,8; all 64 templates and all 16 labels each
-constructed and checked 3264 distinct-vertex monochromatic cycles
-branches = {'direct': 828, 'green': 192, 'indirect': 36, 'triangle': 2208}
-checked cycle edges = 40256 ; checked inter-block degree rows = 443904
+seed=55620261222; k=2,4,5,8; all 64 templates and all 16 labels each
+constructed and checked 4352 distinct-vertex monochromatic cycles
+branches = {'direct': 1104, 'green': 256, 'indirect': 48, 'triangle': 2944}
+checked cycle edges = 45696 ; checked inter-block degree rows = 496128
+k=1 counterexample: four green pairs, zero defects, 84 triples checked, no monochromatic C3
+Python exit=0

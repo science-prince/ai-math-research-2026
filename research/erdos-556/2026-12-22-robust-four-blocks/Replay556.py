@@ -96,7 +96,7 @@ def run():
     out,checked_edges,checked_pair_rows = Counter(),0,0
     for Tcolors in product(range(2),repeat=6):
         T=dict(zip(pairs,Tcolors))
-        for k in (4,5,8):
+        for k in (2,4,5,8):
             for label in product(range(2),repeat=4):
                 for green_mode in (False,True):
                     if green_mode and label != (0,0,0,0):
@@ -115,11 +115,27 @@ def run():
                         assert C(x,y)==W.color, (T,label,k,W,x,y)
                         checked_edges+=1
                     out[W.kind] += 1
-    assert sum(out.values())==64*3*17
-    print("seed=55620261222; k=4,5,8; all 64 templates and all 16 labels each")
+    assert sum(out.values())==64*4*17
+    print("seed=55620261222; k=2,4,5,8; all 64 templates and all 16 labels each")
     print("constructed and checked",sum(out.values()),"distinct-vertex monochromatic cycles")
     print("branches =", dict(sorted(out.items())))
     print("checked cycle edges =",checked_edges,"; checked inter-block degree rows =",checked_pair_rows)
 
+def verify_tiny():
+    T = dict(zip(pairs,(1,0,1,1,0,0)))
+    def C(x,y):
+        if max(x,y)==8:
+            return int(4 <= min(x,y))
+        u,v=x//2,y//2
+        return GREEN if u==v else T[edge(u,v)]
+    assert all(C(2*g,2*g+1)==GREEN for g in range(4))
+    assert all(C(2*a+i,2*b+j)==T[a,b] for a,b in pairs
+               for i,j in product(range(2),repeat=2))
+    triples=tuple(combinations(range(9),3))
+    assert all(not C(a,b)==C(b,c)==C(c,a) for a,b,c in triples)
+    print("k=1 counterexample: four green pairs, zero defects,",
+          len(triples),"triples checked, no monochromatic C3")
+
 if __name__=="__main__":
     run()
+    verify_tiny()

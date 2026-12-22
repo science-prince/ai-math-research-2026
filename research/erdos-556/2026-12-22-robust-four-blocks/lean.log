@@ -8,4 +8,8 @@
 'OddCycle556.span_of_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddCycle556.robust_cycle_cliques' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddCycle556.robust_C9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycle556.tiny_symmetry' depends on axioms: [propext, Quot.sound]
+'OddCycle556.tiny_green_cliques' depends on axioms: [propext, Quot.sound]
+'OddCycle556.tiny_zero_defects' depends on axioms: [propext, Quot.sound]
+'OddCycle556.tiny_no_C3' depends on axioms: [propext, Quot.sound]
 Lean exit=0
