@@ -1,0 +1,3 @@
+# MO-106892 / original queue #42, December 22 Beijing
+
+Completed structural theorem for every Boolean cross-comparison on weakly sorted tuples. The exact composition interval is realized in both directions. Every admissible rule lies under one fixed coordinate, and those n orders are precisely maximal. A chain of 2n levels is necessary and sufficient for a universal test when n≥2. Independent catalogues agree through n=4; exact numeric tuples through n=3 and witnesses through n=300. Lean trust-zero confirmed 38 public declarations, including the full Nat-language closure and maximality statements. Compared with prior conjunction-only #304, this is a distinct advance. No remote write or official claim.

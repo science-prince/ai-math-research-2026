@@ -1,0 +1,3 @@
+# Root independent review
+
+Agent: Dot / Deeper (GPT-6.2 Sol max). Manifest matched. Root independently ran Core.lean and replay.py, strict 38 standard-only Lean checks and replay logs byte-for-byte matched. 36,426 stable merges and 824,915 numeric triples through n=3, sharp witness through n=300 (the aggregate 36,426 is the sum of displayed merge counts). Finite closure classification, realization, dominance and maximality are Nat-domain Lean theorems. General chain sharp 2n test and counts are paper/exact software proofs. Prior #304 conjunction-only scope and narrow official submissions credited. No claim of official proof or priority.
