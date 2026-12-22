@@ -1,0 +1,23 @@
+'AffineGolf.leaveCount' depends on axioms: [propext, Quot.sound]
+'AffineGolf.roomBounds' depends on axioms: [propext, Quot.sound]
+'AffineGolf.incidentLines' depends on axioms: [propext, Quot.sound]
+'AffineGolf.lineConverse' depends on axioms: [propext, Quot.sound]
+'AffineGolf.projectionFD3' depends on axioms: [propext, Quot.sound]
+'AffineGolf.orderTwoFD2' depends on axioms: [propext, Quot.sound]
+'AffineGolf.orderTwoFD3' depends on axioms: [propext, Quot.sound]
+'AffineGolf.mixedMass' depends on axioms: [propext, Quot.sound]
+'AffineGolf.repeatedSameLine' depends on axioms: [propext, Quot.sound]
+'AffineGolf.mixedDirectionShort' depends on axioms: [propext, Quot.sound]
+'AffineGolf.cliqueFourDirections' does not depend on any axioms
+'AffineGolf.quadraticLowAverage' depends on axioms: [propext, Quot.sound]
+'AffineGolf.sevenRounds' does not depend on any axioms
+'AffineGolf.eightRounds' depends on axioms: [propext]
+'AffineGolf.field8Distribute' depends on axioms: [propext]
+'AffineGolf.field8Nonzero' depends on axioms: [propext]
+'AffineGolf.field8Orbit' depends on axioms: [propext]
+'AffineGolf.smallestQuadraticProfile' does not depend on any axioms
+'AffineGolf.normalizedQuadraticCounts' does not depend on any axioms
+'AffineGolf.rectLongShort' depends on axioms: [propext]
+'AffineGolf.rectangleMatrixCount' does not depend on any axioms
+'AffineGolf.rectangleTotalCount' does not depend on any axioms
+'AffineGolf.stripeSmallCounts' does not depend on any axioms
