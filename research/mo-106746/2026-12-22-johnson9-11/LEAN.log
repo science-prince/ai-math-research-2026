@@ -1,0 +1,11 @@
+Lean 4.33.1 --threads=1 --trust=0 --stdin; exit 0
+'JohnsonSmallGenus.rows9_valid' depends on axioms: [propext]
+'JohnsonSmallGenus.counts9' depends on axioms: [propext]
+'JohnsonSmallGenus.orders9_bounded' depends on axioms: [propext]
+'JohnsonSmallGenus.face9_profile' depends on axioms: [propext]
+'JohnsonSmallGenus.euler9' depends on axioms: [propext, Quot.sound]
+'JohnsonSmallGenus.rows11_valid' depends on axioms: [propext]
+'JohnsonSmallGenus.counts11' depends on axioms: [propext]
+'JohnsonSmallGenus.orders11_bounded' depends on axioms: [propext]
+'JohnsonSmallGenus.face11_profile' depends on axioms: [propext]
+'JohnsonSmallGenus.euler11' depends on axioms: [propext, Quot.sound]
