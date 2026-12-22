@@ -1,0 +1,8 @@
+cubic values p(1),p(2),p(3) = 1,1,2
+left3 [('2', '0'), ('3/2', '2'), ('1', '6')]
+right3 [('2', '0'), ('3/2', '2'), ('1', '-9/2')]
+left4 [('3', '0'), ('5/2', '20'), ('41/2', '403/2')]
+right4 [('3', '0'), ('5/2', '20'), ('-109/8', '-433/4')]
+jump3 = -21*z/2 > 0 at lower root
+jump4 = jump3*(1/4+(13/2)*z) < 0 at lower root
+first-jet matches, both factor sign certificates and no floating arithmetic
