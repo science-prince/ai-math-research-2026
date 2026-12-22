@@ -1,0 +1,3 @@
+# Continuity correction
+
+The n=9 witness of size 812 in this packet is a verified example, **not** an improvement on the team's previously archived exact a(9)=815 in [personal PR #203](https://github.com/science-prince/ai-math-research-2026/pull/203). The comparison in PROOF.md to an earlier public witness of size 785 does not override that stronger later team result. The distinct stage consists of the n=10,11 witnesses relative to the public baseline and especially the paired certificates 2558 <= a(12) <= 4800. None implies actual prime realizability. No claim of priority or full official theorem.
