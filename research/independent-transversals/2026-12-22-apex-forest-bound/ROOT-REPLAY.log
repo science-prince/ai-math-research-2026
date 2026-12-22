@@ -1,0 +1,8 @@
+theta K2,4: d, count, minimum rooted leaves = 2 1172 3
+theta K2,4: d, count, minimum rooted leaves = 3 14812 3
+theta K2,4: d, count, minimum rooted leaves = 4 82792 3
+theta K2,4: d, count, minimum rooted leaves = 5 327579 3
+triangle: 3 extensions through selected apex vertex (d^(n-1)=4); total 26
+grid scalar checks 77519
+pseudoforest exact controls 7010 tight controls 446
+apex forest qualified 5541 and other diagnostics 1568 random branching controls 204 random literal 72 max min-leaf 5
