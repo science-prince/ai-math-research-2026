@@ -1,0 +1,60 @@
+'CrossTuple.cut_ext' depends on axioms: [propext, Quot.sound]
+'CrossTuple.matrix_ext' depends on axioms: [propext, Quot.sound]
+'CrossTuple.coRect_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.envelope_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.no_full_empty' depends on axioms: [propext, Quot.sound]
+'CrossTuple.kernel_up' does not depend on any axioms
+'CrossTuple.kernel_trans' does not depend on any axioms
+'CrossTuple.bounded_coordinate_set' depends on axioms: [propext, Quot.sound]
+'CrossTuple.kernel_irrefl' depends on axioms: [propext, Quot.sound]
+'CrossTuple.kernel_order' depends on axioms: [propext, Quot.sound]
+'CrossTuple.candidate_family' depends on axioms: [propext, Quot.sound]
+'CrossTuple.le_envelope_of_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.candidate_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.positive_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.complement_opposite_of_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.stagger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.kernel_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.family_recognized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.family_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.selector_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.selector_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Exotic.a_rank' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Exotic.b_rank' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Exotic.no_two_steps' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Exotic.order' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Exotic.three' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Exotic.a_realized' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Exotic.b_realized' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Exotic.path' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Exotic.no_lattice_cover' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Composition.actual_ferrers' does not depend on any axioms
+'CrossTuple.Composition.product_ferrers' does not depend on any axioms
+'CrossTuple.Composition.compl_ferrers' does not depend on any axioms
+'CrossTuple.Composition.no_checker' does not depend on any axioms
+'CrossTuple.Composition.actual_low' does not depend on any axioms
+'CrossTuple.Composition.actual_high' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Composition.compatible_iff_no_inversion' does not depend on any axioms
+'CrossTuple.Composition.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.paths_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.paths_irrefl' does not depend on any axioms
+'CrossTuple.Composition.edge_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.mem_vertices' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Composition.strict_count' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Composition.rank_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.rank_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.exact_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.exact_pair_compatibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.transitivity_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.powers_ferrers' does not depend on any axioms
+'CrossTuple.Composition.powers_target_mono' does not depend on any axioms
+'CrossTuple.Composition.powers_increase' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Composition.powers_compatible' depends on axioms: [propext, Quot.sound]
+'CrossTuple.Composition.powers_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.excludes_self_iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.Composition.all_boolean_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.one_coordinate_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossTuple.sharp_rank_span' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,3 @@
+# Boundaries — MO-106892
+
+The stock Left to Solve statement is an ordered-endpoint identity, already the object of competing locally checked proofs. This result must not be submitted as that identity or counted as an official solve. The live problem page could not be retrieved in the preflight. No classification of the number or shape of nonpositive maximal families at n≥3, arbitrary subsets of tuple space, or arbitrary partial-order embeddings. The sharp palette proof and Dedekind counting interpretation are written proofs, not end-to-end Lean claims. Computational tests are finite and do not themselves prove the general results.

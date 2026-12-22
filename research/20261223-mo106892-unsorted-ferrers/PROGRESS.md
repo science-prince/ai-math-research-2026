@@ -1,0 +1,3 @@
+# Progress — MO-106892, original queue #42
+
+Completed a different full classification from prior sorted-tuple #304: exact composition and zero-sentinel test for all Boolean formulas on unsorted tuples. Positive rules extend into min-max selectors; each selector is maximal even among all Boolean orders. Two realized 3-coordinate signatures produce a strict order contained in no selector. The universal finite test goes from the previously sorted 2n to the unsorted sharp 2n+1, even for positive rules, with the separate n=1 test. Lean trust zero ran successfully with 60 named audits; exact independent replay agreed for 122,190 triples at n=3 and enumerated every rule at n=1,2. Personal research stage; no official upload or verdict.
