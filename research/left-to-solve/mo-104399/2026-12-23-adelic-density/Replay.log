@@ -1,0 +1,18 @@
+Padé: 66 numerator/denominator pairs, 3003 formal coefficients, 65 determinants
+q(n)=0 modulo 4 precisely in these residue classes: []
+q(n)=0 modulo 3 precisely in these residue classes: []
+q(n)=0 modulo 5 precisely in these residue classes: []
+q(n)=0 modulo 7 precisely in these residue classes: [2]
+q(n)=0 modulo 49 precisely in these residue classes: [16]
+q(n)=0 modulo 11 precisely in these residue classes: [4, 7]
+q(n)=0 modulo 121 precisely in these residue classes: [7, 103]
+q(n)=0 modulo 13 precisely in these residue classes: []
+q(n)=0 modulo 23 precisely in these residue classes: []
+q(n)=0 modulo 41 precisely in these residue classes: []
+q(n)=0 modulo 43 precisely in these residue classes: []
+Residue tables: 10794; congruence pairs: 2400; modular Padé remainders: 1050
+Direct squared-polynomial Gauss valuation fixtures: 2240
+Simple root seed p=7, a=2: q(a+p*x) mod p² coeffs [7, 21]; root mod p^8: 5305148
+Simple root seed p=11, a=4: q(a+p*x) mod p² coeffs [88, 44]; root mod p^8: 114417098
+Simple root seed p=11, a=7: q(a+p*x) mod p² coeffs [0, 66]; root mod p^8: 169962415
+Exact lifted valuation (known low v_p(s_p)) fixtures: 94
