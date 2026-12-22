@@ -1,0 +1,17 @@
+'TriangleTransversal628.shrink_lt' depends on axioms: [propext, Quot.sound]
+'TriangleTransversal628.shrink_injective' depends on axioms: [propext, Quot.sound]
+'TriangleTransversal628.packetColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleTransversal628.rainbow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleTransversal628.rainbowTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleTransversal628.distinctMisses' does not depend on any axioms
+'TriangleTransversal628.fourMisses' does not depend on any axioms
+'TriangleTransversal628.smallTGap' depends on axioms: [propext, Quot.sound]
+'TriangleTransversal628.edgeBootstrap' depends on axioms: [propext, Quot.sound]
+'TriangleTransversal628.tall6eleven' depends on axioms: [propext, Quot.sound]
+'TriangleTransversal628.tall6twelve' depends on axioms: [propext, Quot.sound]
+'TriangleTransversal628.matchingAtMostThree' depends on axioms: [propext, Quot.sound]
+'TriangleTransversal628.b6no7common' depends on axioms: [propext, Quot.sound]
+'TriangleTransversal628.exact8Link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleTransversal628.actualSideMisses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleTransversal628.noThreeOddCycleAttachments' depends on axioms: [propext, Quot.sound]
+'TriangleTransversal628.sharpSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]

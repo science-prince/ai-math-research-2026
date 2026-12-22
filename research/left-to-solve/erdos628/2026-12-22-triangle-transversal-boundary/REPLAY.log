@@ -1,0 +1,4 @@
+b= 6 local and prefix/global counts: [(220, 220), (220, 680), (220, 2160), (220, 1248), (220, 992)]
+b= 6 graph checks: [('already a (3,b) split', 992)] survivor chromatic: []
+b= 7 local and prefix/global counts: [(68, 68), (68, 136), (68, 272), (68, 96), (68, 32)]
+b= 7 graph checks: [('already a (3,b) split', 32)] survivor chromatic: []
