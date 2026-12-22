@@ -1,0 +1,1 @@
+Root strict Lean 4.33.1 trust=0 replay: accepted only standard axioms. Both Python exact replays exited zero; 2,904 positive fixtures, 138 forced-tail, 600 class-287 route applications. 655,345 of 655,360 lifts cleared; 15 remain. Eight earlier classes have competing exact PR #331021; credit existing work, no claim of official acceptance.
