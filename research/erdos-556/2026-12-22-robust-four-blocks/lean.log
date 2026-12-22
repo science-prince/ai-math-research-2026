@@ -1,0 +1,11 @@
+'OddCycle556.template_alternatives' depends on axioms: [propext, Quot.sound]
+'OddCycle556.lift_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycle556.direct_route' depends on axioms: [propext, Quot.sound]
+'OddCycle556.three_route' depends on axioms: [propext, Quot.sound]
+'OddCycle556.triangle_route' depends on axioms: [propext, Quot.sound]
+'OddCycle556.lift_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycle556.robust_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycle556.span_of_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycle556.robust_cycle_cliques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCycle556.robust_C9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit=0
