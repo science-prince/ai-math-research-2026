@@ -1,0 +1,9 @@
+# Verification boundary and reproduction
+
+Run `bash replay.sh /absolute/path/to/lean` in this directory with Python 3. The tested Lean executable was Lean 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6. The wrapper verifies every file hash, then checks the sources against the frozen logs. The source is portable Lean Init, not the OMA statement or verifier.
+
+Lean invocation: `lean --stdin --threads=1 --trust=0 -DwarningAsError=true < Core.lean`. The run exited 0 with 27 audits and no dependency on anything outside the standard Lean trio (propext, Classical.choice, Quot.sound). Lean verifies the abstract exact block equivalence and uniqueness, a lexicographic threshold split, strict increase of normalized prefix words, and the size-preserving spine reconstruction. It does not verify ordinal arithmetic, generating-function coefficient comparisons, or the analytic maximum estimate.
+
+`replay.py` independently enumerates all 290,512 literal binary bracketings with 1–13 leaves. It evaluates a recursive Cantor-addition representation and compares it with an explicit right-to-left record scan. It checks 568,372 equality/sublevel coefficients, 4,320 depth-bounded path-walk coefficients, 784 specific tower/finite-child coefficients, 284,186 prefix and 284,172 first-marker injection coefficients, and two sets of 40,598 exact rational inequalities. `max-census.py` independently aggregates integer multiplicities via binary splits through 15 leaves, representing 3,707,852 bracketings; its totals agree with Catalan counts. Both Python checks exited 0. These are finite tests, not proofs of a limiting formula.
+
+The analytic conclusions and the mathematical explanation of the two injections are in PROOF.md. The account's prior official acceptance is for the different registered range-count target.
