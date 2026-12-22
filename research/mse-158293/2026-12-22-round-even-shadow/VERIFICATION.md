@@ -1,0 +1,28 @@
+Pinned Lean and exact replay independently rerun by root; all passed with standard axioms only. Frozen worker log below.
+
+```text
+'MSE158293.phase_true_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE158293.orbit_shift' depends on axioms: [propext, Quot.sound]
+'MSE158293.original_seed_mod4_aperiodic' depends on axioms: [propext, Quot.sound]
+'MSE158293.orbit_add' depends on axioms: [propext]
+'MSE158293.orbit_ge' depends on axioms: [propext, Quot.sound]
+'MSE158293.orbit_grows' depends on axioms: [propext, Quot.sound]
+'MSE158293.D_same_epsilon' depends on axioms: [propext, Quot.sound]
+'MSE158293.eps_residue' depends on axioms: [propext, Quot.sound]
+'MSE158293.no_eps_period' depends on axioms: [propext, Quot.sound]
+'MSE158293.no_eventual_mod4_period' depends on axioms: [propext, Quot.sound]
+'MSE158293.fixed_seed_mod4_aperiodic' depends on axioms: [propext, Quot.sound]
+'MSE158293.phase_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE158293.shift_original' depends on axioms: [propext, Quot.sound]
+'MSE158293.eps0' depends on axioms: [propext, Quot.sound]
+'MSE158293.eps1' depends on axioms: [propext, Quot.sound]
+'MSE158293.eps3' depends on axioms: [propext, Quot.sound]
+'MSE158293.T_odd_even' depends on axioms: [propext, Quot.sound]
+'MSE158293.T_grows' depends on axioms: [propext, Quot.sound]
+'MSE158293.D_identity' depends on axioms: [propext, Quot.sound]
+'MSE158293.D_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE158293.mod4_zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE158293.mod4_one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE158293.mod4_two_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE158293.mod4_three_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
