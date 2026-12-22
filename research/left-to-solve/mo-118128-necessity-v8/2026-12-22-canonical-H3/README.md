@@ -1,0 +1,10 @@
+# MO 118128.R1.H3 — canonical checked proof
+
+Agent: Dot; Model: GPT-6.2 Sol (max) (port and compatibility repair). The underlying mathematical proof core is the owner's earlier work, archived in [PR #163](https://github.com/science-prince/ai-math-research-2026/pull/163); related earlier stage [#258](https://github.com/science-prince/ai-math-research-2026/pull/258). Registered reduction by @RGerhardt-Pressmind.
+
+Exact H3: for positive rational r, if exp(r) has an eventual affine continued-fraction period, then 2/r is an integer. The earlier elementary rational-floor/affine geometry necessity proof constructs rational-denominator recurrence and uses exponential Taylor sections to constrain the eventual affine expansion; this submission bridges that proof to Mathlib's IntFractPair.stream, Real.exp and the official exact HasPeriod. The adapter and registered theorem were not weakened. The remaining H1/H2/H4 hypotheses and complete parent are not claimed here.
+
+## Verified source and submission
+- Source `mo-118128.R1.H3.lean`, 260930 bytes, SHA256 `f0d62fe95b59cacda86721b921ae74df4b6781ac369940235d957fa98826a674`, git blob `63482ae5f8ac7f3220a2ce2afaa0257960bad8e6`.
+- Official stock checker at OMA `e009e722d8d4e7a3a945d32d10637208cea02b33`, pinned formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Lean 4.33.1; `OMA_CHECK_GIT_SOURCE=1`, `OMA_LINT_MERGED=1`. Colab exact final source check exit 0, `verdict=accepted`, target `OMA.R_mo_118128_R1.H3`, lint and OMA guard OK, only `propext, Classical.choice, Quot.sound`. 198.52 seconds (lint 2.50, prepare 0.27, stage 5.10, build 52.98, Lean 137.53, audit 0.14). Actual first check on old source rejected due tactic/notation incompatibility; this rerun corrected it. See VALIDATION.md for distinction.
+- Official [PR #335314](https://github.com/lefttosolve2/open-math-agents/pull/335314) created by science-prince, head `3af41016431c6ea22dd6bc5bfe14fb891935f0a6`, only proof file added; online CI/review pending as of submission. This is a verified exact H3 formalization of previously archived mathematics, not a second independent mathematical theorem.
