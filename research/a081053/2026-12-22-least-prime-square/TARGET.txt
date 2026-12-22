@@ -1,0 +1,2 @@
+theorem main : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n →
+    n % 3 = 1 ∨ IsSquare n ∨ IsPrimePlusPrimeSquare n
