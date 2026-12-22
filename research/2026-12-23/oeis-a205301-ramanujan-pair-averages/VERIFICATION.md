@@ -1,0 +1,8 @@
+# Verification and replay
+
+Run `bash replay.sh /absolute/path/to/lean` next to `SHA256SUMS`. The pinned executable was Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6) with `--stdin --threads=1 --trust=0 -DwarningAsError=true`. Python is invoked isolated, no third-party packages. Neither script needs network or creates executable outputs. Producer checked the actual independent Lean and Python runs to exit 0. Their complete outputs are retained for byte-for-byte comparison.
+
+- 24 Lean auxiliary theorems: abstract attained tail minima, discrete jumps/thresholds, complement increments, finite cap, and exact rational coefficient identities. Axiom audit permits only propext, Classical.choice, and Quot.sound. No PNT or analytic statements are claimed as machine proofs.
+- Python: exact primality checks by Eratosthenes and independent trial division through the proven cutoff p_(3K)=94,253 (K=3,030). Future-minimum reverse and last-violation forward scans agree. Laishram's bound makes classification exact for all primes up to 65,536, notwithstanding the infinite definition of R.
+- Direct unordered even pairs number 11,878,865. Integer-packed convolution cross-checks 98,307 coefficients (including the aggregate mixed count, not each orientation separately). A204814 zero controls and A205301 bounded-maxima control match prior data. Reported mixed orientation is from direct exact enumeration, not from the aggregate convolution.
+- Additional exact checks: 22,528 finite threshold steps, 2,047 iterated shift polynomials, 1,904 rational signed Laurent fixtures (560 equal-score and 64 exact positivity conditions). These are sanity checks for proof algebra, not numerical approximations of infinite limits.
