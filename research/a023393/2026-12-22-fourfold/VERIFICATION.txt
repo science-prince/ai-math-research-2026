@@ -1,0 +1,43 @@
+Pinned Lean 4.33.1 --threads=1 --trust=0; independent root rerun exit 0, Python exit 0. Agent validation logs follow.
+
+Exact SHA-256 (UTF-8 with a final LF):
+- FourFold.lean: 53857b5a66af460f3489d0be7c395fe8662b94fa2abb861e8b94846981dd6137
+- replay.py: 69de5896db809b8da4f90b793abf31e9a0f59a18f3ffaa17143b055e0bca9271
+
+'FourFold.noAnchor0' does not depend on any axioms
+'FourFold.noAnchor1' does not depend on any axioms
+'FourFold.noAnchor2' does not depend on any axioms
+'FourFold.noAnchor3' does not depend on any axioms
+'FourFold.noAnchor4' does not depend on any axioms
+'FourFold.noAnchor5' does not depend on any axioms
+'FourFold.noAnchor6' does not depend on any axioms
+'FourFold.noAnchor7' does not depend on any axioms
+'FourFold.noAnchor8' does not depend on any axioms
+'FourFold.noAnchor9' does not depend on any axioms
+'FourFold.noAnchor10' does not depend on any axioms
+'FourFold.tableCertified' does not depend on any axioms
+<stdin>:214:48: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hlen, List.map_cons, List.map_nil] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FourFold.foldMax_le' depends on axioms: [propext]
+'FourFold.bound_sound' depends on axioms: [propext, Quot.sound]
+'FourFold.canAdd_sound' depends on axioms: [propext, Quot.sound]
+'FourFold.canFinish_sound' depends on axioms: [propext, Quot.sound]
+'FourFold.threshold_entry' depends on axioms: [propext, Quot.sound]
+'FourFold.coeff_not_truncated' does not depend on any axioms
+'FourFold.allAnchors' depends on axioms: [propext, Quot.sound]
+'FourFold.noSevenOrbitWord' depends on axioms: [propext, Quot.sound]
+'FourFold.packing25_count' does not depend on any axioms
+'FourFold.packing25_inside' does not depend on any axioms
+'FourFold.packing25_distance' does not depend on any axioms
+'FourFold.packing25_rotates' depends on axioms: [propext, Quot.sound]
+'FourFold.packing25_margin' does not depend on any axioms
+
+
+Prefix counts, no reflection pruning: [11, 57, 301, 1214, 2135, 707, 0]
+All 121 rational threshold entries checked; no legal seven-orbit bin/phase word.
+Sharpness: 25 centers; all 300 pairs checked; max square radius 247949 min square distance 40221
