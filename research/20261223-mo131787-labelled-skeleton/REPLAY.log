@@ -1,0 +1,18 @@
+Python 3.12.16
+skeleton_r 1 total 1 binary 1 sampled_unary 0 neutral_ternary 0
+skeleton_r 2 total 3 binary 1 sampled_unary 2 neutral_ternary 0
+skeleton_r 3 total 22 binary 3 sampled_unary 9 neutral_ternary 1
+skeleton_r 4 total 262 binary 15 sampled_unary 60 neutral_ternary 10
+skeleton_r 5 total 4336 binary 105 sampled_unary 525 neutral_ternary 105
+skeleton_r 6 total 91984 binary 945 sampled_unary 5670 neutral_ternary 1260
+literal_n 1 trees 1 positive_profiles 1
+literal_n 2 trees 3 positive_profiles 5
+literal_n 3 trees 22 positive_profiles 36
+literal_n 4 trees 262 positive_profiles 412
+literal_n 5 trees 4336 positive_profiles 6689
+literal_n 6 trees 91984 positive_profiles 140521
+EGF identities: 129
+literal marked projections: 574705
+exact positive decorated profiles: 147664
+gamma/Dirichlet rational identities: 350
+PASS: exact arithmetic; no floating-point, randomized or SAT checks.
