@@ -1,0 +1,18 @@
+Exact replay: python3 search.py 12000 12 (exit 0)
+e<=3000: e,b pairs=266098; retained orientations=2419082; hits=0
+e<=6000: e,b pairs=1062528; retained orientations=11421854; hits=0
+e<=9000: e,b pairs=2389290; retained orientations=28194472; hits=0
+e<=12000: e,b pairs=4246381; retained orientations=53027604; hits=0
+oriented first-octant entry counts: total 27321; max row 23
+
+Exact replay without the e multiple-of-12 gate: python3 search.py 3000 (exit 0)
+e<=500: e,b pairs=88315; retained orientations=697488; hits=0
+e<=1000: e,b pairs=353407; retained orientations=3318030; hits=0
+e<=1500: e,b pairs=795275; retained orientations=8236686; hits=0
+e<=2000: e,b pairs=1413921; retained orientations=15575472; hits=0
+e<=2500: e,b pairs=2209342; retained orientations=25594092; hits=0
+e<=3000: e,b pairs=3181541; retained orientations=38416724; hits=0
+oriented first-octant entry counts: total 6173; max row 14
+
+Exact independent replay: python3 direct.py 2400 12 (exit 0)
+Independent direct-square replay step 12, e<=2400: 273292020 triples (e,b,a); 130605 geometric survivors; hits 0.
