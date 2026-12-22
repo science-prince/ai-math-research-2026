@@ -1,0 +1,16 @@
+Base 2: first length 7, 4 unordered collisions, sizes/counts [((3, 4), 2), ((3, 5), 1), ((4, 5), 1)].
+  Forward ratio tests 17, distinct visited states 182; reverse counted states 202.
+  Example sizes 3,4, masks 81,108, mean 27.
+  Example sizes 3,5, masks 69,115, mean 23.
+  Example sizes 4,5, masks 92,115, mean 23.
+  Independent literal enumeration: 127 nonempty subsets.
+Base 3: first length 18, 6 unordered collisions, sizes/counts [((7, 10), 2), ((8, 11), 4)].
+  Forward ratio tests 101, distinct visited states 989; reverse counted states 5019.
+  Example sizes 7,10, masks 142865,234695, mean 18712921.
+  Example sizes 8,11, masks 161799,236889, mean 17028257.
+  Independent literal enumeration: 262143 nonempty subsets.
+Base 4: first length 171, 1 unordered collisions, sizes/counts [((145, 157), 1)].
+  Forward ratio tests 8937, distinct visited states 169645; reverse counted states 10738525.
+  Example sizes 145,157, masks 1532210477895433920586497725068289734638363530493431,2221111312874968657752266812421598843482262711827725, mean 15451230516855425869304232768665099497964794849959659201223267951932379026172077578351235918380486213.
+Universal construction: exact exponent, convolution, drift and length fixtures in each base from 2 through 48.
+All checks passed.
