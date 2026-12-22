@@ -1,0 +1,18 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Command: lean --threads=1 --trust=0 -DwarningAsError=true --stdin < Johnson63Local.lean
+Exit 0. Thirteen audited declarations; only propext or Quot.sound where printed. No warnings or errors.
+
+'Johnson63Local.computes_reference' does not depend on any axioms
+'Johnson63Local.oldNextExact' does not depend on any axioms
+'Johnson63Local.graph_certificate' does not depend on any axioms
+'Johnson63Local.reversal_certificate' does not depend on any axioms
+'Johnson63Local.reference_certificate' does not depend on any axioms
+'Johnson63Local.tri_count' does not depend on any axioms
+'Johnson63Local.tri_checks' depends on axioms: [propext]
+'Johnson63Local.theta_count' does not depend on any axioms
+'Johnson63Local.theta_checks' depends on axioms: [propext]
+'Johnson63Local.rank_count' does not depend on any axioms
+'Johnson63Local.rank_checks' depends on axioms: [propext]
+'Johnson63Local.cap_arithmetic' depends on axioms: [propext, Quot.sound]
+'Johnson63Local.genus_of_replacement' depends on axioms: [propext, Quot.sound]
