@@ -1,0 +1,11 @@
+Command: python -B ReplaySeparator.py
+Exact same program run on stdin; exit status 0.
+connector_splices=739741
+edges=6042084
+even_h3=46611
+exhaustive=92853
+odd_padding_branches=248334
+paths=894947
+quadratic=29
+seeded=300
+All consecutive-edge, vertex-simplicity, actual cut-count and exact-cost audits matched.
