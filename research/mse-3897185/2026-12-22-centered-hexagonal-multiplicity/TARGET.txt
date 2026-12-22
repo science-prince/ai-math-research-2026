@@ -1,0 +1,1 @@
+theorem main : ∀ n : ℕ, 4 ≤ n → ¬ Nat.Prime ((n - 1) ^ n + n)
