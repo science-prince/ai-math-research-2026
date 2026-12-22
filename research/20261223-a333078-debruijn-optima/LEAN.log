@@ -1,0 +1,32 @@
+'DeBruijnOptima.sumsBound' depends on axioms: [propext, Quot.sound]
+'DeBruijnOptima.satOfEqual' depends on axioms: [propext, Quot.sound]
+'DeBruijnOptima.oneDefect' depends on axioms: [propext, Quot.sound]
+'DeBruijnOptima.satSumEqual' depends on axioms: [propext]
+'DeBruijnOptima.OneDown.sums' depends on axioms: [propext, Quot.sound]
+'DeBruijnOptima.xorInvol' does not depend on any axioms
+'DeBruijnOptima.xorSwap' does not depend on any axioms
+'DeBruijnOptima.xorFlipBoth' does not depend on any axioms
+'DeBruijnOptima.xorMoveNot' does not depend on any axioms
+'DeBruijnOptima.deriveLift' does not depend on any axioms
+'DeBruijnOptima.liftDerive' does not depend on any axioms
+'DeBruijnOptima.liftFlip' depends on axioms: [propext]
+'DeBruijnOptima.deriveFlip' does not depend on any axioms
+'DeBruijnOptima.fiberTwo' depends on axioms: [propext]
+'DeBruijnOptima.liftHead' does not depend on any axioms
+'DeBruijnOptima.fiberDistinct' does not depend on any axioms
+'DeBruijnOptima.deriveAppendOne' does not depend on any axioms
+'DeBruijnOptima.deriveShift' does not depend on any axioms
+'DeBruijnOptima.deriveZip' depends on axioms: [propext]
+'DeBruijnOptima.zipFlip' depends on axioms: [propext]
+'DeBruijnOptima.zipFlipPrefix' depends on axioms: [propext]
+'DeBruijnOptima.alternatingNec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeBruijnOptima.validEdgeCount' depends on axioms: [propext]
+'DeBruijnOptima.walkCount' depends on axioms: [propext, Quot.sound]
+'DeBruijnOptima.closedCount' depends on axioms: [propext, Quot.sound]
+'DeBruijnOptima.saturatedOneTie' depends on axioms: [propext, Quot.sound]
+'DeBruijnOptima.defectThreeTies' depends on axioms: [propext, Quot.sound]
+'DeBruijnOptima.bothCandidateCaps' depends on axioms: [propext, Quot.sound]
+'DeBruijnOptima.fixedSheetSize' depends on axioms: [propext, Quot.sound]
+'DeBruijnOptima.small1' depends on axioms: [propext]
+'DeBruijnOptima.small2' depends on axioms: [propext]
+'DeBruijnOptima.small3' depends on axioms: [propext]
