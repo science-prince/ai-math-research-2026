@@ -1,0 +1,26 @@
+version: 2.1
+jobs:
+  verify-repair:
+    docker:
+      - image: cimg/base:stable
+    resource_class: large
+    steps:
+      - checkout
+      - run:
+          name: Set up exact official Lean checker and Mathlib cache
+          no_output_timeout: 20m
+          command: bash ci/repair-preflight/prepare.sh
+      - run:
+          name: Validate four exact repair candidates (test only)
+          no_output_timeout: 55m
+          command: python3 -u /tmp/repair-ci-20261223/verify.py
+      - store_artifacts:
+          path: /tmp/repair-ci-20261223/results
+          destination: stock-verdicts
+workflows:
+  verify-repair-only:
+    jobs:
+      - verify-repair:
+          filters:
+            branches:
+              only: ci/repair-preflight-20261223

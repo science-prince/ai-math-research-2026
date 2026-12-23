@@ -1,0 +1,3 @@
+# Temporary CircleCI verification-only branch
+
+Unvalidated candidates submitted solely to the authorized ai-math-research-2026 CI checker; not research results or official submissions. Pinned official OMA checkout and Lean 4.33.1, four-core Linux job, no paid resources authorized. Only results passing the exact stock checker can be prepared for publication. Four targets #337354, #170386, #305857, #330148. No main branch or upstream PR modifications in this preflight.
