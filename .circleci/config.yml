@@ -2,14 +2,16 @@ version: 2.1
 jobs:
   verify-repair:
     docker:
-      - image: cimg/base:stable
+      - image: cimg/python:3.12
     resource_class: large
     steps:
       - checkout
       - run:
           name: Set up exact official Lean checker and Mathlib cache
           no_output_timeout: 20m
-          command: bash ci/repair-preflight/prepare.sh
+          command: |
+            python3 -c 'import sys; print(sys.version); assert sys.version_info >= (3, 10)'
+            bash ci/repair-preflight/prepare.sh
       - run:
           name: Validate four exact repair candidates (test only)
           no_output_timeout: 55m
