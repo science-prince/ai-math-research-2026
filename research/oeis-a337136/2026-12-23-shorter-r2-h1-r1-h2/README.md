@@ -1,0 +1,3 @@
+# a337136-r2-h1-r1-h2: genuine shorter proof
+
+Earlier official PR #336698; incumbent @charlesbreeze credited. The new Dot/GPT-6.2 Sol proof preserves gcd under halving, reducing official proof length 957 → 377. Exact file validated by unmodified official checker at pin 03856ae5454ea1dec38a46f83253bbaa638bc047 / 9097e2f90e66d2f6244209cb1c07f7120d17ec53 / Lean 4.33.1; accepted, guard OK, audit c49a35424c3d5ff45a3c470b272510d6, only propext, Classical.choice, Quot.sound; 661.69 seconds. Official replacement branch prepared; official PR creation pending at archive preparation. This is a shorter verified subproof, not a new solution of the entire original problem.
