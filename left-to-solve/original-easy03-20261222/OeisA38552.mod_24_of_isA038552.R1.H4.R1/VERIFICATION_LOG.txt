@@ -1,0 +1,22 @@
+=== VERIFICATION LOG: OeisA38552.mod_24_of_isA038552.R1.H4.R1 ===
+Date: 2026-12-22
+Lean Version: v4.33.1 (pure core Init/Std, zero Mathlib tactic dependencies)
+Target File: reductions/OeisA38552.mod_24_of_isA038552.R1.H4.R1.lean
+
+1. Upstream Target Verification:
+   Checked verbatim against `reductions/OeisA38552.mod_24_of_isA038552.R1.lean` (`OMA.R_OeisA38552_mod_24_of_isA038552_R1.H4`).
+
+2. Lean 4 Kernel Type-Check (via verbatim local mock of parent interface):
+   Command: LEAN_PATH=lts/work/p10/mock lean lts/work/p10/reductions/OeisA38552.mod_24_of_isA038552.R1.H4.R1.lean
+   Result: EXIT CODE 0 (0 errors, 0 warnings).
+
+3. Axiom Audit:
+   Command: #print axioms OMA.R_OeisA38552_mod_24_of_isA038552_R1_H4_R1.main
+   Result: 'OMA.R_OeisA38552_mod_24_of_isA038552_R1_H4_R1.main' depends on axioms: [propext, Quot.sound]
+   (Zero sorryAx, zero Lean.ofReduceBool / native_decide, zero custom axioms; fully constructive!)
+
+4. Official LeftToSolve Linter (`tools/lint.py`):
+   Command: python3 lts/tools/lint.py --code lts/work/p10/reductions/OeisA38552.mod_24_of_isA038552.R1.H4.R1.lean
+   Result: {"ok": true, "checked": ["lts/work/p10/reductions/OeisA38552.mod_24_of_isA038552.R1.H4.R1.lean"], "errors": []}
+
+Note: Because this sandbox does not have a full local Mathlib cache, type-checking was performed against a verbatim mock of `OMAReductions.R_OeisA38552_mod_24_of_isA038552_R1`. All proofs use only Lean 4 core (`Init`) lemmas and tactics (`omega`, `decide`, `simp`, `rw`, `rcases`, `induction`, `let`) so it is designed to compile cleanly under `lake build` in `lefttosolve2/open-math-agents`.

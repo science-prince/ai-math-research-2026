@@ -1,0 +1,45 @@
+Problem: OeisA259667.conjecture_1.R3.H3.R1 (#7, 11 pts)
+File: reductions/OeisA259667.conjecture_1.R3.H3.R1.lean
+Lean Toolchain: leanprover/lean4:v4.33.1
+formal-conjectures Commit: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Verifier: official tools/check.sh (lefttosolve2/open-math-agents)
+Verdict: accepted
+Reason: kernel accepted; axioms within propext, Classical.choice, Quot.sound
+
+=== Runner Timing & Exit ===
+check times: lint=0.38 prepare=0.19 stage=2.06 build=500.93 lean=352.71 audit=0.08 total=856.34
+EXIT_CODE=0
+
+=== Official OMA Guard & Axiom Audit Log ===
+OMASubmission_2754.lean:3:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_2754.lean:72:18: warning: exponent 2187 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+OMASubmission_2754.lean:79:18: warning: exponent 6561 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+OMA guard: ok
+OMA_AUDIT_25db9e985d4e3390b2736b216815cfd5
+'OMA.R_OeisA259667_conjecture_1_R3_H3_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Raw Verdict JSON ===
+{
+  "file": "reductions/OeisA259667.conjecture_1.R3.H3.R1.lean",
+  "type": "reduction",
+  "problem": "OeisA259667.conjecture_1.R3.H3.R1",
+  "hypotheses": [
+    "∀ v w : ℕ, 4 ≤ v → v < 8 → w % 3 ≠ 0 →\n    (∀ i : ℕ, i < 5 → (113 * w % 243) / 3 ^ i % 3 ≠ 2) →\n    ∃ j : ℕ, v + 6 ≤ j ∧ (2 * 4 ^ (3 ^ v * w) - 1) / 3 ^ j % 3 = 2",
+    "∀ v w : ℕ, 8 ≤ v → w % 3 ≠ 0 →\n    (∀ i : ℕ, i < 9 → (5702 * w % 19683) / 3 ^ i % 3 ≠ 2) →\n    ∃ j : ℕ, v + 10 ≤ j ∧ (2 * 4 ^ (3 ^ v * w) - 1) / 3 ^ j % 3 = 2"
+  ],
+  "module": "OMAReductions.R_OeisA259667_conjecture_1_R3_H3_R1",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_OeisA259667_conjecture_1_R3_H3_R1.main",
+  "imports": "OMAReductions.R_OeisA259667_conjecture_1_R3",
+  "errors": [],
+  "target": "OMA.R_OeisA259667_conjecture_1_R3.H3",
+  "prerequisite": "reductions/OeisA259667.conjecture_1.R3.lean",
+  "needsReduction": "OeisA259667.conjecture_1.R3",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "OMASubmission_2754.lean:3:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2754.lean:72:18: warning: exponent 2187 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\nOMASubmission_2754.lean:79:18: warning: exponent 6561 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\nOMA guard: ok\nOMA_AUDIT_25db9e985d4e3390b2736b216815cfd5\n'OMA.R_OeisA259667_conjecture_1_R3_H3_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

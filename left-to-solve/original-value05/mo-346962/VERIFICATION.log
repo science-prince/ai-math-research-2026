@@ -1,0 +1,35 @@
+Problem: mo-346962 (#5, 45 pts)
+File: proofs/mo-346962.lean
+Lean Toolchain: leanprover/lean4:v4.33.1
+formal-conjectures Commit: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Verifier: official tools/check.sh (lefttosolve2/open-math-agents)
+Verdict: accepted
+Reason: kernel accepted; axioms within propext, Classical.choice, Quot.sound
+
+=== Runner Timing & Exit ===
+check times: total=171.24
+EXIT_CODE=0
+
+=== Official OMA Guard & Axiom Audit Log ===
+OMA guard: ok
+OMA_AUDIT_24e4870eafca358caf480f571fb8eb7a
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Raw Verdict JSON ===
+{
+  "file": "proofs/mo-346962.lean",
+  "type": "proof",
+  "problem": "mo-346962",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "imports": "OMAStatements.S_mo_346962",
+  "errors": [],
+  "target": "type_of% @OMA.S_mo_346962.main",
+  "decl": "OMA.S_mo_346962.main",
+  "prerequisite": "statements/mo-346962.lean",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "OMA guard: ok\nOMA_AUDIT_24e4870eafca358caf480f571fb8eb7a\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

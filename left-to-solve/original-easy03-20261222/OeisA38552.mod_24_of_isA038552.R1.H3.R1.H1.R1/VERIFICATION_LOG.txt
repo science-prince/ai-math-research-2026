@@ -1,0 +1,11 @@
+OFFICIAL tools/check.sh REAL MATHLIB VERIFICATION LOG
+Date: 2026-12-23
+File: reductions/OeisA38552.mod_24_of_isA038552.R1.H3.R1.H1.R1.lean
+EXIT_CODE: 0
+STDERR: check times: lint=0.15 prepare=0.13 stage=0.57 build=27.95 lean=14.03 audit=0.07 total=42.89
+VERDICT: accepted
+REASON: kernel accepted; axioms within propext, Classical.choice, Quot.sound
+RAW LOG:
+OMA guard: ok
+OMA_AUDIT_5260eaea1cbce62e30e790fc52bedb71
+'OMA.R_OeisA38552_mod_24_of_isA038552_R1_H3_R1_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]

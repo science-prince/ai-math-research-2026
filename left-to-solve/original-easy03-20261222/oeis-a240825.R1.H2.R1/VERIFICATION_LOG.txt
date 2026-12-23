@@ -1,0 +1,122 @@
+OFFICIAL tools/check.sh REAL MATHLIB VERIFICATION LOG
+Date: 2026-12-23
+File: reductions/oeis-a240825.R1.H2.R1.lean
+EXIT_CODE: 0
+STDERR: check times: lint=0.42 prepare=0.15 stage=0.85 build=29.20 lean=84.94 audit=0.07 total=115.62
+VERDICT: accepted
+REASON: kernel accepted; axioms within propext, Classical.choice, Quot.sound
+RAW LOG:
+ executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:273:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:284:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:304:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:315:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:326:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:337:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:339:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:234:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:236:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:240:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:242:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:247:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:251:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:253:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:262:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:273:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:284:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:304:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:315:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:326:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:337:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:339:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:371:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:382:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:435:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:479:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:481:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:371:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:382:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:435:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:479:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:481:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:552:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:594:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_1647.lean:552:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_1647.lean:594:76: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMA guard: ok
+OMA_AUDIT_ef00d04af9d76c32db91172bab008dbf
+'OMA.R_oeis_a240825_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]

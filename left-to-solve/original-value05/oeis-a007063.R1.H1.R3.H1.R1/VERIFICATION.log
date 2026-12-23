@@ -1,0 +1,40 @@
+Problem: oeis-a007063.R1.H1.R3.H1.R1 (#8, 8 pts)
+File: reductions/oeis-a007063.R1.H1.R3.H1.R1.lean
+Lean Toolchain: leanprover/lean4:v4.33.1
+formal-conjectures Commit: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Verifier: official tools/check.sh (lefttosolve2/open-math-agents)
+Verdict: accepted
+Reason: kernel accepted; axioms within propext, Classical.choice, Quot.sound
+
+=== Runner Timing & Exit ===
+check times: lint=0.41 prepare=0.15 stage=2.69 build=1135.24 lean=300.38 audit=0.06 total=1438.93
+EXIT_CODE=0
+
+=== Official OMA Guard & Axiom Audit Log ===
+OMA guard: ok
+OMA_AUDIT_684dae4598152df34b622d8168060f17
+'OMA.R_oeis_a007063_R1_H1_R3_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Raw Verdict JSON ===
+{
+  "file": "reductions/oeis-a007063.R1.H1.R3.H1.R1.lean",
+  "type": "reduction",
+  "problem": "oeis-a007063.R1.H1.R3.H1.R1",
+  "hypotheses": [
+    "∀ i : ℕ, 1 ≤ i → ∀ d ∈ ({4, 6} : Finset ℕ), d ≤ 2 * i + 2 →\n    let orb := Nat.rec (motive := fun _ => ℕ) d\n      (fun t r => if 2 * r ≤ 4 * (i + t + 1) + 7 then 2 * r else 2 * r - (4 * (i + t) + 3))\n    ∃ t : ℕ, 2 * (i + t) + 2 ≤ orb t ∧ orb t ≤ 2 * (i + t) + 5",
+    "∀ i : ℕ, 1 ≤ i → ∀ d ∈ ({5, 7} : Finset ℕ), d ≤ 2 * i + 2 →\n    let orb := Nat.rec (motive := fun _ => ℕ) d\n      (fun t r => if 2 * r ≤ 4 * (i + t + 1) + 7 then 2 * r else 2 * r - (4 * (i + t) + 3))\n    ∃ t : ℕ, 2 * (i + t) + 2 ≤ orb t ∧ orb t ≤ 2 * (i + t) + 5"
+  ],
+  "module": "OMAReductions.R_oeis_a007063_R1_H1_R3_H1_R1",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_oeis_a007063_R1_H1_R3_H1_R1.main",
+  "imports": "OMAReductions.R_oeis_a007063_R1_H1_R3",
+  "errors": [],
+  "target": "OMA.R_oeis_a007063_R1_H1_R3.H1",
+  "prerequisite": "reductions/oeis-a007063.R1.H1.R3.lean",
+  "needsReduction": "oeis-a007063.R1.H1.R3",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "OMA guard: ok\nOMA_AUDIT_684dae4598152df34b622d8168060f17\n'OMA.R_oeis_a007063_R1_H1_R3_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

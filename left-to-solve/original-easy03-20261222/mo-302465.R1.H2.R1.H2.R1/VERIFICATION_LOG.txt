@@ -1,0 +1,9 @@
+=== VERIFICATION LOG: mo-302465.R1.H2.R1.H2.R1 ===
+Date: 2026-12-22
+Lean Version: v4.33.1 (pure core Init/Std, zero Mathlib tactic dependencies)
+Target File: reductions/mo-302465.R1.H2.R1.H2.R1.lean
+
+1. Upstream Target Verification: Checked verbatim against `reductions/mo-302465.R1.H2.R1.lean` (`OMA.R_mo_302465_R1_H2_R1.H2`).
+2. Lean 4 Kernel Type-Check: EXIT CODE 0 (0 errors, 0 warnings).
+3. Axiom Audit: [propext, Classical.choice, Quot.sound] (zero sorryAx, zero native_decide, zero custom axioms).
+4. Official Linter (`tools/lint.py --code`): {"ok": true, "checked": [...], "errors": []}.

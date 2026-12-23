@@ -1,0 +1,39 @@
+Problem: oeis-a182580.R2.H2.R1 (#3, 14 pts)
+File: reductions/oeis-a182580.R2.H2.R1.lean
+Lean Toolchain: leanprover/lean4:v4.33.1
+formal-conjectures Commit: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Verifier: official tools/check.sh (lefttosolve2/open-math-agents)
+Verdict: accepted
+Reason: kernel accepted; axioms within propext, Classical.choice, Quot.sound
+
+=== Runner Timing & Exit ===
+check times: lint=0.53 prepare=0.12 stage=2.79 build=416.32 lean=296.79 audit=0.06 total=716.62
+
+=== Official OMA Guard & Axiom Audit Log ===
+OMA guard: ok
+OMA_AUDIT_c8b99935f04190feffb7f012aa7992b2
+'OMA.R_oeis_a182580_R2_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Raw Verdict JSON ===
+{
+  "file": "reductions/oeis-a182580.R2.H2.R1.lean",
+  "type": "reduction",
+  "problem": "oeis-a182580.R2.H2.R1",
+  "hypotheses": [
+    "∀ k : ℕ, 12 < k → ∀ c0 c1 c2 c3 : ℕ,\n    c0 ≤ c1 → c1 ≤ c2 → c2 ≤ c3 → k + 1 ≤ c3 → c3 ≤ 2 * k - 2 →\n    ∀ t < fib (2 * k + 2) + fib (2 * k) - 1,\n      t ^ 2 + (fib (2 * c0) + fib (2 * c1 + 1) + fib (2 * c2 + 2) + fib (2 * c3 + 3)) ≠\n        (fib (2 * k + 2) + fib (2 * k)) ^ 2 + 1",
+    "∀ k : ℕ, 12 < k → ∀ c0 c1 c2 c3 : ℕ,\n    c0 ≤ c1 → c1 ≤ c2 → c2 ≤ c3 → c3 ≤ 2 * k - 1 →\n    ∀ t < fib (2 * k + 2) + fib (2 * k) - 1,\n      t ^ 2 + 1 + (fib (2 * c0) + fib (2 * c1 + 1) + fib (2 * c2 + 2) + fib (2 * c3 + 3)) ≠\n        fib (4 * k + 3)"
+  ],
+  "module": "OMAReductions.R_oeis_a182580_R2_H2_R1",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_oeis_a182580_R2_H2_R1.main",
+  "imports": "OMAReductions.R_oeis_a182580_R2",
+  "errors": [],
+  "target": "OMA.R_oeis_a182580_R2.H2",
+  "prerequisite": "reductions/oeis-a182580.R2.lean",
+  "needsReduction": "oeis-a182580.R2",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "OMA guard: ok\nOMA_AUDIT_c8b99935f04190feffb7f012aa7992b2\n'OMA.R_oeis_a182580_R2_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

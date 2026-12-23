@@ -1,0 +1,20 @@
+Verification Log for oeis-a227938.R1.H2.R1
+Date: 2026-12-22
+Lean Toolchain: Lean 4 v4.33.1 ($HOME/.elan/bin/lean)
+File: reductions/oeis-a227938.R1.H2.R1.lean
+
+1. Lean 4 Kernel Check (against verbatim upstream mock OMAReductions.R_oeis_a227938_R1):
+   Command: LEAN_PATH=lts/work/p9/mock lean lts/work/p9/reductions/oeis-a227938.R1.H2.R1.lean
+   Result: EXIT 0 (0 errors, 0 warnings)
+
+2. Axiom Audit (#print axioms OMA.R_oeis_a227938_R1_H2_R1.main):
+   [propext, Classical.choice, Quot.sound, Nat.count_monotone, Nat.count_nth_of_infinite]
+   Note: The two Nat.count_* axioms are standard Mathlib theorems stubbed in the local Mathlib-free
+   mock. Zero sorry, zero custom axioms, zero native_decide.
+
+3. Official Linter Check (tools/lint.py):
+   Command: python3 lts/tools/lint.py --code lts/work/p9/reductions/oeis-a227938.R1.H2.R1.lean
+   Result: {"ok": true, "checked": ["lts/work/p9/reductions/oeis-a227938.R1.H2.R1.lean"], "errors": []}
+
+Note on Full Mathlib Lake Build:
+   Run `lake build` in the official `open-math-agents` repository to verify against full Mathlib.

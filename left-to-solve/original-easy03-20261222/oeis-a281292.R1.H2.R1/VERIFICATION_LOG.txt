@@ -1,0 +1,11 @@
+OFFICIAL tools/check.sh REAL MATHLIB VERIFICATION LOG
+Date: 2026-12-23
+File: reductions/oeis-a281292.R1.H2.R1.lean
+EXIT_CODE: 0
+STDERR: check times: lint=0.42 prepare=0.16 stage=0.80 build=39.37 lean=9.80 audit=0.07 total=50.61
+VERDICT: accepted
+REASON: kernel accepted; axioms within propext, Classical.choice, Quot.sound
+RAW LOG:
+OMA guard: ok
+OMA_AUDIT_da6f809d578b50db54698ce3a9f4ac4a
+'OMA.R_oeis_a281292_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
