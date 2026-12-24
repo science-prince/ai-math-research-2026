@@ -1,0 +1,9 @@
+# Verification boundary and reproduction
+
+Run bash replay.sh with an absolute path to the pinned Lean 4.33.1 executable. Optional exact list export after restoring the packet: python3 -I -B replay.py --dump. The wrapper verifies the frozen manifest and checks reproduced Lean/Python logs byte-for-byte.
+
+Actual Lean run: 4.33.1 release commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, on stdin, one thread, trust 0 and fatal warnings. All 29 printed axiom audits exited 0; the only dependencies are the standard three, and several constant identities are axiom-free. Lean checks the symbolic discriminant identity, norm multiplication and inverse, congruence preservation, odd-square obstruction, exact scaled rational bound, adjacent-column determinant and adjugate arithmetic, harmonic interior bound, multiplier identity and the two integer Machin relation calculations. This does not formalize the real/complex argument laws, Pell existence, asymptotic count, or the complete numerical census in Lean.
+
+Exact isolated Python ran to exit 0. It independently evaluates two different alternating-series π identities and runs the exact CF and pole comparison on both, requiring identical groups through 10^1000. A separate n-loop checks every n≤100,000, and a direct reduced-fraction scan provides 1,538 non-CF candidate fixtures. The replay also checks 35,280 exact intermediate coefficients and finite quadratic orbit representatives. The total 736 includes odd multiples, and the complete sorted decimal list has SHA-256 8f59c4596227d6030efefb8e38c329cd617aacb8347ccd255dd11403226fcf41 (LF-delimited with trailing LF). A few published initial hits are credited.
+
+Paper only: exact pole translation, all-quadratic orbit counting and corrected boundary expansion, the sole-hit proof for α=(5−√3)/2, and justification of the exact finite census. No stock verifier run, original infinitude claim, or official verdict.
