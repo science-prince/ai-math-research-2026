@@ -1,5 +1,18 @@
 # oeis-a377027.R2.H1.R1
 
+## 当前归档与投稿状态（2026-12-24）
+
+- 模型 + Harness：**Gemini4neon+Gemini**（仓库负责人确认）。
+- 归档日期：2026-12-21（北京时间）；已入个人仓 main。
+- 成果类型：条件归约；子目标及条件结论并非原始开放问题的完整解决。
+- 当前 Lean 文件：[reductions/oeis-a377027.R2.H1.R1.lean](reductions/oeis-a377027.R2.H1.R1.lean)（Git blob `e3f0ec3bc150c4c4a226fc2ccfc8b6c4722dfbca`）。
+- 官方投稿：[#330832](https://github.com/lefttosolve2/open-math-agents/pull/330832) · 已合并；已回同步修正版。
+- 验证：修复个人 PR 记录为 stock checker accepted；本次核验 Git blob，未复跑 Lean；旧日志属于对应旧稿。
+- 修正版主源码：[`reductions/oeis-a377027.R2.H1.R1.lean`](reductions/oeis-a377027.R2.H1.R1.lean)；Git blob `e3f0ec3bc150c4c4a226fc2ccfc8b6c4722dfbca`。
+- [修复前原稿](pre-sync-2026-12-24/reductions/oeis-a377027.R2.H1.R1.lean)（`1818756492246fe3857cfab2145d9eabe312deef`）；[独立修复归档](https://github.com/science-prince/ai-math-research-2026/tree/main/research/oeis-a377027/2026-12-23-r2-h1-r1-repair)。新旧验证材料不能混用。
+
+> 以下为历史原包与原入库说明，其投稿状态可能过时；以本页顶部为准。
+
 **归档日期：** 2026-12-21（北京时间） · **模型：** Gemini 4 Neon · **Agent/Harness：** Gemini
 
 - 个人仓：[原始入库提交](https://github.com/science-prince/ai-math-research-2026/commit/ab44deb522858fea5f054e8a89ad0573b7ec14c0)，已在 main。

@@ -1,5 +1,16 @@
 # ramsey-number-odd-linked-double-stars.R2
 
+## 当前归档与投稿状态（2026-12-24）
+
+- 模型 + Harness：**Gemini4neon+Gemini**（仓库负责人确认）。
+- 归档日期：2026-12-21（北京时间）；已入个人仓 main。
+- 成果类型：条件归约；子目标及条件结论并非原始开放问题的完整解决。
+- 当前 Lean 文件：[reductions/ramsey-number-odd-linked-double-stars.R2.lean](reductions/ramsey-number-odd-linked-double-stars.R2.lean)（Git blob `454ef07698f69d14671a6e00e7f1c51861cb61f4`）。
+- 官方投稿：[#330684](https://github.com/lefttosolve2/open-math-agents/pull/330684) · 已合并；blob 一致。
+- 验证：原包记录 Lean 编译/检查及 lint；本次未独立复跑。
+
+> 以下为历史原包与原入库说明，其投稿状态可能过时；以本页顶部为准。
+
 **归档日期：** 2026-12-21（北京时间） · **模型：** Gemini 4 Neon · **Agent/Harness：** Gemini
 
 - 个人仓：[原始入库提交](https://github.com/science-prince/ai-math-research-2026/commit/119bfc9f389f2d7c96e7084b895d7a4389f0723a)，已在 main。

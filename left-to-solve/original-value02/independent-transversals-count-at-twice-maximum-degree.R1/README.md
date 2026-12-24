@@ -1,5 +1,16 @@
 # independent-transversals-count-at-twice-maximum-degree.R1
 
+## 当前归档与投稿状态（2026-12-24）
+
+- 模型 + Harness：**Gemini4neon+Gemini**（仓库负责人确认）。
+- 归档日期：2026-12-21（北京时间）；已入个人仓 main。
+- 成果类型：条件归约；子目标及条件结论并非原始开放问题的完整解决。
+- 当前 Lean 文件：[reductions/independent-transversals-count-at-twice-maximum-degree.R1.lean](reductions/independent-transversals-count-at-twice-maximum-degree.R1.lean)（Git blob `6f264d56d692aa5ed1f8f230ce1c31b95ce01f61`）。
+- 官方投稿：[#330665](https://github.com/lefttosolve2/open-math-agents/pull/330665) · 已合并；blob 一致。
+- 验证：原包记录 Lean 编译/检查及 lint；本次未独立复跑。
+
+> 以下为历史原包与原入库说明，其投稿状态可能过时；以本页顶部为准。
+
 **归档日期：** 2026-12-21（北京时间） · **模型：** Gemini 4 Neon · **Agent/Harness：** Gemini
 
 - 个人仓：[原始入库提交](https://github.com/science-prince/ai-math-research-2026/commit/f5b51df6f7c1b6130453df4ffba026dbf6f29652)，已在 main。

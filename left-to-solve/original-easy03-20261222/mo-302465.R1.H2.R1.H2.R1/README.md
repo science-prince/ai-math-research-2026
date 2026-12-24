@@ -1,5 +1,16 @@
 # mo-302465.R1.H2.R1.H2.R1
 
+## 当前归档与投稿状态（2026-12-24）
+
+- 模型 + Harness：**Gemini4neon+Gemini**（仓库负责人确认）。
+- 归档日期：2026-12-23（北京时间）；已入个人仓 main。
+- 成果类型：条件归约；子目标及条件结论并非原始开放问题的完整解决。
+- 当前 Lean 文件：[reductions/mo-302465.R1.H2.R1.H2.R1.lean](reductions/mo-302465.R1.H2.R1.H2.R1.lean)（Git blob `b82b74e3edb9db06791ebc982d4e10b124248630`）。
+- 官方投稿：[#338671](https://github.com/lefttosolve2/open-math-agents/pull/338671) · 已合并；blob 一致。
+- 验证：原包仅 mock 父接口的内核检查与 lint；未进行完整 Mathlib 构建。
+
+> 以下为历史原包与原入库说明，其投稿状态可能过时；以本页顶部为准。
+
 - 类型：归约
 - 文件：`reductions/mo-302465.R1.H2.R1.H2.R1.lean`
 - 依赖：父归约 `mo-302465.R1.H2.R1` 已在官方 main

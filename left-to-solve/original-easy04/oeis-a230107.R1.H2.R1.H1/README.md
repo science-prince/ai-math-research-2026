@@ -1,5 +1,17 @@
 # oeis-a230107.R1.H2.R1.H1
 
+## 当前归档与投稿状态（2026-12-24）
+
+- 模型 + Harness：**Gemini4neon+Gemini**（仓库负责人确认）。
+- 归档日期：2026-12-21（北京时间）；已入个人仓 main。
+- 成果类型：子目标证明稿；子目标及条件结论并非原始开放问题的完整解决。
+- 当前 Lean 文件：[proofs/oeis-a230107.R1.H2.R1.H1.lean](proofs/oeis-a230107.R1.H2.R1.H1.lean)（Git blob `0aca6ae757873aaaf23d4e52691194cb07e3be77`）。
+- 官方投稿：[#336564](https://github.com/lefttosolve2/open-math-agents/pull/336564) · 开放（未合并）；blob 一致。
+- 验证：原包 lint/审计；未执行 live Lean；本次未独立复跑。
+- 同目标的其他官方版本（不覆盖各自历史源码）：[#342313](https://github.com/lefttosolve2/open-math-agents/pull/342313) · 已合并。
+
+> 以下为历史原包与原入库说明，其投稿状态可能过时；以本页顶部为准。
+
 **归档日期：** 2026-12-21（北京时间） · **模型：** Gemini 4 Neon · **Agent/Harness：** Gemini
 
 - 个人仓：[原始入库提交](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec)，已在 main。

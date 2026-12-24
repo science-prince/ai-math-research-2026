@@ -1,5 +1,18 @@
 # mse-5049175.R2.H1.R1.H1
 
+## 当前归档与投稿状态（2026-12-24）
+
+- 模型 + Harness：**Gemini4neon+Gemini**（仓库负责人确认）。
+- 归档日期：2026-12-21（北京时间）；已入个人仓 main。
+- 成果类型：子目标证明稿；子目标及条件结论并非原始开放问题的完整解决。
+- 当前 Lean 文件：[proofs/mse-5049175.R2.H1.R1.H1.lean](proofs/mse-5049175.R2.H1.R1.H1.lean)（Git blob `5d9666bb4ec65346985bc01ba8164b7ccbb41199`）。
+- 官方投稿：[#336563](https://github.com/lefttosolve2/open-math-agents/pull/336563) · 已合并；已回同步修正版。
+- 验证：修复个人 PR 记录为 stock checker accepted；本次核验 Git blob，未复跑 Lean；旧日志属于对应旧稿。
+- 修正版主源码：[`proofs/mse-5049175.R2.H1.R1.H1.lean`](proofs/mse-5049175.R2.H1.R1.H1.lean)；Git blob `5d9666bb4ec65346985bc01ba8164b7ccbb41199`。
+- [修复前原稿](pre-sync-2026-12-24/proofs/mse-5049175.R2.H1.R1.H1.lean)（`c3485ed61e525a7c8fad8b32e136c217299229a3`）；[独立修复归档](https://github.com/science-prince/ai-math-research-2026/tree/main/research/mse-5049175/2026-12-23-compile-repair-336563)。新旧验证材料不能混用。
+
+> 以下为历史原包与原入库说明，其投稿状态可能过时；以本页顶部为准。
+
 **归档日期：** 2026-12-21（北京时间） · **模型：** Gemini 4 Neon · **Agent/Harness：** Gemini
 
 - 个人仓：[原始入库提交](https://github.com/science-prince/ai-math-research-2026/commit/5e6770f783afd8387e26b243191c418452b758ec)，已在 main。
