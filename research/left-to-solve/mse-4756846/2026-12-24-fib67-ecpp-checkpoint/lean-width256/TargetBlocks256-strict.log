@@ -1,0 +1,44 @@
+TargetBlocks256.lean:85:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'_private.TargetBlocks256.0.Fib67Check.ecAdd_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TargetBlocks256.0.Fib67Check.ecMul_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TargetBlocks256.0.Fib67Check.point_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TargetBlocks256.0.Fib67Check.checkPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TargetBlocks256.0.Fib67Check.checkedLucas' depends on axioms: [propext, Classical.choice, Quot.sound]
+TargetBlocks256.lean:438:28: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TargetBlocks256.lean:445:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+TargetBlocks256.lean:448:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+TargetBlocks256.lean:438:28: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TargetBlocks256.lean:465:52: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TargetBlocks256.lean:472:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+TargetBlocks256.lean:475:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+TargetBlocks256.lean:465:52: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'_private.TargetBlocks256.0.Fib67Check.jDouble_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TargetBlocks256.0.Fib67Check.jPair_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TargetBlocks256.0.Fib67Check.jAdd_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TargetBlocks256.0.Fib67Check.jMul_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TargetBlocks256.0.Fib67Check.checkPrimeJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TargetBlocks256.0.Fib67Check.jMul_of_block' depends on axioms: [propext, Quot.sound]
+'_private.TargetBlocks256.0.Fib67Check.prefix_0_0' depends on axioms: [propext, Quot.sound]
+'_private.TargetBlocks256.0.Fib67Check.prefix_1_1' depends on axioms: [propext, Quot.sound]
+
+real	0m17.876s
+user	0m14.606s
+sys	0m1.650s
