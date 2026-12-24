@@ -1,0 +1,35 @@
+row certificate A,Q,r,E,T,span,mask 50805 127428 127428 49314 127428 -43 43 2923681486683030360754301968553686908524952551423
+trying paired certificate 86 49314
+pair state anchor,masks,dependency,initial bits,guard closure,cycle sizes 49314 (958836462648614691477738733586540355762694966476799, 2034410234457407645666608138664767749727531651039231) [0, 1, 64, 66, 63, 65, 62, 67, 68, 69, 71, 70, 74, 75, 72, 76, 73, 77, 78, 81, 79, 80, 83, 82, 85, 84, 3, 2, 4, 5, 6, 7, 9, 8, 11, 10, 12, 13, 14, 16, 15, 19, 17, 18, 22, 24, 21, 23, 20, 25, 26, 27, 29, 28, 32, 33, 30, 34, 31, 35, 36, 39, 37, 38, 41, 40, 43, 42, 45, 44, 46, 47, 48, 49, 51, 50, 53, 52, 54, 55, 56, 58, 57, 61, 59, 60] [0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0] 0 [(1, 1), (1, 1), (42, 42), (42, 42)]
+row prime-divisor witnesses (first-row code 1) 1 5351976 [(2, (1, 43, -43)), (3, (0, 43, -43)), (7, (0, 43, -43)), (37, (3, -43, 43)), (41, (3, -43, 43))]
+row prime-divisor witnesses (first-row code 1) 0 5351976 [(2, (1, -43, 43)), (3, (0, -43, 43)), (7, (0, -43, 43)), (37, (3, 43, -43)), (41, (3, 43, -43))]
+row certificate A,Q,r,E,T,span,mask 43944 88 88 43682 88 -44 44 5846067584070022136473887878733634569291931058175
+row certificate A,Q,r,E,T,span,mask 43682 3960 3960 42599 3960 -45 45 1494202721207495320305546098402432125737097070903295
+row certificate A,Q,r,E,T,span,mask 42599 3960 3960 42244 3960 -45 45 189617207640405761060552142922564683753823666175
+row certificate A,Q,r,E,T,span,mask 62044 174240 174240 60849 174240 -46 46 2993103755789475443487971660469150698956751194030079
+phase 0 d 91 completed offsets 0 last band defect -1
+state repeat 91 [ 60849, 65165760 ] -1139015681,-2061533187,268472569,7864
+phase 1000 d 91 completed offsets 174240000 last band defect -1
+phase 2000 d 91 completed offsets 348480000 last band defect -1
+phase 3000 d 91 completed offsets 522720000 last band defect -1
+phase 4000 d 91 completed offsets 696960000 last band defect -1
+phase 5000 d 91 completed offsets 871200000 last band defect -1
+phase 6000 d 91 completed offsets 1045440000 last band defect -1
+phase 7000 d 91 completed offsets 1219680000 last band defect -1
+phase 8000 d 91 completed offsets 1393920000 last band defect -1
+phase 9000 d 91 completed offsets 1568160000 last band defect -1
+phase 10000 d 91 completed offsets 1742400000 last band defect -1
+phase 11000 d 91 completed offsets 1916640000 last band defect -1
+phase 12000 d 91 completed offsets 2090880000 last band defect -1
+phase 13000 d 91 completed offsets 2265120000 last band defect -1
+phase 14000 d 91 completed offsets 2439360000 last band defect -1
+phase 15000 d 91 completed offsets 2613600000 last band defect -1
+phase 16000 d 91 completed offsets 2787840000 last band defect -1
+state repeat 92 [ 60849, 2932459200 ] 1139277823,2061502466,-33591546,8519
+all states repeat [ 60849, 2932459200 ] -1139015681,-2061533187,268472569,7864;1139277823,2061502466,-33591546,8519;
+{
+  found: [ [ 60849, 65165760 ], [ 60849, 2932459200 ], [ 60849, 2932459200 ] ],
+  firstDefect: -1,
+  lastDefect: -1,
+  tailDefects: 0
+}

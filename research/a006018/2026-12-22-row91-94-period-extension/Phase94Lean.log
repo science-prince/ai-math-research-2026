@@ -1,0 +1,15 @@
+<stdin>:35:15: warning: This simp argument is unused:
+  Nat.add_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [iter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Lucky94PhaseData.iter_add' does not depend on any axioms
+'Lucky94PhaseData.pow_checksum' does not depend on any axioms
+'Lucky94PhaseData.lookup_correct' depends on axioms: [propext, Quot.sound]
+'Lucky94PhaseData.binary_correct' depends on axioms: [propext, Quot.sound]
+'_private._stdin.0.Lucky94PhaseData.returns_small' does not depend on any axioms
+'Lucky94PhaseData.returns' depends on axioms: [propext, Quot.sound]
+'_private._stdin.0.Lucky94PhaseData.smaller_checks' depends on axioms: [propext]
+'Lucky94PhaseData.no_prime_quotient_return' depends on axioms: [propext, Quot.sound]

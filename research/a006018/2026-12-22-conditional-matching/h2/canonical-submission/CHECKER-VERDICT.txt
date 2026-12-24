@@ -1,0 +1,8 @@
+Observed Colab checker output (verbatim selected lines; benign linter warnings omitted):
+A006018_ZERO_BYTE_CACHE_FIXED 1498
+A006018_OFFLINE_FIXED_CHECK_START
+A006018_OFFLINE_FIXED_CHECK_EXIT 0
+{"file": "proofs/oeis-a006018.R1.H2.R1.H2.lean", "type": "step", "problem": "oeis-a006018.R1.H2.R1.H2", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_oeis_a006018_R1_H2_R1", "errors": [], "target": "OMA.R_oeis_a006018_R1_H2_R1.H2", "prerequisite": "reductions/oeis-a006018.R1.H2.R1.lean", "needsReduction": "oeis-a006018.R1.H2.R1", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"}
+OMA guard: ok
+OMA_AUDIT_18493f556c42ea3ba638e64a1d584c44
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
