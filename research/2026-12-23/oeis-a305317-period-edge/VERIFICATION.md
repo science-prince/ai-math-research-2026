@@ -1,0 +1,5 @@
+# Verification
+
+Run bash replay.sh /absolute/path/to/lean, with Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6. The verifier checks the manifest, runs Lean with one thread, trust=0 and warnings fatal, compares both logs and verifies all 23 printed axiom lists. Only standard propext, Classical.choice, Quot.sound occur. Core.lean is standalone Lean core, with explicit auxiliary rational equalities and discrete parity/divisibility audits. No sorry, new axiom, or native_decide.
+
+Exact isolated Python reconstructs 3,835 Farey/Vieta triple labels and 574,536 CF digits via the integer quadratic Gauss recurrence; independent KMP word-period checks, balanced gaps, and 222 extrema checks. It cross-checks 6,368 exact Farey substitutions, 558 positive Perron brackets and 186 neighbor-shift identities in exact quadratic fields, and 2,052 translated primitive triangle counts with an independent gcd count. No floating-point tests or external calls. These checks do not formalize the full-period coding bridge, PF analysis or stable norm asymptotic.
