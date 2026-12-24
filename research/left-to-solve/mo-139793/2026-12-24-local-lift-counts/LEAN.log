@@ -1,0 +1,19 @@
+'GaussianLocal.genuineTrialCounts' does not depend on any axioms
+'GaussianLocal.primitiveNormResidues' does not depend on any axioms
+'GaussianLocal.normShiftFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLocal.positiveNorms' depends on axioms: [propext]
+'GaussianLocal.quaternionNorms' depends on axioms: [propext]
+'GaussianLocal.blockDets' depends on axioms: [propext]
+'GaussianLocal.rightQuaternionDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLocal.nonnegativeRanks' depends on axioms: [propext]
+'GaussianLocal.quaternionRanks' depends on axioms: [propext]
+'GaussianLocal.quaternionHalfDetWitness' depends on axioms: [propext]
+'GaussianLocal.isAntiDifference' depends on axioms: [propext, Quot.sound]
+'GaussianLocal.doubledAntiImage' depends on axioms: [propext, Quot.sound]
+'GaussianLocal.gaussianHalfTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLocal.rankTwoFour' does not depend on any axioms
+'GaussianLocal.rankFourTotals' does not depend on any axioms
+'GaussianLocal.smallerRanks' does not depend on any axioms
+'GaussianLocal.oddExamples' does not depend on any axioms
+'GaussianLocal.oddNormSeeds' does not depend on any axioms
+'GaussianLocal.normBitStep' depends on axioms: [propext, Classical.choice, Quot.sound]
