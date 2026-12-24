@@ -1,0 +1,16 @@
+{
+  "fourOuter": {
+    "chunk_id": "53bdf8",
+    "wall_time_seconds": 0.022000337,
+    "exit_code": 0,
+    "original_token_count": 51,
+    "output": "{\"radius_milliradii_by_inner\": [[3500, 3, 4]], \"radial_nodes\": 39, \"angular_boxes\": 20, \"angular_certificate_nodes\": 64, \"exact_rows\": 221, \"reuse_cut_gaps\": 320, \"minimum_positive_cycle_margin\": 680}\n"
+  },
+  "fiveOuter": {
+    "chunk_id": "00fa65",
+    "wall_time_seconds": 0.000042381,
+    "exit_code": 0,
+    "original_token_count": 46,
+    "output": "{\"radial_nodes\": 19, \"angular_boxes\": 10, \"closed_cycles\": 40, \"min_ticks\": 4689, \"Taylor_rows\": 41, \"allowed_insertion_indices\": [4, 5], \"forbidden_insertion_indices\": [1, 2, 3, 6]}\n"
+  }
+}
