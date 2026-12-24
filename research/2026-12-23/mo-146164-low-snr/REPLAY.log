@@ -1,0 +1,11 @@
+gamma moment checks 252 tensor nodes 7456 direct paths 44456
+dirichlet mixed moments 3100 sample C alpha=1 25/108 singular rank-two C alpha=2 512/729
+exact Schur/trace/projection vertex fixtures 1152
+signed Stieltjes remainders and log-convex error fixtures 1368 gamma polynomial IBP 160
+two-pilot exact moment / m! (rounded down) 16 0.260153588872 0.209348183272
+two-pilot exact moment / m! (rounded down) 32 0.242780774219 0.221526943636
+two-pilot exact moment / m! (rounded down) 64 0.236510442279 0.226698008834
+two-pilot exact moment / m! (rounded down) 128 0.233888053382 0.229129980706
+two-pilot exact moment / m! (rounded down) 256 0.232660991977 0.230315099417
+two-pilot exact moment / m! (rounded down) 512 0.232065614459 0.230900557445
+theorem reference C = 25/108 (finite computations are not limit proofs)
