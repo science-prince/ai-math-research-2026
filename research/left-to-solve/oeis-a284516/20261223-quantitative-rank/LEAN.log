@@ -1,0 +1,6 @@
+'DecimalRank.fin_injection_le' depends on axioms: [propext, Quot.sound]
+'DecimalRank.bridge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalRank.bounded_prefix_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalRank.zero_padding_remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalRank.take_drop_extract' depends on axioms: [propext]
+'DecimalRank.bridge_strip_injective' depends on axioms: [propext, Classical.choice, Quot.sound]

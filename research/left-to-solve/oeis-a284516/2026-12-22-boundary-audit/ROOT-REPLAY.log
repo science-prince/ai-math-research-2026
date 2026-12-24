@@ -1,0 +1,10 @@
+12000 family: 510 positive numeral instances pass the four tests and fail mandatory-left consistency
+mandatory-left obstruction counts (1..5 digits): [0, 0, 0, 0, 310]
+period: 10000 legal positions, 10000 occurrences of bare 30, 80 explicit distinct term words
+alphabet 0..0: 3 reachable states, 3 edges, 0 live states
+alphabet 0..1: 15 reachable states, 18 edges, 0 live states
+alphabet 0..2: 180 reachable states, 265 edges, 30 live states
+alphabet 0..3: 5903 reachable states, 9722 edges, 731 live states
+all reduced-alphabet prefixes of lengths 1..8 agree between rolling and nearest-neighbor checks
+reduced 0..3 graph distinguishes bare factor 30 from possible whole term 30
+25000 seeded full-decimal rolling-window comparisons passed (full graph not built)

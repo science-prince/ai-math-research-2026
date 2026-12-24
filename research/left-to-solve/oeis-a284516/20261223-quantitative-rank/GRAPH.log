@@ -1,0 +1,7 @@
+closed reachable states=7828624 edges=14643537
+live=2703421 liveedges=5813772 finite_dead=5125203 sinks=2515437 max_dead_path=9 max_to_zero=25 max_from_zero=23
+viable_boundary=2447111 max_nonzero_to_zero=26
+tag_length=16 prior_return_words=620 certified_return_words_at_least=624 required=624
+C_sync=113 completion_bound=25 initial_boundary_viable=1
+exact_spectral_ratios=1594684810511/663861357540..2693769444592/1121406173017
+2.4021352 < lambda < 2.4021355

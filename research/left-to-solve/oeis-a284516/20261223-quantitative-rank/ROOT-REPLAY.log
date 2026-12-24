@@ -1,0 +1,13 @@
+BLOCKED.md: OK
+Core.lean: OK
+GRAPH.log: OK
+LEAN.log: OK
+PROGRESS.md: OK
+PROOF.md: OK
+REPLAY.log: OK
+SOURCES.md: OK
+VERIFICATION.md: OK
+graph.cpp: OK
+replay.py: OK
+replay.sh: OK
+strict Lean, complete graph witness and independent literal replay match
