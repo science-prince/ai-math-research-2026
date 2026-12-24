@@ -1,0 +1,41 @@
+'MO138287Rainbow.mass_nil' does not depend on any axioms
+'MO138287Rainbow.loss_nil' does not depend on any axioms
+'MO138287Rainbow.mass_cons' does not depend on any axioms
+'MO138287Rainbow.loss_cons' does not depend on any axioms
+'MO138287Rainbow.mass_append' depends on axioms: [propext]
+'MO138287Rainbow.loss_append' depends on axioms: [propext]
+'MO138287Rainbow.residues_length' depends on axioms: [propext]
+'MO138287Rainbow.residues_mem' depends on axioms: [propext]
+'MO138287Rainbow.modular_cancel_zero' depends on axioms: [propext, Quot.sound]
+'MO138287Rainbow.repeated_residue_split' depends on axioms: [propext, Quot.sound]
+'MO138287Rainbow.drop_zero_cycle' depends on axioms: [propext]
+'MO138287Rainbow.simple_residue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO138287Rainbow.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO138287Rainbow.mass_le' depends on axioms: [propext, Quot.sound]
+'MO138287Rainbow.zero_padding' depends on axioms: [propext, Quot.sound]
+'MO138287Rainbow.replicate_padding' depends on axioms: [propext]
+'MO138287Rainbow.finite_fill_step' depends on axioms: [propext, Quot.sound]
+'MO138287Rainbow.residue_bounded_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO138287Rainbow.fixed_loss_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO138287Rainbow.residue_zero_shift' depends on axioms: [propext, Quot.sound]
+'MO138287Rainbow.cyclic_slot_injective' depends on axioms: [propext, Quot.sound]
+'MO138287Rainbow.contiguous_sum_slot' depends on axioms: [propext, Quot.sound]
+'MO138287Rainbow.endpoint_covers_initial' depends on axioms: [propext, Quot.sound]
+'MO138287StarBlocks.finish_append' does not depend on any axioms
+'MO138287StarBlocks.scans_append' depends on axioms: [propext]
+'MO138287StarBlocks.finish_scan' depends on axioms: [propext]
+'MO138287StarBlocks.legal_append' depends on axioms: [propext]
+'MO138287StarBlocks.step_independent' does not depend on any axioms
+'MO138287StarBlocks.finish_independent' does not depend on any axioms
+'MO138287StarBlocks.legal_nodup_of_ready' depends on axioms: [propext]
+'MO138287StarBlocks.star_emit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO138287StarBlocks.all_stars_emit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO138287StarBlocks.ready_singles_then_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO138287StarBlocks.min_sum_le_sum_min' depends on axioms: [propext, Quot.sound]
+'MO138287StarBlocks.incidence_capacity' depends on axioms: [propext, Quot.sound]
+'MO138287StarBlocks.blocked_capacity' depends on axioms: [propext, Quot.sound]
+'MO138287EdgeCover.other_neighbour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO138287EdgeCover.erase_preserves_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO138287EdgeCover.minimal_cover_leaf_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO138287EdgeCover.star_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO138287EdgeCover.rainbow_block' does not depend on any axioms
