@@ -1,0 +1,21 @@
+Independent exact lift replay: python3 lift.py (exit 0)
+p=3 k=1: 0; base 0; eps 0; formula 0
+pairs at p=3: []
+p=3 k=2: 0; base 0; eps 0; formula 0
+p=3 k=3: 0; base 0; eps 0; formula 0
+p=7 k=1: 5; base 5; eps 1; formula 5
+pairs at p=7: [(0, 0), (0, 1), (1, 0), (1, 1), (4, 4)]
+p=7 k=2: 245; base 5; eps 1; formula 245
+p=7 k=3: 7301; base 5; eps 1; formula 7301
+p=7 k=4: 357749; base 5; eps 1; formula 357749
+p=11 k=1: 4; base 4; eps 0; formula 4
+pairs at p=11: [(0, 6), (1, 6), (6, 0), (6, 1)]
+p=11 k=2: 484; base 4; eps 0; formula 484
+p=11 k=3: 58564; base 4; eps 0; formula 58564
+p=19 k=1: 16; base 16; eps 0; formula 16
+p=19 k=2: 5776; base 16; eps 0; formula 5776
+p=23 k=1: 45; base 45; eps 1; formula 45
+p=23 k=2: 23805; base 45; eps 1; formula 23805
+p=31 k=1: 81; base 81; eps 1; formula 81
+p=31 k=2: 77841; base 81; eps 1; formula 77841
+Independent lift replay passed.

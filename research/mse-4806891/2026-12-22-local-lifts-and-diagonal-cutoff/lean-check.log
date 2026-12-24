@@ -1,0 +1,34 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Command: lean --stdin --threads=1 --trust=0 < Midsquare.lean
+Exit status: 0
+'Midsquare.recoverA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.recoverB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.recoverC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.recoverD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.quartFromB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.circleIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.threeBase' does not depend on any axioms
+'Midsquare.sevenBase' does not depend on any axioms
+'Midsquare.elevenBase' does not depend on any axioms
+'Midsquare.sevenAnisotropic' does not depend on any axioms
+'Midsquare.elevenAnisotropic' does not depend on any axioms
+'Midsquare.normCount7' does not depend on any axioms
+'Midsquare.normCount11' does not depend on any axioms
+'Midsquare.sevenTableOk' depends on axioms: [propext]
+'Midsquare.elevenTableOk' depends on axioms: [propext]
+'Midsquare.sevenCount1' depends on axioms: [propext]
+'Midsquare.elevenCount1' depends on axioms: [propext]
+'Midsquare.sevenCount2' depends on axioms: [propext]
+'Midsquare.elevenCount2' depends on axioms: [propext]
+'Midsquare.excluded64' does not depend on any axioms
+'Midsquare.excluded3' does not depend on any axioms
+'Midsquare.diagonalMod12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.normalizedSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.sevenMidsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.elevenMidsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.complexNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.squareDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.fourFastSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.nearestHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midsquare.nearestAdjacentBound' depends on axioms: [propext, Quot.sound]
+'Midsquare.natMod12' depends on axioms: [propext, Classical.choice, Quot.sound]
