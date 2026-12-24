@@ -1,0 +1,27 @@
+'A230563.rectangleInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.second_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.third_equal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.centered_coeff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.variance_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.variance_uniform_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.affine_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.lattice_num' does not depend on any axioms
+'A230563.adjacent_lattice' depends on axioms: [propext, Quot.sound]
+'A230563.lattice_cut' depends on axioms: [propext, Quot.sound]
+'A230563.ev_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.ev_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.ev_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.ev_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.ev_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.ev_nonnegative' depends on axioms: [propext]
+'A230563.ev_nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.ev_head_positive' depends on axioms: [propext]
+'A230563.ev_head_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.ev_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.high_head' does not depend on any axioms
+'A230563.high_coeffs' does not depend on any axioms
+'A230563.low_head' does not depend on any axioms
+'A230563.low_coeffs' does not depend on any axioms
+'A230563.noncentered_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A230563.noncentered_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
