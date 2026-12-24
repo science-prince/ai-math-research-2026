@@ -1,0 +1,32 @@
+'ArithmeticFrontier.scaled_frontier_square' depends on axioms: [propext]
+'ArithmeticFrontier.special_coprime' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.deficit_ratio_comparison' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.reduce_le' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.reduce_lt_when_even' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.cancel_two' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.two_nonint_cap' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.two_nonint_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticFrontier.int_add_lower_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticFrontier.int_add_max_den' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.int_add_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticFrontier.int_mul_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticFrontier.int_mul_special_small' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.int_mul_special_big' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.quotient_threshold' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.quotient_cap_eq' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.coord_product_shell' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.shell_product_check' does not depend on any axioms
+'ArithmeticFrontier.shell_strict_half' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.odd_factor_2' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.odd_dvd_strip' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.oddpart_product' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.oddpart_reduce' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.odd_den_witness' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.min_integer_comparison' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.min_two_strict' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.magnitude_upper_product' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.minimum_ratio_contract' depends on axioms: [propext, Quot.sound]
+'ArithmeticFrontier.base_counts' does not depend on any axioms
+'ArithmeticFrontier.base3_num' does not depend on any axioms
+'ArithmeticFrontier.base3_den' does not depend on any axioms
+'ArithmeticFrontier.base3_caps' does not depend on any axioms
