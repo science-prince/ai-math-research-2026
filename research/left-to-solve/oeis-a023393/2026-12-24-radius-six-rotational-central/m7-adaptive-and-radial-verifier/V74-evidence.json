@@ -1,0 +1,18 @@
+{
+  "strict": {
+    "chunk_id": "bc4654",
+    "wall_time_seconds": 0.000030606,
+    "exit_code": 0,
+    "original_token_count": 68,
+    "output": "'A023393GenericWide.no_angular_box' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393Radial.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393Radial.split_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "launch": {
+    "chunk_id": "e3ebe1",
+    "wall_time_seconds": 1.00127957,
+    "session_id": 24561,
+    "original_token_count": 17,
+    "output": "02f9d5b2afb0cded0a05cb4cc360fcb3404f4d9b9848bb5a25389bcbf11ceff9  -\n"
+  },
+  "flags": "--stdin --threads=1 --memory=3400 --trust=0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -DElab.async=false",
+  "source_chars": 47303
+}

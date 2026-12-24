@@ -1,0 +1,3 @@
+'A023393GenericWide.no_angular_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Radial.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Radial.split_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
