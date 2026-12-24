@@ -1,0 +1,5 @@
+# Sources and scope
+
+- Original problem: dima, [Worst-case error and Cramer–Rao Lower Bound](https://mathoverflow.net/questions/111562/worst-case-error-and-cramer-rao-lower-bound-is-there-any-mathematical-relatio), Nov. 5, 2012. Its public question supplies the deterministic inverse definition and scalar Gaussian comparison; it is not a source for the result in this packet.
+- Gleb Smirnov and Roman Vershynin, [Discrepancy and Fisher information](https://www.math.uci.edu/~rvershyn/papers/sv-discrepancy-fisher.pdf), §§1.5–1.6. Its Fisher Dirichlet representation and box square-root ground state are standard prior ingredients; it treats minimum trace/other information capacity problems rather than being cited for the contrast/minimax theorem here.
+- The original-120 queue identifies MO111562 as original #50. An earlier local scope screen (20261222-deeper-mo111445-budget-root/BLOCKED.md) listed an existing official endpoint/evaluation among already addressed rows. A canonical official submission is neither proposed nor asserted in this stage; cooldown retained, no GitHub access. No novelty priority claim.
