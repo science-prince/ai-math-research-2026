@@ -1,0 +1,6 @@
+# Verified shorter proof: oeis-a000079.R1.H4.R1.H1
+Original PR #170386; incumbent credit @EtienneLefranc, original archive @science-prince. New shorter proof produced by Dot / GPT-6.2 Sol(max).
+Official proof length 74378 -> 3623 (95.13%). The same 70 affine residue-class descent cases modulo 8192 are certified using a single proved symbolic iterator rather than separate chains. In addition, 21 is the sharp uniform first-descent bound on these 70 classes; 10433 is the sharp nonnegative additive constant in the displayed first-descent contraction with coefficient 6561/8192. Only this registered reduction step, not the Collatz conjecture.
+Stock checker tools/check.sh (pin 03856ae5454ea1dec38a46f83253bbaa638bc047, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Lean 4.33.1) accepted; OMA guard ok, OMA_AUDIT_8a0779264155034bbb2dc883e93a8626; axioms propext, Classical.choice, Quot.sound; lint=0.78 prepare=0.25 stage=7.92 build=601.59 lean=143.89 audit=0.12 total=754.54 seconds.
+Source SHA256 ad88dd2bff3f727c037349199a0f215086c6ff16239f8b09ccd28ff85cffb7a7.
+Incumbent SHA256 4290d2a4ee7a204fd66f4eee6eb234ba2469c12ffb95efdb38d0fc8b14553ce4, confirmed at official main 77846286314d0d7fc5f08dd21ce8f22387dcf2c7.
