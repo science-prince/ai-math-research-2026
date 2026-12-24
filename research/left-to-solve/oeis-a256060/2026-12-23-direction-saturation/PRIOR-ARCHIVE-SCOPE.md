@@ -1,0 +1,3 @@
+# Prior internal scope clarification
+
+The previous Wider rotation on 2026-12-22 (05:17 Beijing checkpoint) had already derived the leading asymptotic 2 ζ(3)^2 R^6/π^3 with O(R^5 log R) error, with an exact R=400 witness. This earlier same-team result is credited in addition to the finite table and the cited external work. Do not count that leading term as new a second time. The distinct strengthened scope of this package is the O(R^4 log^2 R) deficit from the *exact discrete perimeter cap*, exact ten-reserve closure with prefix balancing, and the universal omitted-/shortened-direction bounds for every maximizer. No priority claim or official submission.

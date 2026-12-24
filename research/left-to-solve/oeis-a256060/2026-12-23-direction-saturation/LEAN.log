@@ -1,0 +1,15 @@
+'DidoSaturation.bit_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DidoSaturation.split_parity' depends on axioms: [propext, Quot.sound]
+'DidoSaturation.half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DidoSaturation.split_five' depends on axioms: [propext, Quot.sound]
+'DidoSaturation.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DidoSaturation.quarter_capacity' depends on axioms: [propext, Quot.sound]
+'DidoSaturation.completion_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DidoSaturation.completion_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DidoSaturation.reserved_norm' does not depend on any axioms
+'DidoSaturation.reserved_distinct' does not depend on any axioms
+'DidoSaturation.two_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DidoSaturation.three_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DidoSaturation.exact_half_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DidoSaturation.missing_penalty' depends on axioms: [propext, Quot.sound]
+'DidoSaturation.doubled_maximal_weight' depends on axioms: [propext, Quot.sound]

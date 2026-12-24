@@ -1,0 +1,10 @@
+Independent projection/cap/loss fixtures: 1597
+Optimized reserve integer displacements: 301301 branches: 60324 240977
+Exact parity for squared bounds: 520 total unoriented slope records: 130142
+R=100 slopes=9544 kept=9544 drift=(34, 0) exact_twice_area=93087575554 four_times_cap=372521989808 four_times_orientation_gap=36524 correction_edges=10
+R=101 slopes=9712 kept=9712 drift=(-184, 0) exact_twice_area=98306353358 four_times_cap=393445991750 four_times_orientation_gap=37604 correction_edges=10
+R=123 slopes=14432 kept=14432 drift=(14, -2) exact_twice_area=321469719030 four_times_cap=1286311486106 four_times_orientation_gap=57872 correction_edges=10
+R=144 slopes=19832 kept=19832 drift=(-118, -2) exact_twice_area=832485081434 four_times_cap=3330530550564 four_times_orientation_gap=82172 correction_edges=10
+R=151 slopes=21756 kept=21756 drift=(68, 0) exact_twice_area=1102539075256 four_times_cap=4410927435346 four_times_orientation_gap=86080 correction_edges=10
+R=179 slopes=30564 kept=30564 drift=(78, 0) exact_twice_area=3059637981692 four_times_cap=12240171374346 four_times_orientation_gap=119764 correction_edges=10
+Total catalogued/retained/reductions/tail reductions: 105840 105840 105761 6
