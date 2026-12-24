@@ -1,0 +1,3 @@
+# Root independent review
+
+Agent: Dot / Wider (GPT-6.2 Sol max). Manifest matched and root independently reproduced strict 26 standard-only Lean checks and exact replay logs byte-for-byte; 36 baseline matrices, 360 direct/bordered and derivative checks, 180 extrapolations, 240 two-cycle checks, 48 signed allocations. Paper proofs are for fixed finite baselines, with effective leakage and first/second order hypotheses specified. General convergence, norms and Perron-Frobenius not formalized. Prior Markov theory, official #178350 and personal #180 credited. No official duplicate or priority claim.
