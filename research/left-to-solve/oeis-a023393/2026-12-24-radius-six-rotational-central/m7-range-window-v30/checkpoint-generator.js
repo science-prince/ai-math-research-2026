@@ -1,0 +1,642 @@
+const fs=require('fs');
+const order=+process.argv[14]||2;
+if(![2,3,7].includes(order))throw Error("unneeded order");
+const hasOrigin=28%order===1;
+const N=(28-(hasOrigin?1:0))/order,B=20,U=100,S=1e6,TURN=Math.ceil(2*S/order),LEN=U+1;
+const crypto=require("node:crypto");
+const raw=fs.readFileSync(process.argv[12]||"T.txt");
+if(crypto.createHash("sha256").update(raw).digest("hex")!=="af84c6ba29ee7f429630c2d1fc55f0c512e908552138455e85a03b403d4b4808")throw Error("changed low-angle table");
+const T=Int32Array.from(raw.toString("utf8").match(/\d+/g),Number);
+const plain=process.argv[13]==="plain";
+const direct=process.argv[13]==="direct";
+const alternate=process.argv[13]==="alternate";
+
+
+const QX=1000, V=+process.argv[15]||5005, J=Math.floor((V*V-4*QX*QX+V-1)/V), cacheAngle = new Map();
+
+const denY=1000000n*1000000000n, piU=3141592654n;
+const fac=Array.from({length:7},(_,i)=>i===0?1n:0n);
+for(let i=1;i<fac.length;i++)fac[i]=fac[i-1]*BigInt(i);
+const cons=Array.from({length:4},(_,i)=>((i&1)?-1n:1n)*(fac[6]/fac[2*i])*(denY**BigInt(6-2*i)));
+function fineAngle(x,y){
+ if(Math.abs(x-y)>=2*QX)return 0;
+ if(x>y)[x,y]=[y,x];
+ const key=x*(V+1)+y;
+ if(cacheAngle.has(key))return cacheAngle.get(key);
+ const minFac=BigInt(x*x+y*y-4*QX*QX)*fac[6]*denY**6n, mul=BigInt(2*x*y);
+ let t=Math.max(0,Math.floor(Math.acos((x*x+y*y-4*QX*QX)/(2*x*y))*S/Math.PI)-1);
+ t=Math.min(t, S-1);
+ if(!Number.isSafeInteger(t)||t<0||BigInt(t)*piU>=3141592653n*BigInt(S)){
+   throw Error("invalid finite Taylor argument");
+ }
+ while(t>0){
+    const z=(BigInt(t)*piU)**2n;
+    let p=0n;
+    for(let j=3;j>=0;j--)p=p*z+cons[j];
+    if(mul*p>=minFac)break;
+    t--;
+ }
+ cacheAngle.set(key,t);
+ return t;
+}
+
+if(!((J-1)*V<V*V-4*QX*QX&&V*V-4*QX*QX<=J*V&&J*J<V*V-4*QX*QX))throw Error('invalid saturation endpoints');
+const d=fineAngle(V,V);
+if(16*d<=2*S||Math.floor(15/order)*d>TURN)throw Error('capacity count not certified');
+const k=+process.argv[2], m=N-k, budget=+(process.argv[3]||1000000), opt=+(process.argv[4]||0);
+const circ=TURN;
+function rfLow(L,i){return i>=k?V:L[i];}
+function rfHigh(H,i){return i>=k?V:H[i];}
+function finePair(L,H,i,j){
+ const y=rfHigh(H,j);
+ if(i===j)return Math.min(fineAngle(y,y),fineAngle(rfLow(L,i),y));
+ return Math.min(fineAngle(rfLow(L,i),y),fineAngle(Math.min(rfHigh(H,i),y),y));
+}
+
+const graphBudget=+(process.env.GRAPH_BUDGET||1000000);
+const one=(D,P,g,x)=> {
+ const n=P.length, left=new Int32Array(n),right=new Int32Array(n), np=n+1;
+ for(let i=0;i<n;i++){
+   const theta=W[P[i]*N+x];
+   left[i]=i<g?theta:theta-circ;right[i]=i<g?theta-circ:theta;
+ }
+ const V=new Int32Array(n), U=new Int32Array(n);
+ for(let i=0;i<n;i++){
+  const di=i*n;
+  let a=-3000000,b=-3000000;
+  for(let j=0;j<n;j++){
+    a=Math.max(a,D[di+j]+left[j]); b=Math.max(b,right[j]+D[j*n+i]);
+  }
+  if(a+b>0)return null;
+  V[i]=a;U[i]=b;
+ }
+ const X=new Int32Array(np*np);
+ // Keep point labels in old order or index remapped by insertion
+ for(let i=0;i<n;i++){
+    const jx=i<g?i:i+1, di=i*n, ji=jx*np;
+    X[ji+g]=V[i]; X[g*np+jx]=U[i];
+    for(let j=0;j<n;j++)X[ji+(j<g?j:j+1)]=Math.max(D[di+j],V[i]+U[j]);
+ }
+ return X;
+};
+
+function slowInsertion(D,P,g,x){
+ const n=P.length,np=n+1, X=new Int32Array(np*np);
+ for(let i=0;i<n;i++){
+   const ii=i+(i>=g?1:0), theta=W[P[i]*N+x];
+   X[ii*np+g]=i<g?theta:theta-circ;
+   X[g*np+ii]=i<g?theta-circ:theta;
+   for(let j=0;j<n;j++)X[ii*np+j+(j>=g?1:0)]=D[i*n+j];
+ }
+ for(let t=0;t<np;t++)for(let i=0;i<np;i++)for(let j=0;j<np;j++){
+   const z=X[i*np+t]+X[t*np+j];
+   if(z>X[i*np+j])X[i*np+j]=z;
+   if(X[i*np+i]>0)return null;
+ }
+ return X;
+}
+const insert=direct?slowInsertion:one;
+
+let W=null, stateNodes=0;
+
+
+function phWindow(X,P,x,g,row){
+ const n=P.length;
+ let lo=-circ, hi=circ;
+ for(let i=0;i<n;i++){
+    const theta=W[P[i]*N+x], adj=i<g?0:circ;
+    lo=Math.max(lo,X[row*n+i]+theta-adj);
+    hi=Math.min(hi,-X[i*n+row]-theta+circ-adj);
+ }
+ return [lo,hi];
+}
+const compatAsc=(a,b,th)=> b[2]-a[1]>=th&&b[1]-a[2]<=circ-th&&b[4]-a[3]>=th&&b[3]-a[4]<=circ-th;
+function isCompat(a,b,th,ord){
+  if(ord>0) return a[0]<=b[0] && compatAsc(a,b,th);
+  if(ord<0) return a[0]>=b[0] && compatAsc(b,a,th);
+  return (a[0]<=b[0] && compatAsc(a,b,th))||(a[0]>=b[0]&&compatAsc(b,a,th));
+}
+function acDomains(X,P,R,dup,type,anchor){
+ const s=R.length,n=P.length;
+ const A=[];
+ const ar=P.indexOf(anchor);
+ let memo=new Map();
+ for(let t=0;t<s;t++){
+   const lab=R[t], id=type(lab);
+   if(memo.has(id)){A.push(memo.get(id));continue;}
+   let lower=dup[id]===undefined?1:P.indexOf(dup[id])+1;
+   const d=findpos(X,P,lab,lower,n);
+   if(!d.length)return null;
+   const C=d.map(g=>[g,...phWindow(X,P,lab,g,0),...phWindow(X,P,lab,g,ar)]);
+   A.push(C);memo.set(id,C);
+ }
+ let changed=true,loop=0;
+ while(changed&&loop++<6){
+   changed=false;
+   for(let i=0;i<s;i++)for(let j=0;j<s;j++)if(i!==j){
+     const ord=type(R[i])===type(R[j])?(i<j?1:-1):0;
+     const th=W[R[i]*N+R[j]];
+     let Ci=A[i],Cj=A[j],newI=null;
+     // only instantiate a narrowed array on the first unsupported candidate
+     for(let u=0;u<Ci.length;u++){
+        let ok=false;
+        for(let v=0;v<Cj.length;v++)if(isCompat(Ci[u],Cj[v],th,ord)){ok=true;break;}
+        if(!ok){if(newI===null)newI=Ci.slice(0,u);}
+        else if(newI!==null)newI.push(Ci[u]);
+     }
+     if(newI!==null){if(!newI.length)return null;changed=true;A[i]=newI;}
+   }
+ }
+ let b=-1,gaps=[];
+ for(let i=0;i<s;i++){
+   const id=type(R[i]);if(R.slice(0,i).some(p=>type(p)===id))continue;
+   if(b<0||A[i].length<gaps.length){b=i;gaps=A[i].map(x=>x[0]);}
+ }
+ return {b,gaps};
+}
+
+
+function findpos(X,P,ix,lower,upper){
+  const n=P.length, dif=new Int32Array(n+2), tie=new Int32Array(n);
+  for(let i=0;i<n;i++)tie[i]=W[P[i]*N+ix];
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+    const b=tie[i]+tie[j];
+    if(X[j*n+i]+b>0){dif[i+1]++;dif[j+1]--;}
+    if(X[i*n+j]+b>circ){
+      lower=Math.max(lower,i+1);upper=Math.min(upper,j);
+      if(lower>upper)return [];
+    }
+  }
+  let score=0,C=[];
+  for(let g=1;g<=upper;g++){score+=dif[g];if(g>=lower&&score===0)C.push(g);}
+  return C;
+}
+
+function certifyOrder(L,H,mode=3) {
+ W=new Int32Array(N*N);
+ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+   const w=finePair(L,H,i,j);
+   W[i*N+j]=W[j*N+i]=w;
+ }
+ const seeds=Array.from({length:m},(_,i)=>k+i);
+ let D=new Int32Array(m*m);
+ for(let i=0;i<m;i++) for(let j=0;j<m;j++){
+  D[i*m+j]=((j-i+m)%m)*d-(j<i?circ:0);
+ }
+ // D is exact closure for m equal outer points with all directed gaps >= d.
+ const anchor=k-1;
+
+ if(m>0){
+   D=insert(D,seeds,1,anchor); 
+   if(D===null)return {answer:false,witness:null,stateNodes:0};
+   seeds.splice(1,0,anchor);
+ }else{
+   D=new Int32Array(1);
+   seeds.push(anchor);
+ }
+ stateNodes=0;
+ const remain=Array.from({length:k-1},(_,i)=>k-2-i);
+
+ const ty=Int32Array.from({length:k},(_,i)=>i);
+ for(let i=0;i<k-1;i++)for(let j=0;j<i;j++){
+  if(L[i]!==L[j]||H[i]!==H[j])continue;
+  let eq=true;
+  for(let u=0;u<N;u++)if(u!==i&&u!==j&&W[i*N+u]!==W[j*N+u]){eq=false;break;}
+  if(eq){ty[i]=ty[j];break;}
+ }
+ const type=n=>ty[n];
+
+ const used={};
+ let witness=null,nvisit=0;
+ function inner(X,P,R,dup){
+   if(++stateNodes>graphBudget)return true;
+   if(R.length===0){witness=[P,X.slice(0,P.length)];return true;}
+   let bi=-1, BG=null,n=P.length;
+   if(mode&2){
+      const a=acDomains(X,P,R,dup,type,anchor);
+      if(!a)return false;
+      bi=a.b;BG=a.gaps;
+   } else {
+   let examined=new Set();
+   for(let ii=0;ii<R.length;ii++){
+     const ix=R[ii], typ=type(ix);
+     if(examined.has(typ)) continue;
+     examined.add(typ);
+     let C=[];
+     let lower=dup[typ]===undefined?1:P.indexOf(dup[typ])+1;
+     let upper=(!mode||type(anchor)!==typ)?n:P.indexOf(anchor); 
+     // Other points of identical anchor type can all be before the anchor by relabeling; 
+     // choosing anchor as last of identical type is only valid if all lie in its same gap or
+     // selected after choice of cyclic anchor. Avoid that bound.
+     upper=n;
+     C=direct? Array.from({length:Math.max(0,upper-lower+1)},(_,j)=>lower+j).filter(g=>insert(X,P,g,ix)!==null)
+             : findpos(X,P,ix,lower,upper);
+     if(C.length===0)return false;
+     if(!BG||C.length<BG.length){ bi=ii;BG=C;if(C.length===1)break; }
+   }
+   }
+   const lab=R[bi],nr=R.filter((_,i)=>i!==bi), nd={...dup,[type(lab)]:lab};
+   for(const g of BG){
+    const Y=insert(X,P,g,lab); if(Y===null)throw Error('wrong findpos');
+    const Q=P.slice();Q.splice(g,0,lab);
+    if(inner(Y,Q,nr,nd))return true;
+   }
+   return false;
+ }
+ const answer=inner(D,seeds,remain,used);
+ return {answer,witness,stateNodes};
+}
+
+
+function gapClosure(L,H) {
+ const A=Array.from({length:k+1},(_,i)=>Array.from({length:k+1},(_,j)=>
+  i===k&&j===k?d:finePair(L,H,Math.min(i,j),Math.max(i,j))));
+ const O=k;const top=(1<<k)-1;const cap=TURN-(m-1)*d;
+ function path(P){
+  const D=[0];
+  for(let i=1;i<P.length;i++){let u=0;for(let j=0;j<i;j++)u=Math.max(u,D[j]+A[P[j]][P[i]]);D.push(u);}
+  return D[D.length-1];
+ }
+ const opts=Array.from({length:1<<k},()=>[]),min=Array(1<<k).fill(15000000);
+ let visits=0;
+ function build(P,D,mask){
+  visits++;
+  let e=d;
+  for(let j=0;j<P.length;j++)e=Math.max(e,D[j]+A[P[j]][O]);
+  if(e>cap)return;
+  opts[mask].push([P,e]);min[mask]=Math.min(min[mask],e);
+  for(let j=0;j<k;j++)if(!(mask&(1<<j))){
+   let a=A[O][j];for(let i=0;i<P.length;i++)a=Math.max(a,D[i]+A[P[i]][j]);
+   build([...P,j],[...D,a],mask|(1<<j));
+  }
+ }
+ build([],[],0);
+ const dps=Array.from({length:m+1},()=>Array(1<<k).fill(15000000));dps[0][0]=0;
+ for(let g=1;g<=m;g++)for(let mask=0;mask<=top;mask++){
+  for(let v=mask;;v=(v-1)&mask){
+   dps[g][mask]=Math.min(dps[g][mask],dps[g-1][mask^v]+min[v]);
+   if(v===0)break;
+  }
+ }
+ if(dps[m][top]>TURN)return {kind:"DP",base:dps[m][top],visits,groupings:0,tours:0};
+ let groupings=0,tours=0,adjFail=0,tripleFail=0,windowFail=0,fullFail=0,search=0, maxSlack=0;
+ let residual=null;
+ function outer(used,B,total){
+  search++;
+  if(search>1000){residual={cap:true};return false;}
+  const remaining=used^top;
+  if(total+dps[m-B.length][remaining]>TURN)return true;
+  if(!remaining){
+   ++groupings;
+   const C=B.concat(Array.from({length:m-B.length},()=>[[],d]));
+   const slack=TURN-C.reduce((s,v)=>s+v[1],0);maxSlack=Math.max(maxSlack,slack);
+   const mat=C.map(([,u],i)=>C.map(([,v],j)=>i===j?0:path([O,...C[i][0],O,...C[j][0],O])-u-v));
+   const all=(1<<m)-1;const vals=Array.from({length:1<<m},()=>Array(m).fill(15000000));vals[1][0]=0;
+   for(let S=1;S<=all;S+=2)for(let a=0;a<m;a++){
+    if(vals[S][a]>2*slack)continue;
+    for(let b=1;b<m;b++)if(!(S&(1<<b))&&mat[a][b]<=slack){
+      const M=S|(1<<b),p=vals[S][a]+mat[a][b];if(p<vals[M][b])vals[M][b]=p;
+    }
+   }
+   if(!vals[all].some((v,a)=>mat[a][0]<=slack&&v+mat[a][0]<=2*slack)){adjFail++;return true;}
+   // A surviving two-gap cycle still has to satisfy every 3-gap local residual.
+   const E=new Map();
+   const triple=(a,b,c)=>{
+    const id=(a*m+b)*m+c;if(E.has(id))return E.get(id);
+    const x=path([O,...C[a][0],O,...C[b][0],O,...C[c][0],O])-C[a][1]-C[b][1]-C[c][1];
+    E.set(id,x);return x;
+   };
+   function tour(S,P,u,v){
+    if(S===all){
+     const a=P[P.length-1],b=P[P.length-2],f=P[0],g=P[1];
+     if(mat[a][f]>slack||u+mat[a][f]>2*slack)return true;
+     const x=triple(b,a,f),y=triple(a,f,g);
+     if(x>slack||y>slack||v+x+y>3*slack)return true;
+
+     if(process.env.GAP_WINDOWS){
+      const W=Array.from({length:m},()=>new Int32Array(m));
+      for(let i=0;i<m;i++){
+        let P0=[O],acc=0;
+        for(let t=1;t<m;t++){
+          const j=(i+t-1)%m;
+          P0.push(...C[P[j]][0],O); acc+=C[P[j]][1];
+          const e=path(P0)-acc;
+          if(e>slack){windowFail++;return true;}
+          W[i][(i+t)%m]=e-((i+t)>=m?slack:0);
+        }
+      }
+      for(let k0=0;k0<m;k0++)for(let i=0;i<m;i++)for(let j=0;j<m;j++){
+        W[i][j]=Math.max(W[i][j],W[i][k0]+W[k0][j]);
+        if(W[i][i]>0){windowFail++;return true;}
+      }
+     }
+     if(process.env.GAP_WINDOWS==="full"){
+      const U=P.flatMap(j=>[O,...C[j][0]]);
+      const n0=U.length;
+      const W=U.map((a,i)=>U.map((b,j)=>i===j?0:A[a][b]-(i>j?TURN:0)));
+      for(let k0=0;k0<n0;k0++)for(let i=0;i<n0;i++)for(let j=0;j<n0;j++){
+        W[i][j]=Math.max(W[i][j],W[i][k0]+W[k0][j]);
+        if(W[i][i]>0){fullFail++;return true;}
+      }
+     }
+     tours++;
+     residual={P,C,slack,u:u+mat[a][f],v:v+x+y};
+     return false;
+    }
+    const a=P[P.length-1],b=P[P.length-2];
+    const seen=new Set();
+    for(let j=1;j<m;j++)if(!(S&(1<<j))){
+     const name=C[j][0].join(",");if(seen.has(name))continue;seen.add(name);
+     const q=mat[a][j];if(q>slack||u+q>2*slack)continue;
+     const x=P.length>=2?triple(b,a,j):0;
+     if(x>slack||v+x>3*slack)continue;
+     if(!tour(S|(1<<j),P.concat([j]),u+q,v+x))return false;
+    }
+    return true;
+   }
+   if(tour(1,[0],0,0,0)){tripleFail++;return true;}
+   return false;
+  }
+  if(B.length>=m)return true;
+  const bit=remaining&-remaining;
+  for(let v=remaining;v;v=(v-1)&remaining)if(v&bit){
+    if(total+min[v]+dps[m-B.length-1][remaining^v]>TURN)continue;
+    for(const x of opts[v])if(!outer(used|v,B.concat([x]),total+x[1]))return false;
+  }
+  return true;
+ }
+ const closed=outer(0,[],0);
+ return {kind:closed?"GAP-X":"open",base:dps[m][top],visits,groupings,tours,adjFail,tripleFail,windowFail,fullFail,search,maxSlack,residual};
+}
+const refThreshold=+(process.argv[5]||100), maxAng=+(process.argv[6]||5000000);
+const noprune=+(process.argv[7]||0);
+const low0=+(process.argv[8]||QX),high0=+(process.argv[9]||J);
+const stride=+(process.argv[10]||50),runtimeCap=+(process.argv[11]||600000);
+let testG=0, sumF=0, sumWin=0, sumAdj=0, sumTriple=0,nodes=0,ng=0,ngNodes=0,ls=0,cap=0,residual=null,complete=true, count=new Uint32Array(12);
+let begin=Date.now(),stamp=0,terminal=false;const pending=[];
+const acMode=plain||direct||alternate?1:3;
+const M=new Int32Array(N*N), rev=new Int32Array(N*N),cyc=new Int32Array(N*N);
+const w0=(r)=>Math.max(0,Math.min(d,2*fineAngle(r,V)-d));
+const su=(x)=> {
+ if(x<=0)return 0;
+ // A radius is continuous: round this lower endpoint DOWN.
+ let y=Math.floor(Math.sqrt(x));while((y+1)*(y+1)<=x)y++;
+ while(y*y>x)y--;
+ return y;
+};
+const weightEdge=(r1,r2)=>finePair(r1,r2,0,1);
+
+const Qinf=30000000;
+const hU=new Int32Array(N+1), hV=new Int32Array(N+1);
+const hP=new Int32Array(N+1), hW=new Int32Array(N+1);
+const minv=new Int32Array(N+1),vis=new Uint8Array(N+1);
+let assignments=0, scoreSeen=0, trialCalls=0;
+
+let certLast=null, certGraphStates=0, certMax=0, graphCertRows=0;
+function preserveAngular(L,H){
+ const G=new Map(), labels=[],byType=[], count=[];
+ for(let i=0;i<N;i++){
+  const key=L[i]*(V+1)+H[i];
+  if(!G.has(key)){G.set(key,G.size);byType.push(i);count.push(0);}
+  const k=G.get(key);labels.push(k);count[k]++;
+ }
+ const z=G.size;
+ const w=Array.from({length:z},(_,i)=>Array(z).fill(-1));
+ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+   const a=labels[i],b=labels[j],k=Math.min(i,j),l=Math.max(i,j);
+   const th=finePair(L,H,k,l);
+   if(w[a][b]>=0 && w[a][b]!==th)throw Error("unequal type rows");
+   w[a][b]=w[b][a]=th;
+ }
+ for(let i=0;i<z;i++)if(w[i][i]<0)w[i][i]=0;
+ const swap=(a,b)=>w[a][b];
+ function orderCandidate(opt){
+  if(opt===0)return labels.slice();
+  if(opt===1)return labels.slice().reverse();
+  const left=labels.slice(),used=[];
+  while(left.length){
+    let bi=0,bg=-1;
+    for(let i=0;i<left.length;i++){
+     let a=left[i];
+     let s=0;
+     for(const b of (used.length?used:left))s+=swap(a,b);
+     if(s>bg){bi=i;bg=s;}
+    }
+    used.push(left.splice(bi,1)[0]);
+  }
+  return used;
+ }
+ function verify(todo,cap){
+  let nodes=0, cuts=0, over=false;
+  function go(P,D,k){
+    if(++nodes>cap){over=true;return;}
+    if(k===todo.length)throw Error('unexpected reachable angle order '+P.join(','));
+    const x=todo[k],n=P.length,mm=n+1;
+    let last=null;
+    for(let g=0;g<=n;g++){
+      const PP=P.slice();PP.splice(g,0,x);
+      const q=PP.join(',');
+      if(last===q)continue;
+      last=q;
+      const Y=new Int32Array(mm*mm);
+      for(let i=0;i<n;i++){
+        const a=i+(i>=g?1:0),th=w[P[i]][x];
+        Y[a*mm+g]=th-(a>g?TURN:0);
+        Y[g*mm+a]=th-(a<g?TURN:0);
+        for(let j=0;j<n;j++)Y[a*mm+j+(j>=g?1:0)]=D[i*n+j];
+      }
+      // An exact Floyd check after every insertion; all old constraints retained.
+      let fail=false;
+      for(let t=0;t<mm&&!fail;t++)for(let i=0;i<mm&&!fail;i++)for(let j=0;j<mm;j++){
+        const v=Y[i*mm+t]+Y[t*mm+j];if(v>Y[i*mm+j])Y[i*mm+j]=v;
+        if(Y[i*mm+i]>0){fail=true;break;}
+      }
+      if(fail){cuts++;continue;}
+      go(PP,Y,k+1);if(over)return;
+    }
+  }
+  go([],new Int32Array(0),0);
+  return {todo,nodes,cuts,over};
+ }
+ let best=null;
+ for(let mode=0;mode<3;mode++){
+   const q=verify(orderCandidate(mode),best===null?30000:Math.max(2,best.nodes-1));
+   if(!q.over&&(best===null||q.nodes<best.nodes)){best=q;if(best.nodes<=8)break;}
+ }
+ if(best===null)throw Error("order checker resource cap");
+ certGraphStates+=best.nodes;certMax=Math.max(certMax,best.nodes);graphCertRows++;
+ return ["g",labels,w,best.todo];
+}
+
+function matching(lo,hi){
+ const n=hi-lo+1;
+ hU.fill(0);hV.fill(0);hP.fill(0);hW.fill(0);
+ for(let ii=1;ii<=n;ii++){
+  hP[0]=ii;
+  minv.fill(Qinf);vis.fill(0);
+  let j0=0;
+  do{
+   vis[j0]=1;
+   const i0=hP[j0];
+   let d=Qinf,j1=0;
+   for(let j=1;j<=n;j++)if(!vis[j]){
+    let base=Qinf/2;
+    if(i0!==j){
+     let a=lo+i0-1,b=lo+j-1;if(a>b)[a,b]=[b,a];
+     base=M[a*N+b];
+    }
+    const z=base-hU[i0]-hV[j];
+    if(z<minv[j]){ minv[j]=z;hW[j]=j0; }
+    if(minv[j]<d){d=minv[j];j1=j;}
+   }
+   for(let j=0;j<=n;j++){
+    if(vis[j]){hU[hP[j]]+=d;hV[j]-=d;}
+    else minv[j]-=d;
+   }
+   j0=j1;
+  }while(hP[j0]!==0);
+  do {const j1=hW[j0];hP[j0]=hP[j1];j0=j1;}while(j0);
+ }
+ assignments++;
+ const x=-hV[0];
+ for(let i=1;i<=n;i++)for(let j=1;j<=n;j++)if(i!==j){
+  let a=lo+i-1,b=lo+j-1;if(a>b)[a,b]=[b,a];
+  if(hU[i]+hV[j]>M[a*N+b])throw Error("invalid integer dual");
+ }
+ let s=0;for(let i=1;i<=n;i++)s+=hU[i]+hV[i];
+ if(s!==x)throw Error("dual value mismatch");
+ return x;
+}
+function cheap(lo,hi){
+ const n=hi-lo+1;
+ let sum=0;
+ for(let i=lo;i<=hi;i++){
+  let u=Qinf,v=Qinf;
+  for(let j=lo;j<=hi;j++)if(i!==j){
+   const w=M[Math.min(i,j)*N+Math.max(i,j)];
+   if(w<=u){v=u;u=w;}else if(w<v)v=w;
+  }
+  sum+=n===2?2*u:u+v;
+ }
+ return sum>2*TURN;
+}
+function trim(L,H){
+ scoreSeen=0;
+ for(let i=1;i<N;i++){L[i]=Math.max(L[i],L[i-1]);H[N-i-1]=Math.min(H[N-i-1],H[N-i]);}
+ if(L.some((v,i)=>v>H[i]))throw Error("invalid radial box");
+ if(H[0]**2+H[1]**2<4000000){certLast=["r"];return 1;}
+ let usage=m*d;for(let i=0;i<k;i++)usage+=w0(L[i]);
+ scoreSeen=Math.max(scoreSeen,usage);
+ if(usage>TURN){certLast=["w"];return 2;}
+ for(let i=0;i<N;i++){
+   rev[i*N+i]=M[i*N+i]=finePair(L,H,i,i);
+   for(let j=i+1;j<N;j++){
+      const w=M[i*N+j]=finePair(L,H,i,j);
+      if(w>TURN/2){certLast=["p",i,j];return 3;}
+   }
+ }
+ for(let width=1;width<N;width++)for(let i=0;i+width<N;i++){
+  const j=i+width,z=i*N+j;
+  rev[z]=2*M[z]+(width===1?0:rev[z+N-1]);
+  scoreSeen=Math.max(scoreSeen,rev[z]);
+  if(rev[z]>TURN){certLast=["v",i,j];return 4;}
+  if(width===1)cyc[z]=2*M[z];
+  else if(width===2)cyc[z]=M[z]+M[z-1]+M[z+N];
+  else cyc[z]=cyc[z+N-1]+M[z]+M[z-1]+M[z+N]-M[z+N-1];
+  if(H[j]-L[i]<2000){
+   scoreSeen=Math.max(scoreSeen,cyc[z]);
+   if(cyc[z]>TURN){certLast=["c",i,j];return 5;}
+  }
+ }
+
+ if (process.env.FULL_SUBSETS) {
+   const RQ=new Int32Array(N*N),CQ=new Int32Array(N*N);
+   for(let i=0;i<N;i++)RQ[i*N+i]=M[i*N+i];
+   for(let width=1;width<N;width++)for(let a=0;a+width<N;a++){
+    const b=a+width,x=a*N+b;
+    let high=Math.max(RQ[x+N],RQ[x-1],2*M[x]+(width===1?0:RQ[x+N-1]));
+    RQ[x]=high;
+    if(high>TURN){certLast=["V",a,b];return 8;}
+    let E=M[x];
+    for(let c=a+1;c<b;c++){
+     E=Math.max(E,M[a*N+c]+M[c*N+b]);
+     for(let e=c+1;e<b;e++)E=Math.max(E,CQ[c*N+e]+M[a*N+e]+M[c*N+b]);
+    }
+    CQ[x]=E;
+    if(H[b]-L[a]<2000&&E+M[x]>TURN){certLast=["C",a,b];return 9;}
+   }
+ }
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)for(let l=j+1;l<N;l++){
+   if(M[i*N+j]+M[j*N+l]+M[i*N+l]>TURN){certLast=["t",i,j,l];return 6;}
+ }
+ return -1;
+}
+function rec(L,H,dep){
+ if(terminal){if(residual===null)pending.push([[...L],[...H],dep]);return;}
+ if(nodes>=budget||ngNodes>=maxAng||Date.now()-begin>runtimeCap){complete=false;terminal=true;pending.push([[...L],[...H],dep]);return;}
+ nodes++;
+ let rej=trim(L,H);
+ if(rej>=0){count[rej]++;
+  if(certLast===null)throw Error("missing witness");return certLast; }
+ let idx=-1,maxw=0, sum=0;
+ for(let i=0;i<k;i++){const j=plain?i:k-i-1,w=H[j]-L[j];sum+=w;if(w>maxw){maxw=w;idx=j;}}
+
+ if(maxw<=refThreshold){
+   if(process.env.GAP_DP){
+     const z=gapClosure(L,H);
+     testG++; sumF+=z.fullFail||0;sumWin+=z.windowFail||0;sumAdj+=z.adjFail||0;sumTriple+=z.tripleFail||0;
+     if(z.kind==="DP"||z.kind==="GAP-X"){count[z.kind==="DP"?10:11]++;return ["H"];}
+     if(process.env.GAP_DP==="only"){
+       if(maxw<=1){residual={L:[...L],H:[...H],result:z};complete=false;terminal=true;return;}
+     }
+   }
+   if(process.env.GAP_DP!=="only"){
+   const a=certifyOrder(L,H,acMode);ng++;ngNodes+=a.stateNodes;
+   if(!a.answer){count[7]++;return process.env.COUNT_ONLY?["g"]:preserveAngular(L,H);}
+   if(a.stateNodes>graphBudget){cap++;}
+   if(maxw<=1){
+      residual={L:[...L],H:[...H],result:a};complete=false;terminal=true;return;
+   }
+   }
+ }
+ if(idx<0||maxw<=1){residual={L:[...L],H:[...H]};complete=false;terminal=true;return;}
+ const chooseMid=(i)=>{let mid=(L[i]+H[i])>>1;
+   if(H[i]-L[i]>stride&&mid>=stride){
+     const q=Math.round(mid/stride)*stride;
+     if(q>L[i]&&q<H[i])mid=q;
+   }return mid;
+ };
+ let mid=chooseMid(idx);
+ if(maxw>60&&dep%2===0){
+   let best=-Infinity;
+   const choices=Array.from({length:k},(_,i)=>i).filter(i=>H[i]-L[i]>=Math.max(35,maxw*.30));
+   for(const ix of choices){
+     const pr=chooseMid(ix);
+     const H1=H.slice(); H1[ix]=pr;
+     const L1=L.slice(); L1[ix]=pr;
+     const o=trim(L.slice(),H1),a=scoreSeen; trialCalls++;
+     const y=trim(L1,H.slice()),b=scoreSeen; trialCalls++;
+     const br=(o>=0?1:0)+(y>=0?1:0);
+     const score=br*1e7+(o>=0?1e6:a)+(y>=0?1e6:b)+Math.min(o>=0?1e6:a,y>=0?1e6:b)+(H[ix]-L[ix])*2;
+     if(score>best){idx=ix;mid=pr;best=score;}
+   }
+ }
+ const L0=L.slice(),H1=H.slice();L0[idx]=mid;H1[idx]=mid;
+ if(nodes-stamp>10000){console.log("PROGRESS",JSON.stringify({m,nodes,ng,ngNodes,cap,testG,elapsed:Date.now()-begin}));stamp=nodes;}
+ const right=rec(L0,H.slice(),dep+1);const left=rec(L,H1,dep+1);return ["s",idx,mid,left,right];
+}
+const minR=hasOrigin?2*QX:(order===7?2304:QX);
+const l=Int32Array.from({length:N},(_,i)=>i>=k?V:minR);
+const h=Int32Array.from({length:N},(_,i)=>i>=k?V:J);
+
+l[0]=Math.max(l[0],low0);h[0]=high0;
+if(k===7&&process.env.NARROW7){l[6]=3280;h[6]=3796;}
+const initial=process.argv[16]?JSON.parse(process.argv[16]):[[[...l],[...h],0]];
+const tree=initial.map(([a,b,dep])=>rec(Int32Array.from(a),Int32Array.from(b),dep));
+if(complete && !process.env.COUNT_ONLY){const j=JSON.stringify({tree,cells:[...cacheAngle.entries()].map(([x,t])=>[Math.floor(x/(V+1)),x%(V+1),t]).filter(v=>v[2]>0)});
+ const b=require('node:zlib').gzipSync(j,{level:9}).toString('base64');console.log("CERTGZ",b);
+}
+console.log(JSON.stringify({order,V,J,m,k,complete,nodes,ng,ngNodes,cap,testG,sumF,sumWin,sumAdj,sumTriple,assignments,trialCalls,certGraphStates,certMax,graphCertRows,count:[...count],residual,elapsed:Date.now()-begin,angleQueries:cacheAngle.size}));
+if(pending.length)console.log('PENDING',JSON.stringify(pending));
+if(!complete)process.exitCode=2;
+

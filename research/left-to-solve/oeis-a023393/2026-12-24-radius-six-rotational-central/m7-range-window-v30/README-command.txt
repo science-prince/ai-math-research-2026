@@ -1,0 +1,1 @@
+COUNT_ONLY=1 NARROW7=1 GAP_DP=only GAP_WINDOWS=window GRAPH_BUDGET=50000 node checkpoint-generator.js 7 800000 1 75 40000000 0 1000 4216 25 170000 T.txt alternate 2 5013; resume from a PENDING array by adding its JSON as the next argument.
