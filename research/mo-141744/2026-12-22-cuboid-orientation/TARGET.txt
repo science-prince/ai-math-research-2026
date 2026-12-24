@@ -1,0 +1,8 @@
+def H1 : Prop :=
+  ∀ a b c x y z R p i Q : Nat,
+    0 < a → 0 < b → 0 < c →
+    a ^ 2 + b ^ 2 = x ^ 2 → a ^ 2 + c ^ 2 = y ^ 2 → b ^ 2 + c ^ 2 = z ^ 2 →
+    a ^ 2 + b ^ 2 + c ^ 2 = R ^ 2 → Nat.gcd (Nat.gcd a b) c = 1 →
+    1 < p → (∀ d : Nat, d ∣ p → d = 1 ∨ d = p) →
+    0 < i → a / (Nat.gcd 2 a) = p ^ i * Q → ¬ p ∣ Q →
+    (p ^ i) ^ 10 < 68 * (a / (Nat.gcd 2 a)) ^ 6
