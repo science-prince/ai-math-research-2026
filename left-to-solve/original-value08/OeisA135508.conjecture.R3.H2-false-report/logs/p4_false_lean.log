@@ -1,0 +1,4 @@
+'p4_step_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/verify_p4_false.lean:34:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
