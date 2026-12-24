@@ -1,0 +1,15 @@
+n= 24 t=1/2 order_gap/sqrt(n)=0.008057089  KL_forward=0.056816992  KL_reverse=0.062345289
+n= 24 t=1/5 order_gap/sqrt(n)=0.027101882  KL_forward=0.265134336  KL_reverse=0.340952409
+n= 48 t=1/2 order_gap/sqrt(n)=0.021532688  KL_forward=0.057033141  KL_reverse=0.061074721
+n= 48 t=1/5 order_gap/sqrt(n)=0.051887134  KL_forward=0.238416387  KL_reverse=0.336982632
+n= 96 t=1/2 order_gap/sqrt(n)=0.036381740  KL_forward=0.057032898  KL_reverse=0.061639362
+n= 96 t=1/5 order_gap/sqrt(n)=0.076200972  KL_forward=0.243178703  KL_reverse=0.330066061
+n=192 t=1/2 order_gap/sqrt(n)=0.058606752  KL_forward=0.053186739  KL_reverse=0.056780148
+n=192 t=1/5 order_gap/sqrt(n)=0.105610819  KL_forward=0.227222383  KL_reverse=0.291949930
+n=384 t=1/2 order_gap/sqrt(n)=0.079375569  KL_forward=0.053144609  KL_reverse=0.057381203
+n=384 t=1/5 order_gap/sqrt(n)=0.131145439  KL_forward=0.236338671  KL_reverse=0.294734955
+n=768 t=1/2 order_gap/sqrt(n)=0.100394775  KL_forward=0.052679193  KL_reverse=0.056660936
+n=768 t=1/5 order_gap/sqrt(n)=0.155772753  KL_forward=0.234909689  KL_reverse=0.288675231
+exact_trace_vs_open_paths=27  exhaustive_histograms=12  exact_order_fixtures=48  exact_bit_marginal_cells=312  exact_rank_overlap_cells=133
+t=1/2 rate=0.650758074  matched_q=0.355454700  predicted_order_coeff_nat=0.195354772
+t=1/5 rate=0.577353376  matched_q=0.264150287  predicted_order_coeff_nat=0.257182345

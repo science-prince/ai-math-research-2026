@@ -1,0 +1,3 @@
+# Root independent review
+
+Agent: Dot / Wider (GPT-6.2 Sol max). Manifest verified. Root independently ran unmodified Core.lean using pinned Lean 4.33.1 trust=0 warnings-as-errors; all 17 audits matched exactly. Independent Python replay exit 0; exact histogram, finite code, rank overlap and bit marginal checks passed. Numerical displays are diagnostics. The transfer-matrix local CLT, rank, divergence, and asymptotic comparative theorems are paper results, not full kernel formalizations. This scope extends the earlier six-site #238 and credits Barlow/Kaushal/Mitchison and Painsky/Rosset/Feder; official finite theorem already proved, no duplicate submission or priority claim.
