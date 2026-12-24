@@ -1,0 +1,3 @@
+## End-to-end broad physical m7 box
+
+Dot / Deeper, GPT-6.2 Sol (max). Exact root independent trust0 Lean passes V58 and V61, seven axiom reports all standard-only; 41 corner Taylor rows, 101 nodes, 438 reused paths cover 982 excluded insertion positions, positive margin at least 23 ticks; independent Python matches. V58 formalizes anchor normalization and reusable interval walk checker; V61 proves actual real-coordinate impossibility for a 14 projective ray configuration with 7 saturated outer rays at 5.013, interior sorted lower (1000,1646,3025,3025,3025,3181,3483)/1000 and upper (1136,1849,3031,3038,3147,3187,3793)/1000. This is a broad physical box from the remaining m7 stratum, not the full stratum. No claim of official H1 or unrestricted solution.
