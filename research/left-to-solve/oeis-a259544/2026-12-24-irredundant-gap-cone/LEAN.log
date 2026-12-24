@@ -1,0 +1,23 @@
+'MeanCone.vertex_gap' depends on axioms: [propext, Quot.sound]
+'MeanCone.translation_cancel' depends on axioms: [propext, Quot.sound]
+'MeanCone.nested_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanCone.shared_equal_size' depends on axioms: [propext, Quot.sound]
+'MeanCone.two_level' depends on axioms: [propext]
+'MeanCone.three_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanCone.one_sign_nonneg' depends on axioms: [propext, Quot.sound]
+'MeanCone.one_sign_ne' depends on axioms: [propext, Quot.sound]
+'MeanCone.mass_pos_nonneg' depends on axioms: [propext, Quot.sound]
+'MeanCone.mass_neg_nonneg' depends on axioms: [propext, Quot.sound]
+'MeanCone.mass_pos_gt' depends on axioms: [propext, Quot.sound]
+'MeanCone.mass_neg_gt' depends on axioms: [propext, Quot.sound]
+'MeanCone.balance_dot' depends on axioms: [propext, Quot.sound]
+'MeanCone.balanced_exists' depends on axioms: [propext, Quot.sound]
+'MeanCone.balance_positive' depends on axioms: [propext, Quot.sound]
+'MeanCone.balanced_positive_zero' depends on axioms: [propext, Quot.sound]
+'MeanCone.pair_balance' depends on axioms: [propext, Quot.sound]
+'MeanCone.cross_pivot' depends on axioms: [propext, Quot.sound]
+'MeanCone.mixed_support' does not depend on any axioms
+'MeanCone.all_support' does not depend on any axioms
+'MeanCone.exact_active_seven' does not depend on any axioms
+'MeanCone.exact_active_eight' does not depend on any axioms
+'MeanCone.exact_all_eight' does not depend on any axioms
