@@ -1,0 +1,32 @@
+{
+  "passed": {
+    "chunk_id": "9c399a",
+    "wall_time_seconds": 0.00014415,
+    "exit_code": 0,
+    "original_token_count": 155,
+    "output": "'A023393Trace.anchored_outer_seed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393Trace.part_todo_transport' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393GapCert.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ContactGraph.two_walks_refute' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ContactCert.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ContactCert.contact_layer' depends on axioms: [propext, Classical.choice, Quot.sound]\nguard peak_kib=1747816 elapsed_sec=5.481 stop=none exit=0\n"
+  },
+  "launch": {
+    "chunk_id": "cf66bf",
+    "wall_time_seconds": 1.001339317,
+    "session_id": 49231,
+    "original_token_count": 17,
+    "output": "566d7a404fb9645ccf924f646668db6cf863960023c6f6d2f48d42612f7ac8bb  -\n"
+  },
+  "failed_wide_guard": {
+    "chunk_id": "4c7b47",
+    "wall_time_seconds": 0.00003055,
+    "exit_code": 124,
+    "original_token_count": 16,
+    "output": "guard peak_kib=2149592 elapsed_sec=3.351 stop=RSS guard exit=-9\n"
+  },
+  "failed_trig_free_initial": {
+    "chunk_id": "504e15",
+    "wall_time_seconds": 0.000039158,
+    "exit_code": 1,
+    "original_token_count": 401,
+    "output": "'A023393Trace.anchored_outer_seed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393Trace.part_todo_transport' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393GapCert.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n<stdin>:563:14: error(lean.unknownIdentifier): Unknown identifier `h`\n<stdin>:563:16: error(lean.unknownIdentifier): Unknown identifier `o`\n'A023393ContactGraph.two_walks_refute' depends on axioms: [propext, Classical.choice, Quot.sound]\n<stdin>:640:43: error: Application type mismatch: The argument\n  hv\nhas type\n  (if ⟨a, ha⟩ = j then true\n    else\n      match U (l.get ⟨a, ha⟩) (l.get j) with\n      | none => true\n      | some u => data.any (gapFails W C l ⋯ ⟨a, ha⟩ j u)) =\n    true\nbut is expected to have type\n  List.any ?m.98 ?m.97 = true\nin the application\n  List.any_eq_true.mp hv\n<stdin>:639:27: error: This simp argument is unused:\n  if_neg hne\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [targetCheck, hu] at hv\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n<stdin>:639:38: error: This simp argument is unused:\n  hu\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [targetCheck, if_neg hne] at hv\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'A023393ContactCert.check_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'A023393ContactCert.contact_layer' depends on axioms: [propext, Classical.choice, Quot.sound]\nguard peak_kib=1749048 elapsed_sec=6.460 stop=none exit=1\n"
+  },
+  "guard": "\nimport os,sys,time,subprocess,threading\nu=sys.stdin.buffer.read()\nargs=[\"lts-research-recovery/toolchain/lean-4.33.1-linux/bin/lean\",\"--stdin\",\"--threads=1\",\"--memory=1800\",\"--trust=0\",\"-DautoImplicit=false\",\"-DrelaxedAutoImplicit=false\",\"-DwarningAsError=true\",\"-DElab.async=false\"]\np=subprocess.Popen(args,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,preexec_fn=lambda:os.nice(12))\nresult=[]\nth=threading.Thread(target=lambda:result.append(p.communicate(input=u)[0]));th.start()\nclock=time.monotonic();peak=0;why=\"\"\nwhile th.is_alive():\n try:\n  with open(f\"/proc/{p.pid}/status\") as f:\n   for l in f:\n    if l.startswith(\"VmRSS:\"):\n     peak=max(peak,int(l.split()[1]));break\n except FileNotFoundError:pass\n if peak>=2*1024*1024:why=\"RSS guard\";p.kill();break\n if time.monotonic()-clock>180:why=\"Timeout\";p.kill();break\n th.join(.2)\nth.join()\nif result:sys.stdout.buffer.write(result[0])\nprint(f\"guard peak_kib={peak} elapsed_sec={time.monotonic()-clock:.3f} stop={why or 'none'} exit={p.returncode}\",flush=True)\nsys.exit(124 if why else p.returncode)\n",
+  "source_chars": 29621
+}

@@ -1,0 +1,10 @@
+'A023393Trace.anchored_outer_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Trace.part_todo_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393GapCert.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ContactGraph.two_walks_refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ContactCert.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ContactCert.contact_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m6.715s
+user	0m5.396s
+sys	0m1.271s
