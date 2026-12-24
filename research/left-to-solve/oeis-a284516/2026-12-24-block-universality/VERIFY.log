@@ -1,0 +1,27 @@
+AGES-GRAPH.log: OK
+AGES.log: OK
+BOUND.log: OK
+Bound.lean: OK
+GREEDY.log: OK
+Greedy.lean: OK
+MIXED-GRAPH.log: OK
+MIXED.log: OK
+PROOF.md: OK
+ROUTES.log: OK
+Routes.lean: OK
+WINDOW.log: OK
+Window.lean: OK
+explore.cpp: OK
+replay.cpp: OK
+verify.sh: OK
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean: 44 strict declarations, standard axioms only
+vertices 7828626 edges 14643548 reset_scc 2703421 basin 2703423 outside 5125203
+scc edges 5813772 nonzero 5017204
+distance from reset max 23 witness 010a008700593 to reset max 25 witness 1b4000a059683
+from histogram 1 9 72 366 1293 3358 7851 16343 30597 47760 75586 96921 152554 180502 256908 261309 362900 300771 401026 234774 271846 612 53 9
+to histogram 1 109 720 1955 5858 14319 33088 51913 94471 120259 184168 207127 276089 261981 317048 260261 285071 196098 199288 98697 91791 2196 692 157 43 21
+positive boundary states 2447111 positive-first reset path min 3 max 26
+padding loops 0000000 and 2002000 verified; initial-state prefix simulation verified
+Two complete graph digests match:
+36ad066bb3c7f77f427f2267afd986c8de10946af5ed1a817143aa8f7f588488  -
