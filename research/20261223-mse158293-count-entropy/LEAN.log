@@ -1,0 +1,21 @@
+'Count158293.step_affine' depends on axioms: [propext, Quot.sound]
+'Count158293.step_parity' depends on axioms: [propext, Quot.sound]
+'Count158293.edge_transfer' depends on axioms: [propext, Quot.sound]
+'Count158293.centered_edge_transfer' depends on axioms: [propext, Quot.sound]
+'Count158293.block_centered' depends on axioms: [propext, Quot.sound]
+'Count158293.enc_dec_inverse' depends on axioms: [propext]
+'Count158293.enc_inj' depends on axioms: [propext]
+'Count158293.bits_total' depends on axioms: [propext, Quot.sound]
+'Count158293.gap_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count158293.gap_valid' depends on axioms: [propext]
+'Count158293.gap_surj' depends on axioms: [propext]
+'Count158293.gap_last' depends on axioms: [propext]
+'Count158293.cycle_eqs' does not depend on any axioms
+'Count158293.cycle_mod_four' does not depend on any axioms
+'Count158293.type_pascal' does not depend on any axioms
+'Count158293.end_odd_subset' depends on axioms: [propext, Quot.sound]
+'Count158293.type_numerator_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count158293.countBits_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count158293.countBits_succ' depends on axioms: [propext, Quot.sound]
+'Count158293.countBits_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count158293.type_eligibility' depends on axioms: [propext, Classical.choice, Quot.sound]

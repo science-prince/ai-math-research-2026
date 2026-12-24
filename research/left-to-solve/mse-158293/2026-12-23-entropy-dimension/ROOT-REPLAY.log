@@ -1,0 +1,8 @@
+exact cylinders: 32764 dyadic residues, 21843 admissible correction words, 1594 parity words, 2004 signed affine cases
+periodic trace and rational decoding: 8190 periodic points counted by period, including repeated shorter cycles
+stationary Haar-density pushforward: 32766 dyadic cosets; all energies 10/9
+seed 2 finite check: 87308/131072 odd; independent signed-branch/affine updates agree
+  L=4: exact full-residue collision 37262807/33554432; parity KL 0.05625272 (diagnostic only)
+  L=8: exact full-residue collision 18687561/16777216; parity KL 0.05643422 (diagnostic only)
+  L=12: exact full-residue collision 1226621/1048576; parity KL 0.05753544 (diagnostic only)
+  L=16: exact full-residue collision 34511/16384; parity KL 0.06601009 (diagnostic only)

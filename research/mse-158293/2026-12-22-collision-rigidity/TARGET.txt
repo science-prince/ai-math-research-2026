@@ -1,0 +1,5 @@
+def H2 : Prop :=
+  ∀ η : ℝ, 0 < η → ∀ᶠ L : ℕ in atTop, ∀ᶠ K : ℕ in atTop,
+  let Q := 2^(L+1)
+  let h := fun r : ℕ => (((range K).filter fun k => u k % Q = r).card : ℝ)
+  (∑ r ∈ range Q, (h r)^2)*(Q:ℝ) ≤ η*L*(K:ℝ)^2
