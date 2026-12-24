@@ -1,0 +1,19 @@
+=== LeftToSolve Official Verification Log: mse-2749067.R1.H1.R1 ===
+Lean version: Lean (version 4.33.1)
+Target: OMA.R_mse_2749067_R1.H1
+File: reductions/mse-2749067.R1.H1.R1.lean (336 lines, 17,162 bytes)
+
+1. Independent Lean 4.33.1 Kernel Compilation:
+Command: lake env lean reductions/mse-2749067.R1.H1.R1.lean
+Output:
+mse-2749067.R1.H1.R1.lean:44:40: warning: exponent 272 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+mse-2749067.R1.H1.R1.lean:214:4: warning: exponent 284 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+EXIT_CODE=0
+
+2. Axiom Check (#print axioms OMA.R_mse_2749067_R1_H1_R1.main):
+'OMA.R_mse_2749067_R1_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+
+3. Official tools/lint.py --code:
+{"ok": true, "checked": ["verified/06_mse-2749067.R1.H1/mse-2749067.R1.H1.R1.lean"], "errors": []}
+EXIT_CODE=0

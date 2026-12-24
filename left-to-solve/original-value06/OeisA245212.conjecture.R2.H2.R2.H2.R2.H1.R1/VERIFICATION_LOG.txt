@@ -1,0 +1,26 @@
+=== Lean 4.33.1 Kernel Compilation ===
+Command: lake env lean /working_dir/c_8f1324e2b1ca1659/verified/05_OeisA245212.conjecture.R2.H2.R2.H2.R2.H1/OeisA245212.conjecture.R2.H2.R2.H2.R2.H1.R1.lean 2>&1
+(cwd: /working_dir/c_d9f88055fd9865f6/oma_fc_private)
+Output:
+EXIT_CODE=0
+(0 errors, 0 warnings)
+
+=== Axiom Check ===
+Scratch file: /working_dir/c_750b43fb435acee4/audit_05_v2_axioms.lean
+Output:
+'OMA.R_OeisA245212_conjecture_R2_H2_R2_H2_R2_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+
+=== Official tools/lint.py --code ===
+{"ok": true, "checked": ["/working_dir/c_8f1324e2b1ca1659/verified/05_OeisA245212.conjecture.R2.H2.R2.H2.R2.H1/OeisA245212.conjecture.R2.H2.R2.H2.R2.H1.R1.lean"], "errors": []}
+EXIT_CODE=0
+
+=== Static Checks ===
+Total lines: 395
+Total bytes: 18478
+Line 1: import OMAReductions.R_OeisA245212_conjecture_R2_H2_R2_H2_R2
+Top-level non-lemma/theorem decls: [('def', 'H1'), ('def', 'H2')]
+Double quotes count: 0
+theorem main line: theorem main : H1 → H2 → OMA.R_OeisA245212_conjecture_R2_H2_R2_H2_R2.H1 := by
+H1 length: 343
+H2 length: 419

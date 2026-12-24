@@ -1,0 +1,15 @@
+=== LeftToSolve Official Verification Log: mse-2749067.R1.H2.R1 ===
+Lean version: Lean (version 4.33.1)
+Target: OMA.R_mse_2749067_R1.H2
+File: reductions/mse-2749067.R1.H2.R1.lean (267 lines, 13,525 bytes)
+
+1. Independent Lean 4.33.1 Kernel Compilation:
+Command: lake env lean reductions/mse-2749067.R1.H2.R1.lean
+Output: (0 errors, 0 'OMA.R_mse_2749067_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+
+3. Official tools/lint.py --code:
+{"ok": true, "checked": ["verified/02_mse-2749067.R1.H2/mse-2749067.R1.H2.R1.lean"], "errors": []}
+EXIT_CODE=0
+["verified/02_mse-2749067.R1.H2/mse-2749067.R1.H2.R1.lean"], "errors": []}
+EXIT_CODE=0

@@ -1,0 +1,26 @@
+=== Lean 4.33.1 Kernel Compilation ===
+Command: lake env lean /working_dir/c_8f1324e2b1ca1659/verified/09_oeis-a254617.R1.H2/oeis-a254617.R1.H2.R1.lean 2>&1
+(cwd: /working_dir/c_d9f88055fd9865f6/oma_fc_private)
+Output:
+EXIT_CODE=0
+(0 errors, 0 warnings)
+
+=== Axiom Check ===
+Command: lake env lean /working_dir/c_750b43fb435acee4/audit_09_axioms.lean 2>&1
+Output:
+'OMA.R_oeis_a254617_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+
+=== Official tools/lint.py --code ===
+{"ok": true, "checked": ["/working_dir/c_8f1324e2b1ca1659/verified/09_oeis-a254617.R1.H2/oeis-a254617.R1.H2.R1.lean"], "errors": []}
+EXIT_CODE=0
+
+=== Static Checks ===
+Total lines: 251
+Total bytes: 10336
+Line 1: import OMAReductions.R_oeis_a254617_R1
+Top-level non-lemma/theorem decls: [('def', 'H1'), ('def', 'H2')]
+Double quotes count: 0
+H1 length: 399
+H2 length: 398
+theorem main line: theorem main : H1 → H2 → OMA.R_oeis_a254617_R1.H2 := by

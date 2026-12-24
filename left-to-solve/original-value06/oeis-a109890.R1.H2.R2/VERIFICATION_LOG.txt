@@ -1,0 +1,17 @@
+=== LeftToSolve Official Verification Log: oeis-a109890.R1.H2.R2 ===
+Lean version: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Target: OMA.R_oeis_a109890_R1.H2
+File: reductions/oeis-a109890.R1.H2.R2.lean
+
+1. Independent Lean 4.33.1 Kernel Compilation:
+Command: lake env lean reductions/oeis-a109890.R1.H2.R2.lean
+Output: (0 errors, 0 warnings)
+EXIT_CODE=0
+
+2. Axiom Check (#print axioms OMA.R_oeis_a109890_R1_H2_R2.main):
+'OMA.R_oeis_a109890_R1_H2_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+
+3. Official tools/lint.py --code:
+{"ok": true, "checked": ["verified/01_oeis-a109890.R1.H2/oeis-a109890.R1.H2.R2.lean"], "errors": []}
+EXIT_CODE=0

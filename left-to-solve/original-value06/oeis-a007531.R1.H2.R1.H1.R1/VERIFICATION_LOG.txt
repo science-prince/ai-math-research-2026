@@ -1,0 +1,29 @@
+=== Lean 4.33.1 Kernel Compilation ===
+Command: lake env lean /working_dir/c_8f1324e2b1ca1659/verified/07_oeis-a007531.R1.H2.R1.H1/oeis-a007531.R1.H2.R1.H1.R1.lean
+(cwd: /working_dir/c_d9f88055fd9865f6/oma_fc_private)
+Output:
+=== KERNEL COMPILE ===
+EXIT_CODE=0
+(0 errors, 0 warnings)
+
+=== Axiom Check ===
+Scratch copy: /working_dir/c_40311c5f81359739/audit_axioms_p07.lean
+Output:
+=== AXIOM CHECK ===
+'OMA.R_oeis_a007531_R1_H2_R1_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOM_EXIT_CODE=0
+
+=== Official tools/lint.py --code ===
+{"ok": true, "checked": ["/working_dir/c_8f1324e2b1ca1659/verified/07_oeis-a007531.R1.H2.R1.H1/oeis-a007531.R1.H2.R1.H1.R1.lean"], "errors": []}
+LINT_EXIT_CODE=0
+
+=== Static Checks ===
+First line: import OMAReductions.R_oeis_a007531_R1_H2_R1
+Contains double quote: False (count = 0)
+All def/structure/instance/class/inductive/abbrev decls: [('def', 'H1'), ('def', 'H2'), ('def', 'H3')]
+H1 length: 523 chars (<=2000: True)
+H2 length: 535 chars (<=2000: True)
+H3 length: 535 chars (<=2000: True)
+theorem main line: theorem main : H1 → H2 → H3 → OMA.R_oeis_a007531_R1_H2_R1.H1 := by
+Contains sorry/admit/axiom/unsafe/partial: False
+H lines: {'H1': 105, 'H2': 117, 'H3': 130} main line: 143

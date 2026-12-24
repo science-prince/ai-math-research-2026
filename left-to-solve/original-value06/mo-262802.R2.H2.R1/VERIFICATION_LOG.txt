@@ -1,0 +1,17 @@
+=== LeftToSolve Official Verification Log: mo-262802.R2.H2.R1 ===
+Lean version: Lean (version 4.33.1)
+Target: OMA.R_mo_262802_R2.H2
+File: reductions/mo-262802.R2.H2.R1.lean (304 lines, 14,705 bytes)
+
+1. Independent Lean 4.33.1 Kernel Compilation:
+Command: lake env lean reductions/mo-262802.R2.H2.R1.lean
+Output: (0 errors, 0 warnings)
+COMPILE_EXIT=0
+
+2. Axiom Check (#print axioms OMA.R_mo_262802_R2_H2_R1.main):
+'OMA.R_mo_262802_R2_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOMS_EXIT=0
+
+3. Official tools/lint.py --code:
+{"ok": true, "checked": ["verified/04_mo-262802.R2.H2/mo-262802.R2.H2.R1.lean"], "errors": []}
+EXIT_CODE=0

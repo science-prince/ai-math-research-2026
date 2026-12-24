@@ -1,0 +1,17 @@
+=== LeftToSolve Official Verification Log: oeis-a190638.R1.H1.R1.H1.R1 ===
+Lean version: Lean (version 4.33.1)
+Target: OMA.R_oeis_a190638_R1_H1_R1.H1
+File: reductions/oeis-a190638.R1.H1.R1.H1.R1.lean
+
+1. Independent Lean 4.33.1 Kernel Compilation:
+Command: lake env lean reductions/oeis-a190638.R1.H1.R1.H1.R1.lean
+Output: (0 errors, 0 warnings)
+EXIT_CODE=0
+
+2. Axiom Check (#print axioms OMA.R_oeis_a190638_R1_H1_R1_H1_R1.main):
+'OMA.R_oeis_a190638_R1_H1_R1_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+
+3. Official tools/lint.py --code:
+{"ok": true, "checked": ["verified/03_oeis-a190638.R1.H1.R1.H1/oeis-a190638.R1.H1.R1.H1.R1.lean"], "errors": []}
+EXIT_CODE=0
