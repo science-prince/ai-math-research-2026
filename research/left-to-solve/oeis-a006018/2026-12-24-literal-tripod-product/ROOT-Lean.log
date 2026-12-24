@@ -1,0 +1,13 @@
+'TripodProduct.best_unique' does not depend on any axioms
+'TripodProduct.step3_unique' does not depend on any axioms
+'TripodProduct.paired_step' depends on axioms: [propext, Quot.sound]
+'TripodProduct.product_orbit' depends on axioms: [propext, Quot.sound]
+'TripodProduct.joint_return' depends on axioms: [propext, Quot.sound]
+'TripodProduct.least_orbit_period' depends on axioms: [propext, Quot.sound]
+'TripodProduct.orbit_period' depends on axioms: [propext, Quot.sound]
+'TripodProduct.infinite_literal_counterfamily' depends on axioms: [propext, Quot.sound]
+'TripodProduct.orbit_fits_literal' depends on axioms: [propext, Quot.sound]
+'TripodProduct.literal_spec' depends on axioms: [propext, Quot.sound]
+'TripodProduct.literal_n10' depends on axioms: [propext, Quot.sound]
+'TripodProduct.geometry_n10' depends on axioms: [propext, Quot.sound]
+'TripodProduct.literal_stability_cannot_persist' depends on axioms: [propext, Quot.sound]
