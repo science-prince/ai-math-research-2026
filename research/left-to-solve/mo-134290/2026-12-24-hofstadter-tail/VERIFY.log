@@ -1,0 +1,17 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'WholeLineQ.affineBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeLineQ.affineToll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeLineQ.firstLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeLineQ.secondLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeLineQ.distancesFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeLineQ.noSameSignNumeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeLineQ.slopeDeficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeLineQ.insideSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeLineQ.mixedOvershoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeLineQ.coneSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeLineQ.inverseDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeLineQ.forwardApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+affine exact fixtures=8192; sign-envelope vertices=24; same-sign margin=31/1080; mixed-sign margin=113/2500
+inverse-iteration updates=16384; shrink paths=1024; exact replay passed
+
+Verification exit status: 0
