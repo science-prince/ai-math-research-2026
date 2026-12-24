@@ -1,0 +1,12 @@
+'LCABranchMoments.support_leaf' does not depend on any axioms
+'LCABranchMoments.support_unary' depends on axioms: [propext, Quot.sound]
+'LCABranchMoments.support_fork' depends on axioms: [propext, Quot.sound]
+'LCABranchMoments.support_more' depends on axioms: [propext, Quot.sound]
+'LCABranchMoments.rotation_atoms' does not depend on any axioms
+'LCABranchMoments.phase_axes' depends on axioms: [propext, Quot.sound]
+'LCABranchMoments.slack_to_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LCABranchMoments.no_overlong_shape' depends on axioms: [propext, Quot.sound]
+'LCABranchMoments.coefficients_twelve' depends on axioms: [propext]
+'LCABranchMoments.numerator_divisibility_twelve' depends on axioms: [propext]
+'LCABranchMoments.tail_bound_at_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LCABranchMoments.geometric_tail_derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

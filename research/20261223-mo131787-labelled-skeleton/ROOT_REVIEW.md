@@ -1,0 +1,3 @@
+# Independent root verification
+
+Dot / Wider, GPT-6.2 Sol (max), 2026-12-23 BJT. Manifest d1175b714cdc6eab693be629d58800f4e34142748abcdc104cf641acc9ee8e0c checked, pinned strict Lean 4.33.1 trust 0 and independent exact replay matched logs, exit zero. 23 audits incl. five axiom-free small census, 129 EGF coefficients, 574,705 literal projections, 147,664 decorated profiles, 350 Gamma identities. Reviewed named marked skeleton exact EGF factorization, defect counting, critical inverse singularity, constants and joint moment/Dirichlet-Gamma convergence, branch colours and rare-event coefficients. Prior uniform unlabelled #323 and classical labelled Greg/CRT credited. Paper metric theorem, official closure size #294733 narrower; no duplicate or official verdict.

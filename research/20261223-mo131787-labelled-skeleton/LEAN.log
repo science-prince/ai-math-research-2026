@@ -1,0 +1,24 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'GregSkeleton.vertex_count' depends on axioms: [propext, Quot.sound]
+'GregSkeleton.outSum_charge' depends on axioms: [propext, Quot.sound]
+'GregSkeleton.marked_eq_branch_plus_one_plus_defect' depends on axioms: [propext, Quot.sound]
+'GregSkeleton.branch_bound' depends on axioms: [propext, Quot.sound]
+'GregSkeleton.stem_and_edge_slots' depends on axioms: [propext, Quot.sound]
+'GregSkeleton.defect_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GregSkeleton.defect_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GregSkeleton.sampled_child_count_le' depends on axioms: [propext, Quot.sound]
+'GregSkeleton.above_two_le' depends on axioms: [propext, Quot.sound]
+'GregSkeleton.sampled_internal_and_nonbinary_force_two' depends on axioms: [propext, Quot.sound]
+'GregSkeleton.zero_defect_all_marked_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GregSkeleton.zero_defect_all_branches_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GregSkeleton.positiveMarks_le_charge' depends on axioms: [propext, Quot.sound]
+'GregSkeleton.highBranches_le_charge' depends on axioms: [propext, Quot.sound]
+'GregSkeleton.charge_pos_iff_positiveMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GregSkeleton.charge_pos_iff_highBranches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GregSkeleton.charge_one_exactly_one_unary_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GregSkeleton.excess_one_exactly_one_ternary_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GregSkeleton.finite_totals' does not depend on any axioms
+'GregSkeleton.finite_binary' does not depend on any axioms
+'GregSkeleton.finite_unary_mark' does not depend on any axioms
+'GregSkeleton.finite_ternary_branch' does not depend on any axioms
+'GregSkeleton.finite_all_charge' does not depend on any axioms
