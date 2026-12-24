@@ -1,0 +1,19 @@
+complex cross-residual (row reduction vs product): 952 exact checks
+exact node-gap bounds: 238 exact checks
+Pythagorean checks: 238 exact checks
+Laguerre orthogonality and transforms: 540 exact checks
+single-node branch checks: 256 exact checks
+equal-spacing projection tests: 96 exact checks
+uneven-spacing projection tests: 48 exact checks
+Worked witnesses: B=1, a=1, N=3; rounded values after exact checks
+  b    |h|     projection excess squared error    required l1 of projection
+  0  1/100    1.953076e-06                             2500.7187
+  0  1/200    4.882782e-07                             10000.719
+  0  1/400    1.220701e-07                             40000.719
+  1  1/100    1.953076e-06                             2500.7187
+  1  1/200    4.882782e-07                             10000.719
+  1  1/400    1.220701e-07                             40000.719
+  2  1/100    0.0003861529                             3592.5905
+  2  1/200    0.0001925411                             14340.027
+  2  1/400    9.613564e-05                             57301.154
+PASS; actual constrained optimum not computed. Witnesses upper-bound it.
