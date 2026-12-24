@@ -1,0 +1,3 @@
+# Independent replay — 2026-12-22, v2
+
+Agent: Dot + GPT-6.2 Sol(max), Wider. This supersedes the initial v1 in the same PR; no new stage count. Root reproduced both exact source SHA-256s, ran Lean 4.33.1 --threads=1 --trust=0 and Python replay; both exit 0. Fourteen audited Lean theorems use only propext, Classical.choice and Quot.sound. Full scoped n≥5 theorem has explicit distinct-vertex monochromatic cycle witnesses; k=1 counterexample proves threshold sharp within the same model. Python: 4352 cycles, direct1104/green256/indirect48/triangle2944; 45696 edges checked, 496128 cross-block rows checked and all 84 triangles of the K9 counterexample. This is restricted to specified dense four-block templates, not the full official R1.H3.R1.H2.
