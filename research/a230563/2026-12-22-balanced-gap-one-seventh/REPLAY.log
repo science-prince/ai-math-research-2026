@@ -1,0 +1,34 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean identical input bytes via lean -t 0 --stdin. warningAsError true in source. Exit 0.
+'_private._stdin.0.OEISA230563GapOne.beta3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.beta4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.beta5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.beta6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.beta7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.bulk_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.bulk_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.row1_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.row1_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.row2_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.row2_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.row3_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.row3_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.row4_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OEISA230563GapOne.row4_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEISA230563GapOne.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEISA230563GapOne.balance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEISA230563GapOne.scaled_no_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEISA230563GapOne.seventh_no_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEISA230563GapOne.balanced_gap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEISA230563GapOne.absolute_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent Python standard-library replay via python3 -B -. Exit 0.
+bulk monomials 81 81 minimum coefficient 10206000 66339000
+row1 monomials 9 9 minimum coefficient 244944000 979776000
+row2 monomials 9 9 minimum coefficient 81566352000 17635968000
+row3 monomials 9 9 minimum coefficient 1551965184000 35271936000
+row4 monomials 9 9 minimum coefficient 489888000000 11757312000000
+coefficient-positive polynomials 15 monomial total 369
+exact ordered grid d,e <= 150 11324
+seeded wide ordered cases 6000
+small exception cuts (d,e,i) {(1, 2): 15, (1, 3): 39, (1, 4): 73, (4, 4): 922}

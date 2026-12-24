@@ -1,0 +1,9 @@
+bulk monomials 81 81 minimum coefficient 10206000 66339000
+row1 monomials 9 9 minimum coefficient 244944000 979776000
+row2 monomials 9 9 minimum coefficient 81566352000 17635968000
+row3 monomials 9 9 minimum coefficient 1551965184000 35271936000
+row4 monomials 9 9 minimum coefficient 489888000000 11757312000000
+coefficient-positive polynomials 15 monomial total 369
+exact ordered grid d,e <= 150 11324
+seeded wide ordered cases 6000
+small exception cuts (d,e,i) {(1, 2): 15, (1, 3): 39, (1, 4): 73, (4, 4): 922}
