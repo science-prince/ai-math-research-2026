@@ -1,0 +1,14 @@
+{
+ "about": "Published prime gap results checked against the OMA statement for OEIS A096380.",
+ "entries": {
+  "oeis-a096380": {
+   "reason": "Proved. Set d_n = p_(n+1) - p_n. Banks, Freiberg and Turnage-Butterbaugh, Consecutive primes in tuples, Acta Arith. 167 (2015), Corollary 2 and its proof (pp. 263–264), give infinitely many runs with each gap larger than the sum of the preceding gaps in the run. For four gaps, a(n) - a(n+1) = d_(n+3) - (d_n + d_(n+1) + d_(n+2)) > 0. This uses the stronger sum inequality in the paper, not just monotonicity.",
+   "source": "https://www.impan.pl/shop/publication/transaction/download/product/83188#page=3",
+   "evidence": [
+    "https://arxiv.org/pdf/1311.7003v3#page=4",
+    "https://oeis.org/A096380"
+   ],
+   "date": "2026-12-13"
+  }
+ }
+}
