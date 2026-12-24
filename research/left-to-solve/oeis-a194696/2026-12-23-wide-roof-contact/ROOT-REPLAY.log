@@ -1,0 +1,6 @@
+Published rows matched: wide 69, corner 52; independent all-tip/midpoint transitions: wide 96, corner 68
+Unconditional isolated-corner positive-front ballot cells: 33408
+Exact local crossing fixtures: 270
+Dyadic trials [8, 16, 32, 64, 128, 256, 512, 1024]; 1036 compared layers, 612022 predicted and 611958 actual exterior edges
+First exterior differences (N,t,actual,isolated,suppressed): [(8, 6, 8, 16, 8), (16, 10, 12, 20, 8), (32, 18, 12, 20, 8), (64, 34, 12, 20, 8), (128, 66, 12, 20, 8), (256, 130, 12, 20, 8), (512, 258, 12, 20, 8), (1024, 514, 12, 20, 8)]
+These finite trials additionally have zero interior births in the tested layers; that is not evidence of a general proof.
