@@ -1,0 +1,13 @@
+'Johnson63Local.computes_reference' does not depend on any axioms
+'Johnson63Local.oldNextExact' does not depend on any axioms
+'Johnson63Local.graph_certificate' does not depend on any axioms
+'Johnson63Local.reversal_certificate' does not depend on any axioms
+'Johnson63Local.reference_certificate' does not depend on any axioms
+'Johnson63Local.tri_count' does not depend on any axioms
+'Johnson63Local.tri_checks' depends on axioms: [propext]
+'Johnson63Local.theta_count' does not depend on any axioms
+'Johnson63Local.theta_checks' depends on axioms: [propext]
+'Johnson63Local.rank_count' does not depend on any axioms
+'Johnson63Local.rank_checks' depends on axioms: [propext]
+'Johnson63Local.cap_arithmetic' depends on axioms: [propext, Quot.sound]
+'Johnson63Local.genus_of_replacement' depends on axioms: [propext, Quot.sound]

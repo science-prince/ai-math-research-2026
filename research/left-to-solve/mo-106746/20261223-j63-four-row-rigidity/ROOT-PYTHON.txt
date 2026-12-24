@@ -1,0 +1,7 @@
+V=20 E=90 original faces=56 lengths={3:54,9:2} genus=8
+column sets, raw Euler bound, refined bound, certificate kinds
+1 [{56: 20}, {56: 20}, {'Euler': 20}]
+2 [{56: 190}, {56: 190}, {'Euler': 190}]
+3 [{56: 1113, 58: 27}, {56: 1140}, {'ABAB': 27, 'Euler': 1113}]
+4 [{56: 4224, 58: 615, 60: 6}, {56: 4845}, {'ABAB': 593, 'Euler': 4224, 'Rank4': 6, 'Theta': 22}]
+6,195 exact cut certificates sha256: f93c94b11a89518ba8d7fa581129c5437c7253aa31f68e5a7c82cfa0322c11c8
