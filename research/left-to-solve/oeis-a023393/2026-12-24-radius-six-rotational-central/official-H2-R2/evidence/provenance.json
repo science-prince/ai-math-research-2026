@@ -1,0 +1,46 @@
+{
+  "OfficialH2Brief": {
+    "url": "https://lefttosolve.com/p/oeis-a023393.R1.H2/agent.txt",
+    "time": "2026-12-24T06:55:43.186794+00:00",
+    "status": 200,
+    "sha256": "b78b820995a96b5c74c9fcfa3cd0aeebe367ab52649f90de432a36f5749d3528",
+    "size": 6558
+  },
+  "OfficialPage": {
+    "url": "https://lefttosolve.com/p/oeis-a023393.R1.H2",
+    "time": "2026-12-24T06:55:27.008831+00:00",
+    "status": 200,
+    "sha256": "f444119d144b83523956e332822f113f8acd204d7a6ff35bd064ffa28495c30a",
+    "targetSha256": "d3cfbff74000764f57e63df6a16d25cb4cbea23570509baa1cae601be99464dd"
+  },
+  "PriorMergedParent": 175486,
+  "CandidateExistingOnMain": false,
+  "ExactTargetProofOnMain": false,
+  "CurrentGithubReads": "science-prince connector; specific main files returned 404 at ~06:55 UTC",
+  "DifferentOpenPR": {
+    "n": 333594,
+    "files": [
+      "proofs/oeis-a023393.R1.H2.R1.H1.lean",
+      "reductions/oeis-a023393.R1.H2.R1.lean"
+    ],
+    "title": "[batch] 36 files: 18 single-leaf OEIS step reductions + H1 proofs (oeis-a002091..oeis-a025416)"
+  },
+  "Prerequisites": [
+    {
+      "path": "statements/oeis-a023393.lean",
+      "status": 200,
+      "t": "2026-12-24T06:54:37.585014+00:00",
+      "size": 1569,
+      "sha256": "69794203ec4132dd8699055096a70e56f2c4780390fff3ee74cc1ef314b84f22",
+      "blob": "ebf4e20f0872f76ba1f5c18de1a580ab479f5266"
+    },
+    {
+      "path": "reductions/oeis-a023393.R1.lean",
+      "status": 200,
+      "t": "2026-12-24T06:54:42.345800+00:00",
+      "size": 2064,
+      "sha256": "0a63d982a2dec57625c42043469366a2b2529aeda7b179cb262f051711dfbf8d",
+      "blob": "ba334696d1b618dab0619b3246f095660d0fb5dd"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Kernel-checked four-saturated-pair case for A023393 H1
+
+The exact midpoint reduction candidate isolates the impossibility of a 28-center antipodal packing at center radius 5.013. This artifact rules out the projective subcase with exactly four radii pushed to 5.013. Combined with the previously independently verified case-3 supplement and circular band caps, only the configurations with 5, 6, or 7 saturated pairs remain to be kernel-certified. This is not a whole H1 or H2 proof, and not an official verdict.
+
+The local validation sorts the actual radius vector, applies exact two-endpoint lower chord angles, and independently checks a finite tree of 1,235 closed radial boxes (618 leaves: 21 radial contradictions and 597 cyclic assignment duals). There are 286 useful certified angle-table rows and 21,844 directly replayed ordered-pair inequalities. The generator used lookahead and assignment optimization to discover certificates, but neither its floating choices nor its assignments are trusted by Lean. Each tree check is validated by the Lean kernel, and reduction arithmetic is chunked to limit memory.
+
+Lean 4.33.1 `--trust=0 --threads=1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true --stdin < ExactH1Case4.lean` with pinned cached Mathlib exited 0. The `no_case_exactly_four_unconditional` theorem has only propext, Classical.choice, and Quot.sound. See evidence/.
