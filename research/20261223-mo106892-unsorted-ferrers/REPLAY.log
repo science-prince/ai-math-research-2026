@@ -1,0 +1,11 @@
+exact triples 1 2 6 6 largest minimum-palette 3
+selector fixtures 1 1 4
+full rule census 1 [2, 2, 2] 2 1 last-level failures 0
+exact triples 2 14 426 720 largest minimum-palette 5
+selector fixtures 2 4 324
+full rule census 2 [8192, 880, 174, 55, 52] 26 4 last-level failures 3
+exact triples 3 230 122190 362880 largest minimum-palette 7
+selector fixtures 3 18 73728
+unsorted n=3 non-domination example 16 11 all four products incompatible
+explicit sharpness witnesses 127
+OK
