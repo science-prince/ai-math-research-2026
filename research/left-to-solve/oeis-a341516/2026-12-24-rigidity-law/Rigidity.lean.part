@@ -1,0 +1,306 @@
+
+namespace Rigid81
+open Upper
+open Upper.Carry
+
+def bad : Carry → List Bool → Bool
+  | _, [] => false
+  | a, false::l => bad a l
+  | b, false::l => bad a l
+  | c, false::l => bad b l
+  | a, true::l => bad b l
+  | b, true::_ => true
+  | c, true::_ => true
+
+variable {p : Nat → Nat} (h : Hyp p)
+include h
+
+theorem two_le (j : Nat) (hj : 1 ≤ j) : 2 ≤ p j := by
+  have ht := h.mono 1 j (by decide) hj
+  simpa [h.one] using ht
+
+theorem factor2_c (j k : Nat) (g : good j k c) (hk : k ≤ j) :
+    2 * p k ≤ (p j)^2 := by
+  have v := h.mono k j g.2.1 hk
+  simpa only [Nat.pow_two] using Nat.mul_le_mul (two_le h j g.1) v
+
+theorem small_jump (k : Nat) (hk : 1 ≤ k) : p (k+2) ≤ 3 * p k := by
+  by_cases q : k=1
+  · simp [q,h.three,h.one]
+  · exact Nat.le_trans (h.mono _ (2*k) (by omega) (by omega)) (h.double k hk)
+
+theorem factor2_b (j k : Nat) (g : good j k b) (hk : k ≤ j) :
+    2 * pot p j (k+1) c ≤ pot p j k b * (p j)^2 := by
+  simp only [good] at g
+  have l := h.mono 2 j (by decide) (by omega)
+  rw [h.two] at l
+  have q : 6 ≤ p j ^ 2 := by
+    rw [Nat.pow_two]
+    exact Nat.le_trans (by decide : 6 ≤ 3*3) (Nat.mul_le_mul l l)
+  have v := Nat.mul_le_mul_left 2 (small_jump h k g.2.1)
+  have w := Nat.mul_le_mul_left (p k) q
+  unfold pot
+  rw [show k+1+1=k+2 by omega, show k+1-j-1=0 by omega, show k-j-1=0 by omega]
+  simp only [Nat.pow_zero,Nat.mul_one]
+  calc
+    2 * p (k+2) ≤ 2 * (3*p k) := v
+    _ = p k * 6 := by ac_rfl
+    _ ≤ p k * p j^2 := w
+
+theorem bad_half (l : List Bool) (j k : Nat) (s : Carry)
+    (g : good j k s) (hk : k ≤ j) (hb : bad s l = true) :
+    2 * out p k s l ≤ pot p j k s * (inp p j l)^2 := by
+  induction l generalizing j k s with
+  | nil => simp [bad] at hb
+  | cons t l ih =>
+    have mm (j' k' : Nat) (s' : Carry) (a₀ b₀ d₀ : Nat)
+        (G : good j' k' s') (L : k'≤j') (B : bad s' l=true)
+        (H : a₀*pot p j' k' s'≤b₀*d₀^2) :
+        2*(a₀*out p k' s' l)≤b₀*(d₀*inp p j' l)^2 := by
+      calc
+        _ = a₀ * (2*out p k' s' l) := by ac_rfl
+        _ ≤ a₀ * (pot p j' k' s' * (inp p j' l)^2) :=
+          Nat.mul_le_mul_left _ (ih j' k' s' G L B)
+        _ = (a₀ * pot p j' k' s') * (inp p j' l)^2 := by ac_rfl
+        _ ≤ (b₀*d₀^2) * (inp p j' l)^2 := Nat.mul_le_mul_right _ H
+        _ = b₀*(d₀*inp p j' l)^2 := by rw [Nat.mul_pow,Nat.mul_assoc]
+    cases t <;> cases s <;> simp only [out,inp,bad,good] at *
+    · have v := ih (j+1) (k+1) a (by omega) (by omega) hb
+      simpa only [pot,Nat.add_sub_add_right] using v
+    · have v := Nat.mul_le_mul_left (p k) (ih (j+1) k a (by omega) (by omega) hb)
+      simpa only [pot,←Nat.sub_sub,←Nat.mul_assoc,Nat.mul_left_comm, Nat.mul_comm] using v
+    · have v := ih (j+1) (k+1) b (by omega) (by omega) hb
+      simpa only [pot,Nat.add_sub_add_right] using v
+    · exact mm j k b _ _ _ (by omega) hk hb (aa h j k g)
+    · have v := Nat.mul_le_mul_left 2 (bound h l j (k+1) c (by unfold good; simp; omega))
+      calc
+        _ ≤ 2 * (pot p j (k+1) c * (inp p j l)^2) := v
+        _ = (2*pot p j (k+1) c)*(inp p j l)^2 := by ac_rfl
+        _ ≤ (pot p j k b * (p j)^2)*(inp p j l)^2 :=
+          Nat.mul_le_mul_right _ (factor2_b h j k g hk)
+        _ = _ := by rw [Nat.mul_pow,Nat.mul_assoc]
+    · have v := Nat.mul_le_mul_left (2*p k) (bound h l j k c g)
+      calc
+        _ = (2*p k)*out p k c l := by ac_rfl
+        _ ≤ (2*p k)*(pot p j k c*(inp p j l)^2) := v
+        _ = pot p j k c * ((2*p k)*(inp p j l)^2) := by ac_rfl
+        _ ≤ pot p j k c * ((p j)^2*(inp p j l)^2) :=
+          Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (factor2_c h j k g hk))
+        _ = _ := by rw [Nat.mul_pow]
+
+theorem bad_global (l : List Bool) (hb : bad c l = true) :
+    8 * inp p 1 (move (true::l)) ≤ 3 * (inp p 1 (true::l))^2 := by
+  have v := bad_half h l 1 1 c (by unfold good; simp) (by decide) hb
+  simp only [pot,show 1+1=2 by decide,h.two,Nat.sub_self,Nat.zero_sub,
+    Nat.pow_zero,Nat.mul_one] at v
+  rw [move,bitsWeight,inp,h.one,Nat.mul_pow]
+  calc
+    _ = 4 * (2*out p 1 c l) := by rw [show 8=4*2 by decide,Nat.mul_assoc]
+    _ ≤ 4 * (3*(inp p 1 l)^2) := Nat.mul_le_mul_left _ v
+    _ = _ := by rw [show (2:Nat)^2=4 by decide]; ac_rfl
+
+theorem inp_pos (l : List Bool) (j : Nat) (hj : 1≤j) :
+    1≤inp p j l := by
+  induction l generalizing j with
+  | nil => simp [inp]
+  | cons t l ih =>
+    cases t
+    · exact ih (j+1) (by omega)
+    · have q := two_le h j hj
+      simpa only [inp,Nat.one_mul] using Nat.mul_le_mul (show 1≤p j by omega) (ih j hj)
+
+theorem inp_atleast (l : List Bool) (j : Nat) (hj : 2≤j) (hn : 2≤inp p j l) :
+    3≤inp p j l := by
+  induction l generalizing j with
+  | nil => simp [inp] at hn
+  | cons t l ih =>
+    cases t
+    · exact ih (j+1) (by omega) hn
+    · have q := h.mono 2 j (by decide) hj
+      rw [h.two] at q
+      simpa only [inp,Nat.mul_one] using Nat.mul_le_mul q (inp_pos h l j (by omega))
+
+theorem even_binary (l : List Bool) (hn : 2 ≤ inp p 1 (false::l)) :
+    8 * inp p 1 (move (false::l)) ≤ 3 * (inp p 1 (false::l))^2 := by
+  simp only [move,inp,show 1+1=2 by decide] at *
+  have n3 := inp_atleast h l 2 (by decide) hn
+  have s := shift h 1 (by decide) l
+  simp only [show 1+1=2 by decide] at s
+  have a₀ : 8 ≤ 3 * inp p 2 l := by omega
+  rw [Nat.pow_two,←Nat.mul_assoc]
+  exact Nat.mul_le_mul a₀ s
+
+
+omit h
+
+def profile (j k : Nat) : List Bool → List (Nat×Nat)
+  | [] => []
+  | false::l => profile (j+1) (k+1) l
+  | [true] => [(j,k)]
+  | true::false::l => (j,k)::profile (j+1) k l
+  | true::true::_ => []
+
+def pIn (p : Nat→Nat) : List (Nat×Nat) → Nat
+  | [] => 1
+  | (r,_)::l => p r * pIn p l
+
+def pOut (p : Nat→Nat) : List (Nat×Nat) → Nat
+  | [] => 1
+  | (_,s)::l => (p s)^2 * pOut p l
+
+def aligned (j i : Nat) : List (Nat×Nat) → Prop
+  | [] => True
+  | (r,s)::l => j≤r ∧ r=s+i ∧ aligned (r+1) (i+1) l
+
+theorem weaken {j j' i : Nat} {l : List (Nat×Nat)}
+    (hj : j≤j') (hl : aligned j' i l) : aligned j i l := by
+  cases l with
+  | nil => trivial
+  | cons e l => exact ⟨Nat.le_trans hj hl.1,hl.2⟩
+
+theorem profile_shape (j k i : Nat) (l : List Bool) (hj : j=k+i) :
+    aligned j i (profile j k l) := by
+  match l with
+  | [] => trivial
+  | false::l =>
+    exact weaken (by omega) (profile_shape (j+1) (k+1) i l (by omega))
+  | [true] => exact ⟨Nat.le_refl _,hj,True.intro⟩
+  | true::false::l =>
+    exact ⟨Nat.le_refl _,hj,profile_shape (j+1) k (i+1) l (by omega)⟩
+  | true::true::_ => trivial
+termination_by l.length
+
+theorem profile_replay (j k : Nat) (l : List Bool) (hs : bad a l=false) :
+    inp p j l=pIn p (profile j k l) ∧
+    out p k a l=pOut p (profile j k l) := by
+  match l with
+  | [] => exact ⟨rfl,rfl⟩
+  | false::l => exact profile_replay (j+1) (k+1) l hs
+  | [true] => simp [inp,pIn,profile,out,pOut,Nat.pow_two]
+  | true::false::l =>
+    have v := profile_replay (j+1) k l hs
+    simp only [inp,profile,pIn,out,pOut,Nat.pow_two]
+    rw [v.1,v.2,Nat.mul_assoc]
+    exact ⟨rfl,rfl⟩
+  | true::true::l => simp [bad] at hs
+termination_by l.length
+
+include h
+theorem good_start (l : List Bool) (hs : bad c l=false) :
+    ∃ d, aligned 3 1 d ∧ inp p 1 (true::l)=2*pIn p d ∧
+          inp p 1 (move (true::l))=3*pOut p d := by
+  match l with
+  | [] => exact ⟨[],True.intro,by simp [inp,pIn,h.one],by simp [move,bits,inp,pOut,h.two]⟩
+  | [false] => exact ⟨[],True.intro,by simp [inp,pIn,h.one],by simp [move,bits,inp,pOut,h.two]⟩
+  | true::l => simp [bad] at hs
+  | false::true::l => simp [bad] at hs
+  | false::false::l =>
+    have q := profile_replay (p:=p) 3 2 l hs
+    refine ⟨profile 3 2 l,profile_shape 3 2 1 l (by decide),?_,?_⟩
+    · simpa only [inp,h.one,show 1+1+1=3 by decide] using congrArg (2*·) q.1
+    · rw [move,bitsWeight]
+      simpa only [out,show 1+1=2 by decide,h.two] using congrArg (3*·) q.2
+
+theorem rigid (l : List Bool) (hn : 2≤inp p 1 l)
+    (ht : 3*(inp p 1 l)^2 < 8*inp p 1 (move l)) :
+    ∃ d, aligned 3 1 d ∧ inp p 1 l=2*pIn p d ∧
+          inp p 1 (move l)=3*pOut p d := by
+  match l with
+  | [] => simp [inp] at hn
+  | false::l => exact False.elim ((Nat.not_lt_of_ge (even_binary h l hn)) ht)
+  | true::l =>
+    cases hb : bad c l with
+    | false => exact good_start h l hb
+    | true => exact False.elim ((Nat.not_lt_of_ge (bad_global h l hb)) ht)
+
+omit h
+theorem in_ones (j q : Nat) (l : List Bool) :
+    inp p j (List.replicate q true ++ l) = (p j)^q * inp p j l := by
+  induction q with
+  | zero => simp
+  | succ q ih => rw [List.replicate_succ,List.cons_append,inp,ih,Nat.pow_succ]; ac_rfl
+
+theorem out_ones (k q : Nat) (l : List Bool) :
+    out p k c (List.replicate q true ++ l) = (p k)^q * out p k c l := by
+  induction q with
+  | zero => simp
+  | succ q ih => rw [List.replicate_succ,List.cons_append,out,ih,Nat.pow_succ]; ac_rfl
+
+include h
+theorem sharp_secondary (m : Nat) :
+    inp p 1 (true::witness m)=4*p (3+m) ∧
+    inp p 1 (move (true::witness m))=6*p (2+m)^2 := by
+  have t := sharp h m
+  rw [move,bitsWeight] at ⊢
+  have eq₁ : inp p 1 (true::witness m)=2*inp p 1 (witness m) := by simp [inp,h.one]
+  have eq₂ : out p 1 c (witness m)=2*inp p 1 (move (witness m)) := by
+    rw [witness, out, move, bitsWeight, h.one]
+  rw [eq₁,eq₂,t.1,t.2]
+  simp only [←Nat.mul_assoc,show 2*2=4 by decide,show 2*3=6 by decide,and_self]
+
+omit h
+
+def zig : Nat → List Bool
+  | 0 => []
+  | n+1 => true::false::zig n
+
+def risingProduct (p : Nat→Nat) (j : Nat) : Nat → Nat
+  | 0 => 1
+  | n+1 => p j * risingProduct p (j+1) n
+
+theorem zig_safe (n : Nat) : bad a (zig n)=false := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact ih
+
+theorem zig_in (n j : Nat) : inp p j (zig n)=risingProduct p j n := by
+  induction n generalizing j with
+  | zero => rfl
+  | succ n ih => simp only [zig,inp,risingProduct,ih]
+
+theorem zig_out (n k : Nat) : out p k a (zig n)=((p k)^2)^n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [zig,out,ih,Nat.pow_succ]
+    ac_rfl
+
+include h
+theorem consecutive_block (m n : Nat) :
+    inp p 1 (true::false::false::(List.replicate m false ++ zig n))
+        =2*risingProduct p (3+m) n ∧
+    inp p 1 (move (true::false::false::(List.replicate m false ++ zig n)))
+        =3*((p (2+m))^2)^n := by
+  have oz (t k : Nat) (l : List Bool) :
+      out p k a (List.replicate t false ++ l)=out p (k+t) a l := by
+    induction t generalizing k with
+    | zero => simp
+    | succ t ih =>
+      rw [List.replicate_succ,List.cons_append,out,ih]
+      rw [show k+1+t=k+(t+1) by omega]
+  constructor
+  · simp only [inp,zeros,zig_in,h.one]
+  · rw [move,bitsWeight]
+    simp only [out,oz,zig_out,h.two]
+
+end Rigid81
+#print axioms Rigid81.factor2_c
+#print axioms Rigid81.small_jump
+#print axioms Rigid81.factor2_b
+#print axioms Rigid81.bad_half
+#print axioms Rigid81.bad_global
+#print axioms Rigid81.inp_pos
+#print axioms Rigid81.inp_atleast
+#print axioms Rigid81.even_binary
+#print axioms Rigid81.weaken
+#print axioms Rigid81.profile_shape
+#print axioms Rigid81.profile_replay
+#print axioms Rigid81.good_start
+#print axioms Rigid81.rigid
+#print axioms Rigid81.in_ones
+#print axioms Rigid81.out_ones
+#print axioms Rigid81.sharp_secondary
+#print axioms Rigid81.zig_safe
+#print axioms Rigid81.zig_in
+#print axioms Rigid81.zig_out
+#print axioms Rigid81.consecutive_block
