@@ -1,0 +1,14 @@
+N | last equal offset | first deficit | right frontier tips | duplicates or removals
+  16 |    6 |    2 |    2 | 2 duplicate seam diagonals
+  32 |   12 |   12 |    3 | 6 + 6 removed choices
+  64 |   22 |    4 |    4 | 4 duplicate seam diagonals
+ 128 |   44 |   24 |    6 | 12 + 12 removed choices
+ 256 |   86 |    8 |    8 | 8 duplicate seam diagonals
+ 512 |  172 |   48 |   12 | 24 + 24 removed choices
+1024 |  342 |   16 |   16 | 16 duplicate seam diagonals
+independent literal edge-set oracle: 191 transitions
+heading walk DP: 3908777 exact states; 3780 independent ballot cells
+corner: 343 stages, 3816 exposed inward-front labels
+narrow: 1367 stages, 6720 nonextreme dyadic trapped tips and 50650 maximal axial edges checked
+separated birth-set replay: 684 layers, 214982 exact edges
+Finite replay only; the all-scale contact and scalar reduction proofs are on paper.
