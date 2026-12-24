@@ -1,0 +1,35 @@
+# Radial maximization strengthens the remaining antipodal seven-outer case
+
+This argument applies only to the antisymmetric 28-center leaf at center radius V=5.013, after interior radial pushing. It is a paper proof of an additional necessary normalization for some representative of every putative packing, not an assertion that every packing is radially maximal, not a kernel memorandum, and not an official H1 solution.
+
+Represent the 14 antipodal pairs by radii r_i in [1,V] and projective angles theta_i in R/(pi Z). In chosen angle representatives put D(a,b,c)=a^2+b^2-2abc. For distinct pairs both D(r_i,r_j,cos(theta_j-theta_i)) and D(r_i,r_j,-cos(theta_j-theta_i)) must be at least 4; r_i>=1 deals with each pair's own antipodes. Equivalently use absolute cosine for the smaller squared separation.
+
+## Boundary push and a compact feasible domain
+
+Put J=4.216. If a radius r is at least J and at most V, and every s is at most V, then D(V,s,c)-D(r,s,c)=(V-r)(V+r-2sc). Feasibility at r gives 2sc <= r+(s^2-4)/r. Since r >= J >= (V^2-4)/V, we have V+r-2sc >= V-(s^2-4)/r >= V-(V^2-4)/r >= 0. This works for each signed cosine separately. Raising r all the way to V is therefore safe. In an exactly-seven-outer case, no inner radius can reach J, because raising it would give eight saturated outer rays. Eight are impossible: each clockwise adjacent outer gap must be at least 127850 ticks (the exact standard Taylor-certified angle for V,V), and 8*127850 exceeds one projective turn of 1000000 ticks. This is the same boundary normalization as the prior angular proof.
+
+Fix the angles from any hypothetical such configuration, and the indices and radii of the seven outer rays. Vary only the seven other radii on [1,J]^7, keeping all finitely many signed chord inequalities. The admissible set is nonempty (contains the hypothetical initial radii), closed by continuity, and compact as a closed subset of the compact cube. The sum of the seven radii attains a maximum on that set. None of these maximizing radii equals J by the boundary-push argument. Sort their indices by magnitude only after maximizing, so ordering introduces no artificial barrier.
+
+## An outward blocker for each inner radius
+
+Fix an inner radius r at a maximizing configuration. Each constraint involving this ray has the form D(r,s,c)>=4, with s and c fixed when r alone varies. If a constraint is slack, it stays feasible for all sufficiently small positive perturbations by continuity. If it is active and r>=sc, then
+D(r+h,s,c) = 4 + 2h(r-sc) + h^2 >= 4  for h>=0.
+This includes derivative zero, which is not a blocker. If every constraint were of one of these two types, the finitely many slack neighborhoods and r<J would permit a common positive step, contradicting maximality. Thus some actual active constraint has D(r,s,c)=4 and r<sc. In particular c>0. Substituting the equality into 2rsc gives s^2-r^2>4. The radial triangle inequality gives s-r<=2. Each inner ray therefore has a directed blocking contact to a strictly larger radius; all directed contact chains end at a saturated outer radius. The two lowest radii have certified caps below 2, so neither can block the other, and neither can touch an outer (V minus its radius is greater than 2). Each has an intermediate-inner blocker. At this point all statements refer to the radially maximal representative, not arbitrary configurations in a subbox.
+
+## The largest inner's angular anchor
+
+The largest inner H can only be blocked by a saturated outer. Write its acute projective contact angle as alpha, so c=cos(alpha), alpha in [0,pi/2), and cos(alpha)=C(r,V)=(r^2+V^2-4)/(2rV). Prior V30 proves H>3.280>V-2, so alpha>0. The contacted outer is an immediate outer neighbor: if an outer at the same radius lay in the strictly shorter projective arc from H to that outer, strict monotonicity of cosine would make its distance from H smaller than 2. A reflection of the whole projective circle exchanges predecessor and successor and preserves all signed pair conditions. Rotate so the contacting predecessor is first. Thus the universal anchored seed O,H,O,O,O,O,O,O now has the additional directed inequality t(H)-t(O)<=U_H, with angles scaled by 10^6/pi. Other inner points may lie between O and H. This is valid even when the original circular origin lay between the contact endpoints; reflecting and rotating in the quotient can change each selected representative by a multiple of pi, preserving absolute cosine and the signed pair conditions.
+
+## Exact upper bounds for contacts
+
+Use C(a,b)=(a^2+b^2-4)/(2ab). For 0<a<=u and fixed b with b^2>=u^2+4,
+C(a,b)-C(u,b)=(u-a)(b^2-4-au)/(2abu)>=0.
+For positive b<=s at fixed a<=b,
+C(a,s)-C(a,b)=(s-b)(sb+4-a^2)/(2asb)>=0.
+Consequently if an inner box has upper a<=u and any blocker has lower s>=b, and b^2>=u^2+4, its acute contact angle is at most arccos C(u,b). The anchor is the case b=V and all H upper caps are at most 3.796. If b-u>=2 one may use an upper of zero (contact only at equality, or impossible). If the sharper monotonicity hypothesis fails, use 4=D(a,s,cos(alpha))=(a-s cos(alpha))^2+s^2 sin(alpha)^2, so sin(alpha)<=2/s<=2/b. A safe integer lower b for every blocker is max(its box lower, floor sqrt(4+inside box lower squared)), in milliradii. The strict test s^2-r^2>4 or the radial-difference test can sometimes exclude the pair outright. Rigorously round all such bounds outward using pi_L=3.141592653, cos upper polynomial of degree 8, or sine lower polynomial of degree 7, on [0,pi/2]. If the sine certificate is unhelpful, half a projective turn is always safe. No angle is quantized; only inequalities are weakened to integer tick bounds.
+
+## Exact graph meaning
+
+For retained ray positions i<j, lower gap witnesses yield t_j-t_i>=W_ij and t_i-t_j>=W_ji-C, C=10^6. Add t(O)-t(H)>=-U_H. Each possible outward-blocker pair (h,s) has two directed alternatives: the clockwise separation d is at most u, or d is at least C-u. Positive-weight closed walks reject each considered ordered/disjunctive case. Each inner needs at least one feasible blocker; before its candidates are all inserted, one may simply not enforce this requirement. Enforcing alternatives independently is necessary but weaker than simultaneously imposing their exact upper directed edges; a DFS through all options with exact closure proves a rejection if no assignment remains. A capped search leaves a box open. If an entire radial box is rejected under the blocker conditions, that excludes maximizers in that box only; covering the whole initial m7 domain by such exclusions is needed to rule out every putative packing.
+
+H-pin alone did not reduce state counts in eight deliberately selected preclosed boxes, and did not close the three previously split V75 wide parents. For the largest of those, requiring all non-anchor inner outward blockers closed the exact relaxed search (107 states, four blocker-disjunction cuts, no whole angular arrangement reached). Its separate V75 radial bisect permits no packings at all, providing a control. The two other V75 parents remained relaxed-open. No global contact-based check or Lean proof is claimed.
