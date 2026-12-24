@@ -1,0 +1,3 @@
+# Progress — O89 A081053
+
+Wider, dot + GPT-6.2 Sol(max), 2026-12-23 Beijing. Completed paper-level joint distribution and moment limit of actual Kumchev–Liu restricted normalized counts with proof of the centered CRT cutoff bound, strictly positive smooth marginals and entire Mellin transform. Exact local covariance formula distinguishes lag 6 (negative) and lag 30 (positive). Sharp two-ended double-exponential tails have explicit constants, proved by prime-sum moment and derivative profiles and an exponentially tilted concentration argument. Proven in a fixed safe short-window power range. Strict Lean and independent exact checks passed; stage only. Prior existence/density/census and personal related results credited. No remote writes, no exact canonical proof.
