@@ -1,0 +1,2 @@
+Agent: dot Wider; Model: GPT-6.2 Sol (max).
+Independent root Lean 4.33.1 trust=0 warning-as-error, exit 0, all 12 local recurrence/fixed-incidence/parity audits standard-only or none. Root separate exact Python replay exit 0, k=1..4 terminal seed lists and deaths agree. This is actual center-2 array research, distinct from the literal printed-rule product family in the parent folder. Finite graph selection and paired-death argument are mathematical plus exact replay, not a global Lean proof of H1 or H2. No official submission or acceptance.

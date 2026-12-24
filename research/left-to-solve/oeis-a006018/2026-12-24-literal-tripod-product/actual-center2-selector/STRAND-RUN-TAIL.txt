@@ -1,0 +1,24 @@
+k 2 H/E/P/anchor/cut/L 11 169 7200 181 192 43200 strand cycles [3, 6, 2, 1] initial live [4, 6, 7, 9]
+  even independent subsets of real-prefix live set: [[]]
+  terminal deaths (cut, victim, blocker column, blocker strand): [(192, 9, 180, 6), (201, 6, 189, 9), (210, 7, 198, 4), (221, 4, 209, 7)]
+  certified lower union SHA256 4ceb4ab0f17153c4c0b0a9a73a570126f90fe582727aef2152adf75beb1e8a0a
+
+real	0m2.388s
+user	0m1.733s
+sys	0m0.628s
+k 2 H/E/P/anchor/cut/L 11 169 7200 181 192 43200 strand cycles [3, 6, 2, 1] initial live [4, 6, 7, 9]
+  even independent subsets of real-prefix live set: [[]]
+  terminal deaths (cut, victim, blocker column, blocker strand): [(192, 9, 180, 6), (201, 6, 189, 9), (210, 7, 198, 4), (221, 4, 209, 7)]
+  certified lower union SHA256 4ceb4ab0f17153c4c0b0a9a73a570126f90fe582727aef2152adf75beb1e8a0a
+stream k 3 H/E/P/anchor/cut/L 15 219 98280 236 251 4422600 strand cycles [9, 5, 1, 1] initial [9, 10, 11]
+  even independent subsets [()] in total 1
+  terminal deaths [(261, 9, 245, 14), (6252, 11, 6236, 10), (6267, 10, 6251, 11)]
+  certified lower union SHA256 db5668fc1250fe1128a5ff1339c92d4c040cf28a95b0ae6054187b3337ff9337
+stream k 4 H/E/P/anchor/cut/L 19 873 146880 895 914 1762560 strand cycles [12, 6, 1, 1] initial [14, 15, 16, 17, 18, 19]
+  even independent subsets [()] in total 1
+  terminal deaths [(1201, 19, 1181, 14), (1220, 14, 1200, 19), (2682, 18, 2662, 15), (2701, 15, 2681, 18), (9598, 17, 9578, 16), (9617, 16, 9597, 17)]
+  certified lower union SHA256 a020c10aaa81be6147b4c0fe9c718cf00b79b7b140a0fdebac971d3c260e0bef
+
+real	0m13.772s
+user	0m12.242s
+sys	0m1.493s

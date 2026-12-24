@@ -1,0 +1,16 @@
+'TripodStrand.recurrence' depends on axioms: [propext, Quot.sound]
+'TripodStrand.row_preemption' does not depend on any axioms
+'TripodStrand.no_restart' does not depend on any axioms
+'TripodStrand.kill_from_preserved_history' does not depend on any axioms
+'TripodStrand.center2_first_cells' depends on axioms: [propext, Quot.sound]
+'TripodStrand.center2_fixed_incidences' depends on axioms: [propext, Quot.sound]
+'TripodStrand.prefix_crossing_parity' depends on axioms: [propext, Quot.sound]
+'TripodStrand.triangle_twice' depends on axioms: [propext]
+'TripodStrand.center2_possible_band_radius' depends on axioms: [propext, Quot.sound]
+'TripodStrand.target_triangle_even' depends on axioms: [propext, Quot.sound]
+'TripodStrand.surviving_strand_parity' depends on axioms: [propext, Quot.sound]
+'TripodStrand.target_even_survivors' depends on axioms: [propext, Quot.sound]
+
+real	0m4.624s
+user	0m2.860s
+sys	0m0.817s
