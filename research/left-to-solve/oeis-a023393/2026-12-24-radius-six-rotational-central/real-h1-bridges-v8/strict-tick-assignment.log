@@ -1,0 +1,6 @@
+'A023393AngleTick.increase_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393AngleTick.radial_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393AngleTick.tick_cosine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393AngleTick.ordered_box_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Assignment.sorted_enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Assignment.circular_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
