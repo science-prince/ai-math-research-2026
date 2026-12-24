@@ -1,0 +1,51 @@
+Pinned Lean 4.33.1 --threads=1 --trust=0; independent root rerun exit 0, Python exit 0. Agent validation logs follow.
+
+Copy the source blocks into A023393Symmetry.lean and replay.py with a final LF. SHA-256 values: paper `85b56d20f083be16250843826760f114a28a6bfd874b9caae5949b854800e0a8`; Lean `394868ac49a19d804806c718a5e12173c721cd6ba7d95818f14dd7fc861d4e51`; Python `83f6bcd52e0610d52fc652a6f464c9ab7c92c686b49ed1e9a48a0df10d6b1df6`.
+
+7 low+other : max corner = 1999/500 = 3.998
+7 four high : max corner = 94617/25000 = 3.78468
+7 three high : max corner = 12488/3125 = 3.99616
+9 two low : max corner = 9899/2500 = 3.9596
+9 two high : max corner = 79969/20000 = 3.99845
+possible orders at least 5: [7, 9, 14, 27, 28]
+exact rational checks passed; constructions give 22 and 19
+
+
+'A023393Symmetry.score_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.score_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.score_le_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.score_le_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.seven_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.seven_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.seven_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.nine_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.nine_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.rscore_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.rscore_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.rscore_le_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.rscore_le_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.sevenLowQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.sevenFourQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.sevenThreeQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.nineLowQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.nineHighQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.sin7_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.sin7_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.sin14_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.sin14_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.sin9_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.phaseSevenPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.phaseSevenTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.phaseSevenQuad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.phaseNinePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.minimumNineRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.constructionSevenInnerMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.constructionSevenMiddleOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.constructionSevenInnerOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.constructionNineInterOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Symmetry.gap3' depends on axioms: [propext, Quot.sound]
+'A023393Symmetry.gap4' depends on axioms: [propext, Quot.sound]
+'A023393Symmetry.count7' depends on axioms: [propext, Quot.sound]
+'A023393Symmetry.count9' depends on axioms: [propext, Quot.sound]
+'A023393Symmetry.onlyLargeFiniteOrders' does not depend on any axioms
+'A023393Symmetry.onlyLargeOrders' depends on axioms: [propext, Quot.sound]
