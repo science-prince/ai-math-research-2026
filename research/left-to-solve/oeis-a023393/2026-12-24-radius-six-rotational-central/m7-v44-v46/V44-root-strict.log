@@ -1,0 +1,4 @@
+'A023393SixProjection.rows_ok' depends on axioms: [propext]
+'A023393SixProjection.pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393SixProjection.p17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393SixProjection.no_six_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
