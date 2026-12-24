@@ -1,0 +1,8 @@
+Lean 4.33.1, strict: --trust=0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true; one Lean job, -M650. Exit 0.
+'PrimeSupportAudit.square_mod_eight' depends on axioms: [propext, Quot.sound]
+'PrimeSupportAudit.square_gap_divisible' depends on axioms: [propext, Quot.sound]
+'PrimeSupportAudit.odd_prime_half_fixtures' does not depend on any axioms
+'PrimeSupportAudit.distinguishing_fixtures' depends on axioms: [propext]
+'PrimeSupportAudit.nontrivial_cofactor_bound' depends on axioms: [propext, Quot.sound]
+'PrimeSupportAudit.odd_p_modulus_candidate' depends on axioms: [propext, Quot.sound]
+'PrimeSupportAudit.mixed_cofactor_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
