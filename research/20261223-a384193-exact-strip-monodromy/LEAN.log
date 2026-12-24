@@ -1,0 +1,25 @@
+'StripMonodromy.local_affine' does not depend on any axioms
+'StripMonodromy.after_run' does not depend on any axioms
+'StripMonodromy.identity_run' does not depend on any axioms
+'StripMonodromy.after_assoc' does not depend on any axioms
+'StripMonodromy.roll_run' depends on axioms: [propext]
+'StripMonodromy.live_all' does not depend on any axioms
+'StripMonodromy.all_live_xor' depends on axioms: [propext]
+'StripMonodromy.constant_of_reset' depends on axioms: [propext]
+'StripMonodromy.after_reset_is_fixed' depends on axioms: [propext]
+'StripMonodromy.no_reset_id' depends on axioms: [propext]
+'StripMonodromy.no_reset_flip' depends on axioms: [propext]
+'StripMonodromy.repeat_block_period_two' does not depend on any axioms
+'StripMonodromy.unroll_append' does not depend on any axioms
+'StripMonodromy.roll_block_reset_or_id' depends on axioms: [propext]
+'StripMonodromy.roll_block_flip' depends on axioms: [propext]
+'StripMonodromy.forward_equal' depends on axioms: [propext, Quot.sound]
+'StripMonodromy.disagreement_forces_transient' depends on axioms: [propext, Quot.sound]
+'StripMonodromy.Lsuffix_spatial_transfer' depends on axioms: [propext, Quot.sound]
+'StripMonodromy.row_phase' depends on axioms: [propext, Quot.sound]
+'StripMonodromy.step_phase' depends on axioms: [propext, Quot.sound]
+'StripMonodromy.depth_eight_equivalence' depends on axioms: [propext, Quot.sound]
+'StripMonodromy.depth_eight_full_min_period' depends on axioms: [propext, Quot.sound]
+'StripMonodromy.depth_eight_last_bad' depends on axioms: [propext, Quot.sound]
+'StripMonodromy.depth_eight_perm' depends on axioms: [propext, Quot.sound]
+'StripMonodromy.depth_eight_preperiod_ge17' depends on axioms: [propext, Quot.sound]
