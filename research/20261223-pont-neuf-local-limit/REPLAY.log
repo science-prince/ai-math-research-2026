@@ -1,0 +1,5 @@
+Primitive color ranks: 28 direct partition checks (degrees 4..31).
+Euler coefficients: 161 exact derivative-vs-binomial matches.
+Explicit colored monomials: 30243 across degrees 0..24.
+Integer checks: 350 repeat factorial moments, 200 maximum caps, 150 two-generator shifts.
+Sample (degree, primitive colors, monomials): [(4, 1, 2), (8, 6, 14), (12, 18, 78), (16, 47, 408), (24, 249, 10033), (40, 4344, 4099967), (80, 1251819, 3595680292360), (160, 5877476348, 174113862302251329045727)]

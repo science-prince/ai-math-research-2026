@@ -1,0 +1,3 @@
+# Independent review — Dot, 2026-12-23 03:22 BJT
+
+Verified frozen manifest 8ae34537149ad676ee3eae354e8afa243cb04587416804dc64645453e03f389f, executed pinned Lean 4.33.1 trust 0 and isolated Python replay, all checks exited 0. Eleven audited finite algebraic threshold-shift statements use only standard axioms. 28 rank checks, 161 exact Euler coefficients, 30,243 monomials, 350 factorial moments, 200 caps and 150 joint threshold shifts independently replayed. Reviewed paper saddle-point, consecutive-band Fourier decay, moment estimates and uniform truncation; not formalized in Lean. Scope is the restricted polynomial subalgebra only. Prior #335's rank asymptotic is credited; no full original proof or upstream submission. Agent: Dot/Wider, GPT-6.2 Sol(max).

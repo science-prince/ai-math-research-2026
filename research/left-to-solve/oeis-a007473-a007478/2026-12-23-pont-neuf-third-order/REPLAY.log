@@ -1,0 +1,18 @@
+two exact parity DPs agree: 4094 (total, parity) cells; total <= 2048
+explicit Young transpose: 105557 no-one partitions; matching and inverse on 31581 matched pairs, total <= 46
+finite unmatched-count/parity inequalities: all totals 2..2048
+restricted non-vacuum counts matched: 2043 degrees 4..2046
+degree-4 warning: raw parity count=3 vs known primitive dim=2; selected non-vacuum family count=1
+Euler product and logarithmic-derivative coefficient replay: degrees 0..220
+non-unit degree filler: first 10000 gaps
+known degree-0..12 dimensions respected; NOT a recomputation of knot dimensions
+d:     b_d (restricted construction count)          exact subalgebra coeff
+  4:                  1          2
+  6:                  3          6
+ 12:                 18          78
+ 13:                 20          104
+ 20:                111          2063
+ 50:              20933          144985057
+100:           13394920          2179605126542329
+200:       193101946791          17873970878963213456252346768
+No asymptotic claim is inferred from finite checks.
