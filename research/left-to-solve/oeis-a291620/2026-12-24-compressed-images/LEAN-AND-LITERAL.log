@@ -1,0 +1,37 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'RowlandImage.maximum_bound' depends on axioms: [propext, Quot.sound]
+'RowlandImage.joined' depends on axioms: [propext, Quot.sound]
+'RowlandImage.join_excludes' depends on axioms: [propext, Quot.sound]
+'RowlandImage.gcd_odd' depends on axioms: [propext, Quot.sound]
+'RowlandImage.coprime_two' depends on axioms: [propext, Quot.sound]
+'RowlandImage.strip_twos' depends on axioms: [propext, Quot.sound]
+'RowlandImage.step_strip_twos' depends on axioms: [propext, Quot.sound]
+'RowlandImage.shift_step' depends on axioms: [propext, Quot.sound]
+'RowlandImage.timeCoord_row' depends on axioms: [propext, Quot.sound]
+'RowlandImage.cutoff_bridge' depends on axioms: [propext, Quot.sound]
+'RowlandImage.nat_mod_add_cancel' depends on axioms: [propext]
+'RowlandImage.not_max_has_earlier' depends on axioms: [propext, Quot.sound]
+'RowlandImage.unique_max_residue' depends on axioms: [propext]
+'RowlandImage.countSlice29' does not depend on any axioms
+'RowlandImage.countSlice31' does not depend on any axioms
+'RowlandImage.no_extra_fills_single29' depends on axioms: [propext, Quot.sound]
+'RowlandImage.match_cross_plus15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandImage.same_family_no_match' depends on axioms: [propext, Quot.sound]
+'RowlandImage.composite_record_at_400' does not depend on any axioms
+'RowlandImage.previous_max_at_400' does not depend on any axioms
+'RowlandImage.coord_monotone' depends on axioms: [propext, Quot.sound]
+'RowlandImage.coord_bound' depends on axioms: [propext, Quot.sound]
+'RowlandImage.shifted_coord' depends on axioms: [propext, Quot.sound]
+'RowlandImage.drift_eq_residue' depends on axioms: [propext, Quot.sound]
+'RowlandImage.nonmax_residue_excludes' depends on axioms: [propext, Quot.sound]
+'RowlandImage.prime_step' depends on axioms: [propext, Quot.sound]
+'RowlandImage.fiber_loss' depends on axioms: [propext, Quot.sound]
+'RowlandImage.intersection_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+literal row normalization checks 3200
+first-preimage checks 3 3 2 1
+first-preimage checks 7 105 50 7
+first-preimage checks 11 3465 1554 18
+first-preimage checks 13 45045 18420 25
+first-preimage checks 17 765765 299931 43
+full two-prime CRT fixtures 18
+literal coverage transfer fixtures 156
