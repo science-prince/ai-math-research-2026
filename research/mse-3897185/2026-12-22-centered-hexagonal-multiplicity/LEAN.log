@@ -1,0 +1,11 @@
+Lean 4.33.1, pinned Mathlib, --threads=1 --trust=0 --stdin, exit 0; 10 axiom checks.
+'HexMultiplicity.bernoulli_tail' depends on axioms: [propext, Quot.sound]
+'HexMultiplicity.expansion' depends on axioms: [propext, Quot.sound]
+'HexMultiplicity.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMultiplicity.divisor_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMultiplicity.common_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMultiplicity.residual_mod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMultiplicity.seven_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMultiplicity.common_seven_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMultiplicity.exact_hexagonal_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMultiplicity.edge_zero' depends on axioms: [propext]
