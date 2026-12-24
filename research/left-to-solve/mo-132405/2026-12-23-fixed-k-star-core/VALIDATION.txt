@@ -1,0 +1,37 @@
+# Verification record
+
+Local replay, UTC 2026-12-22. No private account or external compute used.
+
+Commands with Lean 4.33.1:
+  lean --stdin --threads=1 --trust=0 -DwarningAsError=true < Core.lean
+  python3 replay.py
+
+The Lean invocation exited 0. The kernel output below is exact. It checks arithmetic and integer budgets, pencil identities and signed scalar remainder, degree-cost terms, and the k=5 integer comparison; it does not check the whole global spectral theorem or its premises.
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Python 3.12.16
+'TreeSpectrum.exterior_budget' depends on axioms: [propext, Quot.sound]
+'TreeSpectrum.nonleaf_budget' depends on axioms: [propext, Quot.sound]
+'TreeSpectrum.squared_bound_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.add_gap' depends on axioms: [propext, Quot.sound]
+'TreeSpectrum.trace_deficit' depends on axioms: [propext, Quot.sound]
+'TreeSpectrum.bundle_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.pencil_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.scaled_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.cubic_remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.cubic_remainder_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.allocation_gap_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.degree_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.star_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.balancing_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.shifted_pencil_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.star5_continuous_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.odd_square_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeSpectrum.star5_rational_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Python exact replay, command exit 0:
+SMALL {'equal_characteristic_samples': 162, 'full_vs_schur_inertias': 253, 'hub_subset_budgets': 1538, 'tree_shapes': 23}
+PROFILE {'profiles': 192, 'ordered_nonzero_root_brackets': 936, 'equal_characteristic_samples': 2448, 'upper_diagnostic_third_order_scaled_error_ceiling': 1260426873}
+STAR5 {'orders': [192, 768, 3072, 12288], 'exact_compared_profiles': 152, 'exact_root_brackets': 608, 'max_deficit_bracket_width': '1/72057594037927936'}
+
+The two characteristic point counts correspond to polynomial identity checks on each finite sampled instance; the independent inertia routine computes neg/zero/pos by rational congruence. All root ranges are exact dyadic bounds. The third-order scaled residual is diagnostic, not a theorem or a claimed tight bound. The 152 k=5 profiles are local comparisons, not an all-tree enumeration at the displayed n values. The global eventual theorem is proved separately in PROOF.md.

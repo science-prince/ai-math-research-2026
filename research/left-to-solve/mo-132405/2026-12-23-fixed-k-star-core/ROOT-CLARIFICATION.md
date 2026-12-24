@@ -1,0 +1,7 @@
+# Root mathematical clarification to Section 3 (original packet retained)
+
+In the sentence defining U as the “fixed finite forest”, the display U=T-H should be understood **after removing the diverging pendant leaf bundles as well as their hub vertices**. Literally deleting only H leaves the diverging pendant leaves as isolated vertices, so that literal complement is not fixed.
+
+Let L be the union of all true pendant leaves at the s diverging hubs H and put U=T-(H ∪ L). Then U is a fixed finite forest along the selected subsequence, including all fixed bundles. Deleting L changes neither e_0=e(T-H) nor the attachment surplus ell=sum(a_i-1): every deleted isolated exterior leaf has one attachment to H and contributes zero. Equivalently, apply the forest edge count to T-H, then discard those isolated components. The full-degree sum n-1-e_0+e_H continues to count the original n-vertex tree. The L vertices are exactly the separate large bundles and their unit contrasts used in (7)–(8); the B limit is 0_s⊕A_U with this corrected U.
+
+With that clarification, (8)–(10) use only fixed components of U plus unit fillers. If e_0=ell=0, any vertex in U is attached exactly once to connected H, and all vertices in L already are pendant neighbors of H. The same conclusion about the k-hub core follows. No change to Section 4–6 calculations is needed. The original author packet and SHA256SUMS.txt are preserved so this review is transparent.
