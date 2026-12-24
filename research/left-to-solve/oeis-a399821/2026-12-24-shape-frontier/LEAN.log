@@ -1,0 +1,18 @@
+'A399821ShapeCensus.keep_sublist' depends on axioms: [propext]
+'A399821ShapeCensus.miss_hereditary' does not depend on any axioms
+'A399821ShapeCensus.miss_keep_self' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.sublist_kept' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.below_floor' does not depend on any axioms
+'A399821ShapeCensus.proper_growth' does not depend on any axioms
+'A399821ShapeCensus.head_is_lower' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.no_cross_from_left' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.separated_component' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.span_le' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.nearby_different_residue' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.shift_omitted' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.lit_zero' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.lit_one' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.lit_add' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.lit_mask_join' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.halo_merge' depends on axioms: [propext, Quot.sound]
+'A399821ShapeCensus.halo_first_hole' depends on axioms: [propext, Quot.sound]
