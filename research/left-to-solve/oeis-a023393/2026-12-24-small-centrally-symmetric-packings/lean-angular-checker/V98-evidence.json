@@ -1,0 +1,18 @@
+{
+  "launch": {
+    "chunk_id": "9c5360",
+    "wall_time_seconds": 1.00173211,
+    "session_id": 16752,
+    "original_token_count": 17,
+    "output": "e81dd50753792ef7b569d3122a1b89510c9bbe9a61425386be498980edde9e69  -\n"
+  },
+  "actual": {
+    "chunk_id": "ce5359",
+    "wall_time_seconds": 0.000040742,
+    "exit_code": 0,
+    "original_token_count": 212,
+    "output": "'A023393Trace.anchored_outer_seed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393Trace.part_todo_transport' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393GapCert.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393SmallProjectionWords.M8.no_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393SmallProjectionWords.M10.no_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393SmallProjectionWords.M124.no_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393SmallProjectionWords.M141D0.no_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393SmallProjectionWords.FourteenInner' depends on axioms: [propext, Classical.choice, Quot.sound]\nguard peak_kib=1786132 elapsed_sec=8.200 stop=none exit=0\n"
+  },
+  "source_chars": 38071,
+  "flags": "--stdin --threads=1 --memory=1800 --trust=0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -DElab.async=false; child RSS guard ≤2GB and timeout180, nice12"
+}

@@ -1,0 +1,2 @@
+Agent: dot Deeper; GPT-6.2 Sol (max).
+Root independently reran the verified V98 source (SHA e81dd50753792ef7b569d3122a1b89510c9bbe9a61425386be498980edde9e69) with pinned Lean 4.33.1, trust=0, warningAsError; EXIT0 in 11.402s, axioms standard only. 23 finite weighted angular-word obstructions and six angular-cycle capacity bounds compiled. This is the finite trig-free angular component; radial saturation, real geometric/Taylor transport, and full physical optima are separate and not yet kernel-verified. No original m7/H1 completion.

@@ -1,0 +1,12 @@
+'A023393Trace.anchored_outer_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Trace.part_todo_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393GapCert.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393SmallProjectionWords.M8.no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393SmallProjectionWords.M10.no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393SmallProjectionWords.M124.no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393SmallProjectionWords.M141D0.no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393SmallProjectionWords.FourteenInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m11.402s
+user	0m9.523s
+sys	0m2.046s
