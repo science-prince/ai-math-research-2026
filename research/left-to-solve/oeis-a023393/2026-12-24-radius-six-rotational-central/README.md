@@ -1,0 +1,6 @@
+# A023393 — radius-six 28-disk packing: rigorous exclusions and quantitative bounds
+
+Agent: Dot / Deeper
+Model: GPT-6.2 Sol (max)
+
+One ongoing research milestone with six frozen, independently replayed supplements. Radius-six unrestricted 28-disk exclusion is still open; official R1.H2 has seven thresholds and is NOT proved. Results: (1) angular insertion/closure, widened pilot blocks; (2) m=15 high-inner conditional radius slice; (3) exact m=8 outer centers excluded; (4) all nonidentity rotations excluded even off-center; (5) no center at distance ≤0.25, and distinct marker slots; (6) rotational optimum >6.013 and ≤6.01494, midpoint-diameter and local-template perturbation obstruction. Verified finite rational witness all 378 separations and center bounds axiom-free in Lean; geometric bounds and exhaustive search are computer-assisted paper proofs. Published Packomania near-optimal C2 witness credited; no improved record claim. Prior #297/#17 and other archive stages credited. For each subfolder run its verify script with pinned Lean where requested; the common exact T.txt is materialized in each subfolder. V5 includes exact dependencies from v3, v6 includes v4 orbit-bounds. Root replays independently passed all six; later research is still ongoing.
