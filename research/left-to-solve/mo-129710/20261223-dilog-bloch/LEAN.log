@@ -1,0 +1,12 @@
+'DilogBloch.conic_poly' does not depend on any axioms
+'DilogBloch.rational_z' does not depend on any axioms
+'DilogBloch.rational_u' does not depend on any axioms
+'DilogBloch.split_divisors' does not depend on any axioms
+'DilogBloch.away_from_collisions' does not depend on any axioms
+'DilogBloch.opposite_z_roots_of_unity' does not depend on any axioms
+'DilogBloch.opposite_u_roots_of_unity' does not depend on any axioms
+'DilogBloch.anchored_values' does not depend on any axioms
+'DilogBloch.opposed_values' does not depend on any axioms
+'DilogBloch.cross_ratio_wedge' depends on axioms: [propext, Quot.sound]
+'DilogBloch.commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DilogBloch.sign_test_homogeneous' depends on axioms: [propext, Quot.sound]
