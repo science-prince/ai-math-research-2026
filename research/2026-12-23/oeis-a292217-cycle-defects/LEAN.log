@@ -1,0 +1,32 @@
+'AliquotFaults.signParity' depends on axioms: [propext, Quot.sound]
+'AliquotFaults.totalPath' depends on axioms: [propext, Quot.sound]
+'AliquotFaults.altPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliquotFaults.splitTotal' depends on axioms: [propext, Quot.sound]
+'AliquotFaults.splitAlt' depends on axioms: [propext, Quot.sound]
+'AliquotFaults.evenBothHalves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliquotFaults.oddAltTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliquotFaults.allMultipleAlt' depends on axioms: [propext]
+'AliquotFaults.nonmultipleSummand' depends on axioms: [propext]
+'AliquotFaults.evenHalfWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliquotFaults.soleDefectAlt' depends on axioms: [propext]
+'AliquotFaults.noSoleDefectEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliquotFaults.soleDefectOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliquotFaults.splitFactorA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliquotFaults.splitFactorB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliquotFaults.borhoSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliquotFaults.shiftR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliquotFaults.shiftU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliquotFaults.ratio5table' does not depend on any axioms
+'AliquotFaults.atFiveLocalRatio' does not depend on any axioms
+'AliquotFaults.balancedCycleFactor' does not depend on any axioms
+'AliquotFaults.binaryCore5Factor' does not depend on any axioms
+'AliquotFaults.crtLeadingLevel' does not depend on any axioms
+'AliquotFaults.publishedFirstSum' does not depend on any axioms
+'AliquotFaults.borho66Sum' does not depend on any axioms
+'AliquotFaults.borho66Mod' does not depend on any axioms
+'AliquotFaults.borho66Params' does not depend on any axioms
+'AliquotFaults.residueRow0' does not depend on any axioms
+'AliquotFaults.residueRow1' does not depend on any axioms
+'AliquotFaults.residueRow2' does not depend on any axioms
+'AliquotFaults.residueRow3' does not depend on any axioms
+'AliquotFaults.residueRow4' does not depend on any axioms
