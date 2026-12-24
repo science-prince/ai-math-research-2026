@@ -1,0 +1,73 @@
+
+namespace AGMStockAlignment
+
+open Lean.Grind
+universe u
+variable {R : Type u} [Field R] [LE R] [LT R] [Std.IsLinearOrder R]
+  [Std.LawfulOrderLT R] [OrderedRing R]
+
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 2000000
+
+-- These mirror each branch of the archived original recurrence exactly,
+-- changing only the scalar type and abstracting its square-root function.
+def displayedAGM (root : R → R) (β : R) : Nat → R × R
+  | 0 => (β,1)
+  | n+1 => (((displayedAGM root β n).1+(displayedAGM root β n).2)/2,
+    root ((displayedAGM root β n).1*(displayedAGM root β n).2))
+
+def displayedMAGM (root : R → R) (β : R) : Nat → R × R × R
+  | 0 => (β^2,1,0)
+  | n+1 =>
+    (((displayedMAGM root β n).1+(displayedMAGM root β n).2.1)/2,
+      (displayedMAGM root β n).2.2 + root
+        (((displayedMAGM root β n).1-(displayedMAGM root β n).2.2)*
+          ((displayedMAGM root β n).2.1-(displayedMAGM root β n).2.2)),
+      (displayedMAGM root β n).2.2 - root
+        (((displayedMAGM root β n).1-(displayedMAGM root β n).2.2)*
+          ((displayedMAGM root β n).2.1-(displayedMAGM root β n).2.2)))
+
+theorem ordinary_compatibility (root : R → R) (β : R) (n : Nat) :
+    displayedAGM root β n = AGMGeneric.agm root β 1 n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [displayedAGM,AGMGeneric.agm,ih]
+
+theorem modified_compatibility (root : R → R) (β : R) (n : Nat) :
+    displayedMAGM root β n = AGMGeneric.magm root β 1 0 n := by
+  induction n with
+  | zero =>
+    simp only [displayedMAGM,AGMGeneric.magm, Semiring.pow_succ, Semiring.pow_zero,
+      Semiring.mul_one, Semiring.one_mul, Semiring.add_zero]
+  | succ n ih => simp only [displayedMAGM,AGMGeneric.magm,ih]
+
+theorem sum_compatibility (s : (Nat→R) → Nat → R)
+    (hz : ∀ f, s f 0=0) (hs : ∀ f n, s f (n+1)=s f n+f n)
+    (f : Nat → R) (n : Nat) : s f n=AGMGeneric.orderedSum f n := by
+  induction n with
+  | zero => exact hz f
+  | succ n ih => rw [hs,AGMGeneric.orderedSum,ih]
+
+theorem exact_stock_shape (root : R → R) (h₁ : ∀ x, 0 ≤ root x)
+    (h₂ : ∀ x, 0 ≤ x → root x*root x = x)
+    (s : (Nat→R) → Nat → R) (hz : ∀ f, s f 0=0)
+    (hs : ∀ f n, s f (n+1)=s f n+f n) :
+    ∀ β : R, 1<β → ∀ n : Nat,
+      (displayedMAGM root β n).1 = β^2 -
+        s (fun m => (2:R)^m*(((displayedAGM root β m).1^2-
+                               (displayedAGM root β m).2^2)/2)) n := by
+  intro β hβ n
+  have h1 : (0:R)≤1 := OrderedRing.zero_le_one
+  have hb : 0≤β := by grind
+  rw [modified_compatibility, sum_compatibility s hz hs]
+  simp only [ordinary_compatibility]
+  have hh := AGMGeneric.actual_telescope root h₁ h₂ β 1 0 hb h1 n
+  rw [Semiring.add_zero] at hh
+  simpa only [Semiring.pow_succ,Semiring.pow_zero,Semiring.one_mul] using hh
+
+end AGMStockAlignment
+
+#print axioms AGMStockAlignment.ordinary_compatibility
+#print axioms AGMStockAlignment.modified_compatibility
+#print axioms AGMStockAlignment.sum_compatibility
+#print axioms AGMStockAlignment.exact_stock_shape
