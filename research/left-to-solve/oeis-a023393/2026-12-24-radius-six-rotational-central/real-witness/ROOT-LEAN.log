@@ -1,0 +1,4 @@
+'A023393Witness.center_bounds' does not depend on any axioms
+'A023393Witness.separation' does not depend on any axioms
+'A023393Witness.opposite_list' depends on axioms: [propext, Quot.sound]
+'A023393Witness.exact_real_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
