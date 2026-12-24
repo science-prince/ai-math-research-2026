@@ -1,0 +1,9 @@
+'CubicEight.allowed_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEight.all_tokens_active' depends on axioms: [propext, Quot.sound]
+'CubicEight.impossibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEight.go_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEight.go_left' depends on axioms: [propext, Quot.sound]
+'CubicEight.split_at_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEight.exact_path_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEight.ring_every_subset' does not depend on any axioms
+'CubicEight.component_face_count' depends on axioms: [propext, Quot.sound]

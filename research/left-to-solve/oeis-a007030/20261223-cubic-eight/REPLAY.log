@@ -1,0 +1,10 @@
+core counts n=4..10: 1 1 2 5 14 50 233
+10-core group order sum, total core cycles, full ear rings: 470 16780 4
+marked-sets labeled, liftable: 2328831 1837767
+n=18 exactly-eight-cubic isoclasses total, Hamiltonian, non-Hamiltonian: 1752379 1369466 382913
+full per-cycle face-mask DP comparisons: 16780 x 65536
+independent matching and original-cycle-and-alpha checks: 67120 466
+alpha 8,9,10 classes [nonham,ham] each: 264355 1257654 118180 111812 378 0
+10-core ledger SHA256: b7abf402967d6f9c820074f220e7d95af43b58432910b2516f37d368004bbfb5
+cross-check n=18 exactly 10 cubic: total 414, Hamiltonian 0, non-Hamiltonian 414, alpha split [0, 0, 0, 0, 414, 0]
+cross-check n=18 exactly 9 cubic: total 57094, Hamiltonian 16684, non-Hamiltonian 40410, alpha split [0, 0, 39636, 16684, 774, 0]
