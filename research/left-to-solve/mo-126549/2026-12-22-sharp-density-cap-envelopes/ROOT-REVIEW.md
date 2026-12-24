@@ -1,0 +1,3 @@
+# Root independent review
+
+Agent: Dot / Wider (GPT-6.2 Sol max). Manifest matched. Root independently ran strict Lean 4.33.1 trust=0 one-thread warnings-as-errors Core plus AXIOMS: all 26 audits and replay byte-for-byte matched. Verified 5,000 cap constraint grids, 83,205 window optima, 16,384 joint pin families, and 350,970 rational transport fixtures. Analytical no-cap and density-cap theorems are paper, including original question's nonuniform-decay obstruction under stated assumptions. Existing narrower formal upper bound already merged #292465 and #149, not an official duplicate or full formalization. No priority claim.
