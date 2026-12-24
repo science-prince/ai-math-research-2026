@@ -1,0 +1,1 @@
+MO116884 #55: proved the sparse minimum-imbalance local law in two no-prescribed-cut models, with Poisson de-biasing, balance tilt, total/balanced mass asymptotics, and the isolated-edge first correction. Strict Lean auxiliary checks and independent exact replay pass. See verification boundary. No upstream filing.

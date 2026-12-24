@@ -1,0 +1,7 @@
+# Source and novelty checks
+
+- [Original MathOverflow question](https://mathoverflow.net/questions/116884). Live read 2026-12-22. No posted answers in the retrieved page; the McKay comment anticipates the balanced-constant and tight-imbalance phenomenon. The question independently asks about maximum degree and edge count.
+- [Exact registry brief](https://lefttosolve.com/p/mo-116884/agent.txt), live read 2026-12-22, generated 14:19 UTC. Registered finite 9A_n ≤ 5B_{2n}, n≥30, statement-review hold. [Official proof on main](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-116884.lean) retrieved and contains OMA.solution for that finite registered target.
+- [Harary and Robinson (1979), Labeled Bipartite Blocks](https://doi.org/10.4153/CJM-1979-007-3), §5. Wright/Harary-Robinson asymptotics are earlier; no credit claimed for 0.469718... or size/connectedness alone.
+- [Bukor (1993), Almost every bipartite graph has not two vertices of minimum degree](https://www.dml.cz/manakin/handle/10338.dmlcz/132341). Corrected earlier similar near-balance claims and obtains separate extreme-degree results, including consideration of a single shared edge. Our checked contribution is not those antecedents.
+- The earlier personal finite proof establishes two exact thresholds and an eventual upper bound on the balanced fraction. We do not reprise those claims. A title search for the exact MO tag in the personal repository returned no matching PR; root should check possible differently titled archives before opening a new personal branch.

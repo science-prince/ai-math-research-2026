@@ -1,0 +1,9 @@
+strip_checks 2345 coefficients 22844 enumerated_boards 74954 distinct_signatures 20744
+forgetting_by_order 2 2 1 6 balanced 2
+forgetting_by_order 4 41 19 162 balanced 37
+forgetting_by_order 6 5177 3031 18306 balanced 4106
+forgetting_totals 5220 3051 18474
+conditioned/canonical ratios 32 0 high 23 low 9 0.661761380 1.029446942
+conditioned/canonical ratios 64 1 high 42 low 22 0.796832561 1.014341579
+conditioned/canonical ratios 128 2 high 80 low 48 0.871277179 1.007218292
+conditioned/canonical ratios 256 3 high 152 low 104 0.923750297 1.003616083
