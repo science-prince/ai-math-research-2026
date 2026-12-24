@@ -1,0 +1,136 @@
+--- lts-research-recovery/20261222-official-candidates/mo-118128.R1.H3.lean	2026-12-22 03:56:09.957777979 -0800
++++ lts-research-recovery/20261222-wider-h3-repair/mo-118128.R1.H3.repaired.lean	2026-12-22 05:38:41.224186167 -0800
+@@ -436,7 +436,7 @@
+     · rw [coefHigh h]
+       simp only [Nat.zero_mul, Nat.mul_zero]
+     · rw [show n+1-k = 2+(n-(k+1)) by omega,Nat.pow_add]
+-      ac_rfl
++      simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+ 
+ theorem pSucc (n a q k : Nat) :
+     pref n a q (k+1) = pref n a q k + coef n k * a^k * q^(n-k) := by rw [pref]
+@@ -974,7 +974,7 @@
+     · rw [coefHigh x y h]
+       simp only [Nat.zero_mul, Nat.mul_zero]
+     · rw [show n+1-k = 2+(n-(k+1)) by omega,Nat.pow_add]
+-      ac_rfl
++      simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+ 
+ theorem pSucc (n a q k : Nat) :
+     pref x y n a q (k+1) = pref x y n a q k + coef x y n k * a^k * q^(n-k) := by rw [pref]
+@@ -1112,10 +1112,10 @@
+ theorem fweak {n k : Nat} (h : n ≤ k) : fact n ≤ fact k := by
+   induction k with
+   | zero =>
+-    rw [show n=0 by omega];exact Nat.le_refl _
++    rw [show n=0 by omega] <;> exact Nat.le_refl _
+   | succ k ih =>
+     by_cases g : n=k+1
+-    · rw [g];exact Nat.le_refl _
++    · rw [g] <;> exact Nat.le_refl _
+     rw [fact]
+     exact Nat.le_trans (ih (by omega)) (Nat.le_mul_of_pos_right _ (by omega))
+ 
+@@ -1568,8 +1568,7 @@
+   induction j generalizing C with
+   | zero =>
+     refine ⟨C,fun _ _ => .inl rfl,?_⟩
+-    rw [mults,Nat.one_mul]
+-    exact Nat.le_refl _
++    rw [mults,Nat.one_mul] <;> exact Nat.le_refl _
+   | succ j ih =>
+     let A := put C (d*(j+1)) i (fun n => X (n+(j+1)) i)
+     have z : F A = (fact (d*(j+1)) : Int)*(topPower T (j+1) i).val (unit i)*F C :=
+@@ -1643,8 +1642,7 @@
+     (a : Alternates L F) (b : MinorBound L d F) : F (raw X) = 0 := by
+   obtain ⟨bound,small⟩ := finiteHeight ha hd eqK
+   have degrees : d*(4*K) ≤ L := by
+-    rw [eqL,Nat.mul_left_comm d 4,Nat.mul_assoc]
+-    exact Nat.le_refl _
++    rw [eqL,Nat.mul_left_comm d 4,Nat.mul_assoc] <;> exact Nat.le_refl _
+   obtain ⟨C,alt,le⟩ := replaceDescending (C:=raw X) a T hd h i nz (4*K) degrees
+     (fun _ _ _ => rfl)
+   have upper := b C ((2*A)^(10*L)) (by
+@@ -2364,7 +2362,7 @@
+     · exact hl
+     have z := g.degreeDet.bounded (by omega) (det (P 0)).natAbs (fun n => by
+       change (det (P n)).natAbs ≤ _
+-      rw [de];exact Nat.le_refl _)
++      rw [de] <;> exact Nat.le_refl _)
+     simp only [det,diag,Int.zero_mul,Int.sub_zero] at z
+     exact False.elim (Int.mul_ne_zero hx (by omega) z)
+   subst l
+@@ -2486,8 +2484,7 @@
+     False := by
+   have ad := f.degreeDet.bounded (by omega) b.natAbs (fun n => by
+     change (det (B n)).natAbs ≤ _
+-    rw [db]
+-    exact Nat.le_refl _)
++    rw [db] <;> exact Nat.le_refl _)
+   let U := basis A
+   have du : det U ≠ 0 := by
+     rw [show U=basis A from rfl,detBasis _ ad]
+@@ -2805,7 +2802,7 @@
+     apply Classical.byContradiction
+     intro le
+     have u : Deg f m 0 := by
+-      have y : ∀ i, r<i → Deg f i 0 := by
++      have y : ∀ i, r < i → Deg f i 0 := by
+         intro i
+         induction i with
+         | zero => omega
+@@ -4489,8 +4486,7 @@
+     q=1 := by
+   have ad : det A=0 := pb.degreeDet.bounded (by omega) b.natAbs (fun n => by
+     change (det (B n)).natAbs ≤ _
+-    rw [db]
+-    exact Nat.le_refl _)
++    rw [db] <;> exact Nat.le_refl _)
+   have bn : b ≠ 0 := by omega
+   have block : Block B b := ⟨bn,db,d,A,hd,pb,an,tn⟩
+   have nzT := transitNZ (Gauge.lambertBlock ha hq hd) move seed
+@@ -4879,10 +4875,10 @@
+ theorem numInc {a : Nat} (ha : 0<a) (b : Nat) {m n : Nat} (h : m≤n) :
+     num a b m ≤ num a b n := by
+   induction n with
+-  | zero => rw [show m=0 by omega];exact Nat.le_refl _
++  | zero => rw [show m=0 by omega] <;> exact Nat.le_refl _
+   | succ n ih =>
+     by_cases e : m=n+1
+-    · rw [e];exact Nat.le_refl _
++    · rw [e] <;> exact Nat.le_refl _
+     rw [num]
+     exact Nat.le_trans (ih (by omega)) (Nat.le_trans
+       (Nat.le_mul_of_pos_left _ (Nat.mul_pos ha (by omega))) (Nat.le_add_right _ _))
+@@ -6272,7 +6268,7 @@
+   · exact Or.inl (periodic large hg errBound off p hp s)
+   right
+   let m := off + 2*p + 0*p
+-  have hm : 0<m := by unfold m;omega
++  have hm : 0 < m := by unfold m;omega
+   have q := (ordered hg (m-1)).2.2
+   rw [Nat.sub_add_cancel hm] at q
+   refine ⟨word,fun k => frame g (off+2*p+k*p),u,?_,q.2.1,q.2.2,
+@@ -6603,7 +6599,7 @@
+ variable [DecidableEq R]
+ 
+ theorem throughPieces
+-    (large : Large R) (inverse : R→R) (inv : ∀ t : R, 0<t → 0<inverse t ∧ inverse t * t = 1)
++    (large : Large R) (inverse : R→R) (inv : ∀ t : R, 0<t → 0 < inverse t ∧ inverse t * t = 1)
+     {a q : Nat} (ha : 0<a) (hq : 0<q) (cop : Nat.Coprime a q)
+     (x : R) (hx : 1 < x) (s : Sections a (2*q) x) (t : Sections a (2*(2*q)) (x*x))
+     (cut : R→S) (g : S→Int) (f : S→R)
+@@ -6688,11 +6684,11 @@
+    [DecidableEq R]
+ 
+ theorem rationalNecessity
+-    (large : Large R) (inverse : R→R) (inv : ∀ t : R, 0<t → 0<inverse t ∧ inverse t * t = 1)
++    (large : Large R) (inverse : R→R) (inv : ∀ t : R, 0<t → 0 < inverse t ∧ inverse t * t = 1)
+     (incl : Rat→R)
+     (incNat : ∀ n : Nat, incl (n:Rat) = zz R n)
+     (incMul : ∀ u v : Rat, incl (u*v) = incl u * incl v)
+-    (incPos : ∀ r : Rat, 0<r → 0<incl r)
++    (incPos : ∀ r : Rat, 0<r → 0 < incl r)
+     (E : R→R) (gt : ∀ y, 0<y → 1 < E y)
+     (twice : ∀ y, E (y+y) = E y * E y) (sum : ∀ y, Ordinary y (E y))
+     (cut : R→S) (g : S→Int) (f : S→R)
