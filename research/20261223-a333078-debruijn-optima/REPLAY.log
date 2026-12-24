@@ -1,0 +1,12 @@
+Direct include/exclude orders 0..6 (max size, count, memo states): [(1, 1, 2), (1, 2, 3), (2, 1, 6), (3, 6, 17), (7, 2, 91), (13, 44, 1200), (28, 8, 104084)]
+Even lift and direct base quotient 2 1
+Odd full count and defect-pair subtotals 3 6 {0: 4, 1: 2}
+Even lift and direct base quotient 4 2
+Odd full count and defect-pair subtotals 5 44 {0: 24, 1: 16, 5: 4}
+Even lift and direct base quotient 6 8
+Odd full count and defect-pair subtotals 7 5160 {0: 2960, 1: 2008, 5: 128, 21: 64}
+Even lift and direct base quotient 8 4096
+Odd full count and defect-pair subtotals 9 119677352368 {0: 71739867904, 1: 47548151472, 5: 227721216, 21: 107741184, 85: 53870592}
+Even lift and direct base quotient 10 157856825344
+A333078 labelled counts, orders 0..10: [1, 2, 1, 6, 2, 44, 8, 5160, 4096, 119677352368, 157856825344]
+Both orbit-CSP and direct-word replays agree; no symmetry quotient.
