@@ -1,0 +1,5 @@
+orders {"d": 20, "stats": {"prefixes": 1758, "trials": 18893, "cuts": 17136, "old_survivors": 56}, "n": 4, "priority": [6, 1, 5, 4, 3, 2, 0], "types": [[1110, 1151], [1629, 1670], [3000, 3041], [3029, 3070], [3102, 3143], [3184, 3225], [3628, 3669], [5013, 5013]]}
+shape {"d": 20, "shape": [0, 2, 7, 7, 5, 7, 6, 1, 7, 4, 7, 7, 3, 7], "multiplicity": 14, "nodes": 1, "farkas": 1, "widths": [41, 41, 0, 0, 41, 0, 41, 41, 0, 41, 0, 0, 41, 0], "complete": true, "openbox": null}
+shape {"d": 20, "shape": [0, 3, 7, 7, 4, 7, 1, 6, 7, 5, 7, 7, 2, 7], "multiplicity": 14, "nodes": 1, "farkas": 1, "widths": [41, 41, 0, 0, 41, 0, 41, 41, 0, 41, 0, 0, 41, 0], "complete": true, "openbox": null}
+shape {"d": 20, "shape": [0, 3, 7, 7, 4, 7, 6, 1, 7, 5, 7, 7, 2, 7], "multiplicity": 14, "nodes": 2941, "floyd": 733, "farkas": 738, "widths": [41, 41, 0, 0, 41, 0, 41, 41, 0, 41, 0, 0, 41, 0], "complete": true, "openbox": null}
+shape {"d": 20, "shape": [0, 2, 7, 7, 5, 7, 1, 6, 7, 4, 7, 7, 3, 7], "multiplicity": 14, "nodes": 3523, "floyd": 1027, "farkas": 735, "widths": [41, 41, 0, 0, 41, 0, 41, 41, 0, 41, 0, 0, 41, 0], "complete": true, "openbox": null}
