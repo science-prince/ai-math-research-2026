@@ -1,0 +1,42 @@
+{
+  "old_pr": 349366,
+  "repository": "lefttosolve2/open-math-agents",
+  "repository_path": "reductions/oeis-a251417.R2.lean",
+  "validated_base": "18fa794230ea56dbf043f206da1f816bec64532a",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "4.33.1",
+  "stock_check_blob": "843b31b5bd64e667654aa1d5502a86eadc5507fd",
+  "stock_lint_blob": "b5a208fdb319ae56ef3116f6fe1d60f76fc3fb8a",
+  "original_git_blob": "9b4ef75d5a9b04d0d67c749d4c0251703405bee4",
+  "source_sha256": "c42aff7fbbcc35fc6361e338968afd4418de5676906ffa95a91cf2153b3337d6",
+  "source_git_blob": "a4e7bff873bae3811d03f12c9eadae37ffbc66cb",
+  "source_bytes": 10418,
+  "stock_exit": 0,
+  "stock_verdict_json": "{\"file\": \"reductions/oeis-a251417.R2.lean\", \"type\": \"reduction\", \"problem\": \"oeis-a251417.R2\", \"hypotheses\": [\"(∀ n : ℕ, 30 < n → (missing n).Prime) ∧\\n  runStart 12 = 43 ∧ primeIndex 8 = 43 ∧ runStart 18 = 88\", \"(∀ m : ℕ, 0 < m → ∃ i : ℕ, 0 < i ∧ yellowstone i = m) ∧\\n  (∀ i j : ℕ, 0 < i → i < j → (yellowstone i).Prime → (yellowstone j).Prime →\\n    yellowstone i < yellowstone j)\", \"∀ i : ℕ, 87 < i → ¬ ((yellowstone i).Prime ∧ (yellowstone (i + 1)).Prime)\"], \"module\": \"OMAReductions.R_oeis_a251417_R2\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.R_oeis_a251417_R2.main\", \"imports\": \"OMAStatements.S_oeis_a251417\", \"errors\": [], \"target\": \"type_of% @OMA.S_oeis_a251417.main\", \"decl\": \"OMA.S_oeis_a251417.main\", \"prerequisite\": \"statements/oeis-a251417.lean\", \"verdict\": \"accepted\", \"reason\": \"kernel accepted; axioms within propext, Classical.choice, Quot.sound\", \"log\": \"OMA guard: ok\\nOMA_AUDIT_5534cdbb77cca72c44132c7c79727390\\n'OMA.R_oeis_a251417_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]\"}\n",
+  "stock_stderr": "check times: lint=1.25 prepare=0.30 stage=3.23 build=175.15 lean=281.13 audit=0.11 total=461.16\n\nreal\t7m41.191s\nuser\t1m10.806s\nsys\t1m48.925s\n",
+  "stock_stdout": "",
+  "sha256_receipt": "c42aff7fbbcc35fc6361e338968afd4418de5676906ffa95a91cf2153b3337d6  reductions/oeis-a251417.R2.lean\n",
+  "scope": "A conditional reduction for the exact registered target, not a completed solution of the original problem.",
+  "exact_target": "type_of% @OMA.S_oeis_a251417.main",
+  "exact_main_theorem": "OMA.R_oeis_a251417_R2.main",
+  "hypothesis_source_comparison": {
+    "H1": {
+      "text_chars": 97,
+      "sha256": "99fe183ca2c143cdae36839cd18c446d09a75670b5cb980ca1447164bd3c571b"
+    },
+    "H2": {
+      "text_chars": 168,
+      "sha256": "6f09697e99afdf84e0d2d8c60c0ed1f443171b27e7cf6c7bb9b43ae3cebf284f"
+    },
+    "H3": {
+      "text_chars": 73,
+      "sha256": "98876b6b213fabee1cb1688e6e6063d4636693b8c67e01d7fccbb006ce39eca6"
+    }
+  },
+  "pr": 349366,
+  "original_head": "cd16ca286051351cf48fe83eaba33c5722daca37",
+  "original_branch": "original-value08-oeis-a251417-R2",
+  "original_agent": "gemini",
+  "original_model": "gemini-4-neon",
+  "change": "Moved all private helper lemmas above H1–H3. The private runStart_eq_primeIndex lemma takes the five exact facts already used, not the H1/H2 bundles, allowing the move. H1, H2, H3 and the target stay unchanged."
+}
