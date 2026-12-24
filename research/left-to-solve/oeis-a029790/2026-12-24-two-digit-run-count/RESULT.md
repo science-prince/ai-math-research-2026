@@ -1,0 +1,41 @@
+# A029790: leading/trailing certificates and bounded-run classification
+
+Scope: original queue #4, exact open Left to Solve leaf oeis-a029790.R1.H1.R1.H1. The fourteen exact two-digit alphabets are
+{0,7}, {0,8}, {1,2}, {1,7}, {1,8}, {2,5}, {2,6}, {2,7}, {3,8}, {4,7}, {5,7}, {5,8}, {6,8}, {7,8}.
+A qualifying positive integer has neither square nor cube containing any of its own digits. Square and cube may share digits with each other. The OEIS entry credits a bound a(28)>10^37, which is an all-alphabet claim; the larger finite bound here concerns ONLY these fourteen alphabets. No priority claim.
+
+## Conclusions and verification level
+
+- Both exact integer implementations recover exactly these fourteen known values among words of up to 64 digits in the specified alphabets:
+  47, 188, 552, 558, 577, 707, 772, 2522, 8338, 17177, 66888, 575757, 1717177, 8888588.
+  The C++/GMP run joins 688,100,523 high/low pairs, and the independently coded Python checks join 701,681,746. The high-side pruning differs, so the counts need not match. 106,158 direct short-input tests and 16,384 exact middle-position identities separately check the interpretation. These are computer-assisted finite results, not kernel certificates.
+- The exact same set exhausts ALL sizes when the decimal input has at most sixteen maximal constant-digit runs. A low-digit BFS and an independent rational-carry DFS agree on every layer digest over all fourteen alphabets, with 670,891 admissible prefixes and 1,044,606 attempted transitions; the latest first empty layer is 94 digits. This is a computer-assisted all-length result under the stated run restriction, not a proof for arbitrary run counts.
+- The all-length classification with at most TEN runs follows from Lean theorem TwoDigitRuns.exact_alphabet_scope_up_to_ten. The alphabet test and expanded qualifiers are exactly those of the upstream leaf. The full pinned Lean 4.33.1 replay passed with trust=0, strict elaboration, warnings as errors, 14 input certificates using propext only, and the generic bridge/final theorem using only propext, Classical.choice, Quot.sound. No sorry, extra axiom or native_decide. A direct proof attempt for the worst sixteen-run kernel checker exceeded the process memory limit and is not counted. This is not the complete official goal and no official checker verdict or submission is claimed.
+- Consequently any new term in the targeted leaf has at least 65 decimal digits and at least 17 runs. For each of the fourteen alphabets the number of qualifying integers below X is also O(X^(log_10(50)/6)), where the exponent is about 0.283162, strictly below the trivial two-digit exponent 0.301030. This additional computer-assisted envelope bounds counts but does not imply finiteness.
+
+## Why the exhaustions cover their stated classes
+
+For the low side, extending a suffix by a new digit checks both power digits at that position. If a digit is forbidden then it remains forbidden on every completion: the square and cube are unchanged modulo the suffix's new power of ten. For an actual L-digit positive integer the power lengths are at least L, so none of the tested positions are nonliteral leading padding. The DFS uses a different implementation: after a low suffix u of place P=10^k, an infinitely repeated new digit d gives the 10-adic number (9u-Pd)/9. For exponent e=2 or 3 use numerator (9u-Pd)^e and denominator 9^e. At every step output the unique t in 0..9 with den*t congruent to the current numerator modulo 10 and replace the numerator by (num-den*t)/10. The tail of this rational power agrees with each finite run below its end because 9 is invertible modulo powers of ten. Each run branch stops at its first forbidden output; a repeated numerator pair without a collision would be reported as a blocker, and did not occur in this search. A terminal completed number is checked with full, unpadded powers.
+
+For the high side, if the normalized input begins with positive prefix u and has at least one remaining position, its normalized value is between u+min(D)/10 and u+max(D)/9. For exponent e=2,3, flooring either powered bound gives a containing interval for the integer leading part of the actual power. Python discards an interval only if a shared leading digit is forbidden; C++ requires there be at least one entire allowed digit word in the interval when the endpoints have equal digit lengths, and conservatively keeps length changes. For a selected split n=p*Q+s with Q=10^k, any solution is a join of a surviving prefix and suffix, and the last k output positions have already been checked. For t<=k, the next t position residues are
+  floor(n^2/Q) mod 10^t = (floor(s^2/Q)+2*p*s) mod 10^t,
+  floor(n^3/Q) mod 10^t = (floor(s^3/Q)+3*p*s^2) mod 10^t.
+Checking those blocks where the positions are genuine and then checking both full powers cannot discard a valid n. The split is chosen to minimize the product of the two frontier sizes; it does not affect completeness.
+
+## Uniform entropy envelope
+
+After 18 low digits have survived, choose block width h=6 for {2,7}, {4,7}, {5,8}, h=5 otherwise. Fix the low suffix u of length j>=18, let P=10^h, r=u mod P, and let D_h be all padded h-digit words on D. Each projected r must come from the exact 18-digit low search. For a candidate next h-digit word d, with every remaining input digit arbitrary, the two new output blocks are
+  (a+2*r*d) mod P and (b+3*r^2*d) mod P,
+where a=floor(u^2/10^j) mod P and b=floor(u^3/10^j) mod P. This is the binomial expansion: terms with two or more copies of 10^j vanish modulo 10^(j+h). For each r the finite code enumerates both sets of offset bitmasks over ALL P offsets. The maximum population in an intersection bounds actual branches even though most offset pairs are not simultaneously realized. The maxima are at most 25 for the masks using h=5; at h=6 they are 50, 47, 46 respectively. A fixed first 18-digit suffix keeps the same r on future blocks; a final short block can be entirely unrestricted. Thus there are O(beta^L) length-L candidates with beta=50^(1/6)>25^(1/5). Summing the geometric sequence gives the claimed counting bound. This shrinks the growth rate but it remains >1.
+
+## Upstream state and remaining blocker
+
+The linked OEIS sequence https://oeis.org/A029790 and the public official TXT https://lefttosolve.com/p/oeis-a029790.R1.H1.R1.H1/agent.txt were checked as of 07:58 UTC on 2026-12-24. The official parent Main blob was 57d65acc459425a6960e2ba20fdb5754797c4713; statement blob 998f60d5c39769b29518ae55e3ccad00e144327f. The exact proof file was absent (404). The matching PR search returned only the closed historical batch #174323. TXT machine framing is often generic; the actual unresolved mathematical content here is a conjectural exhaustiveness claim for unrestricted runs. The previous local notes dealt with run lengths / repetitions and other alphabet envelopes, not this run-count classification. Credit the earlier block-lifting idea from the prior group stage; the low-prefix and rational-carry agreement, finite 64-digit coverage, and new envelope constants were measured here.
+
+The actual unrestricted prefix and suffix trees both persist and expand (all fourteen masks still have survivors at push-to-cap depths around 35–41). Independent one-sided testing or per-block worst-case translation cannot close the unbounded middle. There is no universal run-count bound and no exact solution of H1; the open remainder needs a control coupling opposing windows at arbitrary L, or another structural argument. Do not file this as an official proof or treat it as an original problem completion.
+
+## Reproduction
+
+Lean: run verify-lean.sh with the environment variables named therein, FC pin 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Lean 4.33.1 (commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release). the proof log verifies seventeen standard-only axiom audits.
+Python: sequentially run Sanity.py, RunsBFS16.py, RunsRationalDFS16.py, Entropy.py, Finite56.py and Finite57To64.py with assertions on. The carry DFS and full finite 64 recheck use the most time, approximately 18 and 142 seconds respectively in this run.
+C++: compile with g++ -std=c++20 -O3 -Wall -Wextra -Werror Finite64.cpp -lgmpxx -lgmp, run without networking. Compare the listed exact pairs and values; ignore elapsed time.
