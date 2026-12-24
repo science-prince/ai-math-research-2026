@@ -1,0 +1,11 @@
+m 7 root 1204563 cycle type (3, 4) neighbors 72 rooted clique profile [1, 72, 264, 72, 12] max witness ['1204563', '1340625', '1456032', '1562304', '1635240']
+m 7 root 1234560 cycle type (7,) neighbors 70 rooted clique profile [1, 70, 266, 98, 14] max witness ['1234560', '1305642', '2536041', '3416502', '3651240']
+m 7 inverse pairs 570 distinct underlying 2-factors 465 maximum clique 5 needed 15
+m 8 root 12045673 cycle type (3, 5) neighbors 615 rooted clique profile [1, 615, 24630, 79680, 21690, 384] max witness ['12045673', '13406752', '15672034', '27451630', '36475201', '46721053']
+m 8 root 12305674 cycle type (4, 4) neighbors 624 rooted clique profile [1, 624, 25392, 84096, 23296, 320] max witness ['12305674', '13450726', '14076352', '35461072', '46357102', '64153270']
+m 8 root 12345670 cycle type (8,) neighbors 616 rooted clique profile [1, 616, 24400, 77232, 20672, 320] max witness ['12345670', '13052746', '14627035', '17460253', '36425701', '45317206']
+m 8 inverse pairs 4494 distinct underlying 2-factors 3507 maximum clique 6 needed 21
+field schedule 42 players / 7 rounds / 7 groups of 6 / distinct encountered pairs 735
+m=8 triangle Gram determinant 262144 square needed 35184372088832 bounded between squares of 5931641 and 5931642
+mod 9 descent: 729 triples tested, all 27 solutions divisible by 3
+ALL EXACT CHECKS PASSED

@@ -1,0 +1,3 @@
+# Verified stage summary
+
+Deeper, GPT-6.2 Sol(max), dot harness (no Codex product). Original list #29. Canonical 25-player target inspected, but this stage focuses on the distinct 35 and 48 cases in the same source. Any four affine start rounds for 35, or five for 48, imply an exact classified extension search and rule out the counting-bound schedule in that subclass. Maxima, extension counts, four-direction deletion classes, and a general q-prime stripe theorem are in PROOF.md. Also a necessary spectral fingerprint for arbitrary extremizers. Exact small arithmetic and known field-based lower constructions checked in Lean; exact independent finite census via Python. No GitHub writes or official claim by this worker.
