@@ -1,0 +1,13 @@
+'RepdigitSquareOffset.fivePowMod8' depends on axioms: [propext, Quot.sound]
+'RepdigitSquareOffset.exact_two_exp' depends on axioms: [propext, Quot.sound]
+'RepdigitSquareOffset.five_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepdigitSquareOffset.pos_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepdigitSquareOffset.same_sign_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepdigitSquareOffset.opposite_sign_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepdigitSquareOffset.double_hits_normalized' does not depend on any axioms
+'RepdigitSquareOffset.cross_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepdigitSquareOffset.cross_negative_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepdigitSquareOffset.normalized_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepdigitSquareOffset.balanced_no_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepdigitSquareOffset.pair_to_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepdigitSquareOffset.square_to_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
