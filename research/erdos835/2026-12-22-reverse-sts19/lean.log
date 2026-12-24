@@ -1,0 +1,19 @@
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ lean --threads=1 --trust=0 -DwarningAsError=true --stdin < Reverse19.lean
+'JohnsonReverse19.cycleSizes' depends on axioms: [propext]
+'JohnsonReverse19.decompTransitive' depends on axioms: [propext]
+'JohnsonReverse19.fanTupleCounts' depends on axioms: [propext]
+'JohnsonReverse19.fanComplementTypes' depends on axioms: [propext]
+'JohnsonReverse19.repFacesCheck' depends on axioms: [propext]
+'JohnsonReverse19.fanPairDouble' depends on axioms: [propext]
+'JohnsonReverse19.exactAutos' depends on axioms: [propext]
+'JohnsonReverse19.markedOrbitDistinct' depends on axioms: [propext]
+'JohnsonReverse19.markedOrbitValid' depends on axioms: [propext]
+'JohnsonReverse19.incidenceParity' does not depend on any axioms
+'JohnsonReverse19.twoOccurrences' does not depend on any axioms
+'JohnsonReverse19.liftPairDiff' does not depend on any axioms
+'JohnsonReverse19.totalEven' depends on axioms: [propext]
+'JohnsonReverse19.componentEven' depends on axioms: [propext]
+'JohnsonReverse19.sharpLabels' does not depend on any axioms
+exit code: 0
