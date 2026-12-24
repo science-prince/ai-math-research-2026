@@ -1,0 +1,22 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean: 21 strict axiom reports match.
+35-fixed: 12 rows, 0 exact matching profiles
+35-short2: 36 rows, 0 exact matching profiles
+35-seven: 455 rows, 906 exact matching profiles
+48-fixed: 90 rows, 10 exact matching profiles
+48-short3: 465 rows, 225 exact matching profiles
+48-fixed independent no assignment on 10 profiles, 946 nodes, 10423728 pair tests
+48-short3 independent no assignment on 225 profiles, 318 nodes, 10104027 pair tests
+35-seven independent no assignment on 906 profiles, 22986 nodes, 65055504 pair tests
+48-fixed rank-2 no assignment on 10 profiles, 2890 nodes, 12564288 pair tests
+48-short3 rank-2 no assignment on 225 profiles, 513 nodes, 13435320 pair tests
+(0, 0, 3, 5, 6, 9, 10, 12) (0, 0, 2, 2, 2, 2, 2, 2)
+(0, 1, 2, 4, 7, 9, 10, 12) (0, 1, 1, 1, 3, 2, 2, 2)
+Counter({(0, 0, 2, 2, 2, 2, 2, 2): 1, (0, 1, 1, 1, 2, 2, 2, 3): 1})
+1 14 4
+2 7 2
+shape 1 matrices 4 trials 64 nodes 64 checks 2304 successes 0
+shape 2 matrices 2 trials 32 nodes 32 checks 120 successes 0
+rank2-four 1: 14 rows, 4 full profiles; 64 labeled profiles, no assignment
+rank2-four 2: 7 rows, 2 full profiles; 32 labeled profiles, no assignment
+PASS: all scoped profile, residue and Lean checks.

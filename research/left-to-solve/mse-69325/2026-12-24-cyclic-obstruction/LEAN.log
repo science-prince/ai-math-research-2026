@@ -1,0 +1,21 @@
+'Golfer.shortPlayer35' depends on axioms: [propext, Quot.sound]
+'Golfer.shortPlayer48' depends on axioms: [propext, Quot.sound]
+'Golfer.sixteenOne' depends on axioms: [propext, Quot.sound]
+'Golfer.sixteenTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golfer.oddTwoStep' depends on axioms: [propext, Quot.sound]
+'Golfer.thirtyTwo' depends on axioms: [propext, Quot.sound]
+'Golfer.twentySeven' depends on axioms: [propext, Quot.sound]
+'Golfer.intra35' depends on axioms: [propext, Quot.sound]
+'Golfer.intra48' depends on axioms: [propext, Quot.sound]
+'Golfer.neverMove' depends on axioms: [propext, Quot.sound]
+'Golfer.deletionAffineObstruction' depends on axioms: [propext, Quot.sound]
+'Profiles35.fixedCount' does not depend on any axioms
+'Profiles35.shortCount' does not depend on any axioms
+'Profiles35.noFixed' does not depend on any axioms
+'Profiles35.noShortTwo' does not depend on any axioms
+'Profiles35.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profiles35.tailComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profiles35.rowComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profiles35.noMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Golfer.kernel48' depends on axioms: [propext, Quot.sound]
+'Golfer.fourShort48' depends on axioms: [propext, Classical.choice, Quot.sound]
