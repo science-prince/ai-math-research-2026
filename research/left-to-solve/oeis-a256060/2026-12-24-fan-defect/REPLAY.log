@@ -1,0 +1,19 @@
+unimodular, charge and disk-neighbor checks: 484 119700
+outer shell (n,size,ears,k2 cap): 2500 1036 740 488
+outer shell (n,size,ears,k2 cap): 10000 4180 2960 1960
+outer shell (n,size,ears,k2 cap): 40000 16696 11924 7844
+n= 17 pair=  7.4667 w1=  9.0000 w4=  9.6667 w8=  9.6667 vert= 12 full= 12
+n= 18 pair=  8.4667 w1= 10.0000 w4= 10.0000 w8= 10.0000 vert= 10 full= 14
+n= 20 pair= 10.4667 w1= 13.6667 w4= 17.0000 w8= 21.0000 vert= 22 full= 22
+n= 25 pair= 11.1577 w1= 13.3333 w4= 18.5000 w8= 22.0000 vert= 25 full= 25
+n= 29 pair= 12.8452 w1= 15.2333 w4= 16.5000 w8= 17.0000 vert= 17 full= 17
+n= 40 pair= 18.7190 w1= 21.2000 w4= 25.3333 w8= 26.4000 vert= 28 full= 28
+n= 64 pair= 27.8918 w1= 33.7429 w4= 38.1905 w8= 39.0667 vert= 46 full= 46
+n= 80 pair= 36.4442 w1= 43.2143 w4= 48.2190 w8= 49.8000 vert= 52 full= 52
+n=100 pair= 46.4137 w1= 50.4810 w4= 58.8905 w8= 60.6389 vert= 62 full= 66
+literal windows: 190 vertical DPs: 84 unpruned horizontal DPs: 13
+exact gaps certified using parity at pair/window/vertical: 0 19 49
+table SHA256 8ff6eeae0db18f4695c3ac2ffd6cbffb9356e4039a5ef61fd26fa5f682fb1d0d
+radial-only constant enclosed: 0.1837966882 0.1837968597
+charge and outer-shell constant enclosed: 0.2276730902 0.2276734946
+PASS
