@@ -1,0 +1,9 @@
+cores 5 1
+cores 6 2
+cores 7 5
+cores 8 14
+cores 9 50
+{"N": 12, "classes": 45, "double": 2, "nonHamiltonian": 2, "raw": 326, "type_sets": [[["P"], 4], [["QQ"], 12], [["QT"], 16], [["QT", "TT"], 2], [["TT"], 11]]}
+{"N": 15, "classes": 244, "double": 8, "raw": 1326, "type_sets": [[["P"], 14], [["QQ"], 62], [["QT"], 101], [["QT", "TT"], 8], [["TT"], 59]]}
+{"N": 18, "classes": 1566, "double": 38, "raw": 5508, "type_sets": [[["P"], 69], [["QQ"], 378], [["QT"], 705], [["QT", "TT"], 38], [["TT"], 376]]}
+{"N": 21, "classes": 11115, "double": 211, "raw": 27341, "type_sets": [[["P"], 396], [["QQ"], 2621], [["QT"], 5203], [["QT", "TT"], 211], [["TT"], 2684]]}

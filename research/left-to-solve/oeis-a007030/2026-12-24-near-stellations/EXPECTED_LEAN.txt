@@ -1,0 +1,19 @@
+'A007030.last_nonempty' does not depend on any axioms
+'A007030.path_credit' depends on axioms: [propext, Quot.sound]
+'A007030.cycle_bound' depends on axioms: [propext, Quot.sound]
+'A007030.cycle_obstructed' depends on axioms: [propext, Quot.sound]
+'A007030.sphere_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A007030.largest_independent_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A007030.strict_nonham_threshold' depends on axioms: [propext, Quot.sound]
+'A007030.face_slack' depends on axioms: [propext, Quot.sound]
+'A007030.supp_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A007030.supp_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A007030.exchange_distance' depends on axioms: [propext, Quot.sound]
+'A007030.disjoint_tips_impossible' depends on axioms: [propext, Quot.sound]
+'A007030.adjacent_tips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A007030.cannot_swap_degree_marking' depends on axioms: [propext, Quot.sound]
+'A007030.three_distinct_types_impossible' depends on axioms: [propext]
+'A007030.pointed_excess_two_faces' depends on axioms: [propext, Quot.sound]
+'A007030.quadrangle_product_check' does not depend on any axioms
+'A007030.pentagon_path_check' does not depend on any axioms
+'A007030.pentagon_count_check' does not depend on any axioms
