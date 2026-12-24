@@ -1,0 +1,2 @@
+- Connected supports with no such apex remain outside the restricted theorem unless already pseudoforests. A unique residual path with all maximum-loss roots confined to the endpoints is not covered by the new conditional extension bound; it can actually fail pointwise.
+- Still no all-label official proof or disproof. Graph bridge is an exact written proof; neither the official Mathlib module nor its CI verifier was executed.

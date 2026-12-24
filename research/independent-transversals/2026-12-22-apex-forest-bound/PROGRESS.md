@@ -1,0 +1,3 @@
+- Independently screened Value20 #13; official 14:32 UTC brief gives an open all-n target, exact main proof file 404, related #330665 conditional.
+- Established the sharp count for apex-deleted forests with at least two total leaves after max-loss rooting, including branching and multi-component cases, with arbitrary actual intersections and wedges. Pseudoforest supplemental bridge and tight examples.
+- Lean 4.33.1 trust=0 checks exact rational parts; independent counting and forest recurrences agree for the exact fixtures. No PR opened by Wider; not official acceptance.
