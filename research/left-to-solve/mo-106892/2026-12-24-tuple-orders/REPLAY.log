@@ -1,0 +1,20 @@
+triples by K 1 55 282 418 426 3-layer profiles 1699
+(False, 0, True) 1 (0,)
+(False, 2, False) 2 (1, 2, 8)
+(False, 3, False) 31 (2,)
+(True, 0, False) 3 (3, 6, 12)
+(True, 0, True) 39 ()
+(True, 2, False) 2 (1, 8)
+(True, 3, False) 56 (1, 10)
+(True, 4, False) 28 (1, 6)
+(True, 5, False) 6 (6,)
+chain-only positive families: [(5, 6, 10), (3, 6, 12), (6, 11, 13)]
+all-Boolean strict tables by K: [2048, 880, 174, 55, 52] realizable pair masks: 14
+all-Boolean strict poset tables: 39 distinct chain restrictions: 26
+all-formula profile-preserving compressions: 274144
+exact positive-DNF sharp chain threshold n= 2 known: 5 exhaustive witness: ((0, 2), (3, 1), (2, 4))
+exact positive-DNF sharp chain threshold n= 3 known: 7 exhaustive witness: ((0, 2, 4), (1, 5, 3), (2, 4, 6))
+permanent-DP extreme witness verified n=2..15
+nonmonotone universally strict truth table: chain witnesses 508 510 511
+mixed-inequality systems checked: 21219
+2+2 embeds in conjunction of diagonal comparisons: [(0, 1), (1, 2), (1, 0), (2, 1)] but not interval precedence

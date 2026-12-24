@@ -1,0 +1,62 @@
+# A sharp tuple-order tester and an exact embedding criterion
+## Left to Solve original queue #42, MathOverflow 106892
+
+**Scope and provenance.** The [original question](https://mathoverflow.net/questions/106892/generalization-of-order-dimension-and-interval-orders) asks how to generalize order dimension and interval orders by combining comparisons $x_i<y_j$. This paper answers that question for all Boolean cross-comparison formulas on a fixed finite index set, gives a more explicit structural test for positive formulas, and gives an exact finite embedding criterion. The earlier personal Shape packet proved the single-conjunction classification and gave a paper test for positive combinations on chains. Those are prior results, not new contributions here. The archived official statement at `statements/mo-106892.lean` was independently noted to be a four-endpoint interval elementary identity, not this question. No live repository preflight, official verifier, official PR, or priority claim is made. This is an independent rigorous result for the original question, not a submission claiming that a different registered target was proved.
+
+**Model and harness.** GPT-6.2 Sol (max), Dot / Deeper. Lean and Python checks independently replayable. No Codex or GitHub requests.
+
+Let $|I|=n$. Write $P_{xy}=\{(i,j): x_i<y_j\}$ for tuples in a strict partial order. A Boolean cross-comparison formula is simply a predicate $G$ of a binary relation on $I$; $xR_Gy$ means $G(P_{xy})$. For finite $I$ this includes arbitrary uses of AND, OR, and NOT, and nonconstructive specifications give a finite truth table as well. Diagonal conjunction gives the dimension model in the question. Complete conjunction is $\max x_i<\min y_j$ over a chain; at $n=2$ this is interval precedence for endpoint pairs. We use strict order throughout.
+
+### 1. Chains: one sharp test for every Boolean formula
+
+**Theorem.** $R_G$ is irreflexive and transitive over every chain iff it is so over the chain $\{0,\dots,2n\}$. For all $n\ge2$ this test length cannot be reduced, even for a positive formula.
+
+For a triple $(x,y,z)$ in any chain let $D$ be the multiset of its $2n$ source coordinates $x_i,y_i$. Replace a value $t$ by $w(t)=|\{d\in D:d<t\}|$. This is weakly order-preserving. If $a\in D$ and $a<b$, the summand $d=a$ contributes to $w(b)$ but not $w(a)$, and all earlier contributions persist. Thus for any source $a\in D$, $a<b$ iff $w(a)<w(b)$; for the reverse implication use totality and weak monotonicity. Each of the three profiles $(P_{xy},P_{yz},P_{xz})$ is preserved **exactly**, so the argument is valid even for negations. A self-loop uses the same argument with $x=y$. The ranks are in $[0,2n]$. This proves the forward transfer; the converse is specialization. Lean: `Arbitrary.all_formulas`, `Arbitrary.chain_threshold_exact`.
+
+**Sharp family.** For $n\ge2$, use a DNF with all permutation matchings except the identity: $xRy$ iff $x_i<y_{\pi(i)}$ for all $i$ for some nonidentity permutation $\pi$. Irreflexivity holds even over arbitrary posets, by iterating the permutation. Suppose $xRyRz$. Composing the two witnesses gives a feasible matching from $x$ to $z$. If its composition is nonidentity, transitivity holds for the triple. Otherwise all $x_i<y_{\pi(i)}<z_i$. If a pair $i\ne j$ has $x_i<z_j$ and $x_j<z_i$, swapping those two targets gives a nonidentity matching. If not, sort by increasing $x_i$: for $x_i\le x_j$, $x_i<z_j$ holds, so $z_i\le x_j$. The left endpoints are distinct, the $n$ ordered intervals have disjoint interiors and each contains the intermediate $y_{\pi(i)}$. This forces at least $2n+1$ distinct values. In the Lean version inject the $2n$ values $x_i$ and $x_i+1$ into the $K-1$ nonmaximum colors of a $K$-chain.
+
+On the chain of size $2n+1$, set $x_i=2i$, $z_i=2i+2$, and $y_{\pi(i)}=2i+1$, with $\pi$ a transposition. Both steps are witnessed by $\pi$; from $x$ to $z$, any feasible permutation has $\sigma(i)\ge i$ for all $i$, hence is the identity and is excluded. Lean: `Sharp.match_formula_sharp`.
+
+### 2. Arbitrary posets: exact finite relation-table test
+
+**Theorem.** $R_G$ is a strict partial order over every strict base partial order iff:
+
+1. $G(P)$ is false for every strict partial order $P$ on $I$.
+2. For every $A,B,C\subseteq I^2$, if $G(A),G(B)$ and $A\circ B\subseteq C$, then $G(C)$. Here $A\circ B$ means first $A$, then $B$.
+
+In any purported self-loop the self-profile is a strict partial order. Conversely, any such $P$ is realized by the identity tuple in the base $I$ ordered by $P$. For triples, transitivity forces $A\circ B\subseteq C$, where $A,B,C$ are the three profiles. Conversely, make three disjoint layers $X_i,Y_i,Z_i$, put arcs $A$ from $X$ to $Y$, $B$ from $Y$ to $Z$, and $C$ from $X$ to $Z$, with no other arcs. This is a strict partial order exactly when it contains every required two-step arc. Its tuples realize exactly $A,B,C$. This also supplies explicit height-three witness certificates in the nonmonotone case. Lean: `Arbitrary.poset_threshold_exact`.
+
+### 3. Positive formulas: structural forms of both tests
+
+Write $\mathcal F$ for a family of DNF templates, so $G(P)$ means $A\subseteq P$ for some $A\in\mathcal F$. Redundant templates can be discarded. An empty family defines the empty order. An empty template defines the universal relation, which is not strict on all tuple domains.
+
+**Arbitrary posets.** Transitivity alone holds over every strict poset iff for every $A,B\in\mathcal F$ there is $C\in\mathcal F$ with $C\subseteq A\circ B$. Use the free three-layer witness with its exact composition. For strictness additionally exclude empty templates. Indeed, if an accepted template $A$ were acyclic, iterated composition would give an accepted template contained in $A^n=\varnothing$; hence every accepted template has a directed cycle and cannot occur in a self-profile. Lean: `all_posets_iff`, `strict_all_posets_iff`.
+
+**Chains.** For every rank assignment $w: I\to\{0,\dots,n-1\}$, write
+$$
+ A\circ_w B=\{(i,j):\exists k,l,\ A(i,k),\ w(k)\le w(l),\ B(l,j)\}.
+$$
+Transitivity over every chain is equivalent to finding $C\in\mathcal F$ contained in $A\circ_w B$ for each $A,B\in\mathcal F,w$. For sufficiency, rank the middle tuple in a candidate triple. For necessity, choose $y_k=2w(k)+1$, $x_i=\min(\{2w(k):A(i,k)\}\cup\{2n\})$, and $z_j=\max(\{2w(l)+2:B(l,j)\}\cup\{0\})$. Then $xRyRz$ and $P_{xz}=A\circ_w B$ exactly. It suffices to test permutations of the ranks: a tie-breaking refinement only removes possible middle comparisons. This is $n!$ cases per pair of templates rather than enumerating triples of tuples.
+
+Again, for strictness additionally exclude empty templates. Suppose $A\in\mathcal F$ occurs in a self-profile in any poset. Rank that finite acyclic profile by predecessor counts, obtaining $w(i)<w(j)$ on its edges. In a chain, define a sequence of $n+1$ tuples indexed by $t=0,\ldots,n$. The endpoints are constant $n-1$; at an interior $t$, use coordinate $w(i)$ if $w(i)<t$, or $n-1+w(i)$ otherwise. On every $A$-arc the labels strictly increase between successive tuples: a positive-side to negative-side step is impossible, and $w(j)\ge1$ and $w(i)\le n-2$ on any edge ensure the endpoint cases. These tuples fit inside the tester (at most $2n-1$ colors when $n>0$). Transitivity would force a comparison between identical constant tuples, possible only with an empty template. Thus chain transitivity with nonempty templates also rules out self-loops in posets where transitivity might fail. Lean: `ranked_trans`, `exact_gap`, `chain_test_iff`, `test_forces_irrefl`, `strict_chain_iff`.
+
+### 4. Two different structural exceptions
+
+**Chains and arbitrary posets differ already at two coordinates.** Accept any of: both left coordinates below right coordinate 0, both below right coordinate 1, or both cross comparisons $x_0<y_1$ and $x_1<y_0$. Each template has a cycle. For eight of the nine ordered template pairs ordinary composition contains a template. The sole exception is cross–cross, giving $x_0<z_0$ and $x_1<z_1$. In a chain both $x$ values are below the larger of $z_0,z_1$, so a column template applies. In the free height-three poset for cross–cross, exactly the diagonal $X$-to-$Z$ comparisons are present; no template applies. One coordinate cannot distinguish chains and posets: the only chain-strict functions of one atom are false and that atom. Lean: `Separation.strict_total`, `Separation.fail_poset`, `Separation.lift`.
+
+**Genuine negation appears at three coordinates.** Let $A$ contain all pairs except $(0,0),(0,1)$. Accept exactly $A$ and the full relation $J$, not all supersets of $A$. Both contain the loop at coordinate 2 and all arcs into and out of it; every composition is $J$. This is strict over every poset. It cannot be represented positively even on chains. On a four-value chain take $x=(2,0,0)$, $y=(1,1,3)$, $y'=(1,3,3)$. Then $P_{xy}=A$ is accepted and $P_{xy'}=J\setminus\{(0,0)\}$ is rejected, although $P_{xy}\subset P_{xy'}$ and both are realized. Positive formulas are monotone in the profile. Lean: `NeedsNegation.admissible`, `NeedsNegation.no_positive_on_chain`. In the independent two-coordinate census, all 39 universally strict Boolean tables were positive, so the example is of the first possible size in this sense, subject to that exact finite certificate.
+
+### 5. Which finite posets embed? A graph certificate
+
+Given a proposed order on $m$ elements $V$, label the $mn$ coordinate vertices $(v,i)$ for $v\in V,i\in I$. Choose a profile $M_{ab}$ on each ordered pair of elements with $G(M_{ab})$ exactly the desired truth value. If $(i,j)\in M_{ab}$, add a strict arrow $(a,i)\to(b,j)$; otherwise add a weak arrow $(b,j)\to(a,i)$, since $\neg(x<y)$ means $y\le x$ in a chain. For injectivity choose for each distinct $a,b$ a coordinate and a direction in which their values are strictly ordered, and add that strict arrow.
+
+**Theorem.** The choices yield an embedding iff the graph has no directed cycle containing a strict arrow. Labels with at most $mn$ colors suffice.
+
+Necessity follows by going around a cycle. For sufficiency assign each vertex the number of vertices from which it is reachable by a path containing a strict arrow. Predecessor sets can only grow along arrows; across a strict arrow its tail is newly added because the tail was not its own strict predecessor. Thus the count meets all constraints; self is excluded, so the counts lie in $[0,mn-1]$. This realizes every profile and injectivity witness. A second construction uses the maximum number of strict arrows on paths into a vertex after contracting strongly connected weak-only components. For positive DNF one can use fewer constraints: for a comparable pair give one passing template; for a noncomparable pair give one missing arc of every template. Retain the injectivity arrows. These conditions are exact. Lean: `Constraints.inequalities_iff`, `Constraints.embedding_test_iff`, `Arbitrary.embed_any_iff`.
+
+### 6. Independent checks and limits
+
+- `TupleOrders.lean` kernel-checks the universal theorems using Lean 4.33.1, `--trust=0`, no Mathlib dependency, `sorry`, `native_decide`, or added axiom. `verify.sh` checks all 43 printed axiom reports.
+- `replay.py` evaluates all 168 positive two-coordinate families on literal chain triples through five values and all 1,699 three-layer poset profiles. There are 42 chain-strict and 39 all-poset-strict positive families; the three separations are `(5,6,10)`, `(3,6,12)`, `(6,11,13)`, using row-major edge bits. Among all Boolean formulas, the 14 realizable chain pair masks give 52 distinct universally strict chain tables; all 16 poset masks give 39 universally strict tables, with 26 distinct restrictions to chain masks. These count formula behaviors, not abstract posets.
+- 274,144 triples preserve all three profiles under chain compression. Full matching adjacency detects exact thresholds 5 and 7 for $n=2,3$; separate subset-permanent checks validate the extremal witness through $n=15$. Mixed-inequality feasibility was replayed by direct label enumeration and graph relaxation for 21,219 systems. The exact $2+2$ embedding check distinguishes the diagonal-product and full-interval cases.
+- The characterizations are for universal predicates on full Cartesian powers, and for finite injective embeddings into them. They do not assert that a relation valid only on a specially restricted domain has the same universal criterion, or classify unrelated coordinate operations.
