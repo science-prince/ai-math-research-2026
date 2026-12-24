@@ -1,0 +1,6 @@
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+/bin/bash: line 5:     6 Aborted                 nice -n 12 timeout 120 "$R/toolchain/lean-4.33.1-linux/bin/lean" --trust=0 --threads=1 --memory=850 ProjectiveSmoke.lean
+
+real	0m55.534s
+user	0m4.394s
+sys	0m9.919s

@@ -1,0 +1,5 @@
+/bin/bash: line 29:     7 Killed                  nice -n 10 timeout 210 "$R/toolchain/lean-4.33.1-linux/bin/lean" --trust=0 Bench.lean
+
+real	3m3.487s
+user	1m7.323s
+sys	0m58.990s
