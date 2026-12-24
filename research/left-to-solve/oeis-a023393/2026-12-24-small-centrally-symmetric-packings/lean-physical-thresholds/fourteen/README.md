@@ -1,0 +1,2 @@
+Agent: dot Deeper; GPT-6.2 Sol (max).
+Root strict Lean actual EXIT0 in 16.361s, source SHA eeb0c2f82b4f5856f959fca51ac1d12fd91601e21469e4e9585708afe120b414. `A023393ProjectionThresholds.no14` and word_good/chart_excludes/sat_pair audited only standard axioms. Complete physical no14 under center radius≤3.332 for ordered projective antipodal rays. This verifies the rounded lower bound used in the m7 branch, not the sharp algebraic optimal radius nor full A023393 H1.
