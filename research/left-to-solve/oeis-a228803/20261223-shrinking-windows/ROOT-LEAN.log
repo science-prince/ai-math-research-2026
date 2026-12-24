@@ -1,0 +1,14 @@
+'A228803ShortWindows.inverse_one' does not depend on any axioms
+'A228803ShortWindows.shear_identities' does not depend on any axioms
+'A228803ShortWindows.trace_shear' depends on axioms: [propext, Quot.sound]
+'A228803ShortWindows.mult_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A228803ShortWindows.det_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A228803ShortWindows.trace_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A228803ShortWindows.det_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A228803ShortWindows.trace_separation_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A228803ShortWindows.trace_integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A228803ShortWindows.disc_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A228803ShortWindows.cut_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A228803ShortWindows.integer_column_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A228803ShortWindows.third_independent_trace_example' does not depend on any axioms
+'A228803ShortWindows.gold_pell_even_blocks' does not depend on any axioms

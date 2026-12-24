@@ -1,0 +1,9 @@
+# Verification and reproduction
+
+1. From this folder, run the existing Lean 4.33.1 binary:
+   `../toolchain/lean-4.33.1-linux/bin/lean --threads=1 --trust=0 -DwarningAsError=true Core.lean`.
+   Saved exit 0 and 14 axiom audits: four axiom-free, others only subsets of propext, Classical.choice, Quot.sound. No added axioms, admitted proofs or unchecked native computation. The core formalizes exact matrix algebra, determinants, continued-fraction matrix words, two elementary shears, trace gap algebra over Rat, trace discriminant factorization, phase perturbation inequality, and explicit basic/fresh blocks. It does **not** formalize the real logarithm, infinite Dirichlet estimate, compositum theorem, CRT/routing proof, or real asymptotics; those are proved on paper in PROOF.md.
+2. Run `python3 -I -B replay.py` under Python 3.10+. It uses no network, arbitrary precision integers and fractions, exact biquadratic/triquadratic linear algebra and a deterministic PRNG. Output must match REPLAY.log. It computes primitive routing by breadth-first column traversals independently of the shear/CRT construction, validates with the literal rational continued fraction, checks modular trace-generating words by direct column fold, cross-checks 125 products through both the integer and triquadratic spectral formula, checks 342 norms and 1,277 exact rational phase samples, and constructs an illustrative 1% window at 10^400. The shell test only checks its own 16 witnesses; it does not claim there are exactly 16 possibilities in that interval.
+3. `sha256sum -c SHA256SUMS` checks exact frozen sources and logs. All terminal work was on the Dot cloud copy, no remote writes.
+
+The asymptotic result is a paper theorem. It is not eligible as a solution of the cofinite official [target](https://lefttosolve.com/p/oeis-a228803).
