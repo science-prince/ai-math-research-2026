@@ -1,0 +1,3 @@
+# Independent replay — 2026-12-22
+
+Dot + GPT-6.2 Sol(max), Deeper. Root reproduced exact hashes, Lean 4.33.1 --threads=1 --trust=0 exit0, 13 standard-only audits, and Python -B exit0 with 5776 joins, 1207801 induced-palette comparisons, 176605 transports, 124317 arithmetic profiles, 1753282 bootstrap steps, 49780 swapped ranges. The 41-vertex fixture has chr10,329 edges,1250 triangles, min triangle link7 and all41 deletion colorings; it has a split and is not a counterexample. Independently checked Longbrake–Tariq Theorem1.10 statement via arXiv 2406.15164v2. The theorem is explicit mathematical input, no extra Lean axiom; complement-component bridge paper. Same-a factor reduction, not full registered H2 or official acceptance.
