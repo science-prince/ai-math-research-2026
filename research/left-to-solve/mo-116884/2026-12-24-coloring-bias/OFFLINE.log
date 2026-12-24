@@ -1,0 +1,31 @@
+=== strict Lean ===
+'BipartiteBias.ways_neg' depends on axioms: [propext, Quot.sound]
+'BipartiteBias.anchored' depends on axioms: [propext, Quot.sound]
+'BipartiteBias.singleton_zero' depends on axioms: [propext, Quot.sound]
+'BipartiteBias.two_singletons' depends on axioms: [propext, Quot.sound]
+'BipartiteBias.edge_zero' depends on axioms: [propext]
+'BipartiteBias.orientation_excess_one' does not depend on any axioms
+'BipartiteBias.orientation_excess_two' does not depend on any axioms
+'BipartiteBias.orientation_excess_edge' does not depend on any axioms
+'BipartiteBias.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BipartiteBias.ways_bound' depends on axioms: [propext, Quot.sound]
+'BipartiteBias.reciprocal_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BipartiteBias.tail_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BipartiteBias.tail_cmp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BipartiteBias.tail_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BipartiteBias.displayed_finite_ratios_decrease' depends on axioms: [propext]
+'BipartiteBias.finite_rows_count' does not depend on any axioms
+'BipartiteBias.center_ratio_first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit: 0
+=== independent exact replay ===
+M=60; 60 labelled total counts via exact square-root recurrence
+30 balanced counts via partition inversion and exact size-support masks
+finite strict monotonicity: 29/29; positive bias: 30/30
+independent literal edge-set enumeration agrees at 2, 4, 6 vertices
+finite digest: 8a996b0461a4beec72c2d166cb22a62d60599847ee76d97549b8fc60a8b78f01
+2005 anchored orientation checks; 1203 excess checks; 971 tail-inequality checks
+inverse coefficients to degree 9: [1, -1, 0, -1, -9, -106, -1875, -45781, -1536864, -70069861]
+theta ratio: 1.189203999903; squared minus two: -0.585793846614
+last normalized residual: n= 30 1.385987237255
+PASS
+Python exit: 0
