@@ -1,0 +1,43 @@
+Lean 4.33.1 --threads=1 --trust=0 --stdin, locally cached Mathlib, exit 0.
+Input: RepeatedFives.lean followed by Audit.lean (only print commands).
+
+'RepeatedFives.power_caps' depends on axioms: [propext]
+'RepeatedFives.strict_caps' depends on axioms: [propext]
+'RepeatedFives.power_rows' depends on axioms: [propext]
+'RepeatedFives.strict_rows' depends on axioms: [propext]
+'RepeatedFives.payload_checks' depends on axioms: [propext]
+'RepeatedFives.split_mod5' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.u_even' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.u_odd_no5' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.u_div5' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.k_div5' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.k_odd_no5' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.u_parity' depends on axioms: [propext]
+'RepeatedFives.k_parity' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.u_residue5' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.k_residue5' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.residueEven' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.residueOdd' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.div5_parity' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.unique_window' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.stochastic' depends on axioms: [propext]
+'RepeatedFives.stationary' depends on axioms: [propext]
+'RepeatedFives.one_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedFives.many_refinements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedFives.list_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedFives.literal_half' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.literal_five' depends on axioms: [propext, Quot.sound]
+'RepeatedFives.literal_odd_pair' depends on axioms: [propext, Quot.sound]
+
+Python 3 exact integer and Fraction checks, exit 0.
+certificate 24 21 16 strict row margins 104869 240651 367316 150064 366657 86585 330911 432698 133000 383912
+certificate 4000 3971 80 strict row margins 39913125 42982058 39187708 37297390 42985250 38010170 46087600 44911790 41000000 37787300
+horizon 73 leaves 120 source starts 73 child progression checks 732 max represented literal moves 8
+horizon 791 leaves 1574 source starts 791 child progression checks 10100 max represented literal moves 16
+horizon 4096 leaves 8566 source starts 4096 child progression checks 55512 max represented literal moves 20
+finite policy check 50000 250000 literal budget 54 strict reached 199823 16/25 reached 191802 maximum successful moves 54 first 16/25 failure 50011
+
+Official snapshot observed ~2026-12-21 20:16 UTC. First-party read only; no Github retrieval or remote writes.
+mse-5038841.R1.H2, kind step, 22 points, solved=false, solution=null, liveAgents=0.
+Exact statement: ∀ n : ℕ, 1000 ≤ n → Relation.ReflTransGen OMA.S_mse_5038841.Move n 1.
+Source policy formulation checked against official local retained root; live official checker was not run on this nonofficial side theorem.

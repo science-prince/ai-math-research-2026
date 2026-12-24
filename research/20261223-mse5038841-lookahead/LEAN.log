@@ -1,0 +1,27 @@
+'OptionalFivePolicy.evenNextFive' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.oddNextFive' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.divideNextEight' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.divideOdd' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.evenDouble' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.oddDouble' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.divideFive' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.conserve' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.growthStep' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.modulusBound' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.lengthBound' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.twoLiteralUnits' depends on axioms: [propext, Quot.sound]
+'OptionalFivePolicy.challengePolicy' does not depend on any axioms
+'OptionalFivePolicy.fortyTwo' does not depend on any axioms
+'OptionalFivePolicy.goodStates' does not depend on any axioms
+'OptionalFivePolicy.rootsFirst' does not depend on any axioms
+'OptionalFivePolicy.distinctStates' does not depend on any axioms
+'OptionalFivePolicy.closedEdges' does not depend on any axioms
+'OptionalFivePolicy.lawful' does not depend on any axioms
+'OptionalFivePolicy.massTotal' does not depend on any axioms
+'OptionalFivePolicy.stationaryMass' depends on axioms: [propext]
+'OptionalFivePolicy.ordinaryMass' depends on axioms: [propext]
+'OptionalFivePolicy.divisionMass' depends on axioms: [propext]
+'OptionalFivePolicy.enough61' depends on axioms: [propext]
+'OptionalFivePolicy.enough625' depends on axioms: [propext]
+'OptionalFivePolicy.bounds61' does not depend on any axioms
+'OptionalFivePolicy.bounds625' does not depend on any axioms
