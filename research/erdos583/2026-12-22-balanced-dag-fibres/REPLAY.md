@@ -1,0 +1,1 @@
+Run python3 -I -B verify.py. Under Lean 4.33.1 with installed matching Mathlib and dependencies on LEAN_PATH, run `lean --threads=1 --trust=0 --stdin < MatchedDag.lean`. Check all file hashes before replay. These are supporting statements and deterministic exact tests, not an official OMA proof.
