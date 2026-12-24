@@ -1,0 +1,33 @@
+'Cover49.peak' does not depend on any axioms
+'Cover49.hall_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover49.mixed_rank_reverse' depends on axioms: [propext, Quot.sound]
+'Cover49.row_splice' does not depend on any axioms
+'Cover49.incidence_pays' depends on axioms: [propext, Quot.sound]
+'Cover49.hall_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover49.bands_complete' does not depend on any axioms
+'Cover49.pure_hall_cert' does not depend on any axioms
+'Cover49.coverage_complete' does not depend on any axioms
+'Cover49.manifest_layout' depends on axioms: [propext]
+kernel checked chunks 1 to 14
+kernel checked chunks 15 to 28
+kernel checked chunks 29 to 42
+kernel checked chunks 43 to 56
+kernel checked chunks 57 to 70
+kernel checked chunks 71 to 84
+kernel checked chunks 85 to 98
+kernel checked chunks 99 to 112
+kernel checked chunks 113 to 126
+kernel checked chunks 127 to 140
+kernel checked chunks 141 to 154
+kernel checked chunks 155 to 168
+kernel checked chunks 169 to 182
+kernel checked chunks 183 to 196
+kernel checked chunks 197 to 210
+kernel checked chunks 211 to 224
+kernel checked chunks 225 to 238
+kernel checked chunks 239 to 252
+kernel checked chunks 253 to 266
+kernel checked chunks 267 to 280
+kernel checked chunks 281 to 294
+kernel checked chunks 295 to 306
+LEAN KERNEL VERIFIED: 306 chunks; 2763 profiles; only allowed axioms.
