@@ -8,4 +8,8 @@ Official [PR #360655](https://github.com/lefttosolve2/open-math-agents/pull/3606
 
 ## H1 (3 or 4 saturated pairs)
 
-Exact full proof passed the unchanged official checker at 991.70s, guard OK, standard-only axioms. Submitted [official PR #361574](https://github.com/lefttosolve2/open-math-agents/pull/361574), verdict pending. Remaining H2/H3/H4 are not claimed complete.
+Exact full proof passed the unchanged official checker at 991.70s, guard OK, standard-only axioms. Submitted [official PR #361574](https://github.com/lefttosolve2/open-math-agents/pull/361574), verdict pending. Remaining H3/H4 are not claimed complete.
+
+## H2 (5 saturated pairs)
+
+Exact full proof passed the unchanged official checker in 875.86s, guard OK, standard-only. Submitted [official PR #361935](https://github.com/lefttosolve2/open-math-agents/pull/361935), verdict pending.
