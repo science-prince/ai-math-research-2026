@@ -1,0 +1,5 @@
+# Verified complete small-prime-support checker (H2 auxiliary)
+
+Lean 4.33.1, trust=0, threads=1, warnings-as-errors: EXIT0, 10.952 seconds, no resource guard, maximum sampled aggregate RSS 3,070,508 KiB. All 26 audited declarations use only the standard axioms or none. The combined fixture includes the Frobenius and minimal rank cover already proved in V3/V5.
+
+The new generic theorem proves that if a cofactor is coprime to the fixed small-integer LCM and every accessible normalized arithmetic progression's wheel product, the listed small-prime support is complete at the claimed cutoff. A missed prime would persist after stripping the listed primes, then have a minimal-rank congruence, then divide one of those wheel products, contradicting its gcd check. The binary tree's interval width is computed from an exact floor count, and no primality of any wheel slot is required. F21 toy check compiles. This formalizes a sound checker, not the Lean replay of the 454 actual row records. The exact integer replay of those records is a separate, explicitly numeric artifact.
