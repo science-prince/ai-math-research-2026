@@ -1,0 +1,26 @@
+{
+  "accepted": true,
+  "audits": {
+    "all_twenty_exact_integer_gates": [],
+    "every_displayed_vertex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "exact_minimum_sum": [],
+    "exact_vertex_indexing": [],
+    "gate_reflects_exact": [
+      "propext"
+    ]
+  },
+  "availableAtStartKiB": 9319260,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "observations": 39,
+  "peakGroupKiB": 482696,
+  "rawSha256": "00fe8dfd9b94b04058df9042dab7a02eaa21d286b910542f891997ffac7b9ed7",
+  "scope": "V739 Std-only kernel integer comparison and exact literal vertex addresses. No real cosine/phase or official proof.",
+  "sourceSha256": "d9406274d630f1981b73c463d7b356a9574830de61650ba6866af07e86f30efe",
+  "stdOleanSha256": "588b5b6ddf35e57a5d542cfb86c8752ddfa5c100eb559e569e90e06a54184f67",
+  "wallSeconds": 2.531398
+}
