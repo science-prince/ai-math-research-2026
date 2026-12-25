@@ -1,0 +1,86 @@
+{
+  "program": "V612",
+  "sourceBytes": 2645,
+  "sourceSha256": "36c8d5700b4554ec65f9bea7274f2f6592aaade3e78c91d51de2d31413173349",
+  "exit": 0,
+  "preflightKiB": 5253348,
+  "guard": {
+    "nice": 19,
+    "virtualAddressSpaceMiB": 100,
+    "cpuSeconds": 5,
+    "outerWallSeconds": 5
+  },
+  "observedWallSeconds": 0.080731249,
+  "result": {
+    "allProjectionPremises": 168,
+    "boxLiteralSha256": "4837d72ab8f9dde5d9cee940099e1a2dde22804fb26f90eefabfd987b676662a",
+    "elapsedSeconds": 0.021372,
+    "excludedCount": 5,
+    "excludedRows": [
+      {
+        "excludes": true,
+        "gatesFailed": [
+          "lastSum"
+        ],
+        "largestSquaredSumMargin": "-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000",
+        "negativeMargins": {
+          "lastSum": "-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000"
+        },
+        "premises": true,
+        "zeroBasedRow": 12
+      },
+      {
+        "excludes": true,
+        "gatesFailed": [
+          "axisB"
+        ],
+        "largestSquaredSumMargin": "10880798107104729878245247340140800050625/115785993771878821370710062583323377400481",
+        "negativeMargins": {
+          "axisB": "-26482150165530127903689975/3443145313699008223342494649"
+        },
+        "premises": true,
+        "zeroBasedRow": 48
+      },
+      {
+        "excludes": true,
+        "gatesFailed": [
+          "lastSum"
+        ],
+        "largestSquaredSumMargin": "-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000",
+        "negativeMargins": {
+          "lastSum": "-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000"
+        },
+        "premises": true,
+        "zeroBasedRow": 50
+      },
+      {
+        "excludes": true,
+        "gatesFailed": [
+          "axisB"
+        ],
+        "largestSquaredSumMargin": "10880798107104729878245247340140800050625/115785993771878821370710062583323377400481",
+        "negativeMargins": {
+          "axisB": "-26482150165530127903689975/3443145313699008223342494649"
+        },
+        "premises": true,
+        "zeroBasedRow": 165
+      },
+      {
+        "excludes": true,
+        "gatesFailed": [
+          "lastSum"
+        ],
+        "largestSquaredSumMargin": "-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000",
+        "negativeMargins": {
+          "lastSum": "-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000"
+        },
+        "premises": true,
+        "zeroBasedRow": 167
+      }
+    ],
+    "prefixSha256": "4cad7ce20ba6e7d8b5b611109209f2eb78926110bcd18b0fedbeb0c103ad7d52",
+    "rowCount": 168,
+    "scope": "immutable existing highest-band radial leaf boxes only; no new search and no Lean"
+  },
+  "rawStdout": "PREFLIGHT 5253348\n{\"allProjectionPremises\": 168, \"boxLiteralSha256\": \"4837d72ab8f9dde5d9cee940099e1a2dde22804fb26f90eefabfd987b676662a\", \"elapsedSeconds\": 0.021372, \"excludedCount\": 5, \"excludedRows\": [{\"excludes\": true, \"gatesFailed\": [\"lastSum\"], \"largestSquaredSumMargin\": \"-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000\", \"negativeMargins\": {\"lastSum\": \"-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000\"}, \"premises\": true, \"zeroBasedRow\": 12}, {\"excludes\": true, \"gatesFailed\": [\"axisB\"], \"largestSquaredSumMargin\": \"10880798107104729878245247340140800050625/115785993771878821370710062583323377400481\", \"negativeMargins\": {\"axisB\": \"-26482150165530127903689975/3443145313699008223342494649\"}, \"premises\": true, \"zeroBasedRow\": 48}, {\"excludes\": true, \"gatesFailed\": [\"lastSum\"], \"largestSquaredSumMargin\": \"-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000\", \"negativeMargins\": {\"lastSum\": \"-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000\"}, \"premises\": true, \"zeroBasedRow\": 50}, {\"excludes\": true, \"gatesFailed\": [\"axisB\"], \"largestSquaredSumMargin\": \"10880798107104729878245247340140800050625/115785993771878821370710062583323377400481\", \"negativeMargins\": {\"axisB\": \"-26482150165530127903689975/3443145313699008223342494649\"}, \"premises\": true, \"zeroBasedRow\": 165}, {\"excludes\": true, \"gatesFailed\": [\"lastSum\"], \"largestSquaredSumMargin\": \"-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000\", \"negativeMargins\": {\"lastSum\": \"-5881610180400034294499546768604255583439/201194546980943423400554623702437898240000\"}, \"premises\": true, \"zeroBasedRow\": 167}], \"prefixSha256\": \"4cad7ce20ba6e7d8b5b611109209f2eb78926110bcd18b0fedbeb0c103ad7d52\", \"rowCount\": 168, \"scope\": \"immutable existing highest-band radial leaf boxes only; no new search and no Lean\"}\n"
+}
