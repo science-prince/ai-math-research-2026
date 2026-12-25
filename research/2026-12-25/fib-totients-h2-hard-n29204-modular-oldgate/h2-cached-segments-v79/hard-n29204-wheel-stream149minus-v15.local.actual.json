@@ -1,0 +1,207 @@
+{
+  "actualElapsedSec": 4.027,
+  "actualPeakRSSKiB": 2219948,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderWheelStream149MinusV15.all47": [
+      4.016,
+      null
+    ],
+    "WiderWheelStream149MinusV15.original149Minus": [
+      4.016,
+      null
+    ],
+    "WiderWheelStream149MinusV15.phase0": [
+      2.41,
+      2202560
+    ],
+    "WiderWheelStream149MinusV15.phase1": [
+      2.611,
+      2219352
+    ],
+    "WiderWheelStream149MinusV15.phase10": [
+      3.816,
+      2214512
+    ],
+    "WiderWheelStream149MinusV15.phase11": [
+      3.816,
+      2214512
+    ],
+    "WiderWheelStream149MinusV15.phase2": [
+      2.611,
+      2219352
+    ],
+    "WiderWheelStream149MinusV15.phase3": [
+      2.812,
+      2219924
+    ],
+    "WiderWheelStream149MinusV15.phase4": [
+      3.013,
+      2219360
+    ],
+    "WiderWheelStream149MinusV15.phase5": [
+      3.013,
+      2219360
+    ],
+    "WiderWheelStream149MinusV15.phase6": [
+      3.214,
+      2219940
+    ],
+    "WiderWheelStream149MinusV15.phase7": [
+      3.414,
+      2219468
+    ],
+    "WiderWheelStream149MinusV15.phase8": [
+      3.615,
+      2219948
+    ],
+    "WiderWheelStream149MinusV15.phase9": [
+      3.615,
+      2219948
+    ]
+  },
+  "capKiB": 3670016,
+  "caseIndex": 29204,
+  "contiguousTotalUnchanged": 6304,
+  "deadlineSec": 75,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [
+    "WiderWheelStream149MinusV15.all47",
+    "WiderWheelStream149MinusV15.original149Minus",
+    "WiderWheelStream149MinusV15.phase0",
+    "WiderWheelStream149MinusV15.phase1",
+    "WiderWheelStream149MinusV15.phase10",
+    "WiderWheelStream149MinusV15.phase11",
+    "WiderWheelStream149MinusV15.phase2",
+    "WiderWheelStream149MinusV15.phase3",
+    "WiderWheelStream149MinusV15.phase4",
+    "WiderWheelStream149MinusV15.phase5",
+    "WiderWheelStream149MinusV15.phase6",
+    "WiderWheelStream149MinusV15.phase7",
+    "WiderWheelStream149MinusV15.phase8",
+    "WiderWheelStream149MinusV15.phase9"
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "inputAuditSHA": "bf8b9b6b3740a978e5afbda3b1999ed0f00f487a54684494cb2a7b86d2ee7edf",
+  "minAvailableKiB": 9060652,
+  "noncontiguousNewCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderWheelStream149MinusV15.all47": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderWheelStream149MinusV15.original149Minus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderWheelStream149MinusV15.phase0": [
+      "propext"
+    ],
+    "WiderWheelStream149MinusV15.phase1": [
+      "propext"
+    ],
+    "WiderWheelStream149MinusV15.phase10": [
+      "propext"
+    ],
+    "WiderWheelStream149MinusV15.phase11": [
+      "propext"
+    ],
+    "WiderWheelStream149MinusV15.phase2": [
+      "propext"
+    ],
+    "WiderWheelStream149MinusV15.phase3": [
+      "propext"
+    ],
+    "WiderWheelStream149MinusV15.phase4": [
+      "propext"
+    ],
+    "WiderWheelStream149MinusV15.phase5": [
+      "propext"
+    ],
+    "WiderWheelStream149MinusV15.phase6": [
+      "propext"
+    ],
+    "WiderWheelStream149MinusV15.phase7": [
+      "propext"
+    ],
+    "WiderWheelStream149MinusV15.phase8": [
+      "propext"
+    ],
+    "WiderWheelStream149MinusV15.phase9": [
+      "propext"
+    ]
+  },
+  "previous149PlusActualSHA": "f9eff954b525e2067724abc45e92d1baf5f9915c902d26b926a42f564a69e182",
+  "previous149PlusArtifact": [
+    "WiderWheelStream149PlusV14.olean",
+    93440,
+    "7769eccfc3bb745067c5466b1953863fcd575b5973c6a8fcebbe807522c80dd5"
+  ],
+  "priorLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "rawBytes": 977,
+  "rawSHA256": "000ddca8f43c37dd63ef792be4e1d89045db0e23a6e631d1495e31f408886002",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderWheelStream149MinusV15.olean",
+      93616,
+      "37ca734856ed25f1bb2a8b7b58537d05b7711e483b328192048c1765da369355"
+    ]
+  ],
+  "scope": "Exact original r149 minus progression, 47 slices in 12 groups; one of four, no whole row inference, whole wheel, row, stock, or count.",
+  "source": [
+    "WiderWheelStream149MinusV15.lean",
+    4476,
+    "c0e12a0966305a6a210b973f9fd0e405f3aca75c19629fc7da4519b9a2b2582c"
+  ],
+  "startAvailableKiB": 9344860,
+  "stream149MinusReplaySHA": "7c817b97487dfdcecbd9e41b82a70d7ea5e6ca89738f38a30058eeae7a9b0a05",
+  "strictTrustedOneProgressionOnly": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "verifiedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "verifiedGenericActualSHA": "041113794da31cd8d10f157247749bebc8e44382e2d6f37b090370860bf64e64",
+  "verifiedGenericArtifact": [
+    "WiderModularStripGenericV4.olean",
+    290744,
+    "f069972f51a96b3291d975fbda0f040e83ec1b653a715159fe83be4ebfee01a7"
+  ],
+  "verifiedV10OldGateActualSHA": "d78cb80aec299a53dd25100caf782e7118b84318a1a7733894e73d3d3f926137",
+  "verifiedV10OldGateArtifact": [
+    "WiderOldSmallGate29204V10.olean",
+    22632,
+    "b6563876a2beb38571d7a305c9d83cd28ce8f92003d175e61a24e91a9d12e44e"
+  ],
+  "verifiedV11WheelBridgeActualSHA": "af0f9f00dc9d9bb3114d952dfe1d2e23db678fc387637639f85a4b62a2eb4800",
+  "verifiedV11WheelBridgeArtifact": [
+    "WiderWheelSlices29204V11.olean",
+    119864,
+    "13c8789bc3cc0ae0ae44bd4d357f61da7dc56425da54c92f3bdf6efd9ba74837"
+  ],
+  "verifiedV13EligibleActualSHA": "97a1e8689bec669d5292e75a4059f74906c52c4d38cdee44f37794f48fa9af96",
+  "verifiedV13EligibleArtifact": [
+    "WiderWheelEligible29204V13.olean",
+    199648,
+    "89f71d632108313c15360d50360c506a8b4e3be6345977cd276e8b4a2ccc81d2"
+  ],
+  "verifiedV7DataActualSHA": "25bc511865c10a51f86a7f5ebee34f05f3af656c41801d726cddab0a4fcebec0",
+  "verifiedV7DataArtifact": [
+    "WiderModularData29204V7.olean",
+    221296,
+    "5bc5a4561453c6dc94821e6b5b044a527ef066f66899d73805547aab03a62fcf"
+  ],
+  "verifiedV9PrimeActualSHA": "daffc139c2237a9263b8ec92f1a94be77c19a85710d0dfabebdd0c814f32f924",
+  "verifiedV9PrimeArtifact": [
+    "WiderHardPrime29204V9.olean",
+    129256,
+    "c32f10dc3ca83c13463efdf09fb1ef68411626445bb63e1021e254e9fd437a82"
+  ],
+  "wheelNumericReplaySHA": "28d410740ab9f18eecdf2444553ad6058d6fb29d62670c898ecf9f76f518aa98"
+}
