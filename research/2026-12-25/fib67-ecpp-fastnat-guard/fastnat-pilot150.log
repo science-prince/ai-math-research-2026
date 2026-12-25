@@ -1,0 +1,8 @@
+'_private.FibECPP.FastNatPilot150.0.Fib67Check.rawMul_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FibECPP.FastNatPilot150.0.Fib67Check.rawPass_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FibECPP.FastNatPilot150.0.Fib67Check.cast_rawMul' depends on axioms: [propext, Quot.sound]
+'_private.FibECPP.FastNatPilot150.0.Fib67Check.rawNPass_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FibECPP.FastNatPilot150.0.Fib67Check.pilot_raw' depends on axioms: [propext, Quot.sound]
+'_private.FibECPP.FastNatPilot150.0.Fib67Check.pilot_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
