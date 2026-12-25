@@ -1,0 +1,19 @@
+{
+  "axiomCount": 121,
+  "elapsedSec": 29.582,
+  "exit": 0,
+  "guard": null,
+  "logBytes": 9935,
+  "logSHA256": "d9802b02e1b20c2a29d6c49b5980af8da8341d1363435f0fb172d36e90a341a7",
+  "minAvailableKiB": 6451364,
+  "preflight": {
+    "bytes": 148244,
+    "fixture": "h2-generic-wheeled-dyadic-v31.draft.lean",
+    "sha256": "58ce744edc8a280d9531cb86e7acab0ad9ee4e0e3f0606831cc577c399762b86",
+    "startAvailableKiB": 7100220
+  },
+  "rssPeakKiB": 3258008,
+  "scope": "generic wheeled rank-dyadic Euler bound and true n4531 W30, not full H2",
+  "source": "58ce744edc8a280d9531cb86e7acab0ad9ee4e0e3f0606831cc577c399762b86",
+  "strict": true
+}
