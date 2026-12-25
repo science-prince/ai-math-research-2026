@@ -1,0 +1,127 @@
+{
+  "addedH2Cases": 0,
+  "allAdmissibleTerms": 20982,
+  "allBlocks": 380,
+  "case": 29204,
+  "cutoff": 1793133,
+  "independentReplaySHA": "28d410740ab9f18eecdf2444553ad6058d6fb29d62670c898ecf9f76f518aa98",
+  "intervalOrder": [
+    {
+      "actualSHA": "84e394cb9d66bd0bc9dca364a138578d61fa20f18eccd29d99071b87de87de5d",
+      "artifact": [
+        "WiderWheelStream49PlusV16.olean",
+        147920,
+        "cacfc1e8d6e486aeb9a255434c9e5bd27bc56041969e4e3d050e43abd8732f87"
+      ],
+      "audits": 37,
+      "bounds": [
+        49,
+        98,
+        1,
+        11,
+        18298,
+        15,
+        143,
+        8185,
+        1358
+      ],
+      "rawSHA": "930f8e85fe83527bf1581e6361fec1048a8593a20971d8da72d71c85c829b980",
+      "source": [
+        "WiderWheelStream49PlusV16.lean",
+        10248,
+        "b937a86d58db1502118700f127180826069c58d1a3e749eea99c5f8954cf2518"
+      ]
+    },
+    {
+      "actualSHA": "2284e17d43726e7ed15ca603651c72ec104234ec590f7a1206206c0c5f6e6990",
+      "artifact": [
+        "WiderWheelStream49MinusV17.olean",
+        152952,
+        "39b6e4e26e4b370f016a9843aa57edde3e1bead82db75eb3ca11b0ed14d917c7"
+      ],
+      "audits": 38,
+      "bounds": [
+        49,
+        98,
+        97,
+        10,
+        18297,
+        15,
+        143,
+        8184,
+        1373
+      ],
+      "rawSHA": "e6c471e212a862858f7e329cb9be8860629fe443fa01dc64f8e9709f21608e8d",
+      "source": [
+        "WiderWheelStream49MinusV17.lean",
+        10667,
+        "cb22c70cef03dd040b5353257319ce21ae0e86b539148d73d6be1fd30ccf8f2b"
+      ]
+    },
+    {
+      "actualSHA": "f9eff954b525e2067724abc45e92d1baf5f9915c902d26b926a42f564a69e182",
+      "artifact": [
+        "WiderWheelStream149PlusV14.olean",
+        93440,
+        "7769eccfc3bb745067c5466b1953863fcd575b5973c6a8fcebbe807522c80dd5"
+      ],
+      "audits": 14,
+      "bounds": [
+        149,
+        298,
+        1,
+        4,
+        6018,
+        13,
+        47,
+        2307,
+        1187
+      ],
+      "rawSHA": "ddeffb1079fc57263df8e701203fa1bad276fb925116ce2fda65d5dd1d90b5c9",
+      "source": [
+        "WiderWheelStream149PlusV14.lean",
+        4448,
+        "767d80f531dcb75e437d83dbe5f02e0c29a75633bb27c2b329010cb1781d1b70"
+      ]
+    },
+    {
+      "actualSHA": "4d13e3a974afbbbe5ffc7deae0d270bc30c0e943f38bb437bc1c40ee1e17b687",
+      "artifact": [
+        "WiderWheelStream149MinusV15.olean",
+        93616,
+        "37ca734856ed25f1bb2a8b7b58537d05b7711e483b328192048c1765da369355"
+      ],
+      "audits": 14,
+      "bounds": [
+        149,
+        298,
+        297,
+        3,
+        6017,
+        13,
+        47,
+        2306,
+        1180
+      ],
+      "rawSHA": "000ddca8f43c37dd63ef792be4e1d89045db0e23a6e631d1495e31f408886002",
+      "source": [
+        "WiderWheelStream149MinusV15.lean",
+        4476,
+        "c0e12a0966305a6a210b973f9fd0e405f3aca75c19629fc7da4519b9a2b2582c"
+      ]
+    }
+  ],
+  "rangeColumnNames": [
+    "rank",
+    "step",
+    "anchor",
+    "firstIndex",
+    "exclusiveLastIndex",
+    "unusedOriginalTreeHeight",
+    "width128SliceCount",
+    "wheelAdmissibleTerms",
+    "maxModulusBits"
+  ],
+  "scope": "Four complete verified individual original progression predicates; no full wheel or full comparison yet.",
+  "width128CanonicalSliceDigest": "f86388c54e153c1cd0911e6f82652c20c7df6b2cc4b7cc9d25be74787e1d1d49"
+}
