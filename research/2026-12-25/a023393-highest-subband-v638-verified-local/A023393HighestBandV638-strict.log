@@ -1,0 +1,10 @@
+'_private.A023393HighestBandV638.0.A023393CompleteHighestSlice.physical_highest_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A023393HighestBandV638.0.OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.A023393HighestBandV638.0.A023393V559IndependentTypeAudit.identical_to_v559' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A023393HighestBandV638.0.A023393V559IndependentTypeAudit.independently_typed_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
