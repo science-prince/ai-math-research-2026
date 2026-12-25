@@ -1,0 +1,11 @@
+Both independent root Lean 4.33.1 checks exit 0; trust=0, warnings-as-errors. V139 source SHA256 0b11a8d3798825c4e8732097bec99bf286befa02a5c6d906c9cd4f0908fc1b8f; V141 3fb1a93ae7c3ca89167f12a59be3873d9a63e8524b967f76cf7ae7c2a07bd172. Proves separate log-radius concavity and generic corner minimization; integer min-plus two-state DP soundness separate. Joint physical-cycle transport and m7 global proof are not yet Lean-certified.
+'A023393ClippedCorner.g_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ClippedCorner.clip_g_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ClippedCorner.concave_arccos01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ClippedCorner.angular_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ClippedCorner.angular_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ClippedCorner.angular_log_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ClippedCorner.lower_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393BinaryCycle.step_le' depends on axioms: [propext]
+'A023393BinaryCycle.pathDP_le' depends on axioms: [propext]
+'A023393BinaryCycle.cycleDP_le' depends on axioms: [propext]
