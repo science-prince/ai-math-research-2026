@@ -1,0 +1,331 @@
+{
+  "version": "V656",
+  "sourceSHA256": "9c6e3fe8003c3744a002b136958de3b92943230b6e247a8e6ee4d3f74fe4601d",
+  "actualExit": 0,
+  "preflightKiB": 6627452,
+  "limits": {
+    "oneCpu": true,
+    "nice19": true,
+    "outerWallSeconds": 4.8,
+    "cpuSeconds": 4,
+    "virtualMemoryMiB": 100
+  },
+  "internalSeconds": 0.059154,
+  "distinctAngleEndpoints": 73,
+  "minimumCycleMarginTicks": 201,
+  "counts": [
+    {
+      "band": 0,
+      "boxes": 6,
+      "cycleClosed": 128,
+      "radiallyClosed": 36,
+      "survivors": 52
+    },
+    {
+      "band": 1,
+      "boxes": 6,
+      "cycleClosed": 138,
+      "radiallyClosed": 36,
+      "survivors": 42
+    }
+  ],
+  "boxes": [
+    {
+      "band": 0,
+      "lo": [
+        1000,
+        1414,
+        2193,
+        2635,
+        2828,
+        3113,
+        3740
+      ],
+      "hi": [
+        1200,
+        1550,
+        3034,
+        3107,
+        3195,
+        3195,
+        3785
+      ],
+      "closed": 36,
+      "survivors": 0,
+      "radial": [
+        0,
+        1,
+        "-21/496"
+      ]
+    },
+    {
+      "band": 0,
+      "lo": [
+        1000,
+        1550,
+        2193,
+        2635,
+        2828,
+        3113,
+        3740
+      ],
+      "hi": [
+        1200,
+        1700,
+        3034,
+        3107,
+        3195,
+        3195,
+        3785
+      ],
+      "closed": 22,
+      "survivors": 14,
+      "radial": null
+    },
+    {
+      "band": 0,
+      "lo": [
+        1000,
+        1700,
+        2193,
+        2635,
+        2828,
+        3113,
+        3740
+      ],
+      "hi": [
+        1200,
+        1850,
+        3034,
+        3107,
+        3195,
+        3195,
+        3785
+      ],
+      "closed": 32,
+      "survivors": 4,
+      "radial": null
+    },
+    {
+      "band": 0,
+      "lo": [
+        1200,
+        1414,
+        2193,
+        2635,
+        2828,
+        3113,
+        3740
+      ],
+      "hi": [
+        1420,
+        1550,
+        3034,
+        3107,
+        3195,
+        3195,
+        3785
+      ],
+      "closed": 16,
+      "survivors": 20,
+      "radial": null
+    },
+    {
+      "band": 0,
+      "lo": [
+        1200,
+        1550,
+        2193,
+        2635,
+        2828,
+        3113,
+        3740
+      ],
+      "hi": [
+        1420,
+        1700,
+        3034,
+        3107,
+        3195,
+        3195,
+        3785
+      ],
+      "closed": 22,
+      "survivors": 14,
+      "radial": null
+    },
+    {
+      "band": 0,
+      "lo": [
+        1200,
+        1700,
+        2193,
+        2635,
+        2828,
+        3113,
+        3740
+      ],
+      "hi": [
+        1420,
+        1850,
+        3034,
+        3107,
+        3195,
+        3195,
+        3785
+      ],
+      "closed": 36,
+      "survivors": 0,
+      "radial": null
+    },
+    {
+      "band": 1,
+      "lo": [
+        1000,
+        1414,
+        2193,
+        2635,
+        2828,
+        3113,
+        3785
+      ],
+      "hi": [
+        1200,
+        1550,
+        3031,
+        3090,
+        3183,
+        3183,
+        3793
+      ],
+      "closed": 36,
+      "survivors": 0,
+      "radial": [
+        0,
+        1,
+        "-21/496"
+      ]
+    },
+    {
+      "band": 1,
+      "lo": [
+        1000,
+        1550,
+        2193,
+        2635,
+        2828,
+        3113,
+        3785
+      ],
+      "hi": [
+        1200,
+        1700,
+        3031,
+        3090,
+        3183,
+        3183,
+        3793
+      ],
+      "closed": 22,
+      "survivors": 14,
+      "radial": null
+    },
+    {
+      "band": 1,
+      "lo": [
+        1000,
+        1700,
+        2193,
+        2635,
+        2828,
+        3113,
+        3785
+      ],
+      "hi": [
+        1200,
+        1850,
+        3031,
+        3090,
+        3183,
+        3183,
+        3793
+      ],
+      "closed": 32,
+      "survivors": 4,
+      "radial": null
+    },
+    {
+      "band": 1,
+      "lo": [
+        1200,
+        1414,
+        2193,
+        2635,
+        2828,
+        3113,
+        3785
+      ],
+      "hi": [
+        1420,
+        1550,
+        3031,
+        3090,
+        3183,
+        3183,
+        3793
+      ],
+      "closed": 22,
+      "survivors": 14,
+      "radial": null
+    },
+    {
+      "band": 1,
+      "lo": [
+        1200,
+        1550,
+        2193,
+        2635,
+        2828,
+        3113,
+        3785
+      ],
+      "hi": [
+        1420,
+        1700,
+        3031,
+        3090,
+        3183,
+        3183,
+        3793
+      ],
+      "closed": 26,
+      "survivors": 10,
+      "radial": null
+    },
+    {
+      "band": 1,
+      "lo": [
+        1200,
+        1700,
+        2193,
+        2635,
+        2828,
+        3113,
+        3785
+      ],
+      "hi": [
+        1420,
+        1850,
+        3031,
+        3090,
+        3183,
+        3183,
+        3793
+      ],
+      "closed": 36,
+      "survivors": 0,
+      "radial": null
+    }
+  ],
+  "scope": "Exact necessary signed graph only: 338 exclusions and 94 unresolved layout cases across 12 boxes. No full lower band proof, Lean, or official claim."
+}
