@@ -1,0 +1,11 @@
+{
+  "exit": 0,
+  "sourceSha256": "8743567bfbe8d307d1131d74cf1d212a0f378eca5c04d9d1fa79843f5df59a36",
+  "observedOuterWall": 0.194582251,
+  "wallCapSeconds": 5,
+  "nice": 19,
+  "cpuSecondsCap": 5,
+  "virtualKiBCap": 122880,
+  "requiredAvailableKiB": 2621440,
+  "actualStdout": "MemAvailableKiB=9465796\nCPU=0\n{\"atlasSource\": \"exact full V638\", \"counts\": {\"completeMiddleConditionalAtlas\": false, \"originalRootModes\": 16, \"remainingBranchModes\": 14, \"remainingLeaves\": 5, \"remainingOriginalRootModes\": 4}, \"elapsedSeconds\": 0.184738, \"pendingDistinctModes\": [[0, 14, 0], [0, 14, 4], [0, 17, 0], [0, 17, 4]], \"scope\": \"Exact replay of V669 selected split tree, positive flat/weighted witness terms and pending cover only; no new search or Lean.\", \"statistics\": {\"cycleWitnesses\": 91, \"edgeChecks\": 525, \"minimumMargin\": 577, \"minimumNormalizedWeightedTicks\": \"991\", \"orderedDomains\": 0, \"pairedRecipeModes\": 4, \"processed\": 60, \"radialDomains\": 0, \"recipeModes\": 16, \"splits\": 28, \"vertexEdges\": 17408, \"vertexRecipeAudits\": 2560}}\n"
+}
