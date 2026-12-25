@@ -1,0 +1,16 @@
+{
+  "preflight": {
+    "chunk_id": "cc5e7e",
+    "wall_time_seconds": 1.001079042,
+    "session_id": 45548,
+    "original_token_count": 26,
+    "output": "SOURCE 8006 7aa23ce00adef0ca662ab60526183119df91915614d2879947771aeb58f14972\nMEM_AVAILABLE_KIB 7113800\n"
+  },
+  "actual": {
+    "chunk_id": "4b1af2",
+    "wall_time_seconds": 0.000034131,
+    "exit_code": 0,
+    "original_token_count": 346,
+    "output": "'A023393RecordedDonorScores.exact_scores' depends on axioms: [propext, Quot.sound]\n'A023393V333ConcreteWeights.certified_angles' does not depend on any axioms\n'A023393V333ConcreteWeights.scores_0' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_4' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_8' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_12' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_16' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_20' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_24' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_28' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_32' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_36' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_40' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_44' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_48' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_52' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_56' depends on axioms: [propext]\n'A023393V333ConcreteWeights.scores_60' depends on axioms: [propext]\n'A023393V333ConcreteWeights.complete_codes' depends on axioms: [propext]\nGUARD peak_kib=794456 wall_seconds=3.1670 stop=none lean_exit=0\n"
+  }
+}
