@@ -1,0 +1,7 @@
+# Exact H2 n8245–8756: second exported composable Lean proof window
+
+The exact n=8245…8756 interval passed local Lean 4.33.1 `--trust=0 --threads=1` EXIT0 in 58.776 seconds, peak process-tree RSS 3,608,580 KiB, minimum available memory 4,915,188 KiB. No warning, error or resource guard. `WiderH2Segment8245.covered` proves `(Nat.fib n).totient ≠ (Nat.fib (n+1)).totient` throughout the interval and depends only on `propext`, `Classical.choice` and `Quot.sound`. The known common development core and the previously exported segment both passed exact hash checks before execution. This source imports the former only and has a distinct namespace; the latter is pinned for lineage, not imported as proof of new cases.
+
+Source is 14,348 bytes SHA `61ba403b74ff2aa09173528ebbcb0bd8127f99b84a39c6d2b703eb736c464a65`. The resulting unique local `.olean` is 741,784 bytes SHA `1256353956587b6fdce126c44db382b4f38e42fa48657a4c58866545dfe0ee68`; we do not publish the opaque binary in this evidence bundle. A separate input checker independently decoded all 512 route bytes and replayed five exact marker comparisons at n=8329,8407,8465,8743,8749. Actual strict theorem verification, not that arithmetic check alone, warrants the new case count.
+
+The adjacent H2 local ledger now covers 4,256 of 27,004 cases, n=4501…8756. This is the second export under the reusable common core, and the composition pilot of the two recent modules is source-only until separately verified. This is not a full H2 proof, official stock verdict, official PR or original-problem completion.
