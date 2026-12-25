@@ -1,0 +1,11 @@
+{
+  "exit": 0,
+  "sourceSha256": "7b012f317b1170731f497623385762f536ac75a12afc6b62a5de5b0fbb495426",
+  "observedOuterWall": 0.232023276,
+  "wallCapSeconds": 5,
+  "nice": 19,
+  "cpuSecondsCap": 5,
+  "virtualKiBCap": 122880,
+  "requiredAvailableKiB": 2621440,
+  "actualStdout": "MemAvailableKiB=9392556\nCPU=0\n{\"atlasSource\": \"exact full V638\", \"counts\": {\"completeMiddleConditionalAtlas\": false, \"originalRootModes\": 4, \"remainingBranchModes\": 50, \"remainingLeaves\": 20, \"remainingOriginalRootModes\": 4}, \"elapsedSeconds\": 0.218063, \"pendingDistinctModes\": [[0, 14, 0], [0, 14, 4], [0, 17, 0], [0, 17, 4]], \"scope\": \"Exact replay of V671 selected kink-aware split tree, positive flat/weighted witness terms and pending cover only; no new search or Lean.\", \"statistics\": {\"cycleWitnesses\": 89, \"edgeChecks\": 585, \"minimumMargin\": 117, \"minimumNormalizedWeightedTicks\": \"57\", \"orderedDomains\": 0, \"pairedRecipeModes\": 3, \"processed\": 96, \"radialDomains\": 0, \"recipeModes\": 16, \"splits\": 55, \"thresholdSplits\": 8, \"vertexEdges\": 16256, \"vertexRecipeAudits\": 2432}}\n"
+}
