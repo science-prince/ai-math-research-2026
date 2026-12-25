@@ -1,0 +1,36 @@
+WiderH2MemoKnownNewV3.lean:25:2: error: unsolved goals
+case neg
+e : E
+h : checksLiteral e = true
+h0 : ¬e.code < 2
+hv : e.divisors = ranks (WiderFrontBaseline.smallRow e.n (forward e.code)).lower smooth1001
+⊢ (wheelOf ((e.code - 2) / 32) != 0 &&
+      WiderH2OrdinaryMemoV3.dyadic e.n ((e.code - 2) % 2 == 0) (wheelOf ((e.code - 2) / 32)) ((e.code - 2) % 32 / 2 + 1)
+        e.divisors) =
+    (wheelOf ((e.code - 2) / 32) != 0 &&
+      WiderWheeledComparison.cheap e.n ((e.code - 2) % 2 == 0) (wheelOf ((e.code - 2) / 32))
+        ((e.code - 2) % 32 / 2 + 1))
+WiderH2MemoKnownNewV3.lean:27:52: warning: This simp argument is unused:
+  WiderH2OrdinaryMemoV3.dyadic_eq _ _ _ _ _ hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cheaper, WiderH2Route.check, if_neg h0, forward]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'WiderH2MemoKnownNewV3.cheaper_eq' depends on axioms: [propext, sorryAx, Quot.sound]
+'WiderH2MemoKnownNewV3.input0' depends on axioms: [propext, Quot.sound]
+'WiderH2MemoKnownNewV3.fast0' depends on axioms: [propext]
+'WiderH2MemoKnownNewV3.input1' depends on axioms: [propext, Quot.sound]
+'WiderH2MemoKnownNewV3.fast1' depends on axioms: [propext]
+'WiderH2MemoKnownNewV3.input2' depends on axioms: [propext, Quot.sound]
+'WiderH2MemoKnownNewV3.fast2' depends on axioms: [propext]
+'WiderH2MemoKnownNewV3.input3' depends on axioms: [propext, Quot.sound]
+'WiderH2MemoKnownNewV3.fast3' depends on axioms: [propext]
+'WiderH2MemoKnownNewV3.input4' depends on axioms: [propext, Quot.sound]
+'WiderH2MemoKnownNewV3.fast4' depends on axioms: [propext]
+'WiderH2MemoKnownNewV3.input5' depends on axioms: [propext, Quot.sound]
+'WiderH2MemoKnownNewV3.fast5' depends on axioms: [propext]
+'WiderH2MemoKnownNewV3.input6' depends on axioms: [propext, Quot.sound]
+'WiderH2MemoKnownNewV3.fast6' depends on axioms: [propext]
+'WiderH2MemoKnownNewV3.input7' depends on axioms: [propext, Quot.sound]
+'WiderH2MemoKnownNewV3.fast7' depends on axioms: [propext]

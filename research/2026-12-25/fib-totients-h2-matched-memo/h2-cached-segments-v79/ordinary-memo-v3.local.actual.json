@@ -1,0 +1,137 @@
+{
+  "actualElapsedSec": 6.675,
+  "actualPeakRSSKiB": 2201724,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderH2OrdinaryMemoV3.basic4501": [
+      6.431,
+      0
+    ],
+    "WiderH2OrdinaryMemoV3.basic_eq": [
+      6.431,
+      0
+    ],
+    "WiderH2OrdinaryMemoV3.cachedBound_eq": [
+      6.431,
+      0
+    ],
+    "WiderH2OrdinaryMemoV3.cachedBudget_eq": [
+      6.431,
+      0
+    ],
+    "WiderH2OrdinaryMemoV3.dyadic_eq": [
+      6.431,
+      0
+    ],
+    "WiderH2OrdinaryMemoV3.dyadic_sound": [
+      6.431,
+      0
+    ],
+    "WiderH2OrdinaryMemoV3.frontPair_eq": [
+      6.431,
+      0
+    ],
+    "WiderH2OrdinaryMemoV3.known4531": [
+      6.431,
+      0
+    ],
+    "WiderH2OrdinaryMemoV3.products_spec": [
+      6.431,
+      0
+    ],
+    "WiderH2OrdinaryMemoV3.sumPair_spec": [
+      6.431,
+      0
+    ]
+  },
+  "capKiB": 3145728,
+  "deadlineSec": 60,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [
+    "WiderH2OrdinaryMemoV3.basic4501",
+    "WiderH2OrdinaryMemoV3.basic_eq",
+    "WiderH2OrdinaryMemoV3.cachedBound_eq",
+    "WiderH2OrdinaryMemoV3.cachedBudget_eq",
+    "WiderH2OrdinaryMemoV3.dyadic_eq",
+    "WiderH2OrdinaryMemoV3.dyadic_sound",
+    "WiderH2OrdinaryMemoV3.frontPair_eq",
+    "WiderH2OrdinaryMemoV3.known4531",
+    "WiderH2OrdinaryMemoV3.products_spec",
+    "WiderH2OrdinaryMemoV3.sumPair_spec"
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "minAvailableKiB": 9069608,
+  "newH2Cases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderH2OrdinaryMemoV3.basic4501": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderH2OrdinaryMemoV3.basic_eq": [
+      "propext"
+    ],
+    "WiderH2OrdinaryMemoV3.cachedBound_eq": [
+      "propext"
+    ],
+    "WiderH2OrdinaryMemoV3.cachedBudget_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2OrdinaryMemoV3.dyadic_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2OrdinaryMemoV3.dyadic_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderH2OrdinaryMemoV3.frontPair_eq": [
+      "propext"
+    ],
+    "WiderH2OrdinaryMemoV3.known4531": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderH2OrdinaryMemoV3.products_spec": [
+      "propext"
+    ],
+    "WiderH2OrdinaryMemoV3.sumPair_spec": [
+      "propext"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "previouslyVerifiedSampleIndices": [
+    4501,
+    4531
+  ],
+  "rawBytes": 767,
+  "rawSHA256": "18a8b7027f9e89ac8b1026c1d1ca206fc91f8278f11eea8749f9914cdfd2ec9a",
+  "referencePrefixLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderH2OrdinaryMemoV3.olean",
+      301480,
+      "38345e88a4d5f345a499c0b8de6bb46241dc5ddb75633aca82c63204f2523101"
+    ]
+  ],
+  "scope": "Generic equivalent ordinary route adapter with two previously known comparison fixtures, no new H2 case.",
+  "source": [
+    "WiderH2OrdinaryMemoV3.lean",
+    5225,
+    "fed305ab7495410d6959e769203b110973363f7e3ffa527edb429aca35d7647e"
+  ],
+  "startAvailableKiB": 9362200,
+  "strictTrustedGenericAdapterOnly": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}

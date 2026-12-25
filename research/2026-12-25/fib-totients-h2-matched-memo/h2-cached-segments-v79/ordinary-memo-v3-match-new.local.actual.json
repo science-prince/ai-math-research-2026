@@ -1,0 +1,205 @@
+{
+  "actualElapsedSec": 10.853,
+  "actualPeakRSSKiB": 2333656,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderH2MemoKnownNewV3.cheaper_eq": [
+      1.818,
+      2187572
+    ],
+    "WiderH2MemoKnownNewV3.fast0": [
+      3.022,
+      2269828
+    ],
+    "WiderH2MemoKnownNewV3.fast1": [
+      4.427,
+      2261136
+    ],
+    "WiderH2MemoKnownNewV3.fast2": [
+      5.432,
+      2295280
+    ],
+    "WiderH2MemoKnownNewV3.fast3": [
+      6.436,
+      2289264
+    ],
+    "WiderH2MemoKnownNewV3.fast4": [
+      7.841,
+      2283056
+    ],
+    "WiderH2MemoKnownNewV3.fast5": [
+      9.046,
+      2317796
+    ],
+    "WiderH2MemoKnownNewV3.fast6": [
+      10.049,
+      2316088
+    ],
+    "WiderH2MemoKnownNewV3.fast7": [
+      10.852,
+      null
+    ],
+    "WiderH2MemoKnownNewV3.input0": [
+      2.621,
+      2272012
+    ],
+    "WiderH2MemoKnownNewV3.input1": [
+      4.026,
+      2287300
+    ],
+    "WiderH2MemoKnownNewV3.input2": [
+      5.432,
+      2295280
+    ],
+    "WiderH2MemoKnownNewV3.input3": [
+      6.235,
+      2272568
+    ],
+    "WiderH2MemoKnownNewV3.input4": [
+      7.44,
+      2311304
+    ],
+    "WiderH2MemoKnownNewV3.input5": [
+      8.644,
+      2317784
+    ],
+    "WiderH2MemoKnownNewV3.input6": [
+      9.849,
+      2315656
+    ],
+    "WiderH2MemoKnownNewV3.input7": [
+      10.852,
+      null
+    ]
+  },
+  "capKiB": 3407872,
+  "deadlineSec": 75,
+  "diagnostics": [
+    "WiderH2MemoKnownNewV3.lean:25:2: error: unsolved goals",
+    "WiderH2MemoKnownNewV3.lean:27:52: warning: This simp argument is unused:"
+  ],
+  "exit": 1,
+  "expectedAudits": [
+    "WiderH2MemoKnownNewV3.cheaper_eq",
+    "WiderH2MemoKnownNewV3.fast0",
+    "WiderH2MemoKnownNewV3.fast1",
+    "WiderH2MemoKnownNewV3.fast2",
+    "WiderH2MemoKnownNewV3.fast3",
+    "WiderH2MemoKnownNewV3.fast4",
+    "WiderH2MemoKnownNewV3.fast5",
+    "WiderH2MemoKnownNewV3.fast6",
+    "WiderH2MemoKnownNewV3.fast7",
+    "WiderH2MemoKnownNewV3.input0",
+    "WiderH2MemoKnownNewV3.input1",
+    "WiderH2MemoKnownNewV3.input2",
+    "WiderH2MemoKnownNewV3.input3",
+    "WiderH2MemoKnownNewV3.input4",
+    "WiderH2MemoKnownNewV3.input5",
+    "WiderH2MemoKnownNewV3.input6",
+    "WiderH2MemoKnownNewV3.input7"
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "job": "new",
+  "matchedBasicRows": 88,
+  "matchedDyadicRows": 38,
+  "matchedOrdinaryRows": 126,
+  "matchedScopeSHA": "63aeb6358ee85ebe8fd07af56456941f9b5bb36ccbcc45810017ffe9e0c6f3ec",
+  "minAvailableKiB": 8939124,
+  "newH2Cases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderH2MemoKnownNewV3.cheaper_eq": [
+      "propext",
+      "sorryAx",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownNewV3.fast0": [
+      "propext"
+    ],
+    "WiderH2MemoKnownNewV3.fast1": [
+      "propext"
+    ],
+    "WiderH2MemoKnownNewV3.fast2": [
+      "propext"
+    ],
+    "WiderH2MemoKnownNewV3.fast3": [
+      "propext"
+    ],
+    "WiderH2MemoKnownNewV3.fast4": [
+      "propext"
+    ],
+    "WiderH2MemoKnownNewV3.fast5": [
+      "propext"
+    ],
+    "WiderH2MemoKnownNewV3.fast6": [
+      "propext"
+    ],
+    "WiderH2MemoKnownNewV3.fast7": [
+      "propext"
+    ],
+    "WiderH2MemoKnownNewV3.input0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownNewV3.input1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownNewV3.input2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownNewV3.input3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownNewV3.input4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownNewV3.input5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownNewV3.input6": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownNewV3.input7": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "pinnedDataActualSHA": "dc338bbe6f59da546d17d75b4fd89934214eeb692818816d8c3a9e1378be973b",
+  "pinnedMemoActualSHA": "29291c42ece38e332cdbb0a6e6dbc1e797c76d79d6319d31f289f5fb5a2e0c8c",
+  "pinnedMemoArtifact": [
+    "WiderH2OrdinaryMemoV3.olean",
+    301480,
+    "38345e88a4d5f345a499c0b8de6bb46241dc5ddb75633aca82c63204f2523101"
+  ],
+  "pinnedSharedDataArtifact": [
+    "WiderH2MemoKnownDataV1.olean",
+    623360,
+    "f06e8fcd2d931fd7efa921f5a7219c93c1e111d4ee2970c9d877b77f922ba273"
+  ],
+  "rawBytes": 2010,
+  "rawSHA256": "205b18d7a669d56476e18831b28c40373e2878dbea64fe8ace4b212c38e116d3",
+  "refsIncludingKnownRows": "4bfa9c205ea92b1cd57a1d845c22e90f5ac7b2628b4c179957345e10aa9f1a2e",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [],
+  "scope": "One matched bench phase for already proved ordinary cases; no H2 increment. Matched proof timings include actual rank checks, same dataset and imports.",
+  "source": [
+    "WiderH2MemoKnownNewV3.lean",
+    3709,
+    "3933f4c5ebb5719faff456fedd4aac6402756ca1615d48130ecddbdef4198d40"
+  ],
+  "startAvailableKiB": 9335396,
+  "strictTrustedMatchedKnownStage": false,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}

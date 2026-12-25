@@ -1,0 +1,42 @@
+--- WiderH2OrdinaryMemoV2.lean (original namespace)
++++ V3 with V2 namespace for diff only
+@@ -44,7 +44,8 @@
+     unfold Row.cap
+     change 100*(7*(WiderFrontBaseline.smallRow n forward).lower/10)/((1002:Nat)^100).log2 = _
+     rw [exactLog1002]
+-  simp only [basic,frontPair_eq,WiderFrontBaseline.cheap,Row.cheapGap,e] <;> rfl
++  simp only [basic,frontPair_eq,WiderFrontBaseline.cheap,Row.cheapGap,e]
++  rfl
+ 
+ def keep (ds : List Nat) (r : Nat) : Bool :=
+   !ds.any (fun z => decide (z < r ∧ z ∣ r))
+@@ -69,7 +70,8 @@
+ 
+ theorem cachedBound_eq (m W B x : Nat) (rs : List Nat) :
+     cachedBound m W B x rs = bound cap1001 m W B x rs := by
+-  simp only [cachedBound,bound,sumPair_spec,Nat.zero_add,keep,WiderSmallDivisor.minimalCover]
++  simp only [cachedBound,bound,sumPair_spec,Nat.zero_add,WiderSmallDivisor.minimalCover]
++  rfl
+ 
+ def cachedBudget (m W k : Nat) (rs : List Nat) : Nat :=
+   cap1001 m + lowerBill (fun x => cachedBound m W 1001 x rs) (dyadicBins 1001 k)
+@@ -78,7 +80,8 @@
+     (hr : rs = ranks m smooth1001) :
+     cachedBudget m W k rs = totalBudget m W k := by
+   subst rs
+-  simp only [cachedBudget,totalBudget,cachedBound_eq,prefixBudget]
++  simp only [cachedBudget,totalBudget,cachedBound_eq]
++  rfl
+ 
+ def dyadic (n : Nat) (v : Bool) (W k : Nat) (rs : List Nat) : Bool :=
+   let r := WiderFrontBaseline.smallRow n v
+@@ -92,7 +95,8 @@
+ theorem dyadic_eq (n : Nat) (v : Bool) (W k : Nat) (rs : List Nat)
+     (hr : rs = ranks (WiderFrontBaseline.smallRow n v).lower smooth1001) :
+     dyadic n v W k rs = WiderWheeledComparison.cheap n v W k := by
+-  simp only [dyadic,frontPair_eq,cachedBudget_eq _ _ _ _ hr] <;> rfl
++  simp only [dyadic,frontPair_eq,cachedBudget_eq _ _ _ _ hr]
++  rfl
+ 
+ theorem dyadic_sound {n W k : Nat} {v : Bool} {rs : List Nat}
+     (hn : 4501 ≤ n ∧ n ≤ 31504) (hW : 0 < W) (hDiv : W ∣ 30030)
