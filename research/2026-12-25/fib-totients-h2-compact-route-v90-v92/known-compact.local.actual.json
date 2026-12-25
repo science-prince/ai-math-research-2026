@@ -1,0 +1,67 @@
+{
+  "actualMinAvailableKiB": 5059712,
+  "actualPeakRSSKiB": 3285432,
+  "baselinePeakRSSKiB": 3498400,
+  "baselineSeconds": 63.649,
+  "baselineSource": [
+    "WiderH2Segment7733.lean",
+    13716,
+    "71824d650c38380d2044a25e0667fbe9001d7cbf5e8f5099ccbccf48738979d6"
+  ],
+  "capKiB": 4456448,
+  "caseWindow": [
+    7733,
+    8244
+  ],
+  "deadlineSec": 180,
+  "diagnostics": [],
+  "elapsedSec": 65.992,
+  "exactBaselineActualSHA": "18f23bc029170c15d6a2607e9288fcfb614a3418cf31b74515664ba5dd987140",
+  "exactSameLiteralPayloadSHA": "09d86daaf6cfd308ecf8aa852fb370378d9a7972201e314f3302c979f53afcb6",
+  "exit": 0,
+  "expectedAudits": [
+    "WiderCompactRouteV89.covered"
+  ],
+  "fullRegisteredH2": false,
+  "guard": null,
+  "independentStaticAuditSHA": "e99c25e319e4462078bf1191b649298612dbe5b64833680b3e91d2decf59ed9e",
+  "manifestSHA": "76454b45f1868674f064333f912f9b47ed7cb32c04c3322cffea15cf45419cf3",
+  "newCases": 0,
+  "parsedAudits": {
+    "WiderCompactRouteV89.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "phase": "known",
+  "previousKernelLedgerSHA": "3c7fdd78149c390c426a9a0b2a54fd65519f5df49ff0ccc16de6f8ba770ff35f",
+  "previousKernelRange": [
+    4501,
+    9780
+  ],
+  "rawBytes": 90,
+  "rawSHA256": "e4a6281385c0d9365408f21f08e66289b4880efbebbcdef637859999030ca4fe",
+  "resultingArtifacts": [
+    [
+      "WiderCompactKnown7733V89.olean",
+      337800,
+      "a3108bbb525b01037b62d39d242d047f13257711f7a5f91c77e4b4fd8bf50588"
+    ]
+  ],
+  "scope": "same previously verified width-512 case window, compact proof assembly only, no official stock",
+  "source": [
+    "WiderCompactKnown7733V89.lean",
+    5398,
+    "1a6eba4726bf2b49590ea24cc25be0f543bd105cc83e065da903dd9da2bd6ee2"
+  ],
+  "startAvailableKiB": 6640240,
+  "strictCompactClean": true,
+  "trackedCoreActualSHA": "0344b61d8e1fd839e9cb45f912841cddabb1cdf78b659af99ca20ef23a33ca5d",
+  "trackedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "trustedLocalOnly": true
+}
