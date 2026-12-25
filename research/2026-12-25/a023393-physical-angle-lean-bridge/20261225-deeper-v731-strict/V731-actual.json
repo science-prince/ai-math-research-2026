@@ -1,0 +1,76 @@
+{
+  "actualStrictAccepted": true,
+  "audits": {
+    "actual_phase_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "closed_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "closed_physical_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positive_mix_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "separation_caps_cosine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "terminal_address_audit": [
+      "propext"
+    ],
+    "terminal_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "trace_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "two_directed_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "wrap_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exitCode": 0,
+  "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "guard": null,
+  "imports": {
+    "Mathlib/Algebra/Field/NegOnePow.olean": "e39b546a6e69f0c8bae808d11d4679ce7fe4921edbd5918611e30633f9fbb26a",
+    "Mathlib/Algebra/Field/Periodic.olean": "ecea6c30673a4b140fdd17724541bce250428f68710210abf4b0ac247b80309e",
+    "Mathlib/Algebra/Order/CauSeq/Completion.olean": "79988928b5ac4ce4e091e556cf84260d70774e930c4f4158c8cddf88318873f6",
+    "Mathlib/Algebra/QuadraticDiscriminant.olean": "3bd9c251d1afa9052ea1a11793e08f51e30e1fe1839a203d81418be9108f050e",
+    "Mathlib/Analysis/SpecialFunctions/Exp.olean": "1a7b6980ff4f2eb0a965af8d9ce4f257e38e7ece149ae9db21651fb01db0be67",
+    "Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean": "8c2312807e275c4e12ed04799a2a2312f6bc539005554c34f055ef927e5741d1",
+    "Mathlib/Data/Real/Basic.olean": "559efb0e853f55be8ae0de97c10d22f58e7ed4b71a5e2e4c92bdfe764636b724"
+  },
+  "inputSha256": "6c2ece8c498c06243e9c3a6739197f34015d942bad01dfe28757b0b62b56ca94",
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "observedLeanSamples": 35,
+  "peakObservedGroupKiB": 1428036,
+  "preflightKiB": 9330028,
+  "rawSha256": "249751be39e859ce424fb19d28a7be26f7f17139c7f49b5b1a33c3b5d96caeba",
+  "scope": "V731 local strict physical signed-angle bridge, assumes individual certified cosine comparison and actual phase orders. No leaf or official proof.",
+  "seconds": 4.403316,
+  "trust": 0,
+  "warningsAsError": true
+}
