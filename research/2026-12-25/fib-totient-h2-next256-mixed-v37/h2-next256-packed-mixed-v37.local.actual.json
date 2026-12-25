@@ -1,0 +1,51 @@
+{
+  "aggregateCapKiB": 4194304,
+  "cmd": [
+    "nice",
+    "-n",
+    "19",
+    "taskset",
+    "-c",
+    "0",
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "lean",
+    "--trust=0",
+    "--threads=1",
+    "h2-next256-packed-mixed-v37.draft.lean"
+  ],
+  "diagnostics": [],
+  "elapsedSec": 56.67,
+  "exit": 0,
+  "expectedAudit": 158,
+  "floorKiB": 1572864,
+  "guard": null,
+  "initialAvailableKiB": 7038996,
+  "interval": [
+    4917,
+    5172
+  ],
+  "logBytes": 12876,
+  "logSHA256": "acf4dc3a667c246b2444cc724fe7adeff47d08d716245ad0d9f641283af5dc7f",
+  "markers": [
+    4964,
+    4969,
+    5095,
+    5144
+  ],
+  "minAvailableKiB": 6153732,
+  "nonstandard": [],
+  "outerSeconds": 180,
+  "peakKiB": 2656636,
+  "reportedAudit": 158,
+  "routes": [
+    206,
+    45,
+    1,
+    4
+  ],
+  "sourceBytes": 164126,
+  "sourceSHA256": "3acb39e20505c729b5f0bbb972982dd3e9bb7bcab57d2860de6a4c485ec6bda9",
+  "strictClean": true
+}
