@@ -1,0 +1,45 @@
+{
+  "scope": "V646 exact angular and gap controls for the smaller-low residual only; not Lean or original",
+  "checks": {
+    "acuteForcesMinLow123": "2331/1000000",
+    "smallBinLowToMid": {
+      "angle": "32/125",
+      "cap": "3901597/4035285",
+      "margin": "8317359753713528/15393390655517578125"
+    },
+    "smallBinNearBSlack": "1/2000",
+    "smallBinNewRadiusFirstEndpoint": {
+      "angle": "31/40",
+      "cap": "1376749/1937180",
+      "margin": "1062704724434021/285648814080000000"
+    },
+    "smallBinNewRadiusSecondEndpoint": {
+      "angle": "31/40",
+      "cap": "59101/84940",
+      "margin": "233223825642793/12524912640000000"
+    },
+    "smallBinHighContactFirst": {
+      "angle": "133/250",
+      "cap": "559913/650065",
+      "margin": "10870129102873306003/22853847656250000000000"
+    },
+    "smallBinHighContactSecond": {
+      "angle": "133/250",
+      "cap": "2290849/2695160",
+      "margin": "139851743315859523549/11843964843750000000000"
+    },
+    "smallBinInteriorGapObstruction": "9/200",
+    "allOtherHighContactFirst": {
+      "angle": "8/25",
+      "cap": "949/1000",
+      "margin": "20690803/87890625000"
+    },
+    "allOtherHighContactSecond": {
+      "angle": "8/25",
+      "cap": "2290849/2695160",
+      "margin": "587751684209087/5921982421875000"
+    },
+    "allOtherInteriorGapObstruction": "7/1000",
+    "strongerSecondRadiusCapObstruction": "3/2000"
+  }
+}
