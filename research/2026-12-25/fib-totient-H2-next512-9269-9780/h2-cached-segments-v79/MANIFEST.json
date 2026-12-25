@@ -1,0 +1,2021 @@
+{
+  "casesPending": 23772,
+  "completeTailGlueDraft": [
+    "PreparedTail.lean",
+    3005,
+    "0b233677bc7c087ace77caee186f4d9884494cb267494b67f7dda4fffb0a0894"
+  ],
+  "coreSourceSHA256": "20485ef28cd7e32835c4b043efb72535a082e683316b0d65be181fcaecd0f544",
+  "cutoffRowTableSHA256": "e968dd4151ce69a0480a7fd4c69d2f7e5c6136473b8e3a5f957d77747f028e37",
+  "note": "Aggregate imports require separately compiled and audited matching .oleans; no prior proofs or official submission here.",
+  "originalRouteSHA256": "276313c912520957919b71ad0a046fbbce4ff41e18979c644eaaa938a99bffe4",
+  "range": [
+    7733,
+    31504
+  ],
+  "scope": "static development sources only; no case or official stock verdict",
+  "segments": [
+    {
+      "audit": "WiderH2Segment7733.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1624,
+        2172
+      ],
+      "markerGroups": [
+        [
+          7748,
+          7844,
+          7909,
+          8071
+        ],
+        [
+          8095,
+          8210,
+          8225,
+          8227
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        7733,
+        8244
+      ],
+      "routeClasses": {
+        "0": 366,
+        "1": 136,
+        "2": 2,
+        "3": 8
+      },
+      "routePayloadSHA256": "09d86daaf6cfd308ecf8aa852fb370378d9a7972201e314f3302c979f53afcb6",
+      "source": [
+        "WiderH2Segment7733.lean",
+        13716,
+        "71824d650c38380d2044a25e0667fbe9001d7cbf5e8f5099ccbccf48738979d6"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment8245.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2180,
+        1910,
+        1042
+      ],
+      "markerGroups": [
+        [
+          8329,
+          8407
+        ],
+        [
+          8465,
+          8743
+        ],
+        [
+          8749
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        8245,
+        8756
+      ],
+      "routeClasses": {
+        "0": 365,
+        "1": 138,
+        "2": 4,
+        "3": 5
+      },
+      "routePayloadSHA256": "6dad6176bb1088535a5dde0ef640e30612335a7841283960fc53c2b01b5cc1c0",
+      "source": [
+        "WiderH2Segment8245.lean",
+        14348,
+        "61ba403b74ff2aa09173528ebbcb0bd8127f99b84a39c6d2b703eb736c464a65"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment8757.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2144
+      ],
+      "markerGroups": [
+        [
+          8815,
+          8990,
+          9164,
+          9169
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        8757,
+        9268
+      ],
+      "routeClasses": {
+        "0": 367,
+        "1": 136,
+        "2": 5,
+        "3": 4
+      },
+      "routePayloadSHA256": "7d7f66146301933d88c7f82637224a79a5ad45a3ecb2f0fd51b995ee909a3298",
+      "source": [
+        "WiderH2Segment8757.lean",
+        12495,
+        "67ff00ec2e5b03bd097047298216379d8d49b3c241f14b36390625f845cceee5"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment9269.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2142,
+        1252,
+        6588
+      ],
+      "markerGroups": [
+        [
+          9284,
+          9295,
+          9470,
+          9519
+        ],
+        [
+          9545,
+          9583,
+          9589
+        ],
+        [
+          9751
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        9269,
+        9780
+      ],
+      "routeClasses": {
+        "0": 362,
+        "1": 142,
+        "3": 8
+      },
+      "routePayloadSHA256": "77cf5a31ab276d13fe5c0dca33d9bf946f76f79af136ecb62a331cb22de38ff3",
+      "source": [
+        "WiderH2Segment9269.lean",
+        14671,
+        "533cdc696038f85198e54748e82570984b4dd2cca75a6a68467be9c13564a39c"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment9781.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1920,
+        1548
+      ],
+      "markerGroups": [
+        [
+          9842,
+          9890,
+          10051
+        ],
+        [
+          10085,
+          10087,
+          10135
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        9781,
+        10292
+      ],
+      "routeClasses": {
+        "0": 361,
+        "1": 144,
+        "2": 1,
+        "3": 6
+      },
+      "routePayloadSHA256": "9cd0aaf9afa5188353c5e16a5434063849fd1742049f90584b8d5a7678b9348f",
+      "source": [
+        "WiderH2Segment9781.lean",
+        13695,
+        "d50d94a06586f84ddb877b009f344eda8d803ae332caa36905665824993800e6"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment10293.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1700,
+        1048
+      ],
+      "markerGroups": [
+        [
+          10423,
+          10429,
+          10505,
+          10610
+        ],
+        [
+          10664,
+          10724
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        10293,
+        10804
+      ],
+      "routeClasses": {
+        "0": 349,
+        "1": 155,
+        "2": 2,
+        "3": 6
+      },
+      "routePayloadSHA256": "3f5db817269ae6050e88fceeb28d690a96fc4ddfcb7282fa7b4684c1296b412e",
+      "source": [
+        "WiderH2Segment10293.lean",
+        13789,
+        "bc430fa00f14709f6793078fb2bb5c402678c253ee955d1afd77ab905f123c57"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment10805.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        912,
+        2538,
+        2512,
+        3306
+      ],
+      "markerGroups": [
+        [
+          10849
+        ],
+        [
+          11024
+        ],
+        [
+          11084,
+          11131,
+          11199
+        ],
+        [
+          11269
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        10805,
+        11316
+      ],
+      "routeClasses": {
+        "0": 354,
+        "1": 150,
+        "2": 2,
+        "3": 6
+      },
+      "routePayloadSHA256": "0de8bf6e5112b14ca6b67420907dbbd39841d15f062fc4728140d21b2d6f991d",
+      "source": [
+        "WiderH2Segment10805.lean",
+        15858,
+        "af2cea517323cdc175605dcf4ab99ed342993542932ac22c26c437064734e3a7"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment11317.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1614,
+        3752,
+        2338,
+        1804,
+        9686,
+        1864,
+        90
+      ],
+      "markerGroups": [
+        [
+          11324
+        ],
+        [
+          11345
+        ],
+        [
+          11384,
+          11431,
+          11491
+        ],
+        [
+          11525
+        ],
+        [
+          11570
+        ],
+        [
+          11689,
+          11744,
+          11765,
+          11767
+        ],
+        [
+          11815
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        11317,
+        11828
+      ],
+      "routeClasses": {
+        "0": 330,
+        "1": 169,
+        "2": 1,
+        "3": 12
+      },
+      "routePayloadSHA256": "225f00249c03c2327b5aeb995b09e524ad13277a93db6f17bdeb18af4777463f",
+      "source": [
+        "WiderH2Segment11317.lean",
+        18943,
+        "2dbe18cde1b1f4ab272228cc91c8529e452a417890a7298bf0600c5a4339d0cb"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment11829.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1820,
+        1598,
+        1326
+      ],
+      "markerGroups": [
+        [
+          11864,
+          12103,
+          12109
+        ],
+        [
+          12125
+        ],
+        [
+          12245
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        11829,
+        12340
+      ],
+      "routeClasses": {
+        "0": 331,
+        "1": 173,
+        "2": 3,
+        "3": 5
+      },
+      "routePayloadSHA256": "79e9a1563a9ee79cfae3f6db804714146bf76c3ad4be78f4d666206636b35ebe",
+      "source": [
+        "WiderH2Segment11829.lean",
+        14671,
+        "10848a5eb10113c8a02904f3dbb5758c112b81a5f929ac6e212d83c5f249f4d5"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment12341.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1346,
+        5198,
+        1728
+      ],
+      "markerGroups": [
+        [
+          12349,
+          12410,
+          12425
+        ],
+        [
+          12655
+        ],
+        [
+          12704,
+          12830
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        12341,
+        12852
+      ],
+      "routeClasses": {
+        "0": 324,
+        "1": 178,
+        "2": 4,
+        "3": 6
+      },
+      "routePayloadSHA256": "88b082c91c09177d1a191d23d3bf89b18d2ef8e558107507f382c6d27926d5f6",
+      "source": [
+        "WiderH2Segment12341.lean",
+        14784,
+        "fbbbf892af2dc0a4e03a3ee5b5c3861f9f06d177a3208821a38946d7bdb26c4b"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment12853.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1294
+      ],
+      "markerGroups": [
+        [
+          13205,
+          13310
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        12853,
+        13364
+      ],
+      "routeClasses": {
+        "0": 320,
+        "1": 185,
+        "2": 5,
+        "3": 2
+      },
+      "routePayloadSHA256": "8ba131e03f31f9a9c7417852fffd76307831edea43225ea701d9ac5bd628611d",
+      "source": [
+        "WiderH2Segment12853.lean",
+        12579,
+        "b90ce20f5aad5a3f525e8c48d56aea8a57672215f921ecc61ca6d4b0b1be7254"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment13365.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1540,
+        1762,
+        2670,
+        2216
+      ],
+      "markerGroups": [
+        [
+          13369,
+          13375
+        ],
+        [
+          13447,
+          13495
+        ],
+        [
+          13604
+        ],
+        [
+          13719,
+          13789,
+          13796,
+          13850
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        13365,
+        13876
+      ],
+      "routeClasses": {
+        "0": 317,
+        "1": 185,
+        "2": 1,
+        "3": 9
+      },
+      "routePayloadSHA256": "711313a9ec2d4dcf0129b25bb79c7621e4633108fbbadbee3a8f162e6ad4db8e",
+      "source": [
+        "WiderH2Segment13365.lean",
+        15989,
+        "d7f0369741df4ad441b3c16145c2860406021a1c202aa1b8b88f5d46c91de91d"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment13877.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1528,
+        8758,
+        978
+      ],
+      "markerGroups": [
+        [
+          14084,
+          14090
+        ],
+        [
+          14209
+        ],
+        [
+          14335
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        13877,
+        14388
+      ],
+      "routeClasses": {
+        "0": 316,
+        "1": 190,
+        "2": 2,
+        "3": 4
+      },
+      "routePayloadSHA256": "e2e0edaf25a00dce19a04e0ce50b0375e29bec2a28506026716d046d2205a748",
+      "source": [
+        "WiderH2Segment13877.lean",
+        14657,
+        "068bcf31cf14faecf8f431ac2609ff027527ea834a731c75c1b70f1b05f2f317"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment14389.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2378,
+        1050,
+        10564
+      ],
+      "markerGroups": [
+        [
+          14390,
+          14559
+        ],
+        [
+          14564,
+          14624
+        ],
+        [
+          14791
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        14389,
+        14900
+      ],
+      "routeClasses": {
+        "0": 309,
+        "1": 197,
+        "2": 1,
+        "3": 5
+      },
+      "routePayloadSHA256": "ca093d2731b7294cc9927c2e5390f611e1c19d146ba169a87a0348347398ce19",
+      "source": [
+        "WiderH2Segment14389.lean",
+        14732,
+        "ce11b0f49851d3bf9566ad086448fcd93e14e9a195ac7e02ecdf956ec9fcf1c5"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment14901.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        106,
+        3274,
+        3454,
+        1014
+      ],
+      "markerGroups": [
+        [
+          14984
+        ],
+        [
+          15005
+        ],
+        [
+          15049
+        ],
+        [
+          15175,
+          15308,
+          15399
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        14901,
+        15412
+      ],
+      "routeClasses": {
+        "0": 307,
+        "1": 196,
+        "2": 3,
+        "3": 6
+      },
+      "routePayloadSHA256": "440892acd48d1690114023719398291a1522dd9bcbe878b438efcc8c9d2cd239",
+      "source": [
+        "WiderH2Segment14901.lean",
+        15821,
+        "a601ae0a99a7d12654bd077c669ec80571663cafa2e6ab20411e7730559231ad"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment15413.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        142,
+        3632,
+        2638,
+        2478,
+        1752
+      ],
+      "markerGroups": [
+        [
+          15463
+        ],
+        [
+          15469
+        ],
+        [
+          15485,
+          15631,
+          15775
+        ],
+        [
+          15785
+        ],
+        [
+          15884,
+          15889
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        15413,
+        15924
+      ],
+      "routeClasses": {
+        "0": 307,
+        "1": 196,
+        "2": 1,
+        "3": 8
+      },
+      "routePayloadSHA256": "aade9f41e2ff72d1b27ccdf314e3fdf32f64485be90518db1208dfd1f30f140a",
+      "source": [
+        "WiderH2Segment15413.lean",
+        16821,
+        "969a86c9259438f65a7bbf1c6215a5fab7d524d49d74fac4737c0243bb426dc1"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment15925.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2792,
+        1220
+      ],
+      "markerGroups": [
+        [
+          16124,
+          16239,
+          16309
+        ],
+        [
+          16316
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        15925,
+        16436
+      ],
+      "routeClasses": {
+        "0": 300,
+        "1": 204,
+        "2": 4,
+        "3": 4
+      },
+      "routePayloadSHA256": "f95140b2d3f2eea5a7a589af6b14e82ed1313e0d3513d65be42b248729d888ff",
+      "source": [
+        "WiderH2Segment15925.lean",
+        13696,
+        "34a774ea773a3cd7bbb589bb18731d9dcb4eb85252e67bf26d51d1bf3770fdc8"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment16437.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2526,
+        2148,
+        8050
+      ],
+      "markerGroups": [
+        [
+          16719,
+          16724,
+          16729
+        ],
+        [
+          16855
+        ],
+        [
+          16904
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        16437,
+        16948
+      ],
+      "routeClasses": {
+        "0": 304,
+        "1": 202,
+        "2": 1,
+        "3": 5
+      },
+      "routePayloadSHA256": "3eb34629b9319c332f7ff0e60e23f3ff8025d4d46d593b927c63372dead57a45",
+      "source": [
+        "WiderH2Segment16437.lean",
+        14788,
+        "ffdfb2a3aa9588f21386ca5ebae31f63789b587d7ed8d4e3e4561efc95c53e50"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment16949.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        608,
+        3020,
+        7698,
+        3960,
+        9018,
+        116
+      ],
+      "markerGroups": [
+        [
+          17144
+        ],
+        [
+          17149
+        ],
+        [
+          17203
+        ],
+        [
+          17204
+        ],
+        [
+          17285
+        ],
+        [
+          17450
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        16949,
+        17460
+      ],
+      "routeClasses": {
+        "0": 297,
+        "1": 206,
+        "2": 3,
+        "3": 6
+      },
+      "routePayloadSHA256": "e34198b81d3dfd6c4e7b15424635ae58eb7d1a8f4e820577bd6440d517df1599",
+      "source": [
+        "WiderH2Segment16949.lean",
+        17761,
+        "f30b279c21edd2d1331450638c008bd92d7510ccea53bf06330b88f408edacff"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment17461.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        828,
+        2378,
+        1358
+      ],
+      "markerGroups": [
+        [
+          17569
+        ],
+        [
+          17645
+        ],
+        [
+          17744,
+          17919
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        17461,
+        17972
+      ],
+      "routeClasses": {
+        "0": 295,
+        "1": 207,
+        "2": 6,
+        "3": 4
+      },
+      "routePayloadSHA256": "443a3b7741f3d71aaad2bc117eed5667dfdc4555c415895485f07343c43ae4ad",
+      "source": [
+        "WiderH2Segment17461.lean",
+        14640,
+        "6f22e7ac9d1feb4e2c24f13aede3a2f68bb5db8aeba38a64cd1ad4b0f2ed7f26"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment17973.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2508,
+        1610,
+        7160
+      ],
+      "markerGroups": [
+        [
+          17989,
+          18151,
+          18290,
+          18326
+        ],
+        [
+          18332,
+          18409
+        ],
+        [
+          18425
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        17973,
+        18484
+      ],
+      "routeClasses": {
+        "0": 294,
+        "1": 207,
+        "2": 4,
+        "3": 7
+      },
+      "routePayloadSHA256": "50da0774a6494b683455102607f95e2832f27afbeec981fbdf6d63b0ae943d8e",
+      "source": [
+        "WiderH2Segment17973.lean",
+        14840,
+        "92f2554764da5074bfca51a87837795774fc6c52ff890808a78c3a5f1ab87a97"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment18485.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        946,
+        2870,
+        2146
+      ],
+      "markerGroups": [
+        [
+          18584
+        ],
+        [
+          18785
+        ],
+        [
+          18836,
+          18905
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        18485,
+        18996
+      ],
+      "routeClasses": {
+        "0": 292,
+        "1": 214,
+        "2": 2,
+        "3": 4
+      },
+      "routePayloadSHA256": "f44f80b00185c6a0db500528ab06a24fa698202f9643c45a577f605f32adff4b",
+      "source": [
+        "WiderH2Segment18485.lean",
+        14652,
+        "5e910a82d9483c04334fa6df75128c0f07eb028b323281f4b30e790451ec5a44"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment18997.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2934,
+        1806,
+        1316,
+        2878,
+        1070
+      ],
+      "markerGroups": [
+        [
+          19124
+        ],
+        [
+          19135,
+          19244
+        ],
+        [
+          19304
+        ],
+        [
+          19375
+        ],
+        [
+          19424
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        18997,
+        19508
+      ],
+      "routeClasses": {
+        "0": 287,
+        "1": 216,
+        "2": 3,
+        "3": 6
+      },
+      "routePayloadSHA256": "c62f1063c8f5cca9e6d944b347f247b68806c4c17ec7e63a149346d052179901",
+      "source": [
+        "WiderH2Segment18997.lean",
+        16768,
+        "4f23d37d08bd11bdcac3d1e4ac01310e4117ce059cc69f5c74644ba543be9830"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment19509.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        6490,
+        1816,
+        2754,
+        4172,
+        1366,
+        1840,
+        1128
+      ],
+      "markerGroups": [
+        [
+          19550
+        ],
+        [
+          19565
+        ],
+        [
+          19599,
+          19603
+        ],
+        [
+          19604
+        ],
+        [
+          19664
+        ],
+        [
+          19685
+        ],
+        [
+          19843
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        19509,
+        20020
+      ],
+      "routeClasses": {
+        "0": 291,
+        "1": 210,
+        "2": 3,
+        "3": 8
+      },
+      "routePayloadSHA256": "e7317504153df370a97ddd5d94c3fc84c341b1d7eeb4075527125b455738b8ad",
+      "source": [
+        "WiderH2Segment19509.lean",
+        18849,
+        "5dacd43b9f232e559cd1e8ca62b1265a578f611030b8fb3a06a541be03d0d6b7"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment20021.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        940,
+        3934,
+        948,
+        2444,
+        2668
+      ],
+      "markerGroups": [
+        [
+          20045
+        ],
+        [
+          20089
+        ],
+        [
+          20215
+        ],
+        [
+          20348
+        ],
+        [
+          20444,
+          20509
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        20021,
+        20532
+      ],
+      "routeClasses": {
+        "0": 284,
+        "1": 219,
+        "2": 3,
+        "3": 6
+      },
+      "routePayloadSHA256": "220dbb746157c19fd5a0d9fdd5fa9e00369bd553bf559f27bbb4a6e6bdcfa38e",
+      "source": [
+        "WiderH2Segment20021.lean",
+        16695,
+        "9a1f9c731110a93fe37d819698cbf8ab223514f4fc01922e16bcadbdf16b2bb3"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment20533.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        3084,
+        1442,
+        2088,
+        10004
+      ],
+      "markerGroups": [
+        [
+          20585
+        ],
+        [
+          20804,
+          20825
+        ],
+        [
+          20885
+        ],
+        [
+          20929
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        20533,
+        21044
+      ],
+      "routeClasses": {
+        "0": 279,
+        "1": 227,
+        "2": 1,
+        "3": 5
+      },
+      "routePayloadSHA256": "59a301f62a0fb5ba320f8bcedfaaf4f808f76125c6c1d14ac1b47556abd02f1d",
+      "source": [
+        "WiderH2Segment20533.lean",
+        15677,
+        "20df3676b26c5a64aa21a9ed4c5d737f2945e70d4b8c97f56455c89dbceb17d3"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment21045.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        7692,
+        2120,
+        1716,
+        9228,
+        1314,
+        1568,
+        1362
+      ],
+      "markerGroups": [
+        [
+          21163
+        ],
+        [
+          21164,
+          21230
+        ],
+        [
+          21279
+        ],
+        [
+          21305
+        ],
+        [
+          21349
+        ],
+        [
+          21410
+        ],
+        [
+          21464
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        21045,
+        21556
+      ],
+      "routeClasses": {
+        "0": 274,
+        "1": 230,
+        "3": 8
+      },
+      "routePayloadSHA256": "318bd85f5040b2818f245e7fe56fa33f1389dfaff60502f33d0ea2331385728e",
+      "source": [
+        "WiderH2Segment21045.lean",
+        18906,
+        "6a2005ac041b246e468a7a9851efe2789f438caab3c9ad2f6a9b33cab1949e7e"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment21557.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1878,
+        2722,
+        182,
+        2898,
+        3848,
+        352
+      ],
+      "markerGroups": [
+        [
+          21605
+        ],
+        [
+          21691,
+          21845
+        ],
+        [
+          21847
+        ],
+        [
+          21895
+        ],
+        [
+          21944
+        ],
+        [
+          21999
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        21557,
+        22068
+      ],
+      "routeClasses": {
+        "0": 269,
+        "1": 233,
+        "2": 3,
+        "3": 7
+      },
+      "routePayloadSHA256": "4ef4d3d636f6d1841d1a2d4b10db176d3165e7fec184c46193a299de94b0727b",
+      "source": [
+        "WiderH2Segment21557.lean",
+        17853,
+        "89cf94663c2aad45b5389263ce1cfdc1b71b6f016beb4277e1e6ede29fc77114"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment22069.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2702,
+        1244
+      ],
+      "markerGroups": [
+        [
+          22184,
+          22189,
+          22495
+        ],
+        [
+          22505
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        22069,
+        22580
+      ],
+      "routeClasses": {
+        "0": 263,
+        "1": 243,
+        "2": 2,
+        "3": 4
+      },
+      "routePayloadSHA256": "740c5fc8f19b76866a7d7c407f26f9468abb358c241a19b65f169c7a2106f463",
+      "source": [
+        "WiderH2Segment22069.lean",
+        13718,
+        "e06475d5fc1357ceb1bcf88e82c0393381ace86240b40971def037405ae6b993"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment22581.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        4142,
+        2254,
+        2648,
+        2408,
+        6498,
+        572,
+        4948,
+        4418,
+        4132
+      ],
+      "markerGroups": [
+        [
+          22723
+        ],
+        [
+          22724
+        ],
+        [
+          22745
+        ],
+        [
+          22747,
+          22784,
+          22865
+        ],
+        [
+          22868
+        ],
+        [
+          22959
+        ],
+        [
+          23023
+        ],
+        [
+          23029
+        ],
+        [
+          23045
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        22581,
+        23092
+      ],
+      "routeClasses": {
+        "0": 266,
+        "1": 233,
+        "2": 2,
+        "3": 11
+      },
+      "routePayloadSHA256": "63cd54f61b839da3241613a645ffcfb1d1ea4fc68c65dd85531482bb47224cc7",
+      "source": [
+        "WiderH2Segment22581.lean",
+        20955,
+        "2e0a5bbb24fcf7ecc0159fa847acd189a3908ae82cd567739b1778dfab68639b"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment23093.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1600,
+        2680,
+        2832,
+        4970,
+        782
+      ],
+      "markerGroups": [
+        [
+          23264,
+          23330
+        ],
+        [
+          23345,
+          23372
+        ],
+        [
+          23405
+        ],
+        [
+          23449
+        ],
+        [
+          23570
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        23093,
+        23604
+      ],
+      "routeClasses": {
+        "0": 259,
+        "1": 244,
+        "2": 2,
+        "3": 7
+      },
+      "routePayloadSHA256": "627d56ce1b8732b2aaa50c245399fe44e3bd45f571b26d28e73cfc5dc683a360",
+      "source": [
+        "WiderH2Segment23093.lean",
+        16723,
+        "6e560da0bd7a1e6a640de84e5000ff30c08a0255ebad5049d449d3d742fc4200"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment23605.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2716,
+        1592,
+        25872,
+        1540
+      ],
+      "markerGroups": [
+        [
+          23750
+        ],
+        [
+          23799
+        ],
+        [
+          23869
+        ],
+        [
+          23935
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        23605,
+        24116
+      ],
+      "routeClasses": {
+        "0": 258,
+        "1": 246,
+        "2": 4,
+        "3": 4
+      },
+      "routePayloadSHA256": "7da60c1d81ffc987df294bb97cd9a12711c5e6d90914e29e4f5b3b248d8ba55b",
+      "source": [
+        "WiderH2Segment23605.lean",
+        15844,
+        "d64eb823d94cafa73f7796b2bb79f820b2e6a786258b44996c6a2e89c11d4306"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment24117.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1108,
+        2582,
+        870,
+        2858
+      ],
+      "markerGroups": [
+        [
+          24206
+        ],
+        [
+          24365
+        ],
+        [
+          24415
+        ],
+        [
+          24547
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        24117,
+        24628
+      ],
+      "routeClasses": {
+        "0": 263,
+        "1": 243,
+        "2": 2,
+        "3": 4
+      },
+      "routePayloadSHA256": "afcd6c1cb7819ad95f65b8423d890e37b84e88984650e7650a20c7ec0349abf2",
+      "source": [
+        "WiderH2Segment24117.lean",
+        15493,
+        "7b5217328982cf557c9cf2404a110d97c618c9813bd08675c9391f633f0f4018"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment24629.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2146,
+        2054,
+        4632,
+        1376,
+        2074
+      ],
+      "markerGroups": [
+        [
+          24639
+        ],
+        [
+          24725
+        ],
+        [
+          24845
+        ],
+        [
+          25010
+        ],
+        [
+          25085,
+          25124
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        24629,
+        25140
+      ],
+      "routeClasses": {
+        "0": 256,
+        "1": 244,
+        "2": 6,
+        "3": 6
+      },
+      "routePayloadSHA256": "f3bf77525e6539579defa40d4d41c39a84008794b1aa99885cc3b00333cfc2c4",
+      "source": [
+        "WiderH2Segment24629.lean",
+        16735,
+        "9e70805d0cb1412bf6334b4278b7d3da53333358f21fefe86b82c04cab63af1b"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment25141.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2754,
+        2608,
+        3308,
+        982
+      ],
+      "markerGroups": [
+        [
+          25207,
+          25430
+        ],
+        [
+          25479,
+          25543
+        ],
+        [
+          25549
+        ],
+        [
+          25651
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        25141,
+        25652
+      ],
+      "routeClasses": {
+        "0": 257,
+        "1": 245,
+        "2": 4,
+        "3": 6
+      },
+      "routePayloadSHA256": "03aef7cbb89c192e4a113f76d6463253e4728b20b27af2940c932feb4c094b83",
+      "source": [
+        "WiderH2Segment25141.lean",
+        15798,
+        "fda71daaa4e5809b18d36e7745eee8d2943b128ff4a254efa10a96c4916350c9"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment25653.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1730,
+        4488,
+        3882,
+        3588,
+        1764
+      ],
+      "markerGroups": [
+        [
+          25892,
+          25925
+        ],
+        [
+          25969
+        ],
+        [
+          25985
+        ],
+        [
+          26095
+        ],
+        [
+          26144
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        25653,
+        26164
+      ],
+      "routeClasses": {
+        "0": 251,
+        "1": 255,
+        "3": 6
+      },
+      "routePayloadSHA256": "e4fcb4a5e2492b4a0e56876964eae234d34405ee6d466f4ec89302c93b68090b",
+      "source": [
+        "WiderH2Segment25653.lean",
+        16686,
+        "a7d8cdb0fa918f360eee907197e0a67b8df58ccedb8ceafb2b4813abd73d2b5a"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment26165.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2122,
+        9048,
+        766,
+        3388,
+        206
+      ],
+      "markerGroups": [
+        [
+          26270,
+          26319
+        ],
+        [
+          26389
+        ],
+        [
+          26444,
+          26465
+        ],
+        [
+          26504
+        ],
+        [
+          26551
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        26165,
+        26676
+      ],
+      "routeClasses": {
+        "0": 253,
+        "1": 249,
+        "2": 3,
+        "3": 7
+      },
+      "routePayloadSHA256": "eeb5c6b3ba6a84e9a01e620b7191ec5941f9bff233dcedcec3ca64205c00865b",
+      "source": [
+        "WiderH2Segment26165.lean",
+        16923,
+        "6284ba4f7abde6714e9f67e1f5cc9c1af9dc3ba3ca8e31937d6ddd72ea796d1d"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment26677.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2042,
+        926
+      ],
+      "markerGroups": [
+        [
+          26690,
+          26825,
+          26887
+        ],
+        [
+          27169
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        26677,
+        27188
+      ],
+      "routeClasses": {
+        "0": 250,
+        "1": 253,
+        "2": 5,
+        "3": 4
+      },
+      "routePayloadSHA256": "dd3ff5295c9588c6f81d0b2ae24858c89d8795bc8cd3f96363d6eb5c1aa92133",
+      "source": [
+        "WiderH2Segment26677.lean",
+        13775,
+        "fb97ee006d25684b80e2d49b154038193ca2ae5ef4a20f48dc3e1844a3b9c611"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment27189.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        1200,
+        3392,
+        2340,
+        2530,
+        5298,
+        3022
+      ],
+      "markerGroups": [
+        [
+          27224
+        ],
+        [
+          27284
+        ],
+        [
+          27391
+        ],
+        [
+          27403
+        ],
+        [
+          27605
+        ],
+        [
+          27649
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        27189,
+        27700
+      ],
+      "routeClasses": {
+        "0": 253,
+        "1": 250,
+        "2": 3,
+        "3": 6
+      },
+      "routePayloadSHA256": "423c635f9308a692fb45551a097a00beceb313e3d9b41469c659517843540482",
+      "source": [
+        "WiderH2Segment27189.lean",
+        17615,
+        "47d9a965d6330cbf3cd485d2cd29b0c674f3d02fabbb70d23fcf0e8d5e796fe3"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment27701.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2738,
+        778,
+        5692
+      ],
+      "markerGroups": [
+        [
+          27775
+        ],
+        [
+          27999
+        ],
+        [
+          28085
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        27701,
+        28212
+      ],
+      "routeClasses": {
+        "0": 246,
+        "1": 260,
+        "2": 3,
+        "3": 3
+      },
+      "routePayloadSHA256": "0fad15c9403c6f539f7da818b3e41943d8ffb038f88936ba55f818e9cbaa31d1",
+      "source": [
+        "WiderH2Segment27701.lean",
+        14734,
+        "b76f702cf9ddaa00342d0b3080d4235b1e68e07f99132f8735cb6c7314582209"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment28213.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2650,
+        2164,
+        2568,
+        958
+      ],
+      "markerGroups": [
+        [
+          28370,
+          28412
+        ],
+        [
+          28430,
+          28599
+        ],
+        [
+          28610,
+          28615
+        ],
+        [
+          28625
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        28213,
+        28724
+      ],
+      "routeClasses": {
+        "0": 245,
+        "1": 257,
+        "2": 3,
+        "3": 7
+      },
+      "routePayloadSHA256": "f6d78492b4a8ed680de4ed0c678c4b939a0e2fce9942aead2e0b887e6c7188c4",
+      "source": [
+        "WiderH2Segment28213.lean",
+        15913,
+        "730b54579911c881d1d9a95ecf860c64b5af426dcf03162b69fe78b316acc29a"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment28725.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        3230,
+        5756,
+        2536,
+        1278,
+        48632,
+        436
+      ],
+      "markerGroups": [
+        [
+          28865
+        ],
+        [
+          28909
+        ],
+        [
+          28916,
+          29024
+        ],
+        [
+          29045
+        ],
+        [
+          29204
+        ],
+        [
+          29215
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        28725,
+        29236
+      ],
+      "routeClasses": {
+        "0": 248,
+        "1": 254,
+        "2": 3,
+        "3": 7
+      },
+      "routePayloadSHA256": "5a8144204778849f08046f85927b2c0fbd7709b7e1195be7072d8409416d96ce",
+      "source": [
+        "WiderH2Segment28725.lean",
+        17837,
+        "4bb15ee2224710e50ac04061c04992f74128832a2375fc72ba6e4f29aebdf146"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment29237.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        6682,
+        13640,
+        6174,
+        1116,
+        1870,
+        1994
+      ],
+      "markerGroups": [
+        [
+          29345
+        ],
+        [
+          29347
+        ],
+        [
+          29455
+        ],
+        [
+          29630
+        ],
+        [
+          29645
+        ],
+        [
+          29679,
+          29684
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        29237,
+        29748
+      ],
+      "routeClasses": {
+        "0": 246,
+        "1": 255,
+        "2": 4,
+        "3": 7
+      },
+      "routePayloadSHA256": "aeb3689ac0cbcecf18e023a7f6ed33dfc03e594a1a9478be86c5c64d3f6e826b",
+      "source": [
+        "WiderH2Segment29237.lean",
+        17738,
+        "a598cec2a3faa06fb39f2a0628d73b32694eb411eb0fc69fdde89741268db6a4"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment29749.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        9354,
+        2564,
+        2356
+      ],
+      "markerGroups": [
+        [
+          29749
+        ],
+        [
+          29885,
+          29911
+        ],
+        [
+          29919,
+          30245
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        29749,
+        30260
+      ],
+      "routeClasses": {
+        "0": 241,
+        "1": 262,
+        "2": 4,
+        "3": 5
+      },
+      "routePayloadSHA256": "f8d3a3eff0b6846c84992308c195033d7ff7bac6f3399d3212f5f601c08ab996",
+      "source": [
+        "WiderH2Segment29749.lean",
+        14817,
+        "a12ce13872053624456c485143e91174f07ddf63ad484f9a51000e8521d42d5b"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment30261.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        2156,
+        1416
+      ],
+      "markerGroups": [
+        [
+          30344
+        ],
+        [
+          30399,
+          30404,
+          30428
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        30261,
+        30772
+      ],
+      "routeClasses": {
+        "0": 239,
+        "1": 265,
+        "2": 4,
+        "3": 4
+      },
+      "routePayloadSHA256": "4cbf2e26ed68cd4da6002fe94cccfa1c65bba5fe5df32bcb829ceffc6d64fdba",
+      "source": [
+        "WiderH2Segment30261.lean",
+        13821,
+        "3557b4ad07675f385a35fa2d0d16f27a68fa70488d20c1c19ec4208c27182257"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment30773.covered",
+      "bytesOfRoute": 512,
+      "markerAPProxy": [
+        9266,
+        736,
+        3938,
+        1830
+      ],
+      "markerGroups": [
+        [
+          30845
+        ],
+        [
+          30965
+        ],
+        [
+          31135
+        ],
+        [
+          31262
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        30773,
+        31284
+      ],
+      "routeClasses": {
+        "0": 243,
+        "1": 261,
+        "2": 4,
+        "3": 4
+      },
+      "routePayloadSHA256": "8f73bfa2263fac65030c4cc230b4a40b14ea12064f11a3ad1985756d1b803cb5",
+      "source": [
+        "WiderH2Segment30773.lean",
+        15584,
+        "e492bf4693ee5be25e9166e61caa274b4c2b00d09dfd1b33d2224b3a6900ff43"
+      ]
+    },
+    {
+      "audit": "WiderH2Segment31285.covered",
+      "bytesOfRoute": 220,
+      "markerAPProxy": [
+        1528,
+        1668
+      ],
+      "markerGroups": [
+        [
+          31310
+        ],
+        [
+          31359
+        ]
+      ],
+      "notCompiled": true,
+      "range": [
+        31285,
+        31504
+      ],
+      "routeClasses": {
+        "0": 103,
+        "1": 112,
+        "2": 3,
+        "3": 2
+      },
+      "routePayloadSHA256": "6a2c930c396aa22509c7483998a5017e916f375c248dfded42426036069aad19",
+      "source": [
+        "WiderH2Segment31285.lean",
+        7304,
+        "44539a5b22c7ed0d0aeb72bb714c7ed4e977fffd52b4b2885608fed345e255ae"
+      ]
+    }
+  ],
+  "startAfterVerifiedLedgerSHA256": "fef3c57ca5057241a98cadd6f2687adc10bc9e275f13d77e6322c4b963894048"
+}
