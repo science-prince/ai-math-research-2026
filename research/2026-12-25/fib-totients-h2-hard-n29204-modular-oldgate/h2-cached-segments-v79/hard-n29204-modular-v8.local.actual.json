@@ -1,0 +1,55 @@
+{
+  "actualElapsedSec": 14.603,
+  "actualPeakRSSKiB": 3686080,
+  "axMarkerFirstObservedSecAndRSSKiB": {},
+  "capKiB": 3670016,
+  "caseIndex": 29204,
+  "contiguousTotalUnchanged": 6304,
+  "deadlineSec": 90,
+  "diagnostics": [],
+  "exit": -15,
+  "expectedAudits": [
+    "WiderOldSmallGate29204V8.exactCofactor",
+    "WiderOldSmallGate29204V8.exactOldSmallGate",
+    "WiderOldSmallGate29204V8.primeKeys"
+  ],
+  "floorKiB": 1572864,
+  "guard": "rss_cap",
+  "inputAuditSHA": "bf8b9b6b3740a978e5afbda3b1999ed0f00f487a54684494cb2a7b86d2ee7edf",
+  "minAvailableKiB": 7620836,
+  "noncontiguousNewCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {},
+  "priorLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "rawBytes": 0,
+  "rawSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [],
+  "scope": "Exact unchanged actual n29204 smallCoprime and cofactor with separately exported direct/data proof; no complete row, stock, or case-count change.",
+  "source": [
+    "WiderOldSmallGate29204V8.lean",
+    1505,
+    "b5c9fb74b3d4b3f1849af802ee9608e0546d514ad2a3acb61dc519fdb6dc8e51"
+  ],
+  "startAvailableKiB": 9371640,
+  "strictTrustedSmallGateOnly": false,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "verifiedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "verifiedGenericActualSHA": "041113794da31cd8d10f157247749bebc8e44382e2d6f37b090370860bf64e64",
+  "verifiedGenericArtifact": [
+    "WiderModularStripGenericV4.olean",
+    290744,
+    "f069972f51a96b3291d975fbda0f040e83ec1b653a715159fe83be4ebfee01a7"
+  ],
+  "verifiedV7DataActualSHA": "25bc511865c10a51f86a7f5ebee34f05f3af656c41801d726cddab0a4fcebec0",
+  "verifiedV7DataArtifact": [
+    "WiderModularData29204V7.olean",
+    221296,
+    "5bc5a4561453c6dc94821e6b5b044a527ef066f66899d73805547aab03a62fcf"
+  ]
+}
