@@ -1,0 +1,11 @@
+{
+  "exit": 0,
+  "sourceSha256": "f7fcd14b4840197d3d333c0f76e7d2ce21f40ae0a073ff557d82370f426caf6a",
+  "observedOuterWall": 0.202705869,
+  "wallCapSeconds": 5,
+  "nice": 19,
+  "cpuSecondsCap": 5,
+  "virtualKiBCap": 122880,
+  "requiredAvailableKiB": 2621440,
+  "actualStdout": "MemAvailableKiB=9378300\nCPU=0\n{\"claimMargins\": [{\"bside\": 0, \"minimumTicks\": \"54073878/7859\", \"normalizedWordWeights\": [\"1162/7859\", \"6697/7859\"], \"shape\": 14, \"signedWords\": [[4, 2, 0, 3, 5, 1], [4, 2, 0, 3, 11, 12, 5, 1]], \"simplification\": {\"minimumTicks\": 659, \"single\": \"010\"}}, {\"bside\": 4, \"minimumTicks\": \"54073878/7859\", \"normalizedWordWeights\": [\"1162/7859\", \"6697/7859\"], \"shape\": 14, \"signedWords\": [[4, 2, 0, 3, 5, 1], [4, 2, 0, 3, 11, 12, 5, 1]], \"simplification\": {\"minimumTicks\": 659, \"single\": \"010\"}}, {\"bside\": 0, \"minimumTicks\": \"54073878/7859\", \"normalizedWordWeights\": [\"1162/7859\", \"6697/7859\"], \"shape\": 17, \"signedWords\": [[4, 3, 0, 2, 5, 1], [4, 8, 9, 3, 0, 2, 5, 1]], \"simplification\": {\"minimumTicks\": 659, \"single\": \"010\"}}, {\"bside\": 4, \"minimumTicks\": \"54073878/7859\", \"normalizedWordWeights\": [\"1162/7859\", \"6697/7859\"], \"shape\": 17, \"signedWords\": [[4, 3, 0, 2, 5, 1], [4, 8, 9, 3, 0, 2, 5, 1]], \"simplification\": {\"minimumTicks\": 659, \"single\": \"010\"}}], \"closedIncidences\": 4, \"cutoff\": {\"acuteALowerSquare\": 1303836, \"angleMarginTicks\": 4, \"bUpperExclusive\": 1642, \"deltaTicks\": 127851, \"endpointGammaPlusLowTicks\": [244792, 244300], \"oldBUpper\": 1663}, \"elapsedSeconds\": 0.070132, \"exactLowParetoVertices\": [[1303836, 2696164], [1352569, 2647431]], \"remainingIncidences\": 0, \"scope\": \"Independent exact sign/P14/ordered-acute full branch replay of the final middle box plus proven upper b cutoff.\", \"verifiedDirectedEdges\": 1344, \"verifiedVertexRecipes\": 192}\n"
+}
