@@ -1,0 +1,5 @@
+# Verified AP residue wheel coverage theorem V26
+
+Strict lean validation of exact source 5797eba283232a93866f4ba5f6f34ec2c77ad83b13cd7b9db5c014eda8e64c96 assembled from the already verified pure Init AP basis and the small wheel coverage checker. EXIT0, 0.832s, peak 491936KiB, minAvailable 7020804KiB; full raw SHA a1962bc6dd7bfd3bd2e4e9cff046c171696ebd9c16d5bbe619a25a448c604793. Eight standard-only audits.
+
+For an arithmetic progression (a+sj), choose index residue (j mod(W/gcd(s,W))). The progression can be split over these residue classes since W divides (s(W/gcd(s,W))). If an entry p is coprime to W then its class anchor has the same gcd and is retained. Lean proves that p is in the corresponding wheeled AP window and that list length is the compact count. Actual anchors 1/205 for rank 103, step206, W30 and (1001,32032] produce exactly 161 candidates. This is not the whole wheeled H2 adapter or 191 checked conclusions. W = 30030 long enumeration was deliberately removed; a separate failed V25 diagnostic is archived, not a proof or a verdict on that sample.
