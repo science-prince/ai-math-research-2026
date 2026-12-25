@@ -1,0 +1,18 @@
+{
+  "conditionalAntecedentsIntroduced": 4,
+  "exactOnlyCorrection": "Step proof theorem must use pinned `.H2` Prop directly instead of catalogue-root `type_of%` syntax; no other bytes changed.",
+  "noNetworkOrCompiler": true,
+  "numericProofTextChanges": "only scoped resource options and audit pragma removal, plus required imports and named target adapter",
+  "previousOfficialShapeSourceSHA256": "fcf991b9da299519441abb2fc8daa88c362efbdf59e26fac9e8fdec75d7b1351",
+  "previousRecordedLintSHA256": "5fa64e546a61e4b28543c5f4f0044a45b0d0feb724e395f715ac6f98d2601191",
+  "prototypeSourceSHA256": "bfddf455201fb98b13e28bcf08b238a3e2d09435069ebea18f28a9270994d158",
+  "requiredImport": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+  "scope": "official-shape source candidate only; linter may be tested independently; no kernel, stock, eligibility or submission claim",
+  "source": [
+    "proofs/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+    465466,
+    "da115d38e610e30bc1ea4428137854ffa8abe13e256aae703a2614bf5ac2daab"
+  ],
+  "target": "OMA.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2",
+  "wholeLiteralPayloadSHA256": "38898280dfa80b9d21850afe994c2c44c8d4178e479fa81c062587da8d7f582d"
+}
