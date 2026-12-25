@@ -1,0 +1,52 @@
+{
+  "actualMinAvailableKiB": 8653268,
+  "actualPeakRSSKiB": 2612852,
+  "diagnostics": [],
+  "elapsedSec": 33.58,
+  "exit": 0,
+  "guard": null,
+  "historicalCoreActualSHA": "0344b61d8e1fd839e9cb45f912841cddabb1cdf78b659af99ca20ef23a33ca5d",
+  "newCases": 0,
+  "parsedAudits": {
+    "WiderH2Route.block_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderH2VerifiedChunk.sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderH2WindowProd.glue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderResidualBatch.allCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priorLedgerSHA": "3c7fdd78149c390c426a9a0b2a54fd65519f5df49ff0ccc16de6f8ba770ff35f",
+  "rawBytes": 351,
+  "rawSHA256": "9017f530512b590a8d7de01d9e6a4e4f10efbf2ee117180f49ba8232d27fd9e8",
+  "reproducedPreviousArtifact": true,
+  "resultingArtifacts": [
+    [
+      "WiderH2AdaptiveDevCore.olean",
+      6028464,
+      "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+    ]
+  ],
+  "scope": "exact rebuilt local V75 core only; no flag for official stock or new strict cases",
+  "source": [
+    "WiderH2AdaptiveDevCore.lean",
+    152825,
+    "20485ef28cd7e32835c4b043efb72535a082e683316b0d65be181fcaecd0f544"
+  ],
+  "startAvailableKiB": 9328400,
+  "trustedLocalOnly": true,
+  "verifiedCacheActualSHA": "da5da65436d98bab8890b456428563bb897365b0b3852f8a5cb06dacbe1988f6"
+}
