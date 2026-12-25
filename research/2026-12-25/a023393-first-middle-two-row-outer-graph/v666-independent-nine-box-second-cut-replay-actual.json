@@ -1,0 +1,11 @@
+{
+  "actualExit": 0,
+  "guardWallSeconds": 5,
+  "virtualMemoryKiB": 102400,
+  "cpuSeconds": 5,
+  "nice": 19,
+  "requiredAvailableKiB": 2621440,
+  "observedWrapperWallSeconds": 0.048483108,
+  "verificationSourceSha256": "f10fae09befdd42806f0be49b1e1451c7abe4ba95ecd202403f700ff2b8dbe11",
+  "stdout": "MemAvailableKiB=6636608\nCPU=0\n{\"counts\": [{\"band\": 0, \"inputBranchModes\": 36, \"inputBranches\": 5, \"originalModesStillUnresolved\": 31, \"remainingBranchModes\": 31, \"remainingBranches\": 4}, {\"band\": 1, \"inputBranchModes\": 25, \"inputBranches\": 4, \"originalModesStillUnresolved\": 22, \"remainingBranchModes\": 22, \"remainingBranches\": 4}], \"elapsedSeconds\": 0.045525, \"newCertificateSha256\": \"41af098214586e7de84fa821600b59c27ee72d5d7115f488b966d790aa2a4ae0\", \"priorCertificateSha256\": \"70f6328bf54a273a05e5011e995e7154c968b752716bffe815af1b5d182da2f2\", \"scope\": \"V662 selected arithmetic partition replay; no search, no Lean.\", \"sourceBasis\": \"698e5f14059f2372e68562a406e1917b6f9e8da0e31e7b8e1ae475d5f2791f45\", \"statistics\": {\"cycleWitnesses\": 69, \"edgeChecks\": 419, \"minimumMargin\": 522, \"orderedDomains\": 0, \"radialDomains\": 0}}\n"
+}
