@@ -1,0 +1,21 @@
+'WiderHardData11570V21.checkPart0' depends on axioms: [propext]
+'WiderHardData11570V21.checkPart1' depends on axioms: [propext]
+'WiderHardData11570V21.checkPart2' depends on axioms: [propext]
+'WiderHardData11570V21.checkPart3' depends on axioms: [propext]
+'WiderHardData11570V21.checkPart4' depends on axioms: [propext]
+'WiderHardData11570V21.checkPart5' depends on axioms: [propext]
+'WiderHardData11570V21.checkPart6' depends on axioms: [propext]
+'WiderHardData11570V21.exactTrialKeys' does not depend on any axioms
+'WiderHardData11570V21.factorsExact' does not depend on any axioms
+'WiderHardData11570V21.dSmall' depends on axioms: [propext]
+'WiderHardData11570V21.allGood' depends on axioms: [propext]
+'WiderHardData11570V21.blocksGood' depends on axioms: [propext, Quot.sound]
+'WiderHardData11570V21.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderHardData11570V21.oldCofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderHardData11570V21.oldSmallGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderHardData11570V21.cFactor' depends on axioms: [propext, Quot.sound]
+'WiderHardData11570V21.coprimeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderHardData11570V21.eligibleLiteral' depends on axioms: [propext]
+'WiderHardData11570V21.oldEligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderHardData11570V21.oldGap' depends on axioms: [propext]
+'WiderHardData11570V21.oldPrimes' does not depend on any axioms
