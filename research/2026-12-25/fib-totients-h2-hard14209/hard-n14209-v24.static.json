@@ -1,0 +1,787 @@
+{
+  "caseIndex": 14209,
+  "cofactorBits": 9773,
+  "coprimeDivisorBlock": [
+    92,
+    184,
+    "70739c037ae5c3cb76a477731d1ce0628f7491755f9cd8a752c560bce77dee50"
+  ],
+  "cutoff": 104905,
+  "direction": "forward",
+  "divisorBits": 92,
+  "eligibleRankOrder": [
+    29,
+    35,
+    49
+  ],
+  "exactOldRowLiteralSHA": "4af6646fc3c97ef06f95150dd3489fb148d9d4582bc1abe74baf4a9c823ccd3a",
+  "expectedAudits": [
+    "WiderHardData14209V24.allGood",
+    "WiderHardData14209V24.blocksGood",
+    "WiderHardData14209V24.cFactor",
+    "WiderHardData14209V24.checkPart0",
+    "WiderHardData14209V24.checkPart1",
+    "WiderHardData14209V24.checkPart2",
+    "WiderHardData14209V24.checkPart3",
+    "WiderHardData14209V24.checkPart4",
+    "WiderHardData14209V24.checkPart5",
+    "WiderHardData14209V24.checkPart6",
+    "WiderHardData14209V24.coprimeD",
+    "WiderHardData14209V24.dSmall",
+    "WiderHardData14209V24.eligibleLiteral",
+    "WiderHardData14209V24.exactTrialKeys",
+    "WiderHardData14209V24.factorsExact",
+    "WiderHardData14209V24.oldCofactor",
+    "WiderHardData14209V24.oldEligible",
+    "WiderHardData14209V24.oldGap",
+    "WiderHardData14209V24.oldPair",
+    "WiderHardData14209V24.oldPrimes",
+    "WiderHardData14209V24.oldSmallGate",
+    "WiderHardWheel14209V24.actualComparison",
+    "WiderHardWheel14209V24.checked0_0",
+    "WiderHardWheel14209V24.checked0_1",
+    "WiderHardWheel14209V24.checked0_2",
+    "WiderHardWheel14209V24.checked0_3",
+    "WiderHardWheel14209V24.checked1_0",
+    "WiderHardWheel14209V24.checked1_1",
+    "WiderHardWheel14209V24.checked1_2",
+    "WiderHardWheel14209V24.checked1_3",
+    "WiderHardWheel14209V24.checked2_0",
+    "WiderHardWheel14209V24.checked2_1",
+    "WiderHardWheel14209V24.checked2_2",
+    "WiderHardWheel14209V24.checked3_0",
+    "WiderHardWheel14209V24.checked3_1",
+    "WiderHardWheel14209V24.checked3_2",
+    "WiderHardWheel14209V24.checked4_0",
+    "WiderHardWheel14209V24.checked4_1",
+    "WiderHardWheel14209V24.checked4_2",
+    "WiderHardWheel14209V24.checked5_0",
+    "WiderHardWheel14209V24.checked5_1",
+    "WiderHardWheel14209V24.checked5_2",
+    "WiderHardWheel14209V24.join",
+    "WiderHardWheel14209V24.original0",
+    "WiderHardWheel14209V24.original1",
+    "WiderHardWheel14209V24.original2",
+    "WiderHardWheel14209V24.original3",
+    "WiderHardWheel14209V24.original4",
+    "WiderHardWheel14209V24.original5",
+    "WiderHardWheel14209V24.originalWheel",
+    "WiderHardWheel14209V24.pack"
+  ],
+  "fullFibBits": 9865,
+  "gapExponent": 2,
+  "hardMarkerSource": [
+    "WiderH2Segment13877.lean",
+    14657,
+    "068bcf31cf14faecf8f431ac2609ff027527ea834a731c75c1b70f1b05f2f317"
+  ],
+  "lowerIndex": 14210,
+  "maxWheelModulusBits": 1289,
+  "modularSmalls": 13,
+  "originalStreamTotals": {
+    "admissibleCells": 3984,
+    "rawCells": 8670,
+    "slices": 70
+  },
+  "originalStreams": [
+    {
+      "a": 1,
+      "admissible": 687,
+      "cells": 1791,
+      "depth": 7,
+      "hi": 1809,
+      "lo": 18,
+      "modularSlices": [
+        [
+          18,
+          49,
+          588,
+          680,
+          "3cf60f712dcd5baf29341831d13acdea54607d6d5dc9d01004f463c879294c35"
+        ],
+        [
+          146,
+          50,
+          678,
+          769,
+          "43c07093b083579a0bd6a13808a17a5872f04762ff488d3029273a5ba604c06c"
+        ],
+        [
+          274,
+          51,
+          727,
+          819,
+          "37f2a8dc221d081692cf8430c87280b1d3ab616defd2693d4fe912ecd8dc73f9"
+        ],
+        [
+          402,
+          48,
+          707,
+          799,
+          "925e97f9f59799cf1f070053ea7632f04278a720f7b837825d7364d6d613325f"
+        ],
+        [
+          530,
+          49,
+          739,
+          830,
+          "793b28a59f50e0cfd83fdb5a76a4f717983f502c5d8cf464f5fc2f9c7818155b"
+        ],
+        [
+          658,
+          48,
+          737,
+          829,
+          "ebb0f2cace9b96496c4eafdf75e78afa4528c3b5419c9e5701d0056eb45a8f45"
+        ],
+        [
+          786,
+          48,
+          749,
+          840,
+          "9dffda0a15218ecec08b12eb6a241285e65223cca8b30232b32edad610687c05"
+        ],
+        [
+          914,
+          49,
+          774,
+          866,
+          "8385e0361fc020de638ab4fefced39df0f51e810260ce7e6b04f058c15daacf0"
+        ],
+        [
+          1042,
+          50,
+          799,
+          890,
+          "77fa2f24c8836d8387fa69992a9ade8bf1c98cf946475072d6e0b6d93b4c5346"
+        ],
+        [
+          1170,
+          49,
+          791,
+          882,
+          "ab65c13bbfcb6a69f57f04d44b0267978f352f0ca4c7ed9bb98b42751dff7133"
+        ],
+        [
+          1298,
+          49,
+          798,
+          889,
+          "515e17948dbad136f78073474b3a60924961555cf54b6278e1b2ce6fec742e5a"
+        ],
+        [
+          1426,
+          49,
+          804,
+          896,
+          "6643c5e2d73aadc3a748efe3e70587f925b5e2e593d5564cc2086898050522af"
+        ],
+        [
+          1554,
+          50,
+          826,
+          918,
+          "24a39cb6a1c3cdbd02bc698f4667b40c79a36bd0c16db362c293cd709590ccc7"
+        ],
+        [
+          1682,
+          48,
+          799,
+          890,
+          "aebbe869cf6cf092dfe60a07c42f5b3a8aee1cb152f6202d478bd52c876f7948"
+        ]
+      ],
+      "rank": 29,
+      "s": 58,
+      "width": 128
+    },
+    {
+      "a": 57,
+      "admissible": 687,
+      "cells": 1791,
+      "depth": 7,
+      "hi": 1808,
+      "lo": 17,
+      "modularSlices": [
+        [
+          17,
+          48,
+          578,
+          669,
+          "5225169ad2485ac6a570ad2aecb26557799d24f32fab8f0e6ef446a283dd03fa"
+        ],
+        [
+          145,
+          49,
+          663,
+          755,
+          "51dd92f6a7b8e9e12931e37f6313feb7144d3662c67197fcb1db3ef0f0c81297"
+        ],
+        [
+          273,
+          51,
+          727,
+          819,
+          "ada34047fcedc0803329201d4c77a8eed502f354963f0c9091d77bb741841799"
+        ],
+        [
+          401,
+          47,
+          692,
+          784,
+          "8850c174b2d068cf494cd877e7390473f28ba0bbaecddcf7da3059e9a8f9509d"
+        ],
+        [
+          529,
+          51,
+          769,
+          861,
+          "5f74564b3565b416ad733139e9d503c22110f6baacf9a20c35426139762f661e"
+        ],
+        [
+          657,
+          49,
+          753,
+          844,
+          "9ea628f9b86280eec00f588870495422b6e086bdb14359f97642e9b4988538d7"
+        ],
+        [
+          785,
+          48,
+          749,
+          840,
+          "9c62c07607739432cdf0aab9276291a668c2d261307e7207819aceefe1e27a2d"
+        ],
+        [
+          913,
+          49,
+          774,
+          866,
+          "9101e05e1ee9bf57faca769afd322f04f7a651ae407f8acf4f9f9d98a4f98bc0"
+        ],
+        [
+          1041,
+          51,
+          815,
+          906,
+          "bc0b1e016e25f64db46fe6c34ecba5b7ab99daf2deba2887284374c4640d9568"
+        ],
+        [
+          1169,
+          50,
+          807,
+          899,
+          "69b92841c9422c0088a3a11a984bacc795dcc907d6218d5d24771bb4822b1792"
+        ],
+        [
+          1297,
+          48,
+          781,
+          873,
+          "5bd7071896675162f6517eeebcad8cde4c19917fc0a7716c47c06e95a392cf96"
+        ],
+        [
+          1425,
+          47,
+          771,
+          863,
+          "b58c7041a7f691fb2b429e731ef5126d714e426119a7e610b2995ded148c4f6f"
+        ],
+        [
+          1553,
+          50,
+          826,
+          918,
+          "2f4e7c5b1320469a4660497cb00e9142c628c3bf8914cb2d68049fd6b0875c09"
+        ],
+        [
+          1681,
+          49,
+          815,
+          907,
+          "9abb4572220cbbb79d05f07a93c8ac9008dabe5950960198aa05dc324f12d253"
+        ]
+      ],
+      "rank": 29,
+      "s": 58,
+      "width": 128
+    },
+    {
+      "a": 1,
+      "admissible": 831,
+      "cells": 1484,
+      "depth": 7,
+      "hi": 1499,
+      "lo": 15,
+      "modularSlices": [
+        [
+          15,
+          72,
+          882,
+          974,
+          "46a557225a1edaf36f261e1000d3af0a1577d1ecc2b0220db3492bae1b10be17"
+        ],
+        [
+          143,
+          70,
+          966,
+          1058,
+          "f0983bacf2267d4f333ca180458755903c5381fa83273ebc48853264e5163467"
+        ],
+        [
+          271,
+          72,
+          1045,
+          1137,
+          "8f8507580e824fe8672234c8f0ccde6fe91a1118c75adcf485c0d149c7d68643"
+        ],
+        [
+          399,
+          72,
+          1079,
+          1171,
+          "f2d9743de193b885e2e8c02e9d11ed79b301db57b57c316bbefbf8e80e28e18e"
+        ],
+        [
+          527,
+          72,
+          1104,
+          1196,
+          "53524f6ea4b2d967a1f1c4eb234a996907836cce8d7db53c3798cc546a5fda44"
+        ],
+        [
+          655,
+          70,
+          1094,
+          1185,
+          "7dca6bb1001b91b8cc670925b92b59e0abfe040c06c3963ed903824b37483871"
+        ],
+        [
+          783,
+          73,
+          1158,
+          1249,
+          "b1880a193879e709a5ba1ed1ae17b934f0df8f40534d43709a1b3a162ae090cf"
+        ],
+        [
+          911,
+          72,
+          1157,
+          1248,
+          "8d4f533270fea5cb49e4c61550e8c01a40011abdc4a533cbb15c3f76d9fb5c33"
+        ],
+        [
+          1039,
+          70,
+          1137,
+          1229,
+          "bca471c1df34f5a5dff337286416ba1ff588d99ae19bde8e91b27de758fbdd50"
+        ],
+        [
+          1167,
+          73,
+          1197,
+          1289,
+          "0cc4d0936028881dd096ff4a8a1d15ecb47333a3676ecea88048682bb04fc62a"
+        ],
+        [
+          1295,
+          71,
+          1175,
+          1266,
+          "770c11022cf3bb64dec4a2caaa0b0634fcc08d72fdb53f885d8c01fbc0a4666c"
+        ],
+        [
+          1423,
+          44,
+          733,
+          824,
+          "60939fbf50f97f102c4868402a0b3553dc0bbb9fe3420b58b9a46b2d80f224f3"
+        ]
+      ],
+      "rank": 35,
+      "s": 70,
+      "width": 128
+    },
+    {
+      "a": 69,
+      "admissible": 831,
+      "cells": 1484,
+      "depth": 7,
+      "hi": 1498,
+      "lo": 14,
+      "modularSlices": [
+        [
+          14,
+          72,
+          878,
+          969,
+          "bf5dfa1817876494d6ae3727e1ad6f3c48a2046b51b1d60f88836de2cb6b7330"
+        ],
+        [
+          142,
+          72,
+          994,
+          1085,
+          "1e1e596c1e26b137bf2c6d2c379f6879aa50b9eee2c7861d471288e20d5ac001"
+        ],
+        [
+          270,
+          72,
+          1045,
+          1137,
+          "600d1c5d23ca14bcc053e7890bde0ce140f61b832e18bac743593bda9ee566f7"
+        ],
+        [
+          398,
+          72,
+          1079,
+          1171,
+          "d088b05977d20c827ac4d64b318f2c0493720bccd841182d6b59e552a767f65a"
+        ],
+        [
+          526,
+          71,
+          1089,
+          1181,
+          "8eed6a6f297ce579f54343ed32a3cc555ad9b7b646d70da0d543877dd001cb28"
+        ],
+        [
+          654,
+          72,
+          1125,
+          1217,
+          "16cbe80933dd4634c6c03b121754eba803abadbc11abb05c6bacc4a6858f7295"
+        ],
+        [
+          782,
+          71,
+          1126,
+          1218,
+          "7b5184974066949e7c7466e54fe16e3a5ba183fa783a4becd065b8438bb482f0"
+        ],
+        [
+          910,
+          71,
+          1140,
+          1232,
+          "f68ed59a93eada096327d28da43304ae397b7f4c6532642f275637e3fb6d22a0"
+        ],
+        [
+          1038,
+          72,
+          1169,
+          1261,
+          "4be6a91fbbe86ab9697676aa21f45a3ce39745ad8718d5ebf507757a02f0c7b8"
+        ],
+        [
+          1166,
+          72,
+          1181,
+          1272,
+          "fa84d03257bf8ce21c10037f0c3c1f8a9543af56378aea07099ca34a81a523ba"
+        ],
+        [
+          1294,
+          72,
+          1191,
+          1283,
+          "d7ac8783e3a359066a72afeabb2d4420d6d1b0f90a9859d2103dbf0530a9f036"
+        ],
+        [
+          1422,
+          42,
+          699,
+          791,
+          "613a7ca9acb610df4aa359bcb30d19b4909999472a61f5b4f5b802fe05de2bf7"
+        ]
+      ],
+      "rank": 35,
+      "s": 70,
+      "width": 128
+    },
+    {
+      "a": 1,
+      "admissible": 475,
+      "cells": 1060,
+      "depth": 7,
+      "hi": 1071,
+      "lo": 11,
+      "modularSlices": [
+        [
+          11,
+          59,
+          746,
+          838,
+          "41048ec8b280f4e685918730a049d455c6813cfc4c73390b562d9a546ffa8942"
+        ],
+        [
+          139,
+          56,
+          799,
+          891,
+          "6c7c140893c656b0ff7727588a16cfaf069fcb050b71052d6bf0f4c02cdb558e"
+        ],
+        [
+          267,
+          57,
+          854,
+          946,
+          "0fa7e511da521f44a8e1a1da504277eb551808a6f36943a8d472b7a9cdafded9"
+        ],
+        [
+          395,
+          58,
+          897,
+          988,
+          "28ea1a3a2fb5e4b689947c0677012ab8754ee2017bff7e0276510cd460dfad5a"
+        ],
+        [
+          523,
+          55,
+          870,
+          961,
+          "61a27219f13f6e1e2ec086ed866359823e328a7982661252ca4448b0d55fe534"
+        ],
+        [
+          651,
+          58,
+          934,
+          1025,
+          "360abad76d8ffeab4407495e16d15d17ddb32da5189dae16cb090131846a0854"
+        ],
+        [
+          779,
+          59,
+          964,
+          1056,
+          "bd9e27c4d631dc1fa1cabd75ac592e39e24578f63b62ad8fdd0c55045a2f2b3a"
+        ],
+        [
+          907,
+          57,
+          943,
+          1035,
+          "bbe12029d98f8f085418ae3d8283984eb7682723e9eca81f64be851a166d7beb"
+        ],
+        [
+          1035,
+          16,
+          267,
+          359,
+          "cc94326aef5d7f3634771e453884082bc95ba9056a4e3751bb50e0e0a64ee0b7"
+        ]
+      ],
+      "rank": 49,
+      "s": 98,
+      "width": 128
+    },
+    {
+      "a": 97,
+      "admissible": 473,
+      "cells": 1060,
+      "depth": 7,
+      "hi": 1070,
+      "lo": 10,
+      "modularSlices": [
+        [
+          10,
+          58,
+          735,
+          826,
+          "2b047d91301dcd297a436aa006b254d9a3457f523e2c1f7b83e1277da652dbdc"
+        ],
+        [
+          138,
+          56,
+          799,
+          891,
+          "105c5317ea034f92e0d7a8fbaa000388188f5ceed27d1c3dfe16c472d69ea734"
+        ],
+        [
+          266,
+          58,
+          869,
+          961,
+          "c8df5af7964b9274e232219ad50ea79cdbdb0728ded00f7dd9274034eef8b7a3"
+        ],
+        [
+          394,
+          57,
+          881,
+          973,
+          "9fa95fc50b0e6931d5e8f9bdc9e7e06c7b56b0dd9e7d8d958ff433b16d7ecb96"
+        ],
+        [
+          522,
+          57,
+          901,
+          993,
+          "4fd05a1248df9ff5787af951f5d4bbd8c52a31819e608b7a96061873a5c073fa"
+        ],
+        [
+          650,
+          58,
+          934,
+          1026,
+          "56cf5002abb5d62f9ba2e2ed7ea908446dbf64ad12c36034b5719a6384145e2d"
+        ],
+        [
+          778,
+          57,
+          931,
+          1023,
+          "b63f126da2db4784776339772acd43c354ea8572e64ee7ba907b792efa9d8076"
+        ],
+        [
+          906,
+          55,
+          910,
+          1001,
+          "01a0f3d930d01b286d45826094b3d406c97f11f535eccbaa95d943cbe4aba8e8"
+        ],
+        [
+          1034,
+          17,
+          284,
+          375,
+          "f677a4644a4086219a73591c453e90d9fa47ca619201da54c4906b716e9b64cd"
+        ]
+      ],
+      "rank": 49,
+      "s": 98,
+      "width": 128
+    }
+  ],
+  "positiveGapMargin": 8975356670834136859337615488427257112015782646414562252766088396800000000000,
+  "primeExponentPairs": [
+    [
+      5,
+      1
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      29,
+      2
+    ],
+    [
+      59,
+      1
+    ],
+    [
+      71,
+      1
+    ],
+    [
+      97,
+      1
+    ],
+    [
+      491,
+      1
+    ],
+    [
+      911,
+      1
+    ],
+    [
+      1217,
+      1
+    ],
+    [
+      1471,
+      1
+    ],
+    [
+      19489,
+      1
+    ]
+  ],
+  "primeLengths": [
+    12,
+    2
+  ],
+  "scope": "Exact numerical preparation plus unchanged typed original n14209 row candidate. No Lean, stock, or case credit yet.",
+  "smallBlockAudit": [
+    [
+      130,
+      221,
+      "00ec830927b8d16316e2f3a63dfe044fc48ec46d8d46c5d914f714a0f58f71b1"
+    ],
+    [
+      127,
+      219,
+      "7581a65646dd2d88f0a431f329fd8efbd194664435e06b8910ffc7eafb517642"
+    ],
+    [
+      130,
+      222,
+      "5290b4d9f9695c7978b189c1cc4f30281d7ad0165a74dc61b70404f8d92bb080"
+    ],
+    [
+      132,
+      223,
+      "d095d7caf3166915ce1ebb6d291629f2a1daa23af4ce81f0fcd82140b5e639fe"
+    ],
+    [
+      130,
+      221,
+      "a39a20ee19bf803de325c75645451ffeb1326a437fad03b64716576cdf298531"
+    ],
+    [
+      125,
+      217,
+      "a8440d9ad749804671cd9e12c4f1a2f4fc29e1877e37c3efb8af62c0282792c1"
+    ],
+    [
+      129,
+      220,
+      "389d5d659bf828feab14ee6f2ac3ded02230bc53ed864a8fb669acb4808bac59"
+    ],
+    [
+      132,
+      223,
+      "b0c6bb37bfcea1da7144a723dd1025a765bef17e0e31b1bc90cc48eade56195c"
+    ],
+    [
+      125,
+      216,
+      "c5a4c06dfc8c5fec11c9186362f6db372461451f12eff198c1272541e8ed88f4"
+    ],
+    [
+      127,
+      218,
+      "0902cd06b10a979ea1c558b9f377c9c46090aec8ba421963cdc11df5c0b6c0da"
+    ],
+    [
+      129,
+      220,
+      "42f0e993a8b48ac4bc77dbf7490ce1ca49024d68c8144f33193444ea7c150b98"
+    ],
+    [
+      30,
+      122,
+      "34aa279e9fd1cf368fe920962f013014f68b664db85f21b1790c9ab871249e36"
+    ],
+    [
+      87,
+      179,
+      "a4bec2ab40567e7b3379e48d13af2511a96ae848bbc048f857089bcc4a771e33"
+    ]
+  ],
+  "smallModulusBits": 223,
+  "source": [
+    "WiderHard14209V24.lean",
+    18092,
+    "86b22067a1ebca10f85bf7b0bfd071aaf1441d441f3f8bad4db5bde9ae2f0f61"
+  ],
+  "threshold": 134,
+  "verifiedCasesAdded": 0
+}
