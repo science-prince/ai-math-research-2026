@@ -1,0 +1,90 @@
+{
+  "caseIndex": 11570,
+  "dataSource": {
+    "expectedAudits": [
+      "WiderHardData11570V21.allGood",
+      "WiderHardData11570V21.blocksGood",
+      "WiderHardData11570V21.cFactor",
+      "WiderHardData11570V21.checkPart0",
+      "WiderHardData11570V21.checkPart1",
+      "WiderHardData11570V21.checkPart2",
+      "WiderHardData11570V21.checkPart3",
+      "WiderHardData11570V21.checkPart4",
+      "WiderHardData11570V21.checkPart5",
+      "WiderHardData11570V21.checkPart6",
+      "WiderHardData11570V21.coprimeD",
+      "WiderHardData11570V21.dSmall",
+      "WiderHardData11570V21.eligibleLiteral",
+      "WiderHardData11570V21.exactTrialKeys",
+      "WiderHardData11570V21.factorsExact",
+      "WiderHardData11570V21.oldCofactor",
+      "WiderHardData11570V21.oldEligible",
+      "WiderHardData11570V21.oldGap",
+      "WiderHardData11570V21.oldPair",
+      "WiderHardData11570V21.oldPrimes",
+      "WiderHardData11570V21.oldSmallGate"
+    ],
+    "source": [
+      "WiderHardData11570V21.lean",
+      8633,
+      "0033e67922e20e3ad11479e73155f1f27872227971645879022ddb694577a95c"
+    ]
+  },
+  "leastShortEligibleThreshold": 167,
+  "modularArithmeticReplaySHA256": "296e4c552859a6b86f3ad77b730936a06c04b8b3f3bf54800eb7c3f59f7e6241",
+  "originalStreamTotals": {
+    "admissibleCells": 4838,
+    "rawCells": 9669,
+    "slices": 80
+  },
+  "perWheelAndFinalSource": {
+    "expectedAudits": [
+      "WiderHardWheel11570V22.actualComparison",
+      "WiderHardWheel11570V22.checked0_0",
+      "WiderHardWheel11570V22.checked1_0",
+      "WiderHardWheel11570V22.checked2_0",
+      "WiderHardWheel11570V22.checked2_1",
+      "WiderHardWheel11570V22.checked3_0",
+      "WiderHardWheel11570V22.checked3_1",
+      "WiderHardWheel11570V22.checked4_0",
+      "WiderHardWheel11570V22.checked4_1",
+      "WiderHardWheel11570V22.checked4_2",
+      "WiderHardWheel11570V22.checked4_3",
+      "WiderHardWheel11570V22.checked4_4",
+      "WiderHardWheel11570V22.checked5_0",
+      "WiderHardWheel11570V22.checked5_1",
+      "WiderHardWheel11570V22.checked5_2",
+      "WiderHardWheel11570V22.checked5_3",
+      "WiderHardWheel11570V22.checked5_4",
+      "WiderHardWheel11570V22.checked6_0",
+      "WiderHardWheel11570V22.checked6_1",
+      "WiderHardWheel11570V22.checked6_2",
+      "WiderHardWheel11570V22.checked7_0",
+      "WiderHardWheel11570V22.checked7_1",
+      "WiderHardWheel11570V22.checked7_2",
+      "WiderHardWheel11570V22.join",
+      "WiderHardWheel11570V22.original0",
+      "WiderHardWheel11570V22.original1",
+      "WiderHardWheel11570V22.original2",
+      "WiderHardWheel11570V22.original3",
+      "WiderHardWheel11570V22.original4",
+      "WiderHardWheel11570V22.original5",
+      "WiderHardWheel11570V22.original6",
+      "WiderHardWheel11570V22.original7",
+      "WiderHardWheel11570V22.originalWheel",
+      "WiderHardWheel11570V22.pack"
+    ],
+    "source": [
+      "WiderHardWheel11570V22.lean",
+      10902,
+      "03ef19c30c9da882c9a91fce6dfd540bf7b7f1e9473ff4d8a6b76ecffd0acbd6"
+    ]
+  },
+  "scope": "Static sources and exact numerical inputs only, no local Lean verdict.",
+  "sourceOnlyChanges": [
+    "V21 joins certified small blocks using already verified simp-only rather than sequential rw then rfl",
+    "V22 refers to exactly V21 with unchanged numeric coefficient and theorem literals"
+  ],
+  "typedPriorStaticSHA256": "44fb716f877315f58ecdb12c10d502800752f3dcecd0eab8be6453138e799f2f",
+  "verifiedH2CasesAdded": 0
+}
