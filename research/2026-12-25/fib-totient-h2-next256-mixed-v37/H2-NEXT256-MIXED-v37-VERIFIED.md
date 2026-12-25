@@ -1,0 +1,6 @@
+# Verified n=4917 through 5172 mixed route packet
+The exact pinned, one-thread Lean 4.33.1 candidate V37 passed trust=0, EXIT 0, no diagnostics or guard. Runtime 56.67 seconds; peak 2,656,636 KiB; minimum system available memory 6,153,732 KiB. All 158 expected audit declarations were reported with only propext, Classical.choice and Quot.sound when needed.
+
+WiderH2SecondPilot.covers_all verifies the adjacent Fibonacci totients are unequal for every integer 4917 <= n <= 5172. Eight exact 32-row words use 206 baseline, 45 ordinary dyadic, one W30 and four proven high-cutoff markers: n=4964, 4969, 5095, 5144. In this compiled file the arithmetic large-wheel shortcut for n=5095 is not assumed; the marker has its own complete exact certificate. Together with separate disjoint V33, V35 and V36 chunks, this gives 672 contiguous cases n=4501 through 5172, not an official proof of the full 27,004-row H2.
+
+The file was generated from V35 and the frozen exact route/cutoff data: python3 generate-packed-mixed-range-pilot.py h2-next256-packed-mixed-v37.draft.lean 4917 256. The local Lean cache was pinned and the source artifact is identical to the authoritatively measured candidate. No official stock result or PR is claimed.
