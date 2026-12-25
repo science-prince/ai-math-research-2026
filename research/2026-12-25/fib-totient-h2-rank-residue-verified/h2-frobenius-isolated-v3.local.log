@@ -1,0 +1,15 @@
+'_private._stdin.0.WiderFibRankResidue.omega_fib_pair' depends on axioms: [propext, Quot.sound]
+'WiderFibRankResidue.fib_prime_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibRankResidue.fib_prime_divisor_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibRankResidue.fib_new_p_AP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderSmallDivisor.divs178_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderSmallDivisor.minimalCover_complete' depends on axioms: [propext, Quot.sound]
+'WiderRankAPCount.before_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankAPCount.apWindow_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankAPCount.apWindow_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankAPWheel.dvd_apWheelTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankAPWheel.no_factor_in_checked_bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'actualDivs29204' does not depend on any axioms
+'actualAPCount29204' does not depend on any axioms
+'actualWheelSample' depends on axioms: [propext]
+'WiderFibFiniteGap.ratioSeparated' depends on axioms: [propext, Quot.sound]
