@@ -1,0 +1,96 @@
+{
+  "actualElapsedSec": 2.021,
+  "actualPeakRSSKiB": 2184232,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderOldSmallGate29204V10.exactCofactor": [
+      1.81,
+      2184232
+    ],
+    "WiderOldSmallGate29204V10.exactOldSmallGate": [
+      1.81,
+      2184232
+    ],
+    "WiderOldSmallGate29204V10.exactTypedPair": [
+      1.81,
+      2184232
+    ]
+  },
+  "capKiB": 3670016,
+  "caseIndex": 29204,
+  "contiguousTotalUnchanged": 6304,
+  "deadlineSec": 60,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [
+    "WiderOldSmallGate29204V10.exactCofactor",
+    "WiderOldSmallGate29204V10.exactOldSmallGate",
+    "WiderOldSmallGate29204V10.exactTypedPair"
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "inputAuditSHA": "bf8b9b6b3740a978e5afbda3b1999ed0f00f487a54684494cb2a7b86d2ee7edf",
+  "minAvailableKiB": 9133792,
+  "noncontiguousNewCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderOldSmallGate29204V10.exactCofactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderOldSmallGate29204V10.exactOldSmallGate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderOldSmallGate29204V10.exactTypedPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priorLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "rawBytes": 308,
+  "rawSHA256": "bc86e0e08663506fbeb4a3bac46f9bc9b7efd4b8cb53eb4484bd6aa1760a32bb",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderOldSmallGate29204V10.olean",
+      22632,
+      "b6563876a2beb38571d7a305c9d83cd28ce8f92003d175e61a24e91a9d12e44e"
+    ]
+  ],
+  "scope": "Actual exact original n29204 smallCoprime and cofactor; compose independently verified data and trial primes, no full-row or stock claim.",
+  "source": [
+    "WiderOldSmallGate29204V10.lean",
+    1250,
+    "e9e4b6f6d8263db91395f2ba9e47c831b401d537a122e3d8e1d1500f95fe27b2"
+  ],
+  "startAvailableKiB": 9376932,
+  "strictTrustedSmallGateOnly": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "verifiedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "verifiedGenericActualSHA": "041113794da31cd8d10f157247749bebc8e44382e2d6f37b090370860bf64e64",
+  "verifiedGenericArtifact": [
+    "WiderModularStripGenericV4.olean",
+    290744,
+    "f069972f51a96b3291d975fbda0f040e83ec1b653a715159fe83be4ebfee01a7"
+  ],
+  "verifiedV7DataActualSHA": "25bc511865c10a51f86a7f5ebee34f05f3af656c41801d726cddab0a4fcebec0",
+  "verifiedV7DataArtifact": [
+    "WiderModularData29204V7.olean",
+    221296,
+    "5bc5a4561453c6dc94821e6b5b044a527ef066f66899d73805547aab03a62fcf"
+  ],
+  "verifiedV9PrimeActualSHA": "daffc139c2237a9263b8ec92f1a94be77c19a85710d0dfabebdd0c814f32f924",
+  "verifiedV9PrimeArtifact": [
+    "WiderHardPrime29204V9.olean",
+    129256,
+    "c32f10dc3ca83c13463efdf09fb1ef68411626445bb63e1021e254e9fd437a82"
+  ]
+}
