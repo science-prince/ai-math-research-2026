@@ -1,0 +1,51 @@
+{
+  "actualStrictAccepted": true,
+  "audits": {
+    "closed_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positive_mix_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "terminal_address_audit": [
+      "propext"
+    ],
+    "terminal_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "trace_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "wrap_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exitCode": 0,
+  "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "guard": null,
+  "imports": {
+    "Mathlib/Algebra/Order/CauSeq/Completion.olean": "79988928b5ac4ce4e091e556cf84260d70774e930c4f4158c8cddf88318873f6",
+    "Mathlib/Data/Real/Basic.olean": "559efb0e853f55be8ae0de97c10d22f58e7ed4b71a5e2e4c92bdfe764636b724"
+  },
+  "inputSha256": "b2679f529e9364b31898cda2d400f31127932d0d3c3d910f7dc3002166fc12a7",
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "observedLeanSamples": 23,
+  "peakObservedGroupKiB": 894004,
+  "preflightKiB": 9344076,
+  "rawSha256": "7efc999a1dafb10fe881dd1f699b6f419deab81ff8136e6557c37af53fd3fdee",
+  "scope": "V728 local strict signed-cycle fixture only; no physical premise or official proof.",
+  "seconds": 2.874366,
+  "trust": 0,
+  "warningsAsError": true
+}
