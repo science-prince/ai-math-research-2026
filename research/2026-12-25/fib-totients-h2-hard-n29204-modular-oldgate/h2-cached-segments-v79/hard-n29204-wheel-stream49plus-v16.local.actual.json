@@ -1,0 +1,398 @@
+{
+  "actualElapsedSec": 6.843,
+  "actualPeakRSSKiB": 2225968,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderWheelStream49PlusV16.all143": [
+      6.631,
+      0
+    ],
+    "WiderWheelStream49PlusV16.original49Plus": [
+      6.631,
+      0
+    ],
+    "WiderWheelStream49PlusV16.phase0": [
+      2.009,
+      2200816
+    ],
+    "WiderWheelStream49PlusV16.phase1": [
+      2.209,
+      2200188
+    ],
+    "WiderWheelStream49PlusV16.phase10": [
+      3.417,
+      2219712
+    ],
+    "WiderWheelStream49PlusV16.phase11": [
+      3.617,
+      2221520
+    ],
+    "WiderWheelStream49PlusV16.phase12": [
+      3.617,
+      2221520
+    ],
+    "WiderWheelStream49PlusV16.phase13": [
+      3.818,
+      2222176
+    ],
+    "WiderWheelStream49PlusV16.phase14": [
+      4.019,
+      2221756
+    ],
+    "WiderWheelStream49PlusV16.phase15": [
+      4.019,
+      2221756
+    ],
+    "WiderWheelStream49PlusV16.phase16": [
+      4.221,
+      2222408
+    ],
+    "WiderWheelStream49PlusV16.phase17": [
+      4.421,
+      2225968
+    ],
+    "WiderWheelStream49PlusV16.phase18": [
+      4.421,
+      2225968
+    ],
+    "WiderWheelStream49PlusV16.phase19": [
+      4.622,
+      2222444
+    ],
+    "WiderWheelStream49PlusV16.phase2": [
+      2.209,
+      2200188
+    ],
+    "WiderWheelStream49PlusV16.phase20": [
+      4.823,
+      2222232
+    ],
+    "WiderWheelStream49PlusV16.phase21": [
+      4.823,
+      2222232
+    ],
+    "WiderWheelStream49PlusV16.phase22": [
+      5.024,
+      2225028
+    ],
+    "WiderWheelStream49PlusV16.phase23": [
+      5.225,
+      2224540
+    ],
+    "WiderWheelStream49PlusV16.phase24": [
+      5.225,
+      2224540
+    ],
+    "WiderWheelStream49PlusV16.phase25": [
+      5.425,
+      2225124
+    ],
+    "WiderWheelStream49PlusV16.phase26": [
+      5.626,
+      2224808
+    ],
+    "WiderWheelStream49PlusV16.phase27": [
+      5.626,
+      2224808
+    ],
+    "WiderWheelStream49PlusV16.phase28": [
+      5.827,
+      2225328
+    ],
+    "WiderWheelStream49PlusV16.phase29": [
+      6.028,
+      2205520
+    ],
+    "WiderWheelStream49PlusV16.phase3": [
+      2.41,
+      2199332
+    ],
+    "WiderWheelStream49PlusV16.phase30": [
+      6.028,
+      2205520
+    ],
+    "WiderWheelStream49PlusV16.phase31": [
+      6.229,
+      2205524
+    ],
+    "WiderWheelStream49PlusV16.phase32": [
+      6.43,
+      2207876
+    ],
+    "WiderWheelStream49PlusV16.phase33": [
+      6.631,
+      0
+    ],
+    "WiderWheelStream49PlusV16.phase4": [
+      2.611,
+      2199108
+    ],
+    "WiderWheelStream49PlusV16.phase5": [
+      2.611,
+      2199108
+    ],
+    "WiderWheelStream49PlusV16.phase6": [
+      2.812,
+      2200060
+    ],
+    "WiderWheelStream49PlusV16.phase7": [
+      3.015,
+      2219576
+    ],
+    "WiderWheelStream49PlusV16.phase8": [
+      3.216,
+      2218976
+    ],
+    "WiderWheelStream49PlusV16.phase9": [
+      3.216,
+      2218976
+    ],
+    "WiderWheelStream49PlusV16.prefix8": [
+      2.009,
+      2200816
+    ]
+  },
+  "capKiB": 3670016,
+  "caseIndex": 29204,
+  "contiguousTotalUnchanged": 6304,
+  "deadlineSec": 75,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [
+    "WiderWheelStream49PlusV16.all143",
+    "WiderWheelStream49PlusV16.original49Plus",
+    "WiderWheelStream49PlusV16.phase0",
+    "WiderWheelStream49PlusV16.phase1",
+    "WiderWheelStream49PlusV16.phase10",
+    "WiderWheelStream49PlusV16.phase11",
+    "WiderWheelStream49PlusV16.phase12",
+    "WiderWheelStream49PlusV16.phase13",
+    "WiderWheelStream49PlusV16.phase14",
+    "WiderWheelStream49PlusV16.phase15",
+    "WiderWheelStream49PlusV16.phase16",
+    "WiderWheelStream49PlusV16.phase17",
+    "WiderWheelStream49PlusV16.phase18",
+    "WiderWheelStream49PlusV16.phase19",
+    "WiderWheelStream49PlusV16.phase2",
+    "WiderWheelStream49PlusV16.phase20",
+    "WiderWheelStream49PlusV16.phase21",
+    "WiderWheelStream49PlusV16.phase22",
+    "WiderWheelStream49PlusV16.phase23",
+    "WiderWheelStream49PlusV16.phase24",
+    "WiderWheelStream49PlusV16.phase25",
+    "WiderWheelStream49PlusV16.phase26",
+    "WiderWheelStream49PlusV16.phase27",
+    "WiderWheelStream49PlusV16.phase28",
+    "WiderWheelStream49PlusV16.phase29",
+    "WiderWheelStream49PlusV16.phase3",
+    "WiderWheelStream49PlusV16.phase30",
+    "WiderWheelStream49PlusV16.phase31",
+    "WiderWheelStream49PlusV16.phase32",
+    "WiderWheelStream49PlusV16.phase33",
+    "WiderWheelStream49PlusV16.phase4",
+    "WiderWheelStream49PlusV16.phase5",
+    "WiderWheelStream49PlusV16.phase6",
+    "WiderWheelStream49PlusV16.phase7",
+    "WiderWheelStream49PlusV16.phase8",
+    "WiderWheelStream49PlusV16.phase9",
+    "WiderWheelStream49PlusV16.prefix8"
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "inputAuditSHA": "bf8b9b6b3740a978e5afbda3b1999ed0f00f487a54684494cb2a7b86d2ee7edf",
+  "minAvailableKiB": 9083068,
+  "noncontiguousNewCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderWheelStream49PlusV16.all143": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderWheelStream49PlusV16.original49Plus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderWheelStream49PlusV16.phase0": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase1": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase10": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase11": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase12": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase13": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase14": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase15": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase16": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase17": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase18": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase19": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase2": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase20": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase21": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase22": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase23": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase24": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase25": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase26": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase27": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase28": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase29": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase3": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase30": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase31": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase32": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase33": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase4": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase5": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase6": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase7": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase8": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.phase9": [
+      "propext"
+    ],
+    "WiderWheelStream49PlusV16.prefix8": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "previous149MinusActualSHA": "4d13e3a974afbbbe5ffc7deae0d270bc30c0e943f38bb437bc1c40ee1e17b687",
+  "previous149MinusArtifact": [
+    "WiderWheelStream149MinusV15.olean",
+    93616,
+    "37ca734856ed25f1bb2a8b7b58537d05b7711e483b328192048c1765da369355"
+  ],
+  "previous149PlusActualSHA": "f9eff954b525e2067724abc45e92d1baf5f9915c902d26b926a42f564a69e182",
+  "previous149PlusArtifact": [
+    "WiderWheelStream149PlusV14.olean",
+    93440,
+    "7769eccfc3bb745067c5466b1953863fcd575b5973c6a8fcebbe807522c80dd5"
+  ],
+  "priorLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "rawBytes": 2455,
+  "rawSHA256": "930f8e85fe83527bf1581e6361fec1048a8593a20971d8da72d71c85c829b980",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderWheelStream49PlusV16.olean",
+      147920,
+      "cacfc1e8d6e486aeb9a255434c9e5bd27bc56041969e4e3d050e43abd8732f87"
+    ]
+  ],
+  "scope": "Exact original r49 plus progression, 135 new slices in 34 groups and eight pinned previous slices; one stream only, no full wheel or count.",
+  "source": [
+    "WiderWheelStream49PlusV16.lean",
+    10248,
+    "b937a86d58db1502118700f127180826069c58d1a3e749eea99c5f8954cf2518"
+  ],
+  "startAvailableKiB": 9378148,
+  "stream49PlusReplaySHA": "06918262030a85c8b8c4647929dd7df031a3bde65cf37907d794e4dad8d5f761",
+  "strictTrustedOneProgressionOnly": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "verifiedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "verifiedGenericActualSHA": "041113794da31cd8d10f157247749bebc8e44382e2d6f37b090370860bf64e64",
+  "verifiedGenericArtifact": [
+    "WiderModularStripGenericV4.olean",
+    290744,
+    "f069972f51a96b3291d975fbda0f040e83ec1b653a715159fe83be4ebfee01a7"
+  ],
+  "verifiedV10OldGateActualSHA": "d78cb80aec299a53dd25100caf782e7118b84318a1a7733894e73d3d3f926137",
+  "verifiedV10OldGateArtifact": [
+    "WiderOldSmallGate29204V10.olean",
+    22632,
+    "b6563876a2beb38571d7a305c9d83cd28ce8f92003d175e61a24e91a9d12e44e"
+  ],
+  "verifiedV11WheelBridgeActualSHA": "af0f9f00dc9d9bb3114d952dfe1d2e23db678fc387637639f85a4b62a2eb4800",
+  "verifiedV11WheelBridgeArtifact": [
+    "WiderWheelSlices29204V11.olean",
+    119864,
+    "13c8789bc3cc0ae0ae44bd4d357f61da7dc56425da54c92f3bdf6efd9ba74837"
+  ],
+  "verifiedV13EligibleActualSHA": "97a1e8689bec669d5292e75a4059f74906c52c4d38cdee44f37794f48fa9af96",
+  "verifiedV13EligibleArtifact": [
+    "WiderWheelEligible29204V13.olean",
+    199648,
+    "89f71d632108313c15360d50360c506a8b4e3be6345977cd276e8b4a2ccc81d2"
+  ],
+  "verifiedV7DataActualSHA": "25bc511865c10a51f86a7f5ebee34f05f3af656c41801d726cddab0a4fcebec0",
+  "verifiedV7DataArtifact": [
+    "WiderModularData29204V7.olean",
+    221296,
+    "5bc5a4561453c6dc94821e6b5b044a527ef066f66899d73805547aab03a62fcf"
+  ],
+  "verifiedV9PrimeActualSHA": "daffc139c2237a9263b8ec92f1a94be77c19a85710d0dfabebdd0c814f32f924",
+  "verifiedV9PrimeArtifact": [
+    "WiderHardPrime29204V9.olean",
+    129256,
+    "c32f10dc3ca83c13463efdf09fb1ef68411626445bb63e1021e254e9fd437a82"
+  ],
+  "wheelNumericReplaySHA": "28d410740ab9f18eecdf2444553ad6058d6fb29d62670c898ecf9f76f518aa98"
+}
