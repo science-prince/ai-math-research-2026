@@ -1,0 +1,36 @@
+{
+  "exactRowComparisonIndex": 11570,
+  "exactRowSourceSHA": "2c8db3489cac3c67992f30f37aad37b44a30150fec11f6cf3d5abb9cec9d9851",
+  "expectedFinalAudit": "WiderH2Segment11317ModularV23.covered",
+  "extraCasesClaimed": 0,
+  "importedV21Source": [
+    "WiderHardData11570V21.lean",
+    8633,
+    "0033e67922e20e3ad11479e73155f1f27872227971645879022ddb694577a95c"
+  ],
+  "importedV22Source": [
+    "WiderHardWheel11570V22.lean",
+    10902,
+    "03ef19c30c9da882c9a91fce6dfd540bf7b7f1e9473ff4d8a6b76ecffd0acbd6"
+  ],
+  "initialContiguous": 6816,
+  "newSource": [
+    "WiderH2Segment11317ModularV23.lean",
+    18090,
+    "9dfdb810057981368dec826a99ef80b82e763bba4bc292b8af98f53d19557888"
+  ],
+  "originalCatalogSource": [
+    "WiderH2Segment11317.lean",
+    18943,
+    "2dbe18cde1b1f4ab272228cc91c8529e452a417890a7298bf0600c5a4339d0cb"
+  ],
+  "priorLedgerSHA": "db4dd49ac3b7c5ea31ea51f1bbcb8ac58d0571bfbc5a6a6a73757710d470707e",
+  "range": [
+    11317,
+    11828
+  ],
+  "remainingOriginalResidualRowCount": 11,
+  "scope": "Static patch for eighth 512-case local window; imported proof and whole new interval must each be separately strictly verified.",
+  "staticV21V22PlanSHA": "a0fae482a2a98332029bd7313effcd10d15d69b0ebf4f4104a5c6612a269ce40",
+  "wholeTableUnchangedPackedWordCount": 16
+}
