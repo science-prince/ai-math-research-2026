@@ -1,0 +1,17 @@
+{
+  "actualAssemblySource": [
+    "WiderOldSmallGate29204V10.lean",
+    1250,
+    "e9e4b6f6d8263db91395f2ba9e47c831b401d537a122e3d8e1d1500f95fe27b2"
+  ],
+  "previousV8GuardActualSHA": "dcaa0573ba79a6be8b56e1c406e8a0cff8e77477a4ef36e18be7f18708647242",
+  "primalitySource": [
+    "WiderHardPrime29204V9.lean",
+    1827,
+    "4e8451097d76580606575802f0bc8e7ccd0c677181941d366fb9c6b59ae5896e"
+  ],
+  "scope": "Standalone numeric primality prerequisites and exact old-coprime typed assembly sources only, not compiler verdicts",
+  "trialAlgorithmIdenticalToV75Private": true,
+  "trialAlgorithmSHA256": "ba01e29d0b2ea2097212854726edd5f549ec5bc589586d7c1b5292dc3ea3d53a",
+  "trialFuel": 1450
+}
