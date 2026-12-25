@@ -1,0 +1,7 @@
+# Exact H2 n8757–9268: third exported Lean proof window
+
+Strict local Lean 4.33.1 `--trust=0 --threads=1` compiled the exact n=8757…9268 proof EXIT0 in 57.586 seconds, peak process-tree RSS 3,506,684 KiB, minimum available 5,033,136 KiB, no diagnostic or guard. `WiderH2Segment8757.covered` gives `(Nat.fib n).totient ≠ (Nat.fib (n+1)).totient` throughout that interval. Axiom audit: only `propext`, `Classical.choice`, `Quot.sound`. The prior pinned core was verified unchanged by exact artifact hash before and after. The second segment artifact was pinned for provenance, not used to infer these new cases.
+
+Source 12,495 bytes SHA `67ff00ec2e5b03bd097047298216379d8d49b3c241f14b36390625f845cceee5`. Separately addressable exported local module `.olean` 735,568 bytes SHA `baa1fc3ae66fcdfe3d14225976695b6d46f7f9596738de9376357586d863ff4a`; the evidence bundle preserves its pin, not a published binary. The independent input replay decoded every route byte and all four exact cutoff marker rows n=8815, 8990, 9164, 9169. The new case credit comes from the strict theorem, not from these arithmetic checks alone.
+
+The contiguous local H2 ledger is now 4,768 of 27,004 cases, n=4501…9268. This is a third distinct local compiled segment. The independently audited exact imported core and all three individual compiled modules are prerequisites for a future composition test. This is not a unified proof, official stock verdict, official PR, or original-problem completion.
