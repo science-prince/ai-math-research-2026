@@ -1,0 +1,30 @@
+{
+  "exit": 0,
+  "guard": null,
+  "elapsed": 991.6965069900034,
+  "peakSampledTotalRssKiB": 4667580,
+  "verdict": {
+    "file": "proofs/oeis-a023393.R1.H2.R2.H1.R1.H1.lean",
+    "type": "step",
+    "problem": "oeis-a023393.R1.H2.R2.H1.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a023393_R1_H2_R2_H1_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a023393_R1_H2_R2_H1_R1.H1",
+    "prerequisite": "reductions/oeis-a023393.R1.H2.R2.H1.R1.lean",
+    "needsReduction": "oeis-a023393.R1.H2.R2.H1.R1",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMA guard: ok\nOMA_AUDIT_155bab4743f7e715a447b0581072c2c0\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "source_sha256": "67cad9f9760e89f3ab06eefebf969ecdfc7582b4900e845a67cb5a0a5e14a95a",
+  "source_blob": "070b7168702a3a4c642a6837d61470d38bd3fa8c",
+  "checker_blob": "d399e72ec239fd59ca92b7bc720d42580d471c12",
+  "lint_blob": "b8bb36bea38d803f3297a3d4b675f6c919177073",
+  "official_parent_pr": "https://github.com/lefttosolve2/open-math-agents/pull/360655",
+  "fork_head": "549f0fd35c01e8e1b0c946f1e09fdd2dbbb327a2",
+  "scope": "H1 exact 3/4 saturated stratum, not proof of H2/H3/H4 or full original."
+}
