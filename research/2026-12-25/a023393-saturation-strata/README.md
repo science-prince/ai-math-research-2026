@@ -8,8 +8,12 @@ Official [PR #360655](https://github.com/lefttosolve2/open-math-agents/pull/3606
 
 ## H1 (3 or 4 saturated pairs)
 
-Exact full proof passed the unchanged official checker at 991.70s, guard OK, standard-only axioms. Submitted [official PR #361574](https://github.com/lefttosolve2/open-math-agents/pull/361574), verdict pending. Remaining H3/H4 are not claimed complete.
+Exact full proof passed the unchanged official checker at 991.70s, guard OK, standard-only axioms. Submitted [official PR #361574](https://github.com/lefttosolve2/open-math-agents/pull/361574), verdict pending. Remaining H4 is not claimed complete.
 
 ## H2 (5 saturated pairs)
 
 Exact full proof passed the unchanged official checker in 875.86s, guard OK, standard-only. Submitted [official PR #361935](https://github.com/lefttosolve2/open-math-agents/pull/361935), verdict pending.
+
+## H3 (6 saturated pairs)
+
+Exact corrected source passed the unchanged official checker in 574.59 seconds, guard OK and standard-only. The correction to the earlier parser-incompatible candidate consisted exclusively of 329 ASCII spaces. Submitted [official PR #362059](https://github.com/lefttosolve2/open-math-agents/pull/362059), verdict pending. The H4 seven-saturated stratum remains open.
