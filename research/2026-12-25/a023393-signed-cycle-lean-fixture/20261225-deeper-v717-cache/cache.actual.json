@@ -1,0 +1,88 @@
+{
+  "acceptedNamedImport": true,
+  "actualExit": 0,
+  "after": {
+    "Mathlib.Algebra.Order.CauSeq.Completion": [
+      445008,
+      "79988928b5ac4ce4e091e556cf84260d70774e930c4f4158c8cddf88318873f6"
+    ],
+    "Mathlib.Algebra.Order.Ring.Rat": [
+      6512,
+      "01e8fb958ee91861fbbd3040ffbef37635ae7ec634f2574a98bd8e168e782a8e"
+    ],
+    "Mathlib.Data.Rat.Cast.Defs": [
+      122712,
+      "09d4831a402e9936c4737ca662e38e047192566232a87db4bf7c5437d0475d59"
+    ],
+    "Mathlib.Data.Real.Basic": [
+      365504,
+      "559efb0e853f55be8ae0de97c10d22f58e7ed4b71a5e2e4c92bdfe764636b724"
+    ],
+    "Mathlib.Tactic.Linarith": [
+      2792,
+      "f87d414cd6ee07958edb9eb1ccb405173ee00e2df9dbbbffdb526a485c92d322"
+    ],
+    "Mathlib.Tactic.NormNum": [
+      2752,
+      "f6be00ff19229f44a6a58dff006a3896f6da3dee197d730fb566889c0c532843"
+    ]
+  },
+  "cacheBytes": 64168994,
+  "cacheLogSha256": "cd3873b094af2a75de0e521b51c7d836f9e3f21d281e6ac980d679baad2fc393",
+  "caps": {
+    "floorAvailableKiB": 1572864,
+    "floorFreeBytes": 5368709120,
+    "growthBytes": 2147483648,
+    "rssKiB": 2097152,
+    "wallSeconds": 120
+  },
+  "durationSeconds": 18.551479,
+  "externalScope": "official master only",
+  "guard": null,
+  "maxDiskGrowthBytes": 73547776,
+  "observedSamples": 89,
+  "peakObservedGroupKiB": 113000,
+  "preflight": {
+    "availableKiB": 9353016,
+    "before": {
+      "Mathlib.Algebra.Order.CauSeq.Completion": null,
+      "Mathlib.Algebra.Order.Ring.Rat": [
+        6512,
+        "01e8fb958ee91861fbbd3040ffbef37635ae7ec634f2574a98bd8e168e782a8e"
+      ],
+      "Mathlib.Data.Rat.Cast.Defs": [
+        122712,
+        "09d4831a402e9936c4737ca662e38e047192566232a87db4bf7c5437d0475d59"
+      ],
+      "Mathlib.Data.Real.Basic": null,
+      "Mathlib.Tactic.Linarith": [
+        2792,
+        "f87d414cd6ee07958edb9eb1ccb405173ee00e2df9dbbbffdb526a485c92d322"
+      ],
+      "Mathlib.Tactic.NormNum": [
+        2752,
+        "f6be00ff19229f44a6a58dff006a3896f6da3dee197d730fb566889c0c532843"
+      ]
+    },
+    "cacheSha256": "1fd0dcbd73b22e806b49502de3a23d0b2d3e0549174aeb94884deffb2dc2fa05",
+    "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean": "4.33.1",
+    "leanExecutableSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leantarSha256": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "startFreeBytes": 11024138240
+  },
+  "sourcePackages": [
+    "formal-conjectures",
+    "mathlib",
+    "plausible",
+    "LeanSearchClient",
+    "importGraph",
+    "proofwidgets",
+    "aesop",
+    "Qq",
+    "batteries",
+    "Cli"
+  ],
+  "target": "Mathlib.Data.Real.Basic"
+}
