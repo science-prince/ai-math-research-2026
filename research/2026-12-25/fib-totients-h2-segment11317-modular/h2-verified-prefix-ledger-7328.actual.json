@@ -1,0 +1,368 @@
+{
+  "disjointEvidence": [
+    {
+      "actualSHA256": "77e052be0d1712bff55d14843b9c273ad2da7b819b83405a6b61a521cae527cd",
+      "compiledArtifact": [
+        "WiderHardRow29204V18.olean",
+        15816,
+        "fae5274f546fbca1fb957b3b2d81d7ec09b4cba7133264fa4e8970b0ba7a596e"
+      ],
+      "count": 1,
+      "interval": [
+        29204,
+        29204
+      ],
+      "proofName": "WiderHardRow29204V18.actualComparison",
+      "sourceSHA256": "9e31de51c0d161de028ccc2eea2873f9fec68dd2563838945b7f04814469c16a"
+    }
+  ],
+  "evidence": [
+    {
+      "actualSeconds": 31.903,
+      "count": 32,
+      "interval": [
+        4501,
+        4532
+      ],
+      "logSHA256": "80a4016ed5b9e9282a475f57ae383656873a6e848e8295a164a8a3c0caa9957d",
+      "originalActualSHA256": "e1776090e91d3c4a6d26e4500120fef7d278ed5f90cbdb501051f85bb4e19f41",
+      "publicAuditName": "WiderH2RoutePilot.all_first32",
+      "source": "h2-first32-packed-ordinary-v33.verified.lean",
+      "sourceSHA256": "81ccfeead1a6f3e730dff187d1c3350965ca8a54ee8d09cb7bdce73e76b3ad97"
+    },
+    {
+      "actualSeconds": 48.458,
+      "count": 128,
+      "interval": [
+        4533,
+        4660
+      ],
+      "logSHA256": "ee664de6a16ec8abb76e500faa5cc0d98a70347b94358c205372866110425d46",
+      "originalActualSHA256": "e0bc6085792722f822175212964ebd8a04c583b405d72c3c9e1ceaf747824ed2",
+      "publicAuditName": "WiderH2Next128.all_next128",
+      "source": "h2-next128-packed-mixed-v35.verified.lean",
+      "sourceSHA256": "9c8abfda6d307aca216b4b6ef26de81a771599d670a6348903b16a852d1c93a9"
+    },
+    {
+      "actualSeconds": 57.967,
+      "count": 256,
+      "interval": [
+        4661,
+        4916
+      ],
+      "logSHA256": "b7278e088d208136b976ff7b1adf332d14ffd0c6da13946f9183f48efe8352e3",
+      "originalActualSHA256": "67ef97ba95b4be33376348232cf0aedc57c02e4eb080a16cd41b6dcef5927f4b",
+      "publicAuditName": "WiderH2SecondPilot.covers_all",
+      "source": "h2-next256-packed-mixed-v36.verified.lean",
+      "sourceSHA256": "c04e87ad9410191e6ebc5c03f2acd78ae8f25eeb1fdb499ed94b12d28f74e5ad"
+    },
+    {
+      "actualSeconds": 56.67,
+      "count": 256,
+      "interval": [
+        4917,
+        5172
+      ],
+      "logSHA256": "acf4dc3a667c246b2444cc724fe7adeff47d08d716245ad0d9f641283af5dc7f",
+      "originalActualSHA256": "64c9d995a07fb93fc681af25d211a29e88c7f06c23c7170b44cf502d17bd97ae",
+      "publicAuditName": "WiderH2SecondPilot.covers_all",
+      "source": "h2-next256-packed-mixed-v37.verified.lean",
+      "sourceSHA256": "3acb39e20505c729b5f0bbb972982dd3e9bb7bcab57d2860de6a4c485ec6bda9"
+    },
+    {
+      "actualSeconds": 119.251,
+      "count": 512,
+      "interval": [
+        5173,
+        5684
+      ],
+      "logSHA256": "4f9e9d01cf3d97eabddb806aa01ef62fd70fd80da70979d50f74b041b23e3e8b",
+      "originalActualSHA256": "538616c0a41a796fa01cfb33a6cfb56249a4211a2c57867bd6c4e5ebeaba431c",
+      "publicAuditName": "WiderH2WindowProd.covered",
+      "source": "h2-next512-production-v39.verified.lean",
+      "sourceSHA256": "97ea174196d5a5e5206e1d1ae85f7a61959491e593b9e90cdbda2f6b03642155"
+    },
+    {
+      "actualSeconds": 141.961,
+      "count": 512,
+      "interval": [
+        5685,
+        6196
+      ],
+      "logSHA256": "4f9e9d01cf3d97eabddb806aa01ef62fd70fd80da70979d50f74b041b23e3e8b",
+      "originalActualSHA256": "61689a6061609fc55e039b86e17c362d8dd7eb3f6d37cd6195c5c075c4344c56",
+      "publicAuditName": "WiderH2WindowProd.covered",
+      "source": "h2-next512-adaptive-v41.verified.lean",
+      "sourceSHA256": "e1e1dbcf4e4481792e56fc882359cdd3ba5d6b77598e3bcdb7879ffda43d25af"
+    },
+    {
+      "actualSeconds": 131.002,
+      "count": 512,
+      "interval": [
+        6197,
+        6708
+      ],
+      "logSHA256": "4f9e9d01cf3d97eabddb806aa01ef62fd70fd80da70979d50f74b041b23e3e8b",
+      "originalActualSHA256": "416afaae6c139500c8421e25d4f75d222b288d7d393f7c5f2e6b31668b107207",
+      "publicAuditName": "WiderH2WindowProd.covered",
+      "source": "h2-next512-adaptive-v61.verified.lean",
+      "sourceSHA256": "75c0a06fca8250c77edbf6865f8115038d5530fb7053a4c6eb2204062c1e4808"
+    },
+    {
+      "actualSeconds": 121.565,
+      "count": 512,
+      "interval": [
+        6709,
+        7220
+      ],
+      "logSHA256": "4f9e9d01cf3d97eabddb806aa01ef62fd70fd80da70979d50f74b041b23e3e8b",
+      "originalActualSHA256": "601111cea1a4922c431620ece9886ee55d91cd2c883fcbc29b078237cf91a107",
+      "publicAuditName": "WiderH2WindowProd.covered",
+      "source": "h2-next512-adaptive-v72.verified.lean",
+      "sourceSHA256": "8eacffe5fed5846646ce91946110065de119289a42bbe5461e4797395efad1e2"
+    },
+    {
+      "actualSeconds": 56.967,
+      "canonicalStandaloneSHA256": "36fd9afdeba1e7d5051b4dbe7dbec60b5f6e150e59b0e83752921d054264da69",
+      "canonicalStandaloneSource": "h2-next512-adaptive-v74.draft.lean",
+      "count": 512,
+      "interval": [
+        7221,
+        7732
+      ],
+      "logSHA256": "4f9e9d01cf3d97eabddb806aa01ef62fd70fd80da70979d50f74b041b23e3e8b",
+      "originalActualSHA256": "a360cb6bb121697c1409e34a9fa55dc82f2707db3a2f4f8fda7b79d24eb09fed",
+      "publicAuditName": "WiderH2WindowProd.covered",
+      "source": "h2-local-adaptive-core-v75/KnownOrNext_7221_7732.lean",
+      "sourceSHA256": "4d2ce4a281f1e7276d8aa0628f6bb0bb83047bf2cb4ba5feaabd92e256085499",
+      "verificationKind": "strict local, verified reusable Lean core/fixture import; canonical standalone not rerun",
+      "verifiedCoreActualSHA256": "0344b61d8e1fd839e9cb45f912841cddabb1cdf78b659af99ca20ef23a33ca5d",
+      "verifiedCoreArtifact": [
+        "WiderH2AdaptiveDevCore.olean",
+        6028464,
+        "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+      ]
+    },
+    {
+      "actualSeconds": 63.649,
+      "compiledArtifact": [
+        "WiderH2Segment7733.olean",
+        812536,
+        "82ae0647604b1509f43a397e79055f3344a2d640f7e72b50d4269cee683a0ac8"
+      ],
+      "count": 512,
+      "interval": [
+        7733,
+        8244
+      ],
+      "logSHA256": "dc05c136cb9de1ed15206c758db5afcf2a3346649fed71c312bea76643c55406",
+      "originalActualSHA256": "18f23bc029170c15d6a2607e9288fcfb614a3418cf31b74515664ba5dd987140",
+      "publicAuditName": "WiderH2Segment7733.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment7733.lean",
+      "sourceSHA256": "71824d650c38380d2044a25e0667fbe9001d7cbf5e8f5099ccbccf48738979d6",
+      "verificationKind": "strict local exported uniquely namespaced proof module, trusted pinned reusable core",
+      "verifiedCoreActualSHA256": "0344b61d8e1fd839e9cb45f912841cddabb1cdf78b659af99ca20ef23a33ca5d",
+      "verifiedCoreArtifact": [
+        "WiderH2AdaptiveDevCore.olean",
+        6028464,
+        "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+      ]
+    },
+    {
+      "actualSeconds": 58.776,
+      "compiledArtifact": [
+        "WiderH2Segment8245.olean",
+        741784,
+        "1256353956587b6fdce126c44db382b4f38e42fa48657a4c58866545dfe0ee68"
+      ],
+      "count": 512,
+      "interval": [
+        8245,
+        8756
+      ],
+      "logSHA256": "fc81ce056783cab1d3634a6fc3ffe2b2e660b09420539992b1a552285c070e35",
+      "originalActualSHA256": "7c27d560097314ef652b9486ff010df634e68801a080e2ec236492381e46cdad",
+      "publicAuditName": "WiderH2Segment8245.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment8245.lean",
+      "sourceSHA256": "61ba403b74ff2aa09173528ebbcb0bd8127f99b84a39c6d2b703eb736c464a65",
+      "verificationKind": "strict local exported uniquely namespaced proof module, trusted pinned reusable core",
+      "verifiedCoreActualSHA256": "0344b61d8e1fd839e9cb45f912841cddabb1cdf78b659af99ca20ef23a33ca5d",
+      "verifiedCoreArtifact": [
+        "WiderH2AdaptiveDevCore.olean",
+        6028464,
+        "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+      ]
+    },
+    {
+      "actualSeconds": 57.586,
+      "compiledArtifact": [
+        "WiderH2Segment8757.olean",
+        735568,
+        "baa1fc3ae66fcdfe3d14225976695b6d46f7f9596738de9376357586d863ff4a"
+      ],
+      "count": 512,
+      "interval": [
+        8757,
+        9268
+      ],
+      "logSHA256": "20932252d00f97889c7110fcef38f1feff65bfa7cc4585b1ee589829d3650975",
+      "originalActualSHA256": "0f4b2a1888648028389ae014dd88de05edef162bb970fe7867b8aca1d250d593",
+      "publicAuditName": "WiderH2Segment8757.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment8757.lean",
+      "sourceSHA256": "67ff00ec2e5b03bd097047298216379d8d49b3c241f14b36390625f845cceee5",
+      "verificationKind": "strict local exported uniquely namespaced proof module, trusted pinned reusable core",
+      "verifiedCoreActualSHA256": "0344b61d8e1fd839e9cb45f912841cddabb1cdf78b659af99ca20ef23a33ca5d",
+      "verifiedCoreArtifact": [
+        "WiderH2AdaptiveDevCore.olean",
+        6028464,
+        "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+      ]
+    },
+    {
+      "actualSeconds": 66.18,
+      "compiledArtifact": [
+        "WiderH2Segment9269.olean",
+        834256,
+        "426429ea8b7d613e71b927ac100deded715fc5bbc49e2ddca4a07216736f965a"
+      ],
+      "count": 512,
+      "interval": [
+        9269,
+        9780
+      ],
+      "logSHA256": "d77cb09a3da516f2e17457d5034312bdd5510e91a9911c4fef9649de99a8eac0",
+      "originalActualSHA256": "7c3849e0e55b95c802e9931a749fd51f4265c10b06178ba0a29d776e9b29d4a5",
+      "publicAuditName": "WiderH2Segment9269.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment9269.lean",
+      "sourceSHA256": "533cdc696038f85198e54748e82570984b4dd2cca75a6a68467be9c13564a39c",
+      "verificationKind": "strict local exported uniquely namespaced proof module, trusted pinned reusable core",
+      "verifiedCoreActualSHA256": "0344b61d8e1fd839e9cb45f912841cddabb1cdf78b659af99ca20ef23a33ca5d",
+      "verifiedCoreArtifact": [
+        "WiderH2AdaptiveDevCore.olean",
+        6028464,
+        "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+      ]
+    },
+    {
+      "actualSeconds": 53.155,
+      "compiledArtifact": [
+        "WiderH2Segment9781.olean",
+        765264,
+        "f98b91d74272d59b359062a76cc5e1198f5211e68725e17eda59380867c2d782"
+      ],
+      "count": 512,
+      "independentArithmeticAuditSHA": "1003411d97f80b050b9e054fdc33e29cd35b3f78dd2be4b722501dbfbc588c29",
+      "interval": [
+        9781,
+        10292
+      ],
+      "logSHA256": "8730b6f0f48e7ac88ba6749ac6df04663861a1e6a5a6758ac55ae1300d63ac67",
+      "originalActualSHA256": "ca32dc72d5359dcd1772d6c6728692ea2e007d6f9f43bb519bb0f727e5ed5317",
+      "publicAuditName": "WiderH2Segment9781.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment9781.lean",
+      "sourceSHA256": "d50d94a06586f84ddb877b009f344eda8d803ae332caa36905665824993800e6",
+      "verificationKind": "strict local restored uniquely namespaced proof artifact against byte-reproduced dependency",
+      "verifiedCoreActualSHA256": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+      "verifiedCoreArtifact": [
+        "WiderH2AdaptiveDevCore.olean",
+        6028464,
+        "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+      ]
+    },
+    {
+      "actualSeconds": 59.105,
+      "compiledArtifact": [
+        "WiderH2Segment10293.olean",
+        760832,
+        "eef92098d578309a1de1f6d05070b20641f352c4ff1c36f97c79f1554eb05b95"
+      ],
+      "count": 512,
+      "independentArithmeticAuditSHA": "60981dd58695b34ad0e628fbe6828adb65ddae75768727659a79ff97bf02f687",
+      "interval": [
+        10293,
+        10804
+      ],
+      "logSHA256": "3bc806347c44e128cab6384ae85e7068faa414dee5558d0e13f47f5b4b86c479",
+      "originalActualSHA256": "62b8aa504c778f2645d8ccf533522ba9a5de7871266c7f3f5414c08a92daedd5",
+      "publicAuditName": "WiderH2Segment10293.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment10293.lean",
+      "sourceSHA256": "bc430fa00f14709f6793078fb2bb5c402678c253ee955d1afd77ab905f123c57",
+      "verificationKind": "strict local restored uniquely namespaced proof artifact against byte-reproduced dependency",
+      "verifiedCoreActualSHA256": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+      "verifiedCoreArtifact": [
+        "WiderH2AdaptiveDevCore.olean",
+        6028464,
+        "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+      ]
+    },
+    {
+      "actualSeconds": 64.015,
+      "compiledArtifact": [
+        "WiderH2Segment10805.olean",
+        849936,
+        "578761b5b2d9036668bd42e24eb564ed2bc0b0c00f8627753723cbcae9bbec92"
+      ],
+      "count": 512,
+      "independentArithmeticAuditSHA": "df26b939ffd43327187b6b9d145b3034c4f35488a48fe513ad44417cfa7eb0d4",
+      "interval": [
+        10805,
+        11316
+      ],
+      "logSHA256": "dc2e14aa9f67ada24f8e7f78bfdd5faf529b5226f89a894a5f11b3c121b4a02c",
+      "originalActualSHA256": "4bfa9c205ea92b1cd57a1d845c22e90f5ac7b2628b4c179957345e10aa9f1a2e",
+      "publicAuditName": "WiderH2Segment10805.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment10805.lean",
+      "sourceSHA256": "af2cea517323cdc175605dcf4ab99ed342993542932ac22c26c437064734e3a7",
+      "verificationKind": "strict local restored uniquely namespaced proof artifact against byte-reproduced dependency",
+      "verifiedCoreActualSHA256": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+      "verifiedCoreArtifact": [
+        "WiderH2AdaptiveDevCore.olean",
+        6028464,
+        "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+      ]
+    },
+    {
+      "actualSeconds": 63.13,
+      "compiledArtifact": [
+        "WiderH2Segment11317ModularV23.olean",
+        895040,
+        "c63f092dde224997753bf026a7cf1162f123fbd7d6ae909a2ac191634f5f7e5b"
+      ],
+      "count": 512,
+      "includedOriginalActualSHA256": "ecb239e91cd5d583118759b60155c936a216a73d4f6a007cc17e2a97a1b1e613",
+      "includedOriginalArtifact": [
+        "WiderHardWheel11570V22.olean",
+        172008,
+        "4e2d285e8b6c2eaf74b5504a10e0021f29a0e68710f36bdd5e88de9762863266"
+      ],
+      "independentArithmeticAuditSHA": "49169f1729c1e43a8313a86d597deaf27429154e81256e9855f3aa72061d4c6d",
+      "interval": [
+        11317,
+        11828
+      ],
+      "logSHA256": "f296b042e4b51123d2083c501cdde96f3eaa154d9c798313b4eefa97c0a3c519",
+      "originalActualSHA256": "406013abef5cc11e959c984027816c196ff9ff41001c6f3e8f1796152e147971",
+      "priorDisjointCaseNowIncluded": 11570,
+      "publicAuditName": "WiderH2Segment11317ModularV23.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment11317ModularV23.lean",
+      "sourceSHA256": "9dfdb810057981368dec826a99ef80b82e763bba4bc292b8af98f53d19557888",
+      "uniqueIncrementAtTimeOfVerification": 511,
+      "verificationKind": "strict local original interval, imported previously checked original n11570 packet",
+      "verifiedCoreActualSHA256": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+      "verifiedCoreArtifact": [
+        "WiderH2AdaptiveDevCore.olean",
+        6028464,
+        "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+      ]
+    }
+  ],
+  "priorLedgerSHA256": "db4dd49ac3b7c5ea31ea51f1bbcb8ac58d0571bfbc5a6a6a73757710d470707e",
+  "range": [
+    4501,
+    11828
+  ],
+  "registeredH2Total": 27004,
+  "scope": "contiguous aggregate of prior standalone and cached-core strict local intervals; no official H2 verdict",
+  "total": 7328,
+  "verifiedUniqueCases": 7329
+}
