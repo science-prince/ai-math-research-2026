@@ -1,0 +1,460 @@
+{
+  "allModuleBundleManifests": [
+    {
+      "fileCount": 10,
+      "files": [
+        [
+          "H2-HARD-MODULAR-GENERIC-V4-VERIFIED.md",
+          "085ef9ee1fff58d4cc7a25a51547e6168f117da192e36b4370480041cb1d177f",
+          1775
+        ],
+        [
+          "guard-hard-modular-generic-v4.py",
+          "52edab4458d5347117bab2ddb18abb5b8bd5c66d0e1222726e5cb3888a298bfa",
+          7728
+        ],
+        [
+          "h2-cached-segments-v79/WiderModularStripGenericV4.lean",
+          "59cf6049a49af89d4bfe51f80841ac5ea05d98fb968eb36f1b9bff8a200e3b4a",
+          9828
+        ],
+        [
+          "h2-cached-segments-v79/modular-generic-v4.local.actual.json",
+          "041113794da31cd8d10f157247749bebc8e44382e2d6f37b090370860bf64e64",
+          2851
+        ],
+        [
+          "h2-cached-segments-v79/modular-generic-v4.local.log",
+          "b7e5ecb31989782c2d7ceac0f637b068a6c961fefc95378a652b952ed2adeb18",
+          510
+        ],
+        [
+          "prepare-hard-n29204-modular-v4.py",
+          "8e5728cf90b30dc059a1e07d69ea24db008547167049beb54e1882eb4d6bd4b3",
+          6559
+        ],
+        [
+          "hard-n29204-modular-v4-static.raw.log",
+          "bf8b9b6b3740a978e5afbda3b1999ed0f00f487a54684494cb2a7b86d2ee7edf",
+          2019
+        ],
+        [
+          "h2-cached-segments-v79/WiderModularStrip29204V3.lean",
+          "084ea4f96222d5d5d8a104af393dc32b60ce0e42cd439c0a9bd14c7fe88922fb",
+          8161
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-modular-v3.local.actual.json",
+          "38001ea72297800381ce7ca166b43ad75f40757fed5fe125f1e461581c312a6e",
+          2246
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-modular-v3.local.log",
+          "277c46b0a31fb0efb17387e944c9fb519bc2e9ca04a24425821a0af4605b178b",
+          495
+        ]
+      ],
+      "name": "H2-HARD-MODULAR-GENERIC-V4-VERIFIED.sha256",
+      "sha256": "84e7ae54252ae1317ed1ea2d529f3f3a4ab8d00a6e0666a96df97518f786a114"
+    },
+    {
+      "fileCount": 6,
+      "files": [
+        [
+          "H2-HARD-MODULAR-DATA-V7-VERIFIED.md",
+          "b277c1f782687bf84e01ba91a9728b3964e54f44b92607be6a51508936f23241",
+          1211
+        ],
+        [
+          "guard-hard-n29204-modular-data-v7.py",
+          "03a3dd57469b8471eb697169aaa97e62384075475eae26f748686dfe34726cee",
+          9532
+        ],
+        [
+          "hard-n29204-modular-v7v8-static.json",
+          "f9e077d4b44f24a78d209f40a3b556f0f65b14e7d0919af663e290d1e3ecefc3",
+          645
+        ],
+        [
+          "h2-cached-segments-v79/WiderModularData29204V7.lean",
+          "8ffc937cdd1d2910b7340b53f8de10f84b013db4b6f1421fc80e1ae9179fd33c",
+          6876
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-modular-v7-data.local.actual.json",
+          "25bc511865c10a51f86a7f5ebee34f05f3af656c41801d726cddab0a4fcebec0",
+          4190
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-modular-v7-data.local.log",
+          "d917b7718e1a0b5a83afbe550488a6cf8f5aa48e1458be884cabe4fe9cc90b99",
+          833
+        ]
+      ],
+      "name": "H2-HARD-MODULAR-DATA-V7-VERIFIED.sha256",
+      "sha256": "1fdd267d2248f74cea4c1919b580fad79a2ece4e836ae71318d141cfb378cdd2"
+    },
+    {
+      "fileCount": 6,
+      "files": [
+        [
+          "H2-HARD-MODULAR-PRIMES-V9-VERIFIED.md",
+          "b6af8010d8ab520da412e00ca41810ad1a96cd65879dde1532172a1acd968d94",
+          782
+        ],
+        [
+          "guard-hard-n29204-prime-v9.py",
+          "2dd1d512c91e691237825fd9bf6a001a2ae3e047130aeb123a61e23ae86f2496",
+          11383
+        ],
+        [
+          "hard-n29204-prime-v9v10-static.json",
+          "a47b9d2a23c9bdbe8b1efdfe5a6dcd164f90bea248db901e3e879e9e40f60dd0",
+          688
+        ],
+        [
+          "h2-cached-segments-v79/WiderHardPrime29204V9.lean",
+          "4e8451097d76580606575802f0bc8e7ccd0c677181941d366fb9c6b59ae5896e",
+          1827
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-prime-v9.local.actual.json",
+          "daffc139c2237a9263b8ec92f1a94be77c19a85710d0dfabebdd0c814f32f924",
+          2517
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-prime-v9.local.log",
+          "9b0a935b0eeec08629d805c16e6697dabecef7a978e98786c2c6d0b5f3f452d2",
+          162
+        ]
+      ],
+      "name": "H2-HARD-MODULAR-PRIMES-V9-VERIFIED.sha256",
+      "sha256": "f43c5fd40e89af8b3be08fe8a77499950ae7489290c359539f9934e8383c5901"
+    },
+    {
+      "fileCount": 8,
+      "files": [
+        [
+          "H2-HARD-MODULAR-OLDGATE-V10-VERIFIED.md",
+          "59d3da2db7623793c357500f751ec2bb40ce640f06691f8a0826bc0b6871df77",
+          1383
+        ],
+        [
+          "H2-HARD-MODULAR-DATA-V7-VERIFIED.sha256",
+          "1fdd267d2248f74cea4c1919b580fad79a2ece4e836ae71318d141cfb378cdd2",
+          688
+        ],
+        [
+          "H2-HARD-MODULAR-PRIMES-V9-VERIFIED.sha256",
+          "f43c5fd40e89af8b3be08fe8a77499950ae7489290c359539f9934e8383c5901",
+          666
+        ],
+        [
+          "H2-HARD-MODULAR-V8-PRIME-BOUNDARY.sha256",
+          "811ba4fd78a78517c8984975a42fd5a5c668f5b7a1aa254e5bb21624484f43a5",
+          572
+        ],
+        [
+          "guard-hard-n29204-modular-v10.py",
+          "94ee57237ec551abad5be737e42511e9e7e6d5cb6b22298b5ac96c25903af2ce",
+          12436
+        ],
+        [
+          "h2-cached-segments-v79/WiderOldSmallGate29204V10.lean",
+          "e9e4b6f6d8263db91395f2ba9e47c831b401d537a122e3d8e1d1500f95fe27b2",
+          1250
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-modular-v10.local.actual.json",
+          "d78cb80aec299a53dd25100caf782e7118b84318a1a7733894e73d3d3f926137",
+          3153
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-modular-v10.local.log",
+          "bc86e0e08663506fbeb4a3bac46f9bc9b7efd4b8cb53eb4484bd6aa1760a32bb",
+          308
+        ]
+      ],
+      "name": "H2-HARD-MODULAR-OLDGATE-V10-VERIFIED.sha256",
+      "sha256": "efc86f598c94cec33725362c224749680c41491a0b698c0e739ded1caf820b58"
+    },
+    {
+      "fileCount": 7,
+      "files": [
+        [
+          "H2-HARD-WHEEL-SLICES-V11-VERIFIED.md",
+          "652e495aad9c11f6a95b7c1e278ced4d6b9d4af09c76b46902acdc9c71452d0c",
+          1225
+        ],
+        [
+          "audit-hard-n29204-wheel-slices-v11.py",
+          "f0c115e6747038168ab2803407784c9222d7bcd4b2a28b044ff3c98b608a00b7",
+          2862
+        ],
+        [
+          "hard-n29204-wheel-slices-v11-static.raw.log",
+          "28d410740ab9f18eecdf2444553ad6058d6fb29d62670c898ecf9f76f518aa98",
+          3028
+        ],
+        [
+          "guard-hard-n29204-wheel-slices-v11.py",
+          "340d3d4deb3a0d639c8aef3fac8a3958d8b0ce237668a10626bada1ff3ec5bb1",
+          13967
+        ],
+        [
+          "h2-cached-segments-v79/WiderWheelSlices29204V11.lean",
+          "6f7f4a1f2f0b6a250c85ccf8ea2f7c029657b79198f51c550f78fa19007e2fea",
+          5417
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-slices-v11.local.actual.json",
+          "af0f9f00dc9d9bb3114d952dfe1d2e23db678fc387637639f85a4b62a2eb4800",
+          4608
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-slices-v11.local.log",
+          "1c3496248579f19281b7c8778b72d9a52b562d05c84b707a0c4fd4f393e58c71",
+          730
+        ]
+      ],
+      "name": "H2-HARD-WHEEL-SLICES-V11-VERIFIED.sha256",
+      "sha256": "3703ebaac98f81fca49b92eddc8492fd32741ed85ace7031ff93a536bff670d7"
+    },
+    {
+      "fileCount": 7,
+      "files": [
+        [
+          "H2-HARD-WHEEL-ELIGIBLE-V13-VERIFIED.md",
+          "b0061bf9a80c5e7d313e5648711ce6e26ae158513b9020b075eb9198e8b9b52f",
+          1256
+        ],
+        [
+          "guard-hard-n29204-wheel-eligible-v13.py",
+          "bd11cb27bb005128474dc6b700bf965e721de648009f27bff2d92f26d7cf6461",
+          16493
+        ],
+        [
+          "hard-n29204-wheel-eligible-v12-static.json",
+          "234fd06a4295fced623585405124dbbd123b7576f59dc31c47b6c366fb167089",
+          2402
+        ],
+        [
+          "hard-n29204-wheel-eligible-v13-static.json",
+          "54dcc6ea0aad393c40692e47eb4f615af65ff60fb9d59dd46a4e5f324d46ad2b",
+          538
+        ],
+        [
+          "h2-cached-segments-v79/WiderWheelEligible29204V13.lean",
+          "554f159f2f36f52493fccda79e5feaeb386f3c5832787cdf8376f2f5d7c8674c",
+          6643
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-eligible-v13.local.actual.json",
+          "97a1e8689bec669d5292e75a4059f74906c52c4d38cdee44f37794f48fa9af96",
+          5475
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-eligible-v13.local.log",
+          "56ecb49541c4c78b479cc2c809c5b7cbfad7a2b6f4fe8b510fe1c80cd88a2b89",
+          898
+        ]
+      ],
+      "name": "H2-HARD-WHEEL-ELIGIBLE-V13-VERIFIED.sha256",
+      "sha256": "1662d9b528fd1a79293a1674b943809c501a7dae55b9e80da5aa0d0c596db350"
+    },
+    {
+      "fileCount": 7,
+      "files": [
+        [
+          "H2-HARD-WHEEL-STREAM149PLUS-V14-VERIFIED.md",
+          "fcb42933e630c24d6591b18adf9f88dbe20a39d900eb90d2bffe9ebcb441f760",
+          1028
+        ],
+        [
+          "prepare-hard-wheel-stream149plus-v14.py",
+          "9b77d0b507dfe3ce82032d9c3466830cc620e6ec25022608573e8dc6a2ab1aab",
+          4334
+        ],
+        [
+          "hard-n29204-wheel-stream149plus-v14-static.json",
+          "0459545e869ff599e307c1d542eddc03520810ea3ba1d7301df00b0ea376e99c",
+          10505
+        ],
+        [
+          "guard-hard-n29204-wheel-stream149plus-v14.py",
+          "162f62379da1ca4b87526b7f8cd5bfe33ba13b018cce14216e0dfa7b3a537d96",
+          17466
+        ],
+        [
+          "h2-cached-segments-v79/WiderWheelStream149PlusV14.lean",
+          "767d80f531dcb75e437d83dbe5f02e0c29a75633bb27c2b329010cb1781d1b70",
+          4448
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-stream149plus-v14.local.actual.json",
+          "f9eff954b525e2067724abc45e92d1baf5f9915c902d26b926a42f564a69e182",
+          6052
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-stream149plus-v14.local.log",
+          "ddeffb1079fc57263df8e701203fa1bad276fb925116ce2fda65d5dd1d90b5c9",
+          962
+        ]
+      ],
+      "name": "H2-HARD-WHEEL-STREAM149PLUS-V14-VERIFIED.sha256",
+      "sha256": "e11bceb57a234a18ebbf7213dc95ffe16c33dfa6a430b5fa18cf30de97921120"
+    },
+    {
+      "fileCount": 7,
+      "files": [
+        [
+          "H2-HARD-WHEEL-STREAM149MINUS-V15-VERIFIED.md",
+          "f1dfdef3cfeaa02b57329f4f84e2c8e44edcc01279a420c6880bb186b2cb8a8d",
+          837
+        ],
+        [
+          "prepare-hard-wheel-remaining-v15-v17.py",
+          "51a4eff386b5d78952563447b5f3d4256b131e1ef7ce6ad48a7cd36bc362fc16",
+          4702
+        ],
+        [
+          "hard-n29204-wheel-stream149minus-v15-static.json",
+          "7c817b97487dfdcecbd9e41b82a70d7ea5e6ca89738f38a30058eeae7a9b0a05",
+          10611
+        ],
+        [
+          "guard-hard-n29204-wheel-stream149minus-v15.py",
+          "1ae7ccb6c84136a09859ac38953fa5e900588cc2abc7ac832f36c82a2ded57ab",
+          18428
+        ],
+        [
+          "h2-cached-segments-v79/WiderWheelStream149MinusV15.lean",
+          "c0e12a0966305a6a210b973f9fd0e405f3aca75c19629fc7da4519b9a2b2582c",
+          4476
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-stream149minus-v15.local.actual.json",
+          "4d13e3a974afbbbe5ffc7deae0d270bc30c0e943f38bb437bc1c40ee1e17b687",
+          6356
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-stream149minus-v15.local.log",
+          "000ddca8f43c37dd63ef792be4e1d89045db0e23a6e631d1495e31f408886002",
+          977
+        ]
+      ],
+      "name": "H2-HARD-WHEEL-STREAM149MINUS-V15-VERIFIED.sha256",
+      "sha256": "e03422fa3a440af9c893ecacf0ed6ed5aabe7f0a0106a4914b7664ab4265bd11"
+    },
+    {
+      "fileCount": 7,
+      "files": [
+        [
+          "H2-HARD-WHEEL-STREAM49PLUS-V16-VERIFIED.md",
+          "42b56f5fe83d9212fc364c754647512e3c0f4f776e0f8a63818a234848e35ead",
+          1000
+        ],
+        [
+          "prepare-hard-wheel-remaining-v15-v17.py",
+          "51a4eff386b5d78952563447b5f3d4256b131e1ef7ce6ad48a7cd36bc362fc16",
+          4702
+        ],
+        [
+          "hard-n29204-wheel-stream49plus-v16-static.json",
+          "06918262030a85c8b8c4647929dd7df031a3bde65cf37907d794e4dad8d5f761",
+          30997
+        ],
+        [
+          "guard-hard-n29204-wheel-stream49plus-v16.py",
+          "f42148c3da598877fd396468b6e79cdc50c824791fc314f9f768be022d349029",
+          19579
+        ],
+        [
+          "h2-cached-segments-v79/WiderWheelStream49PlusV16.lean",
+          "b937a86d58db1502118700f127180826069c58d1a3e749eea99c5f8954cf2518",
+          10248
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-stream49plus-v16.local.actual.json",
+          "84e394cb9d66bd0bc9dca364a138578d61fa20f18eccd29d99071b87de87de5d",
+          10769
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-stream49plus-v16.local.log",
+          "930f8e85fe83527bf1581e6361fec1048a8593a20971d8da72d71c85c829b980",
+          2455
+        ]
+      ],
+      "name": "H2-HARD-WHEEL-STREAM49PLUS-V16-VERIFIED.sha256",
+      "sha256": "f6a93b450e99157a2b6746221c55960a284ad3e416bcd49992df6d79800c397b"
+    },
+    {
+      "fileCount": 8,
+      "files": [
+        [
+          "H2-HARD-WHEEL-STREAM49MINUS-V17-VERIFIED.md",
+          "98dd6623e61198eddf79b49f3724812106354789634aca5fd2026399acf4072f",
+          998
+        ],
+        [
+          "H2-HARD-WHEEL-FOUR-STREAMS-V17-LITERAL-LEDGER.json",
+          "b08859fe49129f7e25d93fbe5d16d62ac5be53461a3da09038ffe4262de18787",
+          3340
+        ],
+        [
+          "prepare-hard-wheel-remaining-v15-v17.py",
+          "51a4eff386b5d78952563447b5f3d4256b131e1ef7ce6ad48a7cd36bc362fc16",
+          4702
+        ],
+        [
+          "hard-n29204-wheel-stream49minus-v17-static.json",
+          "95ed8f82a8ed6dcc827b29bf58a1de2605b97883bf9d4f821bd2e729f3a00a2a",
+          31060
+        ],
+        [
+          "guard-hard-n29204-wheel-stream49minus-v17.py",
+          "7309bed74a36cea5408d77da2400392dadf3cf04fabebb8f2eb08b1cf260aea3",
+          20684
+        ],
+        [
+          "h2-cached-segments-v79/WiderWheelStream49MinusV17.lean",
+          "cb22c70cef03dd040b5353257319ce21ae0e86b539148d73d6be1fd30ccf8f2b",
+          10667
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-stream49minus-v17.local.actual.json",
+          "2284e17d43726e7ed15ca603651c72ec104234ec590f7a1206206c0c5f6e6990",
+          11315
+        ],
+        [
+          "h2-cached-segments-v79/hard-n29204-wheel-stream49minus-v17.local.log",
+          "e6c471e212a862858f7e329cb9be8860629fe443fa01dc64f8e9709f21608e8d",
+          2547
+        ]
+      ],
+      "name": "H2-HARD-WHEEL-STREAM49MINUS-V17-VERIFIED.sha256",
+      "sha256": "d1ba6477c8055f5d1db0338c383d4c63560ac8ee61608be50fbf21f8775a508f"
+    }
+  ],
+  "case": 29204,
+  "caseWindow": [
+    29204,
+    29204
+  ],
+  "combinedUniqueLocalCases": 6305,
+  "conditional": false,
+  "contiguousCountUnchanged": 6304,
+  "newNoncontiguousCases": 1,
+  "officialStock": false,
+  "proofName": "WiderHardRow29204V18.actualComparison",
+  "registeredH2Cases": 27004,
+  "verifiedV18ActualSHA": "77e052be0d1712bff55d14843b9c273ad2da7b819b83405a6b61a521cae527cd",
+  "verifiedV18Artifact": [
+    "WiderHardRow29204V18.olean",
+    15816,
+    "fae5274f546fbca1fb957b3b2d81d7ec09b4cba7133264fa4e8970b0ba7a596e"
+  ],
+  "verifiedV18RawSHA": "b86a8075931acf412f4a750be393034623886de344dee36860df00d69fdc34d7",
+  "verifiedV18SourceSHA": "9e31de51c0d161de028ccc2eea2873f9fec68dd2563838945b7f04814469c16a",
+  "wholeH2": false
+}
