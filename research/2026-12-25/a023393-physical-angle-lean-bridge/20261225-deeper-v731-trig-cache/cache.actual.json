@@ -1,0 +1,79 @@
+{
+  "acceptedNamedImport": true,
+  "actualExit": 0,
+  "after": {
+    "Mathlib.Algebra.Field.NegOnePow": [
+      10960,
+      "e39b546a6e69f0c8bae808d11d4679ce7fe4921edbd5918611e30633f9fbb26a"
+    ],
+    "Mathlib.Algebra.Field.Periodic": [
+      84896,
+      "ecea6c30673a4b140fdd17724541bce250428f68710210abf4b0ac247b80309e"
+    ],
+    "Mathlib.Algebra.QuadraticDiscriminant": [
+      66984,
+      "3bd9c251d1afa9052ea1a11793e08f51e30e1fe1839a203d81418be9108f050e"
+    ],
+    "Mathlib.Analysis.SpecialFunctions.Exp": [
+      125560,
+      "1a7b6980ff4f2eb0a965af8d9ce4f257e38e7ece149ae9db21651fb01db0be67"
+    ],
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic": [
+      310304,
+      "8c2312807e275c4e12ed04799a2a2312f6bc539005554c34f055ef927e5741d1"
+    ],
+    "Mathlib.Data.Real.Basic": [
+      365504,
+      "559efb0e853f55be8ae0de97c10d22f58e7ed4b71a5e2e4c92bdfe764636b724"
+    ]
+  },
+  "cacheBytes": 127046991,
+  "cacheLogSha256": "cd26281d018bd2efbfd11214fa02ff1677904cda8d7c7fcc490c45e3ac39d6ed",
+  "caps": {
+    "floorAvailableKiB": 1572864,
+    "floorFreeBytes": 5368709120,
+    "growthBytes": 2147483648,
+    "rssKiB": 2097152,
+    "wallSeconds": 120
+  },
+  "durationSeconds": 25.519633,
+  "externalScope": "official master only",
+  "guard": null,
+  "maxDiskGrowthBytes": 510402560,
+  "observedSamples": 121,
+  "peakObservedGroupKiB": 110624,
+  "preflight": {
+    "availableKiB": 9317236,
+    "before": {
+      "Mathlib.Algebra.Field.NegOnePow": null,
+      "Mathlib.Algebra.Field.Periodic": null,
+      "Mathlib.Algebra.QuadraticDiscriminant": null,
+      "Mathlib.Analysis.SpecialFunctions.Exp": null,
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic": null,
+      "Mathlib.Data.Real.Basic": [
+        365504,
+        "559efb0e853f55be8ae0de97c10d22f58e7ed4b71a5e2e4c92bdfe764636b724"
+      ]
+    },
+    "cacheSha256": "1fd0dcbd73b22e806b49502de3a23d0b2d3e0549174aeb94884deffb2dc2fa05",
+    "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean": "4.33.1",
+    "leanExecutableSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leantarSha256": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "startFreeBytes": 10947588096
+  },
+  "sourcePackages": [
+    "formal-conjectures",
+    "mathlib",
+    "plausible",
+    "LeanSearchClient",
+    "importGraph",
+    "proofwidgets",
+    "aesop",
+    "Qq",
+    "batteries",
+    "Cli"
+  ],
+  "target": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+}
