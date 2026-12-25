@@ -1,0 +1,27 @@
+{
+  "axiomCount": 90,
+  "elapsedSec": 24.581,
+  "exit": 0,
+  "guard": null,
+  "logBytes": 7074,
+  "logSHA256": "6bb7c9498f5d562d26ce5514903904c7881dd51c32aa34224a554ed9430c4acd",
+  "minAvailableKiB": 6417264,
+  "preflight": {
+    "bytes": 87664,
+    "fixture": "h2-six-residual-ratio-batch-v27.draft.lean",
+    "sha256": "61a85189e1801728be35c13f6a4bc70da8f48ca22339f3b637713bd03f497a86",
+    "startAvailableKiB": 7098244
+  },
+  "rows": [
+    5324,
+    5383,
+    5389,
+    5405,
+    5732,
+    5765
+  ],
+  "rssPeakKiB": 3304628,
+  "scope": "six unconditional higher-cutoff H2 rows; not the whole 27,004 comparison",
+  "source": "61a85189e1801728be35c13f6a4bc70da8f48ca22339f3b637713bd03f497a86",
+  "strict": true
+}
