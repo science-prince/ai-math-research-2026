@@ -1,0 +1,89 @@
+{
+  "commonPrefixSHA": "13eba27079b7f577d8451227bcc3baf0bd7cabe76c54ebae9ceaffa9ca9f8546",
+  "core": [
+    "WiderH2AdaptiveDevCore.lean",
+    152825,
+    "20485ef28cd7e32835c4b043efb72535a082e683316b0d65be181fcaecd0f544"
+  ],
+  "fixtures": [
+    {
+      "literalRowAndWordProofSHA": "cbab0f0eff6efc5cafa484ae7af631cfa2c0ccf26862bfb1600ec7215050a3d9",
+      "scope": [
+        6197,
+        6708
+      ],
+      "standaloneSHA": "75c0a06fca8250c77edbf6865f8115038d5530fb7053a4c6eb2204062c1e4808",
+      "standaloneSource": "h2-next512-adaptive-v61.verified.lean",
+      "testFile": [
+        "KnownOrNext_6197_6708.lean",
+        14807,
+        "0dc6b27f5841dd6d64be90e5f4b4c555428734224734ee7f04a723c95ab2d64d"
+      ]
+    },
+    {
+      "literalRowAndWordProofSHA": "cd97e11d51bbb7b8267cab6123be94fff2e9e514b19e0512a7c6fb6cfde557d2",
+      "scope": [
+        6709,
+        7220
+      ],
+      "standaloneSHA": "8eacffe5fed5846646ce91946110065de119289a42bbe5461e4797395efad1e2",
+      "standaloneSource": "h2-next512-adaptive-v72.draft.lean",
+      "testFile": [
+        "KnownOrNext_6709_7220.lean",
+        13827,
+        "147d93c1702f571890187a0ea28b689dc2fa1717f5d367f23a196aedb784d60c"
+      ]
+    },
+    {
+      "literalRowAndWordProofSHA": "567c9635b30a65538dbd56887c380036b7334935f96becd52100ba3549bfeecc",
+      "scope": [
+        7221,
+        7732
+      ],
+      "standaloneSHA": "36fd9afdeba1e7d5051b4dbe7dbec60b5f6e150e59b0e83752921d054264da69",
+      "standaloneSource": "h2-next512-adaptive-v74.draft.lean",
+      "testFile": [
+        "KnownOrNext_7221_7732.lean",
+        13635,
+        "4d2ce4a281f1e7276d8aa0628f6bb0bb83047bf2cb4ba5feaabd92e256085499"
+      ]
+    }
+  ],
+  "knownRequiredCoreAudits": [
+    "WiderResidualBatch.allCertified",
+    "WiderH2Route.block_sound",
+    "WiderH2VerifiedChunk.sound",
+    "WiderH2WindowProd.glue"
+  ],
+  "knownRequiredFixtureAudit": "WiderH2WindowProd.covered",
+  "scope": "private local-development cache and literal fixtures only; no compilation and no official claim",
+  "verifiedAndStagedSources": [
+    [
+      "h2-next512-production-v39.verified.lean",
+      "97ea174196d5a5e5206e1d1ae85f7a61959491e593b9e90cdbda2f6b03642155"
+    ],
+    [
+      "h2-next512-adaptive-v41.verified.lean",
+      "e1e1dbcf4e4481792e56fc882359cdd3ba5d6b77598e3bcdb7879ffda43d25af"
+    ],
+    [
+      "h2-next512-adaptive-v61.verified.lean",
+      "75c0a06fca8250c77edbf6865f8115038d5530fb7053a4c6eb2204062c1e4808"
+    ],
+    [
+      "h2-next512-adaptive-v72.draft.lean",
+      "8eacffe5fed5846646ce91946110065de119289a42bbe5461e4797395efad1e2"
+    ],
+    [
+      "h2-next512-adaptive-v74.draft.lean",
+      "36fd9afdeba1e7d5051b4dbe7dbec60b5f6e150e59b0e83752921d054264da69"
+    ]
+  ],
+  "visibilityChanges": [
+    "WiderResidualBatch.primeLists",
+    "WiderResidualBatch.smallCoprime",
+    "WiderResidualBatch.wheeled",
+    "WiderResidualBatch.staticBounds",
+    "Decidable instance of smallCoprime"
+  ]
+}
