@@ -1,0 +1,11 @@
+{
+  "exactChange": "standard Bool.and_eq_true_iff.mpr instead of unknown Bool.and_eq_true.mpr; namespace only otherwise",
+  "previousExactActualSHA": "82682df041b3cdeb470ca098091daa5aba002f51dbd868cdf5ea850f877bcbaf",
+  "previousExactSourceSHA": "184f635afc91471eef30cc7062ab40881cbd975f01186827ce0ee05b7c476908",
+  "scope": "V13 exact narrow lexical adapter repair only; no counts or new slices",
+  "source": [
+    "WiderWheelEligible29204V13.lean",
+    6643,
+    "554f159f2f36f52493fccda79e5feaeb386f3c5832787cdf8376f2f5d7c8674c"
+  ]
+}
