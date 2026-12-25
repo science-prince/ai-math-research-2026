@@ -1,0 +1,11 @@
+{
+  "actualExit": 0,
+  "guardWallSeconds": 5,
+  "virtualMemoryKiB": 102400,
+  "cpuSeconds": 5,
+  "nice": 19,
+  "requiredAvailableKiB": 2621440,
+  "observedWrapperWallSeconds": 0.22918138,
+  "verificationSourceSha256": "34e8f1ed55f0e28c446391825efc2c417c7e9df685fee3ece349c8001b23399b",
+  "stdout": "MemAvailableKiB=6222808\nCPU=0\n{\"counts\": [{\"band\": 0, \"inputModes\": 52, \"originalModesStillUnresolved\": 34, \"remainingBranchModes\": 36, \"remainingBranches\": 5, \"roots\": 4}, {\"band\": 1, \"inputModes\": 42, \"originalModesStillUnresolved\": 25, \"remainingBranchModes\": 25, \"remainingBranches\": 4, \"roots\": 4}], \"elapsedSeconds\": 0.0975, \"newCertificateSha256\": \"70f6328bf54a273a05e5011e995e7154c968b752716bffe815af1b5d182da2f2\", \"priorCertificateSha256\": \"45e409b14fc198f8280aa692791bcb874749595e75c3ce7db906e59ca157ca47\", \"scope\": \"Exact arithmetic verification of selected closed partition and exclusions only; no graph search, recurrence or Lean check.\", \"statistics\": {\"cycleWitnesses\": 109, \"edgeChecks\": 621, \"minimumMargin\": 159, \"orderedDomains\": 0, \"radialDomains\": 0}}\n"
+}
