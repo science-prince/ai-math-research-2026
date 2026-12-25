@@ -1,0 +1,78 @@
+{
+  "scope": "V626 pointwise rational controls only; not Lean, atlas, or original theorem",
+  "phaseGates": [
+    {
+      "tag": "low mutual",
+      "angle": "377/250",
+      "degree": 10,
+      "cosineCap": "329/5329",
+      "certifiedMargin": "18757694639486438758193970597479/18442034912109375000000000000000000"
+    },
+    {
+      "tag": "low-medium",
+      "angle": "99/250",
+      "degree": 6,
+      "cosineCap": "6787/7360",
+      "certifiedMargin": "208680364548753/449218750000000000"
+    },
+    {
+      "tag": "medium mutual",
+      "angle": "127/200",
+      "degree": 6,
+      "cosineCap": "103/128",
+      "certifiedMargin": "17673696285311/46080000000000000"
+    },
+    {
+      "tag": "near low contact",
+      "angle": "603/1000",
+      "degree": 6,
+      "cosineCap": "41/50",
+      "certifiedMargin": "291003539261302719/80000000000000000000"
+    },
+    {
+      "tag": "seventh contact",
+      "angle": "27/50",
+      "degree": 6,
+      "cosineCap": "857/1000",
+      "certifiedMargin": "885628279/1250000000000"
+    }
+  ],
+  "endpointGates": [
+    {
+      "x": "69/50",
+      "y": "74/25",
+      "cap": "5555/6808",
+      "marginBelowTarget": "689/170200"
+    },
+    {
+      "x": "73/50",
+      "y": "74/25",
+      "cap": "17233/21608",
+      "marginBelowTarget": "12139/540200"
+    },
+    {
+      "x": "74/25",
+      "y": "383/100",
+      "cap": "194305/226736",
+      "marginBelowTarget": "969/28342000"
+    },
+    {
+      "x": "16/5",
+      "y": "383/100",
+      "cap": "209089/245120",
+      "marginBelowTarget": "24471/6128000"
+    }
+  ],
+  "arcGates": {
+    "piUpperStrictMargin": "36509634566082581733735904146127890505318727/89627976707971989162821357851785659790039062500",
+    "initialClosestLowSlack": "691/1500",
+    "qAtRadiusTwoSlack": "27/200",
+    "equalizeSlack": "1/20",
+    "threeMediumObstructionMargin": "107/250",
+    "mediumFlankSlack": "0",
+    "maxInnerGap": "421/500",
+    "maxCrossGap": "27/25",
+    "innerNearestSlack": "119/500",
+    "crossNearestSlack": "0"
+  }
+}
