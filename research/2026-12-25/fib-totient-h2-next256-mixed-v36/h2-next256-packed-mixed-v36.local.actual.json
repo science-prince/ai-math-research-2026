@@ -1,0 +1,38 @@
+{
+  "aggregateCapKiB": 4194304,
+  "axiomReports": 158,
+  "bytes": 163922,
+  "command": [
+    "nice",
+    "-n",
+    "19",
+    "taskset",
+    "-c",
+    "0",
+    "stdbuf",
+    "lean",
+    "--trust=0",
+    "--threads=1",
+    "h2-next256-packed-mixed-v36.draft.lean"
+  ],
+  "covered": [
+    4661,
+    4916
+  ],
+  "deadlineSec": 180,
+  "diagnostics": [],
+  "elapsedSec": 57.967,
+  "exit": 0,
+  "expectedAxiomReports": 158,
+  "fixture": "h2-next256-packed-mixed-v36.draft.lean",
+  "guard": null,
+  "logBytes": 12876,
+  "logSHA256": "b7278e088d208136b976ff7b1adf332d14ffd0c6da13946f9183f48efe8352e3",
+  "minAvailableKiB": 5787748,
+  "minHeadroomKiB": 1572864,
+  "nonstandard": [],
+  "preflightAvailableKiB": 6713352,
+  "rssPeakKiB": 2733132,
+  "sourceSHA256": "c04e87ad9410191e6ebc5c03f2acd78ae8f25eeb1fdb499ed94b12d28f74e5ad",
+  "strictClean": true
+}
