@@ -1,0 +1,4 @@
+{
+  "exit_code": 0,
+  "output": "'A023393HighestBoxTree.sqrt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393HighestBoxTree.norm_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393HighestBoxTree.check_covers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393HighestBoxTree.root_norm_ok' depends on axioms: [propext]\n'A023393HighestBoxTree.node_book_ok' depends on axioms: [propext]\n'A023393HighestBoxTree.highest_box_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ActualHighestRadial.rails_from_physics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ActualHighestRadial.cover_log_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ActualHighestRadial.root_mask_log' depends on axioms: [propext, Classical.choice, Quot.sound]\nGUARD peak_kib=832124 wall_seconds=71.6456 stop=none lean_exit=0\n"
+}
