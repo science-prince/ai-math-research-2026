@@ -1,0 +1,98 @@
+{
+  "actualElapsedSec": 4.04,
+  "actualPeakRSSKiB": 2206716,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderModularStripGenericV4.certificateSound": [
+      3.83,
+      2206716
+    ],
+    "WiderModularStripGenericV4.splitCertificate": [
+      3.83,
+      2206716
+    ],
+    "WiderModularStripGenericV4.stripManyExact": [
+      3.83,
+      2206716
+    ],
+    "WiderModularStripGenericV4.toyData": [
+      3.83,
+      2206716
+    ],
+    "WiderModularStripGenericV4.toyUnchanged": [
+      3.83,
+      2206716
+    ]
+  },
+  "capKiB": 3145728,
+  "contiguousTotalUnchanged": 6304,
+  "deadlineSec": 60,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [
+    "WiderModularStripGenericV4.certificateSound",
+    "WiderModularStripGenericV4.splitCertificate",
+    "WiderModularStripGenericV4.stripManyExact",
+    "WiderModularStripGenericV4.toyData",
+    "WiderModularStripGenericV4.toyUnchanged"
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "inputAuditSHA": "bf8b9b6b3740a978e5afbda3b1999ed0f00f487a54684494cb2a7b86d2ee7edf",
+  "minAvailableKiB": 9112492,
+  "noncontiguousNewCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderModularStripGenericV4.certificateSound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderModularStripGenericV4.splitCertificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderModularStripGenericV4.stripManyExact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderModularStripGenericV4.toyData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderModularStripGenericV4.toyUnchanged": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priorLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "rawBytes": 510,
+  "rawSHA256": "b7e5ecb31989782c2d7ceac0f637b068a6c961fefc95378a652b952ed2adeb18",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderModularStripGenericV4.olean",
+      290744,
+      "f069972f51a96b3291d975fbda0f040e83ec1b653a715159fe83be4ebfee01a7"
+    ]
+  ],
+  "scope": "Generic exact splitting and a tiny n=9 sanity certificate only; no registered H2 case or official check.",
+  "source": [
+    "WiderModularStripGenericV4.lean",
+    9828,
+    "59cf6049a49af89d4bfe51f80841ac5ea05d98fb968eb36f1b9bff8a200e3b4a"
+  ],
+  "startAvailableKiB": 9372320,
+  "strictTrustedGenericToyOnly": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "toyIndex": 9,
+  "verifiedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "verifiedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ]
+}
