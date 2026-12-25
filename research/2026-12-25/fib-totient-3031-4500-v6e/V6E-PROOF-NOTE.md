@@ -27,3 +27,5 @@ The adaptive LCM method reduces the aggregate bit-width of the ordinary-row LCM 
 Credit: the upstream registered statement is due to bigdegenenergy in #348094. The earlier interval proof [#348036](https://github.com/lefttosolve2/open-math-agents/pull/348036) supplies the LCM/support-certificate precedent, not a proof of this later interval. This work's adaptive finite-window certificate and verification are by science-prince with dot / GPT‑6.2 Sol(max).
 
 The unchanged official checker accepted these exact bytes; repository submission and eventual merge are separate statuses.
+
+Official submission: [PR #361936](https://github.com/lefttosolve2/open-math-agents/pull/361936), open awaiting upstream verdict at recording time.
