@@ -1,0 +1,144 @@
+{
+  "scope": "V644 fixed 5 rectangle rational angular controls only; no Lean or whole-original statement",
+  "cases": [
+    {
+      "range": [
+        1000,
+        1420,
+        1414,
+        1550
+      ],
+      "lowLow": {
+        "angle": "59/40",
+        "cap": "59/620",
+        "margin": "576062458337778660569/1179572502528000000000000"
+      },
+      "largerLowMid": {
+        "angle": "107/250",
+        "cap": "2735807/3011820",
+        "margin": "12714090616147610747/8823691406250000000000"
+      },
+      "smallerLowMid": "zero lower bound",
+      "threeMediumMargin": "17/500",
+      "nearSmallerLowBound": "241/400",
+      "nearSlack": "113/2000"
+    },
+    {
+      "range": [
+        1000,
+        1420,
+        1550,
+        1700
+      ],
+      "lowLow": {
+        "angle": "1381/1000",
+        "cap": "1133/6035",
+        "margin": "4032148093228358812541276756412976193/4379961600000000000000000000000000000000"
+      },
+      "largerLowMid": {
+        "angle": "103/200",
+        "cap": "539/620",
+        "margin": "1339573152007601/1428480000000000000"
+      },
+      "smallerLowMid": "zero lower bound",
+      "threeMediumMargin": "27/1000",
+      "nearSmallerLowBound": "1219/2000",
+      "nearSlack": "99/2000"
+    },
+    {
+      "range": [
+        1000,
+        1420,
+        1700,
+        1850
+      ],
+      "lowLow": {
+        "angle": "1293/1000",
+        "cap": "14389/52540",
+        "margin": "43492482581762032342355342192306517/117689600000000000000000000000000000000"
+      },
+      "largerLowMid": {
+        "angle": "577/1000",
+        "cap": "121307/144840",
+        "margin": "502728342301538485577/869040000000000000000000"
+      },
+      "smallerLowMid": "zero lower bound",
+      "threeMediumMargin": "1/1000",
+      "nearSmallerLowBound": "1271/2000",
+      "nearSlack": "47/2000"
+    },
+    {
+      "range": [
+        1000,
+        1200,
+        1850,
+        1960
+      ],
+      "lowLow": {
+        "angle": "647/500",
+        "cap": "267/980",
+        "margin": "20497476332801926217680973075657/24806250000000000000000000000000000"
+      },
+      "largerLowMid": {
+        "angle": "617/1000",
+        "cap": "128407/157620",
+        "margin": "1807334141318207185837/1891440000000000000000000"
+      },
+      "smallerLowMid": "zero lower bound",
+      "threeMediumMargin": "21/500",
+      "nearSmallerLowBound": "1189/2000",
+      "nearSlack": "129/2000"
+    },
+    {
+      "range": [
+        1200,
+        1420,
+        1850,
+        1960
+      ],
+      "lowLow": {
+        "angle": "123/100",
+        "cap": "4645/13916",
+        "margin": "1000298427814740440436487/2226560000000000000000000000"
+      },
+      "largerLowMid": {
+        "angle": "617/1000",
+        "cap": "128407/157620",
+        "margin": "1807334141318207185837/1891440000000000000000000"
+      },
+      "smallerLowMid": {
+        "angle": "7/100",
+        "cap": "305921/306720",
+        "margin": "23921398840763/153360000000000000"
+      },
+      "threeMediumMargin": "6/125",
+      "nearSmallerLowBound": "1317/2000",
+      "nearSlack": "1/2000"
+    }
+  ],
+  "common": {
+    "piUpperStrictMargin": "36509634566082581733735904146127890505318727/89627976707971989162821357851785659790039062500",
+    "equalize": "7279/127800",
+    "bBelowTwo": "1/25",
+    "qLowPairBelowHalf": "99/4802",
+    "nearestLowYieldsRAboveTwo": "1/100",
+    "midMutual": {
+      "angle": "1273/2000",
+      "cap": "328321/408321",
+      "margin": "218770681997253280811959/2090603520000000000000000000"
+    },
+    "smallLowRadiusCapLeftMargin": "624597304613106698971/193680000000000000000000",
+    "smallLowRadiusCapRightMargin": "1417318008627530575626941/13751280000000000000000000",
+    "highRequiredLeft": {
+      "angle": "263/500",
+      "cap": "4411429/5105620",
+      "margin": "2263652643534535184671/2871911250000000000000000"
+    },
+    "highRequiredRight": {
+      "angle": "263/500",
+      "cap": "2290849/2695160",
+      "margin": "11245800628033278803389/758013750000000000000000"
+    },
+    "impossibleAcrossSmallerLow": "39/1000"
+  }
+}
