@@ -1,0 +1,75 @@
+{
+  "allNamedArtifactsPresent": true,
+  "command": [
+    "lake",
+    "exe",
+    "cache",
+    "get",
+    "--repo=leanprover-community/mathlib4",
+    "--cache-from=master,legacy",
+    "Mathlib.Data.Nat.Totient",
+    "Mathlib.Data.Finset.Sort",
+    "Mathlib.Algebra.QuadraticAlgebra.Defs",
+    "Mathlib.Algebra.CharP.Lemmas",
+    "Mathlib.Algebra.Field.ZMod",
+    "Mathlib.Data.Nat.Fib.Basic",
+    "Mathlib.Data.Nat.Prime.Basic"
+  ],
+  "elapsedSec": 89.856,
+  "exactModuleNames": [
+    "Mathlib.Data.Nat.Totient",
+    "Mathlib.Data.Finset.Sort",
+    "Mathlib.Algebra.QuadraticAlgebra.Defs",
+    "Mathlib.Algebra.CharP.Lemmas",
+    "Mathlib.Algebra.Field.ZMod",
+    "Mathlib.Data.Nat.Fib.Basic",
+    "Mathlib.Data.Nat.Prime.Basic"
+  ],
+  "exit": 0,
+  "fullMathlibTopLevelOleanPresent": false,
+  "guard": null,
+  "minAvailableKiB": 8949816,
+  "minDiskBytes": 11037769728,
+  "peakKiB": 1765376,
+  "pinManifestSHA256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+  "presentAfter": [
+    [
+      "Mathlib.Data.Nat.Totient",
+      143392,
+      "57cebae18791325d02169f91912fd065aba51e3a10644a9104ae56b88c5a829b"
+    ],
+    [
+      "Mathlib.Data.Finset.Sort",
+      227216,
+      "986baabdae62034e85011aa69e51798b7cd3c93cdf7600e2a7b5794ccd898d1a"
+    ],
+    [
+      "Mathlib.Algebra.QuadraticAlgebra.Defs",
+      500224,
+      "bb2fb71fbd27ace1e7fa38de721be201849fef221b432a4ecbbd30f4d58fdc5e"
+    ],
+    [
+      "Mathlib.Algebra.CharP.Lemmas",
+      135768,
+      "4ddd34cb0f601d900bb926a72344d0af4938b444795de97cde2bb7058f30af3b"
+    ],
+    [
+      "Mathlib.Algebra.Field.ZMod",
+      58728,
+      "1e99e408925cea505f04d374a331c5f414afe16f343d56081466605dda415499"
+    ],
+    [
+      "Mathlib.Data.Nat.Fib.Basic",
+      50104,
+      "16f93518ca431c2dc746b6d697275d53c89ed9f123572b3832af48a2ce145ea3"
+    ],
+    [
+      "Mathlib.Data.Nat.Prime.Basic",
+      54168,
+      "9c30e231156e61a8947f6997857b3dc6641982127baaa54c44bea5b901e4912b"
+    ]
+  ],
+  "presentBefore": [],
+  "rawSHA256": "9ff7a355db37d15a75871ec43f7971942d74014cf192b36189f1320b6c762b9c",
+  "scope": "normal named transitive Mathlib artifact fetch only; no Lean proof/stock verdict"
+}
