@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "base": 15958,
+    "dyadic": 10592,
+    "residual": 263,
+    "wheel": 191
+  },
+  "dyadicDepths": [
+    0,
+    97,
+    2330,
+    4422,
+    2143,
+    954,
+    314,
+    196,
+    94,
+    34,
+    4,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1
+  ],
+  "format": "0 baseline-forward, 1 baseline-reverse, 2+32*wheelIndex+2*(depth-1)+dir for dyadic, 255 high cutoff; dir 0 forward and 1 reverse",
+  "from": 4501,
+  "notes": "Generated arithmetic routing witnesses only; checked by generic Lean dispatcher before any claim.",
+  "sha256": "276313c912520957919b71ad0a046fbbce4ff41e18979c644eaaa938a99bffe4",
+  "to": 31504,
+  "wheels": [
+    1,
+    30,
+    210,
+    2310,
+    30030
+  ]
+}
