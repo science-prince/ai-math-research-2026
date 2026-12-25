@@ -1,0 +1,37 @@
+{
+  "exit": 0,
+  "seconds": 125.03,
+  "guard": null,
+  "peak_rss_bytes": 4481302528,
+  "minimum_available_bytes": 10345132032,
+  "fixture_sha256": "5f70c0998f9103fe089be8789aa845386fad89e5295f99a8e87cc4e9d5374bd5",
+  "log_sha256": "cb1933de2aaa4b20c2bb5d850bb53c811144c2da430a1a0ce61c35b2794f50af",
+  "log_bytes": 769,
+  "strict_endpoints_pass": true,
+  "axiom_audits": [
+    "wheelBool_sound",
+    "okWheel0",
+    "okWheel1",
+    "exception0",
+    "exception1",
+    "checkedEnd3031",
+    "checkedEnd3703"
+  ],
+  "samples": [
+    [
+      40.1,
+      3.041,
+      10.793
+    ],
+    [
+      80.4,
+      3.585,
+      10.235
+    ],
+    [
+      120.5,
+      4.112,
+      9.696
+    ]
+  ]
+}
