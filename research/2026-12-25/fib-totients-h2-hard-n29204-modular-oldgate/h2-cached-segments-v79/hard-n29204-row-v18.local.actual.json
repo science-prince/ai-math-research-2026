@@ -1,0 +1,156 @@
+{
+  "actualElapsedSec": 5.86,
+  "actualPeakRSSKiB": 2370824,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderHardRow29204V18.actualComparison": [
+      5.646,
+      0
+    ],
+    "WiderHardRow29204V18.actualOriginalPrimeLists": [
+      5.646,
+      0
+    ],
+    "WiderHardRow29204V18.actualOriginalWheel": [
+      5.646,
+      0
+    ]
+  },
+  "capKiB": 3670016,
+  "caseWindow": [
+    29204,
+    29204
+  ],
+  "contiguousTotalUnchanged": 6304,
+  "deadlineSec": 75,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [
+    "WiderHardRow29204V18.actualComparison",
+    "WiderHardRow29204V18.actualOriginalPrimeLists",
+    "WiderHardRow29204V18.actualOriginalWheel"
+  ],
+  "floorKiB": 1572864,
+  "fourProgressionArtifacts": [
+    [
+      "WiderWheelStream49PlusV16.olean",
+      147920,
+      "cacfc1e8d6e486aeb9a255434c9e5bd27bc56041969e4e3d050e43abd8732f87"
+    ],
+    [
+      "WiderWheelStream49MinusV17.olean",
+      152952,
+      "39b6e4e26e4b370f016a9843aa57edde3e1bead82db75eb3ca11b0ed14d917c7"
+    ],
+    [
+      "WiderWheelStream149PlusV14.olean",
+      93440,
+      "7769eccfc3bb745067c5466b1953863fcd575b5973c6a8fcebbe807522c80dd5"
+    ],
+    [
+      "WiderWheelStream149MinusV15.olean",
+      93616,
+      "37ca734856ed25f1bb2a8b7b58537d05b7711e483b328192048c1765da369355"
+    ]
+  ],
+  "guard": null,
+  "minAvailableKiB": 8942332,
+  "negative149ActualSHA": "4d13e3a974afbbbe5ffc7deae0d270bc30c0e943f38bb437bc1c40ee1e17b687",
+  "negative49ActualSHA": "2284e17d43726e7ed15ca603651c72ec104234ec590f7a1206206c0c5f6e6990",
+  "noncontiguousNewCases": 1,
+  "officialStockVerified": false,
+  "originalAdmissibleTerms": 20982,
+  "originalBaselineActualSHA": "d37318aaa484edd39c10bea81546547a1ac30098776550ef3c387a5348236c17",
+  "originalBaselineSource": [
+    "WiderHardCase29204V1.lean",
+    1418,
+    "7f796c93199285d5af4e09564c8a4511536fc66b6bc9fbe16bb551ede9bac493"
+  ],
+  "originalGapActualSHA": "af0f9f00dc9d9bb3114d952dfe1d2e23db678fc387637639f85a4b62a2eb4800",
+  "originalRowByteNormalizedSHA": "f2e563a3b509d283ab67b51ffcb60dede8aa14792f759462b9fbaf952ded718a",
+  "originalSmallGateActualSHA": "d78cb80aec299a53dd25100caf782e7118b84318a1a7733894e73d3d3f926137",
+  "originalWheelNumericReplaySHA": "28d410740ab9f18eecdf2444553ad6058d6fb29d62670c898ecf9f76f518aa98",
+  "parsedAudits": {
+    "WiderHardRow29204V18.actualComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardRow29204V18.actualOriginalPrimeLists": [],
+    "WiderHardRow29204V18.actualOriginalWheel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "positive149ActualSHA": "f9eff954b525e2067724abc45e92d1baf5f9915c902d26b926a42f564a69e182",
+  "positive49ActualSHA": "84e394cb9d66bd0bc9dca364a138578d61fa20f18eccd29d99071b87de87de5d",
+  "priorLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "rawBytes": 279,
+  "rawSHA256": "b86a8075931acf412f4a750be393034623886de344dee36860df00d69fdc34d7",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderHardRow29204V18.olean",
+      15816,
+      "fae5274f546fbca1fb957b3b2d81d7ec09b4cba7133264fa4e8970b0ba7a596e"
+    ]
+  ],
+  "scope": "Exact one original registered H2 comparison, n29204 only; not an H2 interval or official stock result.",
+  "source": [
+    "WiderHardRow29204V18.lean",
+    1103,
+    "9e31de51c0d161de028ccc2eea2873f9fec68dd2563838945b7f04814469c16a"
+  ],
+  "startAvailableKiB": 9376808,
+  "streamBounds": [
+    [
+      49,
+      98,
+      1,
+      11,
+      18298,
+      15,
+      143,
+      8185,
+      1358
+    ],
+    [
+      49,
+      98,
+      97,
+      10,
+      18297,
+      15,
+      143,
+      8184,
+      1373
+    ],
+    [
+      149,
+      298,
+      1,
+      4,
+      6018,
+      13,
+      47,
+      2307,
+      1187
+    ],
+    [
+      149,
+      298,
+      297,
+      3,
+      6017,
+      13,
+      47,
+      2306,
+      1180
+    ]
+  ],
+  "strictTrustedFullOriginalRow": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "totalUniqueSlices": 380,
+  "verifiedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "width128WheelDigest": "f86388c54e153c1cd0911e6f82652c20c7df6b2cc4b7cc9d25be74787e1d1d49"
+}
