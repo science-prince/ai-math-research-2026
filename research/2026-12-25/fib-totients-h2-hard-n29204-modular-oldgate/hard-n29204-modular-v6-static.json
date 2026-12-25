@@ -1,0 +1,12 @@
+{
+  "baseSourceSHA256": "9928f72004a8890f1426e345c1f4be24a4ed94baf1a71d9482d94b08b94491dc",
+  "composition": "typed appendAll and explicit splitCertificate/certificateSound; no simplification of concrete residue predicates",
+  "observedFailedBaseActualSHA": "8f7ec6f870f8459087c4341ff04c725ee8eefc8ebd01bb4e4384d5f74828f716",
+  "sameExactNumericPrefix": true,
+  "sameProofTarget": "original n29204 smallCoprime + exact cofactor, no row",
+  "source": [
+    "WiderModularStrip29204V6.lean",
+    5615,
+    "17cfe283d10c14a271da91604f9632e10b39aa852e9534b1ef514302734991e4"
+  ]
+}
