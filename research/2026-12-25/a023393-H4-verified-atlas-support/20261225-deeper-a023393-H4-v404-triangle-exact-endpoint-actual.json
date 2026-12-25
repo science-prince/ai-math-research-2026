@@ -1,0 +1,9 @@
+{
+  "preflight": {
+    "output": "SOURCE 12928 70de80248bef1ed944ce9cc3a4233dbf1f123e0e8b85ba773390e558695f225f\nMEM_AVAILABLE_KIB 7109468\n"
+  },
+  "actual": {
+    "exit_code": 0,
+    "output": "'A023393FastPackedGraph.atomFast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393FastPackedGraph.admissibleFast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393FastPackedConcreteControl.six_recipes_reduce' does not depend on any axioms\n'A023393ExactRadialBounds.covers_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ExactRadialBounds.square_sum_from_signed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ExactRadialBounds.sqrt_floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ExactRadialBounds.tighten_from_squared_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ExactRadialBounds.ordered_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ExactRadialBounds.ordered_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OrderedTwoCorner.positive_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OrderedTwoCorner.diag_anti' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OrderedTwoCorner.diag_frozen_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]\nGUARD peak_kib=831860 wall_seconds=5.4313 stop=none lean_exit=0\n"
+  }
+}
