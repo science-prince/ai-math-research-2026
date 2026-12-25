@@ -1,0 +1,7 @@
+# Eighth exact H2 window with verified modular row reuse
+
+The unconditional local theorem WiderH2Segment11317ModularV23.covered checks every original comparison n=11,317…11,828, 512 cases. All 16 original packed route words and the 11 other explicit residual rows are unchanged. The unchanged comparison at n=11,570 is imported from the exact previously checked low-memory V22 theorem instead of redoing its old wheel computation. The independent original-input replay passed all 512 comparisons, counting all 9,840 residual probes across 12 markers including the imported row.
+
+Strict Lean 4.33.1 --trust=0 --threads=1, one CPU, nice 19, actual EXIT 0 in 63.130 seconds, peak 4,040,416 KiB. All emitted axioms are standard; no warning, error, or guard stop. Exported artifact 895,040 B with SHA c63f092dde224997753bf026a7cf1162f123fbd7d6ae909a2ac191634f5f7e5b. The same-byte V75 core and exact V22 prerequisite artifact were pinned before and after the run. No timed baseline for the original eighth window, so no claimed measured speedup.
+
+New contiguous count is 7,328 from n=4,501 to n=11,828. Only 511 unique cases are new compared with the ledger plus both previously disjoint proofs because n=11,570 is now included in the contiguous interval. The remaining independent n=29,204 yields 7,329 unique verified comparisons out of 27,004. This is a strict local result only, not an official stock result, submission, or complete H2 proof.
