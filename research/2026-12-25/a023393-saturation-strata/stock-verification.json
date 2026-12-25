@@ -1,0 +1,38 @@
+{
+  "exit": 0,
+  "guard": null,
+  "elapsed": 380.77035004799836,
+  "peakSampledTotalRssKiB": 5083600,
+  "verdict": {
+    "file": "reductions/oeis-a023393.R1.H2.R2.H1.R1.lean",
+    "type": "reduction",
+    "problem": "oeis-a023393.R1.H2.R2.H1.R1",
+    "hypotheses": [
+      "let D : ℝ → ℝ → ℝ → ℝ := fun a b z => a^2+b^2-2*a*b*z\n  ∀ r θ : Fin 14 → ℝ,\n    (∀ i, 1 ≤ r i ∧ r i ≤ (5013/1000 : ℝ) ∧\n      (r i < (4216/1000 : ℝ) ∨ r i = (5013/1000 : ℝ))) →\n    (∀ i, 0 ≤ θ i ∧ θ i ≤ Real.pi) →\n    (∀ i j, i ≠ j →\n      4 ≤ D (r i) (r j) (Real.cos (θ j-θ i)) ∧\n      4 ≤ D (r i) (r j) (-Real.cos (θ j-θ i))) →\n    let count := (Finset.univ.filter (fun i => r i = (5013/1000 : ℝ))).card\n    (count = 3 ∨ count = 4) → False",
+      "let D : ℝ → ℝ → ℝ → ℝ := fun a b z => a^2+b^2-2*a*b*z\n  ∀ r θ : Fin 14 → ℝ,\n    (∀ i, 1 ≤ r i ∧ r i ≤ (5013/1000 : ℝ) ∧\n      (r i < (4216/1000 : ℝ) ∨ r i = (5013/1000 : ℝ))) →\n    (∀ i, 0 ≤ θ i ∧ θ i ≤ Real.pi) →\n    (∀ i j, i ≠ j →\n      4 ≤ D (r i) (r j) (Real.cos (θ j-θ i)) ∧\n      4 ≤ D (r i) (r j) (-Real.cos (θ j-θ i))) →\n    let count := (Finset.univ.filter (fun i => r i = (5013/1000 : ℝ))).card\n    count = 5 → False",
+      "let D : ℝ → ℝ → ℝ → ℝ := fun a b z => a^2+b^2-2*a*b*z\n  ∀ r θ : Fin 14 → ℝ,\n    (∀ i, 1 ≤ r i ∧ r i ≤ (5013/1000 : ℝ) ∧\n      (r i < (4216/1000 : ℝ) ∨ r i = (5013/1000 : ℝ))) →\n    (∀ i, 0 ≤ θ i ∧ θ i ≤ Real.pi) →\n    (∀ i j, i ≠ j →\n      4 ≤ D (r i) (r j) (Real.cos (θ j-θ i)) ∧\n      4 ≤ D (r i) (r j) (-Real.cos (θ j-θ i))) →\n    let count := (Finset.univ.filter (fun i => r i = (5013/1000 : ℝ))).card\n    count = 6 → False",
+      "let D : ℝ → ℝ → ℝ → ℝ := fun a b z => a^2+b^2-2*a*b*z\n  ∀ r θ : Fin 14 → ℝ,\n    (∀ i, 1 ≤ r i ∧ r i ≤ (5013/1000 : ℝ) ∧\n      (r i < (4216/1000 : ℝ) ∨ r i = (5013/1000 : ℝ))) →\n    (∀ i, 0 ≤ θ i ∧ θ i ≤ Real.pi) →\n    (∀ i j, i ≠ j →\n      4 ≤ D (r i) (r j) (Real.cos (θ j-θ i)) ∧\n      4 ≤ D (r i) (r j) (-Real.cos (θ j-θ i))) →\n    let count := (Finset.univ.filter (fun i => r i = (5013/1000 : ℝ))).card\n    count = 7 → False"
+    ],
+    "module": "OMAReductions.R_oeis_a023393_R1_H2_R2_H1_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_oeis_a023393_R1_H2_R2_H1_R1.main",
+    "imports": "OMAReductions.R_oeis_a023393_R1_H2_R2",
+    "errors": [],
+    "target": "OMA.R_oeis_a023393_R1_H2_R2.H1",
+    "prerequisite": "reductions/oeis-a023393.R1.H2.R2.lean",
+    "needsReduction": "oeis-a023393.R1.H2.R2",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMA guard: ok\nOMA_AUDIT_9f75c9fe639728f59b4ddc449a869b32\n'OMA.R_oeis_a023393_R1_H2_R2_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "source_sha256": "2b1719c559e8d91f885771db83145c4d214f1344af9907e0b2b63bfb80ceb546",
+  "source_git_blob": "37b89fe3fe0d90c4d0d7d669f6fabf09542396b7",
+  "checker_git_blob": "d399e72ec239fd59ca92b7bc720d42580d471c12",
+  "lint_git_blob": "b8bb36bea38d803f3297a3d4b675f6c919177073",
+  "official_base": "ef3ceea3df91b149f95b0ebaa15cf7b661417fa0",
+  "fork_head": "44c5c7ae0aaf922af789f964fbdd78eeb5fa9eb1",
+  "toolchain": "Lean 4.33.1; FC 9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "scope": "Conditional four-stratum reduction; not original solution."
+}
