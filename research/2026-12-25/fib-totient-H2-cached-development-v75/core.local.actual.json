@@ -1,0 +1,57 @@
+{
+  "actualMinAvailableKiB": 5874336,
+  "actualPeakRSSKiB": 2530020,
+  "capKiB": 4456448,
+  "deadlineSec": 180,
+  "diagnostics": [],
+  "elapsedSec": 59.801,
+  "exit": 0,
+  "expectedAudits": [
+    "WiderH2Route.block_sound",
+    "WiderH2VerifiedChunk.sound",
+    "WiderH2WindowProd.glue",
+    "WiderResidualBatch.allCertified"
+  ],
+  "guard": null,
+  "manifestSHA": "cee6b80f5118ff942e2f2967d4e963ef3d25c8deba81a5da9611482b325757a9",
+  "parsedAudits": {
+    "WiderH2Route.block_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderH2VerifiedChunk.sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderH2WindowProd.glue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderResidualBatch.allCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "phase": "core",
+  "rawBytes": 351,
+  "rawSHA256": "9017f530512b590a8d7de01d9e6a4e4f10efbf2ee117180f49ba8232d27fd9e8",
+  "resultingArtifacts": [
+    [
+      "WiderH2AdaptiveDevCore.olean",
+      6028464,
+      "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+    ]
+  ],
+  "scope": "private local benchmark/compiled dev cache only; not official H2",
+  "source": [
+    "WiderH2AdaptiveDevCore.lean",
+    152825,
+    "20485ef28cd7e32835c4b043efb72535a082e683316b0d65be181fcaecd0f544"
+  ],
+  "startAvailableKiB": 6496956,
+  "trustedLocalOnly": true
+}
