@@ -1,0 +1,5 @@
+# Original residual n=11,570 modular prerequisites
+
+The exact original row uses lower index 11,571 and cutoff 751,805. Strict local Lean proves the unchanged stripMany cofactor, original small-coprime predicate, cofactor coprimality with its 115-bit divisor, original prime lists, gap, and exact eligible list [551,203,87,133] in the original divisor traversal order. It reuses fully verified generic quotient arithmetic from the n=29,204 hard-row stage; the 13 split small-modulus checks and all row data here are new. No whole wheel proof or n=11,570 comparison yet.
+
+Lean 4.33.1 --trust=0 --threads=1: exit 0 in 6.862 s, peak 2,309,684 KiB, no diagnostics or resource stop. All 21 audits use only standard permitted axioms or none. Exact compiled artifact WiderHardData11570V21.olean 309,880 B, SHA-256 f4178cc86ae3d8f44cd2ea7b081b4a535bb73bbc5d81c329a2d352adfa8c73f4. No new H2 case or official result. The next exact proof needs all eight original wheel streams (80 independently replayed slices, 4,838 admitted terms).
