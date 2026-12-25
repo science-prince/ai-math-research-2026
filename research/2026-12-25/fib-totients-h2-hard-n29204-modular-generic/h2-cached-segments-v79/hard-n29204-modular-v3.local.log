@@ -1,0 +1,13 @@
+WiderModularStrip29204V3.lean:128:26: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≤ -1
+  c ≥ 1
+  b ≥ 0
+  1 ≤ a ≤ 32767
+where
+ a := ↑m
+ b := ↑F % ↑(D * J)
+ c := ↑(WiderRankFastCutoff.fastFib m)
+ d := ↑F / ↑D
+'WiderModularStrip29204V3.stripManyExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderModularStrip29204V3.certificateSound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
