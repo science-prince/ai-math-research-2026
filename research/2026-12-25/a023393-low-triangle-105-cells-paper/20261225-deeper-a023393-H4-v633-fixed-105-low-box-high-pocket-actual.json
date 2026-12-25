@@ -1,0 +1,145 @@
+{
+  "program": "V633",
+  "sourceBytes": 3626,
+  "sourceSHA256": "c3ba20e9a4ec11b5d4c165f60c68ef20db48fcbdc5168f7df3299c53f40cb8e0",
+  "actualExit": 0,
+  "preflightKiB": 6629616,
+  "guard": {
+    "oneCpu": true,
+    "nice": 19,
+    "maxVirtualMiB": 100,
+    "cpuSeconds": 4,
+    "outerWallSeconds": 4.8
+  },
+  "result": {
+    "anglesEvaluated": 262,
+    "closed": 105,
+    "elapsedSeconds": 0.024165,
+    "ends": [
+      1420,
+      1460,
+      1500,
+      1540,
+      1580,
+      1620,
+      1660,
+      1700,
+      1740,
+      1780,
+      1820,
+      1860,
+      1900,
+      1940,
+      1960
+    ],
+    "greatestCap": 3796,
+    "inputCells": 105,
+    "minimumAllGapMarginTicks": 15422,
+    "minimumThreeCaseMargin": 134554,
+    "moderateCap": 3195,
+    "phaseScale": 1000000,
+    "scope": "fixed 105 sorted low cells; analytic projection exact arithmetic only, not Lean or official",
+    "unresolved": []
+  },
+  "limitingCases": {
+    "worst": {
+      "angles": [
+        138824,
+        202495,
+        202660,
+        387915,
+        174335,
+        166227
+      ],
+      "box": [
+        1420,
+        1460,
+        1940,
+        1960
+      ],
+      "closed": true,
+      "margins": {
+        "acrossLowA": 158980,
+        "acrossLowB": 15422,
+        "insideEitherArc": 69796
+      },
+      "nearTicks": [
+        206930,
+        270601
+      ],
+      "refinedMinima": [
+        2936,
+        2646
+      ],
+      "threeMargin": 134554,
+      "why": "gap_budget"
+    },
+    "nearby": {
+      "angles": [
+        138824,
+        202495,
+        202660,
+        387915,
+        174335,
+        166227
+      ],
+      "box": [
+        1420,
+        1460,
+        1940,
+        1960
+      ],
+      "closed": true,
+      "margins": {
+        "acrossLowA": 158980,
+        "acrossLowB": 15422,
+        "insideEitherArc": 69796
+      },
+      "nearTicks": [
+        206930,
+        270601
+      ],
+      "refinedMinima": [
+        2936,
+        2646
+      ],
+      "threeMargin": 134554,
+      "why": "gap_budget"
+    },
+    "types": {
+      "gap_budget": 105
+    },
+    "gateMin": {
+      "insideEitherArc": {
+        "box": [
+          1420,
+          1460,
+          1940,
+          1960
+        ],
+        "margin": 69796
+      },
+      "acrossLowA": {
+        "box": [
+          1420,
+          1460,
+          1420,
+          1460
+        ],
+        "margin": 34684
+      },
+      "acrossLowB": {
+        "box": [
+          1420,
+          1460,
+          1940,
+          1960
+        ],
+        "margin": 15422
+      }
+    },
+    "leastRefinedA": 2793,
+    "leastRefinedB": 2646
+  },
+  "scope": "Exact finite arithmetic only; no Lean, official, or all-H4 claim."
+}
