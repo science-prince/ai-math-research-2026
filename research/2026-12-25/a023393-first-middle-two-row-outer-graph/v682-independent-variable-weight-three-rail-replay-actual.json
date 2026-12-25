@@ -1,0 +1,11 @@
+{
+  "exit": 0,
+  "sourceSha256": "ae40f23d984a3d51169c3e17f7853857f4692d6a39563f87966274d279a54b64",
+  "observedOuterWall": 0.113478624,
+  "wallCapSeconds": 5,
+  "nice": 19,
+  "cpuSecondsCap": 5,
+  "virtualKiBCap": 122880,
+  "requiredAvailableKiB": 2621440,
+  "actualStdout": "MemAvailableKiB=9369684\nCPU=0\n{\"audits\": {\"edgeTerms\": 16768, \"quadratics\": 192, \"single\": 13, \"variable\": 3, \"variableOnly\": 0, \"vertexRecipes\": 2432}, \"elapsedSeconds\": 0.140645, \"minimumNormalizedMarginTicks\": \"366\", \"remainingBranchModes\": 21, \"remainingOriginalModes\": 4, \"scope\": \"Independent exact arithmetic replay of V680 13 single and 3 variable/comparable common-cycle witnesses, no graph search or Lean.\"}\n"
+}
