@@ -1,0 +1,9 @@
+{
+  "preflight": {
+    "output": "SOURCE 22966 e829b1795340f821b4d2c122094d7f7cd003fe23792e1705634ffc86e9c99b96\nMEM_AVAILABLE_KIB 7093532\n"
+  },
+  "actual": {
+    "exit_code": 0,
+    "output": "'A023393PackedLowAtlas.table_good' does not depend on any axioms\n'A023393PackedLowAtlas.actual_boxes_good' does not depend on any axioms\n'A023393PackedLowAtlas.covering_0' does not depend on any axioms\n'A023393PackedLowAtlas.first_mask_checked' depends on axioms: [propext, Quot.sound]\n'A023393PackedLowAtlas.covering_1' does not depend on any axioms\n'A023393PackedLowAtlas.middle_mask_checked' depends on axioms: [propext, Quot.sound]\nGUARD peak_kib=831888 wall_seconds=42.7496 stop=none lean_exit=0\n"
+  }
+}
