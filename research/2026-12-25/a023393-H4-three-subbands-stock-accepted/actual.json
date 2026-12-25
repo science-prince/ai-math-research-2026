@@ -1,0 +1,36 @@
+{
+  "exit": 0,
+  "guard": null,
+  "elapsed": 607.5855820089928,
+  "peakSampledTotalRssKiB": 3642236,
+  "minimumAvailableKiB": 5816080,
+  "startAvailableKiB": 6750912,
+  "capKiB": 4718592,
+  "floorKiB": 1572864,
+  "outerSeconds": 900,
+  "candidateSHA256": "14cd917c889af2cf96310ce07a0cea18d31c8c389e94abd51a61917622098390",
+  "logSHA256": "ff4479ab5302d165cc39a486c3af83584c311afec8ca1e8ba985b8413d330b7c",
+  "verdict": {
+    "file": "reductions/oeis-a023393.R1.H2.R2.H1.R1.H4.R1.H4.R1.lean",
+    "type": "reduction",
+    "problem": "oeis-a023393.R1.H2.R2.H1.R1.H4.R1.H4.R1",
+    "hypotheses": [
+      "let D : \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d := fun a b z => a^2+b^2-2*a*b*z\n  \u2200 r \u03b8 : Fin 14 \u2192 \u211d,\n    Monotone r \u2192\n    (\u2200 i, 1 \u2264 r i) \u2192\n    (\u2200 i : Fin 14, 7 \u2264 i \u2192 r i = (5013/1000:\u211d)) \u2192\n    (\u2200 i, 0 \u2264 \u03b8 i \u2227 \u03b8 i \u2264 Real.pi) \u2192\n    (\u2200 i j, i \u2260 j \u2192\n      4 \u2264 D (r i) (r j) (Real.cos (\u03b8 j-\u03b8 i)) \u2227\n      4 \u2264 D (r i) (r j) (-Real.cos (\u03b8 j-\u03b8 i))) \u2192\n    ((3740/1000:\u211d) \u2264 r 6 \u2227 r 6 < (3785/1000:\u211d)) \u2192 False",
+      "let D : \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d := fun a b z => a^2+b^2-2*a*b*z\n  \u2200 r \u03b8 : Fin 14 \u2192 \u211d,\n    Monotone r \u2192\n    (\u2200 i, 1 \u2264 r i) \u2192\n    (\u2200 i : Fin 14, 7 \u2264 i \u2192 r i = (5013/1000:\u211d)) \u2192\n    (\u2200 i, 0 \u2264 \u03b8 i \u2227 \u03b8 i \u2264 Real.pi) \u2192\n    (\u2200 i j, i \u2260 j \u2192\n      4 \u2264 D (r i) (r j) (Real.cos (\u03b8 j-\u03b8 i)) \u2227\n      4 \u2264 D (r i) (r j) (-Real.cos (\u03b8 j-\u03b8 i))) \u2192\n    ((3785/1000:\u211d) \u2264 r 6 \u2227 r 6 < (3793/1000:\u211d)) \u2192 False",
+      "let D : \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d := fun a b z => a^2+b^2-2*a*b*z\n  \u2200 r \u03b8 : Fin 14 \u2192 \u211d,\n    Monotone r \u2192\n    (\u2200 i, 1 \u2264 r i) \u2192\n    (\u2200 i : Fin 14, 7 \u2264 i \u2192 r i = (5013/1000:\u211d)) \u2192\n    (\u2200 i, 0 \u2264 \u03b8 i \u2227 \u03b8 i \u2264 Real.pi) \u2192\n    (\u2200 i j, i \u2260 j \u2192\n      4 \u2264 D (r i) (r j) (Real.cos (\u03b8 j-\u03b8 i)) \u2227\n      4 \u2264 D (r i) (r j) (-Real.cos (\u03b8 j-\u03b8 i))) \u2192\n    ((3793/1000:\u211d) \u2264 r 6 \u2227 r 6 < (3796/1000:\u211d)) \u2192 False"
+    ],
+    "module": "OMAReductions.R_oeis_a023393_R1_H2_R2_H1_R1_H4_R1_H4_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_oeis_a023393_R1_H2_R2_H1_R1_H4_R1_H4_R1.main",
+    "imports": "OMAReductions.R_oeis_a023393_R1_H2_R2_H1_R1_H4_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a023393_R1_H2_R2_H1_R1_H4_R1.H4",
+    "prerequisite": "reductions/oeis-a023393.R1.H2.R2.H1.R1.H4.R1.lean",
+    "needsReduction": "oeis-a023393.R1.H2.R2.H1.R1.H4.R1",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMA guard: ok\nOMA_AUDIT_7542d2c413044c7ebb5ef77083cbe5e3\n'OMA.R_oeis_a023393_R1_H2_R2_H1_R1_H4_R1_H4_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+}
