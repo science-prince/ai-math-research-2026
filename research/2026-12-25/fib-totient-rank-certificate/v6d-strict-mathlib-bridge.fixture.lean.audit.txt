@@ -1,0 +1,13 @@
+Root independent exact Lean 4.33.1 check EXIT0; trust=0, warningAsError=true. SHA256 ba836629ff39e92207730643801dc80194e59024d9b9127390d1a105ac6ad9ce
+'_private.«lts-research-recovery».«20261225-fib-stock-wider».v6d.«v6d-strict-mathlib-bridge.fixture».0.V6IntegerMathlibBridge.integerEuler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.«lts-research-recovery».«20261225-fib-stock-wider».v6d.«v6d-strict-mathlib-bridge.fixture».0.V6IntegerMathlibBridge.natThetaUpper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.«lts-research-recovery».«20261225-fib-stock-wider».v6d.«v6d-strict-mathlib-bridge.fixture».0.V6IntegerMathlibBridge.natThetaLower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.«lts-research-recovery».«20261225-fib-stock-wider».v6d.«v6d-strict-mathlib-bridge.fixture».0.V6IntegerMathlibBridge.linearGap_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
