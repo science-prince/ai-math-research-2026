@@ -1,0 +1,5 @@
+# Generic residual certificate and two actual unconditional H2 rows
+
+Lean 4.33.1 strict trust=0, single thread, warnings-as-errors: EXIT0, 25.557 s, no resource guard, sampled peak aggregate RSS 4,058,504 KiB. All 58 audits use only standard axioms or none. The declared generic row theorem proves the full adjacent-totient inequality from the checked support lists, lower cofactor wheel gates, cap, and exact gap; the certified_rows adapter lifts an audited finite block.
+
+The existing n=4531 inequality uses F4532 as the lower-bound side (even index). The new `actualOdd_totient_gap` gives the unconditional inequality phi(F4543) != phi(F4544) with an odd lower-bound side. Crucially, small primes <=1001 are handled first by coprimality with the LCM. The modulo-4 Fibonacci lemma is applied only to large primes, so the proof does not assert that the prime 2 has residue 1 mod 4. The underlying odd-index parity argument is standard Mathlib sum-of-two-squares and mirrors the official ancestor argument. Neither the record theorem nor these two audited rows proves the other 452 residuals, the ordinary portion, or the full registered H2.
