@@ -1,0 +1,13 @@
+'WiderRankTailCore.weightedEuler' depends on axioms: [propext, Quot.sound]
+'WiderRankTailCore.mass_threshold' depends on axioms: [propext]
+'WiderRankTailCore.mass_charge' depends on axioms: [propext, Quot.sound]
+'WiderRankTailCore.bill_le' depends on axioms: [propext, Quot.sound]
+'WiderRankTailCore.dyadicWeight_full' depends on axioms: [propext, Quot.sound]
+'WiderRankTailCore.dyadicWeight_covers' depends on axioms: [propext, Quot.sound]
+'WiderRankTailCore.dyadicEuler' depends on axioms: [propext, Quot.sound]
+'WiderRankTailCore.ceilCharge_sound' depends on axioms: [propext, Quot.sound]
+'WiderRankTailCore.exactPaperTables' does not depend on any axioms
+'WiderRankTailCore.exactK3Margin' depends on axioms: [propext, Quot.sound]
+'WiderRankTailCore.exactK6Margin' depends on axioms: [propext, Quot.sound]
+
+{"exit": 0, "guard": null, "rss_max": 503688, "elapsed": 2.201}
