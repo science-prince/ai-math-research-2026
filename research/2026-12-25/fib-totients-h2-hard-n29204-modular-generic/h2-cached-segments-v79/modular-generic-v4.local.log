@@ -1,0 +1,5 @@
+'WiderModularStripGenericV4.splitCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderModularStripGenericV4.stripManyExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderModularStripGenericV4.certificateSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderModularStripGenericV4.toyData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderModularStripGenericV4.toyUnchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
