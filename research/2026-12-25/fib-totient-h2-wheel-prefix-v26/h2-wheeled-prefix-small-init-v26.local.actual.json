@@ -1,0 +1,19 @@
+{
+  "audits": 8,
+  "elapsedSec": 0.832,
+  "exit": 0,
+  "guard": null,
+  "logBytes": 632,
+  "logSHA256": "a1962bc6dd7bfd3bd2e4e9cff046c171696ebd9c16d5bbe619a25a448c604793",
+  "minAvailableKiB": 7020804,
+  "preflight": {
+    "bytes": 4211,
+    "fixture": "h2-wheeled-prefix-small-init-v26.draft.lean",
+    "sha256": "5797eba283232a93866f4ba5f6f34ec2c77ad83b13cd7b9db5c014eda8e64c96",
+    "startAvailableKiB": 7101896
+  },
+  "rssPeakKiB": 491936,
+  "scope": "generic AP wheel coverage / actual small count, not whole H2",
+  "source": "5797eba283232a93866f4ba5f6f34ec2c77ad83b13cd7b9db5c014eda8e64c96",
+  "strict": true
+}
