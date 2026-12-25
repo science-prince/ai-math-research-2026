@@ -1,0 +1,7 @@
+# Fibonacci totient H2: next 512 actual comparisons
+
+Exact V72 source (166,367 bytes, SHA-256 8eacffe5fed5846646ce91946110065de119289a42bbe5461e4797395efad1e2) passed Lean 4.33.1, trust=0, one thread, nominal 180 seconds / 4.25 GiB guard. Actual EXIT0, no diagnostic or guard, 121.565 seconds, peak aggregate RSS 3,682,116 KiB and minimum available 4,656,936 KiB. Only propext, Classical.choice, Quot.sound were printed for WiderH2WindowProd.covered. The public actual record redacts the local absolute command path and preserves the original exact artifact digest; the raw audit remains unchanged.
+
+This certifies all adjacent Fibonacci-totient inequalities for n=6709..7220. Original routes: 378 baseline, 124 ordinary dyadic, two W30 and eight adaptive higher-cutoff cases. The marker indices are 6763,6764,6824,6999,7004,7010,7063,7069. Independent exact arithmetic confirmed their candidate prime inputs, cutoffs and strict gaps before this Lean run. The proof joins sixteen 32-index word checks and two groups of marker obligations.
+
+Together with the preceding actually strict V33/V35/V36/V37/V39/V41/V61 blocks, the contiguous standalone range is now n=4501..7220, 2,720 of the registered 27,004 H2 comparisons. This is no unchecked extension of the interval, no stock/official verdict, and no whole H2 completion. Separate already merged H1 #361936 remains unchanged. Credit @bigdegenenergy for the official MSE1595838 reduction lineage; proof packet Wider / Dot, GPT-6.2 Sol(max).
