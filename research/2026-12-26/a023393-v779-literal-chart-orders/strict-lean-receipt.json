@@ -1,0 +1,10 @@
+{
+  "bytes": 115155,
+  "elapsed": 26.694084,
+  "exit": 0,
+  "peakKiB": 2156012,
+  "preflightKiB": 6895028,
+  "sha": "fcfb4f94bab56cf43ac52db1f634a135e8c198dc4d75c3ea356aad416b5d5727",
+  "stderr": "",
+  "stdout": "'A023393FinalLiteralCertificates.all_checked' depends on axioms: [propext]\n'A023393FinalLiteralCertificates.number_of_positive_cells' does not depend on any axioms\n'A023393FinalLiteralCertificates.literal_cell_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393FinalLiteralCertificates.literal_cell_has_trace_data' depends on axioms: [propext, Quot.sound]\n'A023393LiteralChartOrders.before_sound' depends on axioms: [propext, Quot.sound]\n'A023393LiteralChartOrders.order_ok_sound' depends on axioms: [propext, Quot.sound]\n'A023393LiteralChartOrders.all_chart_data' depends on axioms: [propext, Quot.sound]\n'A023393LiteralChartOrders.exact_chart_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

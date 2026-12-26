@@ -1,0 +1,5 @@
+# A023393 V779: literal chronological chart certification
+
+This stage extends the exact V775 table with the chart positions of all 940 directed step appearances. The six (layout, seam) chart pairs are parsed from the same pinned V638 shape atlas used by the independent V760 replay and matched against every exact edge. It checks that each forward edge has the correct orientation in at least one chronological inner or outer order, and that each wrapped edge is reversed. The real theorem supplies the appropriate phase inequality from the known pairwise chronology of those two lists. No numerical phase choice or angle value is inferred. The original geometric chart normalization must still provide those chronological premises.
+
+Actual strict Lean 4.33.1 exit 0 after 26.694084 s, peak RSS 2,156,012 KiB, 115155 bytes, SHA fcfb4f94bab56cf43ac52db1f634a135e8c198dc4d75c3ea356aad416b5d5727. Eight audits including four existing V775 and four new order theorems, no nonstandard axioms. This is only the chart-order portion of the full arc obligations, not official validation.

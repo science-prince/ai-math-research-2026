@@ -1,0 +1,43 @@
+
+namespace A023393LiteralChartOrders
+open A023393FinalLiteralCertificates
+
+structure ChartPair where
+  innerOrder : List Nat
+  outerOrder : List Nat
+
+def before (a b : Nat) : List Nat→Bool
+  | [] => false
+  | x::xs => if a=x then xs.contains b else before a b xs
+
+def orderOK (C : ChartPair) (e : LiteralStep) : Bool :=
+  if e.wrap then before e.dst e.src C.innerOrder || before e.dst e.src C.outerOrder
+  else before e.src e.dst C.innerOrder || before e.src e.dst C.outerOrder
+
+theorem before_sound {ι : Type} [Preorder ι] {f : Nat→ι} {a b : Nat} {xs : List Nat}
+    (w : before a b xs=true) (sorted : xs.Pairwise fun i j=>f i≤f j) : f a≤f b := by
+  induction xs with
+  | nil => contradiction
+  | cons x xs ih =>
+    have C := List.pairwise_cons.mp sorted
+    by_cases A : a=x
+    · subst a
+      have H : xs.contains b=true := by simpa [before] using w
+      exact C.1 b (List.contains_iff_mem.mp H)
+    · exact ih (by simpa [before,A] using w) C.2
+
+theorem order_ok_sound {ι : Type} [Preorder ι] {f : Nat→ι} {C : ChartPair} {e : LiteralStep}
+    (good : orderOK C e=true)
+    (I : C.innerOrder.Pairwise (fun i j=>f i≤f j))
+    (O : C.outerOrder.Pairwise (fun i j=>f i≤f j)) :
+    if e.wrap then f e.dst≤f e.src else f e.src≤f e.dst := by
+  rcases e with ⟨u,v,w,r,c⟩
+  cases w
+  · have G : (before u v C.innerOrder || before u v C.outerOrder)=true := good
+    rcases Bool.or_eq_true_iff.mp G with g | g
+    · exact before_sound g I
+    · exact before_sound g O
+  · have G : (before v u C.innerOrder || before v u C.outerOrder)=true := good
+    rcases Bool.or_eq_true_iff.mp G with g | g
+    · exact before_sound g I
+    · exact before_sound g O

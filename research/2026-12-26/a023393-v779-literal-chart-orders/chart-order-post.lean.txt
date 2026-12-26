@@ -1,0 +1,14 @@
+
+theorem exact_chart_order {n : Nat} (N : n<55) {w : LiteralWalk} {e : LiteralStep} {f : Nat→ℝ}
+    (W : w∈(literalAt n).arcs) (E : e∈w.steps)
+    (I : (chartAt n).innerOrder.Pairwise (fun i j=>f i≤f j))
+    (O : (chartAt n).outerOrder.Pairwise (fun i j=>f i≤f j)) :
+    if e.wrap then f e.dst≤f e.src else f e.src≤f e.dst := by
+  have H := all_chart_data n N
+  exact order_ok_sound (List.all_eq_true.mp (List.all_eq_true.mp H w W) e E) I O
+
+end A023393LiteralChartOrders
+#print axioms A023393LiteralChartOrders.before_sound
+#print axioms A023393LiteralChartOrders.order_ok_sound
+#print axioms A023393LiteralChartOrders.all_chart_data
+#print axioms A023393LiteralChartOrders.exact_chart_order
