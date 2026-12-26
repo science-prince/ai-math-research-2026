@@ -1,0 +1,559 @@
+{
+  "groups": 13,
+  "leaves": 67,
+  "modules": [
+    {
+      "bytes": 2146,
+      "group": 7,
+      "leaves": [],
+      "module": "V856AngularG7",
+      "sha256": "1d1e58032f58889179f112b3c80acdbb93f042e4102fe981a874f31c151e950d",
+      "tapeChars": 465
+    },
+    {
+      "bytes": 13533,
+      "group": 7,
+      "leaves": [
+        [
+          3400,
+          137
+        ],
+        [
+          3400,
+          139
+        ],
+        [
+          3400,
+          281
+        ],
+        [
+          3400,
+          283
+        ],
+        [
+          3400,
+          285
+        ]
+      ],
+      "module": "V856PhysicalG7P0",
+      "sha256": "e0c83d3c8cc36c85e846aa949f15eac2c624b5e359087db00abac687fc00d1f6",
+      "tapeChars": 465
+    },
+    {
+      "bytes": 13533,
+      "group": 7,
+      "leaves": [
+        [
+          3440,
+          137
+        ],
+        [
+          3440,
+          139
+        ],
+        [
+          3440,
+          281
+        ],
+        [
+          3440,
+          283
+        ],
+        [
+          3440,
+          285
+        ]
+      ],
+      "module": "V856PhysicalG7P1",
+      "sha256": "1de7d5d318f58b76e6a5dfceba7669befdba28cc3344eecc0970b83cd7103098",
+      "tapeChars": 465
+    },
+    {
+      "bytes": 13427,
+      "group": 7,
+      "leaves": [
+        [
+          3440,
+          287
+        ],
+        [
+          3440,
+          305
+        ],
+        [
+          3440,
+          307
+        ],
+        [
+          3440,
+          309
+        ],
+        [
+          3440,
+          311
+        ]
+      ],
+      "module": "V856PhysicalG7P2",
+      "sha256": "ea288492c78008a2eaab94a61be6a29da5f3ce4dbab5a530d0d05d0ce8e88849",
+      "tapeChars": 465
+    },
+    {
+      "bytes": 8125,
+      "group": 7,
+      "leaves": [
+        [
+          3440,
+          313
+        ],
+        [
+          3440,
+          315
+        ],
+        [
+          3440,
+          317
+        ]
+      ],
+      "module": "V856PhysicalG7P3",
+      "sha256": "4fe461c640ee3aff1e448e24c844622145903c14fc852f80613efc79b390d4cc",
+      "tapeChars": 465
+    },
+    {
+      "bytes": 1370,
+      "group": 34,
+      "leaves": [],
+      "module": "V856AngularG34",
+      "sha256": "b1472a64b6328d11f46c67e8c6e141b568ad75b6f060b3af52add7b333a87bc6",
+      "tapeChars": 202
+    },
+    {
+      "bytes": 13773,
+      "group": 34,
+      "leaves": [
+        [
+          3440,
+          1041
+        ],
+        [
+          3440,
+          1045
+        ],
+        [
+          3440,
+          1049
+        ],
+        [
+          3440,
+          1051
+        ],
+        [
+          3440,
+          1073
+        ]
+      ],
+      "module": "V856PhysicalG34P0",
+      "sha256": "4a01d0251e0249d12b54913ae833a7af49e7b619ddd73231d9113473aa2f5044",
+      "tapeChars": 202
+    },
+    {
+      "bytes": 8159,
+      "group": 34,
+      "leaves": [
+        [
+          3440,
+          1075
+        ],
+        [
+          3440,
+          1081
+        ],
+        [
+          3440,
+          1083
+        ]
+      ],
+      "module": "V856PhysicalG34P1",
+      "sha256": "4b8ee8612c0c5011f89c39788104d73aa5276b97e8a070f991bb20e9d6e127bb",
+      "tapeChars": 202
+    },
+    {
+      "bytes": 2573,
+      "group": 11,
+      "leaves": [],
+      "module": "V856AngularG11",
+      "sha256": "cd1b7b87908ee6a771472dc492e897303322301d59344c5b7a4764df00f21195",
+      "tapeChars": 597
+    },
+    {
+      "bytes": 13387,
+      "group": 11,
+      "leaves": [
+        [
+          3440,
+          273
+        ],
+        [
+          3440,
+          277
+        ],
+        [
+          3440,
+          561
+        ],
+        [
+          3440,
+          565
+        ],
+        [
+          3440,
+          569
+        ]
+      ],
+      "module": "V856PhysicalG11P0",
+      "sha256": "6301cd578b557190e02ad956a7e38293274d081011b1e4f14636cb4d91779179",
+      "tapeChars": 597
+    },
+    {
+      "bytes": 13241,
+      "group": 11,
+      "leaves": [
+        [
+          3440,
+          573
+        ],
+        [
+          3440,
+          609
+        ],
+        [
+          3440,
+          613
+        ],
+        [
+          3440,
+          617
+        ],
+        [
+          3440,
+          621
+        ]
+      ],
+      "module": "V856PhysicalG11P1",
+      "sha256": "5ce4ee30350e654b297745409bef630a4fe4e58c59ab147a2259d04e907e0469",
+      "tapeChars": 597
+    },
+    {
+      "bytes": 8033,
+      "group": 11,
+      "leaves": [
+        [
+          3440,
+          625
+        ],
+        [
+          3440,
+          629
+        ],
+        [
+          3440,
+          633
+        ]
+      ],
+      "module": "V856PhysicalG11P2",
+      "sha256": "da264ca5f2b2a5d64048b366c93a7ba288eba499cc486505d3b8b628493873ca",
+      "tapeChars": 597
+    },
+    {
+      "bytes": 1727,
+      "group": 64,
+      "leaves": [],
+      "module": "V856AngularG64",
+      "sha256": "3f5dada3404129f6cc1af71c3def7bdd5856ecc6e410ba5f9db036e895f0552c",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 13810,
+      "group": 64,
+      "leaves": [
+        [
+          3360,
+          4373
+        ],
+        [
+          3400,
+          1049
+        ],
+        [
+          3400,
+          1041
+        ],
+        [
+          3400,
+          2167
+        ],
+        [
+          3400,
+          2151
+        ]
+      ],
+      "module": "V856PhysicalG64P0",
+      "sha256": "59721c2e8edec32218642ca9be7505f1ea6bc49a53a54a27656691a8954cf731",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 11148,
+      "group": 64,
+      "leaves": [
+        [
+          3400,
+          2163
+        ],
+        [
+          3360,
+          4495
+        ],
+        [
+          3360,
+          4493
+        ],
+        [
+          3400,
+          2147
+        ]
+      ],
+      "module": "V856PhysicalG64P1",
+      "sha256": "a88506997218ad834cfbe9739dea717314fd3474a48a2f8789124ffdeec4b9c1",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 1700,
+      "group": 6,
+      "leaves": [],
+      "module": "V856AngularG6",
+      "sha256": "2553b2db00755f7b84a23304aba3fe79043caaadd062906f0bd04e2dadc4c444",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 13406,
+      "group": 6,
+      "leaves": [
+        [
+          3470,
+          573
+        ],
+        [
+          3400,
+          2149
+        ],
+        [
+          3470,
+          15
+        ],
+        [
+          3400,
+          1045
+        ],
+        [
+          3400,
+          2145
+        ]
+      ],
+      "module": "V856PhysicalG6P0",
+      "sha256": "5b7ea62d607d854e92bee9f5965faa961cbcfd202cfeeb4f4bb34f52aa333b79",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 1703,
+      "group": 40,
+      "leaves": [],
+      "module": "V856AngularG40",
+      "sha256": "bbe39dfdd98c0de939fbde717804763eecb034db925cb54678c654579610c97b",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 13397,
+      "group": 40,
+      "leaves": [
+        [
+          3360,
+          8981
+        ],
+        [
+          3400,
+          2161
+        ],
+        [
+          3360,
+          4437
+        ],
+        [
+          3360,
+          8977
+        ],
+        [
+          3360,
+          4375
+        ]
+      ],
+      "module": "V856PhysicalG40P0",
+      "sha256": "531d469f0f7ca48b86af9ceb2bfb0de30664c2e02189802154c9710ba2c48385",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 1695,
+      "group": 15,
+      "leaves": [],
+      "module": "V856AngularG15",
+      "sha256": "a13f1b091882ff34fec4e9a156c92dc52c36f78c2b8b93128d635534066de900",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 5413,
+      "group": 15,
+      "leaves": [
+        [
+          3400,
+          2165
+        ],
+        [
+          3470,
+          283
+        ]
+      ],
+      "module": "V856PhysicalG15P0",
+      "sha256": "07ce8f56f655b4e97d31bd6f48378c0bbfe5978fad4918f1fd9cb1233781bc77",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 1727,
+      "group": 71,
+      "leaves": [],
+      "module": "V856AngularG71",
+      "sha256": "020a336660ad9af0bab63bd6439bd50db8826f1db5f2533b3c695d29b2ea7794",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 5556,
+      "group": 71,
+      "leaves": [
+        [
+          3400,
+          1051
+        ],
+        [
+          3360,
+          4439
+        ]
+      ],
+      "module": "V856PhysicalG71P0",
+      "sha256": "99f295a931a53fd57d2f0e17c5feea39e46898dbbbae2ac53d6784a5f7eed244",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 1358,
+      "group": 8,
+      "leaves": [],
+      "module": "V856AngularG8",
+      "sha256": "1e53e86b25932a5a5433f93724218c9d12d7759540bb115e7dfc78e56eb6b0ed",
+      "tapeChars": 205
+    },
+    {
+      "bytes": 2734,
+      "group": 8,
+      "leaves": [
+        [
+          3440,
+          169
+        ]
+      ],
+      "module": "V856PhysicalG8P0",
+      "sha256": "4c90d5ad17b07dd62ad6ee05b309c7a8b51d0c96c25dc64f21043f7fe842b734",
+      "tapeChars": 205
+    },
+    {
+      "bytes": 1729,
+      "group": 74,
+      "leaves": [],
+      "module": "V856AngularG74",
+      "sha256": "dc703b1eb5ce9d3673751f6783c7cbdd48f215127c231442995f507c6405f38c",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 2830,
+      "group": 74,
+      "leaves": [
+        [
+          3360,
+          1139
+        ]
+      ],
+      "module": "V856PhysicalG74P0",
+      "sha256": "87174e8683dd5d150a4228436f413ee6fef35878097b32e5dabc6237ccada196",
+      "tapeChars": 313
+    },
+    {
+      "bytes": 1859,
+      "group": 42,
+      "leaves": [],
+      "module": "V856AngularG42",
+      "sha256": "0622e815a7c592bf384852d81314424364a34b3d06067aa1a29498fa9949ed9e",
+      "tapeChars": 355
+    },
+    {
+      "bytes": 2877,
+      "group": 42,
+      "leaves": [
+        [
+          3470,
+          167
+        ]
+      ],
+      "module": "V856PhysicalG42P0",
+      "sha256": "18067d6859f14ad05d3ab17543ae83b8a3237529161d08762850c52bb028d88c",
+      "tapeChars": 355
+    },
+    {
+      "bytes": 2521,
+      "group": 243,
+      "leaves": [],
+      "module": "V856AngularG243",
+      "sha256": "844817f198c82a1a236bfcf448cdb6c94fdd58645fd030e0e03dba396ad4fad2",
+      "tapeChars": 569
+    },
+    {
+      "bytes": 2858,
+      "group": 243,
+      "leaves": [
+        [
+          3440,
+          2081
+        ]
+      ],
+      "module": "V856PhysicalG243P0",
+      "sha256": "18242343a9a95627e6bf3a4128533e71472f9c24b05e53618d278c23eeae6631",
+      "tapeChars": 569
+    },
+    {
+      "bytes": 2565,
+      "group": 179,
+      "leaves": [],
+      "module": "V856AngularG179",
+      "sha256": "e5af945601a7ec8ef0d347ddbabde523f93eaf9e240f85f917995c335bc00112",
+      "tapeChars": 583
+    },
+    {
+      "bytes": 2945,
+      "group": 179,
+      "leaves": [
+        [
+          3440,
+          2097
+        ]
+      ],
+      "module": "V856PhysicalG179P0",
+      "sha256": "00633248fa29ee8be7fd12c1e6ac4e1dd3bd0587b6526ba988f9db1c8577cafb",
+      "tapeChars": 583
+    }
+  ],
+  "status": "source only until exact run receipts"
+}

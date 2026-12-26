@@ -1,0 +1,1908 @@
+{
+  "actualV856": [
+    {
+      "actual": {
+        "bytes": 2146,
+        "elapsed": 7.050181,
+        "exit": 0,
+        "peakKiB": 3011352,
+        "sha": "1d1e58032f58889179f112b3c80acdbb93f042e4102fe981a874f31c151e950d"
+      },
+      "audits": 1,
+      "bytes": 2146,
+      "group": 7,
+      "leaves": [],
+      "module": "V856AngularG7",
+      "sha256": "1d1e58032f58889179f112b3c80acdbb93f042e4102fe981a874f31c151e950d",
+      "tapeChars": 465
+    },
+    {
+      "actual": {
+        "bytes": 13533,
+        "elapsed": 5.424351,
+        "exit": 0,
+        "peakKiB": 2870076,
+        "sha": "e0c83d3c8cc36c85e846aa949f15eac2c624b5e359087db00abac687fc00d1f6"
+      },
+      "audits": 5,
+      "bytes": 13533,
+      "group": 7,
+      "leaves": [
+        [
+          3400,
+          137
+        ],
+        [
+          3400,
+          139
+        ],
+        [
+          3400,
+          281
+        ],
+        [
+          3400,
+          283
+        ],
+        [
+          3400,
+          285
+        ]
+      ],
+      "module": "V856PhysicalG7P0",
+      "sha256": "e0c83d3c8cc36c85e846aa949f15eac2c624b5e359087db00abac687fc00d1f6",
+      "tapeChars": 465
+    },
+    {
+      "actual": {
+        "bytes": 13533,
+        "elapsed": 6.02608,
+        "exit": 0,
+        "peakKiB": 2862952,
+        "sha": "1de7d5d318f58b76e6a5dfceba7669befdba28cc3344eecc0970b83cd7103098"
+      },
+      "audits": 5,
+      "bytes": 13533,
+      "group": 7,
+      "leaves": [
+        [
+          3440,
+          137
+        ],
+        [
+          3440,
+          139
+        ],
+        [
+          3440,
+          281
+        ],
+        [
+          3440,
+          283
+        ],
+        [
+          3440,
+          285
+        ]
+      ],
+      "module": "V856PhysicalG7P1",
+      "sha256": "1de7d5d318f58b76e6a5dfceba7669befdba28cc3344eecc0970b83cd7103098",
+      "tapeChars": 465
+    },
+    {
+      "actual": {
+        "bytes": 13427,
+        "elapsed": 5.406222,
+        "exit": 0,
+        "peakKiB": 2864612,
+        "sha": "ea288492c78008a2eaab94a61be6a29da5f3ce4dbab5a530d0d05d0ce8e88849"
+      },
+      "audits": 5,
+      "bytes": 13427,
+      "group": 7,
+      "leaves": [
+        [
+          3440,
+          287
+        ],
+        [
+          3440,
+          305
+        ],
+        [
+          3440,
+          307
+        ],
+        [
+          3440,
+          309
+        ],
+        [
+          3440,
+          311
+        ]
+      ],
+      "module": "V856PhysicalG7P2",
+      "sha256": "ea288492c78008a2eaab94a61be6a29da5f3ce4dbab5a530d0d05d0ce8e88849",
+      "tapeChars": 465
+    },
+    {
+      "actual": {
+        "bytes": 8125,
+        "elapsed": 4.073415,
+        "exit": 0,
+        "peakKiB": 2817832,
+        "sha": "4fe461c640ee3aff1e448e24c844622145903c14fc852f80613efc79b390d4cc"
+      },
+      "audits": 3,
+      "bytes": 8125,
+      "group": 7,
+      "leaves": [
+        [
+          3440,
+          313
+        ],
+        [
+          3440,
+          315
+        ],
+        [
+          3440,
+          317
+        ]
+      ],
+      "module": "V856PhysicalG7P3",
+      "sha256": "4fe461c640ee3aff1e448e24c844622145903c14fc852f80613efc79b390d4cc",
+      "tapeChars": 465
+    },
+    {
+      "actual": {
+        "bytes": 1370,
+        "elapsed": 3.47183,
+        "exit": 0,
+        "peakKiB": 2816808,
+        "sha": "b1472a64b6328d11f46c67e8c6e141b568ad75b6f060b3af52add7b333a87bc6"
+      },
+      "audits": 1,
+      "bytes": 1370,
+      "group": 34,
+      "leaves": [],
+      "module": "V856AngularG34",
+      "sha256": "b1472a64b6328d11f46c67e8c6e141b568ad75b6f060b3af52add7b333a87bc6",
+      "tapeChars": 202
+    },
+    {
+      "actual": {
+        "bytes": 13773,
+        "elapsed": 6.0716,
+        "exit": 0,
+        "peakKiB": 2859816,
+        "sha": "4a01d0251e0249d12b54913ae833a7af49e7b619ddd73231d9113473aa2f5044"
+      },
+      "audits": 5,
+      "bytes": 13773,
+      "group": 34,
+      "leaves": [
+        [
+          3440,
+          1041
+        ],
+        [
+          3440,
+          1045
+        ],
+        [
+          3440,
+          1049
+        ],
+        [
+          3440,
+          1051
+        ],
+        [
+          3440,
+          1073
+        ]
+      ],
+      "module": "V856PhysicalG34P0",
+      "sha256": "4a01d0251e0249d12b54913ae833a7af49e7b619ddd73231d9113473aa2f5044",
+      "tapeChars": 202
+    },
+    {
+      "actual": {
+        "bytes": 8159,
+        "elapsed": 4.116769,
+        "exit": 0,
+        "peakKiB": 2816924,
+        "sha": "4b8ee8612c0c5011f89c39788104d73aa5276b97e8a070f991bb20e9d6e127bb"
+      },
+      "audits": 3,
+      "bytes": 8159,
+      "group": 34,
+      "leaves": [
+        [
+          3440,
+          1075
+        ],
+        [
+          3440,
+          1081
+        ],
+        [
+          3440,
+          1083
+        ]
+      ],
+      "module": "V856PhysicalG34P1",
+      "sha256": "4b8ee8612c0c5011f89c39788104d73aa5276b97e8a070f991bb20e9d6e127bb",
+      "tapeChars": 202
+    },
+    {
+      "actual": {
+        "bytes": 2573,
+        "elapsed": 6.630097,
+        "exit": 0,
+        "peakKiB": 3115844,
+        "sha": "cd1b7b87908ee6a771472dc492e897303322301d59344c5b7a4764df00f21195"
+      },
+      "audits": 1,
+      "bytes": 2573,
+      "group": 11,
+      "leaves": [],
+      "module": "V856AngularG11",
+      "sha256": "cd1b7b87908ee6a771472dc492e897303322301d59344c5b7a4764df00f21195",
+      "tapeChars": 597
+    },
+    {
+      "actual": {
+        "bytes": 13387,
+        "elapsed": 5.411314,
+        "exit": 0,
+        "peakKiB": 2858320,
+        "sha": "6301cd578b557190e02ad956a7e38293274d081011b1e4f14636cb4d91779179"
+      },
+      "audits": 5,
+      "bytes": 13387,
+      "group": 11,
+      "leaves": [
+        [
+          3440,
+          273
+        ],
+        [
+          3440,
+          277
+        ],
+        [
+          3440,
+          561
+        ],
+        [
+          3440,
+          565
+        ],
+        [
+          3440,
+          569
+        ]
+      ],
+      "module": "V856PhysicalG11P0",
+      "sha256": "6301cd578b557190e02ad956a7e38293274d081011b1e4f14636cb4d91779179",
+      "tapeChars": 597
+    },
+    {
+      "actual": {
+        "bytes": 13241,
+        "elapsed": 5.32292,
+        "exit": 0,
+        "peakKiB": 2856256,
+        "sha": "5ce4ee30350e654b297745409bef630a4fe4e58c59ab147a2259d04e907e0469"
+      },
+      "audits": 5,
+      "bytes": 13241,
+      "group": 11,
+      "leaves": [
+        [
+          3440,
+          573
+        ],
+        [
+          3440,
+          609
+        ],
+        [
+          3440,
+          613
+        ],
+        [
+          3440,
+          617
+        ],
+        [
+          3440,
+          621
+        ]
+      ],
+      "module": "V856PhysicalG11P1",
+      "sha256": "5ce4ee30350e654b297745409bef630a4fe4e58c59ab147a2259d04e907e0469",
+      "tapeChars": 597
+    },
+    {
+      "actual": {
+        "bytes": 8033,
+        "elapsed": 4.270122,
+        "exit": 0,
+        "peakKiB": 2817308,
+        "sha": "da264ca5f2b2a5d64048b366c93a7ba288eba499cc486505d3b8b628493873ca"
+      },
+      "audits": 3,
+      "bytes": 8033,
+      "group": 11,
+      "leaves": [
+        [
+          3440,
+          625
+        ],
+        [
+          3440,
+          629
+        ],
+        [
+          3440,
+          633
+        ]
+      ],
+      "module": "V856PhysicalG11P2",
+      "sha256": "da264ca5f2b2a5d64048b366c93a7ba288eba499cc486505d3b8b628493873ca",
+      "tapeChars": 597
+    },
+    {
+      "actual": {
+        "bytes": 1727,
+        "elapsed": 3.819955,
+        "exit": 0,
+        "peakKiB": 2867244,
+        "sha": "3f5dada3404129f6cc1af71c3def7bdd5856ecc6e410ba5f9db036e895f0552c"
+      },
+      "audits": 1,
+      "bytes": 1727,
+      "group": 64,
+      "leaves": [],
+      "module": "V856AngularG64",
+      "sha256": "3f5dada3404129f6cc1af71c3def7bdd5856ecc6e410ba5f9db036e895f0552c",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 13810,
+        "elapsed": 5.56543,
+        "exit": 0,
+        "peakKiB": 2862552,
+        "sha": "59721c2e8edec32218642ca9be7505f1ea6bc49a53a54a27656691a8954cf731"
+      },
+      "audits": 5,
+      "bytes": 13810,
+      "group": 64,
+      "leaves": [
+        [
+          3360,
+          4373
+        ],
+        [
+          3400,
+          1049
+        ],
+        [
+          3400,
+          1041
+        ],
+        [
+          3400,
+          2167
+        ],
+        [
+          3400,
+          2151
+        ]
+      ],
+      "module": "V856PhysicalG64P0",
+      "sha256": "59721c2e8edec32218642ca9be7505f1ea6bc49a53a54a27656691a8954cf731",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 11148,
+        "elapsed": 4.959631,
+        "exit": 0,
+        "peakKiB": 2840496,
+        "sha": "a88506997218ad834cfbe9739dea717314fd3474a48a2f8789124ffdeec4b9c1"
+      },
+      "audits": 4,
+      "bytes": 11148,
+      "group": 64,
+      "leaves": [
+        [
+          3400,
+          2163
+        ],
+        [
+          3360,
+          4495
+        ],
+        [
+          3360,
+          4493
+        ],
+        [
+          3400,
+          2147
+        ]
+      ],
+      "module": "V856PhysicalG64P1",
+      "sha256": "a88506997218ad834cfbe9739dea717314fd3474a48a2f8789124ffdeec4b9c1",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 1700,
+        "elapsed": 3.95054,
+        "exit": 0,
+        "peakKiB": 2868052,
+        "sha": "2553b2db00755f7b84a23304aba3fe79043caaadd062906f0bd04e2dadc4c444"
+      },
+      "audits": 1,
+      "bytes": 1700,
+      "group": 6,
+      "leaves": [],
+      "module": "V856AngularG6",
+      "sha256": "2553b2db00755f7b84a23304aba3fe79043caaadd062906f0bd04e2dadc4c444",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 13406,
+        "elapsed": 5.43848,
+        "exit": 0,
+        "peakKiB": 2861120,
+        "sha": "5b7ea62d607d854e92bee9f5965faa961cbcfd202cfeeb4f4bb34f52aa333b79"
+      },
+      "audits": 5,
+      "bytes": 13406,
+      "group": 6,
+      "leaves": [
+        [
+          3470,
+          573
+        ],
+        [
+          3400,
+          2149
+        ],
+        [
+          3470,
+          15
+        ],
+        [
+          3400,
+          1045
+        ],
+        [
+          3400,
+          2145
+        ]
+      ],
+      "module": "V856PhysicalG6P0",
+      "sha256": "5b7ea62d607d854e92bee9f5965faa961cbcfd202cfeeb4f4bb34f52aa333b79",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 1703,
+        "elapsed": 3.85071,
+        "exit": 0,
+        "peakKiB": 2867260,
+        "sha": "bbe39dfdd98c0de939fbde717804763eecb034db925cb54678c654579610c97b"
+      },
+      "audits": 1,
+      "bytes": 1703,
+      "group": 40,
+      "leaves": [],
+      "module": "V856AngularG40",
+      "sha256": "bbe39dfdd98c0de939fbde717804763eecb034db925cb54678c654579610c97b",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 13397,
+        "elapsed": 5.3961,
+        "exit": 0,
+        "peakKiB": 2852212,
+        "sha": "531d469f0f7ca48b86af9ceb2bfb0de30664c2e02189802154c9710ba2c48385"
+      },
+      "audits": 5,
+      "bytes": 13397,
+      "group": 40,
+      "leaves": [
+        [
+          3360,
+          8981
+        ],
+        [
+          3400,
+          2161
+        ],
+        [
+          3360,
+          4437
+        ],
+        [
+          3360,
+          8977
+        ],
+        [
+          3360,
+          4375
+        ]
+      ],
+      "module": "V856PhysicalG40P0",
+      "sha256": "531d469f0f7ca48b86af9ceb2bfb0de30664c2e02189802154c9710ba2c48385",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 1695,
+        "elapsed": 4.032839,
+        "exit": 0,
+        "peakKiB": 2868020,
+        "sha": "a13f1b091882ff34fec4e9a156c92dc52c36f78c2b8b93128d635534066de900"
+      },
+      "audits": 1,
+      "bytes": 1695,
+      "group": 15,
+      "leaves": [],
+      "module": "V856AngularG15",
+      "sha256": "a13f1b091882ff34fec4e9a156c92dc52c36f78c2b8b93128d635534066de900",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 5413,
+        "elapsed": 3.877515,
+        "exit": 0,
+        "peakKiB": 2794296,
+        "sha": "07ce8f56f655b4e97d31bd6f48378c0bbfe5978fad4918f1fd9cb1233781bc77"
+      },
+      "audits": 2,
+      "bytes": 5413,
+      "group": 15,
+      "leaves": [
+        [
+          3400,
+          2165
+        ],
+        [
+          3470,
+          283
+        ]
+      ],
+      "module": "V856PhysicalG15P0",
+      "sha256": "07ce8f56f655b4e97d31bd6f48378c0bbfe5978fad4918f1fd9cb1233781bc77",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 1727,
+        "elapsed": 4.234801,
+        "exit": 0,
+        "peakKiB": 2868080,
+        "sha": "020a336660ad9af0bab63bd6439bd50db8826f1db5f2533b3c695d29b2ea7794"
+      },
+      "audits": 1,
+      "bytes": 1727,
+      "group": 71,
+      "leaves": [],
+      "module": "V856AngularG71",
+      "sha256": "020a336660ad9af0bab63bd6439bd50db8826f1db5f2533b3c695d29b2ea7794",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 5556,
+        "elapsed": 3.857738,
+        "exit": 0,
+        "peakKiB": 2780808,
+        "sha": "99f295a931a53fd57d2f0e17c5feea39e46898dbbbae2ac53d6784a5f7eed244"
+      },
+      "audits": 2,
+      "bytes": 5556,
+      "group": 71,
+      "leaves": [
+        [
+          3400,
+          1051
+        ],
+        [
+          3360,
+          4439
+        ]
+      ],
+      "module": "V856PhysicalG71P0",
+      "sha256": "99f295a931a53fd57d2f0e17c5feea39e46898dbbbae2ac53d6784a5f7eed244",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 1358,
+        "elapsed": 3.563721,
+        "exit": 0,
+        "peakKiB": 2833468,
+        "sha": "1e53e86b25932a5a5433f93724218c9d12d7759540bb115e7dfc78e56eb6b0ed"
+      },
+      "audits": 1,
+      "bytes": 1358,
+      "group": 8,
+      "leaves": [],
+      "module": "V856AngularG8",
+      "sha256": "1e53e86b25932a5a5433f93724218c9d12d7759540bb115e7dfc78e56eb6b0ed",
+      "tapeChars": 205
+    },
+    {
+      "actual": {
+        "bytes": 2734,
+        "elapsed": 3.135799,
+        "exit": 0,
+        "peakKiB": 2745656,
+        "sha": "4c90d5ad17b07dd62ad6ee05b309c7a8b51d0c96c25dc64f21043f7fe842b734"
+      },
+      "audits": 1,
+      "bytes": 2734,
+      "group": 8,
+      "leaves": [
+        [
+          3440,
+          169
+        ]
+      ],
+      "module": "V856PhysicalG8P0",
+      "sha256": "4c90d5ad17b07dd62ad6ee05b309c7a8b51d0c96c25dc64f21043f7fe842b734",
+      "tapeChars": 205
+    },
+    {
+      "actual": {
+        "bytes": 1729,
+        "elapsed": 4.516468,
+        "exit": 0,
+        "peakKiB": 2868080,
+        "sha": "dc703b1eb5ce9d3673751f6783c7cbdd48f215127c231442995f507c6405f38c"
+      },
+      "audits": 1,
+      "bytes": 1729,
+      "group": 74,
+      "leaves": [],
+      "module": "V856AngularG74",
+      "sha256": "dc703b1eb5ce9d3673751f6783c7cbdd48f215127c231442995f507c6405f38c",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 2830,
+        "elapsed": 3.203128,
+        "exit": 0,
+        "peakKiB": 2746492,
+        "sha": "87174e8683dd5d150a4228436f413ee6fef35878097b32e5dabc6237ccada196"
+      },
+      "audits": 1,
+      "bytes": 2830,
+      "group": 74,
+      "leaves": [
+        [
+          3360,
+          1139
+        ]
+      ],
+      "module": "V856PhysicalG74P0",
+      "sha256": "87174e8683dd5d150a4228436f413ee6fef35878097b32e5dabc6237ccada196",
+      "tapeChars": 313
+    },
+    {
+      "actual": {
+        "bytes": 1859,
+        "elapsed": 5.379106,
+        "exit": 0,
+        "peakKiB": 2958132,
+        "sha": "0622e815a7c592bf384852d81314424364a34b3d06067aa1a29498fa9949ed9e"
+      },
+      "audits": 1,
+      "bytes": 1859,
+      "group": 42,
+      "leaves": [],
+      "module": "V856AngularG42",
+      "sha256": "0622e815a7c592bf384852d81314424364a34b3d06067aa1a29498fa9949ed9e",
+      "tapeChars": 355
+    },
+    {
+      "actual": {
+        "bytes": 2877,
+        "elapsed": 3.390075,
+        "exit": 0,
+        "peakKiB": 2762368,
+        "sha": "18067d6859f14ad05d3ab17543ae83b8a3237529161d08762850c52bb028d88c"
+      },
+      "audits": 1,
+      "bytes": 2877,
+      "group": 42,
+      "leaves": [
+        [
+          3470,
+          167
+        ]
+      ],
+      "module": "V856PhysicalG42P0",
+      "sha256": "18067d6859f14ad05d3ab17543ae83b8a3237529161d08762850c52bb028d88c",
+      "tapeChars": 355
+    },
+    {
+      "actual": {
+        "bytes": 2521,
+        "elapsed": 7.354868,
+        "exit": 0,
+        "peakKiB": 3148660,
+        "sha": "844817f198c82a1a236bfcf448cdb6c94fdd58645fd030e0e03dba396ad4fad2"
+      },
+      "audits": 1,
+      "bytes": 2521,
+      "group": 243,
+      "leaves": [],
+      "module": "V856AngularG243",
+      "sha256": "844817f198c82a1a236bfcf448cdb6c94fdd58645fd030e0e03dba396ad4fad2",
+      "tapeChars": 569
+    },
+    {
+      "actual": {
+        "bytes": 2858,
+        "elapsed": 3.522535,
+        "exit": 0,
+        "peakKiB": 2773424,
+        "sha": "18242343a9a95627e6bf3a4128533e71472f9c24b05e53618d278c23eeae6631"
+      },
+      "audits": 1,
+      "bytes": 2858,
+      "group": 243,
+      "leaves": [
+        [
+          3440,
+          2081
+        ]
+      ],
+      "module": "V856PhysicalG243P0",
+      "sha256": "18242343a9a95627e6bf3a4128533e71472f9c24b05e53618d278c23eeae6631",
+      "tapeChars": 569
+    },
+    {
+      "actual": {
+        "bytes": 2565,
+        "elapsed": 7.262956,
+        "exit": 0,
+        "peakKiB": 3156412,
+        "sha": "e5af945601a7ec8ef0d347ddbabde523f93eaf9e240f85f917995c335bc00112"
+      },
+      "audits": 1,
+      "bytes": 2565,
+      "group": 179,
+      "leaves": [],
+      "module": "V856AngularG179",
+      "sha256": "e5af945601a7ec8ef0d347ddbabde523f93eaf9e240f85f917995c335bc00112",
+      "tapeChars": 583
+    },
+    {
+      "actual": {
+        "bytes": 2945,
+        "elapsed": 3.455019,
+        "exit": 0,
+        "peakKiB": 2773496,
+        "sha": "00633248fa29ee8be7fd12c1e6ac4e1dd3bd0587b6526ba988f9db1c8577cafb"
+      },
+      "audits": 1,
+      "bytes": 2945,
+      "group": 179,
+      "leaves": [
+        [
+          3440,
+          2097
+        ]
+      ],
+      "module": "V856PhysicalG179P0",
+      "sha256": "00633248fa29ee8be7fd12c1e6ac4e1dd3bd0587b6526ba988f9db1c8577cafb",
+      "tapeChars": 583
+    }
+  ],
+  "angularNew": 13,
+  "dependencies": [
+    {
+      "bytes": 16290,
+      "path": "20261226-deeper-v854-shared-angular-physical/MANIFEST.json",
+      "sha256": "26c2119a0101bd46b5924373241af57e922b3bff080e212df40eedc5e259fd7c"
+    },
+    {
+      "bytes": 6816,
+      "path": "20261226-deeper-v837-v838-lowest-shell/MANIFEST.json",
+      "sha256": "3db1b4e1a14c8ca6f4a33a524e7be72408039d7f3ec055d346e0a8ae96eb5dc3"
+    },
+    {
+      "bytes": 1060869,
+      "path": "20261226-deeper-v842-kernel-tapes/V848-MATRIX-DOMINANCE-PLAN.json",
+      "sha256": "112edc9627f01a44f1e16be6c3dfcffff7d79f2448a076e73d349210017aa276"
+    }
+  ],
+  "exactComputational": 647,
+  "files": [
+    {
+      "bytes": 1602,
+      "path": "README.md",
+      "sha256": "356e0e9f135e3bdcec26432cce829582abd91048f103c0242975421098a90ac3"
+    },
+    {
+      "bytes": 554,
+      "path": "V851FastTapeArithmeticV2-strict.json",
+      "sha256": "8bb5bce77f3a7324420532731ca07f162dd0eb8b239b6712e630a3d4308b90ad"
+    },
+    {
+      "bytes": 2682,
+      "path": "V851FastTapeArithmeticV2.lean",
+      "sha256": "a08c2f1a86d3a39dc3633aa83162eaed251401748f52a0aaeade7673b733cda3"
+    },
+    {
+      "bytes": 438,
+      "path": "V853SelectedListSampleV2-strict.json",
+      "sha256": "82b36ccc50ca205ed21c857eece250ab39a90f5aa03332bb485c2315509c5699"
+    },
+    {
+      "bytes": 3983,
+      "path": "V853SelectedListSampleV2.lean",
+      "sha256": "350755d38f616ee577e3c11f9b591c1c06e83ff206a819e3fffa8aa33bbab295"
+    },
+    {
+      "bytes": 427,
+      "path": "V853SelectedListTapeV2-strict.json",
+      "sha256": "784e881bbc4a5af5eeb033ce417235dd516f1997b50c508c1f7e1cc360d462a6"
+    },
+    {
+      "bytes": 4367,
+      "path": "V853SelectedListTapeV2.lean",
+      "sha256": "2b0707ff4dca9e25d8afa27a9de49fd0b3456e341fb3c92da318c18063793b2b"
+    },
+    {
+      "bytes": 970,
+      "path": "V855-EXACT-ACTUAL.json",
+      "sha256": "fc33cd11c28a65b940d0d6591a040b072b15ce12953320f1809760ce1bb1b89a"
+    },
+    {
+      "bytes": 10795,
+      "path": "V856-LOW-COMPLEXITY-PLAN.json",
+      "sha256": "73f365c827bc3477031b8fed790104b5e9f127a56ec02aed2ad5ee44ea00315a"
+    },
+    {
+      "bytes": 419,
+      "path": "V856AngularG11-strict.json",
+      "sha256": "547b8db484a6dad8712d587b5b39a4426eb4436bc8acb8bf64939b8fee7dccd0"
+    },
+    {
+      "bytes": 2573,
+      "path": "V856AngularG11.lean",
+      "sha256": "cd1b7b87908ee6a771472dc492e897303322301d59344c5b7a4764df00f21195"
+    },
+    {
+      "bytes": 419,
+      "path": "V856AngularG15-strict.json",
+      "sha256": "bca317f21e01230ba80f7de392e3f32c34346ad1255547f9d2a76c421d2f5b46"
+    },
+    {
+      "bytes": 1695,
+      "path": "V856AngularG15.lean",
+      "sha256": "a13f1b091882ff34fec4e9a156c92dc52c36f78c2b8b93128d635534066de900"
+    },
+    {
+      "bytes": 421,
+      "path": "V856AngularG179-strict.json",
+      "sha256": "8a634688e1c57f37399bfcb63afb3267664d0fae769adb9d6c8d3106bedc9ae9"
+    },
+    {
+      "bytes": 2565,
+      "path": "V856AngularG179.lean",
+      "sha256": "e5af945601a7ec8ef0d347ddbabde523f93eaf9e240f85f917995c335bc00112"
+    },
+    {
+      "bytes": 421,
+      "path": "V856AngularG243-strict.json",
+      "sha256": "b7d5f1cf2ee885fbdae03aab1edf1e909adb121e93113e88a7204f931d511c43"
+    },
+    {
+      "bytes": 2521,
+      "path": "V856AngularG243.lean",
+      "sha256": "844817f198c82a1a236bfcf448cdb6c94fdd58645fd030e0e03dba396ad4fad2"
+    },
+    {
+      "bytes": 418,
+      "path": "V856AngularG34-strict.json",
+      "sha256": "d2598c2bb2bbdc5974e48ef8070b0147a0097572b6ccf92b3f3980c49fe3fbbe"
+    },
+    {
+      "bytes": 1370,
+      "path": "V856AngularG34.lean",
+      "sha256": "b1472a64b6328d11f46c67e8c6e141b568ad75b6f060b3af52add7b333a87bc6"
+    },
+    {
+      "bytes": 418,
+      "path": "V856AngularG40-strict.json",
+      "sha256": "071f5f061722ef7165e84aae734abfc8d15084fe8a40395baf5909d0a50b1e56"
+    },
+    {
+      "bytes": 1703,
+      "path": "V856AngularG40.lean",
+      "sha256": "bbe39dfdd98c0de939fbde717804763eecb034db925cb54678c654579610c97b"
+    },
+    {
+      "bytes": 419,
+      "path": "V856AngularG42-strict.json",
+      "sha256": "02ed139da5eb811fe16a0dbb1e7296f7978fd2138fa0d4587956ab5651ff4ce9"
+    },
+    {
+      "bytes": 1859,
+      "path": "V856AngularG42.lean",
+      "sha256": "0622e815a7c592bf384852d81314424364a34b3d06067aa1a29498fa9949ed9e"
+    },
+    {
+      "bytes": 416,
+      "path": "V856AngularG6-strict.json",
+      "sha256": "8935faf8e6de32c9751c277b1ca2142779c05352538838899b466bcd53af46e6"
+    },
+    {
+      "bytes": 1700,
+      "path": "V856AngularG6.lean",
+      "sha256": "2553b2db00755f7b84a23304aba3fe79043caaadd062906f0bd04e2dadc4c444"
+    },
+    {
+      "bytes": 419,
+      "path": "V856AngularG64-strict.json",
+      "sha256": "fe604e1b79c2976c4e910afdffff326f76000b51e638a728852346f46550fc56"
+    },
+    {
+      "bytes": 1727,
+      "path": "V856AngularG64.lean",
+      "sha256": "3f5dada3404129f6cc1af71c3def7bdd5856ecc6e410ba5f9db036e895f0552c"
+    },
+    {
+      "bytes": 417,
+      "path": "V856AngularG7-strict.json",
+      "sha256": "8bac88ec87a9899d9993ed1a82f2f28dc3834c372b01785b14e4ba4560068cb5"
+    },
+    {
+      "bytes": 2146,
+      "path": "V856AngularG7.lean",
+      "sha256": "1d1e58032f58889179f112b3c80acdbb93f042e4102fe981a874f31c151e950d"
+    },
+    {
+      "bytes": 419,
+      "path": "V856AngularG71-strict.json",
+      "sha256": "edf4e1396f473ef90f332886e43ca64421e2a3978afdb9af4f28a9a9ae069475"
+    },
+    {
+      "bytes": 1727,
+      "path": "V856AngularG71.lean",
+      "sha256": "020a336660ad9af0bab63bd6439bd50db8826f1db5f2533b3c695d29b2ea7794"
+    },
+    {
+      "bytes": 419,
+      "path": "V856AngularG74-strict.json",
+      "sha256": "7d17fc9a41964d91f142552b75306660814a496fc1f8f68242c46c5e04dfea39"
+    },
+    {
+      "bytes": 1729,
+      "path": "V856AngularG74.lean",
+      "sha256": "dc703b1eb5ce9d3673751f6783c7cbdd48f215127c231442995f507c6405f38c"
+    },
+    {
+      "bytes": 417,
+      "path": "V856AngularG8-strict.json",
+      "sha256": "b96beab450d6c706ab8391da8d7eb4e13eb9b1e362f96a9d0a822d6deec14fbd"
+    },
+    {
+      "bytes": 1358,
+      "path": "V856AngularG8.lean",
+      "sha256": "1e53e86b25932a5a5433f93724218c9d12d7759540bb115e7dfc78e56eb6b0ed"
+    },
+    {
+      "bytes": 838,
+      "path": "V856PhysicalG11P0-strict.json",
+      "sha256": "161b88495d5d23f6b828d288c05ed4be092a33dd244220d15c9214c9604b577f"
+    },
+    {
+      "bytes": 13387,
+      "path": "V856PhysicalG11P0.lean",
+      "sha256": "6301cd578b557190e02ad956a7e38293274d081011b1e4f14636cb4d91779179"
+    },
+    {
+      "bytes": 837,
+      "path": "V856PhysicalG11P1-strict.json",
+      "sha256": "c06731c7877e4381e586dd33a701695566f322dfc455f8b100986c06a8d84035"
+    },
+    {
+      "bytes": 13241,
+      "path": "V856PhysicalG11P1.lean",
+      "sha256": "5ce4ee30350e654b297745409bef630a4fe4e58c59ab147a2259d04e907e0469"
+    },
+    {
+      "bytes": 635,
+      "path": "V856PhysicalG11P2-strict.json",
+      "sha256": "59109318c488a6996044bb7849742ef8ae33b09d7be6cd5f2d8b8b2af0683099"
+    },
+    {
+      "bytes": 8033,
+      "path": "V856PhysicalG11P2.lean",
+      "sha256": "da264ca5f2b2a5d64048b366c93a7ba288eba499cc486505d3b8b628493873ca"
+    },
+    {
+      "bytes": 535,
+      "path": "V856PhysicalG15P0-strict.json",
+      "sha256": "7e62683589a6987905d22959781fcc204496e16fee30d7d6b48dac575f62fda2"
+    },
+    {
+      "bytes": 5413,
+      "path": "V856PhysicalG15P0.lean",
+      "sha256": "07ce8f56f655b4e97d31bd6f48378c0bbfe5978fad4918f1fd9cb1233781bc77"
+    },
+    {
+      "bytes": 435,
+      "path": "V856PhysicalG179P0-strict.json",
+      "sha256": "241deae806794b4abfab6ebefa887c4ce9c273cd2baf44b342a69d3219ebc81e"
+    },
+    {
+      "bytes": 2945,
+      "path": "V856PhysicalG179P0.lean",
+      "sha256": "00633248fa29ee8be7fd12c1e6ac4e1dd3bd0587b6526ba988f9db1c8577cafb"
+    },
+    {
+      "bytes": 435,
+      "path": "V856PhysicalG243P0-strict.json",
+      "sha256": "1a9402e9f8fe090c34347f773d1ed6af623064e30944b4612bebd00d26be8c20"
+    },
+    {
+      "bytes": 2858,
+      "path": "V856PhysicalG243P0.lean",
+      "sha256": "18242343a9a95627e6bf3a4128533e71472f9c24b05e53618d278c23eeae6631"
+    },
+    {
+      "bytes": 841,
+      "path": "V856PhysicalG34P0-strict.json",
+      "sha256": "860c614a6b049dcd9db436f0ed662ad78857782aa7d88dcf6d7f219c2b2c5667"
+    },
+    {
+      "bytes": 13773,
+      "path": "V856PhysicalG34P0.lean",
+      "sha256": "4a01d0251e0249d12b54913ae833a7af49e7b619ddd73231d9113473aa2f5044"
+    },
+    {
+      "bytes": 638,
+      "path": "V856PhysicalG34P1-strict.json",
+      "sha256": "0b96b3601dd28542bcb72b29e2915d84e43836f9d679b01a6fa1d5f6dd71d12f"
+    },
+    {
+      "bytes": 8159,
+      "path": "V856PhysicalG34P1.lean",
+      "sha256": "4b8ee8612c0c5011f89c39788104d73aa5276b97e8a070f991bb20e9d6e127bb"
+    },
+    {
+      "bytes": 841,
+      "path": "V856PhysicalG40P0-strict.json",
+      "sha256": "2cd4a15588e232e6c93e9f8016cdb67e5918c9f72b97e6206470e06d656a5e46"
+    },
+    {
+      "bytes": 13397,
+      "path": "V856PhysicalG40P0.lean",
+      "sha256": "531d469f0f7ca48b86af9ceb2bfb0de30664c2e02189802154c9710ba2c48385"
+    },
+    {
+      "bytes": 433,
+      "path": "V856PhysicalG42P0-strict.json",
+      "sha256": "c4eabaecc7cabac87547a5f4c249381f1b0a9230f8c0e796bbc358f5f3131296"
+    },
+    {
+      "bytes": 2877,
+      "path": "V856PhysicalG42P0.lean",
+      "sha256": "18067d6859f14ad05d3ab17543ae83b8a3237529161d08762850c52bb028d88c"
+    },
+    {
+      "bytes": 843,
+      "path": "V856PhysicalG64P0-strict.json",
+      "sha256": "039a5f5a1bfb800b1951cf4dfd8139378124e6233b2bada348b8179fab71ec5d"
+    },
+    {
+      "bytes": 13810,
+      "path": "V856PhysicalG64P0.lean",
+      "sha256": "59721c2e8edec32218642ca9be7505f1ea6bc49a53a54a27656691a8954cf731"
+    },
+    {
+      "bytes": 741,
+      "path": "V856PhysicalG64P1-strict.json",
+      "sha256": "99a70d00606224e99b1291cb5fa2d9479fafc0f7d8cee4878ee9e4c605a9f7bb"
+    },
+    {
+      "bytes": 11148,
+      "path": "V856PhysicalG64P1.lean",
+      "sha256": "a88506997218ad834cfbe9739dea717314fd3474a48a2f8789124ffdeec4b9c1"
+    },
+    {
+      "bytes": 839,
+      "path": "V856PhysicalG6P0-strict.json",
+      "sha256": "760f2e0ad3d44dadfa7eb3142b3ce3ab9758b1edf633cada3832758e1e5f091e"
+    },
+    {
+      "bytes": 13406,
+      "path": "V856PhysicalG6P0.lean",
+      "sha256": "5b7ea62d607d854e92bee9f5965faa961cbcfd202cfeeb4f4bb34f52aa333b79"
+    },
+    {
+      "bytes": 536,
+      "path": "V856PhysicalG71P0-strict.json",
+      "sha256": "ae604b450e12ae4f2bca669b3dd6366670332c349f0a40465fa4bae0a1cc40fe"
+    },
+    {
+      "bytes": 5556,
+      "path": "V856PhysicalG71P0.lean",
+      "sha256": "99f295a931a53fd57d2f0e17c5feea39e46898dbbbae2ac53d6784a5f7eed244"
+    },
+    {
+      "bytes": 434,
+      "path": "V856PhysicalG74P0-strict.json",
+      "sha256": "2fc4f4b31115842b2565c5eceaa2ac3ff9d722c72381ee4e7aa646e26635a876"
+    },
+    {
+      "bytes": 2830,
+      "path": "V856PhysicalG74P0.lean",
+      "sha256": "87174e8683dd5d150a4228436f413ee6fef35878097b32e5dabc6237ccada196"
+    },
+    {
+      "bytes": 837,
+      "path": "V856PhysicalG7P0-strict.json",
+      "sha256": "e8e5505e0c9a82b8a31a2368b3c250f73125979145e080a83b27c65fb6b232cc"
+    },
+    {
+      "bytes": 13533,
+      "path": "V856PhysicalG7P0.lean",
+      "sha256": "e0c83d3c8cc36c85e846aa949f15eac2c624b5e359087db00abac687fc00d1f6"
+    },
+    {
+      "bytes": 836,
+      "path": "V856PhysicalG7P1-strict.json",
+      "sha256": "acb7a619b6e16bbe0ac908b54f8c3f990d631fd51248518d62fb410149112232"
+    },
+    {
+      "bytes": 13533,
+      "path": "V856PhysicalG7P1.lean",
+      "sha256": "1de7d5d318f58b76e6a5dfceba7669befdba28cc3344eecc0970b83cd7103098"
+    },
+    {
+      "bytes": 837,
+      "path": "V856PhysicalG7P2-strict.json",
+      "sha256": "29b87070cf0193aff5f5fc03735068de54b7152741d1350bc59c11ecf1f561dc"
+    },
+    {
+      "bytes": 13427,
+      "path": "V856PhysicalG7P2.lean",
+      "sha256": "ea288492c78008a2eaab94a61be6a29da5f3ce4dbab5a530d0d05d0ce8e88849"
+    },
+    {
+      "bytes": 634,
+      "path": "V856PhysicalG7P3-strict.json",
+      "sha256": "bedaba81b89f46756299395f129a2df07dddba8b437bc5ddbbca69863e8f4d5c"
+    },
+    {
+      "bytes": 8125,
+      "path": "V856PhysicalG7P3.lean",
+      "sha256": "4fe461c640ee3aff1e448e24c844622145903c14fc852f80613efc79b390d4cc"
+    },
+    {
+      "bytes": 432,
+      "path": "V856PhysicalG8P0-strict.json",
+      "sha256": "e5a3c15d8a86445f32b2992da10cb56e90567f953e3bff981bf3f480e302a41a"
+    },
+    {
+      "bytes": 2734,
+      "path": "V856PhysicalG8P0.lean",
+      "sha256": "4c90d5ad17b07dd62ad6ee05b309c7a8b51d0c96c25dc64f21043f7fe842b734"
+    },
+    {
+      "bytes": 448,
+      "path": "V859ExactLowestAdapter-strict.json",
+      "sha256": "9ce35eb375ac966848012643e26ade08d8869d8ac3107941aa907c98062d6c77"
+    },
+    {
+      "bytes": 3272,
+      "path": "V859ExactLowestAdapter.lean",
+      "sha256": "bf59d1b7e1ae7e4bafd515204b821f1628d70112b9a5153801e70f2b264f708b"
+    },
+    {
+      "bytes": 4997,
+      "path": "adaptive-selected-order-tapes.cpp",
+      "sha256": "4a697656b572a7a303bbad277e70677d272639174cf0a50e6a3fcccfe31e829a"
+    },
+    {
+      "bytes": 3892,
+      "path": "prepare-adaptive-order-tapes.py",
+      "sha256": "affca9fcc6368a563e5a46b9bae977ee651aa484e16bec50c09447d9fb1060da"
+    },
+    {
+      "bytes": 2639,
+      "path": "prepare-low-complexity-groups.py",
+      "sha256": "d8ed5a8a9f2b110bfee24727b75a97d3a39c91c88210ff61798f4bd516e30de0"
+    }
+  ],
+  "newKernelAudits": 80,
+  "newKernelElapsed": 157.042315,
+  "newKernelModuleCount": 33,
+  "newKernelPeakKiB": 3156412,
+  "physicalNew": 67,
+  "physicalNewIDs": [
+    [
+      3360,
+      1139
+    ],
+    [
+      3360,
+      4373
+    ],
+    [
+      3360,
+      4375
+    ],
+    [
+      3360,
+      4437
+    ],
+    [
+      3360,
+      4439
+    ],
+    [
+      3360,
+      4493
+    ],
+    [
+      3360,
+      4495
+    ],
+    [
+      3360,
+      8977
+    ],
+    [
+      3360,
+      8981
+    ],
+    [
+      3400,
+      137
+    ],
+    [
+      3400,
+      139
+    ],
+    [
+      3400,
+      281
+    ],
+    [
+      3400,
+      283
+    ],
+    [
+      3400,
+      285
+    ],
+    [
+      3400,
+      1041
+    ],
+    [
+      3400,
+      1045
+    ],
+    [
+      3400,
+      1049
+    ],
+    [
+      3400,
+      1051
+    ],
+    [
+      3400,
+      2145
+    ],
+    [
+      3400,
+      2147
+    ],
+    [
+      3400,
+      2149
+    ],
+    [
+      3400,
+      2151
+    ],
+    [
+      3400,
+      2161
+    ],
+    [
+      3400,
+      2163
+    ],
+    [
+      3400,
+      2165
+    ],
+    [
+      3400,
+      2167
+    ],
+    [
+      3440,
+      137
+    ],
+    [
+      3440,
+      139
+    ],
+    [
+      3440,
+      169
+    ],
+    [
+      3440,
+      273
+    ],
+    [
+      3440,
+      277
+    ],
+    [
+      3440,
+      281
+    ],
+    [
+      3440,
+      283
+    ],
+    [
+      3440,
+      285
+    ],
+    [
+      3440,
+      287
+    ],
+    [
+      3440,
+      305
+    ],
+    [
+      3440,
+      307
+    ],
+    [
+      3440,
+      309
+    ],
+    [
+      3440,
+      311
+    ],
+    [
+      3440,
+      313
+    ],
+    [
+      3440,
+      315
+    ],
+    [
+      3440,
+      317
+    ],
+    [
+      3440,
+      561
+    ],
+    [
+      3440,
+      565
+    ],
+    [
+      3440,
+      569
+    ],
+    [
+      3440,
+      573
+    ],
+    [
+      3440,
+      609
+    ],
+    [
+      3440,
+      613
+    ],
+    [
+      3440,
+      617
+    ],
+    [
+      3440,
+      621
+    ],
+    [
+      3440,
+      625
+    ],
+    [
+      3440,
+      629
+    ],
+    [
+      3440,
+      633
+    ],
+    [
+      3440,
+      1041
+    ],
+    [
+      3440,
+      1045
+    ],
+    [
+      3440,
+      1049
+    ],
+    [
+      3440,
+      1051
+    ],
+    [
+      3440,
+      1073
+    ],
+    [
+      3440,
+      1075
+    ],
+    [
+      3440,
+      1081
+    ],
+    [
+      3440,
+      1083
+    ],
+    [
+      3440,
+      2081
+    ],
+    [
+      3440,
+      2097
+    ],
+    [
+      3470,
+      15
+    ],
+    [
+      3470,
+      167
+    ],
+    [
+      3470,
+      283
+    ],
+    [
+      3470,
+      573
+    ]
+  ],
+  "physicalOld": 18,
+  "physicalUnion": 85,
+  "physicalUnionIDs": [
+    [
+      3360,
+      1139
+    ],
+    [
+      3360,
+      4373
+    ],
+    [
+      3360,
+      4375
+    ],
+    [
+      3360,
+      4437
+    ],
+    [
+      3360,
+      4439
+    ],
+    [
+      3360,
+      4493
+    ],
+    [
+      3360,
+      4495
+    ],
+    [
+      3360,
+      8977
+    ],
+    [
+      3360,
+      8981
+    ],
+    [
+      3400,
+      137
+    ],
+    [
+      3400,
+      139
+    ],
+    [
+      3400,
+      281
+    ],
+    [
+      3400,
+      283
+    ],
+    [
+      3400,
+      285
+    ],
+    [
+      3400,
+      1041
+    ],
+    [
+      3400,
+      1045
+    ],
+    [
+      3400,
+      1049
+    ],
+    [
+      3400,
+      1051
+    ],
+    [
+      3400,
+      2145
+    ],
+    [
+      3400,
+      2147
+    ],
+    [
+      3400,
+      2149
+    ],
+    [
+      3400,
+      2151
+    ],
+    [
+      3400,
+      2161
+    ],
+    [
+      3400,
+      2163
+    ],
+    [
+      3400,
+      2165
+    ],
+    [
+      3400,
+      2167
+    ],
+    [
+      3440,
+      137
+    ],
+    [
+      3440,
+      139
+    ],
+    [
+      3440,
+      169
+    ],
+    [
+      3440,
+      273
+    ],
+    [
+      3440,
+      277
+    ],
+    [
+      3440,
+      281
+    ],
+    [
+      3440,
+      283
+    ],
+    [
+      3440,
+      285
+    ],
+    [
+      3440,
+      287
+    ],
+    [
+      3440,
+      305
+    ],
+    [
+      3440,
+      307
+    ],
+    [
+      3440,
+      309
+    ],
+    [
+      3440,
+      311
+    ],
+    [
+      3440,
+      313
+    ],
+    [
+      3440,
+      315
+    ],
+    [
+      3440,
+      317
+    ],
+    [
+      3440,
+      561
+    ],
+    [
+      3440,
+      565
+    ],
+    [
+      3440,
+      569
+    ],
+    [
+      3440,
+      573
+    ],
+    [
+      3440,
+      609
+    ],
+    [
+      3440,
+      613
+    ],
+    [
+      3440,
+      617
+    ],
+    [
+      3440,
+      621
+    ],
+    [
+      3440,
+      625
+    ],
+    [
+      3440,
+      629
+    ],
+    [
+      3440,
+      633
+    ],
+    [
+      3440,
+      1041
+    ],
+    [
+      3440,
+      1045
+    ],
+    [
+      3440,
+      1049
+    ],
+    [
+      3440,
+      1051
+    ],
+    [
+      3440,
+      1073
+    ],
+    [
+      3440,
+      1075
+    ],
+    [
+      3440,
+      1081
+    ],
+    [
+      3440,
+      1083
+    ],
+    [
+      3440,
+      2081
+    ],
+    [
+      3440,
+      2097
+    ],
+    [
+      3470,
+      15
+    ],
+    [
+      3470,
+      167
+    ],
+    [
+      3470,
+      283
+    ],
+    [
+      3470,
+      573
+    ],
+    [
+      3470,
+      1041
+    ],
+    [
+      3470,
+      1045
+    ],
+    [
+      3470,
+      1049
+    ],
+    [
+      3470,
+      1051
+    ],
+    [
+      3470,
+      1073
+    ],
+    [
+      3470,
+      1075
+    ],
+    [
+      3470,
+      1081
+    ],
+    [
+      3470,
+      1083
+    ],
+    [
+      3470,
+      2081
+    ],
+    [
+      3470,
+      2089
+    ],
+    [
+      3470,
+      2097
+    ],
+    [
+      3470,
+      2101
+    ],
+    [
+      3470,
+      2149
+    ],
+    [
+      3470,
+      2153
+    ],
+    [
+      3470,
+      2155
+    ],
+    [
+      3470,
+      2157
+    ],
+    [
+      3470,
+      2159
+    ],
+    [
+      3470,
+      2165
+    ]
+  ],
+  "stage": "V856 67 new strict physical cells; V859 exact original conditional adapter; 85/647 total",
+  "supportActual": [
+    {
+      "actual": {
+        "bytes": 2682,
+        "elapsed": 3.386251,
+        "exit": 0,
+        "peakKiB": 2726440,
+        "sha": "a08c2f1a86d3a39dc3633aa83162eaed251401748f52a0aaeade7673b733cda3"
+      },
+      "audits": 3,
+      "module": "V851FastTapeArithmeticV2"
+    },
+    {
+      "actual": {
+        "bytes": 4367,
+        "elapsed": 3.009701,
+        "exit": 0,
+        "peakKiB": 2730864,
+        "sha": "2b0707ff4dca9e25d8afa27a9de49fd0b3456e341fb3c92da318c18063793b2b"
+      },
+      "audits": 1,
+      "module": "V853SelectedListTapeV2"
+    },
+    {
+      "actual": {
+        "bytes": 3983,
+        "elapsed": 5.160789,
+        "exit": 0,
+        "peakKiB": 2972772,
+        "sha": "350755d38f616ee577e3c11f9b591c1c06e83ff206a819e3fffa8aa33bbab295"
+      },
+      "audits": 1,
+      "module": "V853SelectedListSampleV2"
+    },
+    {
+      "actual": {
+        "bytes": 3272,
+        "elapsed": 3.050019,
+        "exit": 0,
+        "peakKiB": 2752376,
+        "sha": "bf59d1b7e1ae7e4bafd515204b821f1628d70112b9a5153801e70f2b264f708b"
+      },
+      "audits": 1,
+      "module": "V859ExactLowestAdapter"
+    }
+  ],
+  "target": "oeis-a023393.R1.H2.R2.H1.R1.H4.R1.H1"
+}
