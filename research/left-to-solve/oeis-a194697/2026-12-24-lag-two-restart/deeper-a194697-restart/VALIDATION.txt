@@ -1,0 +1,6 @@
+Lean version 4.33.1, --stdin --trust=0 -j1, exit 0.
+All twelve printed declarations use only propext, Classical.choice, and/or Quot.sound. No sorry, added axiom, or native_decide.
+Replay: reset trials 11 stages 2047 edges 1224997
+Replay: terminal trials 10 terminal comparison edges 40 two-sided extinction pairs 502
+Local diagnostic: stage 11 add edge ((6,5),(7,6)); then lower free tip (8,6) projects to occupied (10,8).
+Stock catalogue verification and the quantified terminal assertion are not complete.
