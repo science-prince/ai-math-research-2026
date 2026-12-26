@@ -1,0 +1,198 @@
+{
+  "artifacts": {
+    "INDEPENDENT-REPLAY.json": {
+      "bytes": 370,
+      "sha256": "d4f8f44c04365cce19be77fe0a9da1df1a71783f9d563d2e5a0631476c39e51a"
+    },
+    "README.md": {
+      "bytes": 1312,
+      "sha256": "ed3fbf6bbdb53cac8d5bdc54e14d07151c65e07464796d84b71aa5ecf15e3cca"
+    },
+    "V807LowProjection-strict.json": {
+      "bytes": 701,
+      "sha256": "7302012a5129f3e3824ae7e2152b3d6557d5911361790e8bce31affa25974cae"
+    },
+    "V807LowProjection.lean": {
+      "bytes": 7748,
+      "sha256": "75e04a055b7e66f66f129dea9168c573194dd670ea07d3d1f614a5cced00ea5a"
+    },
+    "V808LowRailGates-strict.json": {
+      "bytes": 745,
+      "sha256": "9fdf9ddc996789db061d975f173783ceb5165c8791c3476a565402b377460520"
+    },
+    "V808LowRailGates.lean": {
+      "bytes": 4968,
+      "sha256": "05a63fed7325a3c8b5aab64bcf99c050bb14a5e93dcb85cbcdc423dbc7726c5e"
+    },
+    "V809ChronologicalRecipes-strict.json": {
+      "bytes": 635,
+      "sha256": "2c51fd78a680399bb13ca5eb4c5aef37a2dafc282ebaeff8faec17e347090bcb"
+    },
+    "V809ChronologicalRecipes.lean": {
+      "bytes": 6081,
+      "sha256": "46f525dda2628336886d75093e69cd30f9d17c25b695910bf2814ec6e67a3243"
+    },
+    "V810Cells0-strict.json": {
+      "bytes": 408,
+      "sha256": "60dfda95aa0dd372f3a5ca6da5e5a1bd60fcd9d70cd77e9cce5b835d6350cd0d"
+    },
+    "V810Cells0.lean": {
+      "bytes": 1641,
+      "sha256": "45f4ec24cb5e77654a657e672971926e58127d84c245b267c179b0dba702d42f"
+    },
+    "V810Cells1-strict.json": {
+      "bytes": 408,
+      "sha256": "9eff5bd0be5c81df7739782906969cf146a7e99b4b5a6c4bc791ffecf1c9cbb5"
+    },
+    "V810Cells1.lean": {
+      "bytes": 1641,
+      "sha256": "41c33f3e5daee701e0b8a959014db963c665161644a47e1d2261b5008d80a10f"
+    },
+    "V810Cells2-strict.json": {
+      "bytes": 408,
+      "sha256": "662c90a075efbf4e59f8d5492239e345278cf5c1fd0ba8060d2039984fa510ea"
+    },
+    "V810Cells2.lean": {
+      "bytes": 1641,
+      "sha256": "ba3a951394d4ab03b0f8495d8b90d9e36ea594152c3725afe21a371dee0d5c64"
+    },
+    "V810Cells3-strict.json": {
+      "bytes": 408,
+      "sha256": "95e8e1bfcc7e7a880a92807690c2375343e5f07c0a4225a27a9cf04b15e2b08f"
+    },
+    "V810Cells3.lean": {
+      "bytes": 1641,
+      "sha256": "ff200a7a44d71e7cac172eb49838a50dadaa8d4555c78f08f457f77c91319dd9"
+    },
+    "V810Cells4-strict.json": {
+      "bytes": 408,
+      "sha256": "8b7899fc766e27f16f6e2064fbac3f00a096ba7b30300708c7b9e9d6e40328e7"
+    },
+    "V810Cells4.lean": {
+      "bytes": 1641,
+      "sha256": "e3163e0245fd877f44cd720b6949eb084280c48b9e9bd7f7ff63a6ed0ad12d36"
+    },
+    "V810Cells5-strict.json": {
+      "bytes": 408,
+      "sha256": "6d54d021946de1be8f06e8500e2c20288546057766e2eda2ac997fe5160ec0ea"
+    },
+    "V810Cells5.lean": {
+      "bytes": 1641,
+      "sha256": "253a81efe16c69a52c193033d4f2da4c243348251918fcf0dcc32de2dd3cd645"
+    },
+    "V810Cells6-strict.json": {
+      "bytes": 408,
+      "sha256": "1a9403577370ca9cafe983ce9b61f82c4c8687b5dbfef3e180996a51d4ccf4ae"
+    },
+    "V810Cells6.lean": {
+      "bytes": 1641,
+      "sha256": "509a27bbab538504be8a2c9d783f29c0dd93b489808654b0c5f9057889e1e31e"
+    },
+    "V810ProgramBook-strict.json": {
+      "bytes": 430,
+      "sha256": "b2f88dd29085b10f2ecca2d2092159150e680c4994d30579dfe432927107d541"
+    },
+    "V810ProgramBook.lean": {
+      "bytes": 11047,
+      "sha256": "0baa5d34d617b5c899d9e67190db9057c80b47f7dc52182f8646683dcc7baba0"
+    },
+    "V811FullLowTriangle-strict.json": {
+      "bytes": 610,
+      "sha256": "cef662b0cc03a750715e378a4c02caa4afc7d0eefccffaffa3b3c9b6e2261023"
+    },
+    "V811FullLowTriangle.lean": {
+      "bytes": 3084,
+      "sha256": "53bcd99a5c0c51b9ce11e12d219247d13512e48f6b7cf7cad427830687b8411b"
+    },
+    "V812BCapPrograms-strict.json": {
+      "bytes": 331,
+      "sha256": "ef8acf6efd74c78ef8324ef177fd75241a43eac748d9fc6a9681e427aeaca5d7"
+    },
+    "V812BCapPrograms.lean": {
+      "bytes": 7177,
+      "sha256": "0495c3a9c6ac2445f54260e1927f25359d44643e8a47c79bf9556c70789e1848"
+    },
+    "V812BCapRows-strict.json": {
+      "bytes": 482,
+      "sha256": "718287be617ca3b169ab41370fb4f6646221da9c22478169ecdff5b70cecc8cf"
+    },
+    "V812BCapRows.lean": {
+      "bytes": 555,
+      "sha256": "ff9de994b0360acd4a778ab14942a8b422788d46d5b7222bf8ac9a3d921d54f8"
+    },
+    "V812SeamCore-strict.json": {
+      "bytes": 423,
+      "sha256": "5aff7df2e261cc840b04f7da6fb8cde0a873b93883e06b2756f4cbf9fa744f62"
+    },
+    "V812SeamCore.lean": {
+      "bytes": 1247,
+      "sha256": "8d5ec029cc559534bc1bbeeb40c4997efddab75a698be6fcf3506228898d5839"
+    },
+    "V812SeamRows-strict.json": {
+      "bytes": 485,
+      "sha256": "48d384f515263d23a852f7dd4fff1537d35f76053ebbbcb5b8124da2b9cd0958"
+    },
+    "V812SeamRows.lean": {
+      "bytes": 3411,
+      "sha256": "5510b8c8d601490d31c1c1f109cae45a35b64c779707924c52eca6641d8d85f8"
+    },
+    "V813ExactLowProjection-strict.json": {
+      "bytes": 536,
+      "sha256": "68bb2d123df3a03a7c8676f49ff5b243c973e0745375eb3b86e48b108048277f"
+    },
+    "V813ExactLowProjection.lean": {
+      "bytes": 2423,
+      "sha256": "d0ab3a35d15cde174c243276bcae9a79a5b2c23200bfdd5bb040e4822f3a487d"
+    },
+    "V814RelabelAndJoin-strict.json": {
+      "bytes": 622,
+      "sha256": "bf398a341ee0a8b7f0ebe09e901c3cf093e9702fc907527a33967dea072a75e0"
+    },
+    "V814RelabelAndJoin.lean": {
+      "bytes": 6002,
+      "sha256": "f3500352a357e3dcd7b863ee9148c89060f66bce03973db80d9e49c71a4fe185"
+    },
+    "replay-projection-ledger.py": {
+      "bytes": 3556,
+      "sha256": "0210905ce40b1d79c0bff1c12b52fdb53b06e235a09febfe4e307b9b24f0eda6"
+    },
+    "v810-shapes-and-rows.json": {
+      "bytes": 16814,
+      "sha256": "9a80083837bcc34f97d05544b6c4c3fec1880fc9e2815ccea988df86b38ee8f5"
+    },
+    "v812-seams-and-cap.json": {
+      "bytes": 4497,
+      "sha256": "4f9a24236c5069444ff493dfd9ca24372835e8d1cd42fb5b1fcc9b8dac610bd7"
+    }
+  },
+  "auditedDeclarations": 30,
+  "dependencies": {
+    "20261226-deeper-v640-v650-recovered/20261225-deeper-a023393-H4-v633-fixed-105-low-box-high-pocket-full-certificate.json": {
+      "bytes": 28405,
+      "sha256": "ecdb82537aa0ef6179f70e7f4520bebc12479d0803b9e3f60e256e26908a259b"
+    },
+    "20261226-deeper-v640-v650-recovered/v645-smaller-low-gap-exact-controls-actual.json": {
+      "bytes": 4054,
+      "sha256": "8631902e62c35d634dbeef7f9022bab4472b13c54760ca385ca93ffa47d52540"
+    },
+    "20261226-deeper-v640-v650-recovered/v647-larger-low-only-pocket-controls-actual.json": {
+      "bytes": 1409,
+      "sha256": "708941e96d87e3b432f17fad548ea950cde459302a5930ee8b120f00ad8552e1"
+    },
+    "20261226-deeper-v781-uniform-sixty-two-earlier-pieces/replay-uniform-cases.py": {
+      "bytes": 10968,
+      "sha256": "617d704dd07f3fc1d5de634008158ab459a1bd899460f0b51a2cb3eacf241083"
+    },
+    "20261226-deeper-v803-exact-coarse-cover/MANIFEST.json": {
+      "bytes": 4192,
+      "sha256": "56a84667d30b75da1dac0e1a3515ae86c5e28f4c31b55ceb49b008e63c87feee"
+    },
+    "20261226-deeper-v806-complete-normalized-band/MANIFEST.json": {
+      "bytes": 4269,
+      "sha256": "03d9d8fe209c576abb46e44af782cf9c2757db7c907538a22669870452e0521e"
+    }
+  },
+  "scope": "continuous small-radius projection and exact two seams; joins V806 for any physical high frame",
+  "stage": "V807–V814",
+  "strictModules": 18
+}

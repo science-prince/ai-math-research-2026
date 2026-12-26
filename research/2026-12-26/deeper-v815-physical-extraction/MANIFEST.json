@@ -1,0 +1,79 @@
+{
+  "artifacts": {
+    "InverseDeriv-exact-overlay-strict.json": {
+      "bytes": 418,
+      "sha256": "1ad0513b635130dae2c047df734cba4542e1f65e56adddb1ca2db51a70b747ca"
+    },
+    "OFFICIAL-FIRST-BAND-OBSERVATION.json": {
+      "bytes": 415,
+      "sha256": "b941d5832e10fb785a691904aaef68f4f2ea552817ea56be105ec108799a448e"
+    },
+    "README.md": {
+      "bytes": 1734,
+      "sha256": "b4b8d1f30cf21f4d6908f79e8e88c06f94bfc9518f6427275d5304084179a275"
+    },
+    "V815PhysicalRailLibrary-strict.json": {
+      "bytes": 1010,
+      "sha256": "2607823f4a20b7dbc41da5dd6c1131fba9d90a0391530e50b0846bc4b7d3f8a4"
+    },
+    "V815PhysicalRailLibrary.lean": {
+      "bytes": 284252,
+      "sha256": "0b47848a7e038a04520d03da81e7f04e076b69bd8dc742071d48ad4ab1dbac8d"
+    },
+    "V816OuterWord-strict.json": {
+      "bytes": 642,
+      "sha256": "6c958356454778c7123c40864ef466d5f0411e979703ee1a159c3b9ebfc6ac2e"
+    },
+    "V816OuterWord.lean": {
+      "bytes": 4231,
+      "sha256": "87bb4048dbd35d8e163d536714aad0a9cc1fa7f09510e26cd169a0025c6c9165"
+    },
+    "V817RawPhysicalFirstBand-strict.json": {
+      "bytes": 731,
+      "sha256": "7f616a0e652cfd7faf9d60a5c9e4e4e368def09cf889d84e436c1d785c29144b"
+    },
+    "V817RawPhysicalFirstBand.lean": {
+      "bytes": 9514,
+      "sha256": "b4a76b05776cb7b175527e2f71fdec6d49f71f1b01aa00f2a5442c1c3a52f10e"
+    },
+    "V818LiteralFirstBand-strict.json": {
+      "bytes": 443,
+      "sha256": "6528be9f43f91237bfccf693a63d6552b97c0aa0295a92f569c4213040edf842"
+    },
+    "V818LiteralFirstBand.lean": {
+      "bytes": 983,
+      "sha256": "5b3a4417801004c8070da702c355079eee9c78e363dccc0f5183bcb882c86b71"
+    },
+    "official-parent-b570d491.lean": {
+      "bytes": 2178,
+      "sha256": "14cd917c889af2cf96310ce07a0cea18d31c8c389e94abd51a61917622098390"
+    }
+  },
+  "auditedDeclarations": 14,
+  "dependencies": {
+    "20261225-deeper-v602-split/A023393HighestBandV638.lean": {
+      "bytes": 521116,
+      "sha256": "698e5f14059f2372e68562a406e1917b6f9e8da0e31e7b8e1ae475d5f2791f45"
+    },
+    "20261226-deeper-v601a-stock-accepted/MANIFEST.json": {
+      "bytes": 3306,
+      "sha256": "fd0b3a67f14ef1e66b0e44570e2afce7a39042f4bec5de46010a3b754bf5ec69"
+    },
+    "20261226-deeper-v803-exact-coarse-cover/MANIFEST.json": {
+      "bytes": 4192,
+      "sha256": "56a84667d30b75da1dac0e1a3515ae86c5e28f4c31b55ceb49b008e63c87feee"
+    },
+    "20261226-deeper-v806-complete-normalized-band/MANIFEST.json": {
+      "bytes": 4269,
+      "sha256": "03d9d8fe209c576abb46e44af782cf9c2757db7c907538a22669870452e0521e"
+    },
+    "20261226-deeper-v807-low-projection/MANIFEST.json": {
+      "bytes": 7300,
+      "sha256": "ae35b4679c344ca70b730241f79175c96ca23984fd1cf58043ddd7efdcf8a5fb"
+    }
+  },
+  "parentGitBlob": "b570d491af632eccd17d99a780b1580e1be992e5",
+  "scope": "whole original first physical band and unchanged registered H1; strict local modular, no native official result",
+  "stage": "V815–V818",
+  "strictModules": 4
+}
