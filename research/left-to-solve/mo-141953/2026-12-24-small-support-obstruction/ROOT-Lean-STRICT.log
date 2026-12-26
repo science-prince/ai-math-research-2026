@@ -1,0 +1,7 @@
+'PrimeSupportAudit.square_mod_eight' depends on axioms: [propext, Quot.sound]
+'PrimeSupportAudit.square_gap_divisible' depends on axioms: [propext, Quot.sound]
+'PrimeSupportAudit.odd_prime_half_fixtures' does not depend on any axioms
+'PrimeSupportAudit.distinguishing_fixtures' depends on axioms: [propext]
+'PrimeSupportAudit.nontrivial_cofactor_bound' depends on axioms: [propext, Quot.sound]
+'PrimeSupportAudit.odd_p_modulus_candidate' depends on axioms: [propext, Quot.sound]
+'PrimeSupportAudit.mixed_cofactor_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
