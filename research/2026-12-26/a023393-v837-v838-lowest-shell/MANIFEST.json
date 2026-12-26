@@ -1,0 +1,200 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 2208,
+      "sha256": "ff876c28ed171fdf6fd48901354bc0bb07e2298138b885b5bea484bf396d5c28"
+    },
+    "V837-INDEPENDENT-EXACT-REPLAY.json": {
+      "bytes": 337765,
+      "sha256": "a884cb1c7c5c74d59951469a95ec8083e9b1251a46da3c978fb3d68264e136e4"
+    },
+    "V837-INDEPENDENT-EXACT-REPLAY.stdout": {
+      "bytes": 1317,
+      "sha256": "5a837fd9025445167de5180bfa4f65014abd50958b3c56599fb4b0ca18d17671"
+    },
+    "V837-LEAN-SOURCE-PLAN.json": {
+      "bytes": 2094,
+      "sha256": "bc4ca2142d36d04ef58a1cfae13d18636db50902c8a42c692e9b77faa9cf9cd3"
+    },
+    "V837Cover3330K2-strict.json": {
+      "bytes": 422,
+      "sha256": "368cf0cbb84c7d72b198941f48eacb834ff29adbf0bca61937e6410420fe6ee5"
+    },
+    "V837Cover3330K2.lean": {
+      "bytes": 4560,
+      "sha256": "020301c7cb6ccd8f87629b611f62f58446ddb5863d62c96f788a44a8391f7cba"
+    },
+    "V837Cover3330K3-strict.json": {
+      "bytes": 421,
+      "sha256": "d1e038918a97f35cd80f8f5e45fbe63aa34f526b5e8303090b8f75ec3b49a609"
+    },
+    "V837Cover3330K3.lean": {
+      "bytes": 854,
+      "sha256": "6929d6023e65915965c4ad1769013f5b8ffa078f8a6ec765dfe22930f4e3c95f"
+    },
+    "V837Cover3500K3-strict.json": {
+      "bytes": 423,
+      "sha256": "04e8207ed2ca0b77e504e3913cb940b1dd0557ebdb8b1ea9a851d1dd35b87552"
+    },
+    "V837Cover3500K3.lean": {
+      "bytes": 8552,
+      "sha256": "452c4d42657fc24991a0c10d2b2768972fa519b0e33ae0fd1fa6e0f3fa8aacfa"
+    },
+    "V837EarlyBase-strict.json": {
+      "bytes": 327,
+      "sha256": "88bf17b42691ab621a13d60effccddfb2bfe7e57e3e12559f0735d5ce624ddc2"
+    },
+    "V837EarlyBase.lean": {
+      "bytes": 1313,
+      "sha256": "91f3f6a5e987b00e420790c2ec16953a486d09e04435a4e611a73afa19ab0ec3"
+    },
+    "V837Leaves3330K2P0-strict.json": {
+      "bytes": 333,
+      "sha256": "cb36bbd7a892337bc79a8e7a62b4bde98e3ebc5736c9d53c2a2301d948fb2934"
+    },
+    "V837Leaves3330K2P0.lean": {
+      "bytes": 6140,
+      "sha256": "7dd46699366a98645882b6198d46fd35cb4b6db7abdf831675915eb780013ebb"
+    },
+    "V837Leaves3330K2P1-strict.json": {
+      "bytes": 333,
+      "sha256": "bbfb616c4362a721b4ef87afef94b5895f44638ecfa64390b6de9a15a25ca286"
+    },
+    "V837Leaves3330K2P1.lean": {
+      "bytes": 6240,
+      "sha256": "a628cf95dd9c9f8564a0321b030d55a58ecacfb2be2af8b9546a39dbd88a2249"
+    },
+    "V837Leaves3330K2P2-strict.json": {
+      "bytes": 333,
+      "sha256": "647d694398bcce128b1ceee669ff9ea8101b4465c1194de467e92d8d5326ab29"
+    },
+    "V837Leaves3330K2P2.lean": {
+      "bytes": 3166,
+      "sha256": "3510280ed9653d93df2454b248be3f38a9c9c8389add515aa0bb04ce16ba09dc"
+    },
+    "V837Leaves3330K3P0-strict.json": {
+      "bytes": 333,
+      "sha256": "f72ff9c609c5fd5cda3f487aa827e8866fd4e4a924db2c80f70d1b191565177c"
+    },
+    "V837Leaves3330K3P0.lean": {
+      "bytes": 4680,
+      "sha256": "db344137a1d5d05cd26f63c7dbda4dd2b5c8ba78eddb49a59b27e5936929c698"
+    },
+    "V837Leaves3500K3P0-strict.json": {
+      "bytes": 331,
+      "sha256": "c8fec58925f14777b93400044d89bc71ea38e17c24c9bd4006fa7dc18d260ed7"
+    },
+    "V837Leaves3500K3P0.lean": {
+      "bytes": 9292,
+      "sha256": "6dfb4db13cadb623f6bc522ceb28da4443d6176b818bc4e54490e8c7df90cad1"
+    },
+    "V837Leaves3500K3P1-strict.json": {
+      "bytes": 332,
+      "sha256": "e0b0be9879471242d62e635619e09ae2c1fc64bdd1721e57271ba57a245abe6d"
+    },
+    "V837Leaves3500K3P1.lean": {
+      "bytes": 9400,
+      "sha256": "780390be57370088566224e65c0e1bd04064600ed1c3f6870bb1da321cfabd01"
+    },
+    "V837Leaves3500K3P2-strict.json": {
+      "bytes": 333,
+      "sha256": "ada93c9adc4fc7275774337d79abc6e024350d71dab3f223b4ebf36b95dbc425"
+    },
+    "V837Leaves3500K3P2.lean": {
+      "bytes": 9108,
+      "sha256": "cf31bbe94fffb2b6d0913e5a7fc2d750a2515459e4c2692a6a85592936b01627"
+    },
+    "V837Leaves3500K3P3-strict.json": {
+      "bytes": 333,
+      "sha256": "9f4990c735bd4ccecc7376b2e7cb173cded9c938230bfc71c939645b1acfbb9b"
+    },
+    "V837Leaves3500K3P3.lean": {
+      "bytes": 9469,
+      "sha256": "57eedc6a116cdc9d719265f6b489f593142b772001ca5fd66c84ad09ba4e6dae"
+    },
+    "V837Leaves3500K3P4-strict.json": {
+      "bytes": 333,
+      "sha256": "556c2bb25c3132ea6b83ea21d286e9df8ee3ba6f285fddfcbc46e3fa0f04647b"
+    },
+    "V837Leaves3500K3P4.lean": {
+      "bytes": 6830,
+      "sha256": "53293ca66564c73829ea8842c562e09e58d2229ae8c472ba2de87affcea1fc29"
+    },
+    "V838ClosedLowestProxy-strict.json": {
+      "bytes": 644,
+      "sha256": "6d98f9260bf84c75b8b421f81b1bd49415118f2aa2c39159d89342bc1d7bb711"
+    },
+    "V838ClosedLowestProxy.lean": {
+      "bytes": 6207,
+      "sha256": "86b7dc34cb62aab2172371a4cbbaacc00c47eca5dfeedc06741e6a55906e7fe6"
+    },
+    "cases-v835.txt": {
+      "bytes": 11415,
+      "sha256": "dc1edf310670f6747d391217b8b6c95248153683ea6aa8650ecfbaeb98cb7e33"
+    },
+    "early-sat-order-exact128.cpp": {
+      "bytes": 5506,
+      "sha256": "61f12e347acba50dd8f999627a2cf357ba341d1fcf1d3ecb5b883ecd4b367dd1"
+    },
+    "experiment-v835-actual.json": {
+      "bytes": 936,
+      "sha256": "88c59f3189a6ec0cbfd172acbb4c4a6ab63bf6560f3d085aa0cfc04e2fdd0e15"
+    },
+    "experiment-v835.stdout": {
+      "bytes": 3405,
+      "sha256": "e4dc6e90af3568e2225f904aad3b1a9e498c41c46a26afd327ff62e1a2c14cdd"
+    },
+    "generate-early-lean.py": {
+      "bytes": 4938,
+      "sha256": "2fd0b2627d4a5638985aa4f803d352266f3488713b8cabecdf5e5afb7229525f"
+    },
+    "generate-lowest-geometric-adapter.py": {
+      "bytes": 5670,
+      "sha256": "f8ad68a410c54e50516c9c65321c3c6878bec1dd77a98e8560e623bcbadae75b"
+    },
+    "replay-anchored-exact.py": {
+      "bytes": 4338,
+      "sha256": "62b31d2dab037d3c7e5401b948a95769107a682bcec3eb1405ec643618428dd9"
+    }
+  },
+  "audits": 6,
+  "dependencies": {
+    "20261226-deeper-v815-physical-extraction/MANIFEST.json": {
+      "bytes": 2974,
+      "sha256": "7fb7c2d2720ad282010446eb12e88f42a8b17174389efffbbf28187bdd6e8ca0"
+    },
+    "20261226-deeper-v832-exact-high-join/MANIFEST.json": {
+      "bytes": 2015,
+      "sha256": "c7e0c56b62d0110efa71c82cad9c36d3e504a8d655881c7ad52305245caead73"
+    },
+    "20261226-deeper-v833-lean-cone-prune/MANIFEST.json": {
+      "bytes": 3222,
+      "sha256": "387623ab8ab98e6355ff2b8bb9704b10e4d378d65a726a7324739c692d439f87"
+    }
+  },
+  "independentExactCounts": {
+    "closedBoxes": 31,
+    "minMargin": 251,
+    "orders": 690
+  },
+  "peakKiB": 2866936,
+  "remaining": {
+    "endpoints": "both strict",
+    "r1": [
+      0,
+      2358
+    ],
+    "r2": [
+      2358,
+      3500
+    ],
+    "r6": [
+      3330,
+      3500
+    ]
+  },
+  "scope": "exact lower root half-open r6<3.500 still partially open; physical restrictions only",
+  "sequentialLeanSeconds": 58.308092,
+  "stage": "V837--V838 strict-verified lower-shell chart restrictions",
+  "strictLeanModules": 14
+}

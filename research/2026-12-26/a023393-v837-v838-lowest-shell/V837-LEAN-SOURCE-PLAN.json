@@ -1,0 +1,70 @@
+{
+  "independentReplaySHA256": "a884cb1c7c5c74d59951469a95ec8083e9b1251a46da3c978fb3d68264e136e4",
+  "modules": [
+    {
+      "name": "V837EarlyBase",
+      "sha256": "91f3f6a5e987b00e420790c2ec16953a486d09e04435a4e611a73afa19ab0ec3"
+    },
+    {
+      "bytes": 6140,
+      "name": "V837Leaves3330K2P0",
+      "sha256": "7dd46699366a98645882b6198d46fd35cb4b6db7abdf831675915eb780013ebb"
+    },
+    {
+      "bytes": 6240,
+      "name": "V837Leaves3330K2P1",
+      "sha256": "a628cf95dd9c9f8564a0321b030d55a58ecacfb2be2af8b9546a39dbd88a2249"
+    },
+    {
+      "bytes": 3166,
+      "name": "V837Leaves3330K2P2",
+      "sha256": "3510280ed9653d93df2454b248be3f38a9c9c8389add515aa0bb04ce16ba09dc"
+    },
+    {
+      "bytes": 4560,
+      "name": "V837Cover3330K2",
+      "sha256": "020301c7cb6ccd8f87629b611f62f58446ddb5863d62c96f788a44a8391f7cba"
+    },
+    {
+      "bytes": 4680,
+      "name": "V837Leaves3330K3P0",
+      "sha256": "db344137a1d5d05cd26f63c7dbda4dd2b5c8ba78eddb49a59b27e5936929c698"
+    },
+    {
+      "bytes": 854,
+      "name": "V837Cover3330K3",
+      "sha256": "6929d6023e65915965c4ad1769013f5b8ffa078f8a6ec765dfe22930f4e3c95f"
+    },
+    {
+      "bytes": 9292,
+      "name": "V837Leaves3500K3P0",
+      "sha256": "6dfb4db13cadb623f6bc522ceb28da4443d6176b818bc4e54490e8c7df90cad1"
+    },
+    {
+      "bytes": 9400,
+      "name": "V837Leaves3500K3P1",
+      "sha256": "780390be57370088566224e65c0e1bd04064600ed1c3f6870bb1da321cfabd01"
+    },
+    {
+      "bytes": 9108,
+      "name": "V837Leaves3500K3P2",
+      "sha256": "cf31bbe94fffb2b6d0913e5a7fc2d750a2515459e4c2692a6a85592936b01627"
+    },
+    {
+      "bytes": 9469,
+      "name": "V837Leaves3500K3P3",
+      "sha256": "57eedc6a116cdc9d719265f6b489f593142b772001ca5fd66c84ad09ba4e6dae"
+    },
+    {
+      "bytes": 6830,
+      "name": "V837Leaves3500K3P4",
+      "sha256": "53293ca66564c73829ea8842c562e09e58d2229ae8c472ba2de87affcea1fc29"
+    },
+    {
+      "bytes": 8552,
+      "name": "V837Cover3500K3",
+      "sha256": "452c4d42657fc24991a0c10d2b2768972fa519b0e33ae0fd1fa6e0f3fa8aacfa"
+    }
+  ],
+  "sourceOnly": true
+}
