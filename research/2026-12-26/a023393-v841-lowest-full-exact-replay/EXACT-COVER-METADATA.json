@@ -1,0 +1,62 @@
+{
+  "bands": {
+    "3330": {
+      "leaves": 112,
+      "nodes": 223,
+      "radialSplits": 111,
+      "replaced": 2
+    },
+    "3360": {
+      "leaves": 137,
+      "nodes": 273,
+      "radialSplits": 136,
+      "replaced": 6
+    },
+    "3400": {
+      "leaves": 138,
+      "nodes": 275,
+      "radialSplits": 137,
+      "replaced": 10
+    },
+    "3440": {
+      "leaves": 129,
+      "nodes": 257,
+      "radialSplits": 128,
+      "replaced": 3
+    },
+    "3470": {
+      "leaves": 131,
+      "nodes": 261,
+      "radialSplits": 130,
+      "replaced": 3
+    }
+  },
+  "closedBoxes": 647,
+  "coverage": "Five contiguous closed intervals; all exact closed radial branches (structural check); gate rows exact polynomial from raw radii and exterior fixed 5013; angle checks separate",
+  "sources": {
+    "continuations": {
+      "3330": {
+        "receipt": "553b4b4bd59329d4985f0e69fb1dbfe2b3e2d47e8e41e3c89ac989fdebe631ff",
+        "sha256": "221d49f49fd7b2d1743c31b38b5d991ab77699dc3b0122f0c3c39a2271717b75"
+      },
+      "3360": {
+        "receipt": "7816426fd0ddbce1df019e30e9b2f9642d3176d90073f85811f9168ba9e6d92d",
+        "sha256": "962c131192cba10517846f29ad4a2090df237006c2262ec5c619b076d8d05c9b"
+      },
+      "3400": {
+        "receipt": "dd869a61dd27a6ab7fbf94b72f5205930b4a31b5d81bf89c5d25246ee7cd508c",
+        "sha256": "6d9e40e0e563682042ea61a53d7bb52abce8bc4ed484a43884e3e88fc2360cf6"
+      },
+      "3440": {
+        "receipt": "13622c0ac078be3e6f24d43d1b864cc0fcad63b461eb58a6c73a20b5e5902f89",
+        "sha256": "1565060f3fdd897d0f31214f096a69aceb7733ad1b4e0c617559807c20be844b"
+      },
+      "3470": {
+        "receipt": "24b750b1381680dffa212dba8a812616a57be1001f7566595a989e2e35e81992",
+        "sha256": "b1beb86baa4e81499d6dfceff3da170304e03984f6cbf36300e7ede8d1c07dad"
+      }
+    },
+    "firstLedgerSHA256": "e61c1bbd48666c796f3e33345ad42576eca9cc363a2f84f4b09918550b8aef22"
+  },
+  "splits": 642
+}

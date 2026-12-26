@@ -1,0 +1,187 @@
+{
+  "artifacts": {
+    "EXACT-COVER-METADATA.json": {
+      "bytes": 1924,
+      "sha256": "74148b4f6893310a3c17702efce700a2bc4e974f0caac9b4a14cd98e657dce13"
+    },
+    "OBSERVED-REPLAYS.json": {
+      "bytes": 405,
+      "sha256": "4b302f1bb39cc1a1d23a3b85c278808950e724aaf7a8eb274402528f8aaad75a"
+    },
+    "README.md": {
+      "bytes": 2458,
+      "sha256": "238ec4a643090bcc9c24a440f9e698bac80d61ecadd71a062859d813548cdc19"
+    },
+    "V839MixedVirtual-strict.json": {
+      "bytes": 537,
+      "sha256": "37459e9433aaa918ba4c9de74833c36b168c929c5e60ae1a5a1847f1c2afe27a"
+    },
+    "V839MixedVirtual.lean": {
+      "bytes": 2467,
+      "sha256": "157eb0b887c497fd59f338d2b4593104382fef1693b081de9c12001d42bcbacb"
+    },
+    "exact-gates-3330.compact.json": {
+      "bytes": 65286,
+      "sha256": "c9f7b87304dea245c2cba8d07e2b8c798ab54dd154bf1edf4b916f6a3165498e"
+    },
+    "exact-gates-3360.compact.json": {
+      "bytes": 80117,
+      "sha256": "faeee08079e6516f61d1baae4262e9fdae3f15356b474afcf71f6a9bc2371c7b"
+    },
+    "exact-gates-3400.compact.json": {
+      "bytes": 79718,
+      "sha256": "366fbad02a0d8e0cc473cd0f71e51b5c089845cb38e5c426e6e822ce65fd7ae2"
+    },
+    "exact-gates-3440.compact.json": {
+      "bytes": 74905,
+      "sha256": "47754d5798a54fa1f3c9cbfe2631ed336596961e93c74e5321c1afd65ffc8d95"
+    },
+    "exact-gates-3470.compact.json": {
+      "bytes": 75926,
+      "sha256": "9738f56e62cf2e3873982d48e4fb8cb8d741e4ab5271ec21040047895269699c"
+    },
+    "exact-gates-replay.stdout": {
+      "bytes": 539,
+      "sha256": "383d70f4815862d432be6dfa6c07f8f9d9db215a4a5f688471a69d69a380d1cb"
+    },
+    "frontier3330-run1-actual.json": {
+      "bytes": 793,
+      "sha256": "553b4b4bd59329d4985f0e69fb1dbfe2b3e2d47e8e41e3c89ac989fdebe631ff"
+    },
+    "frontier3330-run1.ledger": {
+      "bytes": 197,
+      "sha256": "221d49f49fd7b2d1743c31b38b5d991ab77699dc3b0122f0c3c39a2271717b75"
+    },
+    "frontier3330-run1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frontier3330-run1.stdout": {
+      "bytes": 154,
+      "sha256": "73caab72cc9ea3aba1020a5045e78c5e3625a1d8836c3b2064b01dd75a901e97"
+    },
+    "frontier3360-run1-actual.json": {
+      "bytes": 916,
+      "sha256": "7816426fd0ddbce1df019e30e9b2f9642d3176d90073f85811f9168ba9e6d92d"
+    },
+    "frontier3360-run1.ledger": {
+      "bytes": 5174,
+      "sha256": "962c131192cba10517846f29ad4a2090df237006c2262ec5c619b076d8d05c9b"
+    },
+    "frontier3360-run1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frontier3360-run1.stdout": {
+      "bytes": 164,
+      "sha256": "032975d5e71e26510b870815b3d460959da10ac0df024b9d42bfb2c60d56b3fd"
+    },
+    "frontier3400-run1-actual.json": {
+      "bytes": 916,
+      "sha256": "dd869a61dd27a6ab7fbf94b72f5205930b4a31b5d81bf89c5d25246ee7cd508c"
+    },
+    "frontier3400-run1.ledger": {
+      "bytes": 5575,
+      "sha256": "6d9e40e0e563682042ea61a53d7bb52abce8bc4ed484a43884e3e88fc2360cf6"
+    },
+    "frontier3400-run1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frontier3400-run1.stdout": {
+      "bytes": 165,
+      "sha256": "c0064ac9e38bd9b3024b1879ff1669e7b419ba47b507654a63638d0f9ff3f552"
+    },
+    "frontier3440-run1-actual.json": {
+      "bytes": 916,
+      "sha256": "13622c0ac078be3e6f24d43d1b864cc0fcad63b461eb58a6c73a20b5e5902f89"
+    },
+    "frontier3440-run1.ledger": {
+      "bytes": 3472,
+      "sha256": "1565060f3fdd897d0f31214f096a69aceb7733ad1b4e0c617559807c20be844b"
+    },
+    "frontier3440-run1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frontier3440-run1.stdout": {
+      "bytes": 164,
+      "sha256": "f788b465858917d489e7273296134b15c02fdb9913c510816af8d6382b2e59ad"
+    },
+    "frontier3470-run1-actual.json": {
+      "bytes": 916,
+      "sha256": "24b750b1381680dffa212dba8a812616a57be1001f7566595a989e2e35e81992"
+    },
+    "frontier3470-run1.ledger": {
+      "bytes": 3876,
+      "sha256": "b1beb86baa4e81499d6dfceff3da170304e03984f6cbf36300e7ede8d1c07dad"
+    },
+    "frontier3470-run1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frontier3470-run1.stdout": {
+      "bytes": 164,
+      "sha256": "cb5ea4e048bb20aed9586cb649e8bbaa10246ac9433e304afed9ca0fe8c99d63"
+    },
+    "gate-matrices.txt": {
+      "bytes": 221309,
+      "sha256": "3d1ac7867afb5501a6e0eabb003760a65b192562bf74c61763423919a9a964e2"
+    },
+    "independent-bellman-order.cpp": {
+      "bytes": 2202,
+      "sha256": "d9d5380ad178e6a5e3b2859b87b4151c5ac41ce609d4cce4b982762ede9e47cf"
+    },
+    "independent-order-replay.stdout": {
+      "bytes": 358,
+      "sha256": "326547a8d52a35e22a396ff0192910efa685389821a01ef1edc0d288d30c66b1"
+    },
+    "ledger-v839-mode0.txt": {
+      "bytes": 111217,
+      "sha256": "e61c1bbd48666c796f3e33345ad42576eca9cc363a2f84f4b09918550b8aef22"
+    },
+    "mixed-frontier-continuation.cpp": {
+      "bytes": 8926,
+      "sha256": "eee86fc01d35d8dd00843b8f29e275039442192355dc86e52fd1899572d5f310"
+    },
+    "mixed-outer-first.cpp": {
+      "bytes": 6724,
+      "sha256": "de22260e1f55b1ee4fb5f8d05ef3735742b10bfd67da8fcdec51b1d0f8de1e52"
+    },
+    "prepare-exact-replay.py": {
+      "bytes": 4094,
+      "sha256": "1249a880e9a649b6645555d42a04bf3cd06f49ba1326830a098379d89bb77fec"
+    },
+    "probe-v839-mode0.stdout": {
+      "bytes": 834,
+      "sha256": "9c229297119c20fcd48cc07f0e7a3238d44bdcbd08137c1d266c9cdc1b10109d"
+    },
+    "probe-v839-mode1.stdout": {
+      "bytes": 834,
+      "sha256": "92e4d790945fe793094bbff349bd138b71afcd991370e85bfdaddcf6718c937f"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v815-physical-extraction/MANIFEST.json": {
+      "bytes": 2974,
+      "sha256": "7fb7c2d2720ad282010446eb12e88f42a8b17174389efffbbf28187bdd6e8ca0"
+    },
+    "20261226-deeper-v833-lean-cone-prune/MANIFEST.json": {
+      "bytes": 3222,
+      "sha256": "387623ab8ab98e6355ff2b8bb9704b10e4d378d65a726a7324739c692d439f87"
+    },
+    "20261226-deeper-v837-v838-lowest-shell/MANIFEST.json": {
+      "bytes": 6816,
+      "sha256": "3db1b4e1a14c8ca6f4a33a524e7be72408039d7f3ec055d346e0a8ae96eb5dc3"
+    }
+  },
+  "knownCoverage": {
+    "checkedAngularPrefixes": 581251,
+    "closedLeaves": 647,
+    "radialSplits": 642,
+    "rejectedSubtrees": 527510,
+    "residual": 0
+  },
+  "scope": "registered lowest antipodal H1 r6<3.500: full numeric/computational exclusion only, no full Lean or official verdict",
+  "stage": "V839 strict mixed angular premise; V840/V841 complete exact bounded computation and independent replay for lowest child"
+}

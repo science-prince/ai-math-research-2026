@@ -1,0 +1,32 @@
+{
+  "actualLedger": {
+    "bytes": 197,
+    "sha256": "221d49f49fd7b2d1743c31b38b5d991ab77699dc3b0122f0c3c39a2271717b75"
+  },
+  "basis": [
+    3330,
+    3360
+  ],
+  "elapsedSeconds": 0.00921,
+  "exit": 0,
+  "maxAngularNodesPerBox": 9000,
+  "maxRadialNodes": 3000,
+  "peakKiB": 7176,
+  "preflightKiB": 7442688,
+  "previousLedger": {
+    "bytes": 111217,
+    "sha256": "e61c1bbd48666c796f3e33345ad42576eca9cc363a2f84f4b09918550b8aef22"
+  },
+  "source": {
+    "bytes": 8926,
+    "sha256": "eee86fc01d35d8dd00843b8f29e275039442192355dc86e52fd1899572d5f310"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 154,
+    "sha256": "73caab72cc9ea3aba1020a5045e78c5e3625a1d8836c3b2064b01dd75a901e97"
+  }
+}
