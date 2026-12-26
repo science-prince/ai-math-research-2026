@@ -1,0 +1,26 @@
+[
+  {
+    "bytes": 31593,
+    "name": "V845LargestTapeSplit",
+    "paths": [
+      [
+        3440,
+        3
+      ]
+    ],
+    "sha256": "b21e29ea95c3ab18231940d79fa6746d74d955219fb56aaf1e49b0131fa30f46",
+    "tapeBytes": 18626
+  },
+  {
+    "bytes": 9057,
+    "name": "V845MediumTapeSplit",
+    "paths": [
+      [
+        3440,
+        572
+      ]
+    ],
+    "sha256": "9ac5051ddf093f241df01d371b58f90264e30a6ce27222daa6060033e0f4ab8c",
+    "tapeBytes": 4345
+  }
+]

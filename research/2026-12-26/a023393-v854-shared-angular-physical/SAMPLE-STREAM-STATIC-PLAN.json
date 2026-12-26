@@ -1,0 +1,26 @@
+[
+  {
+    "bytes": 2871,
+    "name": "V842TapeSmallStreamSample",
+    "paths": [
+      [
+        3470,
+        2081
+      ]
+    ],
+    "sha256": "b68a6704cb87bf3b9c3b1a09ff5441f64f462869faa1506b9fb440ee96431cac",
+    "tapeBytes": 53
+  },
+  {
+    "bytes": 21640,
+    "name": "V842TapeBigStreamSample",
+    "paths": [
+      [
+        3440,
+        3
+      ]
+    ],
+    "sha256": "a8515bb4cb73548c795842678e66b66e17f51e64ebb5bf7df46c5320ba403a28",
+    "tapeBytes": 18626
+  }
+]

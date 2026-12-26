@@ -1,0 +1,122 @@
+[
+  {
+    "bytes": 916,
+    "leaves": [],
+    "module": "V854SharedDominanceAngular",
+    "sha256": "7b3482960740604c51152ed856c63f9214108e0bfd0430784fe4953790f025bb"
+  },
+  {
+    "bytes": 8194,
+    "leaves": [
+      [
+        3470,
+        2081
+      ],
+      [
+        3470,
+        1041
+      ],
+      [
+        3470,
+        2089
+      ]
+    ],
+    "module": "V854SharedDominancePhysical0",
+    "sha256": "4cc0c9eb8c405493ea7324d55e19f3316d8e02de1c195311c77085408c460db8"
+  },
+  {
+    "bytes": 8399,
+    "leaves": [
+      [
+        3470,
+        1045
+      ],
+      [
+        3470,
+        2097
+      ],
+      [
+        3470,
+        1049
+      ]
+    ],
+    "module": "V854SharedDominancePhysical1",
+    "sha256": "ff7ba803f9c5f3618735edf5595171afb48d84f3e08d67e2c01690f67d046af1"
+  },
+  {
+    "bytes": 8159,
+    "leaves": [
+      [
+        3470,
+        2101
+      ],
+      [
+        3470,
+        1051
+      ],
+      [
+        3470,
+        1073
+      ]
+    ],
+    "module": "V854SharedDominancePhysical2",
+    "sha256": "5e42b0e49659657322d760a05147b71bf710e3ee6502c6e1a8969dd483fabf34"
+  },
+  {
+    "bytes": 8025,
+    "leaves": [
+      [
+        3470,
+        2149
+      ],
+      [
+        3470,
+        1075
+      ],
+      [
+        3470,
+        2153
+      ]
+    ],
+    "module": "V854SharedDominancePhysical3",
+    "sha256": "242823fcc1849547dd62667cef5cc6baa5804bbebc4462632805deec83998b90"
+  },
+  {
+    "bytes": 8066,
+    "leaves": [
+      [
+        3470,
+        2155
+      ],
+      [
+        3470,
+        2157
+      ],
+      [
+        3470,
+        2159
+      ]
+    ],
+    "module": "V854SharedDominancePhysical4",
+    "sha256": "8166734ee1c41a1e171b112a0cade36288a64ba4fa1c775c0a8dbb705a634107"
+  },
+  {
+    "bytes": 8128,
+    "leaves": [
+      [
+        3470,
+        1081
+      ],
+      [
+        3470,
+        2165
+      ],
+      [
+        3470,
+        1083
+      ]
+    ],
+    "module": "V854SharedDominancePhysical5",
+    "sha256": "9646faacdefcb8b82d135170a866dd338026895f1a3cea68832ce66c5676034f"
+  }
+]

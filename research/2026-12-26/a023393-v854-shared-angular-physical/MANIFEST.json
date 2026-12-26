@@ -1,0 +1,560 @@
+{
+  "actual": {
+    "V842BoxFourteen": {
+      "bytes": 1322,
+      "elapsed": 2.365861,
+      "exit": 0,
+      "peakKiB": 2728516,
+      "sha": "174c2c9dbfd32420f89159e74e1817af89344772a649ca3a829a8fdfa7d7965c"
+    },
+    "V842CompactOrderTape": {
+      "bytes": 4115,
+      "elapsed": 3.627741,
+      "exit": 0,
+      "peakKiB": 2733816,
+      "sha": "0ece137efa12e4717923350a327696492403530ed5f59efe0095b154d2db3c44"
+    },
+    "V842TapeBigStreamSample": {
+      "bytes": 21640,
+      "elapsed": 12.271871,
+      "exit": 1,
+      "peakKiB": 3943768,
+      "sha": "a8515bb4cb73548c795842678e66b66e17f51e64ebb5bf7df46c5320ba403a28"
+    },
+    "V842TapeSmallStreamSample": {
+      "bytes": 2871,
+      "elapsed": 3.774234,
+      "exit": 0,
+      "peakKiB": 2857484,
+      "sha": "b68a6704cb87bf3b9c3b1a09ff5441f64f462869faa1506b9fb440ee96431cac"
+    },
+    "V845LargestTapeSplit": {
+      "bytes": 31593,
+      "elapsed": 19.266825,
+      "exit": -6,
+      "peakKiB": 3944880,
+      "sha": "b21e29ea95c3ab18231940d79fa6746d74d955219fb56aaf1e49b0131fa30f46"
+    },
+    "V845TapeSplitJoin": {
+      "bytes": 741,
+      "elapsed": 4.311476,
+      "exit": 0,
+      "peakKiB": 2718520,
+      "sha": "281eade5c5b1d6dc78bc2ba1dadb63711b89292174b254b6d7e19ab8c2f02d84"
+    },
+    "V846TapeProof0000": {
+      "bytes": 5785,
+      "elapsed": 20.384368,
+      "exit": 1,
+      "peakKiB": 3943468,
+      "sha": "02e9f640d87c2e556372cf4b8a88add1db85c4b37a551105b4900ed796034c2f"
+    },
+    "V848TapeDominance": {
+      "bytes": 1254,
+      "elapsed": 2.930044,
+      "exit": 0,
+      "peakKiB": 2724908,
+      "sha": "c6aab33e939cf79fb4ac3571cbddabb75f588cd746a34753c3f9cc1b80f25563"
+    },
+    "V849DirectIntList": {
+      "bytes": 3299,
+      "elapsed": 8.054709,
+      "exit": 0,
+      "peakKiB": 3231432,
+      "sha": "ef9ec74bfbd9db3f91b815de3c10e046804c789d437a8e34d6fe01a740cfbd7c"
+    },
+    "V849NodeLiteral": {
+      "bytes": 3517,
+      "elapsed": 7.798703,
+      "exit": 0,
+      "peakKiB": 3216148,
+      "sha": "e0bd357a0929a15563beb08e6af65feb35284cf8b042b5697fe630eb422b7a95"
+    },
+    "V849RflIntList": {
+      "bytes": 3288,
+      "elapsed": 12.744061,
+      "exit": 0,
+      "peakKiB": 3230008,
+      "sha": "adc95bd03a3bfc6d3fdcf9f55a06cc60c102e46a56cba1a7eaeb3174dc88caeb"
+    },
+    "V849RflString": {
+      "bytes": 1945,
+      "elapsed": 2.459405,
+      "exit": 1,
+      "peakKiB": 2708372,
+      "sha": "ea6239937ac7e9e1336819d639c7f85b269f87d50a572d950540416f39ee820f"
+    },
+    "V850PackedNumeralTape": {
+      "bytes": 3810,
+      "elapsed": 3.126908,
+      "exit": 0,
+      "peakKiB": 2734564,
+      "sha": "d0d64df49a2ea614d19997cddf42effc12fb7a48f94f917c77fbd0cee89a1fe0"
+    },
+    "V850PackedNumericSample": {
+      "bytes": 1902,
+      "elapsed": 19.994765,
+      "exit": 0,
+      "peakKiB": 3595156,
+      "sha": "801f488406b57a404963c2df2a5b7b1f40016b9b529fa3f0dbbfe06cab8854e8"
+    },
+    "V851FastTapeArithmetic": {
+      "bytes": 2579,
+      "elapsed": 2.775397,
+      "exit": 1,
+      "peakKiB": 2710808,
+      "sha": "4f0432cfa78a43621ffffb2331ee7b293155fd5e91aebaef9172667da9226544"
+    },
+    "V854SharedDominanceAngular": {
+      "bytes": 916,
+      "elapsed": 2.888743,
+      "exit": 0,
+      "peakKiB": 2746780,
+      "sha": "7b3482960740604c51152ed856c63f9214108e0bfd0430784fe4953790f025bb"
+    },
+    "V854SharedDominancePhysical0": {
+      "bytes": 8194,
+      "elapsed": 4.401484,
+      "exit": 0,
+      "peakKiB": 2821196,
+      "sha": "4cc0c9eb8c405493ea7324d55e19f3316d8e02de1c195311c77085408c460db8"
+    },
+    "V854SharedDominancePhysical1": {
+      "bytes": 8399,
+      "elapsed": 4.679845,
+      "exit": 0,
+      "peakKiB": 2816984,
+      "sha": "ff7ba803f9c5f3618735edf5595171afb48d84f3e08d67e2c01690f67d046af1"
+    },
+    "V854SharedDominancePhysical2": {
+      "bytes": 8159,
+      "elapsed": 4.298094,
+      "exit": 0,
+      "peakKiB": 2801068,
+      "sha": "5e42b0e49659657322d760a05147b71bf710e3ee6502c6e1a8969dd483fabf34"
+    },
+    "V854SharedDominancePhysical3": {
+      "bytes": 8025,
+      "elapsed": 4.259785,
+      "exit": 0,
+      "peakKiB": 2816140,
+      "sha": "242823fcc1849547dd62667cef5cc6baa5804bbebc4462632805deec83998b90"
+    },
+    "V854SharedDominancePhysical4": {
+      "bytes": 8066,
+      "elapsed": 4.508048,
+      "exit": 0,
+      "peakKiB": 2813860,
+      "sha": "8166734ee1c41a1e171b112a0cade36288a64ba4fa1c775c0a8dbb705a634107"
+    },
+    "V854SharedDominancePhysical5": {
+      "bytes": 8128,
+      "elapsed": 4.572639,
+      "exit": 0,
+      "peakKiB": 2814436,
+      "sha": "9646faacdefcb8b82d135170a866dd338026895f1a3cea68832ce66c5676034f"
+    }
+  },
+  "coverage": {
+    "angularCertificateCount": 308,
+    "boundaryCutsExactReplay": 642,
+    "group": 27,
+    "groupPhysicalCells": [
+      [
+        3470,
+        1041
+      ],
+      [
+        3470,
+        1045
+      ],
+      [
+        3470,
+        1049
+      ],
+      [
+        3470,
+        1051
+      ],
+      [
+        3470,
+        1073
+      ],
+      [
+        3470,
+        1075
+      ],
+      [
+        3470,
+        1081
+      ],
+      [
+        3470,
+        1083
+      ],
+      [
+        3470,
+        2081
+      ],
+      [
+        3470,
+        2089
+      ],
+      [
+        3470,
+        2097
+      ],
+      [
+        3470,
+        2101
+      ],
+      [
+        3470,
+        2149
+      ],
+      [
+        3470,
+        2153
+      ],
+      [
+        3470,
+        2155
+      ],
+      [
+        3470,
+        2157
+      ],
+      [
+        3470,
+        2159
+      ],
+      [
+        3470,
+        2165
+      ]
+    ],
+    "groupStandardAxiomAudits": 19,
+    "groupStrictElapsed": 29.608638,
+    "groupStrictPeakKiB": 2821196,
+    "groupTapeChars": 53,
+    "physicalCellsExactReplay": 647,
+    "physicalCellsStrict": 18,
+    "sourceOnlyFinal": "V847OriginalLowestH1.lean"
+  },
+  "dependencies": [
+    {
+      "bytes": 6816,
+      "path": "20261226-deeper-v837-v838-lowest-shell/MANIFEST.json",
+      "sha256": "3db1b4e1a14c8ca6f4a33a524e7be72408039d7f3ec055d346e0a8ae96eb5dc3"
+    },
+    {
+      "bytes": 6811,
+      "path": "20261226-deeper-v841-lowest-full-exact-replay/MANIFEST.json",
+      "sha256": "32f3b8ef36b32d2d0f610668b3bdb58840cb46a04cc289b0b5eaf647e5f7717d"
+    },
+    {
+      "bytes": 1350971,
+      "path": "20261226-deeper-v841-independent-mixed-replay/GATE-MATRICES-AND-EXACT-COVER.json",
+      "sha256": "29057951edbc1505ad6e64c38d4acf99b8309fe59f1d024dbb05ccbbdb4c5a29"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 342928,
+      "path": "EXACT-DATA.zlib.base64.json",
+      "sha256": "2cb2b22911e1c7f0a81b3048b5109a70901ecbc7fe6464a582af1f4a8a61abfe"
+    },
+    {
+      "bytes": 2193,
+      "path": "README.md",
+      "sha256": "3a0e0897eb4256bec938455a2489fc0ce49a11a732704731a57cbe0fa63e36c8"
+    },
+    {
+      "bytes": 474,
+      "path": "SAMPLE-STREAM-STATIC-PLAN.json",
+      "sha256": "c82736ab6cd9e2c959cc41e51bcfb02e4017f59a666dac109fb1454a4e754acc"
+    },
+    {
+      "bytes": 329,
+      "path": "V842BoxFourteen-strict.json",
+      "sha256": "3f6d1e9d23a427f5457fb0c7f157eb00a18778f3c61bbcafe8ddca670a73ff13"
+    },
+    {
+      "bytes": 1322,
+      "path": "V842BoxFourteen.lean",
+      "sha256": "174c2c9dbfd32420f89159e74e1817af89344772a649ca3a829a8fdfa7d7965c"
+    },
+    {
+      "bytes": 431,
+      "path": "V842CompactOrderTape-strict.json",
+      "sha256": "1447cde4a084a8951b92d16ed2a7aecb25373086e1aeefe3a634018d4cbd94aa"
+    },
+    {
+      "bytes": 4115,
+      "path": "V842CompactOrderTape.lean",
+      "sha256": "0ece137efa12e4717923350a327696492403530ed5f59efe0095b154d2db3c44"
+    },
+    {
+      "bytes": 433,
+      "path": "V842TapeBigStreamSample-strict.json",
+      "sha256": "db09db173ff04778d62fccd97267a4fb47645232222f0b881fd4013508fd18be"
+    },
+    {
+      "bytes": 21640,
+      "path": "V842TapeBigStreamSample.lean",
+      "sha256": "a8515bb4cb73548c795842678e66b66e17f51e64ebb5bf7df46c5320ba403a28"
+    },
+    {
+      "bytes": 442,
+      "path": "V842TapeSmallStreamSample-strict.json",
+      "sha256": "08b382215fa126a5edec63354504ccfc650d784cf3f4fe1ed754d2631123e214"
+    },
+    {
+      "bytes": 2871,
+      "path": "V842TapeSmallStreamSample.lean",
+      "sha256": "b68a6704cb87bf3b9c3b1a09ff5441f64f462869faa1506b9fb440ee96431cac"
+    },
+    {
+      "bytes": 466,
+      "path": "V845-SAMPLE-PLAN.json",
+      "sha256": "b59b3e0fab940bdca7298c00a970481001a5be93078459f6cae187244c903f65"
+    },
+    {
+      "bytes": 430,
+      "path": "V845LargestTapeSplit-strict.json",
+      "sha256": "0b8f9b45920558804ba370e15e9dad56c8569501ab6dd32a3a7f20a0f9da5b24"
+    },
+    {
+      "bytes": 31593,
+      "path": "V845LargestTapeSplit.lean",
+      "sha256": "b21e29ea95c3ab18231940d79fa6746d74d955219fb56aaf1e49b0131fa30f46"
+    },
+    {
+      "bytes": 512,
+      "path": "V845TapeSplitJoin-strict.json",
+      "sha256": "88b5161024f47a4fb467db5a60a0c2c924080c3d61a6960a14a5de2121612139"
+    },
+    {
+      "bytes": 741,
+      "path": "V845TapeSplitJoin.lean",
+      "sha256": "281eade5c5b1d6dc78bc2ba1dadb63711b89292174b254b6d7e19ab8c2f02d84"
+    },
+    {
+      "bytes": 480,
+      "path": "V846TapeProof0000-strict.json",
+      "sha256": "06936865d944fe9877935031279257c22cda78a64ac464dd48f958061def5ba6"
+    },
+    {
+      "bytes": 5785,
+      "path": "V846TapeProof0000.lean",
+      "sha256": "02e9f640d87c2e556372cf4b8a88add1db85c4b37a551105b4900ed796034c2f"
+    },
+    {
+      "bytes": 2832,
+      "path": "V847OriginalLowestH1.lean",
+      "sha256": "33a767e16477c69e5b0ef1fadb8846abee14551fa176b0e305882d2fc5de23de"
+    },
+    {
+      "bytes": 477,
+      "path": "V848TapeDominance-strict.json",
+      "sha256": "424b1c551ddfff191dac91254b2e8b846a6535f436b786639dfd3047e53e250b"
+    },
+    {
+      "bytes": 1254,
+      "path": "V848TapeDominance.lean",
+      "sha256": "c6aab33e939cf79fb4ac3571cbddabb75f588cd746a34753c3f9cc1b80f25563"
+    },
+    {
+      "bytes": 431,
+      "path": "V849DirectIntList-strict.json",
+      "sha256": "e3adaf095744f86d467a0914ef375b873556e00a27d15720547cad228db88f4a"
+    },
+    {
+      "bytes": 3299,
+      "path": "V849DirectIntList.lean",
+      "sha256": "ef9ec74bfbd9db3f91b815de3c10e046804c789d437a8e34d6fe01a740cfbd7c"
+    },
+    {
+      "bytes": 429,
+      "path": "V849NodeLiteral-strict.json",
+      "sha256": "c4e3624adefb89837f0d7526d516b3bc48be8235b56413fea6ec00e26a0099af"
+    },
+    {
+      "bytes": 3517,
+      "path": "V849NodeLiteral.lean",
+      "sha256": "e0bd357a0929a15563beb08e6af65feb35284cf8b042b5697fe630eb422b7a95"
+    },
+    {
+      "bytes": 429,
+      "path": "V849RflIntList-strict.json",
+      "sha256": "a7ae6d989e6da30a688e0162fd78200c2d194f344c0072cf9fa725b096cfbc9d"
+    },
+    {
+      "bytes": 3288,
+      "path": "V849RflIntList.lean",
+      "sha256": "adc95bd03a3bfc6d3fdcf9f55a06cc60c102e46a56cba1a7eaeb3174dc88caeb"
+    },
+    {
+      "bytes": 524,
+      "path": "V849RflString-strict.json",
+      "sha256": "62108504c0154753a2a233bdd2b3ab85dd6c5eb9101304401ad7af333ede0de3"
+    },
+    {
+      "bytes": 1945,
+      "path": "V849RflString.lean",
+      "sha256": "ea6239937ac7e9e1336819d639c7f85b269f87d50a572d950540416f39ee820f"
+    },
+    {
+      "bytes": 426,
+      "path": "V850PackedNumeralTape-strict.json",
+      "sha256": "325111c8a05f55ab0b84ea5b25784ef6c03d08d74d9c283a6072825591479673"
+    },
+    {
+      "bytes": 3810,
+      "path": "V850PackedNumeralTape.lean",
+      "sha256": "d0d64df49a2ea614d19997cddf42effc12fb7a48f94f917c77fbd0cee89a1fe0"
+    },
+    {
+      "bytes": 438,
+      "path": "V850PackedNumericSample-strict.json",
+      "sha256": "89ea9c3d6069fa116bc7db3cf197177db59c7f878a3e579ec9d59a64cf6233df"
+    },
+    {
+      "bytes": 1902,
+      "path": "V850PackedNumericSample.lean",
+      "sha256": "801f488406b57a404963c2df2a5b7b1f40016b9b529fa3f0dbbfe06cab8854e8"
+    },
+    {
+      "bytes": 1912,
+      "path": "V851FastTapeArithmetic-strict.json",
+      "sha256": "c3c7c5bbb1a45deef71a2ce50a0a7ddf9a4563b7510607f0ea9fd35c86f7287b"
+    },
+    {
+      "bytes": 2579,
+      "path": "V851FastTapeArithmetic.lean",
+      "sha256": "4f0432cfa78a43621ffffb2331ee7b293155fd5e91aebaef9172667da9226544"
+    },
+    {
+      "bytes": 2027,
+      "path": "V854-SHARED-CELL-PLAN.json",
+      "sha256": "c8c6972eab0b443b6a580636941549778727cf655183d3d101100d37077adf99"
+    },
+    {
+      "bytes": 427,
+      "path": "V854SharedDominanceAngular-strict.json",
+      "sha256": "98f84b1c4567555e3dc94b587be51bf242e2dfd69abab886f75a1083aa12d8e0"
+    },
+    {
+      "bytes": 916,
+      "path": "V854SharedDominanceAngular.lean",
+      "sha256": "7b3482960740604c51152ed856c63f9214108e0bfd0430784fe4953790f025bb"
+    },
+    {
+      "bytes": 649,
+      "path": "V854SharedDominancePhysical0-strict.json",
+      "sha256": "ee1d5f9df4e642391f7986efe37a143505d613564e708ac0cd4f5753ff06e3d4"
+    },
+    {
+      "bytes": 8194,
+      "path": "V854SharedDominancePhysical0.lean",
+      "sha256": "4cc0c9eb8c405493ea7324d55e19f3316d8e02de1c195311c77085408c460db8"
+    },
+    {
+      "bytes": 649,
+      "path": "V854SharedDominancePhysical1-strict.json",
+      "sha256": "d627c1a2c6558e612fb22a107c19f3172bf56aeee8b99e0eeaf0ba48adae77ad"
+    },
+    {
+      "bytes": 8399,
+      "path": "V854SharedDominancePhysical1.lean",
+      "sha256": "ff7ba803f9c5f3618735edf5595171afb48d84f3e08d67e2c01690f67d046af1"
+    },
+    {
+      "bytes": 649,
+      "path": "V854SharedDominancePhysical2-strict.json",
+      "sha256": "2c7f9bb8d38b6214ff9e9b913cbc02ff8c0d6d955c7dc23bc37b6134c1dccf3b"
+    },
+    {
+      "bytes": 8159,
+      "path": "V854SharedDominancePhysical2.lean",
+      "sha256": "5e42b0e49659657322d760a05147b71bf710e3ee6502c6e1a8969dd483fabf34"
+    },
+    {
+      "bytes": 649,
+      "path": "V854SharedDominancePhysical3-strict.json",
+      "sha256": "717cc1c196b53fe50859c75e28bdbc6390ec876bbe169081bad9314bbea7440a"
+    },
+    {
+      "bytes": 8025,
+      "path": "V854SharedDominancePhysical3.lean",
+      "sha256": "242823fcc1849547dd62667cef5cc6baa5804bbebc4462632805deec83998b90"
+    },
+    {
+      "bytes": 649,
+      "path": "V854SharedDominancePhysical4-strict.json",
+      "sha256": "66b50d649feb6769faade5f7f339c66c5899f2643b77327ee3ff37103c485469"
+    },
+    {
+      "bytes": 8066,
+      "path": "V854SharedDominancePhysical4.lean",
+      "sha256": "8166734ee1c41a1e171b112a0cade36288a64ba4fa1c775c0a8dbb705a634107"
+    },
+    {
+      "bytes": 649,
+      "path": "V854SharedDominancePhysical5-strict.json",
+      "sha256": "0e3b131d5017849e30cc3affba38bf1c5519f17b9ec242482a03a51bcad16d19"
+    },
+    {
+      "bytes": 8128,
+      "path": "V854SharedDominancePhysical5.lean",
+      "sha256": "9646faacdefcb8b82d135170a866dd338026895f1a3cea68832ce66c5676034f"
+    },
+    {
+      "bytes": 1849,
+      "path": "benchmark-direct-kernel-forms.py",
+      "sha256": "0cc3878dfde3af8a387f2c864904d52a6945dbdc20d6bccbd1a4b97993fe0f8a"
+    },
+    {
+      "bytes": 4491,
+      "path": "encode-checked-order-tapes.cpp",
+      "sha256": "acd8d03afb57ace847bbea9de8996d8e728e75347619fab44419fa450162cbb9"
+    },
+    {
+      "bytes": 3599,
+      "path": "generate-all-kernel-tapes.py",
+      "sha256": "bc62c9ca6b4fa4a25c91ff335d80f5040327cafd839b0216e1d84d841beac9f8"
+    },
+    {
+      "bytes": 3367,
+      "path": "group-dominance-exact-tapes.py",
+      "sha256": "5766ada3a073f949b606a85d013081058e455cc3a2f8b52eae9034d90e6096e8"
+    },
+    {
+      "bytes": 7393,
+      "path": "prepare-modular-tape-proof.py",
+      "sha256": "d2dba7039ab74f94fd94a2999e780d7755627f5d3eb461364bb6e3e05e7653ae"
+    },
+    {
+      "bytes": 2724,
+      "path": "prepare-shared-cells-v854.py",
+      "sha256": "f1c060fe30a0380bf7531098d6e02b88bb246225f62c8c4512c065347c0b62b0"
+    },
+    {
+      "bytes": 3879,
+      "path": "prepare-tape-lean-samples.py",
+      "sha256": "6de52e50cc3cf1b5fb70d91e6702a594d1fe37f5dcce84e5820a9cb3780363f0"
+    },
+    {
+      "bytes": 3619,
+      "path": "prepare-tape-splitting.py",
+      "sha256": "f708c36025cae73bd977b5dbb19c1b5dcbd511f7153d27ebacc490d573ea3d8c"
+    },
+    {
+      "bytes": 89,
+      "path": "tapes647.stdout",
+      "sha256": "158fb6261ebf7ff7e9ca1504ca959ce42d58dbb88ef143c7b281bddb4281c72f"
+    }
+  ],
+  "stage": "strict shared angular dominance and 18 exact physical chart exclusions; full lowest H1 not kernel or native stock",
+  "target": "oeis-a023393.R1.H2.R2.H1.R1.H4.R1.H1"
+}
