@@ -1,0 +1,18 @@
+support n=2 H=1 G=0 total=1 active=0
+support n=3 H=3 G=1 total=6 active=1
+support n=4 H=19 G=9 total=37 active=13
+support n=5 H=65 G=37 total=200 active=92
+support n=6 H=241 G=158 total=991 active=535
+support n=7 H=770 G=530 total=4613 active=2763
+support n=8 H=2507 G=1847 total=20581 active=13269
+support n=9 H=7761 G=5949 total=89160 active=60804
+support n=10 H=24151 G=19059 total=378361 active=269778
+support n=11 H=73700 G=59492 total=1582163 active=1169216
+support n=12 H=225193 G=185865 total=6546079 active=4980439
+n=3: pair rows=6 isolated=1 retries=0 max_span=2 multiplicities={3: 1}
+n=4: pair rows=37 isolated=13 retries=1 max_span=227 multiplicities={1: 6, 3: 7}
+n=5: pair rows=200 isolated=92 retries=4 max_span=3391 multiplicities={1: 58, 3: 29, 4: 5}
+n=6: pair rows=991 isolated=535 retries=10 max_span=42462 multiplicities={1: 398, 3: 122, 6: 15}
+n=7: pair rows=4613 isolated=2763 retries=28 max_span=320541 multiplicities={1: 2263, 3: 430, 4: 35, 10: 35}
+n=8: pair rows=20581 isolated=13269 retries=95 max_span=2114990 multiplicities={1: 11546, 3: 1513, 6: 140, 18: 70}
+witness SHA256 56c624dfc62abfad0a9e995a1ee37c541f293cb4926ce1c2c6351e0e2031a6a4
