@@ -1,0 +1,31 @@
+{
+  "compile": {
+    "elapsed": 3.67621,
+    "exit": 0,
+    "peakKiB": 151956,
+    "stdout": ""
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "inputSHA256": "86b61694892b2b67095777849e85f411528fd0abd0dd37ded1c7f115e61abd38",
+  "runs": [
+    {
+      "bytes": 1286272,
+      "elapsed": 1.469566,
+      "exit": 0,
+      "mode": 0,
+      "peakKiB": 11264,
+      "sha256": "12a85b99ed480bf84e87ed95c37169048b46c3f3752c3115cdabb11ba8d34e92",
+      "stdout": "ADAPTIVE 0 308 traces 1281138 digits 329948 witness checks 124195 cuts 29916 live prefixes\n"
+    },
+    {
+      "bytes": 1288783,
+      "elapsed": 2.285218,
+      "exit": 0,
+      "mode": 1,
+      "peakKiB": 12544,
+      "sha256": "39c08e83b9ce1663d9f462a04387a70b73b76bd5d5d768a6fc16792a811ad62f",
+      "stdout": "ADAPTIVE 1 308 traces 1283573 digits 671482 witness checks 124477 cuts 29919 live prefixes\n"
+    }
+  ],
+  "sourceSHA256": "4a697656b572a7a303bbad277e70677d272639174cf0a50e6a3fcccfe31e829a"
+}

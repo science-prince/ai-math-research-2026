@@ -1,0 +1,1270 @@
+{
+  "bands": {
+    "3330": 15,
+    "3360": 29,
+    "3400": 25,
+    "3440": 10,
+    "3470": 24
+  },
+  "groups": 37,
+  "leaves": 103,
+  "modules": [
+    {
+      "bytes": 4167,
+      "group": 0,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG0",
+      "sha256": "0932cb58c9f860fcf649ea2a02a20f54d88c619d1c4229416f7996ac48c1792c",
+      "signedEdges": 1796,
+      "tapeChars": 1118
+    },
+    {
+      "bytes": 13372,
+      "group": 0,
+      "leaves": [
+        [
+          3470,
+          21
+        ],
+        [
+          3470,
+          139
+        ],
+        [
+          3470,
+          285
+        ],
+        [
+          3470,
+          277
+        ],
+        [
+          3470,
+          137
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG0P0",
+      "sha256": "500e44ddfb80aa3c386769dab03a3120ba24f351c75fef064a97a73e64d7878a",
+      "signedEdges": 1796,
+      "tapeChars": 1118
+    },
+    {
+      "bytes": 13383,
+      "group": 0,
+      "leaves": [
+        [
+          3470,
+          281
+        ],
+        [
+          3470,
+          569
+        ],
+        [
+          3470,
+          273
+        ],
+        [
+          3470,
+          561
+        ],
+        [
+          3470,
+          287
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG0P1",
+      "sha256": "ceabe4c0fe3db092f4e671e4b197cf57b3a93146a3e28318acb8e37ab974f97e",
+      "signedEdges": 1796,
+      "tapeChars": 1118
+    },
+    {
+      "bytes": 2790,
+      "group": 0,
+      "leaves": [
+        [
+          3470,
+          565
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG0P2",
+      "sha256": "489a9a6a30e4f1f19d80486a335b1ec5ae4d98ff16703dbb880097f122a59175",
+      "signedEdges": 1796,
+      "tapeChars": 1118
+    },
+    {
+      "bytes": 5729,
+      "group": 63,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG63",
+      "sha256": "cdebe312718caaec5d61db57c3ba2d1f8d9bdc585f118ae51eb0bf9652b51978",
+      "signedEdges": 2660,
+      "tapeChars": 1618
+    },
+    {
+      "bytes": 13638,
+      "group": 63,
+      "leaves": [
+        [
+          3440,
+          8835
+        ],
+        [
+          3440,
+          8839
+        ],
+        [
+          3440,
+          18177
+        ],
+        [
+          3440,
+          18181
+        ],
+        [
+          3470,
+          8835
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG63P0",
+      "sha256": "bad72dafadfd5e31ded00a6d0940a019a340102fd8f841120ecaa5477c0d2eed",
+      "signedEdges": 2660,
+      "tapeChars": 1618
+    },
+    {
+      "bytes": 13568,
+      "group": 63,
+      "leaves": [
+        [
+          3470,
+          8839
+        ],
+        [
+          3470,
+          17925
+        ],
+        [
+          3470,
+          18177
+        ],
+        [
+          3470,
+          18179
+        ],
+        [
+          3470,
+          18181
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG63P1",
+      "sha256": "d359bc425a0f2feb4d6fc620b8b5f5fccf5ae2b74997980c75eadd37839bdaf7",
+      "signedEdges": 2660,
+      "tapeChars": 1618
+    },
+    {
+      "bytes": 2854,
+      "group": 63,
+      "leaves": [
+        [
+          3470,
+          18183
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG63P2",
+      "sha256": "5fca303159d60dc108a4f400f0c207d8958b0a4ca13fd0b5b94b9ccdfecbe6e4",
+      "signedEdges": 2660,
+      "tapeChars": 1618
+    },
+    {
+      "bytes": 4201,
+      "group": 191,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG191",
+      "sha256": "cca86fff509d1cdbbafcb82b5db285b0830ce977a3e1975c44ae4de7c4f0bfc5",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 13566,
+      "group": 191,
+      "leaves": [
+        [
+          3360,
+          2085
+        ],
+        [
+          3360,
+          2153
+        ],
+        [
+          3360,
+          2087
+        ],
+        [
+          3360,
+          2151
+        ],
+        [
+          3360,
+          2163
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG191P0",
+      "sha256": "677b2f0baf64d7657b941c297fe70aed8cf7b5d0879669a2dd314ddb1b86029b",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 8184,
+      "group": 191,
+      "leaves": [
+        [
+          3360,
+          2147
+        ],
+        [
+          3360,
+          2159
+        ],
+        [
+          3360,
+          2155
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG191P1",
+      "sha256": "6d94a6e17a19831e41bae11dc599819051ce8444fdc8db36e4bd9cf01feeb455",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 4208,
+      "group": 54,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG54",
+      "sha256": "97f965527d8795a66064bd99e041225b7315e4e219e8609e8b9006756c34ae5e",
+      "signedEdges": 1774,
+      "tapeChars": 1110
+    },
+    {
+      "bytes": 13446,
+      "group": 54,
+      "leaves": [
+        [
+          3360,
+          1051
+        ],
+        [
+          3330,
+          9105
+        ],
+        [
+          3330,
+          8861
+        ],
+        [
+          3360,
+          2149
+        ],
+        [
+          3330,
+          8977
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG54P0",
+      "sha256": "0c75d0dd26a4c6899e7149842667481b90c81a88e0eb957cfc4a1b5473f82a41",
+      "signedEdges": 1774,
+      "tapeChars": 1110
+    },
+    {
+      "bytes": 8116,
+      "group": 54,
+      "leaves": [
+        [
+          3360,
+          2145
+        ],
+        [
+          3330,
+          8981
+        ],
+        [
+          3360,
+          1045
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG54P1",
+      "sha256": "6d8fe65af8fe456fef91adbf6696b89dbd5fc1181ab81c351e487e57e4194205",
+      "signedEdges": 1774,
+      "tapeChars": 1110
+    },
+    {
+      "bytes": 3826,
+      "group": 56,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG56",
+      "sha256": "9e0c970be24c020eaabd63d0214bce5ab897e0f2930190f92de3cab4c7746b31",
+      "signedEdges": 1656,
+      "tapeChars": 997
+    },
+    {
+      "bytes": 13455,
+      "group": 56,
+      "leaves": [
+        [
+          3400,
+          8715
+        ],
+        [
+          3400,
+          8719
+        ],
+        [
+          3400,
+          8843
+        ],
+        [
+          3400,
+          8847
+        ],
+        [
+          3400,
+          17937
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG56P0",
+      "sha256": "4d8bf666b5e30298f8bf89e0f1b47c846bafc4af93e56c3bbc182de71064beb8",
+      "signedEdges": 1656,
+      "tapeChars": 997
+    },
+    {
+      "bytes": 4198,
+      "group": 68,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG68",
+      "sha256": "3e95661f7e025ba6f0159f197724019d37e9eb613a45c1f9dafb5263231fbb05",
+      "signedEdges": 1769,
+      "tapeChars": 1108
+    },
+    {
+      "bytes": 10672,
+      "group": 68,
+      "leaves": [
+        [
+          3360,
+          8749
+        ],
+        [
+          3360,
+          8873
+        ],
+        [
+          3360,
+          8877
+        ],
+        [
+          3360,
+          2277
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG68P0",
+      "sha256": "e635699284dc17de7fcd57703c2cc7f3ad083d19cf169fd73a6175a7e4f764e6",
+      "signedEdges": 1769,
+      "tapeChars": 1108
+    },
+    {
+      "bytes": 4188,
+      "group": 21,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG21",
+      "sha256": "56b255658eaa6872f02a9bec82396bd3276cd581a8040665735b553a4e20fdcc",
+      "signedEdges": 1786,
+      "tapeChars": 1114
+    },
+    {
+      "bytes": 10739,
+      "group": 21,
+      "leaves": [
+        [
+          3400,
+          273
+        ],
+        [
+          3400,
+          277
+        ],
+        [
+          3400,
+          561
+        ],
+        [
+          3400,
+          569
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG21P0",
+      "sha256": "f16f85fb499722e3de8fd492a7cf82a140a93572533d66d1c0280cfd785f3e10",
+      "signedEdges": 1786,
+      "tapeChars": 1114
+    },
+    {
+      "bytes": 3665,
+      "group": 189,
+      "leaves": [],
+      "mode": 1,
+      "module": "V862AngularG189",
+      "sha256": "fac622542692eb33292010008a34d40ae9413cf9ed0f03e1b23552b11a7867c4",
+      "signedEdges": 1476,
+      "tapeChars": 932
+    },
+    {
+      "bytes": 8235,
+      "group": 189,
+      "leaves": [
+        [
+          3400,
+          67243
+        ],
+        [
+          3400,
+          67257
+        ],
+        [
+          3400,
+          67241
+        ]
+      ],
+      "mode": 1,
+      "module": "V862PhysicalG189P0",
+      "sha256": "4541dd02b029d767795c8a312c996f959e24f560215316fb5687773b823c8b71",
+      "signedEdges": 1476,
+      "tapeChars": 932
+    },
+    {
+      "bytes": 4201,
+      "group": 173,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG173",
+      "sha256": "cea0aea4b3f59e59af569af125d1974b25800ea57eef583d5f01399bb33209c5",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 8210,
+      "group": 173,
+      "leaves": [
+        [
+          3360,
+          1049
+        ],
+        [
+          3330,
+          2149
+        ],
+        [
+          3330,
+          2145
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG173P0",
+      "sha256": "1728c211636b16eaae0583f77bd791ffabeb507acc72076a604612ee2592c2a9",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 5153,
+      "group": 28,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG28",
+      "sha256": "bfda13156edc345aee1fdbf58305cb6866bceda5f56e8a52d0b2f31d962d2e6e",
+      "signedEdges": 2380,
+      "tapeChars": 1427
+    },
+    {
+      "bytes": 8166,
+      "group": 28,
+      "leaves": [
+        [
+          3470,
+          1105
+        ],
+        [
+          3470,
+          1137
+        ],
+        [
+          3470,
+          1145
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG28P0",
+      "sha256": "0fe5b3b00b5044e106f0554aa9e811e9f2f507daf5792251a9ed44406ca1debc",
+      "signedEdges": 2380,
+      "tapeChars": 1427
+    },
+    {
+      "bytes": 5157,
+      "group": 41,
+      "leaves": [],
+      "mode": 1,
+      "module": "V862AngularG41",
+      "sha256": "d5af8425ec03ebfbc2529f8c94fd2bf53bcb9d06c1e3b88218b3cf72b63146ff",
+      "signedEdges": 2386,
+      "tapeChars": 1429
+    },
+    {
+      "bytes": 8166,
+      "group": 41,
+      "leaves": [
+        [
+          3470,
+          1089
+        ],
+        [
+          3470,
+          1121
+        ],
+        [
+          3470,
+          1129
+        ]
+      ],
+      "mode": 1,
+      "module": "V862PhysicalG41P0",
+      "sha256": "bf5040182d44a60db9acd8a8a8f84ff7b2e0180af88bb2bab9c424d5e9a8e996",
+      "signedEdges": 2386,
+      "tapeChars": 1429
+    },
+    {
+      "bytes": 3239,
+      "group": 50,
+      "leaves": [],
+      "mode": 1,
+      "module": "V862AngularG50",
+      "sha256": "750da745a6be893dfb62a4a4aef0eab2f5c89b11ab8d3b1e96e38f2745d378b3",
+      "signedEdges": 1345,
+      "tapeChars": 800
+    },
+    {
+      "bytes": 5461,
+      "group": 50,
+      "leaves": [
+        [
+          3440,
+          2101
+        ],
+        [
+          3440,
+          2165
+        ]
+      ],
+      "mode": 1,
+      "module": "V862PhysicalG50P0",
+      "sha256": "721b7aff2b0c556abe695b1307ed0ba42961edb68aefb61215e21f039ce5e0cf",
+      "signedEdges": 1345,
+      "tapeChars": 800
+    },
+    {
+      "bytes": 3274,
+      "group": 159,
+      "leaves": [],
+      "mode": 1,
+      "module": "V862AngularG159",
+      "sha256": "24a9ca57896b5b3bae74f503f77eb8c9b962b8c2148e0078352ec9f6c454abc3",
+      "signedEdges": 1355,
+      "tapeChars": 804
+    },
+    {
+      "bytes": 5559,
+      "group": 159,
+      "leaves": [
+        [
+          3400,
+          70773
+        ],
+        [
+          3400,
+          134517
+        ]
+      ],
+      "mode": 1,
+      "module": "V862PhysicalG159P0",
+      "sha256": "9c5f32deb7d82739ac4b72d288657e393cc3539046aeb48dc59760d510985c34",
+      "signedEdges": 1355,
+      "tapeChars": 804
+    },
+    {
+      "bytes": 5821,
+      "group": 37,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG37",
+      "sha256": "5d241f5596ad3fb38a9437204bdce4238a11b3e50558cd0f7796cbffdea20ee9",
+      "signedEdges": 2708,
+      "tapeChars": 1646
+    },
+    {
+      "bytes": 8217,
+      "group": 37,
+      "leaves": [
+        [
+          3360,
+          137
+        ],
+        [
+          3360,
+          281
+        ],
+        [
+          3360,
+          283
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG37P0",
+      "sha256": "739d13509f5e9b4a2d7ea8691b98d556379cb7760a2ab6accbbb0e539a133a23",
+      "signedEdges": 2708,
+      "tapeChars": 1646
+    },
+    {
+      "bytes": 3731,
+      "group": 94,
+      "leaves": [],
+      "mode": 2,
+      "module": "V862AngularG94",
+      "sha256": "d6d04db0fee26c1eeac5b78a506881146f7715532970ac5293e01bf6475ac626",
+      "signedEdges": 1597,
+      "tapeChars": 960
+    },
+    {
+      "bytes": 5461,
+      "group": 94,
+      "leaves": [
+        [
+          3440,
+          2089
+        ],
+        [
+          3440,
+          2149
+        ]
+      ],
+      "mode": 2,
+      "module": "V862PhysicalG94P0",
+      "sha256": "1b593b59ee4f442189dc9fe6b43e209316a95cc6997f0c7b6c25d913daa5b3aa",
+      "signedEdges": 1597,
+      "tapeChars": 960
+    },
+    {
+      "bytes": 4198,
+      "group": 69,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG69",
+      "sha256": "662332ccbac63123aa9105ac7948a9dad663e074198dd4c37ce231f15fc19a1f",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 5532,
+      "group": 69,
+      "leaves": [
+        [
+          3330,
+          1353
+        ],
+        [
+          3330,
+          1291
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG69P0",
+      "sha256": "4340a451c5a9f034139c439349a758e43c0648bd3fbf664e43a95d68a7a0c901",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 4198,
+      "group": 84,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG84",
+      "sha256": "141f5ee3934f08e060b21922bcd60fe4330f65f50af55ec38144bd85c0c7fbe4",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 5395,
+      "group": 84,
+      "leaves": [
+        [
+          3360,
+          2165
+        ],
+        [
+          3330,
+          9109
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG84P0",
+      "sha256": "41d10da86d6119c25e87c5cce7da58d3d36d8dc10953654cbc7acf0a7908bed2",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 4201,
+      "group": 130,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG130",
+      "sha256": "b89f744ace4a7af3faa4f6309ea6bb8780b245c27c390f3aca62b9c6746a56d1",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 5487,
+      "group": 130,
+      "leaves": [
+        [
+          3330,
+          2165
+        ],
+        [
+          3360,
+          2161
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG130P0",
+      "sha256": "c383e4f21b635a298dcf0f48f8ae67f8fc83ef0fad965d964dbe57230b9fd5c8",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 4201,
+      "group": 186,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG186",
+      "sha256": "1c3de1694bdae97bf9c12a884ee3c2763b4fb50ee8239b7ffc68277653705c9b",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 5517,
+      "group": 186,
+      "leaves": [
+        [
+          3360,
+          2157
+        ],
+        [
+          3360,
+          2167
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG186P0",
+      "sha256": "436dfe70947803c217b75d21cf03cbc5ba07fd7fb5dcb7465999c0deb1c8cfb2",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 4201,
+      "group": 220,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG220",
+      "sha256": "7d439db73df006cd97ad8c4b0cf5598f3a5d84bbe83a8ced777a3dec94a5c7a6",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 5620,
+      "group": 220,
+      "leaves": [
+        [
+          3330,
+          1043
+        ],
+        [
+          3360,
+          1041
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG220P0",
+      "sha256": "80ac477e6ce4ec4c4e7f69402e5e33641baaf8238549e6fbf44e98d263355889",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 4190,
+      "group": 14,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG14",
+      "sha256": "d29b000bd53d55e662ec43a25b8aa63eb23c6ea64d84802c94e87803bf47fdf3",
+      "signedEdges": 1774,
+      "tapeChars": 1110
+    },
+    {
+      "bytes": 5561,
+      "group": 14,
+      "leaves": [
+        [
+          3360,
+          673
+        ],
+        [
+          3360,
+          341
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG14P0",
+      "sha256": "6e1dff06cf9655fe1815cd6ba81ecdfc13303ea12af425df259b7fa347df855a",
+      "signedEdges": 1774,
+      "tapeChars": 1110
+    },
+    {
+      "bytes": 4211,
+      "group": 156,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG156",
+      "sha256": "ccce1563f3e2702f20d4a50212a0647fd31e2d24e1fd0579822adc26188bd8f7",
+      "signedEdges": 1774,
+      "tapeChars": 1110
+    },
+    {
+      "bytes": 5512,
+      "group": 156,
+      "leaves": [
+        [
+          3330,
+          8729
+        ],
+        [
+          3360,
+          2093
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG156P0",
+      "sha256": "c3c50dc4de935c9b83bc6b4f4dec36ed692ea49371f938ae3cf05253550a0284",
+      "signedEdges": 1774,
+      "tapeChars": 1110
+    },
+    {
+      "bytes": 5800,
+      "group": 211,
+      "leaves": [],
+      "mode": 1,
+      "module": "V862AngularG211",
+      "sha256": "49bb353bdfee9d185ad3bea076bc7f701fe94c42243e835231a160a7eea19665",
+      "signedEdges": 2609,
+      "tapeChars": 1629
+    },
+    {
+      "bytes": 5344,
+      "group": 211,
+      "leaves": [
+        [
+          3330,
+          18217
+        ],
+        [
+          3330,
+          18209
+        ]
+      ],
+      "mode": 1,
+      "module": "V862PhysicalG211P0",
+      "sha256": "0f684049556365d8bf34b3ed3976272f820ab912e4a821167fa14897ebe0f6f7",
+      "signedEdges": 2609,
+      "tapeChars": 1629
+    },
+    {
+      "bytes": 6087,
+      "group": 256,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG256",
+      "sha256": "70df105d43bccc30ae1cce5c75797945b9e6a90fb45616835e759e5f6a26d7da",
+      "signedEdges": 2726,
+      "tapeChars": 1723
+    },
+    {
+      "bytes": 5564,
+      "group": 256,
+      "leaves": [
+        [
+          3400,
+          67242
+        ],
+        [
+          3400,
+          67240
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG256P0",
+      "sha256": "e9bdf110ee3a1016b5bfe5ac7389cf1612a0d503084c921d6bc609fd7c7e4333",
+      "signedEdges": 2726,
+      "tapeChars": 1723
+    },
+    {
+      "bytes": 3262,
+      "group": 196,
+      "leaves": [],
+      "mode": 1,
+      "module": "V862AngularG196",
+      "sha256": "6089ee2de2a339a61a36bb18059923a8c5d52124ff455ea568d247e6d0eecb0b",
+      "signedEdges": 1347,
+      "tapeChars": 800
+    },
+    {
+      "bytes": 2861,
+      "group": 196,
+      "leaves": [
+        [
+          3400,
+          70741
+        ]
+      ],
+      "mode": 1,
+      "module": "V862PhysicalG196P0",
+      "sha256": "5279589a079a64f10f09067e3ae446ad87501fa0e534fdef3764f7996d663197",
+      "signedEdges": 1347,
+      "tapeChars": 800
+    },
+    {
+      "bytes": 3212,
+      "group": 3,
+      "leaves": [],
+      "mode": 2,
+      "module": "V862AngularG3",
+      "sha256": "b32fe760c3830a5422ea74b59ccc2b7a602512082d91fc0553ad634a2a2f8944",
+      "signedEdges": 1355,
+      "tapeChars": 804
+    },
+    {
+      "bytes": 2724,
+      "group": 3,
+      "leaves": [
+        [
+          3400,
+          171
+        ]
+      ],
+      "mode": 2,
+      "module": "V862PhysicalG3P0",
+      "sha256": "63be3a1ee3f15ded3d8ae2f1e4bf3baa1eee44663b7d2a1def7399f2ac04923e",
+      "signedEdges": 1355,
+      "tapeChars": 804
+    },
+    {
+      "bytes": 3656,
+      "group": 247,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG247",
+      "sha256": "05db06944bd5b8f9b65c3b661be984798cc7cf0e1f99104b281c0ffe01b511dd",
+      "signedEdges": 1502,
+      "tapeChars": 926
+    },
+    {
+      "bytes": 2872,
+      "group": 247,
+      "leaves": [
+        [
+          3400,
+          134516
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG247P0",
+      "sha256": "ccd96163125347b26ae9a72e0e21e81f9da75bd58cf658f9c29bdaed536be415",
+      "signedEdges": 1502,
+      "tapeChars": 926
+    },
+    {
+      "bytes": 3677,
+      "group": 188,
+      "leaves": [],
+      "mode": 1,
+      "module": "V862AngularG188",
+      "sha256": "55b2963d3e073d8d3ff2fa47a72161607a59075b905d3ca92eb77c126cf471e3",
+      "signedEdges": 1487,
+      "tapeChars": 936
+    },
+    {
+      "bytes": 2861,
+      "group": 188,
+      "leaves": [
+        [
+          3400,
+          67259
+        ]
+      ],
+      "mode": 1,
+      "module": "V862PhysicalG188P0",
+      "sha256": "46412a1bffac4f4353d5e85b2a28c6f00a8d9d9e8cc45fbb5790f2437fc502fe",
+      "signedEdges": 1487,
+      "tapeChars": 936
+    },
+    {
+      "bytes": 3743,
+      "group": 10,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG10",
+      "sha256": "00bb96b78ee2ebfbbc1d24df0f171c3e26f58f2027885189a057288404915389",
+      "signedEdges": 1617,
+      "tapeChars": 968
+    },
+    {
+      "bytes": 2843,
+      "group": 10,
+      "leaves": [
+        [
+          3400,
+          170
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG10P0",
+      "sha256": "12fbb163d31500142a3e034e89a8a321be6fa407a1ac87a67409960defedfa46",
+      "signedEdges": 1617,
+      "tapeChars": 968
+    },
+    {
+      "bytes": 4237,
+      "group": 297,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG297",
+      "sha256": "4ca5af66e57b5a29aeb1521aa0a2e3f36d7425ed5b012a46046306e4b925be50",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 2951,
+      "group": 297,
+      "leaves": [
+        [
+          3330,
+          1355
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG297P0",
+      "sha256": "eb27254dcbad781b7027585989e46921739ca2bd791fa3fc540a13a9ca70ae88",
+      "signedEdges": 1764,
+      "tapeChars": 1106
+    },
+    {
+      "bytes": 5729,
+      "group": 169,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG169",
+      "sha256": "d1bdd325ee73c5568e43230859a46c016c63e8e67658208a0e2b469260fcd896",
+      "signedEdges": 2661,
+      "tapeChars": 1609
+    },
+    {
+      "bytes": 2858,
+      "group": 169,
+      "leaves": [
+        [
+          3360,
+          8847
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG169P0",
+      "sha256": "8710763d0185ff9e944b0fd673088464c18c3bfc1caa1ac4944048a578bb4201",
+      "signedEdges": 2661,
+      "tapeChars": 1609
+    },
+    {
+      "bytes": 5758,
+      "group": 221,
+      "leaves": [],
+      "mode": 1,
+      "module": "V862AngularG221",
+      "sha256": "77896a8fbe562f3f62eb800496be95f38236146b0d71858436aa6cf0c0804027",
+      "signedEdges": 2580,
+      "tapeChars": 1618
+    },
+    {
+      "bytes": 2863,
+      "group": 221,
+      "leaves": [
+        [
+          3400,
+          70740
+        ]
+      ],
+      "mode": 1,
+      "module": "V862PhysicalG221P0",
+      "sha256": "1e8650a8956b82f64e90e69ee73271e1e7b7b214f935b7e5de13b75b6fed1cff",
+      "signedEdges": 2580,
+      "tapeChars": 1618
+    },
+    {
+      "bytes": 5722,
+      "group": 1,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG1",
+      "sha256": "a5da17be9a463306186378eb56531278d5cdd097ca87d972a7a6e00a231dedfd",
+      "signedEdges": 2690,
+      "tapeChars": 1630
+    },
+    {
+      "bytes": 2768,
+      "group": 1,
+      "leaves": [
+        [
+          3400,
+          43
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG1P0",
+      "sha256": "bbd9a74ef0576e9cae73362c216d5908b9b6ab815c307f5c39262dfa149c29c5",
+      "signedEdges": 2690,
+      "tapeChars": 1630
+    },
+    {
+      "bytes": 5796,
+      "group": 202,
+      "leaves": [],
+      "mode": 1,
+      "module": "V862AngularG202",
+      "sha256": "f026d88fc5aafef2537567447bd3bfabe125d6e989503f9c9957d983b364d739",
+      "signedEdges": 2608,
+      "tapeChars": 1630
+    },
+    {
+      "bytes": 2866,
+      "group": 202,
+      "leaves": [
+        [
+          3400,
+          141544
+        ]
+      ],
+      "mode": 1,
+      "module": "V862PhysicalG202P0",
+      "sha256": "00026f65e6bd6049e0b12671cdde1c0cbee9f562435bb26dbea4fc53c81f17f3",
+      "signedEdges": 2608,
+      "tapeChars": 1630
+    },
+    {
+      "bytes": 5782,
+      "group": 4,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG4",
+      "sha256": "c7aca80fae6d5b3df9590e17e7b5b6abec5b6e2fac705b09218bdc8fe16fbd0a",
+      "signedEdges": 2712,
+      "tapeChars": 1648
+    },
+    {
+      "bytes": 2729,
+      "group": 4,
+      "leaves": [
+        [
+          3440,
+          85
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG4P0",
+      "sha256": "84fcfbfc7019cd1fcb098e10784d9ee5844f31724172bca50f0a76edd9a62a69",
+      "signedEdges": 2712,
+      "tapeChars": 1648
+    },
+    {
+      "bytes": 5859,
+      "group": 2,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG2",
+      "sha256": "4e18e65fd4e4bd28c2c0ef5eb6db74cb10c1e013a94867eb53eeafcde871e82d",
+      "signedEdges": 2760,
+      "tapeChars": 1672
+    },
+    {
+      "bytes": 2768,
+      "group": 2,
+      "leaves": [
+        [
+          3440,
+          43
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG2P0",
+      "sha256": "44d33ad7fd160e10dbf6028f53293896341ebbc4853b3ae59cf3e6ebdc42aae3",
+      "signedEdges": 2760,
+      "tapeChars": 1672
+    },
+    {
+      "bytes": 6087,
+      "group": 251,
+      "leaves": [],
+      "mode": 0,
+      "module": "V862AngularG251",
+      "sha256": "5169d9845254937a0ced639dd86db1ca6e0d2dcd69220eab83a00dca6e242d47",
+      "signedEdges": 2726,
+      "tapeChars": 1723
+    },
+    {
+      "bytes": 2869,
+      "group": 251,
+      "leaves": [
+        [
+          3400,
+          67256
+        ]
+      ],
+      "mode": 0,
+      "module": "V862PhysicalG251P0",
+      "sha256": "7659d69744f464eb9fa2fed6fd79ca4031a7cb77e20bea332e4fbf61703a3295",
+      "signedEdges": 2726,
+      "tapeChars": 1723
+    }
+  ],
+  "pilot": 0,
+  "status": "source only until actual strict Lean"
+}
