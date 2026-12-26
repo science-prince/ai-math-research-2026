@@ -1,0 +1,876 @@
+{
+  "countEligibleSpans": 526,
+  "countExactLeanSpans": 587,
+  "countKeptEligibleSpans": 419,
+  "countRemovedSpans": 107,
+  "keptPrivateOrOtherCommands": 61,
+  "prunedBytes": 235128,
+  "prunedSHA256": "1fab1dfe00be06ac64588bf756fd02b538c9c3b627d27f0d8643f575c5735deb",
+  "removed": [
+    {
+      "bytes": 160,
+      "firstChar": 13178,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 13329,
+      "name": "V815A023393HighestRecipeBridge.no_pos_loop",
+      "originalSpanSHA256": "360950d1864fcf54d7e6700948907a62b13976c1de10fd40d4f46db6495f8a8c"
+    },
+    {
+      "bytes": 177,
+      "firstChar": 20645,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 20820,
+      "name": "V815A023393ProjectiveNormalize.reflect_strict",
+      "originalSpanSHA256": "2d03edd5c3dac81fdc38de89e9c405cae829586cd946913890a273b665772b75"
+    },
+    {
+      "bytes": 177,
+      "firstChar": 22087,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 22252,
+      "name": "V815A023393OrdinarySlot.span_two",
+      "originalSpanSHA256": "afea7c95c391c9adfc390ea852ac8d22625d1bb8ce56aa5afa1311dbd5379276"
+    },
+    {
+      "bytes": 230,
+      "firstChar": 22254,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 22450,
+      "name": "V815A023393OrdinarySlot.span_three",
+      "originalSpanSHA256": "fe5a588baa280ba35fcd29f903e49db7c1311815f80474e4237c9917b51cb1cf"
+    },
+    {
+      "bytes": 114,
+      "firstChar": 38209,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 38315,
+      "name": "V815A023393M5.goLeft",
+      "originalSpanSHA256": "8b2e40ba8aff83e9cf8b24d21a3f2b9a13128fc8d74d79a4c85e1cf3f6c04213"
+    },
+    {
+      "bytes": 115,
+      "firstChar": 38317,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 38424,
+      "name": "V815A023393M5.goRight",
+      "originalSpanSHA256": "282b5fee95eb9840813bb1276981af76d4fd684d3d874199e514766a3dd92f96"
+    },
+    {
+      "bytes": 204,
+      "firstChar": 38752,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 38952,
+      "name": "V815A023393M5.rad_max",
+      "originalSpanSHA256": "cf4dab793f354a5d8db4e4a8ede4ae5f0b11f667811254341d9d124c9a23252a"
+    },
+    {
+      "bytes": 409,
+      "firstChar": 38954,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 39343,
+      "name": "V815A023393M5.left_holds",
+      "originalSpanSHA256": "041b95716c5f1a8f6de095b2ceb264a3d6cb7bc37daa312326ee40cefe77105f"
+    },
+    {
+      "bytes": 412,
+      "firstChar": 39345,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 39737,
+      "name": "V815A023393M5.right_holds",
+      "originalSpanSHA256": "d7b96e5d52c646a3d97f12b9a295cc389545f4b2257d5836790b31ef7d0f46f2"
+    },
+    {
+      "bytes": 1339,
+      "firstChar": 39969,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 41224,
+      "name": "V815A023393M5.rawW_valid",
+      "originalSpanSHA256": "9d85eb7aca77e3f817f949138114c09700776b41bbbf678c6cc298729f4b2e42"
+    },
+    {
+      "bytes": 168,
+      "firstChar": 41226,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 41388,
+      "name": "V815A023393M5.absolute_cos_gap",
+      "originalSpanSHA256": "d9a14b8c17bcf9facf604271d0b6e64ecfc783cec308dbcdee4956b5728c6e6f"
+    },
+    {
+      "bytes": 979,
+      "firstChar": 41459,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 42368,
+      "name": "V815A023393M5.w_valid",
+      "originalSpanSHA256": "45f17aedda2f0e9963611cb754f1a2bd4f84a8d3cec3da1c76468ec5258e6bfe"
+    },
+    {
+      "bytes": 121,
+      "firstChar": 48231,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 48352,
+      "name": "V815A023393HighestChartCosts.tick_turn",
+      "originalSpanSHA256": "ea85d391e421d356521649bc4e11c0d066da0bea7b5ee519fc42f949349a510e"
+    },
+    {
+      "bytes": 203,
+      "firstChar": 48888,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 49086,
+      "name": "V815A023393HighestChartCosts.atom_value",
+      "originalSpanSHA256": "952c43a22557039fe2c6b0ea87ecdc1a869dbbde940586ced463e82cbf3f00a8"
+    },
+    {
+      "bytes": 403,
+      "firstChar": 51136,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 51529,
+      "name": "V815A023393HighestChartCosts.direct_le",
+      "originalSpanSHA256": "5cc6c9a8c88a083b788586f1cac7d5df78172f7e25c235cea05168b6cca515ae"
+    },
+    {
+      "bytes": 883,
+      "firstChar": 51531,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 52404,
+      "name": "V815A023393HighestChartCosts.detour_le",
+      "originalSpanSHA256": "0b8c85248e16ebe6a2bef446e28b6ce15d94db8c56f287499a89b9440a05c96d"
+    },
+    {
+      "bytes": 1748,
+      "firstChar": 52406,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 54097,
+      "name": "V815A023393HighestChartCosts.admissible_le",
+      "originalSpanSHA256": "c7be2209c5c2146e3a7d00e24cab6573c79489e1204bd145da57db8198aebd77"
+    },
+    {
+      "bytes": 421,
+      "firstChar": 54437,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 54842,
+      "name": "V815A023393HighestChartCosts.walk_le",
+      "originalSpanSHA256": "7acc4b7543faf018e932e7c8775672e9a88069214f57424f961506e8bd976c96"
+    },
+    {
+      "bytes": 312,
+      "firstChar": 54844,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 55142,
+      "name": "V815A023393HighestChartCosts.cycle_impossible",
+      "originalSpanSHA256": "76a9a6202f8a0ed7db104f9317bd05e57af1122f370867ac9ec058c3285585f7"
+    },
+    {
+      "bytes": 76,
+      "firstChar": 56347,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 56421,
+      "name": "V815A023393HighestSimpleGates.sixRequired",
+      "originalSpanSHA256": "e664b8dd9346014fd01ae0693947566da2369abf061f926a4b56524469728024"
+    },
+    {
+      "bytes": 559,
+      "firstChar": 56423,
+      "kernelDecideCount": 2,
+      "lastCharExclusive": 56944,
+      "name": "V815A023393HighestSimpleGates.six_radius1_gate",
+      "originalSpanSHA256": "80b980649a9ad022ee025885dd694468558cc00d81a75ec5aab49caadd7307a7"
+    },
+    {
+      "bytes": 36,
+      "firstChar": 61207,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 61243,
+      "name": "V815A023393HighestCertificateData.nodes",
+      "originalSpanSHA256": "dfba898726da286f6a5c4cc4f4180b458fa235d7bdbc150181aad98bf750a98b"
+    },
+    {
+      "bytes": 63,
+      "firstChar": 64311,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 64372,
+      "name": "V815A023393HighestPackedSoundness.goodPair",
+      "originalSpanSHA256": "916372de29cb5912d7d2401eb55ccca40ab9e4cc227b7c5226b0a49126c37dd8"
+    },
+    {
+      "bytes": 233,
+      "firstChar": 64374,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 64599,
+      "name": "V815A023393HighestPackedSoundness.checkOne",
+      "originalSpanSHA256": "7e8f3fca7ca4ed2c451bb5dfc8de7bf76aa14f1533e50c0fce5ea19e43b96b45"
+    },
+    {
+      "bytes": 229,
+      "firstChar": 64601,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 64820,
+      "name": "V815A023393HighestPackedSoundness.checkPath",
+      "originalSpanSHA256": "3d8d197dc07bbf6e56fc5006447d928252b4cd3992837f8f4e55783ad00bb471"
+    },
+    {
+      "bytes": 240,
+      "firstChar": 64822,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 65058,
+      "name": "V815A023393HighestPackedSoundness.checkCycle",
+      "originalSpanSHA256": "6e36b6d4ff60c0511db9b66d0fc8cd475d14aaf6c808eb5eaf6f2d5ce6f50566"
+    },
+    {
+      "bytes": 637,
+      "firstChar": 65060,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 65663,
+      "name": "V815A023393HighestPackedSoundness.checkOne_valid",
+      "originalSpanSHA256": "b7f838bca5b294a5c1673e663742d6578b8ddf6f2a31a0e12a71555b126edfb6"
+    },
+    {
+      "bytes": 965,
+      "firstChar": 65665,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 66602,
+      "name": "V815A023393HighestPackedSoundness.checkPath_valid",
+      "originalSpanSHA256": "7ebd113cc525f1b6667ee3c42a89dd3dab3c76ffaf99abe89fd9e8c49732d046"
+    },
+    {
+      "bytes": 764,
+      "firstChar": 66604,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 67344,
+      "name": "V815A023393HighestPackedSoundness.checkCycle_valid",
+      "originalSpanSHA256": "08b12ae33fefb16827de55d0ebe2f17e9b84ea955c73fb9002e72ea04056f745"
+    },
+    {
+      "bytes": 432,
+      "firstChar": 68227,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 68635,
+      "name": "V815A023393HighestPackedSoundness.valid_positive_flat",
+      "originalSpanSHA256": "99a1b858788872005059aed0335af58f8b44eef95271a28ab9df65890cc720e2"
+    },
+    {
+      "bytes": 230,
+      "firstChar": 78036,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 78260,
+      "name": "V815A023393HighPhysicalWeights.pair_decode",
+      "originalSpanSHA256": "a004f1fc9b3a6bdad8d0d01a214a6adf81ec6ede094335cbde49e38be987fd82"
+    },
+    {
+      "bytes": 573,
+      "firstChar": 78262,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 78823,
+      "name": "V815A023393HighPhysicalWeights.ordered_pair_indices",
+      "originalSpanSHA256": "6c0b3cb5c2acec949270fb358b4b4acba366612be7bc8aa1b861e63808c96b09"
+    },
+    {
+      "bytes": 67,
+      "firstChar": 78825,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 78888,
+      "name": "V815A023393HighPhysicalWeights.shift",
+      "originalSpanSHA256": "087589cc418261265f934231b1dffefdc4c66d490910ca759918d8e31014e31d"
+    },
+    {
+      "bytes": 970,
+      "firstChar": 79260,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 80180,
+      "name": "V815A023393HighPhysicalWeights.signed_shift",
+      "originalSpanSHA256": "53e82f1a655df1cd7497b06c396a84efc101c28b116bc5f067ee58b2c7f10624"
+    },
+    {
+      "bytes": 567,
+      "firstChar": 80182,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 80707,
+      "name": "V815A023393HighPhysicalWeights.shift_in_range",
+      "originalSpanSHA256": "2c0346e410f2051cc63f796278e68d04bd06f51065136c93bf1cc046dd02b280"
+    },
+    {
+      "bytes": 2001,
+      "firstChar": 80709,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 82642,
+      "name": "V815A023393HighPhysicalWeights.chord_bound",
+      "originalSpanSHA256": "f232003f4718c192a86d6f5487ff162052caca38a73ca625a2759faaf22bfe8c"
+    },
+    {
+      "bytes": 110,
+      "firstChar": 83237,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 83345,
+      "name": "V815A023393ShortWordPerimeter.tailPairs",
+      "originalSpanSHA256": "57e1c1f7c2d721eab32ef02c03ffd12a3c2dba3399613c2e8c68ff4a9f66ffd9"
+    },
+    {
+      "bytes": 666,
+      "firstChar": 83347,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 83997,
+      "name": "V815A023393ShortWordPerimeter.arcPath_of_word",
+      "originalSpanSHA256": "5d5c683eb53c0f543177a536412bc9bfdb889dd8a624a71aff22c2536b093614"
+    },
+    {
+      "bytes": 370,
+      "firstChar": 83999,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 84358,
+      "name": "V815A023393ShortWordPerimeter.arcPath_of_subword",
+      "originalSpanSHA256": "d464bccc32b53045a7bb1cf04931690aedf977dfbf1c732b3afddcefded1327c"
+    },
+    {
+      "bytes": 383,
+      "firstChar": 84360,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 84713,
+      "name": "V815A023393ShortWordPerimeter.path_telescopes",
+      "originalSpanSHA256": "1aad3121153821fd2c8bb94afc2387141d57a6c42e2e3bbd3b04a6acb8477dbc"
+    },
+    {
+      "bytes": 383,
+      "firstChar": 84715,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 85066,
+      "name": "V815A023393ShortWordPerimeter.perimeter_le_pi",
+      "originalSpanSHA256": "2c7d6ce0304a68f874006570f331decb8dcec9c948c06b2812940d0292b05e4e"
+    },
+    {
+      "bytes": 1139,
+      "firstChar": 85068,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 86173,
+      "name": "V815A023393ShortWordPerimeter.positive_tick_word_impossible",
+      "originalSpanSHA256": "05498ed60455858e0193e54c2ef29af3df1efb713e762efc5738e0742451ef40"
+    },
+    {
+      "bytes": 1974,
+      "firstChar": 87561,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 89475,
+      "name": "V815A023393PhysicalFlatArc.flat_arc",
+      "originalSpanSHA256": "dc3089b8b57ef8c757477768a3396c4de51933f85dcafcd3923b3d7550ecc3c9"
+    },
+    {
+      "bytes": 244,
+      "firstChar": 96124,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 96328,
+      "name": "V815A023393UniformRealWeightBridge.Window",
+      "originalSpanSHA256": "6f4331d77d2b9bef8c07c3c5cc4b7ff39cd8255825f8087ae0a29efeb77204de"
+    },
+    {
+      "bytes": 282,
+      "firstChar": 96330,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 96602,
+      "name": "V815A023393UniformRealWeightBridge.window_corner",
+      "originalSpanSHA256": "205ca7138a1503a4495fb1988717d618383296cc864d2604cc03421bce206abf"
+    },
+    {
+      "bytes": 281,
+      "firstChar": 96604,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 96875,
+      "name": "V815A023393UniformRealWeightBridge.window_flat",
+      "originalSpanSHA256": "0c01351b74b92147f62246d5c5bbb14a3e6658ec5a3118158e09d00c353773fb"
+    },
+    {
+      "bytes": 792,
+      "firstChar": 96877,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 97613,
+      "name": "V815A023393UniformRealWeightBridge.chord_from_window",
+      "originalSpanSHA256": "1b124980771d7bd45b9d11259a15e5bc604d6e418f2ea9140fe152804bfeef1a"
+    },
+    {
+      "bytes": 2419,
+      "firstChar": 97615,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 99933,
+      "name": "V815A023393UniformRealWeightBridge.spokes_from_window",
+      "originalSpanSHA256": "d5418cc95daf3c952afd78fb2ef071ad2abebcc2a4940298468a44a9c4376166"
+    },
+    {
+      "bytes": 525,
+      "firstChar": 99935,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 100410,
+      "name": "V815A023393UniformRealWeightBridge.real_core_uniform",
+      "originalSpanSHA256": "c2d24cfcca38f9f2af09e77e522d2560199278f3cef71d889bcb2d7f1ae6118e"
+    },
+    {
+      "bytes": 54,
+      "firstChar": 100658,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 100712,
+      "name": "V815A023393UniformRealWeightBridge.lowIndex",
+      "originalSpanSHA256": "2b3bf87ac3a5a0005cc4d7731b38b5e1edc9e9a7d693b82bb71cf950524ada4d"
+    },
+    {
+      "bytes": 133,
+      "firstChar": 100714,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 100845,
+      "name": "V815A023393UniformRealWeightBridge.low_value",
+      "originalSpanSHA256": "5bd056fad7adbdeb101a8a16a41000455a0697c2180883da62aac27360562635"
+    },
+    {
+      "bytes": 66,
+      "firstChar": 100847,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 100905,
+      "name": "V815A023393UniformRealWeightBridge.lowPhase",
+      "originalSpanSHA256": "389f406fbd8f3f291a3f2a0faf03812fc4fffca18b6bb9ea11c37231bb31dc88"
+    },
+    {
+      "bytes": 200,
+      "firstChar": 100907,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 101103,
+      "name": "V815A023393UniformRealWeightBridge.low_injective",
+      "originalSpanSHA256": "2e310801aa782a5f60a19b4be19a9663b633e7f37e7cffe8ed4fbda39ec14129"
+    },
+    {
+      "bytes": 814,
+      "firstChar": 101105,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 101887,
+      "name": "V815A023393UniformRealWeightBridge.real_low_uniform",
+      "originalSpanSHA256": "3fe891e73b27125f4c1f9384b9c1da59138616fc718c77cb8d4b3aefce6bf8c7"
+    },
+    {
+      "bytes": 70,
+      "firstChar": 120566,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 120634,
+      "name": "V815A023393PriorTrace.decode",
+      "originalSpanSHA256": "323173f673949454823b71d2fed3d8b9ba7b0424faf839e56859bfe7b119bd23"
+    },
+    {
+      "bytes": 195,
+      "firstChar": 121600,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 121777,
+      "name": "V815A023393PriorTrace.cutTail",
+      "originalSpanSHA256": "a79550cad8e1edfa0f1e31b84fd05cee8fb065d6ef0abe0ea700e9af6482a064"
+    },
+    {
+      "bytes": 347,
+      "firstChar": 121779,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 122111,
+      "name": "V815A023393PriorTrace.cutTail_sound",
+      "originalSpanSHA256": "3c1dc347dc76ac7d17686748c8ef30742be2ff3057f482d0fda1939527f82702"
+    },
+    {
+      "bytes": 405,
+      "firstChar": 122113,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 122493,
+      "name": "V815A023393PriorTrace.replay",
+      "originalSpanSHA256": "6d54188128150f662f14b4314c839004f94def9e5e5a0d6241ec1a437c570d28"
+    },
+    {
+      "bytes": 513,
+      "firstChar": 122495,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 122984,
+      "name": "V815A023393PriorTrace.has_foldlM_some",
+      "originalSpanSHA256": "a1cecf485d7a480147cb4b62ffdd6ef00d38557558c8debf9e119ad4b4b4c386"
+    },
+    {
+      "bytes": 1448,
+      "firstChar": 122986,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 124394,
+      "name": "V815A023393PriorTrace.replay_sound",
+      "originalSpanSHA256": "502379c4417208aa6c60665bfc802a4abb8a461337f74b5c87ac95d944e43bfc"
+    },
+    {
+      "bytes": 147,
+      "firstChar": 124622,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 124764,
+      "name": "V815A023393PriorTrace.children",
+      "originalSpanSHA256": "d0b30a59d3fc6a7ae104501faec839c1a0d04259b2dd255376413db959ed74f0"
+    },
+    {
+      "bytes": 279,
+      "firstChar": 124766,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 125028,
+      "name": "V815A023393PriorTrace.part_from_replay",
+      "originalSpanSHA256": "5041d62082e398efa1f7af3097abfa3b1d4d256efdbb087e4292c51ffadaf845"
+    },
+    {
+      "bytes": 839,
+      "firstChar": 125030,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 125832,
+      "name": "V815A023393PriorTrace.part_branch",
+      "originalSpanSHA256": "004ea6f5a160f19d528683bbf6a06e6d735e573804b96217655a65e8b264daa3"
+    },
+    {
+      "bytes": 532,
+      "firstChar": 125834,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 126344,
+      "name": "V815A023393PriorTrace.anchored_part_excludes",
+      "originalSpanSHA256": "e74c4dc8a54f179b637968b3dce27e96e1bc92147dde461e92bde924b567d9b0"
+    },
+    {
+      "bytes": 270,
+      "firstChar": 132179,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 132441,
+      "name": "V815A023393PriorGapCert.layerCheck",
+      "originalSpanSHA256": "61dcfb706fe73910aadfe6872252cc0ff30813394846b110a61f17779da52f0f"
+    },
+    {
+      "bytes": 1004,
+      "firstChar": 132443,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 133426,
+      "name": "V815A023393PriorGapCert.layer_sound",
+      "originalSpanSHA256": "d50f2160476b4ff96e4b9f08711d2063641c0ad0a8991a967cddb3458cee53ad"
+    },
+    {
+      "bytes": 75,
+      "firstChar": 166213,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 166284,
+      "name": "V815A023393ActualOuterChain.innerIndex",
+      "originalSpanSHA256": "89200737b5032dd69d13e8b9e1e52e18a062cffd5ad332111d8c6b1522142ded"
+    },
+    {
+      "bytes": 80,
+      "firstChar": 167030,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 167104,
+      "name": "V815A023393ActualOuterChain.smallLog",
+      "originalSpanSHA256": "36e0828ceae4fbec1411f9e989eaab4a37a7d42f80cacef31f269083b72bc1d6"
+    },
+    {
+      "bytes": 75,
+      "firstChar": 167105,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 167172,
+      "name": "V815A023393ActualOuterChain.projectPhase",
+      "originalSpanSHA256": "a949a01ec1133d3b3b0b5f32297fdc7b02141ed3f835628c43425127f922bdf4"
+    },
+    {
+      "bytes": 206,
+      "firstChar": 167265,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 167463,
+      "name": "V815A023393ActualOuterChain.real_radius_from_log",
+      "originalSpanSHA256": "4699c6baf097d600cbbb4cf4af83bd694c2790a561225332711a552410d7a79a"
+    },
+    {
+      "bytes": 1460,
+      "firstChar": 167465,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 168888,
+      "name": "V815A023393ActualOuterChain.all_cuts_signed",
+      "originalSpanSHA256": "23f906688d537810077002437691782011d5467ddbb878b8f2aca7fbdb5c3f38"
+    },
+    {
+      "bytes": 472,
+      "firstChar": 195782,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 196236,
+      "name": "V815A023393PhysicalOrdinaryFrame.finLabel",
+      "originalSpanSHA256": "0264f1de8e89d8cacc85f5f095dda9d1bb083c8889889deeca894e2251d4e8e9"
+    },
+    {
+      "bytes": 148,
+      "firstChar": 196238,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 196378,
+      "name": "V815A023393PhysicalOrdinaryFrame.finLabel_original",
+      "originalSpanSHA256": "9223e1a738c8c5d3bae87a483707929cec04e527e13aafa2b5b766700e643a6a"
+    },
+    {
+      "bytes": 254,
+      "firstChar": 196380,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 196617,
+      "name": "V815A023393PhysicalOrdinaryFrame.phase_original",
+      "originalSpanSHA256": "38df69e5af7e7f6e9111571e24d86001765ebc8c0fda9b9405137d8f75c3c2be"
+    },
+    {
+      "bytes": 456,
+      "firstChar": 196619,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 197053,
+      "name": "V815A023393PhysicalOrdinaryFrame.frame_for_refiber",
+      "originalSpanSHA256": "c6791f66e9c7e8551b13b252e1f2c1107e874308fa547d43d70f307f4af08acc"
+    },
+    {
+      "bytes": 773,
+      "firstChar": 197055,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 197788,
+      "name": "V815A023393PhysicalOrdinaryFrame.real_high_order",
+      "originalSpanSHA256": "89f82b2711d004ec26368827642dcd91b3ee1bd214f2c0bff3bb6c768bbd2a3d"
+    },
+    {
+      "bytes": 385,
+      "firstChar": 197790,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 198161,
+      "name": "V815A023393PhysicalOrdinaryFrame.no_reserved_label",
+      "originalSpanSHA256": "45aa0eeedfd1493ca98a34f687ce8d57f80311801d10c1dd4f5ff7246bbd8780"
+    },
+    {
+      "bytes": 948,
+      "firstChar": 198163,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 199093,
+      "name": "V815A023393PhysicalOrdinaryFrame.high_label_distinct",
+      "originalSpanSHA256": "7c589ef19679ee0181900f02ad81574e1caed0638f4f7fcc3c413175013979df"
+    },
+    {
+      "bytes": 431,
+      "firstChar": 199095,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 199512,
+      "name": "V815A023393PhysicalOrdinaryFrame.high_low_distinct",
+      "originalSpanSHA256": "b69ae6c0d45c6d8f3f273f381e641ceeabeef34c2689fca3fa797649ecdb2f0a"
+    },
+    {
+      "bytes": 162,
+      "firstChar": 199719,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 199879,
+      "name": "V815A023393FastPackedGraph.atomFast_eq",
+      "originalSpanSHA256": "c393ee3488d756c8587c1d6743d13bf6f41917444d1b2f33c4bd269db199b0d2"
+    },
+    {
+      "bytes": 143,
+      "firstChar": 199881,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 200022,
+      "name": "V815A023393FastPackedGraph.directFast",
+      "originalSpanSHA256": "56de2b5e0aee7753acc5d1d25fa1e124fdabb88dd2c9fed013b348d8623dfa1d"
+    },
+    {
+      "bytes": 106,
+      "firstChar": 200024,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 200128,
+      "name": "V815A023393FastPackedGraph.fromAnchorFast",
+      "originalSpanSHA256": "58e708abee82a61c17d87a93f39404528a04ca792c96364171178880c8adbc56"
+    },
+    {
+      "bytes": 114,
+      "firstChar": 200129,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 200241,
+      "name": "V815A023393FastPackedGraph.toAnchorFast",
+      "originalSpanSHA256": "bde3b3fda2d0f5e07bcba57f6ec53fb72c232f373d55ca11665368530621a63d"
+    },
+    {
+      "bytes": 113,
+      "firstChar": 200242,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 200353,
+      "name": "V815A023393FastPackedGraph.crossFast",
+      "originalSpanSHA256": "345597164eb4e8738f0c00cb40c1713cd48f438aaa22803220ff879132770a2d"
+    },
+    {
+      "bytes": 221,
+      "firstChar": 200355,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 200572,
+      "name": "V815A023393FastPackedGraph.detourFast",
+      "originalSpanSHA256": "1893eda159a90dd3a01eb6e71306f45b27b567fc3c6e0a1d4102b98a0c3dbc78"
+    },
+    {
+      "bytes": 435,
+      "firstChar": 200574,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 200997,
+      "name": "V815A023393FastPackedGraph.admissibleFast",
+      "originalSpanSHA256": "b7ebb044cbc246ed275e7d129421fc30e68914c8f49848817bca672bd8b8ae4c"
+    },
+    {
+      "bytes": 131,
+      "firstChar": 200999,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 201128,
+      "name": "V815A023393FastPackedGraph.directFast_eq",
+      "originalSpanSHA256": "f24e7a7cd812d15beb0d8559e4d9d1f1acd3b5bf976f45240aa0a3d462527ed0"
+    },
+    {
+      "bytes": 151,
+      "firstChar": 201129,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 201278,
+      "name": "V815A023393FastPackedGraph.fromAnchorFast_eq",
+      "originalSpanSHA256": "21eae7a551da7e5f5f4e94988fc2f62c8c94532a85a3222ad60d9f8d13077ea5"
+    },
+    {
+      "bytes": 141,
+      "firstChar": 201279,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 201418,
+      "name": "V815A023393FastPackedGraph.toAnchorFast_eq",
+      "originalSpanSHA256": "e6038a114e1231e9d0a5e4b491fa261c45b47ec0030eb0ec5e2fea21ed9899ba"
+    },
+    {
+      "bytes": 132,
+      "firstChar": 201419,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 201549,
+      "name": "V815A023393FastPackedGraph.crossFast_eq",
+      "originalSpanSHA256": "a08b36aa1c673e47a37e2c515246ec66cf8472d470b4fae9bcb719fa69196359"
+    },
+    {
+      "bytes": 149,
+      "firstChar": 201550,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 201697,
+      "name": "V815A023393FastPackedGraph.detourFast_eq",
+      "originalSpanSHA256": "d7f91505dbd3afb390d4e75f54c9b36d8031254908a94393babe1c189510b6c2"
+    },
+    {
+      "bytes": 674,
+      "firstChar": 201699,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 202369,
+      "name": "V815A023393FastPackedGraph.admissibleFast_eq",
+      "originalSpanSHA256": "17d56931c21780ae7b186d6712cf99ac475b520550cbe2bc2f888ca85cf37090"
+    },
+    {
+      "bytes": 167,
+      "firstChar": 203123,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 203278,
+      "name": "V815A023393SortedAtlas.outer_separation_from_isolation",
+      "originalSpanSHA256": "abe79fe2cc39af60640d3a19d4c70003c27ad57a06ce902cf3db819657a6b587"
+    },
+    {
+      "bytes": 247,
+      "firstChar": 205812,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 206053,
+      "name": "V815A023393SelectedEdgeWalk.select",
+      "originalSpanSHA256": "ec91509290816e26a70de8ccb05848d635a34d6781538e7d95ea529dc1af7fff"
+    },
+    {
+      "bytes": 291,
+      "firstChar": 206055,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 206338,
+      "name": "V815A023393SelectedEdgeWalk.readTail",
+      "originalSpanSHA256": "205731af17159f7b1b828e7d931fe969fee944c50e4bed3ea6bbbf756ceabe61"
+    },
+    {
+      "bytes": 171,
+      "firstChar": 206340,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 206507,
+      "name": "V815A023393SelectedEdgeWalk.read",
+      "originalSpanSHA256": "273279a499f15ab3755ed1d5532b3cff90cea525a10df433134a5a695407a8a5"
+    },
+    {
+      "bytes": 941,
+      "firstChar": 206509,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 207414,
+      "name": "V815A023393SelectedEdgeWalk.select_valid",
+      "originalSpanSHA256": "a9744519d52de69f46a9de59c6083f37f5833ed06721e44cfafbc2c0bb0dc0a3"
+    },
+    {
+      "bytes": 1054,
+      "firstChar": 207416,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 208432,
+      "name": "V815A023393SelectedEdgeWalk.readTail_valid",
+      "originalSpanSHA256": "58cfe1b2266384aaa265ffb74beda16d5e798218677b086ea11c128b8c21c35b"
+    },
+    {
+      "bytes": 537,
+      "firstChar": 208434,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 208945,
+      "name": "V815A023393SelectedEdgeWalk.read_valid",
+      "originalSpanSHA256": "7f1c749d9b28dc550508c37baf97033ed09c991c754d0553b4bbaf386976d8d1"
+    },
+    {
+      "bytes": 535,
+      "firstChar": 209067,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 209578,
+      "name": "V815A023393SelectedEdgeWalk.checked_flat",
+      "originalSpanSHA256": "f85341587413061fdd223a5b3012993409116e8e7922857a6b7e9a9e5ab1acb5"
+    },
+    {
+      "bytes": 105,
+      "firstChar": 229964,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 230069,
+      "name": "V815A023393R2LowerFiniteCertified.capMargin",
+      "originalSpanSHA256": "86fb8a67fb3a5632705fbaf57e6516d56ae9f5e1639766ddd482456221f0160f"
+    },
+    {
+      "bytes": 58,
+      "firstChar": 230071,
+      "kernelDecideCount": 1,
+      "lastCharExclusive": 230129,
+      "name": "V815A023393R2LowerFiniteCertified.table_ok",
+      "originalSpanSHA256": "9c71fca1a6568a9e8ca24c92523286abfa19a721cefd4ae760f5fbeaecfc8de7"
+    },
+    {
+      "bytes": 169,
+      "firstChar": 230131,
+      "kernelDecideCount": 1,
+      "lastCharExclusive": 230296,
+      "name": "V815A023393R2LowerFiniteCertified.all_fixed_margins",
+      "originalSpanSHA256": "ac95d7656ee51d987907395f6dad289b488a45d4a478eff2dd041db659a9e6e5"
+    },
+    {
+      "bytes": 844,
+      "firstChar": 247826,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 248651,
+      "name": "V815A023393UniformUpperRailGates.adjacent_core_budget",
+      "originalSpanSHA256": "465eb865fdf9ccdeab38c4d032b278ad879c2cbcfa10c04f7b1d85c6da0f7281"
+    },
+    {
+      "bytes": 172,
+      "firstChar": 270923,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 271091,
+      "name": "V815A023393ActualShapeAddress.item_succ",
+      "originalSpanSHA256": "63e2106f51f5c0ce87f82ea04bda4eab3bccc0a8d6fea8a4526d4dc5af075cfc"
+    },
+    {
+      "bytes": 768,
+      "firstChar": 271093,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 271838,
+      "name": "V815A023393ActualShapeAddress.label_list_get",
+      "originalSpanSHA256": "d8cc513068630434f6bf7e9b7bb5931c4441c3fbaab739293f697505c20ef7ea"
+    },
+    {
+      "bytes": 529,
+      "firstChar": 271840,
+      "kernelDecideCount": 0,
+      "lastCharExclusive": 272354,
+      "name": "V815A023393ActualShapeAddress.slot_list_get",
+      "originalSpanSHA256": "6084bffbefa881cda1249277e80e846379623a147945703ec4b50cc709a21b62"
+    }
+  ],
+  "removedKernelDecideCount": 4,
+  "rootTheorems": [
+    "A023393OriginalFirstCompactLiteral.exact_first_compact_literal",
+    "A023393OriginalMiddleLiteral.exact_middle_literal"
+  ],
+  "scope": "Static dead-declaration pruning only; seed = exact checked H1/H2 Lean dependency cones + external source declarations + lexically conservative closure. Not a proof result until strict recheck.",
+  "semanticV815Names": 430,
+  "sourceBytes": 284252,
+  "sourceSHA256": "0b47848a7e038a04520d03da81e7f04e076b69bd8dc742071d48ad4ab1dbac8d"
+}

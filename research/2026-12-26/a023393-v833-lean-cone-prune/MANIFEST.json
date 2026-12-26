@@ -1,0 +1,83 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 2006,
+      "sha256": "a0dbd41b67763c9c43aa14ab6e80045b4faefba14bf98906c6efaa5a7dc730d9"
+    },
+    "STATIC-PRUNING-LEDGER.json": {
+      "bytes": 30542,
+      "sha256": "e5720a865e87246243d1cea95ceec9281bbe7bdf1122493c42850403365ffeb9"
+    },
+    "V831DependencyAudit-strict.json": {
+      "bytes": 269972,
+      "sha256": "ee24746d73ce09b0743ee91e9fa1fe352b6942de3eae6b7adf00fde59171b4f9"
+    },
+    "V831DependencyAudit.lean": {
+      "bytes": 1494,
+      "sha256": "2f972ed4c25c568cac6ecc2e2cdd25d6bdcb28f6ec379cb77d2c1b5361e9a4e4"
+    },
+    "V833DeclarationRanges-strict.json": {
+      "bytes": 40668,
+      "sha256": "15f110a51c55f8dee8432320f26b52490b0e74c254191dba117bb90df97e43a3"
+    },
+    "V833DeclarationRanges.lean": {
+      "bytes": 939,
+      "sha256": "21376f3058938ae8ac20a56f606e1111f8ff18328f03ee5f328fdde92ba1500e"
+    },
+    "V833PrunedRail-strict.json": {
+      "bytes": 1002,
+      "sha256": "3deeebbcc75803e9905108fcb6edc5662427d6b064d763334504146fa462cc80"
+    },
+    "V833PrunedRail.lean": {
+      "bytes": 235128,
+      "sha256": "1fab1dfe00be06ac64588bf756fd02b538c9c3b627d27f0d8643f575c5735deb"
+    },
+    "V834LowestCut3235-strict.json": {
+      "bytes": 656,
+      "sha256": "be1130fc4696d9c414564a8d4c3a37ea984be11eca7db976852c9a99569862de"
+    },
+    "V834LowestCut3235.lean": {
+      "bytes": 4116,
+      "sha256": "5b9ec6f13d65610bd383b945c71bbeaa7a4908134cff25ca70cd3195eaa852f1"
+    },
+    "prune-by-kernel-cone.py": {
+      "bytes": 5373,
+      "sha256": "e7876eacb84c5663ef7628c3600245566a0d83e7dca3a8ba5a126125412e8785"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v815-physical-extraction/MANIFEST.json": {
+      "bytes": 2974,
+      "sha256": "7fb7c2d2720ad282010446eb12e88f42a8b17174389efffbbf28187bdd6e8ca0"
+    },
+    "20261226-deeper-v815-physical-extraction/V815PhysicalRailLibrary-strict.json": {
+      "bytes": 1010,
+      "sha256": "2607823f4a20b7dbc41da5dd6c1131fba9d90a0391530e50b0846bc4b7d3f8a4"
+    },
+    "20261226-deeper-v815-physical-extraction/V815PhysicalRailLibrary.lean": {
+      "bytes": 284252,
+      "sha256": "0b47848a7e038a04520d03da81e7f04e076b69bd8dc742071d48ad4ab1dbac8d"
+    },
+    "20261226-deeper-v826-middle-complete/MANIFEST.json": {
+      "bytes": 14239,
+      "sha256": "256181efcc742917a2c11e17ec3d9b300b17c756886c2c2459a414ddd4d4854d"
+    },
+    "20261226-deeper-v828-compact-standalone/assemble-middle.py": {
+      "bytes": 6496,
+      "sha256": "378cbf99bcb56828d2b8b4e7cb4d252ca0b6d682b7b29adb9d320835f6e6c4a5"
+    },
+    "20261226-deeper-v829-first-compact-complete/MANIFEST.json": {
+      "bytes": 15436,
+      "sha256": "6c56c4659289f927a085b7824fe1efdea37343ae7b4a413fe8593fcc0c44f8f1"
+    },
+    "20261226-deeper-v830-compact-first-standalone/assemble-first.py": {
+      "bytes": 7553,
+      "sha256": "22e35cc0c85e69d587d6b5b8602617447a9ff36077f0fd9f582b7b61ab1c7102"
+    }
+  },
+  "newLowerCutMilli": 3235,
+  "originalPhysicalBytes": 284252,
+  "prunedPhysicalBytes": 235128,
+  "scope": "two same-problem local developments, no official stock or completion claim",
+  "stage": "V833 shared physical cone shrink (strict local), V834 new lowest radial cutoff (strict local)"
+}
