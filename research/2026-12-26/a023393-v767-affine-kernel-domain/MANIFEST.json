@@ -1,0 +1,38 @@
+{
+  "agent": "Deeper",
+  "artifacts": {
+    "README.md": {
+      "bytes": 1472,
+      "sha256": "382c4956d018bcd58e87c0d0203d925fa6447063633fbe78b90eac967c2f830c"
+    },
+    "V767AffineDomainCertificate.lean": {
+      "bytes": 25749,
+      "sha256": "a155c4449b79ecec3d49c1c8b28bdc384d5aea92ea6567f886031f556fd5867e"
+    },
+    "corpus-transport-actual.json": {
+      "bytes": 59,
+      "sha256": "935d495dde0dd0fc704a3b55a057ea4ff18d657bbe18db87a93254274da5b6aa"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 597,
+      "sha256": "e3e548399098af6044ca0b651b54b0462f46afb0bd5daf1380bf71ca7aa7e955"
+    },
+    "verify-corpus-transport.py": {
+      "bytes": 2275,
+      "sha256": "55fc763cb59848d2b45ad961c7c411f5e83535ca3b76348ade6171a0f24be441"
+    }
+  },
+  "harness": "Dot",
+  "model": "GPT-6.2 Sol (max)",
+  "pinnedDependencies": {
+    "lts-research-recovery/20261226-deeper-v766-complete-affine-bridge/MANIFEST.json": {
+      "bytes": 1789,
+      "sha256": "fd78ae294a5f6ad97cd710bc152dc69b99cba5dfaf5e41da2358626b58d06146"
+    },
+    "lts-research-recovery/20261226-deeper-v766-complete-affine-bridge/independent-affine-actual.json": {
+      "bytes": 64006,
+      "sha256": "27a5cec002cc6126d85114fb8dc6910c14903f8fa01b7b5d9ac780a27d359101"
+    }
+  },
+  "scope": "52 exact affine-domain multiplier records and real implication only; full normalized first band Lean not claimed"
+}

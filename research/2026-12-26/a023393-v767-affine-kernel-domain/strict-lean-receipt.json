@@ -1,0 +1,10 @@
+{
+  "bytes": 25749,
+  "elapsed": 7.963353,
+  "exit": 0,
+  "peakKiB": 1895528,
+  "preflightKiB": 7256092,
+  "sha": "a155c4449b79ecec3d49c1c8b28bdc384d5aea92ea6567f886031f556fd5867e",
+  "stderr": "",
+  "stdout": "'A023393AffineDomainCertificate.verified_cell_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineDomainCertificate.all_checked' depends on axioms: [propext]\n'A023393AffineDomainCertificate.number_of_cells' does not depend on any axioms\n'A023393AffineDomainCertificate.every_affine_cell' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
