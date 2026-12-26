@@ -1,0 +1,8 @@
+'A023393ProjectionSmall.word_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionSmall.chart_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionSmall.sat_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionThresholds.no14' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m16.361s
+user	0m15.023s
+sys	0m1.307s
