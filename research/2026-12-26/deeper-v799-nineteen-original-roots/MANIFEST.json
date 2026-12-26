@@ -1,0 +1,60 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1512,
+      "sha256": "1d0cd6d6f81f053e1d742587a234587499504ca2c5be7e87291dbcfc03022e60"
+    },
+    "V799AllOriginalKinkRoots-strict.json": {
+      "bytes": 625,
+      "sha256": "d0020dfb8415d0ed426801ef397a01895da7c326cfc7eed0b1b7d60d7235ee9a"
+    },
+    "V799AllOriginalKinkRoots.lean": {
+      "bytes": 12023,
+      "sha256": "9a0cdbbeb739ef500950bfa350e04c337516a69174f8aac5849a35eb117cc9b9"
+    },
+    "core.lean.txt": {
+      "bytes": 5399,
+      "sha256": "6b35a4de68652bcca67a562a56ea3067ed8175d8e8a37920f371d57738e2215c"
+    },
+    "exact-source-routing.json": {
+      "bytes": 2466,
+      "sha256": "e4692b4891d00c8e3efc307cf90fd02b76dd58062f954f551bafe1e1160aabff"
+    },
+    "generate-source-routing.py": {
+      "bytes": 4279,
+      "sha256": "ef08eaebc4fa976300185dbbc2d4bd39cc9c8d824a48676d0ae9c2c2ddfdbbef"
+    },
+    "verify-strict.py": {
+      "bytes": 3296,
+      "sha256": "1b2335613039ff0bab0102da74aed59c77c9b1739b9b4e0b9a0309f527375566"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v788-unified-arc-dispatch/MANIFEST.json": {
+      "bytes": 3034,
+      "sha256": "d1867d7d2f4b9502e8296c5054e9b1d76a297b766536265f8af45ec62b55a434"
+    },
+    "20261226-deeper-v789-fourteen-normalized-pieces/MANIFEST.json": {
+      "bytes": 1897,
+      "sha256": "8935c81df5a949b09fec3b89ba62d8385bbea1f1172aae39c7028a58d7ac990d"
+    },
+    "20261226-deeper-v790-early-corpus-transport/MANIFEST.json": {
+      "bytes": 1547,
+      "sha256": "eae4e1cd38d52fb61ca40a96fb9af1b76defe1220bec91385f31a89aa7f295bc"
+    },
+    "20261226-deeper-v792-earlier-exact-links/MANIFEST.json": {
+      "bytes": 2175,
+      "sha256": "1be4350b079b557e613a1b49114179310a6a12477f2e9423b7b4e64f3aa9ffaf"
+    },
+    "20261226-deeper-v795-exact-kink-boundary/MANIFEST.json": {
+      "bytes": 1470,
+      "sha256": "ed1d2917b5359a31a51dffab73f32e47595e002e6f9dcf330086d317d700dc04"
+    },
+    "20261226-deeper-v796-exact-outer-sum/MANIFEST.json": {
+      "bytes": 1735,
+      "sha256": "f48777c85bcbce942d103cfc281b7c9b1db4425dcc03d85371b55c393d470241"
+    }
+  },
+  "scope": "all 19 actual pre-kink normalized source boxes; no initial full first-band or official stock",
+  "stage": "A023393 V799"
+}

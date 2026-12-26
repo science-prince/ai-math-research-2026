@@ -1,0 +1,7 @@
+# V799: all 19 original pre-kink source boxes strictly excluded
+
+The full normalized geometry theorem nineteen_normalized_original_boxes_infeasible takes one of the 19 original V722 source boxes, real positive sorted radii, fixed outer radius 5.013, real phase range and actual two-signed separation for distinct rays, and its listed chronological chart. It proves impossibility. The kernel checks the exact identity of the 19 trusted old boxes and all 76 routes: 62 enter the unchanged earlier verified boxes and 14 enter the late family. For the late family only radius index 4 is replaced in the original box; the proof *derives* the needed tighter upper bound and medium sum from the true physical outer cycles (including the special shape-12 branch), then invokes the stricter late real theorem. There are no assumed external angle, cycle, numerical endpoint, or radius fence claims.
+
+Strict Lean EXIT0 8.525606s, 2,969,088 KiB native peak on one CPU: the route census depends on propext only, exact pre-kink inventory is axiom-free, and the real theorem uses just standard propext, Classical.choice, Quot.sound. Rebuild the exact dependency stages first before verify-strict.py, in the existing local toolchain layout.
+
+This does not certify earlier coarse reduction from the original 216 box/layout incidences to these 19, nor the original A023393 geometric normalization or an official checker. It closes the complete continuous subtree rooted at each of the 19 source boxes with all exact routes wired.
