@@ -1,0 +1,36 @@
+{
+  "stage": "A023393 V774",
+  "scope": "strict local generic real circulation; literal geometric integration pending",
+  "artifacts": {
+    "README.md": {
+      "bytes": 1324,
+      "sha256": "0d808fee743f59373289a30ce5627d2aaf4d01c0904c948aad5b86e46d3e342f"
+    },
+    "RealCirculation.lean": {
+      "bytes": 6091,
+      "sha256": "2d06907a21e2f01af2ab04e8ba1065ad8f390021a98d2f5d95d742e39c1d8def"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 775,
+      "sha256": "8f5f836df88cdafa6f49adeccc834120e080cf4bbdca6dc42487b910cda594d7"
+    },
+    "verify-strict.py": {
+      "bytes": 2085,
+      "sha256": "ed44c025fec38133724ef10eae2c15e649be5292ce59079911f52c12d90c6b40"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v771-log-tangent-complete/MANIFEST.json": {
+      "bytes": 5179,
+      "sha256": "ccf3f3fb0b7d53ba35b1ce1bcc7498ab635cd3989770e6f1e20bc6ff694206c4"
+    },
+    "20261225-deeper-v748-strict/v748-one-literal-real-four-ray-explicit-cast-fixture.lean": {
+      "bytes": 26708,
+      "sha256": "b306e570cae7fb4a52646d4cd7fd4ad4cb0002a3584c4f6e8018261c33930b7e"
+    },
+    "20261226-deeper-v773-acute-and-low-square-lean/MANIFEST.json": {
+      "bytes": 1555,
+      "sha256": "d485072a1fb1e367f7bbb2a0e2b93b8eeb20c00ea568059cc1d797c2bf370f06"
+    }
+  }
+}

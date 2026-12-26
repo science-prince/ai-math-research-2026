@@ -1,0 +1,10 @@
+{
+  "bytes": 6091,
+  "elapsed": 6.469846,
+  "exit": 0,
+  "peakKiB": 2447876,
+  "preflightKiB": 7169208,
+  "sha": "2d06907a21e2f01af2ab04e8ba1065ad8f390021a98d2f5d95d742e39c1d8def",
+  "stderr": "",
+  "stdout": "'A023393RealCirculation.sep_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393RealCirculation.angle_of_directed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393RealCirculation.gap_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393RealCirculation.trace_of_walk' does not depend on any axioms\n'A023393RealCirculation.trace_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393RealCirculation.circulation_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
