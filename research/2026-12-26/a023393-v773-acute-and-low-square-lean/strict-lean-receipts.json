@@ -1,0 +1,22 @@
+{
+  "poly": {
+    "bytes": 12202,
+    "elapsed": 6.4291,
+    "exit": 0,
+    "peakKiB": 2214300,
+    "preflightKiB": 7305112,
+    "sha": "597ea31d0528025a601cb21010dabf21fe6c197f1d63ec52ba0224b8fd673c9b",
+    "stderr": "",
+    "stdout": "'A023393AffineEnvelope.clip_polygon_endpoint_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.concave_restrict_affine_arg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.clip_polygon_sum_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.clip_polygon_min_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.clip_polygon_acute_angle_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "low": {
+    "bytes": 9303,
+    "elapsed": 11.152535,
+    "exit": 0,
+    "peakKiB": 2216444,
+    "preflightKiB": 7090276,
+    "sha": "322f68fbdbab07750dbe9e164a7c1607afc18f16a95475a45799c210cd13dafe",
+    "stderr": "",
+    "stdout": "'A023393AffineEnvelope.interval_endpoint_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.rectangle_endpoint_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.compose_concave_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.reciprocal_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.raw_stable_angle_concave' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.sqrt_concave_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.raw_cap_antitone_left' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.low_square_cap_convex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.low_square_angle_concave' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}
