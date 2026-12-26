@@ -1,0 +1,140 @@
+{
+  "exactRowCount": 512,
+  "parts": [
+    {
+      "admittedTestCounts": [
+        2897,
+        865
+      ],
+      "part": 1,
+      "proof": "WiderH2Segment19509V37Part1.covered",
+      "range": [
+        19509,
+        19572
+      ],
+      "residualGroups": [
+        0,
+        1
+      ],
+      "residualRows": [
+        19550,
+        19565
+      ],
+      "routeStarts": [
+        19509,
+        19541
+      ],
+      "source": [
+        "WiderH2Segment19509V37Part1.lean",
+        3786,
+        "35ab2f3a325650ead8c3308d252e37a099e5dbdf524b88a415821eabceff8aef"
+      ],
+      "wholeRouteWordsSHA": "389924aac7a0d803b263d0e49949fc47be37cc778f5bf1b456d1e4de2417e0fd"
+    },
+    {
+      "admittedTestCounts": [
+        515,
+        604,
+        1644
+      ],
+      "part": 2,
+      "proof": "WiderH2Segment19573V37Part2.covered",
+      "range": [
+        19573,
+        19636
+      ],
+      "residualGroups": [
+        2,
+        3
+      ],
+      "residualRows": [
+        19599,
+        19603,
+        19604
+      ],
+      "routeStarts": [
+        19573,
+        19605
+      ],
+      "source": [
+        "WiderH2Segment19573V37Part2.lean",
+        3847,
+        "bc19d4daf9e59d1f61402bbd9c66db6f0e0fe09956c1de3cd1717999787af90a"
+      ],
+      "wholeRouteWordsSHA": "0b594e523d375c43ad29e5cad8a45095c38c6a1f03fe206dac51a9798b2ebcba"
+    },
+    {
+      "admittedTestCounts": [
+        779,
+        972
+      ],
+      "part": 3,
+      "proof": "WiderH2Segment19637V37Part3.covered",
+      "range": [
+        19637,
+        19700
+      ],
+      "residualGroups": [
+        4,
+        5
+      ],
+      "residualRows": [
+        19664,
+        19685
+      ],
+      "routeStarts": [
+        19637,
+        19669
+      ],
+      "source": [
+        "WiderH2Segment19637V37Part3.lean",
+        3709,
+        "7fae4d888b9099c087bae0f968dbadcdcbda17a7832c1668cb7fde0064ce454d"
+      ],
+      "wholeRouteWordsSHA": "cc056a1c37020f66095f123faf6115171c544c60556b8004a174b6bfced398ce"
+    },
+    {
+      "admittedTestCounts": [
+        426
+      ],
+      "part": 4,
+      "proof": "WiderH2Segment19701V37Part4.covered",
+      "range": [
+        19701,
+        20020
+      ],
+      "residualGroups": [
+        6
+      ],
+      "residualRows": [
+        19843
+      ],
+      "routeStarts": [
+        19701,
+        19733,
+        19765,
+        19797,
+        19829,
+        19861,
+        19893,
+        19925,
+        19957,
+        19989
+      ],
+      "source": [
+        "WiderH2Segment19701V37Part4.lean",
+        8270,
+        "58effc67b023732ef1f5e959f11aad0e41aa71589cd6fbd7bb0fb7a67cb4f9ed"
+      ],
+      "wholeRouteWordsSHA": "9c035ed781fdeeb8692ebc45020c6f19ea4c40f2a652b8713347db0b3e71ace4"
+    }
+  ],
+  "pinnedArithmeticSHA256": "ba0e34cb6bfc2cb9dde816e0d77625e2e3a81ae4c34b0f76f0ea3835f4938ead",
+  "priorLedgerSHA256": "fb855a6bba9d10acab456830266d37632995f4909372fafab13cdec36a06c95b",
+  "scope": "Exact static split only. No Lean compile, coverage credit or stock.",
+  "source": [
+    "WiderH2Segment19509.lean",
+    18849,
+    "5dacd43b9f232e559cd1e8ca62b1265a578f611030b8fb3a06a541be03d0d6b7"
+  ]
+}
