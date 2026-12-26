@@ -1,0 +1,8 @@
+k 5 before terminal pair H/E/P 23 9926 21252 force count 0 dart types {(2884, -3, (), True): 1, (2884, 3, (), True): 1, (932, -1, (), True): 1, (932, 1, (), True): 1, (928, -1, (), True): 2, (928, 1, (), True): 2, (934, -1, (), True): 1, (934, 1, (), True): 1, (1900, -2, (), True): 1, (1900, 2, (), True): 1, (974, -1, (), True): 1, (974, 1, (), True): 1, (952, -1, (), True): 1, (952, 1, (), True): 1, (4942, -5, (), True): 1, (4942, 5, (), True): 1, (3964, -4, (), True): 1, (3964, 4, (), True): 1, (968, -1, (), True): 1, (968, 1, (), True): 1, (946, -1, (), True): 1, (946, 1, (), True): 1}
+k 5 H 23 aux tracks 2 permutation (0, 1) all exclusion pairs with witnesses {(1, 1): 9974, (0, 1): 9982, (0, 0): 10006}
+k 6 before terminal pair H/E/P 27 20529 32500 force count 0 dart types {(23734, -19, (), True): 1, (23734, 19, (), True): 1, (5055, -4, (), True): 1, (5055, 4, (), True): 1, (3711, -3, (), True): 1, (3711, 3, (), True): 1}
+k 6 H 27 aux tracks 2 permutation (1, 0) all exclusion pairs with witnesses {(1, 1): 20585, (0, 1): 20588, (0, 0): 20648}
+
+real	0m16.023s
+user	0m15.402s
+sys	0m0.562s

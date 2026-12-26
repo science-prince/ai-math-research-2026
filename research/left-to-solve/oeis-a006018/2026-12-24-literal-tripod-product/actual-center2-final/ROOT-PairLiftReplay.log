@@ -1,0 +1,16 @@
+  k 1 early incompatible cut 66 local crossing edge 60—66 not covered by exactly one actual prefix row
+k 1 pair 13 14 H/E/P/cut 7 58 84 141 crossings 8 cycles [(14, 1), (14, 1), (14, 1), (14, 1), (14, 1), (14, 1)] universal 84 least both 84
+  earliest prime-divisor mismatches [(2, 0, 142, -6, 7), (2, 1, 143, -7, 7), (3, 0, 142, -6, 7), (3, 1, 143, -7, 7), (7, 0, 141, -7, -6), (7, 1, 142, -7, 7)]
+  k 2 early incompatible cut 183 local crossing edge 174—185 not covered by exactly one actual prefix row
+k 2 pair 21 22 H/E/P/cut 11 171 900 233 crossings 12 cycles [(724, 8), (88, 1), (88, 1)] universal 7200 least both 7200
+  earliest prime-divisor mismatches [(2, 0, 234, -11, 11), (2, 1, 234, 11, -11), (3, 0, 234, -11, 11), (3, 1, 234, 11, 10), (5, 0, 234, -11, 11), (5, 1, 234, 11, 9)]
+  k 3 early incompatible cut 263 local crossing edge 249—264 not covered by exactly one actual prefix row
+k 3 pair 29 30 H/E/P/cut 15 247 2184 6283 crossings 16 cycles [(1406, 9), (778, 5)] universal 98280 least both 98280
+  earliest prime-divisor mismatches [(2, 0, 6286, 15, -15), (2, 1, 6285, 15, -14), (3, 0, 6283, 15, -15), (3, 1, 6283, -15, 15), (5, 0, 6287, 15, -15), (5, 1, 6287, -15, 15), (7, 0, 6283, 15, -15), (7, 1, 6283, -15, 15), (13, 0, 6284, 15, -15), (13, 1, 6284, -15, 15)]
+  k 4 early incompatible cut 1200 local crossing edge 1183—1202 not covered by exactly one actual prefix row
+k 4 pair 37 38 H/E/P/cut 19 1180 4896 9637 crossings 20 cycles [(4087, 15), (809, 3)] universal 146880 least both 146880
+  earliest prime-divisor mismatches [(2, 0, 9637, -19, 19), (2, 1, 9637, 19, -19), (3, 0, 9641, 19, -19), (3, 1, 9641, -19, 19), (5, 0, 9639, 19, -19), (5, 1, 9639, -19, 19), (17, 0, 9642, 19, -19), (17, 1, 9639, -19, 18)]
+k 5 pair 45 46 H/E/P/cut 23 9926 21252 9950 crossings 24 cycles [(2884, 3), (932, 1), (928, 1), (928, 1), (934, 1), (1900, 2), (974, 1), (952, 1), (4942, 5), (3964, 4), (968, 1), (946, 1)] universal 1275120 least both 637560
+  earliest prime-divisor mismatches [(2, 0, 9954, 23, -23), (2, 1, 9954, -23, 23), (3, 0, 9971, -23, 23), (3, 1, 9971, 23, -23), (5, 0, 9958, 23, -23), (5, 1, 9958, -23, 23), (7, 0, 9954, 23, -23), (7, 1, 9954, -23, 23), (11, 0, 9954, 23, -23), (11, 1, 9954, -23, 23), (23, 0, 9953, -23, 23), (23, 1, 9953, 23, -23)]
+k 6 pair 53 54 H/E/P/cut 27 20529 32500 20557 crossings 26 cycles [(23734, 19), (5055, 4), (3711, 3)] universal 14820000 least both 14820000
+  earliest prime-divisor mismatches [(2, 0, 20557, 27, -27), (2, 1, 20557, -27, 27), (3, 0, 20561, 27, -27), (3, 1, 20561, -27, 27), (5, 0, 20557, 27, -27), (5, 1, 20557, -27, 27), (13, 0, 20557, 27, -27), (13, 1, 20557, -27, 27), (19, 0, 20560, 27, -27), (19, 1, 20560, -27, 27)]
