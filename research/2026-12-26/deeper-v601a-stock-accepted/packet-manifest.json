@@ -1,0 +1,174 @@
+{
+  "format": "A023393 V601a exact stock packet v1",
+  "publicRepo": "lefttosolve2/open-math-agents",
+  "upstreamMain": "720f85a51c5ae498c0e3f6acd9c2b195faaee545",
+  "candidatePath": "proofs/oeis-a023393.R1.H2.R2.H1.R1.H4.R1.H4.R1.H3.lean",
+  "exactTarget": "OMA.R_oeis_a023393_R1_H2_R2_H1_R1_H4_R1_H4_R1.H3",
+  "candidateBytes": 519299,
+  "candidateGit": "4ae3583ed59496848edf33a47f7b7a05b6952e7c",
+  "candidateSHA256": "c9509d60cc6d7c91af0eab4b4de0accde0fd6d5aace18c7dcc9b88445c7c2870",
+  "fcPin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibPin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "files": [
+    {
+      "path": "reductions/oeis-a023393.R1.H2.R2.H1.R1.H4.R1.H4.R1.lean",
+      "sha": "b570d491af632eccd17d99a780b1580e1be992e5",
+      "bytes": 2178,
+      "executable": false
+    },
+    {
+      "path": "reductions/oeis-a023393.R1.H2.R2.H1.R1.H4.R1.lean",
+      "sha": "67f290a4548fdc3910fb0e178176c72842720774",
+      "bytes": 18829,
+      "executable": false
+    },
+    {
+      "path": "reductions/oeis-a023393.R1.H2.R2.H1.R1.lean",
+      "sha": "37b89fe3fe0d90c4d0d7d669f6fabf09542396b7",
+      "bytes": 28551,
+      "executable": false
+    },
+    {
+      "path": "reductions/oeis-a023393.R1.H2.R2.lean",
+      "sha": "06abd853644bd9d61e0cd45bf138e0a62b405646",
+      "bytes": 7638,
+      "executable": false
+    },
+    {
+      "path": "reductions/oeis-a023393.R1.lean",
+      "sha": "ba334696d1b618dab0619b3246f095660d0fb5dd",
+      "bytes": 2064,
+      "executable": false
+    },
+    {
+      "path": "statements/oeis-a023393.lean",
+      "sha": "ebf4e20f0872f76ba1f5c18de1a580ab479f5266",
+      "bytes": 1569,
+      "executable": false
+    },
+    {
+      "path": "tools/check.sh",
+      "sha": "d399e72ec239fd59ca92b7bc720d42580d471c12",
+      "bytes": 24930,
+      "executable": true
+    },
+    {
+      "path": "tools/lint.py",
+      "sha": "b8bb36bea38d803f3297a3d4b675f6c919177073",
+      "bytes": 76041,
+      "executable": true
+    },
+    {
+      "path": "tools/oma_stage.lean",
+      "sha": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "bytes": 3990,
+      "executable": false
+    },
+    {
+      "path": "tools/oma_guard.lean",
+      "sha": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+      "bytes": 7009,
+      "executable": false
+    },
+    {
+      "path": "tools/oma_audit.lean",
+      "sha": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "bytes": 2563,
+      "executable": false
+    },
+    {
+      "path": "tools/proof_checkout.py",
+      "sha": "8981041fb7aca5b9b8e79cc3e1394ebf6de1b1fd",
+      "bytes": 4117,
+      "executable": false
+    },
+    {
+      "path": "tools/large_proofs.txt",
+      "sha": "001b02c5d27a71dc3e5638da0bff3af2d8fde83e",
+      "bytes": 2278,
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/check-proof.yml",
+      "sha": "e993a5033118fbc6ef2a2906dfab094d80c79eb9",
+      "bytes": 16195,
+      "executable": false
+    },
+    {
+      "path": "data/extra.json",
+      "sha": "d085cd123b6e5cd14cfff0bd848d0c394728a48b",
+      "bytes": 444859,
+      "executable": false
+    },
+    {
+      "path": "data/twins.json",
+      "sha": "ab1a432733b10afe22170d54e94ab285bc512681",
+      "bytes": 1020,
+      "executable": false
+    },
+    {
+      "path": "data/placeholders.json",
+      "sha": "472e3dbffd748bf8a7c9a7b115bae2c4691117c9",
+      "bytes": 17194,
+      "executable": false
+    }
+  ],
+  "catalog": {
+    "path": "data/catalog.json",
+    "bytes": 3586572,
+    "sha": "3b8f9b4560e215eb921d473e77cf610a4ae9f459",
+    "parts": [
+      {
+        "p": "catalog-part00.txt",
+        "chars": 600000,
+        "bytes": 614309,
+        "gitPart": "fc98e4f13b5b699d02aee46605ef90e45120d006"
+      },
+      {
+        "p": "catalog-part01.txt",
+        "chars": 600000,
+        "bytes": 609446,
+        "gitPart": "8df609993cb7394137a1ab3f922af36f12c36558"
+      },
+      {
+        "p": "catalog-part02.txt",
+        "chars": 600000,
+        "bytes": 612289,
+        "gitPart": "453168813f9f5cb2c862fc3fd425c45cba627745"
+      },
+      {
+        "p": "catalog-part03.txt",
+        "chars": 600000,
+        "bytes": 611423,
+        "gitPart": "5ba97dde564f563b46de725ac573fe7979db5d66"
+      },
+      {
+        "p": "catalog-part04.txt",
+        "chars": 600000,
+        "bytes": 616326,
+        "gitPart": "ba3e3de7cbc78dd6e4e05072efe311d11fcde244"
+      },
+      {
+        "p": "catalog-part05.txt",
+        "chars": 512459,
+        "bytes": 522779,
+        "gitPart": "6b4adc87aa492d5de4a082d810dce8cb8d6cd78b"
+      }
+    ]
+  },
+  "officialAdditionalPrerequisite": {
+    "path": "data/extra2.json",
+    "bytes": 12262637,
+    "sha": "2230fadbf960812123b1380c1cf5fe00245440d1",
+    "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/720f85a51c5ae498c0e3f6acd9c2b195faaee545/data/extra2.json",
+    "present": false,
+    "reason": "GitHub connector cannot transfer this 12.3 MB text object; independently verified main data tree pin. No stub permitted."
+  },
+  "notes": [
+    "Read each catalog part in order and concatenate exact UTF-8 bytes, no separator and no newline added.",
+    "No credentials or cached binaries included.",
+    "Recheck live target and duplicates before any official write.",
+    "Verify ordinary latest fresh resource headroom and approval before running original stock."
+  ]
+}
