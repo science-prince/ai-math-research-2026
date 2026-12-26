@@ -1,0 +1,41 @@
+BlockSmoke.lean:84:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'_private.BlockSmoke.0.Fib67Check.ecAdd_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.ecMul_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.point_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.checkPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.checkedLucas' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockSmoke.lean:437:28: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BlockSmoke.lean:437:28: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BlockSmoke.lean:444:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+BlockSmoke.lean:447:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+BlockSmoke.lean:464:52: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BlockSmoke.lean:464:52: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BlockSmoke.lean:471:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+BlockSmoke.lean:474:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'_private.BlockSmoke.0.Fib67Check.jDouble_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.jPair_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.jAdd_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.jMul_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.checkPrimeJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.row_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.checkedSmokeJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.jMul_of_block' depends on axioms: [propext, Quot.sound]
+'_private.BlockSmoke.0.Fib67Check.checkedBlockSmoke' depends on axioms: [propext, Classical.choice, Quot.sound]

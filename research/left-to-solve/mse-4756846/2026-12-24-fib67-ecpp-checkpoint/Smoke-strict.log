@@ -1,0 +1,9 @@
+Smoke.lean:83:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'_private.Smoke.0.Fib67Check.ecAdd_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Smoke.0.Fib67Check.ecMul_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Smoke.0.Fib67Check.point_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Smoke.0.Fib67Check.checkPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Smoke.0.Fib67Check.checkedLucas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Smoke.0.Fib67Check.row_0' depends on axioms: [propext, Classical.choice, Quot.sound]

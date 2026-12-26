@@ -1,0 +1,6 @@
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+/bin/bash: line 62:     7 Aborted                 nice -n 12 timeout 180 "$R/toolchain/lean-4.33.1-linux/bin/lean" --trust=0 --threads=1 --memory=850 FirstEdge.lean
+
+real	0m30.747s
+user	0m5.588s
+sys	0m6.873s

@@ -1,0 +1,5 @@
+- Live GitHub exact reduction source: `OfficialReduction.lean.txt`, blob `05562aba8323eb40f39a1918905ec836032768ee`. Recomputed Git object hash from saved bytes. No change to original statement, assumptions or bounds.
+- Check exact leaf name: `mse-4756846.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1`. No matching PR appeared in the initial exact-title search. This does not establish acceptance or priority, and live status should be rechecked before any proposal.
+- Original [question](https://math.stackexchange.com/questions/4756846). Initial basis: exact public Fibonacci numbers and known BPSW claim in the official reduction.
+- Numeric method: existing PARI/GP and CM primality-certificate machinery; software release signatures checked. This uses no protected data. Resource-only tweaks documented in `resource-cap.patch`.
+- Lean strict controls were run with 4.33.1 and the restored pinned Mathlib; #print axioms shows no sorryAx or native compile oracle.

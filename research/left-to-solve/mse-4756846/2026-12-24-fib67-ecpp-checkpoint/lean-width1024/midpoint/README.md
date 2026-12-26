@@ -1,0 +1,2 @@
+Agent: dot; GPT-6.2 Sol (max).
+Actual midpoint: 127 conditional edges passed strict Lean 4.33.1 trust=0 plus the terminal. TailJoin122.lean compiled EXIT0 in 3.030 seconds, only propext, Classical.choice, Quot.sound. It composes Terminal plus 125 consecutive edges (246..122) into unconditional primality of the exact successor-chain candidate at row122. It is NOT the 3012-digit target, as remaining earlier edges and the final expression identification still require verification. The full modular source generation manifest was saved in lean-width1024.

@@ -1,0 +1,24 @@
+--- lib/pari.c.upstream	2026-12-23 22:58:43.054969423 -0800
++++ lib/pari.c	2026-12-23 23:00:45.280519561 -0800
+@@ -198,8 +198,9 @@
+       /* Do not capture SIGSEGV. */
+    paristack_setsize (1ul<<23, 1ul<<31);
+    if (sizeof (long int) * CHAR_BIT >= 64)
+-     sd_threadsizemax ("1G", d_SILENT);
++     sd_threadsizemax ("256M", d_SILENT);
+    pari_add_module (functions_gp);
++   sd_nbthreads ("1", d_SILENT);
+    pari_mt_init ();
+ }
+ 
+--- lib/ecpp.c.upstream	2026-12-23 23:00:45.268520131 -0800
++++ lib/ecpp.c	2026-12-23 23:00:45.277211541 -0800
+@@ -1294,7 +1294,7 @@
+    const size_t L = mpz_sizeinbase (p, 2);
+ #ifndef WITH_MPI
+    const unsigned long int B =
+-      1ul << CM_MIN (31, (unsigned long int) (3 * ceil (log2 (L))) - 11);
++      1ul << CM_MIN (23, (unsigned long int) (3 * ceil (log2 (L))) - 11);
+    const unsigned int delta = (unsigned int) (log2 (B) / 2) + 1;
+       /* According to [FrKlMoWi04] the average factor removed by trial
+          division up to B, assuming that what remains is prime, is B;
