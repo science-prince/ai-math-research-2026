@@ -1,0 +1,6 @@
+'WiderRankWheelProductV1.outside_card_le_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheelProductV1.eulerWeight_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheelProductV1.eulerWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheelProductV1.eulerWeight_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheelProductV1.tail_euler_from_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheelProductV1.tail_euler_from_product' depends on axioms: [propext, Classical.choice, Quot.sound]

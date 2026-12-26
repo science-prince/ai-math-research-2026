@@ -1,0 +1,70 @@
+{
+  "actualElapsedSec": 6.9522,
+  "actualPeakRSSKiB": 2178100,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [
+    "WiderRankWheelProductV1.eulerWeight_le_one",
+    "WiderRankWheelProductV1.eulerWeight_mono",
+    "WiderRankWheelProductV1.eulerWeight_nonneg",
+    "WiderRankWheelProductV1.outside_card_le_missing",
+    "WiderRankWheelProductV1.tail_euler_from_card",
+    "WiderRankWheelProductV1.tail_euler_from_product"
+  ],
+  "guard": null,
+  "minAvailableKiB": 7040192,
+  "newFibonacciCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderRankWheelProductV1.eulerWeight_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheelProductV1.eulerWeight_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheelProductV1.eulerWeight_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheelProductV1.outside_card_le_missing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheelProductV1.tail_euler_from_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheelProductV1.tail_euler_from_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedV31ActualSHA": "302b2e24fae56beade844cd0f11f9a713f1bacb13f92a2315d925f683494b4d3",
+  "rawBytes": 634,
+  "rawSHA256": "6bdaadb36adadbf36570b22569db2d1371e8f192c0dbe225ffaacdab91df86ad",
+  "resultingArtifacts": [
+    [
+      "WiderRankWheelProductV1.olean",
+      132056,
+      "adc7bd92987bbabf85136ed488431a8406e5d692a09a4d95a175dc2cb972fb01"
+    ]
+  ],
+  "scope": "Generic Finset/Rat certificate only; no added Fibonacci cases or official stock credit.",
+  "source": [
+    "WiderRankWheelProductV1.lean",
+    5982,
+    "5f5c7f525e8b0dd0851ee820f0417682e603efbc5fd2326fcc7c65537897d370"
+  ],
+  "startAvailableKiB": 7277936,
+  "strictGenericLemmasVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}
