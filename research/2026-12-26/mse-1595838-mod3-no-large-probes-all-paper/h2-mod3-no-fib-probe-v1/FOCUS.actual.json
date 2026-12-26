@@ -1,0 +1,1523 @@
+{
+  "allInitialGapsHaveNPlus1Multiple40": true,
+  "directLargeFibonacciModularProbeCount": 0,
+  "finalPositive": 9001,
+  "initialGaps": [
+    5319,
+    6159,
+    7839,
+    9519,
+    11199,
+    12879,
+    14559,
+    15399,
+    16239,
+    17919,
+    19599,
+    21279,
+    22959,
+    23799,
+    24639,
+    25479,
+    27999,
+    31359
+  ],
+  "initialReceiptSHA": "b87b1382f6b82f5277ad3c94736045f0e5118617d3f75ccd109c50c88d37222b",
+  "initiallyPositive": 8983,
+  "originalN": 9001,
+  "positiveDirection": "totient(F(n+1)) > totient(F(n))",
+  "refinements": [
+    {
+      "establishedForward": true,
+      "gap": [
+        6702880125081285181527,
+        107981937452253184000000
+      ],
+      "hardRowRankDataSHA256": "b16038d6068406342f53da84f9836ba0d2de5a6e9f7019dd6c9a3636861aa0cf",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          37,
+          19
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          113,
+          19
+        ],
+        [
+          281,
+          28
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          53,
+          27
+        ],
+        [
+          109,
+          27
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 353051170791,
+      "n": 5319,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        44928,
+        98209
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        71533353235833,
+        274877906944000000
+      ],
+      "hardRowRankDataSHA256": "aa6e2827cd43c35381254e2eda6616d77d7d6860b7c80ee7799a209322875135",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          89,
+          11
+        ],
+        [
+          199,
+          22
+        ],
+        [
+          281,
+          28
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 339944826404,
+      "n": 6159,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        1,
+        2
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        109695271905505910889,
+        2177582778810368000000
+      ],
+      "hardRowRankDataSHA256": "4b8204b3a18d01c847a6fa2f71de9aecffe4fbaf80ba027b1c78eb4b0315abb3",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          2207,
+          32
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          233,
+          13
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 352640661506,
+      "n": 7839,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        1856,
+        3961
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        20187354372205097801,
+        574632264466432000000
+      ],
+      "hardRowRankDataSHA256": "00533d79074394bc5f97264a9df4cbc4fe59e2d8436bb0d8d6eff4cee1f61386",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          1597,
+          17
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ],
+        [
+          37,
+          19
+        ],
+        [
+          113,
+          19
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 351532253096,
+      "n": 9519,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        2016,
+        4181
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        13325806131622943,
+        1099511627776000000
+      ],
+      "hardRowRankDataSHA256": "043c6cd5b1d36e50de62c04be95a51a368e8cf3423c5892fc2c4428db7e1d7d8",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          2207,
+          32
+        ],
+        [
+          3001,
+          25
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 348003792271,
+      "n": 11199,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        1,
+        2
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        3485781927291181506999,
+        53990968726126592000000
+      ],
+      "hardRowRankDataSHA256": "eda77af56eb494e5b13e1756763cd4f6f1dfd83d368c006d4b26368128a90dce",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          28657,
+          23
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          53,
+          27
+        ],
+        [
+          109,
+          27
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 354742011534,
+      "n": 12879,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        44928,
+        98209
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        131744891218966696313,
+        15754352358588416000000
+      ],
+      "hardRowRankDataSHA256": "16cf60e4a0ba1f062e505cfd952e47d739a05951fe2785099e25fc1c3891ba33",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          233,
+          13
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          521,
+          26
+        ],
+        [
+          2207,
+          32
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ],
+        [
+          28657,
+          23
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 345438711346,
+      "n": 14559,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        14328,
+        28657
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        253055974784540061244437,
+        9611813002273619968000000
+      ],
+      "hardRowRankDataSHA256": "41d3eb27dca80a4d7b39b20cedbc5173115e81bb06d99dd337c3151074d36539",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          89,
+          11
+        ],
+        [
+          199,
+          22
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          3001,
+          25
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          514229,
+          29
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 337671563873,
+      "n": 15399,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        4113824,
+        8741893
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        5589758159666709,
+        274877906944000000
+      ],
+      "hardRowRankDataSHA256": "1de60696b7e6fe179305e46eb8cf60d320d38de7ec175be7e59163d6701dddec",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          514229,
+          29
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 353586636692,
+      "n": 16239,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        1,
+        2
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        9522667554873846103,
+        166356109282508800000
+      ],
+      "hardRowRankDataSHA256": "0bdeaab386153841a30d0ccac18b358545a498f7a2c2267ed32d199e9dc426f0",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          2207,
+          32
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          89,
+          11
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 355087034070,
+      "n": 17919,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        704,
+        1513
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        740392692900453,
+        109951162777600000
+      ],
+      "hardRowRankDataSHA256": "23ee002d07947c890f3ab921d1633f4b0e8c61b28cb4683a281df163e0d808d4",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          3001,
+          25
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 344343867410,
+      "n": 19599,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        1,
+        2
+      ]
+    },
+    {
+      "establishedForward": false,
+      "gap": [
+        -6275909517612153,
+        1099511627776000000
+      ],
+      "hardRowRankDataSHA256": "de07bf298de5878de2ffcdd8ac3e6654cbef4311a1aa7f7965c880cbf3fe3f8a",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          37,
+          19
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          113,
+          19
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          2207,
+          32
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 335889258359,
+      "n": 21279,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        1,
+        2
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        1084635612657559031,
+        18691697672192000000
+      ],
+      "hardRowRankDataSHA256": "443bec815ed0358ee65c9fc858aa80f9d112fd4ae0d403e05a0e659a7bb80727",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          281,
+          28
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ],
+        [
+          17,
+          9
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 359213521271,
+      "n": 22959,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        8,
+        17
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        2952405396626359,
+        219902325555200000
+      ],
+      "hardRowRankDataSHA256": "245bc2dccd3f50fb931beee2691b994d7925a9ab6f07bfbc96eb627698f9b4e1",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          1597,
+          17
+        ],
+        [
+          3001,
+          25
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 348891426115,
+      "n": 23799,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        1,
+        2
+      ]
+    },
+    {
+      "establishedForward": false,
+      "gap": [
+        -14712911540999753,
+        1099511627776000000
+      ],
+      "hardRowRankDataSHA256": "f273e3e7719d31f71bb9e0dc8732de4152fb283341b2eeffc14c841ada01f93e",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          89,
+          11
+        ],
+        [
+          199,
+          22
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          2207,
+          32
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 330674901159,
+      "n": 24639,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        1,
+        2
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        2410659084834989720473,
+        39074993983717376000000
+      ],
+      "hardRowRankDataSHA256": "d27c67affc78eb7a14ac2985146aec7672502cac7a00928f96cfd885bf93df79",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          233,
+          13
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          521,
+          26
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          37,
+          19
+        ],
+        [
+          113,
+          19
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 350308153706,
+      "n": 25479,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        32256,
+        71077
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        2241571076487971933832917,
+        43111788527812083712000000
+      ],
+      "hardRowRankDataSHA256": "405329c6b19d4001cf679913d995256900f8f4cd488e30bd0623f91b320d67e7",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          2207,
+          32
+        ],
+        [
+          3001,
+          25
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          53,
+          27
+        ],
+        [
+          109,
+          27
+        ],
+        [
+          1597,
+          17
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 346006994852,
+      "n": 27999,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        71705088,
+        156839773
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        7325516226245733,
+        1099511627776000000
+      ],
+      "hardRowRankDataSHA256": "1bae3ba84dcf4ef26da0451cb74567b0668e52ac93aba3591d31521e5ef490aa",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          2207,
+          32
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 344295406901,
+      "n": 31359,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 13,
+      "upperWeight": [
+        1,
+        2
+      ]
+    }
+  ],
+  "scope": "Exact finite arithmetic and paper rank-bound derivation; not additional strict Lean.",
+  "strongerClosingCertificates": [
+    {
+      "establishedForward": true,
+      "gap": [
+        24842787843491,
+        274877906944000000
+      ],
+      "hardRowRankDataSHA256": "d0f15a58b073b8476929e266e4eedc824193469b39fffaa7c5c22a4387dcdbdf",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          37,
+          19
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          113,
+          19
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          2207,
+          32
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ]
+      ],
+      "learnRanksThrough": 0,
+      "lowerGridWeight": 339829400908,
+      "n": 21279,
+      "newRankCatalogueEntries": [],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 97,
+      "upperWeight": [
+        1,
+        2
+      ]
+    },
+    {
+      "establishedForward": true,
+      "gap": [
+        417022809452869,
+        137438953472000000
+      ],
+      "hardRowRankDataSHA256": "d8db88c440d01d1c1c64e95d48f8960c1d86e4203ffd37e6bec3430bfd8ffc61",
+      "knownLowerPrimeRanks": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          71,
+          70
+        ],
+        [
+          89,
+          11
+        ],
+        [
+          199,
+          22
+        ],
+        [
+          223,
+          224
+        ],
+        [
+          281,
+          28
+        ],
+        [
+          2207,
+          32
+        ]
+      ],
+      "knownUpperPrimeRanks": [
+        [
+          2,
+          3
+        ]
+      ],
+      "learnRanksThrough": 251,
+      "lowerGridWeight": 341829861544,
+      "n": 24639,
+      "newRankCatalogueEntries": [
+        [
+          43,
+          44
+        ],
+        [
+          71,
+          70
+        ],
+        [
+          223,
+          224
+        ]
+      ],
+      "refinedRankRestrictions": true,
+      "refinedSievePrimeCutoff": 251,
+      "upperWeight": [
+        1,
+        2
+      ]
+    }
+  ]
+}
