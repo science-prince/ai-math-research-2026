@@ -1,0 +1,18 @@
+rank-two modulus-four exhaustive parameterizations:
+('+', 0, 2, 0) 16 16
+('+', 1, 1, 0) 96 96
+('+', 2, 0, 0) 16 16
+('+', 0, 0, 1) 192 96
+('-', 0, 1) 192 96
+('-', 1, 0) 32 32
+all finite solutions [1088, 320] full K orbit unions [320, 224]
+all finite norm solutions modulo four, eight, sixteen [[1088, 320], [17408, 5120], [278528, 81920]]
+one-bit lifts from rank-two type proportions verified exactly
+odd exhaustive 3 1 norm count 120 det bins 4 global images 120
+odd exhaustive 3 2 norm count 120 det bins 4 global images 120
+odd exhaustive 5 1 norm count 480 det bins 4 global images 480
+odd exhaustive 5 4 norm count 480 det bins 4 global images 480
+linear cases 26 invertibility mod 1+i visits 137908
+genuinely liftable modulo four, ranks 1..4: [(1, (4, 0)), (2, (224, 128)), (3, (373760, 0)), (4, (5337382912, 2649751552))]
+summary SHA256 092e4a1c77e40704aae0159b01987ecb1e6bf26fcedbc30c5a3057336979a88b
+PASS
