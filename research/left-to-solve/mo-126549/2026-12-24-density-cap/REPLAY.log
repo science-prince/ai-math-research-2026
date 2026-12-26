@@ -1,0 +1,13 @@
+continuous pinned interval tests: 96495
+exact continuous inverse-quantile tests: 8304
+exact interval ranges and both shared-end constructions: 276567
+exact variable-capacity inverse tests: 3765
+feasible literal grids: 12677
+feasible piecewise-continuous caps: 138
+insufficient variable capacity levels: 142
+literal grid instances: 16636
+piecewise-continuous cap fixtures: 176
+quadratic cap checks: 3208
+triple pin checks: 61775
+transcript SHA256: 173b61e05f460fd71694b87e38ce14af6cf9b16a244bd630d9279f503b96b038
+PASS
