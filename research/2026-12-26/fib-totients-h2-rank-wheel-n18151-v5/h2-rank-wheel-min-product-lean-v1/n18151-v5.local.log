@@ -1,0 +1,7 @@
+'WiderRankWheel18151V5.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheel18151V5.nodupXs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheel18151V5.candidate_count' depends on axioms: [propext]
+'WiderRankWheel18151V5.budget_exact' depends on axioms: [propext]
+'WiderRankWheel18151V5.eulerTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheel18151V5.exactGap' does not depend on any axioms
+'WiderRankWheel18151V5.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

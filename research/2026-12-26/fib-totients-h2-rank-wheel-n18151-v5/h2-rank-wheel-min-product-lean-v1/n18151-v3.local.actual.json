@@ -1,0 +1,85 @@
+{
+  "actualElapsedSec": 9.2037,
+  "actualPeakRSSKiB": 2376968,
+  "changedBlocksProofInputsSHA": "380c63f6a3d7dfe1e14faf3211b645e44eeb094cd6dc4046c32d881443acc6fa",
+  "diagnostics": [
+    "WiderRankWheel18151V3.lean:94:74: error: unsolved goals",
+    "WiderRankWheel18151V3.lean:95:22: warning: This simp argument is unused:",
+    "WiderRankWheel18151V3.lean:95:43: warning: This simp argument is unused:",
+    "WiderRankWheel18151V3.lean:95:59: warning: This simp argument is unused:",
+    "WiderRankWheel18151V3.lean:318:2: error: maximum recursion depth has been reached",
+    "WiderRankWheel18151V3.lean:326:26: error: maximum recursion depth has been reached",
+    "WiderRankWheel18151V3.lean:329:47: error: maximum recursion depth has been reached",
+    "WiderRankWheel18151V3.lean:347:20: warning: exponent 12706 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold",
+    "WiderRankWheel18151V3.lean:383:72: error: Tactic `simp` failed with a nested error:",
+    "WiderRankWheel18151V3.lean:416:2: error: maximum recursion depth has been reached",
+    "WiderRankWheel18151V3.lean:448:68: error: Tactic `simp` failed with a nested error:",
+    "WiderRankWheel18151V3.lean:450:66: error: Tactic `simp` failed with a nested error:",
+    "WiderRankWheel18151V3.lean:452:64: error: Tactic `simp` failed with a nested error:",
+    "WiderRankWheel18151V3.lean:454:18: error: Tactic `simp` failed with a nested error:"
+  ],
+  "exit": 1,
+  "expectedAudits": [
+    "WiderRankWheel18151V3.budget_exact",
+    "WiderRankWheel18151V3.candidate_count",
+    "WiderRankWheel18151V3.comparison",
+    "WiderRankWheel18151V3.coverage",
+    "WiderRankWheel18151V3.eulerTail",
+    "WiderRankWheel18151V3.exactGap",
+    "WiderRankWheel18151V3.nodupXs"
+  ],
+  "guard": null,
+  "minAvailableKiB": 6820352,
+  "newFibonacciCases": 0,
+  "numericAuditSHA": "1c31e4ee9567b966e73ef66ec785a596fae7b3658c35e58608b3731a09d00de9",
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderRankWheel18151V3.budget_exact": [
+      "propext"
+    ],
+    "WiderRankWheel18151V3.candidate_count": [
+      "propext",
+      "sorryAx"
+    ],
+    "WiderRankWheel18151V3.comparison": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel18151V3.coverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel18151V3.eulerTail": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel18151V3.exactGap": [],
+    "WiderRankWheel18151V3.nodupXs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedGenericActualSHA": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+  "pinnedV31ActualSHA": "302b2e24fae56beade844cd0f11f9a713f1bacb13f92a2315d925f683494b4d3",
+  "previousResourceStopSHA": "46f3919e9399308cbd776a1cbed7e631d0e7cd2a1a08035e6913ef25bcfb639b",
+  "rawBytes": 3994,
+  "rawSHA256": "d07ea1363fc6eb60b2e7dc6c4a4b7dd9214b799a98e079e633c799ae0193dc72",
+  "resultingArtifacts": [],
+  "scope": "One exact original comparison at n18151; not an official stock check or complete H2.",
+  "source": [
+    "WiderRankWheel18151V3.lean",
+    27251,
+    "535c2f37c9dea29b1c90905ebd494384c810641ab3daa3d6005381bf84d01f18"
+  ],
+  "startAvailableKiB": 7279000,
+  "strictNewOriginalComparisonVerified": false,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedUniqueAfter": 12449
+}

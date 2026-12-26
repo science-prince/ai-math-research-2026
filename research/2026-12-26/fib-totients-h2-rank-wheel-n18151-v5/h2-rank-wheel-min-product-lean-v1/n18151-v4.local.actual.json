@@ -1,0 +1,73 @@
+{
+  "actualElapsedSec": 16.0373,
+  "actualPeakRSSKiB": 2732048,
+  "changedBlocksProofInputsSHA": "380c63f6a3d7dfe1e14faf3211b645e44eeb094cd6dc4046c32d881443acc6fa",
+  "diagnostics": [
+    "WiderRankWheel18151V4.lean:329:4: error: Type mismatch: After simplification, term",
+    "WiderRankWheel18151V4.lean:445:2: error: maximum recursion depth has been reached"
+  ],
+  "exit": 1,
+  "expectedAudits": [
+    "WiderRankWheel18151V4.budget_exact",
+    "WiderRankWheel18151V4.candidate_count",
+    "WiderRankWheel18151V4.comparison",
+    "WiderRankWheel18151V4.coverage",
+    "WiderRankWheel18151V4.eulerTail",
+    "WiderRankWheel18151V4.exactGap",
+    "WiderRankWheel18151V4.nodupXs"
+  ],
+  "guard": null,
+  "minAvailableKiB": 6371492,
+  "newFibonacciCases": 0,
+  "numericAuditSHA": "1c31e4ee9567b966e73ef66ec785a596fae7b3658c35e58608b3731a09d00de9",
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderRankWheel18151V4.budget_exact": [
+      "propext"
+    ],
+    "WiderRankWheel18151V4.candidate_count": [
+      "propext"
+    ],
+    "WiderRankWheel18151V4.comparison": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel18151V4.coverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel18151V4.eulerTail": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel18151V4.exactGap": [],
+    "WiderRankWheel18151V4.nodupXs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedGenericActualSHA": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+  "pinnedV31ActualSHA": "302b2e24fae56beade844cd0f11f9a713f1bacb13f92a2315d925f683494b4d3",
+  "previousDiagnosticActualSHA": "b5de32f3290906c5864511f3d4f87277379a144b46c9ba3a6508e92a5122775b",
+  "previousResourceStopSHA": "46f3919e9399308cbd776a1cbed7e631d0e7cd2a1a08035e6913ef25bcfb639b",
+  "rawBytes": 1063,
+  "rawSHA256": "74317c621fa269b41a39fb2949060c14cfb3203df47b89844ea6411d424d38a3",
+  "resultingArtifacts": [],
+  "scope": "One exact original comparison at n18151; not an official stock check or complete H2.",
+  "source": [
+    "WiderRankWheel18151V4.lean",
+    28089,
+    "ab6c7c43f809171f42853d4f23c2d58f53936541391d8bcb2c990a21baff6223"
+  ],
+  "startAvailableKiB": 7265364,
+  "strictNewOriginalComparisonVerified": false,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedUniqueAfter": 12449
+}

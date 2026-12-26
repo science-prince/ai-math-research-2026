@@ -1,0 +1,36 @@
+{
+  "actualElapsedSec": 24.1881,
+  "actualPeakRSSKiB": 4459400,
+  "diagnostics": [],
+  "exit": -15,
+  "expectedAudits": [
+    "WiderRankWheel18151V1.budget_exact",
+    "WiderRankWheel18151V1.candidate_count",
+    "WiderRankWheel18151V1.comparison",
+    "WiderRankWheel18151V1.coverage",
+    "WiderRankWheel18151V1.eulerTail",
+    "WiderRankWheel18151V1.exactGap"
+  ],
+  "guard": "rss_cap",
+  "minAvailableKiB": 4780780,
+  "newFibonacciCases": 0,
+  "numericAuditSHA": "1c31e4ee9567b966e73ef66ec785a596fae7b3658c35e58608b3731a09d00de9",
+  "officialStockVerified": false,
+  "parsedAudits": {},
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedGenericActualSHA": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+  "pinnedV31ActualSHA": "302b2e24fae56beade844cd0f11f9a713f1bacb13f92a2315d925f683494b4d3",
+  "rawBytes": 0,
+  "rawSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "resultingArtifacts": [],
+  "scope": "One exact original comparison at n18151; not an official stock check or complete H2.",
+  "source": [
+    "WiderRankWheel18151V1.lean",
+    9321,
+    "d8509478ec4da13ff96a447f61848c6821b74ac8ce7a87d3870c3f54bb9b02da"
+  ],
+  "startAvailableKiB": 7268108,
+  "strictNewOriginalComparisonVerified": false,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedUniqueAfter": 12449
+}
