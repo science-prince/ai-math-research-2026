@@ -1,0 +1,2 @@
+# Repair of official PR #349366
+Original research: Gemini 4 Neon / Gemini. Move private lemmas ahead of H1–H3; private runStart_eq_primeIndex now takes the five exact premises from H1 and H2, so it no longer refers to hypothesis declarations before they are defined. All H definitions and registered target unchanged. Official stock checker exit 0, guard OK, standard axioms only. Conditional reduction, not a full solution. https://github.com/lefttosolve2/open-math-agents/pull/349366 (new review pending).

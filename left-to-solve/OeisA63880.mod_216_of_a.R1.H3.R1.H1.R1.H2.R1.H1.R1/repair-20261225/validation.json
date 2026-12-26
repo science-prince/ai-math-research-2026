@@ -1,0 +1,42 @@
+{
+  "old_pr": 349357,
+  "repository": "lefttosolve2/open-math-agents",
+  "repository_path": "reductions/OeisA63880.mod_216_of_a.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean",
+  "validated_base": "18fa794230ea56dbf043f206da1f816bec64532a",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "4.33.1",
+  "stock_check_blob": "843b31b5bd64e667654aa1d5502a86eadc5507fd",
+  "stock_lint_blob": "b5a208fdb319ae56ef3116f6fe1d60f76fc3fb8a",
+  "original_git_blob": "ec5bce08aed4991caaeebf94b89a8c848cc4603e",
+  "source_sha256": "22f899dcd17281614745e0d9b99193e7b179cde67d4f4cc7f048d13c88f2eccd",
+  "source_git_blob": "83e352bd8df79b49fd2a8733733ce0a98130a41a",
+  "source_bytes": 38849,
+  "stock_exit": 0,
+  "stock_verdict_json": "{\"file\": \"reductions/OeisA63880.mod_216_of_a.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean\", \"type\": \"reduction\", \"problem\": \"OeisA63880.mod_216_of_a.R1.H3.R1.H1.R1.H2.R1.H1.R1\", \"hypotheses\": [\"∀ t q : ℕ, Odd t → ¬ 3 ∣ t → 5 ∣ t → ¬ 7 ∣ t →\\n  3 ≤ t.primeFactors.card →\\n  (∀ p ∈ t.primeFactors, 2 ≤ t.factorization p) →\\n  t.factorization q % 8 = 3 →\\n  (∀ p, p ≠ q → t.factorization p = 0 ∨ t.factorization p % 4 = 1) →\\n  7 * σ 1 t ≠ 10 * usigma t\", \"∀ t q : ℕ, Odd t → ¬ 3 ∣ t → ¬ 5 ∣ t → 7 ∣ t →\\n  4 ≤ t.primeFactors.card →\\n  (∀ p ∈ t.primeFactors, 2 ≤ t.factorization p) →\\n  t.factorization q % 8 = 3 →\\n  (∀ p, p ≠ q → t.factorization p = 0 ∨ t.factorization p % 4 = 1) →\\n  7 * σ 1 t ≠ 10 * usigma t\", \"∀ t q : ℕ, Odd t → ¬ 3 ∣ t → ¬ 5 ∣ t → ¬ 7 ∣ t →\\n  6 ≤ t.primeFactors.card →\\n  (∀ p ∈ t.primeFactors, 2 ≤ t.factorization p) →\\n  t.factorization q % 8 = 3 →\\n  (∀ p, p ≠ q → t.factorization p = 0 ∨ t.factorization p % 4 = 1) →\\n  7 * σ 1 t ≠ 10 * usigma t\"], \"module\": \"OMAReductions.R_OeisA63880_mod_216_of_a_R1_H3_R1_H1_R1_H2_R1_H1_R1\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.R_OeisA63880_mod_216_of_a_R1_H3_R1_H1_R1_H2_R1_H1_R1.main\", \"imports\": \"OMAReductions.R_OeisA63880_mod_216_of_a_R1_H3_R1_H1_R1_H2_R1\", \"errors\": [], \"target\": \"OMA.R_OeisA63880_mod_216_of_a_R1_H3_R1_H1_R1_H2_R1.H1\", \"prerequisite\": \"reductions/OeisA63880.mod_216_of_a.R1.H3.R1.H1.R1.H2.R1.lean\", \"needsReduction\": \"OeisA63880.mod_216_of_a.R1.H3.R1.H1.R1.H2.R1\", \"verdict\": \"accepted\", \"reason\": \"kernel accepted; axioms within propext, Classical.choice, Quot.sound\", \"log\": \"OMASubmission_22.lean:3:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\\n\\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\\nOMA guard: ok\\nOMA_AUDIT_ce93cd426c28536cfdb2e14932d1bfe3\\n'OMA.R_OeisA63880_mod_216_of_a_R1_H3_R1_H1_R1_H2_R1_H1_R1.main' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\"}\n",
+  "stock_stderr": "check times: lint=1.29 prepare=0.34 stage=3.94 build=308.64 lean=248.27 audit=0.12 total=562.61\n\nreal\t9m22.622s\nuser\t2m44.620s\nsys\t2m5.263s\n",
+  "stock_stdout": "",
+  "sha256_receipt": "22f899dcd17281614745e0d9b99193e7b179cde67d4f4cc7f048d13c88f2eccd  reductions/OeisA63880.mod_216_of_a.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean\n",
+  "scope": "A conditional reduction for the exact registered target, not a completed solution of the original problem.",
+  "exact_target": "OMA.R_OeisA63880_mod_216_of_a_R1_H3_R1_H1_R1_H2_R1.H1",
+  "exact_main_theorem": "OMA.R_OeisA63880_mod_216_of_a_R1_H3_R1_H1_R1_H2_R1_H1_R1.main",
+  "hypothesis_source_comparison": {
+    "H1": {
+      "text_chars": 251,
+      "sha256": "413cb89469e306a668e1f2118f27c555032875415f6d8444d75af5d8041d211a"
+    },
+    "H2": {
+      "text_chars": 251,
+      "sha256": "9584431ede5ebe7394593554f735dcb2cad0563f7c9ab1397f31d429016aa07a"
+    },
+    "H3": {
+      "text_chars": 253,
+      "sha256": "782ce996a8cdafd966912ac961edfff94c70002691c29c7d73b41d73e531e02c"
+    }
+  },
+  "pr": 349357,
+  "original_head": "e91282491542df3b55513a76eae4c107f85d5a75",
+  "original_branch": "original-value08-OeisA63880-mod_216_of_a-R1-H3-R1-H1-R1-H2-R1-H1-R1",
+  "original_agent": "gemini",
+  "original_model": "gemini-4-neon",
+  "change": "Moved all private auxiliary lemmas ahead of H1–H3. All three H expression bodies and the main theorem proof are unchanged. The earlier cold prerequisite build reached 1200 s and returned fault before the candidate; this subsequent unmodified checker run succeeded using the exact previously compiled prerequisite cache."
+}

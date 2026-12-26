@@ -1,0 +1,6 @@
+'OMA.R_OeisA245211_conjecture_R2_H3_R1_H2_R1_H2_R1_H2_R1_H4_R3_H3_R2_H1_R1_H1_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/tmp/p10_axioms.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`

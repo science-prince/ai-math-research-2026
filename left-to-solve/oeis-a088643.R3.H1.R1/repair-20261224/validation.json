@@ -1,0 +1,39 @@
+{
+  "original_pr": 349376,
+  "original_agent": "gemini",
+  "original_model": "gemini-4-neon",
+  "original_blob": "d1b75e77d1183ef0af5658442b04ba1eca9ccacf",
+  "validated_base": "18fa794230ea56dbf043f206da1f816bec64532a",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "4.33.1",
+  "checker_blob": "843b31b5bd64e667654aa1d5502a86eadc5507fd",
+  "lint_blob": "b5a208fdb319ae56ef3116f6fe1d60f76fc3fb8a",
+  "source_sha256": "04471a2ea0024f14e91de59620b9efacf8452821a99ab9212433d0c291edf8a4",
+  "source_git_blob": "f52e56a8c2ba14acb3fca028649a54e29d33f16a",
+  "stock_exit": 0,
+  "verdict": {
+    "file": "reductions/oeis-a088643.R3.H1.R1.lean",
+    "type": "reduction",
+    "problem": "oeis-a088643.R3.H1.R1",
+    "hypotheses": [
+      "∀ n : ℕ, 13 ≤ n → ¬ (2 * n - 1).Prime →\n    let p := Nat.findGreatest Nat.Prime (2 * n - 1)\n    p.Prime → 23 ≤ p → p = 2 * n - 3 → ¬ (p - 2).Prime →\n      ∀ x : ℕ, 1 ≤ x → x < n - 3 → x ∈ row n",
+      "∀ n : ℕ, 13 ≤ n → ¬ (2 * n - 1).Prime →\n    let p := Nat.findGreatest Nat.Prime (2 * n - 1)\n    p.Prime → 23 ≤ p → n < p → p ≤ 2 * n - 5 → ¬ (p - 2).Prime →\n      ∀ x : ℕ, 1 ≤ x → x < p - n → x ∈ row n"
+    ],
+    "module": "OMAReductions.R_oeis_a088643_R3_H1_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_oeis_a088643_R3_H1_R1.main",
+    "imports": "OMAReductions.R_oeis_a088643_R3",
+    "errors": [],
+    "target": "OMA.R_oeis_a088643_R3.H1",
+    "prerequisite": "reductions/oeis-a088643.R3.lean",
+    "needsReduction": "oeis-a088643.R3",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMA guard: ok\nOMA_AUDIT_b7c766cf6d27d50bb9f34c1348f3db55\n'OMA.R_oeis_a088643_R3_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "stock_stderr": "check times: lint=0.88 prepare=0.31 stage=1.55 build=324.87 lean=378.94 audit=0.11 total=706.66\n\nreal\t11m46.667s\nuser\t1m19.647s\nsys\t2m27.662s\n",
+  "scope": "A conditional reduction of the registered H1, not a complete proof of the original problem.",
+  "change": "Moved two private helper lemmas above H1 and H2. Both hypothesis bodies and the main theorem proof are unchanged."
+}

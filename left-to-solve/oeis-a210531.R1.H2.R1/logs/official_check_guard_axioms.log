@@ -1,0 +1,7 @@
+COMMAND: lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false <staged reductions/oeis-a210531.R1.H2.R1.lean + oma_guard.lean>
+GUARD_CMD: #oma_guard reduction OMA.R_oeis_a210531_R1_H2_R1.main OMA.R_oeis_a210531_R1.H2 OMA.R_oeis_a210531_R1_H2_R1.H1 OMA.R_oeis_a210531_R1_H2_R1.H2
+EXIT: 0
+TIME: 14.00s
+OUTPUT:
+OMA guard: ok
+'OMA.R_oeis_a210531_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
