@@ -1,0 +1,56 @@
+{
+  "stage": "A023393 V784",
+  "scope": "414 literal continuous raw rectangle arc inequalities",
+  "artifacts": {
+    "README.md": {
+      "bytes": 1434,
+      "sha256": "b0f9479e751b9e60e7112d542f58539d06ae2f2368fc1261d6ab47a17194215b"
+    },
+    "V784LiteralRawStableArcs.lean": {
+      "bytes": 108667,
+      "sha256": "1732036b605b76282f2ad0c0e0ee9e75d2c8bc962b40aaeb1181e1fd4876728f"
+    },
+    "generate-raw-arcs.py": {
+      "bytes": 4374,
+      "sha256": "c7b94ce10e0d649803e135da74daa4b6c22d84a73c66fc921840b4445f7bd86c"
+    },
+    "raw-arc-literal-data.json": {
+      "bytes": 44287,
+      "sha256": "cafca7f435d5217c8921f36733593189e0e58f4cce0f6b159538f491014e8226"
+    },
+    "raw-arc-theorems.lean.txt": {
+      "bytes": 5102,
+      "sha256": "9bca6ce5a198b6b290ad3ceac3989190acb523c2f92ceacb3b5c607c8d3436d1"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 4657,
+      "sha256": "ebdbfee25db6952deca8f7792109a9a9180b088acedc7b60a5e6cb67db215f2d"
+    },
+    "verify-strict.py": {
+      "bytes": 3019,
+      "sha256": "9e1e7c676484d334224e47c3941a1edee8ab902ac364154b048aa9cb26ec4562"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v762-sextic-gate-corpus/V762SexticGateCorpus.lean": {
+      "bytes": 33049,
+      "sha256": "c536c57518249708eb699e71345d2bbd48ddf3cde066f69571b2145a153731ab"
+    },
+    "20261226-deeper-v782-v783-real-arc-lifts/V782RealArcLifts.lean": {
+      "bytes": 14799,
+      "sha256": "f83b6121f3edebd21fc5176921c147c4c67a86807abd52d35954c641564c7695"
+    },
+    "20261226-deeper-v775-strict-literal-circulation-corpus/MANIFEST.json": {
+      "bytes": 1585,
+      "sha256": "aef4297a3b29f66f2dc6b3743b0b9cd8c9c4b6780836be3480b4e066d058203c"
+    },
+    "20261226-deeper-v780-strict-arc-endpoints/MANIFEST.json": {
+      "bytes": 1638,
+      "sha256": "f15060c36a338f3d7b9f287a78721d9902c794ab205343d7221d1d26b3558b79"
+    },
+    "20261226-deeper-v771-log-tangent-complete/MANIFEST.json": {
+      "bytes": 5179,
+      "sha256": "ccf3f3fb0b7d53ba35b1ce1bcc7498ab635cd3989770e6f1e20bc6ff694206c4"
+    }
+  }
+}

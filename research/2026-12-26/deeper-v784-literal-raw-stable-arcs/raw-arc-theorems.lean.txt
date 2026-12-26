@@ -1,0 +1,138 @@
+namespace A023393ExactArcEndpoints
+
+theorem valid_flatten {α : Type} {pass : α→Bool} {blocks : List (List α)}
+    (g : blocks.all (fun b=>b.all pass) = true) : blocks.flatten.all pass=true := by
+  induction blocks with
+  | nil => rfl
+  | cons b bs ih =>
+    have s := Bool.and_eq_true_iff.mp g
+    have sb : b.all pass=true := s.1
+    rw [List.flatten_cons,List.all_append,sb,ih s.2]
+    rfl
+
+end A023393ExactArcEndpoints
+
+namespace A023393RawArcInstantiation
+open Set
+open A023393AffineEnvelope
+open A023393LiteralRealGateBridge
+open A023393SignedClosureFixture
+open A023393FourRaySexticFixture
+
+noncomputable section
+
+structure RawArc where
+  cell : Nat
+  src : Nat
+  dst : Nat
+  x0 : Nat
+  x1 : Nat
+  y0 : Nat
+  y1 : Nat
+  u : Int
+  v : Int
+  w : Int
+  den : Int
+  k00 : Nat
+  k01 : Nat
+  k10 : Nat
+  k11 : Nat
+
+def rawQNum (p q : Nat) : Int := (p:Int)^2+(q:Int)^2-4000000
+def rawQDen (p q : Nat) : Int := 2*(p:Int)*(q:Int)
+
+def rawCorner (A : RawArc) (p q k : Nat) : Bool :=
+  decide (A.u*(p:Int)+A.v*(q:Int)+A.w ≤ A.den*(k:Int)) && 
+  if k=0 then true else goodGate (rawQNum p q) (rawQDen p q) k
+
+def rawOK (A : RawArc) : Bool :=
+  decide (0<A.den ∧ 2000≤A.x0 ∧ 2000≤A.y0 ∧ A.x0≤A.x1 ∧ A.y0≤A.y1
+       ∧ A.x1≤A.y0+2000 ∧ A.y1≤A.x0+2000) &&
+  (rawCorner A A.x0 A.y0 A.k00 && (rawCorner A A.x0 A.y1 A.k01 &&
+   (rawCorner A A.x1 A.y0 A.k10 && rawCorner A A.x1 A.y1 A.k11)))
+
+def μ (u : Nat) : ℝ := (u:ℝ)/1000
+def α (a d : Int) : ℝ := (a:ℝ)*1000*oneTick/(d:ℝ)
+def κ (a d : Int) : ℝ := (a:ℝ)*oneTick/(d:ℝ)
+
+theorem cap_at_milli {p q : Nat} (hp : 0<p) (hq : 0<q) :
+    cap (μ p) (μ q)=(rawQNum p q:ℝ)/(rawQDen p q:ℝ) := by
+  have hp' : 0<(p:ℝ) := Nat.cast_pos.mpr hp
+  have hq' : 0<(q:ℝ) := Nat.cast_pos.mpr hq
+  unfold cap μ rawQNum rawQDen
+  push_cast
+  field_simp [hp'.ne',hq'.ne']
+  ring
+
+theorem raw_corner_real (A : RawArc) {p q k : Nat} (hp : 0<p) (hq : 0<q)
+    (hd : 0<A.den) (ok : rawCorner A p q k=true) :
+    α A.u A.den*μ p+α A.v A.den*μ q+κ A.w A.den ≤ Real.arccos (cap (μ p) (μ q)) := by
+  have H := Bool.and_eq_true_iff.mp ok
+  have N : A.u*(p:Int)+A.v*(q:Int)+A.w≤A.den*(k:Int) := of_decide_eq_true H.1
+  have D : 0<(A.den:ℝ) := Int.cast_pos.mpr hd
+  have NR : (A.u:ℝ)*(p:ℝ)+(A.v:ℝ)*(q:ℝ)+(A.w:ℝ)≤(A.den:ℝ)*(k:ℝ) := by exact_mod_cast N
+  have Q : ((A.u:ℝ)*(p:ℝ)+(A.v:ℝ)*(q:ℝ)+(A.w:ℝ))/(A.den:ℝ)≤(k:ℝ) := 
+    (div_le_iff₀ D).2 (by simpa only [mul_comm (k:ℝ)] using NR)
+  have Eq : α A.u A.den*μ p+α A.v A.den*μ q+κ A.w A.den =
+      ((A.u:ℝ)*(p:ℝ)+(A.v:ℝ)*(q:ℝ)+(A.w:ℝ))/(A.den:ℝ)*oneTick := by
+    unfold α κ μ
+    ring
+  rw [Eq]
+  refine (mul_le_mul_of_nonneg_right Q oneTick_pos.le).trans ?_
+  by_cases Z : k=0
+  · subst k
+    simp only [Nat.cast_zero,zero_mul]
+    exact Real.arccos_nonneg _
+  · have G : goodGate (rawQNum p q) (rawQDen p q) k=true := by
+      simpa only [if_neg Z] using H.2
+    have r := tick_range (gate_reflects_exact _ _ _ G).2.2.1
+    have cos := gate_scaled_cosine G
+    rw [←cap_at_milli hp hq] at cos
+    have angle := Real.arccos_le_arccos cos
+    rw [Real.arccos_cos r.1 r.2] at angle
+    have M : ((Int.ofNat k:Int):ℝ)=(k:ℝ) := Int.cast_natCast _
+    unfold scale at angle
+    rw [M] at angle
+    exact angle
+
+theorem raw_arc_real (A : RawArc) (ok : rawOK A=true)
+    (co : ConcaveOn ℝ (Icc (0:ℝ) 1) Real.arccos) {x y : ℝ}
+    (hx : x∈Icc (μ A.x0) (μ A.x1)) (hy : y∈Icc (μ A.y0) (μ A.y1)) :
+    α A.u A.den*x+α A.v A.den*y+κ A.w A.den≤Real.arccos (max 0 (cap x y)) := by
+  have H := Bool.and_eq_true_iff.mp ok
+  obtain ⟨d0,X0,Y0,X1,Y1,Gx,Gy⟩ := (of_decide_eq_true H.1 :
+      0<A.den ∧ 2000≤A.x0 ∧ 2000≤A.y0 ∧ A.x0≤A.x1 ∧ A.y0≤A.y1
+          ∧ A.x1≤A.y0+2000 ∧ A.y1≤A.x0+2000)
+  have R1 := Bool.and_eq_true_iff.mp H.2
+  have R2 := Bool.and_eq_true_iff.mp R1.2
+  have R3 := Bool.and_eq_true_iff.mp R2.2
+  have p0 : 0<A.x0 := (by decide : 0<2000).trans_le X0
+  have q0 : 0<A.y0 := (by decide : 0<2000).trans_le Y0
+  have p1 := p0.trans_le X1
+  have q1 := q0.trans_le Y1
+  have x2 : (2:ℝ)≤μ A.x0 := by
+    have C : (2000:ℝ)≤(A.x0:ℝ) := by exact_mod_cast X0
+    unfold μ
+    linarith only [C]
+  have y2 : (2:ℝ)≤μ A.y0 := by
+    have C : (2000:ℝ)≤(A.y0:ℝ) := by exact_mod_cast Y0
+    unfold μ
+    linarith only [C]
+  have Gx' : μ A.x1-μ A.y0≤2 := by
+    have C : (A.x1:ℝ)≤(A.y0:ℝ)+2000 := by exact_mod_cast Gx
+    unfold μ
+    linarith only [C]
+  have Gy' : μ A.y1-μ A.x0≤2 := by
+    have C : (A.y1:ℝ)≤(A.x0:ℝ)+2000 := by exact_mod_cast Gy
+    unfold μ
+    linarith only [C]
+  exact raw_stable_rectangle_clipped co (fun _ _ _ _ e=>Real.arccos_le_arccos e)
+    x2 y2 Gx' Gy' hx hy
+    (raw_corner_real A p0 q0 d0 R1.1) (raw_corner_real A p0 q1 d0 R2.1)
+    (raw_corner_real A p1 q0 d0 R3.1) (raw_corner_real A p1 q1 d0 R3.2)
+
+end
+end A023393RawArcInstantiation
+#print axioms A023393RawArcInstantiation.cap_at_milli
+#print axioms A023393RawArcInstantiation.raw_corner_real
+#print axioms A023393RawArcInstantiation.raw_arc_real
