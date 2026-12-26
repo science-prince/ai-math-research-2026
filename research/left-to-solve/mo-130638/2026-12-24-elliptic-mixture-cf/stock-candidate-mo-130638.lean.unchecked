@@ -1,0 +1,40 @@
+import OMAStatements.S_mo_130638
+
+-- Problem: modified arithmetic-geometric mean
+-- Upstream: OMA.S_mo_130638.main
+-- Credit: @science-prince
+-- Original formalization by @Genbox. Uses the simultaneous two-square invariant.
+
+open OMA.S_mo_130638
+
+theorem OMA.solution : type_of% @OMA.S_mo_130638.main := by
+  intro β hβ n
+  have aux : ∀ k : ℕ,
+      0 ≤ (agm β k).1 ∧ 0 ≤ (agm β k).2 ∧
+      (magm β k).1 - (magm β k).2.2 = 2 ^ k * (agm β k).1 ^ 2 ∧
+      (magm β k).2.1 - (magm β k).2.2 = 2 ^ k * (agm β k).2 ^ 2 ∧
+      (magm β k).1 = β ^ 2 - ∑ m ∈ Finset.range k,
+        2 ^ m * (((agm β m).1 ^ 2 - (agm β m).2 ^ 2) / 2) := by
+    intro k
+    induction k with
+    | zero =>
+      have hb : 0 ≤ β := le_trans zero_le_one hβ.le
+      simp [agm, magm, hb]
+    | succ k ih =>
+      obtain ⟨hx, hy, hξ, hη, ht⟩ := ih
+      have hw : 0 ≤ (2 : ℝ) ^ k * (agm β k).1 * (agm β k).2 :=
+        mul_nonneg (mul_nonneg (pow_nonneg (by norm_num) _) hx) hy
+      have hr :
+          Real.sqrt (((magm β k).1 - (magm β k).2.2) *
+              ((magm β k).2.1 - (magm β k).2.2)) =
+            2 ^ k * (agm β k).1 * (agm β k).2 := by
+        rw [hξ, hη, ← Real.sqrt_sq hw]
+        congr 1
+        ring
+      have hp := Real.sq_sqrt (mul_nonneg hx hy)
+      simp only [agm, magm, Finset.sum_range_succ, pow_succ (2 : ℝ) k, hr, hp]
+      refine ⟨by exact div_nonneg (add_nonneg hx hy) (by norm_num), Real.sqrt_nonneg _, ?_, ?_, ?_⟩
+      · linear_combination hξ / 2 + hη / 2
+      · ring
+      · linear_combination ht - hξ / 2 + hη / 2
+  exact (aux n).2.2.2.2

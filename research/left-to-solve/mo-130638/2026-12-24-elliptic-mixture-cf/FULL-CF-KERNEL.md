@@ -1,0 +1,6 @@
+# MO130638: arbitrary-depth rational CF kernel certificate
+
+V4 replaces the arithmetic-only CF lemma file from v3 with a complete finite continued-fraction certificate (metatheory and public theorem still described in the v3 paper). For every exact rational z in [0,1] and every depth m, 'certified_chain_bracket' proves the rational bracket for a chain obeying the one-step recurrence and its caps. 'certified_rational_width' proves the cross-multiplied bound
+ (upper−lower) (Σ_{j=0}^m 1/(2j+1)) ≤ z^(2m)
+and the two endpoints' ordering. At z=1, 'certified_endpoint_equality' proves the product exactly equals 1. The code proves positivity of denominators, monotonicity in parameter and terminal value, concrete coefficient/cap relations, the reciprocal harmonic induction, and exact evaluation of any compatible chain. This is for rational scalar chains. The extension to the actual analytic hypergeometric ratio is separately proved in v3 (not an official or end-to-end analytic Lean statement).
+Run 'bash verify-v4.sh <Lean-4.33.1>' with replay.py, replay2.py and replay3.py from v1–v3. All 35 strict Lean reports passed already. This supersedes the 13 reports in AGMCF.lean when counting distinct CF theorem checks; v2's 45 general-field results are separate from the CF proof and this is still a single #39 stage.
