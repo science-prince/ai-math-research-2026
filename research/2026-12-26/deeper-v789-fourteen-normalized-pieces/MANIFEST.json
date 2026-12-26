@@ -1,0 +1,52 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 2067,
+      "sha256": "7e500b16d443862619f4e67cf88f0506d63a40be30bbcb80e9191da2f110916a"
+    },
+    "V789CompleteLate.lean": {
+      "bytes": 4057,
+      "sha256": "cfe7eb060d32e4c7590260d659e049668d32bbf8bc050b9cfa0b4988b194e955"
+    },
+    "V789Cover.lean": {
+      "bytes": 2870,
+      "sha256": "eef4460986574ca4bfcc18ced9f35706535686f7918e87a88c0f7cd5059e8a61"
+    },
+    "V789Domain.lean": {
+      "bytes": 7914,
+      "sha256": "cc499e7ebba242b29cd47960a506e33c8425fd71ad98af7592a4045d9f9be2ab"
+    },
+    "strict-receipts.json": {
+      "bytes": 1997,
+      "sha256": "f4361b4220e1d5dc3ed6076511b75b1d625caad03231fb3328d1f08122d8680b"
+    },
+    "verify-strict.py": {
+      "bytes": 3055,
+      "sha256": "a55e9b713a69daedeee7216c5163eed8cf88c2344582bc48f83ab5c36da05f12"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v775-strict-literal-circulation-corpus/MANIFEST.json": {
+      "bytes": 1585,
+      "sha256": "aef4297a3b29f66f2dc6b3743b0b9cd8c9c4b6780836be3480b4e066d058203c"
+    },
+    "20261226-deeper-v776-physical-literal-bridge/MANIFEST.json": {
+      "bytes": 1289,
+      "sha256": "0809e717cdbb56447c2844f68702a00654ea3b10dcef058f92225ec0a7e1ca5f"
+    },
+    "20261226-deeper-v778-exact-fourteen-real-covers/MANIFEST.json": {
+      "bytes": 2074,
+      "sha256": "d2d65330bcf2bfb2c999618b641a06393896e6c7ec8c7153412d12756432c09e"
+    },
+    "20261226-deeper-v779-literal-chart-orders/MANIFEST.json": {
+      "bytes": 2069,
+      "sha256": "c0523dbe4b5e9d13f3795d81bb8c60de683f0b88ca121118062a4aa01190a4fa"
+    },
+    "20261226-deeper-v788-unified-arc-dispatch/MANIFEST.json": {
+      "bytes": 3034,
+      "sha256": "d1867d7d2f4b9502e8296c5054e9b1d76a297b766536265f8af45ec62b55a434"
+    }
+  },
+  "scope": "strict real normalized exclusion of 14 late pieces; no full band or official verdict",
+  "stage": "A023393 V789"
+}
