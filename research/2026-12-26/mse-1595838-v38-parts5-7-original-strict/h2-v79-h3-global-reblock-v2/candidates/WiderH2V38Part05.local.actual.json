@@ -1,0 +1,84 @@
+{
+  "candidateManifestSHA": "d9440a247957e36e6a450e7cdb7f5e4156bea08d94b443e561dc5212c5902ed1",
+  "coreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "diagnostics": [],
+  "digestOfGuardScript": "a548b1c30fc07274d8c63fe4127b32196b756143b731f4757bb395800bdb7627",
+  "exit": 0,
+  "expectedAudit": "WiderH2V38Part05.covered",
+  "guard": null,
+  "maxRSSKiB": 4456448,
+  "minAvailableFloorKiB": 1572864,
+  "minAvailableKiB": 6434776,
+  "newComparisonCases": 96,
+  "officialStockVerified": false,
+  "oldProbeProxy": 4287,
+  "parsedAudits": {
+    "WiderH2V38Part05.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "part": 5,
+  "peakRSSKiB": 2905308,
+  "previousV38Evidence": [
+    [
+      1,
+      "c64d44ba6154b88b47eef46ebe93f65dfea8675c62602740fa0aefdbb38654a6",
+      [
+        20021,
+        20404
+      ]
+    ],
+    [
+      2,
+      "1deff9b9ac2a1df266c248eb64fb95344ab8cad6c35c0ec7e805c6f6b41b06df",
+      [
+        20405,
+        20916
+      ]
+    ],
+    [
+      3,
+      "3d35dfb259798184215432459d6543737436c40b9800db1a84ee84a58f8b779e",
+      [
+        20917,
+        20948
+      ]
+    ],
+    [
+      4,
+      "8852cc976d6ae3d9d0e47be5980db57770b6f0f44f811a411687bd5723bb75ec",
+      [
+        20949,
+        21236
+      ]
+    ]
+  ],
+  "primaryPlanSHA": "351febad5a1ae19b7a08e70611db4fe73b45264bd7df27a56f3b6836f6bc1c13",
+  "priorLedgerSHA": "63e8297ca77c2fa9a6f06cbdfcb6fd4f26988ee99c1ed44ffed3863aed58d0e1",
+  "range": [
+    21237,
+    21332
+  ],
+  "rawBytes": 86,
+  "rawSHA256": "426a87e61832b8b4f565e5730c65fbf80db14ac2339034d269889f2f6c9bc726",
+  "requiredStartAvailableKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderH2V38Part05.olean",
+      242160,
+      "0e83795f38504f062f3917de4ce3826c64530c05987baf007163612a4ec70267"
+    ]
+  ],
+  "source": [
+    "WiderH2V38Part05.lean",
+    4635,
+    "82f718c886bf5c413d37cea818221fc8f050774d8db30bd0e3ce60ea9fdeb415"
+  ],
+  "startAvailableKiB": 7485320,
+  "strictOriginalSubwindowVerified": true,
+  "timeoutSec": 180,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 29.5925
+}
