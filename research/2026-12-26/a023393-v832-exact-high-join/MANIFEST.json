@@ -1,0 +1,63 @@
+{
+  "artifacts": {
+    "H3-OFFICIAL-MERGE.json": {
+      "bytes": 382,
+      "sha256": "ab4de59b708693063b9b9bbd1d8a8db21a4057712406de602cc09b19d83f08af"
+    },
+    "LITERAL-PARENT-PINS.json": {
+      "bytes": 496,
+      "sha256": "7d1ea1276fdb59f64302cf4006191600fd9fec49bf378e86cd4665f9501ad7ac"
+    },
+    "README.md": {
+      "bytes": 1004,
+      "sha256": "26464b635fa7393789ff8fc633922dca8b2eb15b357f03f31c83707e87e77448"
+    },
+    "V832FullHighJoin-strict.json": {
+      "bytes": 447,
+      "sha256": "5882ee9f68f577b94d23086b19caeab462feee9b0339d191fdc5901d70363612"
+    },
+    "V832FullHighJoin.lean": {
+      "bytes": 1844,
+      "sha256": "8681b574f97660fdcd7af6132a9328d823ef4aa5595128fadcddfa096cef6f51"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v601a-stock-accepted/MANIFEST.json": {
+      "bytes": 3306,
+      "sha256": "fd0b3a67f14ef1e66b0e44570e2afce7a39042f4bec5de46010a3b754bf5ec69"
+    },
+    "20261226-deeper-v826-middle-complete/MANIFEST.json": {
+      "bytes": 14239,
+      "sha256": "256181efcc742917a2c11e17ec3d9b300b17c756886c2c2459a414ddd4d4854d"
+    },
+    "20261226-deeper-v829-first-compact-complete/MANIFEST.json": {
+      "bytes": 15436,
+      "sha256": "6c56c4659289f927a085b7824fe1efdea37343ae7b4a413fe8593fcc0c44f8f1"
+    }
+  },
+  "intervalsMilli": [
+    [
+      3740,
+      3785
+    ],
+    [
+      3785,
+      3793
+    ],
+    [
+      3793,
+      3796
+    ]
+  ],
+  "officialH3": {
+    "exactHead": "9cb263f85c11b29412abe86a71dbac37fd337d03",
+    "mergeCommit": "186e4d2347a711b6976af001bdc0aba527fbd785",
+    "mergedAtUTC": "2026-12-26T08:49:46Z",
+    "pr": 373943,
+    "scope": "separate already-counted highest radial child H3; status evidence only, not a new proof stage",
+    "state": "merged",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/373943"
+  },
+  "scope": "H1/H2 local actual proof values and exact H3 parameter independently proven/merged; not a new official result",
+  "stage": "V832 exact high-shell join, one strict local module"
+}
