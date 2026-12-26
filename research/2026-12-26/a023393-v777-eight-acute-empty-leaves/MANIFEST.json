@@ -1,0 +1,40 @@
+{
+  "stage": "A023393 V777",
+  "scope": "strict real emptiness for all eight exact acute-case boxes, global cover pending",
+  "artifacts": {
+    "README.md": {
+      "bytes": 1114,
+      "sha256": "9d04428576cfbe07f56e682f2697f880f9e5c37d20bb8e85fa70583429839c8e"
+    },
+    "V777EightAcuteLeaves.lean": {
+      "bytes": 2009,
+      "sha256": "8acc6cc1a8deafeed59765f1bed4279b978621cf34d55fc606001cd0d6a5a390"
+    },
+    "extract-empty-leaves.py": {
+      "bytes": 1265,
+      "sha256": "ac697cd9165ef3e60f63cc9a86761530007b1ed31c4789d6cf1c3f19b08107b4"
+    },
+    "extracted-empty-leaves.json": {
+      "bytes": 4728,
+      "sha256": "a8385e375994438eb84dbe7340271d8e6a99ff00a4b61c882521c1242e3c19b2"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 569,
+      "sha256": "eef95410e4c3947ee2f50267d0c1e73cb76c23866a8c4ca00f72b4bc48fc3d28"
+    },
+    "verify-strict.py": {
+      "bytes": 2090,
+      "sha256": "090ac0602ff33ed7109fee50a627031a3812177b8f2233d968c0498cbd4e75f5"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v766-complete-affine-bridge/affine-candidates.json": {
+      "bytes": 52641,
+      "sha256": "45c51b2907dd47f68db7f451f70e3d84644a7ca2ed12a3afff7f98196695bd00"
+    },
+    "20261226-deeper-v771-log-tangent-complete/MANIFEST.json": {
+      "bytes": 5179,
+      "sha256": "ccf3f3fb0b7d53ba35b1ce1bcc7498ab635cd3989770e6f1e20bc6ff694206c4"
+    }
+  }
+}

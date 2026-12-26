@@ -1,0 +1,5 @@
+# A023393 V777: all eight exact empty leaves blocked by an acute-pair condition
+
+The V766/V771 coverage tree has eight empty leaves. The exact extractor replays each split path and pins the original candidate JSON. Each emptiness holds without any normalization adjustment of the first two upper bounds. All eight have their two positive radii (in milliunits) bounded by either (1126,1650) or (1106,1650), giving squared upper sums 3,990,376 and 3,945,736. But signed opposite-pair separation at least two requires simultaneous chord-square lower bounds at both cosines, hence squared sum at least 4,000,000. Exact rows are identified by original mode/style/piece and both tree paths.
+
+The actual Lean file checks the numeric inequalities for all eight literal rows and proves their real consequences only from stated upper radii and the opposite-side separation. EXIT 0 3.377356 s, RSS 1,701,252 KiB; 2009-byte Lean source SHA 8acc6cc1a8deafeed59765f1bed4279b978621cf34d55fc606001cd0d6a5a390. Count axiom-free, table propext only, real theorems standard axioms only. No full global cover or official proof claim.

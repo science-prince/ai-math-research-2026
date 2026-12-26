@@ -1,0 +1,10 @@
+{
+  "bytes": 2009,
+  "elapsed": 3.377356,
+  "exit": 0,
+  "peakKiB": 1701252,
+  "preflightKiB": 6556876,
+  "sha": "8acc6cc1a8deafeed59765f1bed4279b978621cf34d55fc606001cd0d6a5a390",
+  "stderr": "",
+  "stdout": "'A023393EmptyAcuteLeaves.all_checked' depends on axioms: [propext]\n'A023393EmptyAcuteLeaves.count' does not depend on any axioms\n'A023393EmptyAcuteLeaves.opposite_pair_lower_on_milliscale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393EmptyAcuteLeaves.every_empty_acute' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

@@ -1,0 +1,10 @@
+{
+  "bytes": 17909,
+  "elapsed": 4.801087,
+  "exit": 0,
+  "peakKiB": 2483828,
+  "preflightKiB": 6046000,
+  "sha": "491c720e0810e0d4705d6ac2659d2933f4c7e7643f7218dd1b93a25f921de2b4",
+  "stderr": "",
+  "stdout": "'A023393FinalLiteralCertificates.realSteps_as_integer_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393FinalLiteralCertificates.realWalks_as_integer_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393FinalLiteralCertificates.signed_term_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393FinalLiteralCertificates.signed_walk_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393FinalLiteralCertificates.signed_walks_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393FinalLiteralCertificates.certificate_angular_infeasible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

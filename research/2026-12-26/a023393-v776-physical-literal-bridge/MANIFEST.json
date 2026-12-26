@@ -1,0 +1,36 @@
+{
+  "stage": "A023393 V776",
+  "scope": "strict real physical signed contradiction conditional on domain and angular premises",
+  "artifacts": {
+    "PhysicalLiteralBridgeTail.lean.txt": {
+      "bytes": 7170,
+      "sha256": "0657270577d9dd391a5c4303eed13712c8672023c0cd42048c1ce19d79dbd9c6"
+    },
+    "README.md": {
+      "bytes": 1532,
+      "sha256": "ad3ee6fcd99431994864d398cc850c4e256f53143ebbb04ae6237f2c31de1ca0"
+    },
+    "V776PhysicalLiteralBridge.lean": {
+      "bytes": 17909,
+      "sha256": "491c720e0810e0d4705d6ac2659d2933f4c7e7643f7218dd1b93a25f921de2b4"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 920,
+      "sha256": "012e3f2c4836fa5d28c1b3d70d3b57123e9923f4117d08b38fd67d83a28c288b"
+    },
+    "verify-strict.py": {
+      "bytes": 2776,
+      "sha256": "21dcb36f2c626941bdb8ba249f9fd9e65b09769ecb462bccbf3e2e826f82068a"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v775-strict-literal-circulation-corpus/V775FinalLiteralCertificates.lean": {
+      "bytes": 109185,
+      "sha256": "143485dd2392ceb95e7e0332526cfce4b98bbd3ed1fa748aefd280066dfcd563"
+    },
+    "20261226-deeper-v774-strict-real-circulation/RealCirculation.lean": {
+      "bytes": 6091,
+      "sha256": "2d06907a21e2f01af2ab04e8ba1065ad8f390021a98d2f5d95d742e39c1d8def"
+    }
+  }
+}

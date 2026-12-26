@@ -1,0 +1,154 @@
+
+open Set
+open scoped BigOperators
+
+noncomputable section
+
+def arcOf (s : LiteralStep) : A023393RealCirculation.Arc Nat := ⟨s.src,s.dst,s.wrap⟩
+
+noncomputable def realNumer (D : Int) (x : Fin 7→ℝ) (s : LiteralStep) : ℝ :=
+  eval s.row x + (stepConst D s : ℝ)
+
+noncomputable def realSteps (D : Int) (x : Fin 7→ℝ) : List LiteralStep → ℝ
+  | [] => 0
+  | s::ss => realNumer D x s + realSteps D x ss
+
+noncomputable def realWalks (D : Int) (x : Fin 7→ℝ) : List LiteralWalk → ℝ
+  | [] => 0
+  | w::ws => (w.weight:ℝ)*realSteps D x w.steps + realWalks D x ws
+
+theorem realSteps_as_integer_row (D : Int) (x : Fin 7→ℝ) (ss : List LiteralStep) :
+    (∑ i : Fin 7, (stepsCoeff i.val ss : ℝ)*x i)+(stepsConst D ss : ℝ)=realSteps D x ss := by
+  induction ss with
+  | nil => simp [stepsCoeff,stepsConst,realSteps]
+  | cons s ss ih =>
+    simp only [stepsCoeff,stepsConst,Int.cast_add,add_mul,Finset.sum_add_distrib,realSteps,realNumer,eval]
+    rw [←ih]
+    ring
+
+theorem realWalks_as_integer_row (D : Int) (x : Fin 7→ℝ) (ws : List LiteralWalk) :
+    (∑ i : Fin 7, (walkCoeff i.val ws : ℝ)*x i)+(walkConst D ws : ℝ)=realWalks D x ws := by
+  induction ws with
+  | nil => simp [walkCoeff,walkConst,realWalks]
+  | cons w ws ih =>
+    simp only [walkCoeff,walkConst,Int.cast_add,Int.cast_natCast,Int.cast_mul,add_mul,mul_assoc,Finset.sum_add_distrib,realWalks]
+    rw [←realSteps_as_integer_row,←ih,mul_add,Finset.mul_sum]
+    ring
+
+theorem signed_term_identity (D : Int) (x : Fin 7→ℝ) (s : LiteralStep) (k : ℝ)
+    (kp : k*((D:ℝ)*1000000)=Real.pi) :
+    k*realNumer D x s=A023393RealCirculation.gapCost (arcOf s) (k*(eval s.row x+(s.constant:ℝ))) := by
+  rcases s with ⟨i,j,b,w,n⟩
+  cases b
+  · change k*(eval w x+((n-0:Int):ℝ))=k*(eval w x+(n:ℝ))-0
+    rw [sub_zero,sub_zero]
+  · change k*(eval w x+((n-D*1000000:Int):ℝ))=k*(eval w x+(n:ℝ))-Real.pi
+    simp only [Int.cast_sub,Int.cast_mul,Int.cast_ofNat]
+    rw [←kp]
+    ring
+
+theorem signed_walk_le {D : Int} {x : Fin 7→ℝ} {k : ℝ} {θ : Nat→ℝ}
+    {ss : List LiteralStep} {i j : Nat} (trace : trailFrom i ss=some j)
+    (H : ∀ s∈ss,k*realNumer D x s≤θ s.dst-θ s.src) :
+    k*realSteps D x ss≤θ j-θ i := by
+  induction ss generalizing i with
+  | nil =>
+    have E : i=j := Option.some.inj trace
+    subst j
+    simp [realSteps]
+  | cons s ss ih =>
+    have hx : (if i=s.src then trailFrom s.dst ss else none)=some j := trace
+    split at hx
+    next I =>
+      have q := ih hx (fun u hu => H u (List.mem_cons_of_mem s hu))
+      have q' := H s List.mem_cons_self
+      change k*(realNumer D x s+realSteps D x ss)≤θ j-θ i
+      rw [I,mul_add]
+      linarith only [q,q']
+    next => contradiction
+
+theorem signed_walks_nonpos {D : Int} {x : Fin 7→ℝ} {k : ℝ} {θ : Nat→ℝ}
+    {ws : List LiteralWalk} (closed : ws.all closedWalk=true)
+    (H : ∀ w∈ws,∀ s∈w.steps,k*realNumer D x s≤θ s.dst-θ s.src) :
+    k*realWalks D x ws≤0 := by
+  induction ws with
+  | nil => simp [realWalks]
+  | cons w ws ih =>
+    have E : closedWalk w=true ∧ ws.all closedWalk=true :=
+      Bool.and_eq_true_iff.mp closed
+    have tail := ih E.2 (fun w' hw' => H w' (List.mem_cons_of_mem w hw'))
+    have h0 : k*realSteps D x w.steps≤0 := by
+      cases W : w.steps with
+      | nil => simp [realSteps]
+      | cons a as =>
+        have hw : closedWalk w=true := E.1
+        unfold closedWalk at hw
+        simp only [W] at hw
+        have go : trailFrom a.src (a::as)=some a.src :=
+          (of_decide_eq_true (Bool.and_eq_true_iff.mp hw).1 : (0<w.weight ∧ trailFrom a.src (a::as)=some a.src)).2
+        have hstep : ∀ s∈(a::as),k*realNumer D x s≤θ s.dst-θ s.src := by
+          rw [←W]
+          exact H w List.mem_cons_self
+        simpa only [sub_self] using signed_walk_le go hstep
+    have w0 : (0:ℝ)≤w.weight := Nat.cast_nonneg _
+    have ht := mul_nonpos_of_nonneg_of_nonpos w0 h0
+    change k*((w.weight:ℝ)*realSteps D x w.steps+realWalks D x ws)≤0
+    rw [mul_add]
+    have swap : k*((w.weight:ℝ)*realSteps D x w.steps)=(w.weight:ℝ)*(k*realSteps D x w.steps) := by ring
+    rw [swap]
+    linarith only [ht,tail]
+
+theorem certificate_angular_infeasible {c : LiteralLeaf} (cert : leafVerified c=true) (x : Fin 7→ℝ)
+    {r θ : Nat→ℝ} (hr : ∀ i,0<r i) (ht : ∀ i,θ i∈Icc 0 Real.pi)
+    (domain : ∀ t∈c.geometry.terms, eval t.coefficients x≤(t.upper:ℝ))
+    (physical : ∀ w∈c.arcs,∀ e∈w.steps,
+      (if e.wrap then θ e.dst≤θ e.src else θ e.src≤θ e.dst)
+      ∧ A023393RealCirculation.sep (r e.src) (r e.dst) (θ e.dst-θ e.src)
+      ∧ (Real.pi/((c.geometry.divisor:ℝ)*1000000))*(eval e.row x+(e.constant:ℝ))
+        ≤A023393RealCirculation.angle (r e.src) (r e.dst)) : False := by
+  have D := Bool.and_eq_true_iff.mp cert
+  have data := Bool.and_eq_true_iff.mp D.2
+  have rowMatch := Bool.and_eq_true_iff.mp data.2
+  have cst : walkConst c.geometry.divisor c.arcs=c.geometry.constant :=
+    of_decide_eq_true rowMatch.2
+  have row (i : Fin 7) : walkCoeff i.val c.arcs=entry c.geometry.affine i.val :=
+    of_decide_eq_true (List.all_eq_true.mp rowMatch.1 i.val (List.mem_range.mpr i.isLt))
+  have Z := Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp D.1).2
+  have B : combineBounds c.geometry.terms<c.geometry.constant ∧ 0<c.geometry.divisor :=
+    of_decide_eq_true Z.2
+  let D0 := c.geometry.divisor
+  let k : ℝ := Real.pi/((D0:ℝ)*1000000)
+  have hD : 0<(D0:ℝ) := Int.cast_pos.mpr B.2
+  have tp : 0<(D0:ℝ)*1000000 := mul_pos hD (by norm_num)
+  have kp : k*((D0:ℝ)*1000000)=Real.pi := div_mul_cancel₀ Real.pi tp.ne'
+  have kpos : 0<k := div_pos Real.pi_pos tp
+  have phase (w : LiteralWalk) (hw : w∈c.arcs) (e : LiteralStep) (he : e∈w.steps) :
+      k*realNumer D0 x e≤θ e.dst-θ e.src := by
+    have E := physical w hw e he
+    rw [signed_term_identity _ _ _ _ kp]
+    exact A023393RealCirculation.gap_cost_le (e:=arcOf e) (hr e.src) (hr e.dst) (ht e.src) (ht e.dst)
+      E.1 E.2.1 E.2.2
+  have G := signed_walks_nonpos (x:=x) data.1 phase
+  have Eq : realWalks D0 x c.arcs=eval c.geometry.affine x+(c.geometry.constant:ℝ) := by
+    rw [←realWalks_as_integer_row]
+    change (∑ i : Fin 7, (walkCoeff i.val c.arcs : ℝ)*x i)+(walkConst c.geometry.divisor c.arcs:ℝ)=_
+    simp only [row,cst,eval]
+  rw [Eq] at G
+  have pos := verified_cell_positive c.geometry D.1 x domain
+  have N : 0<(c.geometry.constant:ℝ)+eval c.geometry.affine x := by
+    have H := (lt_div_iff₀ hD).mp pos
+    simpa only [zero_mul] using H
+  have F : 0<k*(eval c.geometry.affine x+(c.geometry.constant:ℝ)) := by
+    apply mul_pos kpos
+    linarith only [N]
+  exact (not_lt_of_ge G) F
+
+end
+end A023393FinalLiteralCertificates
+
+#print axioms A023393FinalLiteralCertificates.realSteps_as_integer_row
+#print axioms A023393FinalLiteralCertificates.realWalks_as_integer_row
+#print axioms A023393FinalLiteralCertificates.signed_term_identity
+#print axioms A023393FinalLiteralCertificates.signed_walk_le
+#print axioms A023393FinalLiteralCertificates.signed_walks_nonpos
+#print axioms A023393FinalLiteralCertificates.certificate_angular_infeasible

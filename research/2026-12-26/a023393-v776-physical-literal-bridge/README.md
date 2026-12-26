@@ -1,0 +1,7 @@
+# A023393 V776: strict physical contradiction for any literal verified leaf
+
+The V775 discrete coordinates and exact affine matrices now connect to V774's real phase model in Lean, without rounding or numerical proof assumptions. Each affine real lower angle uses the exact scale π / (1,000,000·D). An integer wrap subtracts 1,000,000·D from the arc constant, exactly equivalent to subtracting π in the real phase inequality. Boolean closure yields linked traces; real differences telescope and natural weights preserve nonpositivity. Reflection equates that total to the already checked affine vector, whose domain Farkas multipliers force strict positivity. Contradiction follows generically for each cell which passes the literal certificate checker (the V775 table has 55 such cells).
+
+What this does not supply: the 940 individual geometric angle/order premises from each row's real coordinate ranges; the generic low-square/log, raw-stable and acute polygon lemmas exist in prior stages. The exact normalized range derivation and 8 empty domains are handled separately. This file is not a completed original/official proof.
+
+Actual strict Lean 4.33.1 exit 0 in 4.801087 s, peak RSS 2,483,828 KiB; 17,909 bytes, SHA 491c720e0810e0d4705d6ac2659d2933f4c7e7643f7218dd1b93a25f921de2b4. All six named theorems standard axioms only. Ordinary trusted kernel, no sorry/axiom/native_decide. The checked source is the assembled file; the small tail and exact assembler permit reproduction from directly hash-pinned V774/V775 inputs.
