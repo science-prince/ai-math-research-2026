@@ -1,0 +1,38 @@
+{
+  "old_pr": 349399,
+  "repository": "lefttosolve2/open-math-agents",
+  "repository_path": "reductions/oeis-a237203.R1.H2.R2.lean",
+  "validated_base": "18fa794230ea56dbf043f206da1f816bec64532a",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "4.33.1",
+  "stock_check_blob": "843b31b5bd64e667654aa1d5502a86eadc5507fd",
+  "stock_lint_blob": "b5a208fdb319ae56ef3116f6fe1d60f76fc3fb8a",
+  "original_git_blob": "f8108d4ab23d9a8d86297433ffe8e01175fd54c5",
+  "source_sha256": "0f67fd0f6fbbf104f6ba0e69dea9a8a212acb3a72247e60e9bf2517e76099072",
+  "source_git_blob": "2c87b11d41e659ea52714aba841dc45d79d5f941",
+  "source_bytes": 6434,
+  "stock_exit": 0,
+  "stock_verdict_json": "{\"file\": \"reductions/oeis-a237203.R1.H2.R2.lean\", \"type\": \"reduction\", \"problem\": \"oeis-a237203.R1.H2.R2\", \"hypotheses\": [\"∀ n : ℕ, 3000 < n → Even n →\\n    ∃ k : ℕ, 0 < k ∧ (k : ℝ) < Real.sqrt n * Real.log (2 * n) ∧\\n      IsSquare (Nat.totient k * Nat.totient (n - k))\", \"∀ n : ℕ, 3000 < n → Odd n →\\n    ∃ k : ℕ, 0 < k ∧ (k : ℝ) < Real.sqrt n * Real.log (2 * n) ∧\\n      IsSquare (Nat.totient k * Nat.totient (n - k))\"], \"module\": \"OMAReductions.R_oeis_a237203_R1_H2_R2\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.R_oeis_a237203_R1_H2_R2.main\", \"imports\": \"OMAReductions.R_oeis_a237203_R1\", \"errors\": [], \"target\": \"OMA.R_oeis_a237203_R1.H2\", \"prerequisite\": \"reductions/oeis-a237203.R1.lean\", \"needsReduction\": \"oeis-a237203.R1\", \"verdict\": \"accepted\", \"reason\": \"kernel accepted; axioms within propext, Classical.choice, Quot.sound\", \"log\": \"OMA guard: ok\\nOMA_AUDIT_5941ddc03970ebfcf4fd3f6cd245c719\\n'OMA.R_oeis_a237203_R1_H2_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]\"}\n",
+  "stock_stderr": "check times: lint=1.14 prepare=0.30 stage=8.33 build=459.02 lean=138.73 audit=0.11 total=607.62\n\nreal\t10m7.638s\nuser\t1m41.257s\nsys\t2m7.992s\n",
+  "stock_stdout": "",
+  "sha256_receipt": "0f67fd0f6fbbf104f6ba0e69dea9a8a212acb3a72247e60e9bf2517e76099072  reductions/oeis-a237203.R1.H2.R2.lean\n",
+  "scope": "A conditional reduction for the exact registered target, not a completed solution of the original problem.",
+  "exact_target": "OMA.R_oeis_a237203_R1.H2",
+  "exact_main_theorem": "OMA.R_oeis_a237203_R1_H2_R2.main",
+  "hypothesis_source_comparison": {
+    "H1": {
+      "text_chars": 145,
+      "sha256": "63746830089fdc8e5d4773bdcbf9253d85b690e08593a75d0516233d84b645d4"
+    },
+    "H2": {
+      "text_chars": 144,
+      "sha256": "bf26c8ddbc487bf0b018137798fdabd1a74d1d46cc1dcf5089b51756779c8684"
+    }
+  },
+  "pr": 349399,
+  "original_head": "29e74834624b4034dc3aaece312387af494f28de",
+  "original_branch": "original-value08-oeis-a237203-R1-H2-R2",
+  "original_agent": "gemini",
+  "original_model": "gemini-4-neon",
+  "change": "Moved the private analytic inequality lemma ahead of H1 and H2; both H proposition bodies and the main proof are unchanged."
+}
