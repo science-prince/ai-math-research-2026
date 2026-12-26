@@ -1,0 +1,80 @@
+{
+  "approvedLeanProofs": 40,
+  "coveredRawAPSlots": 5884,
+  "endpointComparisonNewUniqueCases": 0,
+  "exact": [
+    {
+      "actualSHA256": "e258a887621f236ce3d28f7dfe683f73a51b3ad07313aa7ec075fd45bf2ad227",
+      "audits": 2,
+      "logSHA256": "81f80105402dc1a79d9f09ddee262072740372ead4c15296bf4904813129b052",
+      "module": "WiderRaw23869SharedV4",
+      "olean": [
+        [
+          "WiderRaw23869SharedV4.olean",
+          512984,
+          "b551349b406b5086521af45dafd26b75cd22dbd04b5bd86cdc911ff37452c652"
+        ]
+      ],
+      "sourceSHA256": "33292b07b2e450562fea03f46ebe8d5094c92fc65c5ed553c0d7d5907ceff450"
+    },
+    {
+      "actualSHA256": "33e6320d76ee87d95b5b0c52268204a381779202e4d5970fe7398135deaa3cbf",
+      "audits": 12,
+      "logSHA256": "cf99859781e8a218faad6b01312fff81bcaf6e1420fee66e8fd414a1d803ea13",
+      "module": "WiderRaw23869Chunks01V4",
+      "olean": [
+        [
+          "WiderRaw23869Chunks01V4.olean",
+          34440,
+          "199900744d91799c0057d6ea877238af37178265e2e87dcfa613f33214d5c673"
+        ]
+      ],
+      "sourceSHA256": "33f17e44d19ffb2de9e5ffb9817b623a547d31e34a015eeaf30b78af45245eb3"
+    },
+    {
+      "actualSHA256": "3b3d278f7720563f56e6bed38c913dd5760eb60accec8ea020ce88ae6a4df218",
+      "audits": 12,
+      "logSHA256": "93fe5b5d170f6d5562c7c663c9861fe2536140d4aa8879e45ac3440837d42a6d",
+      "module": "WiderRaw23869Chunks02V4",
+      "olean": [
+        [
+          "WiderRaw23869Chunks02V4.olean",
+          34704,
+          "78cc14294ba2bdd369955bbf92c60d37b6f55c05366bf33fd23f223e805db623"
+        ]
+      ],
+      "sourceSHA256": "2539cd790bd5f18b689986c3250cfaf224740c14a4bbf83d8dffb51512fb05e0"
+    },
+    {
+      "actualSHA256": "5f8ed8d01fd0e8bc659a07247613fe78c4005d40c62ff384b4bb4fda854529df",
+      "audits": 12,
+      "logSHA256": "44fb321e871c62b2b58e53bb28b5ff8389ee1917ba1cd0427bfb4af96323cd63",
+      "module": "WiderRaw23869Chunks03V4",
+      "olean": [
+        [
+          "WiderRaw23869Chunks03V4.olean",
+          35504,
+          "5193ead077baf39ebf4287d878836aa6ce834a88342da95976073cdc34857185"
+        ]
+      ],
+      "sourceSHA256": "5d3c59e7e4d34432b5698a0062e646547a16422885b278a61722b6c63821cf18"
+    },
+    {
+      "actualSHA256": "37f56c51c1f0e57e06e4d48d70039115a763f8958aabe2ec2b173fca7d6f8d04",
+      "audits": 4,
+      "logSHA256": "2f6b5aefdf8e39e4bcb01655282368a9e34dad3a0f2b82c644c2b5f246b81139",
+      "module": "WiderRaw23869Chunks04V4",
+      "olean": [
+        [
+          "WiderRaw23869Chunks04V4.olean",
+          16576,
+          "e327ddaa6ad04207d93a4122bd38d808d315c24e94c87d1a06e956cb1a062a1f"
+        ]
+      ],
+      "sourceSHA256": "0730db72e948abdac801605550b4bffad5b3f9cfaee41f256d28e463342454f0"
+    }
+  ],
+  "peakRSSKiB": 2242120,
+  "scope": "Strict verified 40 numerical modular-inverse blocks for n=23869 plus typed data; final original comparison not yet verified.",
+  "wallSecSum": 10.2744
+}

@@ -1,0 +1,5 @@
+# Forty optimized progression blocks verified in Lean
+
+For n=23,869, the unchanged optimized arithmetic certificates have completed strict Lean 4.33.1 checks in four modules. There are 40 theorem audits for the two unsigned phases of 20 rank groups, covering 5,884 raw progression terms. All depend only on standard axioms, without placeholders, and all passed the preset memory and timeout guard. Active wall time for the four proof modules was 10.2744 seconds total and maximum observed RSS was 2,242,120 KiB. This is measured only for these arithmetic modules, not an end-to-end comparator timing or a comparison with a differently scoped run.
+
+The typed constants module separately passed, and binary outputs are pinned by the receipts. At this stage the forty local modular-inverse implications are checked, but the application to the exact original adjacent totient inequality still needs the AP coverage join, integer identities, prime-support proof, rounded bound, and final comparator. No new original indices or official completions are counted here.

@@ -1,0 +1,85 @@
+{
+  "diagnostics": [],
+  "exit": 0,
+  "guard": null,
+  "minAvailableKiB": 6843288,
+  "module": "WiderRaw23869Chunks03V4",
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderRaw23869Chunks03V4.c1085_0_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869Chunks03V4.c1085_1_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869Chunks03V4.c1705_0_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869Chunks03V4.c1705_1_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869Chunks03V4.c2170_0_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869Chunks03V4.c2170_1_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869Chunks03V4.c2387_0_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869Chunks03V4.c2387_1_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869Chunks03V4.c3410_0_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869Chunks03V4.c3410_1_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869Chunks03V4.c4774_0_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869Chunks03V4.c4774_1_0": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2242120,
+  "pinsSHA": "4c0cd16cfa6d809cde97eb7f4b673fd692a9c3c584a60062b2bdc65c792f4f38",
+  "rawBytes": 924,
+  "rawSHA256": "44fb321e871c62b2b58e53bb28b5ff8389ee1917ba1cd0427bfb4af96323cd63",
+  "resultingArtifacts": [
+    [
+      "WiderRaw23869Chunks03V4.olean",
+      35504,
+      "5193ead077baf39ebf4287d878836aa6ce834a88342da95976073cdc34857185"
+    ]
+  ],
+  "source": [
+    "WiderRaw23869Chunks03V4.lean",
+    11918,
+    "5d3c59e7e4d34432b5698a0062e646547a16422885b278a61722b6c63821cf18"
+  ],
+  "startAvailableKiB": 7092448,
+  "strictVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedPrerequisites": {
+    "WiderGlobalUnsignedRankGateV1": "e78ee8055428f3ed7badfcababc4439a0baa36450520099dbfdba6f39dd2658e",
+    "WiderRankWheelProductV1": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+    "WiderRaw23869SharedV4": "e258a887621f236ce3d28f7dfe683f73a51b3ad07313aa7ec075fd45bf2ad227",
+    "WiderStrippedRawAPGateV3": "a328e6cf8eda0d8bffc1a49e561d59d2f89a0eef9770c1bc498508c180782412"
+  },
+  "wallSec": 2.4204
+}
