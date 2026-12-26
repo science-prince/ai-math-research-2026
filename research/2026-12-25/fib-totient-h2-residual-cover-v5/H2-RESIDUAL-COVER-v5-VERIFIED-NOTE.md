@@ -1,0 +1,5 @@
+# Verified exceptional-rank cover (H2 auxiliary)
+
+The exact V5 file completed strict Lean 4.33.1, trust=0, one thread, warnings-as-errors. EXIT0, no resource guard, 9.263 seconds, max aggregate sampled RSS 3,065,620 KiB. All 22 audited declarations depend only on standard axioms or none. V5 preserves the previously verified Frobenius, divisor, balanced wheel and Euler arithmetic.
+
+New in this packet: an omitted prime persists when independently removing the listed prime powers from a Fibonacci value. A surviving divisor r can be replaced by one of the divisibility-minimal surviving ranks, since congruence modulo r implies congruence modulo its divisor. With an odd index, the canonical progressions are 1 and 2r−1 modulo 4r; with an even index, use 1 and s−1 modulo s=lcm(2,r). The residue-to-window corollary gives an actual membership in a verified finite list with the correct start and end. The F9 demonstration removes 2 from 34 and keeps only rank candidate 9. This is a rigorous generic adapter, not an official proof of even one of the 454 high-cutoff rows or of H2. The full cutoff gate and actual integration remain pending.

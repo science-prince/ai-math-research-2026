@@ -1,0 +1,55 @@
+{
+  "actualElapsedSec": 7.663,
+  "actualPeakRSSKiB": 2166708,
+  "axMarkerFirstObservedSecAndRSSKiB": {},
+  "capKiB": 3407872,
+  "deadlineSec": 45,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [],
+  "floorKiB": 1572864,
+  "guard": null,
+  "job": "data",
+  "matchedBasicRows": 88,
+  "matchedDyadicRows": 38,
+  "matchedOrdinaryRows": 126,
+  "matchedScopeSHA": "63aeb6358ee85ebe8fd07af56456941f9b5bb36ccbcc45810017ffe9e0c6f3ec",
+  "minAvailableKiB": 9080896,
+  "newH2Cases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {},
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "pinnedDataActualSHA": null,
+  "pinnedMemoActualSHA": "29291c42ece38e332cdbb0a6e6dbc1e797c76d79d6319d31f289f5fb5a2e0c8c",
+  "pinnedMemoArtifact": [
+    "WiderH2OrdinaryMemoV3.olean",
+    301480,
+    "38345e88a4d5f345a499c0b8de6bb46241dc5ddb75633aca82c63204f2523101"
+  ],
+  "pinnedSharedDataArtifact": null,
+  "rawBytes": 0,
+  "rawSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "refsIncludingKnownRows": "4bfa9c205ea92b1cd57a1d845c22e90f5ac7b2628b4c179957345e10aa9f1a2e",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderH2MemoKnownDataV1.olean",
+      623360,
+      "f06e8fcd2d931fd7efa921f5a7219c93c1e111d4ee2970c9d877b77f922ba273"
+    ]
+  ],
+  "scope": "One matched bench phase for already proved ordinary cases; no H2 increment. Matched proof timings include actual rank checks, same dataset and imports.",
+  "source": [
+    "WiderH2MemoKnownDataV1.lean",
+    3825,
+    "091777d83ab23e278df7fde80d62700882359cda8124b6e307b59b2b6fae53c5"
+  ],
+  "startAvailableKiB": 9296860,
+  "strictTrustedMatchedKnownStage": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}

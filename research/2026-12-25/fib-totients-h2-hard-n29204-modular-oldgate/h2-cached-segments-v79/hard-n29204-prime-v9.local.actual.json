@@ -1,0 +1,76 @@
+{
+  "actualElapsedSec": 4.428,
+  "actualPeakRSSKiB": 2254724,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderHardPrime29204V9.exactTrialKeys": [
+      4.216,
+      2254724
+    ],
+    "WiderHardPrime29204V9.keysPrime": [
+      4.216,
+      2254724
+    ]
+  },
+  "capKiB": 3145728,
+  "caseIndex": 29204,
+  "contiguousTotalUnchanged": 6304,
+  "deadlineSec": 60,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [
+    "WiderHardPrime29204V9.exactTrialKeys",
+    "WiderHardPrime29204V9.keysPrime"
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "inputAuditSHA": "bf8b9b6b3740a978e5afbda3b1999ed0f00f487a54684494cb2a7b86d2ee7edf",
+  "minAvailableKiB": 9080112,
+  "noncontiguousNewCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderHardPrime29204V9.exactTrialKeys": [],
+    "WiderHardPrime29204V9.keysPrime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priorLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "rawBytes": 162,
+  "rawSHA256": "9b0a935b0eeec08629d805c16e6697dabecef7a978e98786c2c6d0b5f3f452d2",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderHardPrime29204V9.olean",
+      129256,
+      "c32f10dc3ca83c13463efdf09fb1ef68411626445bb63e1021e254e9fd437a82"
+    ]
+  ],
+  "scope": "Exact actual n29204 lower-prime-list prerequisite via proved bounded trial division; old gate and full row remain separate.",
+  "source": [
+    "WiderHardPrime29204V9.lean",
+    1827,
+    "4e8451097d76580606575802f0bc8e7ccd0c677181941d366fb9c6b59ae5896e"
+  ],
+  "startAvailableKiB": 9380132,
+  "strictTrustedPrimesOnly": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "verifiedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "verifiedGenericActualSHA": "041113794da31cd8d10f157247749bebc8e44382e2d6f37b090370860bf64e64",
+  "verifiedGenericArtifact": [
+    "WiderModularStripGenericV4.olean",
+    290744,
+    "f069972f51a96b3291d975fbda0f040e83ec1b653a715159fe83be4ebfee01a7"
+  ],
+  "verifiedV7DataActualSHA": "25bc511865c10a51f86a7f5ebee34f05f3af656c41801d726cddab0a4fcebec0",
+  "verifiedV7DataArtifact": [
+    "WiderModularData29204V7.olean",
+    221296,
+    "5bc5a4561453c6dc94821e6b5b044a527ef066f66899d73805547aab03a62fcf"
+  ]
+}

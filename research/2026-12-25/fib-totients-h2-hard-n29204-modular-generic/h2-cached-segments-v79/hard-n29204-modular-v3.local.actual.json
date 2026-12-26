@@ -1,0 +1,71 @@
+{
+  "actualElapsedSec": 22.694,
+  "actualPeakRSSKiB": 3674248,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderModularStrip29204V3.certificateSound": [
+      10.67,
+      2217920
+    ],
+    "WiderModularStrip29204V3.stripManyExact": [
+      10.67,
+      2217920
+    ]
+  },
+  "capKiB": 3670016,
+  "caseWindow": [
+    29204,
+    29204
+  ],
+  "contiguousTotalUnchanged": 6304,
+  "deadlineSec": 90,
+  "diagnostics": [
+    "WiderModularStrip29204V3.lean:128:26: error: omega could not prove the goal:"
+  ],
+  "exit": -15,
+  "expectedAudits": [
+    "WiderModularStrip29204V3.certificateSound",
+    "WiderModularStrip29204V3.exactCofactor",
+    "WiderModularStrip29204V3.exactModularData",
+    "WiderModularStrip29204V3.exactOldSmallGate",
+    "WiderModularStrip29204V3.stripManyExact"
+  ],
+  "floorKiB": 1572864,
+  "guard": "rss_cap",
+  "inputAuditSHA": "02729f9bed832f880e3f71339042e4c656b43ea54fdc0592c7a9b02b06bfe7aa",
+  "minAvailableKiB": 7657644,
+  "noncontiguousNewCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderModularStrip29204V3.certificateSound": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderModularStrip29204V3.stripManyExact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priorLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "rawBytes": 495,
+  "rawSHA256": "277c46b0a31fb0efb17387e944c9fb519bc2e9ca04a24425821a0af4605b178b",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [],
+  "scope": "Only the unchanged n29204 smallCoprime gate and its generic exact cofactor adapter, not a row proof or stock.",
+  "source": [
+    "WiderModularStrip29204V3.lean",
+    8161,
+    "084ea4f96222d5d5d8a104af393dc32b60ce0e42cd439c0a9bd14c7fe88922fb"
+  ],
+  "startAvailableKiB": 9381944,
+  "strictTrustedSmallGateOnly": false,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "verifiedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ]
+}

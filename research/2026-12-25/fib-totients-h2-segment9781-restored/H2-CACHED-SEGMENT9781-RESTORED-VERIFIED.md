@@ -1,0 +1,9 @@
+# MSE1595838 H2: exact fifth contiguous local window after workspace recovery
+
+A single guarded Lean 4.33.1 run of the exact regenerated source verified the theorem `WiderH2Segment9781.covered`, proving unequal adjacent Fibonacci totients for all 512 indices from 9,781 through 10,292. It used `--trust=0 --threads=1`, had exit 0, ran in 53.155 seconds, peaked at 3,767,516 KiB aggregate RSS, and printed only the axioms `propext`, `Classical.choice`, and `Quot.sound`. There were no warnings or errors. The physical proof artifact was 765,264 bytes with SHA-256 `f98b91d74272d59b359062a76cc5e1198f5211e68725e17eda59380867c2d782`. The original run before the workspace changed had no observable verdict, and is not counted.
+
+The exact earlier 5,280-case ledger and the new adjacent window give **5,792 contiguous strict local cases, 4,501 through 10,292**, out of 27,004 in this H2. An independent integer replay also matched all 16 packed words, 512 comparisons, six residual rows and 1,304 coprime probes. This replay adds no separate coverage. `fifth-restored.preflight.stdout` preserves the measured preflight line from the actual command output; it is not a second proof run.
+
+The recovery restored all nine pinned dependency source revisions and used the official cache for seven narrowly named Mathlib imports. The targeted cache downloaded and decompressed 1,555 artifacts in 89.856 seconds; it did not fetch the top-level `Mathlib.olean`. The unmodified restored V75 core compiled in 33.580 seconds with four standard-axiom-only audits and reproduced the historical 6,028,464-byte `.olean` exactly (SHA-256 `8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8`). It adds no cases.
+
+**Scope:** a local development proof window; not an official stock verdict, submission, or whole H2 proof. Prior official H1 is a separate item. Credit @bigdegenenergy for the original reduction and sieve context.

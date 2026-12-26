@@ -1,0 +1,40 @@
+{
+  "actualLogSHA256": "4f9e9d01cf3d97eabddb806aa01ef62fd70fd80da70979d50f74b041b23e3e8b",
+  "aggregateCapKiB": 4194304,
+  "candidateBytes": 166145,
+  "candidateSHA256": "97ea174196d5a5e5206e1d1ae85f7a61959491e593b9e90cdbda2f6b03642155",
+  "command": [
+    "nice",
+    "-n",
+    "19",
+    "taskset",
+    "-c",
+    "0",
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "lean",
+    "--trust=0",
+    "--threads=1",
+    "h2-next512-production-v39.draft.lean"
+  ],
+  "deadlineSec": 180,
+  "diagnostics": [],
+  "elapsedSec": 119.251,
+  "exactRange": [
+    5173,
+    5684
+  ],
+  "exit": 0,
+  "floorKiB": 1572864,
+  "guard": null,
+  "logBytes": 87,
+  "minAvailableKiB": 4758952,
+  "parentWarningOnlyCandidateSHA256": "a14bce7d1c5f840fc6d28ee315426bc636400936509ebff4332266d4a374afc1",
+  "peakKiB": 3639064,
+  "startAvailableKiB": 6652668,
+  "strictClean": true,
+  "theoremAudits": [
+    "'WiderH2WindowProd.covered' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

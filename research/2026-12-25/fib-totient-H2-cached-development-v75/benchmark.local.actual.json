@@ -1,0 +1,47 @@
+{
+  "actualMinAvailableKiB": 4916868,
+  "actualPeakRSSKiB": 3571072,
+  "baselineActualPeakRSSKiB": 3763160,
+  "baselineActualSeconds": 131.002,
+  "capKiB": 4456448,
+  "deadlineSec": 180,
+  "diagnostics": [],
+  "elapsedSec": 70.549,
+  "exit": 0,
+  "expectedAudits": [
+    "WiderH2WindowProd.covered"
+  ],
+  "guard": null,
+  "independentIdenticalIntervalNotIncremental": true,
+  "knownWindow": [
+    6197,
+    6708
+  ],
+  "manifestSHA": "cee6b80f5118ff942e2f2967d4e963ef3d25c8deba81a5da9611482b325757a9",
+  "parsedAudits": {
+    "WiderH2WindowProd.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "phase": "benchmark",
+  "rawBytes": 87,
+  "rawSHA256": "4f9e9d01cf3d97eabddb806aa01ef62fd70fd80da70979d50f74b041b23e3e8b",
+  "resultingArtifacts": [
+    [
+      "WiderH2AdaptiveDevCore.olean",
+      6028464,
+      "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+    ]
+  ],
+  "scope": "private local benchmark/compiled dev cache only; not official H2",
+  "source": [
+    "KnownOrNext_6197_6708.lean",
+    14807,
+    "0dc6b27f5841dd6d64be90e5f4b4c555428734224734ee7f04a723c95ab2d64d"
+  ],
+  "startAvailableKiB": 6544404,
+  "trackedCoreActualSHA": "0344b61d8e1fd839e9cb45f912841cddabb1cdf78b659af99ca20ef23a33ca5d",
+  "trustedLocalOnly": true
+}

@@ -1,0 +1,8 @@
+'WiderWheelSlices29204V11.quotientBlockSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderWheelSlices29204V11.emptyTail' depends on axioms: [propext]
+'WiderWheelSlices29204V11.coprimeTreeFromSlices' depends on axioms: [propext, Quot.sound]
+'WiderWheelSlices29204V11.exactOldProgressionBySlices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderWheelSlices29204V11.actualOldGap' depends on axioms: [propext]
+'WiderWheelSlices29204V11.sample32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderWheelSlices29204V11.sample64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderWheelSlices29204V11.sample128' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,38 @@
+{
+  "family": "exact same numeric route map/cutoff data, shared lemma template",
+  "note": "Self-contained numerical theorem prototype not in official submission namespace; runtime, memory and lint/stock are unestablished. Of 454 adaptive table rows, only 314 are used by this route; 140 wheel30 bytes still use the generic route.",
+  "officialByteCeilingComparedOnly": 524288,
+  "scope": "source and byte audit only; no kernel execution, official lint or stock verdict",
+  "smallAlreadyVerifiedWindowAlternative": {
+    "bytesWithoutCore": 5368,
+    "fullRoutePayloadSHA256": "09d86daaf6cfd308ecf8aa852fb370378d9a7972201e314f3302c979f53afcb6",
+    "range": [
+      7733,
+      8244
+    ],
+    "residualGroups": 2,
+    "residualRows": 8,
+    "source": [
+      "WiderCompactKnown7733V89.lean",
+      5398,
+      "1a6eba4726bf2b49590ea24cc25be0f543bd105cc83e065da903dd9da2bd6ee2"
+    ],
+    "wordCount": 16
+  },
+  "wholeLocalPrototype": {
+    "bytesWithoutCore": 242999,
+    "fullRoutePayloadSHA256": "38898280dfa80b9d21850afe994c2c44c8d4178e479fa81c062587da8d7f582d",
+    "range": [
+      4501,
+      31504
+    ],
+    "residualGroups": 184,
+    "residualRows": 314,
+    "source": [
+      "WiderCompactFullAdjacentV89.draft.lean",
+      395824,
+      "bfddf455201fb98b13e28bcf08b238a3e2d09435069ebea18f28a9270994d158"
+    ],
+    "wordCount": 844
+  }
+}

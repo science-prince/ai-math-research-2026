@@ -1,0 +1,47 @@
+{
+  "dimensions": [
+    126,
+    88,
+    38
+  ],
+  "excludedResidualIndices": [
+    11084,
+    11131
+  ],
+  "failedNewActualSHA": "eea96f565d472e681aa026fc283a84700b0a031872bec5543a8861d099c56759",
+  "importListsEqual": true,
+  "matchedImports": [
+    "import WiderH2MemoKnownDataV1",
+    "import WiderH2OrdinaryMemoV3"
+  ],
+  "notes": "Shared compiled data and memo package imported identically in old/new. Benchmark wall includes soundness checks and warm-start import; old/new numeric predicates preserve exact directions and row ranks.",
+  "oldMatchingActualSHA": "7c8fc2c335e12038467f7724b1295a07651c3955b08feeded462c18d75a969ab",
+  "previousIntervalActualSHA": "4bfa9c205ea92b1cd57a1d845c22e90f5ac7b2628b4c179957345e10aa9f1a2e",
+  "previousMatchedScopeSHA": "63aeb6358ee85ebe8fd07af56456941f9b5bb36ccbcc45810017ffe9e0c6f3ec",
+  "previousNumericChoiceSHA": "2e9c0ebf78dec49a111ec75149a7bec37c1bcabace416fba52911b2b38ec0ae8",
+  "proofAdapterActualSHA": "29291c42ece38e332cdbb0a6e6dbc1e797c76d79d6319d31f289f5fb5a2e0c8c",
+  "proofAdapterArtifact": [
+    "WiderH2OrdinaryMemoV3.olean",
+    301480,
+    "38345e88a4d5f345a499c0b8de6bb46241dc5ddb75633aca82c63204f2523101"
+  ],
+  "proofOnlyDiffSHA": "49c2ca00735f5ea0208b8726259e9cf6af170900839afaf1228df5422b26ec41",
+  "scope": "Same frozen cases, same proof-adapter/data imports; new variant proof-only correction. Prior old actual remains exact comparison, no new case or speed claim.",
+  "source": {
+    "data": [
+      "WiderH2MemoKnownDataV1.lean",
+      3825,
+      "091777d83ab23e278df7fde80d62700882359cda8124b6e307b59b2b6fae53c5"
+    ],
+    "new": [
+      "WiderH2MemoKnownNewV4.lean",
+      3866,
+      "7fd739a45349b980ed687b24d185b5ccb4f0c8995746c872d146b7362ae0674b"
+    ],
+    "old": [
+      "WiderH2MemoKnownOldV3.lean",
+      1692,
+      "87b2eb5f3335830a4289866fcc58ab5bf1118795651a3bc673f0623a0f0033f2"
+    ]
+  }
+}

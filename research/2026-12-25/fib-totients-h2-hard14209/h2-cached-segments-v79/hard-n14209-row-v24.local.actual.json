@@ -1,0 +1,497 @@
+{
+  "actualElapsedSec": 14.7,
+  "actualPeakRSSKiB": 2331048,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderHardData14209V24.allGood": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.blocksGood": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.cFactor": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.checkPart0": [
+      10.039,
+      2186676
+    ],
+    "WiderHardData14209V24.checkPart1": [
+      10.039,
+      2186676
+    ],
+    "WiderHardData14209V24.checkPart2": [
+      10.039,
+      2186676
+    ],
+    "WiderHardData14209V24.checkPart3": [
+      10.039,
+      2186676
+    ],
+    "WiderHardData14209V24.checkPart4": [
+      10.039,
+      2186676
+    ],
+    "WiderHardData14209V24.checkPart5": [
+      10.039,
+      2186676
+    ],
+    "WiderHardData14209V24.checkPart6": [
+      10.242,
+      2201740
+    ],
+    "WiderHardData14209V24.coprimeD": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.dSmall": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.eligibleLiteral": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.exactTrialKeys": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.factorsExact": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.oldCofactor": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.oldEligible": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.oldGap": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.oldPair": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.oldPrimes": [
+      10.846,
+      2240532
+    ],
+    "WiderHardData14209V24.oldSmallGate": [
+      10.846,
+      2240532
+    ],
+    "WiderHardWheel14209V24.actualComparison": [
+      14.489,
+      2324956
+    ],
+    "WiderHardWheel14209V24.checked0_0": [
+      11.248,
+      2261460
+    ],
+    "WiderHardWheel14209V24.checked0_1": [
+      11.449,
+      2271208
+    ],
+    "WiderHardWheel14209V24.checked0_2": [
+      11.85,
+      2287096
+    ],
+    "WiderHardWheel14209V24.checked0_3": [
+      11.85,
+      2287096
+    ],
+    "WiderHardWheel14209V24.checked1_0": [
+      12.051,
+      2298096
+    ],
+    "WiderHardWheel14209V24.checked1_1": [
+      12.48,
+      2297332
+    ],
+    "WiderHardWheel14209V24.checked1_2": [
+      12.48,
+      2297332
+    ],
+    "WiderHardWheel14209V24.checked1_3": [
+      12.681,
+      2303952
+    ],
+    "WiderHardWheel14209V24.checked2_0": [
+      12.882,
+      2287064
+    ],
+    "WiderHardWheel14209V24.checked2_1": [
+      12.882,
+      2287064
+    ],
+    "WiderHardWheel14209V24.checked2_2": [
+      13.083,
+      2293168
+    ],
+    "WiderHardWheel14209V24.checked3_0": [
+      13.284,
+      2317292
+    ],
+    "WiderHardWheel14209V24.checked3_1": [
+      13.485,
+      2330272
+    ],
+    "WiderHardWheel14209V24.checked3_2": [
+      13.686,
+      2331048
+    ],
+    "WiderHardWheel14209V24.checked4_0": [
+      13.887,
+      2330960
+    ],
+    "WiderHardWheel14209V24.checked4_1": [
+      13.887,
+      2330960
+    ],
+    "WiderHardWheel14209V24.checked4_2": [
+      14.087,
+      2314180
+    ],
+    "WiderHardWheel14209V24.checked5_0": [
+      14.087,
+      2314180
+    ],
+    "WiderHardWheel14209V24.checked5_1": [
+      14.288,
+      2310644
+    ],
+    "WiderHardWheel14209V24.checked5_2": [
+      14.288,
+      2310644
+    ],
+    "WiderHardWheel14209V24.join": [
+      14.489,
+      2324956
+    ],
+    "WiderHardWheel14209V24.original0": [
+      12.051,
+      2298096
+    ],
+    "WiderHardWheel14209V24.original1": [
+      12.882,
+      2287064
+    ],
+    "WiderHardWheel14209V24.original2": [
+      13.284,
+      2317292
+    ],
+    "WiderHardWheel14209V24.original3": [
+      13.887,
+      2330960
+    ],
+    "WiderHardWheel14209V24.original4": [
+      14.087,
+      2314180
+    ],
+    "WiderHardWheel14209V24.original5": [
+      14.489,
+      2324956
+    ],
+    "WiderHardWheel14209V24.originalWheel": [
+      14.489,
+      2324956
+    ],
+    "WiderHardWheel14209V24.pack": [
+      14.489,
+      2324956
+    ]
+  },
+  "capKiB": 3670016,
+  "caseIndex": 14209,
+  "caseWindow": [
+    14209,
+    14209
+  ],
+  "cutoff": 104905,
+  "deadlineSec": 90,
+  "diagnostics": [],
+  "disjointN29204ActualSHA": "77e052be0d1712bff55d14843b9c273ad2da7b819b83405a6b61a521cae527cd",
+  "exactNumericalInputSHA": "a3f39a97833e73e551f7719774db8c6854a02765f7ed6edd3c54e9d25fee1ebe",
+  "exit": 0,
+  "expectedAudits": [
+    "WiderHardData14209V24.allGood",
+    "WiderHardData14209V24.blocksGood",
+    "WiderHardData14209V24.cFactor",
+    "WiderHardData14209V24.checkPart0",
+    "WiderHardData14209V24.checkPart1",
+    "WiderHardData14209V24.checkPart2",
+    "WiderHardData14209V24.checkPart3",
+    "WiderHardData14209V24.checkPart4",
+    "WiderHardData14209V24.checkPart5",
+    "WiderHardData14209V24.checkPart6",
+    "WiderHardData14209V24.coprimeD",
+    "WiderHardData14209V24.dSmall",
+    "WiderHardData14209V24.eligibleLiteral",
+    "WiderHardData14209V24.exactTrialKeys",
+    "WiderHardData14209V24.factorsExact",
+    "WiderHardData14209V24.oldCofactor",
+    "WiderHardData14209V24.oldEligible",
+    "WiderHardData14209V24.oldGap",
+    "WiderHardData14209V24.oldPair",
+    "WiderHardData14209V24.oldPrimes",
+    "WiderHardData14209V24.oldSmallGate",
+    "WiderHardWheel14209V24.actualComparison",
+    "WiderHardWheel14209V24.checked0_0",
+    "WiderHardWheel14209V24.checked0_1",
+    "WiderHardWheel14209V24.checked0_2",
+    "WiderHardWheel14209V24.checked0_3",
+    "WiderHardWheel14209V24.checked1_0",
+    "WiderHardWheel14209V24.checked1_1",
+    "WiderHardWheel14209V24.checked1_2",
+    "WiderHardWheel14209V24.checked1_3",
+    "WiderHardWheel14209V24.checked2_0",
+    "WiderHardWheel14209V24.checked2_1",
+    "WiderHardWheel14209V24.checked2_2",
+    "WiderHardWheel14209V24.checked3_0",
+    "WiderHardWheel14209V24.checked3_1",
+    "WiderHardWheel14209V24.checked3_2",
+    "WiderHardWheel14209V24.checked4_0",
+    "WiderHardWheel14209V24.checked4_1",
+    "WiderHardWheel14209V24.checked4_2",
+    "WiderHardWheel14209V24.checked5_0",
+    "WiderHardWheel14209V24.checked5_1",
+    "WiderHardWheel14209V24.checked5_2",
+    "WiderHardWheel14209V24.join",
+    "WiderHardWheel14209V24.original0",
+    "WiderHardWheel14209V24.original1",
+    "WiderHardWheel14209V24.original2",
+    "WiderHardWheel14209V24.original3",
+    "WiderHardWheel14209V24.original4",
+    "WiderHardWheel14209V24.original5",
+    "WiderHardWheel14209V24.originalWheel",
+    "WiderHardWheel14209V24.pack"
+  ],
+  "floorKiB": 1572864,
+  "genericEligibleArtifact": [
+    "WiderWheelEligible29204V13.olean",
+    199648,
+    "89f71d632108313c15360d50360c506a8b4e3be6345977cd276e8b4a2ccc81d2"
+  ],
+  "guard": null,
+  "minAvailableKiB": 6999396,
+  "noncontiguousNewCases": 1,
+  "officialStockVerified": false,
+  "originalRowLiteralSHA": "4af6646fc3c97ef06f95150dd3489fb148d9d4582bc1abe74baf4a9c823ccd3a",
+  "originalStreams": {
+    "admissibleCells": 3984,
+    "rawCells": 8670,
+    "slices": 70
+  },
+  "parsedAudits": {
+    "WiderHardData14209V24.allGood": [
+      "propext"
+    ],
+    "WiderHardData14209V24.blocksGood": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderHardData14209V24.cFactor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderHardData14209V24.checkPart0": [
+      "propext"
+    ],
+    "WiderHardData14209V24.checkPart1": [
+      "propext"
+    ],
+    "WiderHardData14209V24.checkPart2": [
+      "propext"
+    ],
+    "WiderHardData14209V24.checkPart3": [
+      "propext"
+    ],
+    "WiderHardData14209V24.checkPart4": [
+      "propext"
+    ],
+    "WiderHardData14209V24.checkPart5": [
+      "propext"
+    ],
+    "WiderHardData14209V24.checkPart6": [
+      "propext"
+    ],
+    "WiderHardData14209V24.coprimeD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardData14209V24.dSmall": [
+      "propext"
+    ],
+    "WiderHardData14209V24.eligibleLiteral": [
+      "propext"
+    ],
+    "WiderHardData14209V24.exactTrialKeys": [],
+    "WiderHardData14209V24.factorsExact": [],
+    "WiderHardData14209V24.oldCofactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardData14209V24.oldEligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardData14209V24.oldGap": [
+      "propext"
+    ],
+    "WiderHardData14209V24.oldPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardData14209V24.oldPrimes": [],
+    "WiderHardData14209V24.oldSmallGate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel14209V24.actualComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel14209V24.checked0_0": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked0_1": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked0_2": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked0_3": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked1_0": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked1_1": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked1_2": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked1_3": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked2_0": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked2_1": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked2_2": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked3_0": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked3_1": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked3_2": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked4_0": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked4_1": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked4_2": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked5_0": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked5_1": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.checked5_2": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.join": [
+      "propext"
+    ],
+    "WiderHardWheel14209V24.original0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel14209V24.original1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel14209V24.original2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel14209V24.original3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel14209V24.original4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel14209V24.original5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel14209V24.originalWheel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel14209V24.pack": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "rawBytes": 3709,
+  "rawSHA256": "a8f0d909f0760ef5e34c585189baa8b88e9eef8f756278992af5dd8a3c8eaf46",
+  "referencePrefixLedgerSHA": "a463ce57e74d7001eb0d46b0e876ffa799cfcc8657218027933ef2db40b375e8",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderHard14209V24.olean",
+      418680,
+      "115305b738d3f3e81f8ef8584e82f80850fc34c3afe80608c566137e8933150e"
+    ]
+  ],
+  "scope": "One exact original n14209 comparison: all original cofactor/prime/gap gates and six wheel streams unchanged. Not an official H2 proof.",
+  "source": [
+    "WiderHard14209V24.lean",
+    18092,
+    "86b22067a1ebca10f85bf7b0bfd071aaf1441d441f3f8bad4db5bde9ae2f0f61"
+  ],
+  "startAvailableKiB": 7391608,
+  "strictTrustedFullOriginalRow": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedContiguousUnchanged": 9376,
+  "verifiedUniqueCasesAfter": 9378
+}

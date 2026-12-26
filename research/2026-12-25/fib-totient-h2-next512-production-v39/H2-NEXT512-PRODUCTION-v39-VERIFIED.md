@@ -1,0 +1,6 @@
+# H2 next 512 indices, verified production structure
+The exact V39 proof passed Lean 4.33.1 strict trust=0 on one CPU, exit 0, no warning or guard, in 119.251 seconds. Peak aggregate RSS 3,639,064 KiB, minimum available memory 4,758,952 KiB. WiderH2WindowProd.covered has only propext, Classical.choice, Quot.sound. The raw log is just this audit.
+
+Scope: actual adjacent Fibonacci totients are unequal for every integer n=5173..5684. Six higher-cutoff markers (5225, 5324, 5383, 5389, 5405, 5551) were independently checked in groups of four and two, then 16 immutable 32-index words dispatched through a balanced join. The other routes are 400 baseline, 104 ordinary dyadic, and two W30. Together with V33/V35/V36/V37, this certifies 1,184 contiguous actual indices n=4501..5684. It does not solve the entire H2 range or carry a stock/official verdict.
+
+This exact candidate changes only one unused lambda variable from n to _n relative to V38, which had kernel EXIT 0 plus that warning. V38 raw diagnostic SHA a0e6d84301ffc26720b91adfcb76829ae693e435c1b7721d789b58e6569c4df9 preserved separately. The corrected generator can reproduce V39: python3 generate-h2-chunked-window-production-v2.py 5173 5684 h2-next512-production-v39.draft.lean.

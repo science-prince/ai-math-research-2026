@@ -1,0 +1,19 @@
+{
+  "axiomDeclarations": 65,
+  "elapsedSec": 16.046,
+  "exit": 0,
+  "guard": null,
+  "logBytes": 5399,
+  "logSHA256": "fb5281a8378ae9679a1361ae24cfb1837ba47a7522e8f1a2ff6279ac25212ce1",
+  "minAvailableKiB": 6620260,
+  "preflight": {
+    "bytes": 82797,
+    "fixture": "h2-single-residual-ratio-growth-v22.draft.lean",
+    "sha256": "082c2a37f9257730b2e969440ed1419d530ab9ae4a67df33a641f9538b6f3f45",
+    "startAvailableKiB": 7094284
+  },
+  "rssPeakKiB": 3139368,
+  "scope": "third exact actual n4549 H2 residual and generic ratio-growth bridge; not full H2",
+  "source": "082c2a37f9257730b2e969440ed1419d530ab9ae4a67df33a641f9538b6f3f45",
+  "strict": true
+}

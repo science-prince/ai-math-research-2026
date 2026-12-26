@@ -1,0 +1,19 @@
+{
+  "auditCount": 37,
+  "elapsedSec": 17.455,
+  "exit": 0,
+  "guard": null,
+  "logBytes": 2919,
+  "logSHA256": "afd876305070b335d058cb55ac17d4032a5e515e1bdcca8a3bbe44d25ede4095",
+  "minAvailableKiB": 6652240,
+  "preflight": {
+    "bytes": 41255,
+    "fixture": "h2-small-front-stock-v28.draft.lean",
+    "sha256": "1aa0b425d4ca07ad58e911e8ca0bc9d8d64257d3e93626ada908bfee0725a9ee",
+    "startAvailableKiB": 7078436
+  },
+  "rssPeakKiB": 2853892,
+  "scope": "generic exact small-prime support p\u22641001, four concrete fronts; not whole H2",
+  "source": "1aa0b425d4ca07ad58e911e8ca0bc9d8d64257d3e93626ada908bfee0725a9ee",
+  "strict": true
+}

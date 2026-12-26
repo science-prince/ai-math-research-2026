@@ -1,0 +1,30 @@
+{
+  "axiomCount": 146,
+  "baseline": 104,
+  "coverageSize": 128,
+  "covered": [
+    4533,
+    4660
+  ],
+  "dyadic": 22,
+  "elapsedSec": 48.458,
+  "exit": 0,
+  "guard": null,
+  "logBytes": 11865,
+  "logSHA256": "ee664de6a16ec8abb76e500faa5cc0d98a70347b94358c205372866110425d46",
+  "minAvailableKiB": 6126120,
+  "preflight": {
+    "bytes": 160694,
+    "fixture": "h2-next128-packed-mixed-v35.draft.lean",
+    "sha256": "9c8abfda6d307aca216b4b6ef26de81a771599d670a6348903b16a852d1c93a9",
+    "startAvailableKiB": 7102304
+  },
+  "residualMarkers": [
+    4543,
+    4549
+  ],
+  "rssPeakKiB": 3542036,
+  "scope": "all next 128 with exact mixed dispatch; together with V33 160 contiguous, not entire H2",
+  "source": "9c8abfda6d307aca216b4b6ef26de81a771599d670a6348903b16a852d1c93a9",
+  "strict": true
+}

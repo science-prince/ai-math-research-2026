@@ -1,0 +1,55 @@
+{
+  "actualMinAvailableKiB": 5990888,
+  "actualPeakRSSKiB": 3594152,
+  "capKiB": 4456448,
+  "caseWindow": [
+    12853,
+    13364
+  ],
+  "deadlineSec": 180,
+  "diagnostics": [],
+  "disjointN29204ActualSHA": "77e052be0d1712bff55d14843b9c273ad2da7b819b83405a6b61a521cae527cd",
+  "elapsedSec": 65.824,
+  "exit": 0,
+  "floorKiB": 1572864,
+  "guard": null,
+  "independentAuditSHA": "c13e90798b25087d0b965459b5b8aee53c495ae47ce2908b639540c176b495f4",
+  "newCases": 512,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderH2Segment12853.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "previousLedgerSHA": "d0744bd31316e38f3c9afa755caffab73442dd08ae52d272214ae7c67f7a0d4e",
+  "rawBytes": 89,
+  "rawSHA256": "b15e9ec7cbc355aea55d4afabe4906f3259f3804696c74aca10119fdf305bacf",
+  "restoredCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "resultingArtifacts": [
+    [
+      "WiderH2Segment12853.olean",
+      683400,
+      "997584de5b26f524cf553bf60bc3b7095d13f3e0cdc363caeae2e27856fdc945"
+    ]
+  ],
+  "routePayloadSHA256": "8ba131e03f31f9a9c7417852fffd76307831edea43225ea701d9ac5bd628611d",
+  "scope": "Strict local next interval only, exact frozen source and byte-reproduced V75, never an official H2 verdict.",
+  "separatelyVerifiedDisjointCases": 1,
+  "source": [
+    "WiderH2Segment12853.lean",
+    12579,
+    "b90ce20f5aad5a3f525e8c48d56aea8a57672215f921ecc61ca6d4b0b1be7254"
+  ],
+  "startAvailableKiB": 7661212,
+  "trustedLocalOnly": true,
+  "verifiedCacheActualSHA": "da5da65436d98bab8890b456428563bb897365b0b3852f8a5cb06dacbe1988f6",
+  "verifiedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "verifiedStrictCasesBefore": 8352,
+  "verifiedUniqueCasesAfter": 8865
+}

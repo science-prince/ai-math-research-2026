@@ -1,0 +1,228 @@
+{
+  "actualElapsedSec": 6.862,
+  "actualPeakRSSKiB": 2309684,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderHardData11570V21.allGood": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.blocksGood": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.cFactor": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.checkPart0": [
+      5.648,
+      2217500
+    ],
+    "WiderHardData11570V21.checkPart1": [
+      5.648,
+      2217500
+    ],
+    "WiderHardData11570V21.checkPart2": [
+      5.648,
+      2217500
+    ],
+    "WiderHardData11570V21.checkPart3": [
+      5.648,
+      2217500
+    ],
+    "WiderHardData11570V21.checkPart4": [
+      5.648,
+      2217500
+    ],
+    "WiderHardData11570V21.checkPart5": [
+      5.648,
+      2217500
+    ],
+    "WiderHardData11570V21.checkPart6": [
+      5.849,
+      2233988
+    ],
+    "WiderHardData11570V21.coprimeD": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.dSmall": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.eligibleLiteral": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.exactTrialKeys": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.factorsExact": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.oldCofactor": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.oldEligible": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.oldGap": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.oldPair": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.oldPrimes": [
+      6.652,
+      0
+    ],
+    "WiderHardData11570V21.oldSmallGate": [
+      6.652,
+      0
+    ]
+  },
+  "capKiB": 3407872,
+  "caseIndex": 11570,
+  "cutoff": 751805,
+  "deadlineSec": 75,
+  "diagnostics": [],
+  "exactNumericalInputSHA": "296e4c552859a6b86f3ad77b730936a06c04b8b3f3bf54800eb7c3f59f7e6241",
+  "exit": 0,
+  "expectedAudits": [
+    "WiderHardData11570V21.allGood",
+    "WiderHardData11570V21.blocksGood",
+    "WiderHardData11570V21.cFactor",
+    "WiderHardData11570V21.checkPart0",
+    "WiderHardData11570V21.checkPart1",
+    "WiderHardData11570V21.checkPart2",
+    "WiderHardData11570V21.checkPart3",
+    "WiderHardData11570V21.checkPart4",
+    "WiderHardData11570V21.checkPart5",
+    "WiderHardData11570V21.checkPart6",
+    "WiderHardData11570V21.coprimeD",
+    "WiderHardData11570V21.dSmall",
+    "WiderHardData11570V21.eligibleLiteral",
+    "WiderHardData11570V21.exactTrialKeys",
+    "WiderHardData11570V21.factorsExact",
+    "WiderHardData11570V21.oldCofactor",
+    "WiderHardData11570V21.oldEligible",
+    "WiderHardData11570V21.oldGap",
+    "WiderHardData11570V21.oldPair",
+    "WiderHardData11570V21.oldPrimes",
+    "WiderHardData11570V21.oldSmallGate"
+  ],
+  "floorKiB": 1572864,
+  "genericEligibleArtifact": [
+    "WiderWheelEligible29204V13.olean",
+    199648,
+    "89f71d632108313c15360d50360c506a8b4e3be6345977cd276e8b4a2ccc81d2"
+  ],
+  "guard": null,
+  "minAvailableKiB": 8963168,
+  "newH2Cases": 0,
+  "officialStockVerified": false,
+  "parentStagePlanSHA": "a0fae482a2a98332029bd7313effcd10d15d69b0ebf4f4104a5c6612a269ce40",
+  "parsedAudits": {
+    "WiderHardData11570V21.allGood": [
+      "propext"
+    ],
+    "WiderHardData11570V21.blocksGood": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderHardData11570V21.cFactor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderHardData11570V21.checkPart0": [
+      "propext"
+    ],
+    "WiderHardData11570V21.checkPart1": [
+      "propext"
+    ],
+    "WiderHardData11570V21.checkPart2": [
+      "propext"
+    ],
+    "WiderHardData11570V21.checkPart3": [
+      "propext"
+    ],
+    "WiderHardData11570V21.checkPart4": [
+      "propext"
+    ],
+    "WiderHardData11570V21.checkPart5": [
+      "propext"
+    ],
+    "WiderHardData11570V21.checkPart6": [
+      "propext"
+    ],
+    "WiderHardData11570V21.coprimeD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardData11570V21.dSmall": [
+      "propext"
+    ],
+    "WiderHardData11570V21.eligibleLiteral": [
+      "propext"
+    ],
+    "WiderHardData11570V21.exactTrialKeys": [],
+    "WiderHardData11570V21.factorsExact": [],
+    "WiderHardData11570V21.oldCofactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardData11570V21.oldEligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardData11570V21.oldGap": [
+      "propext"
+    ],
+    "WiderHardData11570V21.oldPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardData11570V21.oldPrimes": [],
+    "WiderHardData11570V21.oldSmallGate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "rawBytes": 1516,
+  "rawSHA256": "486cf9ec9dbfdef63788443f9823cbacc57ee17f22f3927d697a1b251372c893",
+  "referencePrefixLedgerSHA": "db4dd49ac3b7c5ea31ea51f1bbcb8ac58d0571bfbc5a6a6a73757710d470707e",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderHardData11570V21.olean",
+      309880,
+      "f4178cc86ae3d8f44cd2ea7b081b4a535bb73bbc5d81c329a2d352adfa8c73f4"
+    ]
+  ],
+  "scope": "Original n11570 row prerequisites only: exact modular old cofactor, original small gate, eligible-rank bridge, exact prime lists and gap; no whole wheel or H2 comparison.",
+  "source": [
+    "WiderHardData11570V21.lean",
+    8633,
+    "0033e67922e20e3ad11479e73155f1f27872227971645879022ddb694577a95c"
+  ],
+  "startAvailableKiB": 9318520,
+  "strictTrustedExactPrerequisitesOnly": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}

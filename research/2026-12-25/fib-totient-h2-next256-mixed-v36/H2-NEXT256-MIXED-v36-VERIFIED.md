@@ -1,0 +1,6 @@
+# Next 256 adjacent Fibonacci totient comparisons, exact mixed routes
+Strict Lean 4.33.1, trust=0, one thread, pinned Mathlib. The unchanged exact V36 candidate passed EXIT 0 in 57.967 seconds with no warning and no guard. Observed aggregate RSS peak was 2,733,132 KiB; minimum available memory 5,787,748 KiB. All 158 axiom reports were present and standard only.
+
+The theorem WiderH2SecondPilot.covers_all proves the actual strict inequality of adjacent Fibonacci totients (non-equality, not a choice of sign) at every integer n=4661..4916. It checks 205 baseline, 49 ordinary dyadic, one W30 wheel row and one higher-cutoff row n=4844 in eight independent 32-index words, then dispatches by balanced interval cuts. The existing arithmetic W30030 route for n=4844 is not relied on: it was reassigned to an exact certified higher-cutoff comparison. Together with V33 and V35, this certifies 416 contiguous n=4501..4916. This is a partial formal result, not an official stock submission or a proof of the entire 27,004-case H2.
+
+Generation (from the pinned V35 source, route map and higher-cutoff table): python3 generate-packed-mixed-range-pilot.py h2-next256-packed-mixed-v36.draft.lean 4661 256. Candidate bytes 163,922, SHA shown in manifest. Verification used the cached, pinned Lean/Mathlib without any network access.

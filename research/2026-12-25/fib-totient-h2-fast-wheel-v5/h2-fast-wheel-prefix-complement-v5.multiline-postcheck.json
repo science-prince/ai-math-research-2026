@@ -1,0 +1,64 @@
+{
+  "auditCount": 11,
+  "exit": 0,
+  "originalActualSHA256": "ac3873eb56de81661509e4a6c4a62a45b3258466d2c08ec09f39f40361df0f35",
+  "rawSHA256": "3becbfa9d25f4a0b7844d90a38ef720be2c427bde6a12a81e6c29212b3b728d7",
+  "rerun": false,
+  "scope": "Generic AP wheel-prefix complement counting and six exact count examples, not a complete H2 proof.",
+  "sourceSHA256": "70b8033376dd573005caaf99d31f2c902d65057282ad84045fae754baac3b78a",
+  "strictClean": true,
+  "theoremAxioms": {
+    "WiderFastWheelPrefix.fast_eq_slow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFastWheelPrefix.pool_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFastWheelPrefix.pool_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFastWheelPrefix.sampleExact": [],
+    "WiderFastWheelPrefix.window_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankAPCount.apWindow_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankAPCount.apWindow_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankAPCount.before_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.«h2-fast-wheel-prefix-complement-v5.draft».0.WiderFastWheelPrefix.class_filter_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.«h2-fast-wheel-prefix-complement-v5.draft».0.WiderFastWheelPrefix.root_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.«h2-fast-wheel-prefix-complement-v5.draft».0.WiderFastWheelPrefix.split_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "wrapperCorrection": "Only the earlier line-based strictClean parser rejected; multiline axiom messages are now parsed and completely consumed."
+}

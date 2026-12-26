@@ -1,0 +1,112 @@
+{
+  "files": [
+    {
+      "bytes": 1350,
+      "gitBlob": "3b27b7d64cf3a237f5ad5be210fac3cfd3fe6bc8",
+      "path": "MANIFEST.json",
+      "scope": "original V90 static source manifest",
+      "sha256": "76454b45f1868674f064333f912f9b47ed7cb32c04c3322cffea15cf45419cf3"
+    },
+    {
+      "bytes": 5398,
+      "gitBlob": "f787fdebcc685ef03e6be50e0bc1fea20cd806f6",
+      "path": "WiderCompactKnown7733V89.lean",
+      "scope": "historical strict single-window source",
+      "sha256": "1a6eba4726bf2b49590ea24cc25be0f543bd105cc83e065da903dd9da2bd6ee2"
+    },
+    {
+      "bytes": 395824,
+      "gitBlob": "e5c9842100463f243c6eb4b954786f4e00fdab8c",
+      "path": "WiderCompactFullAdjacentV89.draft.lean",
+      "scope": "uncompiled full-range local source draft",
+      "sha256": "bfddf455201fb98b13e28bcf08b238a3e2d09435069ebea18f28a9270994d158"
+    },
+    {
+      "bytes": 2072,
+      "gitBlob": "9a0038d1e24cce157cf48ba35315c214f5e9f6cc",
+      "path": "known-compact.local.actual.json",
+      "scope": "original prior measured single-window receipt",
+      "sha256": "8bdcda7eeed884a94dea50d6120112083a3caddcf715a758c26bcdc032f3f43a"
+    },
+    {
+      "bytes": 90,
+      "gitBlob": "adae048bf31263ca0ca1b0097e0e9fa0dda7f815",
+      "path": "known-compact.local.log",
+      "scope": "original prior strict axiom print",
+      "sha256": "e4a6281385c0d9365408f21f08e66289b4880efbebbcdef637859999030ca4fe"
+    },
+    {
+      "bytes": 1294,
+      "gitBlob": "c8789212aeedb2fb26cfdac4dd5d726a7ccae94a",
+      "path": "official-shape-v92/MANIFEST.json",
+      "scope": "original V92 official shape source manifest",
+      "sha256": "68f773ee0f7ca4aee4d9ee502a93ab650de0054df569d437f8bc24a87e55260f"
+    },
+    {
+      "bytes": 672,
+      "gitBlob": "ecc49328e12514fa85f0dbf5578a43e2ac209b1a",
+      "path": "official-shape-v92/static.lint.json",
+      "scope": "original unchanged official static lint-only PASS",
+      "sha256": "7b1a739d012f69e16f9bdc280f6d1f0bfd30a77298e18571e66e18bec3fd3c0a"
+    },
+    {
+      "bytes": 465466,
+      "gitBlob": "82d0e5c644a9699c2d4a7c0a6188e48d274ab495",
+      "path": "official-shape-v92/proofs/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+      "scope": "official-shaped source, not checked by kernel or stock",
+      "sha256": "da115d38e610e30bc1ea4428137854ffa8abe13e256aae703a2614bf5ac2daab"
+    },
+    {
+      "bytes": 12141,
+      "gitBlob": "566dbf59424ea9bb7dc950039edecd9dc189aa83",
+      "path": "../restore-exact-compact-v90-v92-v1.py",
+      "scope": "current deterministic source regeneration and historical receipt restore",
+      "sha256": "2ab9a5f07f4a6d9d4b806e1656acc26472ba26ea539c3d7b831dbcec32e4e6a4"
+    }
+  ],
+  "historicalKnownWindow": {
+    "baselineElapsedSec": 63.649,
+    "baselineRSSKiB": 3498400,
+    "elapsedSec": 65.992,
+    "newCases": 0,
+    "peakRSSKiB": 3285432,
+    "range": [
+      7733,
+      8244
+    ],
+    "standardOnlyAudit": {
+      "WiderCompactRouteV89.covered": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "historicalStrictContiguousCount": 5280,
+  "historicalStrictRange": [
+    4501,
+    9780
+  ],
+  "notRecovered": [
+    {
+      "scope": "old full eight-file archive manifest itself, not the original V90/V92 source manifests",
+      "sha256": "15f487bee8941b086268af49c1e16779c8ba52138401430841ca3623a21c94f3"
+    },
+    {
+      "scope": "original independent static literal audit raw receipt",
+      "sha256": "e99c25e319e4462078bf1191b649298612dbe5b64833680b3e91d2decf59ed9e"
+    },
+    {
+      "artifact": [
+        "WiderCompactKnown7733V89.olean",
+        337800,
+        "a3108bbb525b01037b62d39d242d047f13257711f7a5f91c77e4b4fd8bf50588"
+      ],
+      "scope": "old exact compact compiled binary"
+    }
+  ],
+  "scope": "Exact source recovery and original receipt verification only. No Lean/lint rerun, no official stock verdict, no new mathematics count.",
+  "v92StaticLintPassed": true,
+  "v92StockVerified": false,
+  "wholeH2KernelVerified": false
+}

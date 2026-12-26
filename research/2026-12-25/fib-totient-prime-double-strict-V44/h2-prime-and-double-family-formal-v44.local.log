@@ -1,0 +1,5 @@
+'WiderPrimeOrDouble.minFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderPrimeOrDouble.phi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderPrimeOrDouble.ratio_bounds' depends on axioms: [propext, Quot.sound]
+'WiderPrimeOrDouble.prev_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderPrimeOrDouble.next_margin' depends on axioms: [propext, Classical.choice, Quot.sound]

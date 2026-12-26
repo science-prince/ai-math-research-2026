@@ -1,0 +1,8 @@
+'WiderRankAPCount.before_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankAPCount.apWindow_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankAPCount.apWindow_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderWheeledAP.period_pos' depends on axioms: [propext, Quot.sound]
+'WiderWheeledAP.step_dvd' depends on axioms: [propext, Quot.sound]
+'WiderWheeledAP.window_length' depends on axioms: [propext, Quot.sound]
+'WiderWheeledAP.mem_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderWheeledAP.sample_r103_w30' does not depend on any axioms

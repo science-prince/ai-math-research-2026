@@ -1,0 +1,7 @@
+# Exact H2 n9269–9780: fourth exported Lean proof window
+
+Strict local Lean 4.33.1 `--trust=0 --threads=1` verified the exact n=9269…9780 proof EXIT0 in 66.180 seconds, peak process-tree RSS 3,672,452 KiB and minimum system available memory 4,832,980 KiB. No warnings, errors or resource guard. `WiderH2Segment9269.covered` proves the exact adjacent Fibonacci totient inequality for these cases, relying only on `propext`, `Classical.choice`, and `Quot.sound`. The previously compiled common core is pinned by hash. Its original run and artifact pin, previous segment and previous three-module composition are independently bound into the evidence; none substitutes for the actual verification of the new indices.
+
+The source (14,671 bytes) SHA is `533cdc696038f85198e54748e82570984b4dd2cca75a6a68467be9c13564a39c`; the exported local `.olean` (834,256 bytes) SHA is `426429ea8b7d613e71b927ac100deded715fc5bbc49e2ddca4a07216736f965a`. The written evidence includes source, pin and full logs, not the opaque binary. Independent input checker replays all 512 literal route bytes and eight exact marker comparisons, including the heavier single-row wheel group n9751; this does not replace the actual Lean verdict.
+
+The contiguous strict local ledger now covers 5,280 of 27,004 n=4501…9780, including these 512 new cases. There is no complete statement-level H2 proof, official stock verdict, official H2 PR, or original-problem completion here. Candidate source/runtime conditions for official submission remain separate.

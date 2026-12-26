@@ -1,0 +1,12 @@
+'_private.HelpersV4.0.OMA.P_FibAdjacent3031to4500.fail_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.HelpersV4.0.OMA.P_FibAdjacent3031to4500.chk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.HelpersV4.0.OMA.P_FibAdjacent3031to4500.wheel_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.HelpersV4.0.OMA.P_FibAdjacent3031to4500.info_of_wheel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+real	0m4.573s
+user	0m3.916s
+sys	0m0.668s

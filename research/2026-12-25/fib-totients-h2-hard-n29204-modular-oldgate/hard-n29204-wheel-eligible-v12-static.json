@@ -1,0 +1,116 @@
+{
+  "D": 730060616534684409337853373219253569327,
+  "F196": 40934782466626840596168752972961528246147,
+  "actualEligible": [
+    49,
+    149
+  ],
+  "allPositiveDivisors": [
+    1,
+    2,
+    4,
+    7,
+    14,
+    28,
+    49,
+    98,
+    149,
+    196,
+    298,
+    596,
+    1043,
+    2086,
+    4172,
+    7301,
+    14602,
+    29204
+  ],
+  "caseIndex": 29204,
+  "firstEight": [
+    [
+      0,
+      11,
+      875,
+      "d4959f89f92cb2ff18a071f847e1bcac0aedc340bcab324a77467f25616f1f01",
+      "845b0aca35548f05ee80b7e13614e7cce6701104ec25613b6cfc428cfa6af3a6"
+    ],
+    [
+      1,
+      139,
+      928,
+      "95fa3dcad1777da749207db4cac989eba0809b8e352d4bffc59c1a4c65b33362",
+      "a33fa81a792529bb3a8e60736ba59b697424c550df103f9f4276bb2dadd95fb7"
+    ],
+    [
+      2,
+      267,
+      983,
+      "1800ff96acc7a48ae6942830eb113bcf11a234485af78f2faef70a7feb48417d",
+      "c674661d068426af0280942fe918cf90b0f00e757e62bf3b43bc806c964b6653"
+    ],
+    [
+      3,
+      395,
+      1026,
+      "39bdfef38338dcb4bd781e4e69b3e212fd51b2d33cade793f11f4e84a918058f",
+      "8f1099150ec63560c46aec4455422abaf80e285bd11b65b8d05202cb03eb503a"
+    ],
+    [
+      4,
+      523,
+      999,
+      "8cbc9d866dc119eeeb935812cd0f9e0f011a78d17910ae65b8433c56362fb2b5",
+      "02af2c6a1aec13844359086dc4234cf85369578f32fee5489800665ea924635d"
+    ],
+    [
+      5,
+      651,
+      1063,
+      "a296b6aa31a0b838a902319441033b20a5d5ba8558d2bb82d9071a10e4ba44eb",
+      "a128df624289e98778b6af84c33a0b8c1595b6cd0024d5faa765ae6d456478b0"
+    ],
+    [
+      6,
+      779,
+      1093,
+      "b86862bc08a062e360178e08816ea00f2d2510e2682be49762c6d9ee30f00f8b",
+      "8255bce163fa46da770e8e3bf1d3f64fc93a5dc42e6167e901ff4ca1ce9ce42d"
+    ],
+    [
+      7,
+      907,
+      1072,
+      "e86238a244d8d556f1985a4d832765c887c5860a2730ee04a3cdf387e00dccd2",
+      "32d0b01b6631eecb5e58dbf5f25a4f35fa7fd95984af0796e8604b562e7204d8"
+    ]
+  ],
+  "rawSurvivingDivisors": [
+    49,
+    98,
+    149,
+    196,
+    298,
+    596,
+    1043,
+    2086,
+    4172,
+    7301,
+    14602,
+    29204
+  ],
+  "scope": "independent exact eligible and first eight original wheel slices replay; not Lean",
+  "smallThreshold": 196,
+  "source": [
+    "WiderWheelEligible29204V12.lean",
+    6627,
+    "184f635afc91471eef30cc7062ab40881cbd975f01186827ce0ee05b7c476908"
+  ],
+  "stream": [
+    98,
+    1,
+    11,
+    18298,
+    143
+  ],
+  "verifiedRow": false
+}

@@ -1,0 +1,14 @@
+--- WiderH2MemoKnownNewV3.lean
++++ V4 with V3 namespace for proof-only diff
+@@ -24,7 +24,10 @@
+   · simp only [cheaper,WiderH2Route.check,if_pos h0,WiderH2OrdinaryMemoV3.basic_eq]
+   · have hv : e.divisors = ranks (WiderFrontBaseline.smallRow e.n (forward e.code)).lower smooth1001 := by
+       exact of_decide_eq_true (by simpa only [checksLiteral,if_neg h0] using h)
+-    simp only [cheaper,WiderH2Route.check,if_neg h0,WiderH2OrdinaryMemoV3.dyadic_eq _ _ _ _ _ hv,forward]
++    have eq := WiderH2OrdinaryMemoV3.dyadic_eq e.n (forward e.code)
++      (wheelOf ((e.code-2)/32)) ((e.code-2)%32/2+1) e.divisors hv
++    simp only [cheaper,WiderH2Route.check,if_neg h0]
++    exact congrArg (fun z : Bool => (wheelOf ((e.code-2)/32) != 0) && z) eq
+ 
+ #print axioms cheaper_eq
+ 

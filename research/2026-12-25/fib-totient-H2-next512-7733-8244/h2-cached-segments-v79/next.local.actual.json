@@ -1,0 +1,57 @@
+{
+  "actualMinAvailableKiB": 5033368,
+  "actualPeakRSSKiB": 3498400,
+  "capKiB": 4456448,
+  "caseWindow": [
+    7733,
+    8244
+  ],
+  "deadlineSec": 180,
+  "diagnostics": [],
+  "elapsedSec": 63.649,
+  "exit": 0,
+  "expectedAudits": [
+    "WiderH2Segment7733.covered"
+  ],
+  "fullRegisteredH2": false,
+  "guard": null,
+  "independentStaticAuditSHA": "300111d81d85cee0973233908d059fe7a91512c7c79b4d68d4ca9f53dbc97895",
+  "manifestSHA": "f1eed047b9fcc4dd66dad522ab2e7478eaf06d804a2c92397d89118c34130d23",
+  "parsedAudits": {
+    "WiderH2Segment7733.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "phase": "next",
+  "previousKernelLedgerSHA": "fef3c57ca5057241a98cadd6f2687adc10bc9e275f13d77e6322c4b963894048",
+  "previousKernelRange": [
+    4501,
+    7732
+  ],
+  "rawBytes": 88,
+  "rawSHA256": "dc05c136cb9de1ed15206c758db5afcf2a3346649fed71c312bea76643c55406",
+  "resultingArtifacts": [
+    [
+      "WiderH2Segment7733.olean",
+      812536,
+      "82ae0647604b1509f43a397e79055f3344a2d640f7e72b50d4269cee683a0ac8"
+    ]
+  ],
+  "scope": "exact new V79 local module and reusable trusted import, not official H2",
+  "source": [
+    "WiderH2Segment7733.lean",
+    13716,
+    "71824d650c38380d2044a25e0667fbe9001d7cbf5e8f5099ccbccf48738979d6"
+  ],
+  "startAvailableKiB": 6631268,
+  "strictCachedWindowClean": true,
+  "trackedCoreActualSHA": "0344b61d8e1fd839e9cb45f912841cddabb1cdf78b659af99ca20ef23a33ca5d",
+  "trackedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "trustedLocalOnly": true
+}

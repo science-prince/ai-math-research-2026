@@ -1,0 +1,136 @@
+{
+  "admissible": 4838,
+  "caseIndex": 11570,
+  "eightOriginalStreamShapes": [
+    [
+      551,
+      1,
+      2204,
+      1,
+      342,
+      7,
+      3,
+      130
+    ],
+    [
+      551,
+      1101,
+      2204,
+      0,
+      341,
+      7,
+      3,
+      130
+    ],
+    [
+      203,
+      1,
+      812,
+      2,
+      926,
+      7,
+      8,
+      415
+    ],
+    [
+      203,
+      405,
+      812,
+      1,
+      926,
+      7,
+      8,
+      415
+    ],
+    [
+      87,
+      1,
+      348,
+      3,
+      2161,
+      7,
+      17,
+      1241
+    ],
+    [
+      87,
+      173,
+      348,
+      3,
+      2160,
+      7,
+      17,
+      1241
+    ],
+    [
+      133,
+      1,
+      532,
+      2,
+      1414,
+      7,
+      12,
+      634
+    ],
+    [
+      133,
+      265,
+      532,
+      2,
+      1413,
+      7,
+      12,
+      632
+    ]
+  ],
+  "exactArithmeticReplaySHA256": "296e4c552859a6b86f3ad77b730936a06c04b8b3f3bf54800eb7c3f59f7e6241",
+  "expectedAudits": [
+    "actualComparison",
+    "checked0_0",
+    "checked1_0",
+    "checked2_0",
+    "checked2_1",
+    "checked3_0",
+    "checked3_1",
+    "checked4_0",
+    "checked4_1",
+    "checked4_2",
+    "checked4_3",
+    "checked4_4",
+    "checked5_0",
+    "checked5_1",
+    "checked5_2",
+    "checked5_3",
+    "checked5_4",
+    "checked6_0",
+    "checked6_1",
+    "checked6_2",
+    "checked7_0",
+    "checked7_1",
+    "checked7_2",
+    "join",
+    "original0",
+    "original1",
+    "original2",
+    "original3",
+    "original4",
+    "original5",
+    "original6",
+    "original7",
+    "originalWheel",
+    "pack"
+  ],
+  "newH2Cases": 0,
+  "prerequisiteSource": [
+    "WiderHardData11570V19.lean",
+    8618,
+    "1047e27ce9c43fd2591c688fc7a7090544087de55c8752d326fbf9f5d6313cfe"
+  ],
+  "scope": "Exact staged full row source only; none of the V19/V20 sources compiled.",
+  "slices": 80,
+  "source": [
+    "WiderHardWheel11570V20.lean",
+    10902,
+    "25b328817fa9cc2c1db72502e40f5696c4a76f3f27688d4f908e1a260c3fb7d9"
+  ]
+}

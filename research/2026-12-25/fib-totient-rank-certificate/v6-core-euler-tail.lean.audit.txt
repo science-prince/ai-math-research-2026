@@ -1,0 +1,3 @@
+Root independent exact Lean 4.33.1 check EXIT0; trust=0, warningAsError=true. SHA256 a43815f63321b85df824a5a74eb6db3d719471e14c4283bad086579906181041
+'WiderEulerCore.naturalTail' depends on axioms: [propext, Quot.sound]
+'WiderEulerCore.naturalTail_cap' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,151 @@
+{
+  "actualElapsedSec": 3.052,
+  "actualPeakRSSKiB": 2202136,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderModularData29204V7.allGood": [
+      2.612,
+      2195136
+    ],
+    "WiderModularData29204V7.blocksGood": [
+      2.812,
+      2202136
+    ],
+    "WiderModularData29204V7.dSmall": [
+      2.612,
+      2195136
+    ],
+    "WiderModularData29204V7.directWithoutUnsplitResidue": [
+      2.812,
+      2202136
+    ],
+    "WiderModularData29204V7.factorsExact": [
+      2.612,
+      2195136
+    ],
+    "WiderModularData29204V7.modular0": [
+      2.411,
+      2185892
+    ],
+    "WiderModularData29204V7.modular1": [
+      2.411,
+      2185892
+    ],
+    "WiderModularData29204V7.modular2": [
+      2.612,
+      2195136
+    ],
+    "WiderModularData29204V7.modular3": [
+      2.612,
+      2195136
+    ],
+    "WiderModularData29204V7.modular4": [
+      2.612,
+      2195136
+    ],
+    "WiderModularData29204V7.modular5": [
+      2.612,
+      2195136
+    ],
+    "WiderModularData29204V7.modular6": [
+      2.612,
+      2195136
+    ]
+  },
+  "capKiB": 3145728,
+  "caseIndex": 29204,
+  "contiguousTotalUnchanged": 6304,
+  "deadlineSec": 60,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [
+    "WiderModularData29204V7.allGood",
+    "WiderModularData29204V7.blocksGood",
+    "WiderModularData29204V7.dSmall",
+    "WiderModularData29204V7.directWithoutUnsplitResidue",
+    "WiderModularData29204V7.factorsExact",
+    "WiderModularData29204V7.modular0",
+    "WiderModularData29204V7.modular1",
+    "WiderModularData29204V7.modular2",
+    "WiderModularData29204V7.modular3",
+    "WiderModularData29204V7.modular4",
+    "WiderModularData29204V7.modular5",
+    "WiderModularData29204V7.modular6"
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "inputAuditSHA": "bf8b9b6b3740a978e5afbda3b1999ed0f00f487a54684494cb2a7b86d2ee7edf",
+  "minAvailableKiB": 9133964,
+  "noncontiguousNewCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderModularData29204V7.allGood": [
+      "propext"
+    ],
+    "WiderModularData29204V7.blocksGood": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderModularData29204V7.dSmall": [
+      "propext"
+    ],
+    "WiderModularData29204V7.directWithoutUnsplitResidue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderModularData29204V7.factorsExact": [],
+    "WiderModularData29204V7.modular0": [
+      "propext"
+    ],
+    "WiderModularData29204V7.modular1": [
+      "propext"
+    ],
+    "WiderModularData29204V7.modular2": [
+      "propext"
+    ],
+    "WiderModularData29204V7.modular3": [
+      "propext"
+    ],
+    "WiderModularData29204V7.modular4": [
+      "propext"
+    ],
+    "WiderModularData29204V7.modular5": [
+      "propext"
+    ],
+    "WiderModularData29204V7.modular6": [
+      "propext"
+    ]
+  },
+  "priorLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "rawBytes": 833,
+  "rawSHA256": "d917b7718e1a0b5a83afbe550488a6cf8f5aa48e1458be884cabe4fe9cc90b99",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderModularData29204V7.olean",
+      221296,
+      "5bc5a4561453c6dc94821e6b5b044a527ef066f66899d73805547aab03a62fcf"
+    ]
+  ],
+  "scope": "Data-prefix export with valid actual arithmetic and typed joins, plus direct abstract theorem; no n29204 old gate, full row, official check or count.",
+  "source": [
+    "WiderModularData29204V7.lean",
+    6876,
+    "8ffc937cdd1d2910b7340b53f8de10f84b013db4b6f1421fc80e1ae9179fd33c"
+  ],
+  "startAvailableKiB": 9385404,
+  "strictTrustedDataAndGenericOnly": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "verifiedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "verifiedGenericActualSHA": "041113794da31cd8d10f157247749bebc8e44382e2d6f37b090370860bf64e64",
+  "verifiedGenericArtifact": [
+    "WiderModularStripGenericV4.olean",
+    290744,
+    "f069972f51a96b3291d975fbda0f040e83ec1b653a715159fe83be4ebfee01a7"
+  ]
+}

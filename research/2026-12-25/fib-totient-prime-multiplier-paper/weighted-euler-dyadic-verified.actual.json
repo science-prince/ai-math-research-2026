@@ -1,0 +1,7 @@
+{
+  "chunk_id": "d7a098",
+  "wall_time_seconds": 0.000026058,
+  "exit_code": 0,
+  "original_token_count": 219,
+  "output": "'WiderRankTailCore.weightedEuler' depends on axioms: [propext, Quot.sound]\n'WiderRankTailCore.mass_threshold' depends on axioms: [propext]\n'WiderRankTailCore.mass_charge' depends on axioms: [propext, Quot.sound]\n'WiderRankTailCore.bill_le' depends on axioms: [propext, Quot.sound]\n'WiderRankTailCore.dyadicWeight_full' depends on axioms: [propext, Quot.sound]\n'WiderRankTailCore.dyadicWeight_covers' depends on axioms: [propext, Quot.sound]\n'WiderRankTailCore.dyadicEuler' depends on axioms: [propext, Quot.sound]\n'WiderRankTailCore.ceilCharge_sound' depends on axioms: [propext, Quot.sound]\n'WiderRankTailCore.exactPaperTables' does not depend on any axioms\n'WiderRankTailCore.exactK3Margin' depends on axioms: [propext, Quot.sound]\n'WiderRankTailCore.exactK6Margin' depends on axioms: [propext, Quot.sound]\n\n{\"exit\": 0, \"guard\": null, \"rss_max\": 503688, \"elapsed\": 2.201}\n"
+}

@@ -1,0 +1,5 @@
+# Exact numerical gcd-wheel replay of all 454 corrected H2 residual rows
+
+Observed EXIT0 in 0.953 s for the 454 rows in the corrected dyadic table (same input SHA `619e7992…`). The checker validates only the proposed prime divisors by exact trial division, then strips lower-side powers, verifies each remaining cofactor coprime to lcm(1,…,1001), derives the minimal surviving rank divisors independently, verifies all 2,330 gcd wheel gates, and checks each mathematical gap by exact powers/cross products. Multiplying partial products modulo the cofactor leaves the gcd unchanged. No prime sieve or complete factorization of the remaining cofactors is used by this checker.
+
+Counts: 1,165 minimal classes; 911,385 raw AP cells; 410,226 retained by wheel 30,030. The heaviest n=29,204 row has 23,402 retained cells in the interval (1,001,2,000,001], a different interval from the previous isolated B0=4,001 replay. Numerical certificate digest `74a765ddfe168caf5dcb313571989195adff8587bc8d076eda6d7406149848bd`. This artifact is an exact independent computation, not a formal checkpoint that certifies the row data in Lean.

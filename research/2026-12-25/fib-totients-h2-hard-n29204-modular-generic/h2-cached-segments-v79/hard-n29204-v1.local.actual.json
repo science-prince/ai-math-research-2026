@@ -1,0 +1,61 @@
+{
+  "actualElapsedSec": 28.157,
+  "actualPeakRSSKiB": 4462684,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderHardCase29204V1.boundGate": [
+      10.077,
+      2372144
+    ],
+    "WiderHardCase29204V1.primeGate": [
+      10.077,
+      2372144
+    ]
+  },
+  "capKiB": 4456448,
+  "caseWindow": [
+    29204,
+    29204
+  ],
+  "contiguousTotalUnchanged": 6304,
+  "deadlineSec": 150,
+  "diagnostics": [],
+  "exit": -15,
+  "expectedAudits": [
+    "WiderHardCase29204V1.boundGate",
+    "WiderHardCase29204V1.certified",
+    "WiderHardCase29204V1.gapGate",
+    "WiderHardCase29204V1.primeGate",
+    "WiderHardCase29204V1.smallGate",
+    "WiderHardCase29204V1.wheelGate"
+  ],
+  "floorKiB": 1572864,
+  "guard": "rss_cap",
+  "inputAuditSHA": "e6ffa80b70912a3798c1201708abc69f46acfd7f367a7051de99ab76ac7fb54e",
+  "minAvailableKiB": 6858412,
+  "noncontiguousNewCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderHardCase29204V1.boundGate": [],
+    "WiderHardCase29204V1.primeGate": []
+  },
+  "priorLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "rawBytes": 126,
+  "rawSHA256": "3e6baaa6292bd3796ba811e0b64305c8afbca67273db37771b7b21018f0e10c6",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [],
+  "scope": "Single heavy local residual profiling, no official stock and no change to contiguous prefix.",
+  "source": [
+    "WiderHardCase29204V1.lean",
+    1418,
+    "7f796c93199285d5af4e09564c8a4511536fc66b6bc9fbe16bb551ede9bac493"
+  ],
+  "startAvailableKiB": 9338528,
+  "strictTrustedNoncontiguousOnly": false,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "verifiedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ]
+}

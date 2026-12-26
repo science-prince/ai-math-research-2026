@@ -1,0 +1,12 @@
+'WiderModularData29204V7.modular0' depends on axioms: [propext]
+'WiderModularData29204V7.modular1' depends on axioms: [propext]
+'WiderModularData29204V7.modular2' depends on axioms: [propext]
+'WiderModularData29204V7.modular3' depends on axioms: [propext]
+'WiderModularData29204V7.modular4' depends on axioms: [propext]
+'WiderModularData29204V7.modular5' depends on axioms: [propext]
+'WiderModularData29204V7.modular6' depends on axioms: [propext]
+'WiderModularData29204V7.factorsExact' does not depend on any axioms
+'WiderModularData29204V7.dSmall' depends on axioms: [propext]
+'WiderModularData29204V7.allGood' depends on axioms: [propext]
+'WiderModularData29204V7.blocksGood' depends on axioms: [propext, Quot.sound]
+'WiderModularData29204V7.directWithoutUnsplitResidue' depends on axioms: [propext, Classical.choice, Quot.sound]

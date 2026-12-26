@@ -1,0 +1,434 @@
+{
+  "actualElapsedSec": 5.435,
+  "actualPeakRSSKiB": 2207416,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderHardWheel11570V22.actualComparison": [
+      5.224,
+      0
+    ],
+    "WiderHardWheel11570V22.checked0_0": [
+      2.209,
+      2178264
+    ],
+    "WiderHardWheel11570V22.checked1_0": [
+      2.209,
+      2178264
+    ],
+    "WiderHardWheel11570V22.checked2_0": [
+      2.611,
+      2181384
+    ],
+    "WiderHardWheel11570V22.checked2_1": [
+      2.611,
+      2181384
+    ],
+    "WiderHardWheel11570V22.checked3_0": [
+      2.811,
+      2198472
+    ],
+    "WiderHardWheel11570V22.checked3_1": [
+      3.012,
+      2200204
+    ],
+    "WiderHardWheel11570V22.checked4_0": [
+      3.213,
+      2200656
+    ],
+    "WiderHardWheel11570V22.checked4_1": [
+      3.213,
+      2200656
+    ],
+    "WiderHardWheel11570V22.checked4_2": [
+      3.414,
+      2203212
+    ],
+    "WiderHardWheel11570V22.checked4_3": [
+      3.618,
+      2203580
+    ],
+    "WiderHardWheel11570V22.checked4_4": [
+      3.618,
+      2203580
+    ],
+    "WiderHardWheel11570V22.checked5_0": [
+      3.818,
+      2203500
+    ],
+    "WiderHardWheel11570V22.checked5_1": [
+      3.818,
+      2203500
+    ],
+    "WiderHardWheel11570V22.checked5_2": [
+      4.019,
+      2203756
+    ],
+    "WiderHardWheel11570V22.checked5_3": [
+      4.22,
+      2203844
+    ],
+    "WiderHardWheel11570V22.checked5_4": [
+      4.22,
+      2203844
+    ],
+    "WiderHardWheel11570V22.checked6_0": [
+      4.421,
+      2206620
+    ],
+    "WiderHardWheel11570V22.checked6_1": [
+      4.622,
+      2206512
+    ],
+    "WiderHardWheel11570V22.checked6_2": [
+      4.622,
+      2206512
+    ],
+    "WiderHardWheel11570V22.checked7_0": [
+      4.822,
+      2207272
+    ],
+    "WiderHardWheel11570V22.checked7_1": [
+      5.023,
+      2207416
+    ],
+    "WiderHardWheel11570V22.checked7_2": [
+      5.224,
+      0
+    ],
+    "WiderHardWheel11570V22.join": [
+      5.224,
+      0
+    ],
+    "WiderHardWheel11570V22.original0": [
+      2.209,
+      2178264
+    ],
+    "WiderHardWheel11570V22.original1": [
+      2.41,
+      2183376
+    ],
+    "WiderHardWheel11570V22.original2": [
+      2.811,
+      2198472
+    ],
+    "WiderHardWheel11570V22.original3": [
+      3.213,
+      2200656
+    ],
+    "WiderHardWheel11570V22.original4": [
+      3.818,
+      2203500
+    ],
+    "WiderHardWheel11570V22.original5": [
+      4.421,
+      2206620
+    ],
+    "WiderHardWheel11570V22.original6": [
+      4.822,
+      2207272
+    ],
+    "WiderHardWheel11570V22.original7": [
+      5.224,
+      0
+    ],
+    "WiderHardWheel11570V22.originalWheel": [
+      5.224,
+      0
+    ],
+    "WiderHardWheel11570V22.pack": [
+      5.224,
+      0
+    ]
+  },
+  "capKiB": 3670016,
+  "caseIndex": 11570,
+  "contiguousCountUnchanged": 6816,
+  "cutoff": 751805,
+  "deadlineSec": 90,
+  "diagnostics": [],
+  "exactNumericalInputSHA": "296e4c552859a6b86f3ad77b730936a06c04b8b3f3bf54800eb7c3f59f7e6241",
+  "exit": 0,
+  "expectedAudits": [
+    "WiderHardWheel11570V22.actualComparison",
+    "WiderHardWheel11570V22.checked0_0",
+    "WiderHardWheel11570V22.checked1_0",
+    "WiderHardWheel11570V22.checked2_0",
+    "WiderHardWheel11570V22.checked2_1",
+    "WiderHardWheel11570V22.checked3_0",
+    "WiderHardWheel11570V22.checked3_1",
+    "WiderHardWheel11570V22.checked4_0",
+    "WiderHardWheel11570V22.checked4_1",
+    "WiderHardWheel11570V22.checked4_2",
+    "WiderHardWheel11570V22.checked4_3",
+    "WiderHardWheel11570V22.checked4_4",
+    "WiderHardWheel11570V22.checked5_0",
+    "WiderHardWheel11570V22.checked5_1",
+    "WiderHardWheel11570V22.checked5_2",
+    "WiderHardWheel11570V22.checked5_3",
+    "WiderHardWheel11570V22.checked5_4",
+    "WiderHardWheel11570V22.checked6_0",
+    "WiderHardWheel11570V22.checked6_1",
+    "WiderHardWheel11570V22.checked6_2",
+    "WiderHardWheel11570V22.checked7_0",
+    "WiderHardWheel11570V22.checked7_1",
+    "WiderHardWheel11570V22.checked7_2",
+    "WiderHardWheel11570V22.join",
+    "WiderHardWheel11570V22.original0",
+    "WiderHardWheel11570V22.original1",
+    "WiderHardWheel11570V22.original2",
+    "WiderHardWheel11570V22.original3",
+    "WiderHardWheel11570V22.original4",
+    "WiderHardWheel11570V22.original5",
+    "WiderHardWheel11570V22.original6",
+    "WiderHardWheel11570V22.original7",
+    "WiderHardWheel11570V22.originalWheel",
+    "WiderHardWheel11570V22.pack"
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "minAvailableKiB": 9062368,
+  "newDisjointH2Cases": 1,
+  "officialStockVerified": false,
+  "parentStagePlanSHA": "a0fae482a2a98332029bd7313effcd10d15d69b0ebf4f4104a5c6612a269ce40",
+  "parsedAudits": {
+    "WiderHardWheel11570V22.actualComparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel11570V22.checked0_0": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked1_0": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked2_0": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked2_1": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked3_0": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked3_1": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked4_0": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked4_1": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked4_2": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked4_3": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked4_4": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked5_0": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked5_1": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked5_2": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked5_3": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked5_4": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked6_0": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked6_1": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked6_2": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked7_0": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked7_1": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.checked7_2": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.join": [
+      "propext"
+    ],
+    "WiderHardWheel11570V22.original0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel11570V22.original1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel11570V22.original2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel11570V22.original3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel11570V22.original4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel11570V22.original5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel11570V22.original6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel11570V22.original7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel11570V22.originalWheel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderHardWheel11570V22.pack": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "pinnedV21ActualSHA": "f9d2dff1b134a46e0a18f0ae84e58eda1a774ed0dcc9697516f3e2e4b0cbf60b",
+  "pinnedV21Artifact": [
+    "WiderHardData11570V21.olean",
+    309880,
+    "f4178cc86ae3d8f44cd2ea7b081b4a535bb73bbc5d81c329a2d352adfa8c73f4"
+  ],
+  "priorUniqueH2Cases": 6817,
+  "rawBytes": 2511,
+  "rawSHA256": "7290f0a45b87ae10b4c18652318dfb3b5422a0938d3f116fb675a1effef0d34e",
+  "referencePrefixLedgerSHA": "db4dd49ac3b7c5ea31ea51f1bbcb8ac58d0571bfbc5a6a6a73757710d470707e",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderHardWheel11570V22.olean",
+      172008,
+      "4e2d285e8b6c2eaf74b5504a10e0021f29a0e68710f36bdd5e88de9762863266"
+    ]
+  ],
+  "scope": "Only the exact original comparison n11570, from an original checked cofactor, all original wheel progressions and remaining row facts; never official stock.",
+  "source": [
+    "WiderHardWheel11570V22.lean",
+    10902,
+    "03ef19c30c9da882c9a91fce6dfd540bf7b7f1e9473ff4d8a6b76ecffd0acbd6"
+  ],
+  "startAvailableKiB": 9338300,
+  "strictTrustedExactFullOriginalRow": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "uniqueSlices": 80,
+  "wheelStreamBounds": [
+    [
+      551,
+      1,
+      2204,
+      1,
+      342,
+      7,
+      3,
+      130
+    ],
+    [
+      551,
+      1101,
+      2204,
+      0,
+      341,
+      7,
+      3,
+      130
+    ],
+    [
+      203,
+      1,
+      812,
+      2,
+      926,
+      7,
+      8,
+      415
+    ],
+    [
+      203,
+      405,
+      812,
+      1,
+      926,
+      7,
+      8,
+      415
+    ],
+    [
+      87,
+      1,
+      348,
+      3,
+      2161,
+      7,
+      17,
+      1241
+    ],
+    [
+      87,
+      173,
+      348,
+      3,
+      2160,
+      7,
+      17,
+      1241
+    ],
+    [
+      133,
+      1,
+      532,
+      2,
+      1414,
+      7,
+      12,
+      634
+    ],
+    [
+      133,
+      265,
+      532,
+      2,
+      1413,
+      7,
+      12,
+      632
+    ]
+  ],
+  "wheelTerms": 4838
+}

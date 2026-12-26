@@ -1,0 +1,11 @@
+# Prime-double Fibonacci totient inequalities
+
+For each prime q≥13, φ(F_(2q))>φ(F_(2q−1)). If q≡1 (mod 3), also φ(F_(2q))>φ(F_(2q+1)). This is a paper shortcut with an exact 2,248-index census, not an entire Lean formalization, a novelty claim, or any additional rows beyond the original exact numerical coverage.
+
+**Prime factor lower bound.** Normalize F0=0 and F1=F2=1. The candidates p=2,3,5 divide F3,F4,F5 respectively. If p also divided F_(2q), strong divisibility would give p|F_gcd(2q,r) for r=3,4,5 respectively. The gcds are 1,2,1, and F1=F2=1. Hence the candidates are impossible. For prime p>5 dividing F_(2q), the verified Fibonacci prime-neighbor theorem gives p|F_(p−1) or p|F_(p+1). The corresponding gcd r of 2q with p±1 satisfies p|F_r; r=1,2 is impossible, so q|r|p±1. Since both p and q are odd, 2q divides the same p±1, hence p≥2q−1≥25. Equivalently use \`WiderFibRankResidue.fib_new_p_AP\` at k=2, already strictly verified in the V3 rank packet; its proof explicitly handles the small primes above.
+
+**Lower Euler bound.** If t is the number of distinct prime factors of F_(2q), their product divides the term. Thus 2^(4t)≤F_(2q)≤2^floor(7q/5), so t≤7q/20. The Fibonacci growth bound is a previously verified Core ingredient. A self-contained check: verify it by exact recurrence for n=1,…,100; for n≥1, F_(n+100)=F_n*F101+F_(n−1)*F100≤F_n*F102<2^70*F_n, and iterate. F102=927372692193078999176. The Euler product and product(1−x_i)≥1−sum(x_i) yield φ(F_(2q))/F_(2q)≥1−t/(2q−1)≥1−(7q)/(20(2q−1))≥409/500. The last inequality is exactly 3500q≤3640q−1820.
+
+**Strict comparison.** The adjacent ratio F_(n+1)/F_n stays in [8/5,13/8] for n≥5: F6/F5=8/5, and x↦1+1/x maps this interval into itself. Therefore φ(F_(2q−1))≤(5/8)F_(2q), giving margin at least (193/1000)F_(2q). When q≡1 mod 3, 3 divides 2q+1 so F3=2 divides F_(2q+1). Consequently φ(F_(2q+1))≤F_(2q+1)/2≤(13/16)F_(2q), with margin at least (11/2000)F_(2q).
+
+**Exact H2 interval census.** 1,503 previous comparisons n=2q−1 and 745 following comparisons n=2q lie in 4501≤n≤31504. These are disjoint, with 1,144 previously baseline-spaced and 1,104 previously dyadic; none of the 454 high-cutoff residuals. The saved table is produced by both exact trial division and a separate sieve, with all finite growth/ratio/rational gates replayed.

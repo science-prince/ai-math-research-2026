@@ -1,0 +1,7 @@
+# V87 composes three strict Lean proof windows
+
+The exact Lean theorem `WiderH2ComposedV87.covered` binds all n=7733…9268 and proves `(Nat.fib n).totient ≠ (Nat.fib (n+1)).totient`. It imports only three individually verified and hash-pinned unique modules (and their common verified core) and applies the interval composition theorem twice. Input sources, prior actual verdicts, proof-module binaries, and common core were checked by exact hashes before execution; output guards read back immutable binaries.
+
+The exact 421-byte composition source ran strict Lean 4.33.1 `--trust=0 --threads=1` EXIT0 in 3.619 seconds, process-tree RSS peak 2,159,000 KiB, minimum available 6,404,612 KiB, no warning/error/guard. Axiom audit reports only `propext`, `Classical.choice`, `Quot.sound`. This proves that these separately generated, correctly namespaced proof modules work together as one local kernel-checked theorem. It does not assert that all prepared but uncompiled windows can yet compose.
+
+These 1,536 comparisons were already individually verified. No new cases were added: the contiguous ledger remains 4,768 of 27,004 including earlier windows. This is neither an official stock check nor a solution of all registered H2. The archive contains the guard, full textual actual record, exact source and raw output, not opaque binaries. All input binary hashes and actual scopes are inspectable in the recorded inputs.

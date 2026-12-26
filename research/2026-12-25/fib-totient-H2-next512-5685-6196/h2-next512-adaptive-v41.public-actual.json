@@ -1,0 +1,50 @@
+{
+  "actualMinAvailableKiB": 4458144,
+  "actualPeakRSSKiB": 3683348,
+  "candidateBytes": 167284,
+  "candidateSHA256": "e1e1dbcf4e4481792e56fc882359cdd3ba5d6b77598e3bcdb7879ffda43d25af",
+  "capKiB": 4456448,
+  "command": [
+    "lean-4.33.1",
+    "--trust=0",
+    "--threads=1",
+    "h2-next512-adaptive-v41.draft.lean"
+  ],
+  "contiguousCountAfter": 1696,
+  "contiguousIntervalAfter": [
+    4501,
+    6196
+  ],
+  "deadlineSec": 180.0,
+  "diagnostics": [],
+  "elapsedSec": 141.961,
+  "executionProfile": "single CPU, nice 19, line-buffered, local absolute path redacted",
+  "exit": 0,
+  "floorKiB": 1572864,
+  "guard": null,
+  "logBytes": 87,
+  "logSHA256": "4f9e9d01cf3d97eabddb806aa01ef62fd70fd80da70979d50f74b041b23e3e8b",
+  "originalRouteClassCounts": {
+    "W30": 1,
+    "baseline": 387,
+    "dyadic": 118,
+    "high-cutoff": 6
+  },
+  "originalUnredactedActualSHA256": "61689a6061609fc55e039b86e17c362d8dd7eb3f6d37cd6195c5c075c4344c56",
+  "parsedAudits": {
+    "WiderH2WindowProd.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "requiredAudits": [
+    "WiderH2WindowProd.covered"
+  ],
+  "scope": "standalone strict Lean; not official stock, no full H2 completion",
+  "strictClean": true,
+  "verifiedInterval": [
+    5685,
+    6196
+  ]
+}

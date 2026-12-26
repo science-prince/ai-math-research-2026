@@ -1,0 +1,115 @@
+{
+  "actualElapsedSec": 15.181,
+  "actualPeakRSSKiB": 3671548,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderModularStrip29204V5.dSmall": [
+      2.01,
+      2198196
+    ],
+    "WiderModularStrip29204V5.modular0": [
+      2.01,
+      2198196
+    ],
+    "WiderModularStrip29204V5.modular1": [
+      2.01,
+      2198196
+    ],
+    "WiderModularStrip29204V5.modular2": [
+      2.01,
+      2198196
+    ],
+    "WiderModularStrip29204V5.modular3": [
+      2.01,
+      2198196
+    ],
+    "WiderModularStrip29204V5.modular4": [
+      2.01,
+      2198196
+    ],
+    "WiderModularStrip29204V5.modular5": [
+      2.01,
+      2198196
+    ],
+    "WiderModularStrip29204V5.modular6": [
+      2.01,
+      2198196
+    ]
+  },
+  "capKiB": 3670016,
+  "caseIndex": 29204,
+  "contiguousTotalUnchanged": 6304,
+  "deadlineSec": 90,
+  "diagnostics": [],
+  "exit": -15,
+  "expectedAudits": [
+    "WiderModularStrip29204V5.dSmall",
+    "WiderModularStrip29204V5.exactCofactor",
+    "WiderModularStrip29204V5.exactModularData",
+    "WiderModularStrip29204V5.exactOldSmallGate",
+    "WiderModularStrip29204V5.modular0",
+    "WiderModularStrip29204V5.modular1",
+    "WiderModularStrip29204V5.modular2",
+    "WiderModularStrip29204V5.modular3",
+    "WiderModularStrip29204V5.modular4",
+    "WiderModularStrip29204V5.modular5",
+    "WiderModularStrip29204V5.modular6"
+  ],
+  "floorKiB": 1572864,
+  "guard": "rss_cap",
+  "inputAuditSHA": "bf8b9b6b3740a978e5afbda3b1999ed0f00f487a54684494cb2a7b86d2ee7edf",
+  "minAvailableKiB": 7659916,
+  "noncontiguousNewCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderModularStrip29204V5.dSmall": [
+      "propext"
+    ],
+    "WiderModularStrip29204V5.modular0": [
+      "propext"
+    ],
+    "WiderModularStrip29204V5.modular1": [
+      "propext"
+    ],
+    "WiderModularStrip29204V5.modular2": [
+      "propext"
+    ],
+    "WiderModularStrip29204V5.modular3": [
+      "propext"
+    ],
+    "WiderModularStrip29204V5.modular4": [
+      "propext"
+    ],
+    "WiderModularStrip29204V5.modular5": [
+      "propext"
+    ],
+    "WiderModularStrip29204V5.modular6": [
+      "propext"
+    ]
+  },
+  "priorLedgerSHA": "8b44bbdb1f3ae1b037609f5ed00912b8ee249091ea03da42e72b0e7b5d97e528",
+  "rawBytes": 518,
+  "rawSHA256": "8b6361dcc46eca3835d1b23777c12de6122b888675d74a5700e10eda8d40352d",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [],
+  "scope": "Actual n29204 modular-route check of unchanged original smallCoprime and cofactor only; no full row, official check, or count.",
+  "source": [
+    "WiderModularStrip29204V5.lean",
+    4671,
+    "9928f72004a8890f1426e345c1f4be24a4ed94baf1a71d9482d94b08b94491dc"
+  ],
+  "startAvailableKiB": 9389104,
+  "strictTrustedSmallGateOnly": false,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "verifiedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "verifiedGenericActualSHA": "041113794da31cd8d10f157247749bebc8e44382e2d6f37b090370860bf64e64",
+  "verifiedGenericArtifact": [
+    "WiderModularStripGenericV4.olean",
+    290744,
+    "f069972f51a96b3291d975fbda0f040e83ec1b653a715159fe83be4ebfee01a7"
+  ]
+}

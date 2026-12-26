@@ -1,0 +1,134 @@
+{
+  "actualElapsedSec": 13.895,
+  "actualPeakRSSKiB": 2434924,
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderH2MemoKnownOldV3.old0": [
+      5.646,
+      2338428
+    ],
+    "WiderH2MemoKnownOldV3.old1": [
+      7.453,
+      2431796
+    ],
+    "WiderH2MemoKnownOldV3.old2": [
+      8.457,
+      2429100
+    ],
+    "WiderH2MemoKnownOldV3.old3": [
+      9.867,
+      2403992
+    ],
+    "WiderH2MemoKnownOldV3.old4": [
+      11.273,
+      2418712
+    ],
+    "WiderH2MemoKnownOldV3.old5": [
+      12.679,
+      2410184
+    ],
+    "WiderH2MemoKnownOldV3.old6": [
+      13.683,
+      2378064
+    ],
+    "WiderH2MemoKnownOldV3.old7": [
+      13.683,
+      2378064
+    ]
+  },
+  "capKiB": 3407872,
+  "deadlineSec": 75,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [
+    "WiderH2MemoKnownOldV3.old0",
+    "WiderH2MemoKnownOldV3.old1",
+    "WiderH2MemoKnownOldV3.old2",
+    "WiderH2MemoKnownOldV3.old3",
+    "WiderH2MemoKnownOldV3.old4",
+    "WiderH2MemoKnownOldV3.old5",
+    "WiderH2MemoKnownOldV3.old6",
+    "WiderH2MemoKnownOldV3.old7"
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "job": "old",
+  "matchedBasicRows": 88,
+  "matchedDyadicRows": 38,
+  "matchedOrdinaryRows": 126,
+  "matchedScopeSHA": "63aeb6358ee85ebe8fd07af56456941f9b5bb36ccbcc45810017ffe9e0c6f3ec",
+  "minAvailableKiB": 8821432,
+  "newH2Cases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderH2MemoKnownOldV3.old0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownOldV3.old1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownOldV3.old2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownOldV3.old3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownOldV3.old4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownOldV3.old5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownOldV3.old6": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2MemoKnownOldV3.old7": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "pinnedDataActualSHA": "dc338bbe6f59da546d17d75b4fd89934214eeb692818816d8c3a9e1378be973b",
+  "pinnedMemoActualSHA": "29291c42ece38e332cdbb0a6e6dbc1e797c76d79d6319d31f289f5fb5a2e0c8c",
+  "pinnedMemoArtifact": [
+    "WiderH2OrdinaryMemoV3.olean",
+    301480,
+    "38345e88a4d5f345a499c0b8de6bb46241dc5ddb75633aca82c63204f2523101"
+  ],
+  "pinnedSharedDataArtifact": [
+    "WiderH2MemoKnownDataV1.olean",
+    623360,
+    "f06e8fcd2d931fd7efa921f5a7219c93c1e111d4ee2970c9d877b77f922ba273"
+  ],
+  "rawBytes": 560,
+  "rawSHA256": "d8ec8cedb426a9deafd93ab5d6df63996b3bef04fa78395cd7f749a2a9d9679d",
+  "refsIncludingKnownRows": "4bfa9c205ea92b1cd57a1d845c22e90f5ac7b2628b4c179957345e10aa9f1a2e",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderH2MemoKnownOldV3.olean",
+      16968,
+      "079f3f83fe7f904c3d59bbe79506b12c9b6527973294134ca3742a4afa1f38c8"
+    ]
+  ],
+  "scope": "One matched bench phase for already proved ordinary cases; no H2 increment. Matched proof timings include actual rank checks, same dataset and imports.",
+  "source": [
+    "WiderH2MemoKnownOldV3.lean",
+    1692,
+    "87b2eb5f3335830a4289866fcc58ab5bf1118795651a3bc673f0623a0f0033f2"
+  ],
+  "startAvailableKiB": 9342524,
+  "strictTrustedMatchedKnownStage": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}

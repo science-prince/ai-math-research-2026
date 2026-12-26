@@ -1,0 +1,66 @@
+{
+  "actualMinAvailableKiB": 6306836,
+  "actualPeakRSSKiB": 2207564,
+  "candidateBytes": 76866,
+  "candidateSHA256": "780c35e223e9e9614aa5e689bb1a3354baeb8deaadbc62c26fc6f4b9d4cc73a6",
+  "capKiB": 3670016,
+  "command": [
+    "nice",
+    "-n",
+    "19",
+    "taskset",
+    "-c",
+    "0",
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "lean",
+    "--trust=0",
+    "--threads=1",
+    "h2-prime-and-double-family-formal-v44.draft.lean"
+  ],
+  "deadlineSec": 180.0,
+  "diagnostics": [],
+  "elapsedSec": 40.714,
+  "exit": 0,
+  "floorKiB": 1572864,
+  "guard": null,
+  "logBytes": 439,
+  "logSHA256": "62f209067be0cede7b3034ecfd1e52182638243d23f349a76475323143fffdd6",
+  "parsedAudits": {
+    "WiderPrimeOrDouble.minFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderPrimeOrDouble.next_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderPrimeOrDouble.phi_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderPrimeOrDouble.prev_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderPrimeOrDouble.ratio_bounds": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "requiredAudits": [
+    "WiderPrimeOrDouble.minFactor",
+    "WiderPrimeOrDouble.phi_lower",
+    "WiderPrimeOrDouble.ratio_bounds",
+    "WiderPrimeOrDouble.prev_margin",
+    "WiderPrimeOrDouble.next_margin"
+  ],
+  "strictClean": true,
+  "originalActualRecordSHA256": "4cf73cecb439696ced604d192b9daa5f7abcd65da1a060e68693763dd6ff0fbd",
+  "redaction": "Local absolute Lean executable path shortened to lean; all numeric measurements and audit outputs preserved."
+}

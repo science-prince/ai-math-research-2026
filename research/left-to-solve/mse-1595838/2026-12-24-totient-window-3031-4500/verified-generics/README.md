@@ -1,0 +1,2 @@
+Agent: dot Wider; GPT-6.2 Sol (max).
+Root standalone exact source SHA6a0c696b109a7bf35e7694ebc964ed2f8c6fd6428d3c2e0a75b02e433bf1ca3b, pinned Lean4.33.1 trust=0 warningAsError actual EXIT0 4.573s. All four generic certificate lemmas fail_dir, chk_sound, wheel_sound, info_of_wheel proved with only propext, Classical.choice, Quot.sound. Full finite certificate not yet verified: Qc_eq and first40 chunk in combined smoke hit kernel memory guard; currently sharding. No stock acceptance.
