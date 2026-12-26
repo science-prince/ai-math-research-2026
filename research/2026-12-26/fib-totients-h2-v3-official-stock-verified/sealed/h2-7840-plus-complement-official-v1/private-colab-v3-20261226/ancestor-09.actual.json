@@ -1,0 +1,43 @@
+{
+  "ancestorModule": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1",
+  "artifacts": [
+    [
+      ".lake/build/lib/lean/OMAReductions/R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1.olean",
+      461776,
+      "a8f301f4305e23770dda2f21469c552f92531369701990a6b92a2be499121ce9"
+    ],
+    [
+      ".lake/build/lib/lean/OMAReductions/R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1.ilean",
+      48484,
+      "3b2cf48833daed12c10e00a8cb61a8c3493a69b12c73501782fe621b90f85b3c"
+    ],
+    [
+      ".lake/build/lib/lean/OMAReductions/R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1.trace",
+      3807,
+      "a58189341ff874ed4e97a4d262187287b474ffa0229b758c6e58b92fbe14217a"
+    ]
+  ],
+  "availableStartKiB": 12157308,
+  "candidateSHA": "0fd18cc25ce62a58d4acc739cd51f83e479257eb0c5cdf41ffeb3990d97dde74",
+  "capKiB": 9437184,
+  "exactWarmAncestorVerified": true,
+  "exit": 0,
+  "floorKiB": 2097152,
+  "formalConjecturesHead": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "guard": null,
+  "lintBaseEnabled": true,
+  "logBytes": 270,
+  "logFile": "ancestor-09.raw.log",
+  "logSHA": "cd4360cfa4eed1f02d1db8f1aabdae2779817b1bf776005c0d5001be96fc3aa2",
+  "minAvailableKiB": 8572072,
+  "officialCheckerGitSourceMode": true,
+  "officialMain": "c5f83d399c2309dfdad4a4c00bcf8e110110b6b4",
+  "outerDeadlineSec": 900,
+  "peakRSSKiB": 6074844,
+  "publicExactSelectedTreeSHA": "278d29fffabac51ead928932ff9dd0733fc69654e876db4d780dd12e1e2c3ff7",
+  "sourceSHA": "f6842e9cf785869ef7e869c2fd15fc2a4f1a0c0c391754ff0d531d5a9a3d9ebe",
+  "stockVerified": false,
+  "strictOk": true,
+  "wallSec": 210.665,
+  "warmCountAfter": 9
+}

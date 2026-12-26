@@ -1,0 +1,43 @@
+{
+  "ancestorModule": "OMAReductions.R_mse_1595838_R1",
+  "artifacts": [
+    [
+      ".lake/build/lib/lean/OMAReductions/R_mse_1595838_R1.olean",
+      15376,
+      "a0cc6ded6c092135dbab42e52e609d19e7ebff169e2d1fc0e534c2f5d23bed92"
+    ],
+    [
+      ".lake/build/lib/lean/OMAReductions/R_mse_1595838_R1.ilean",
+      2115,
+      "3be957da54151b181fb006365d87854db667e750c6f2006e8970468859bf52aa"
+    ],
+    [
+      ".lake/build/lib/lean/OMAReductions/R_mse_1595838_R1.trace",
+      3425,
+      "5c05f66ab813ed5f68bc35982cf220d9f5b0a18ff5aca8bc3b3ff894b95480e0"
+    ]
+  ],
+  "availableStartKiB": 12135108,
+  "candidateSHA": "0fd18cc25ce62a58d4acc739cd51f83e479257eb0c5cdf41ffeb3990d97dde74",
+  "capKiB": 9437184,
+  "exactWarmAncestorVerified": true,
+  "exit": 0,
+  "floorKiB": 2097152,
+  "formalConjecturesHead": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "guard": null,
+  "lintBaseEnabled": true,
+  "logBytes": 228,
+  "logFile": "ancestor-02.raw.log",
+  "logSHA": "3bd4a7a70b1f8ee86428cac15dfd5de28e9d5f7712903a8bf89ba5a6aa7ab58b",
+  "minAvailableKiB": 11191128,
+  "officialCheckerGitSourceMode": true,
+  "officialMain": "c5f83d399c2309dfdad4a4c00bcf8e110110b6b4",
+  "outerDeadlineSec": 900,
+  "peakRSSKiB": 5837992,
+  "publicExactSelectedTreeSHA": "278d29fffabac51ead928932ff9dd0733fc69654e876db4d780dd12e1e2c3ff7",
+  "sourceSHA": "0e73236a0feb0f99c55c711af142342a3f2051486e22a878c9f2fcff033ca37d",
+  "stockVerified": false,
+  "strictOk": true,
+  "wallSec": 227.698,
+  "warmCountAfter": 2
+}

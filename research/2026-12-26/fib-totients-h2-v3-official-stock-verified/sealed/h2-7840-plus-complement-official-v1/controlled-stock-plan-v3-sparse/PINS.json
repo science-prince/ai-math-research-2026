@@ -1,0 +1,198 @@
+{
+  "ancestors": [
+    {
+      "gitBlob": "ae020b3126d8ccbffaaf6bcecad5fd3d08cb0d1a",
+      "imports": [
+        "import Mathlib"
+      ],
+      "module": "OMAStatements.S_mse_1595838",
+      "path": "statements/mse-1595838.lean",
+      "sha256": "e5208020d1fc006338a4ffe84a26ef58f6370830e80438775cee736f1decb003",
+      "size": 806
+    },
+    {
+      "gitBlob": "8dc2f3415af054307d909b4e1b0b2b9e2ae633c8",
+      "imports": [
+        "import OMAStatements.S_mse_1595838",
+        "import Mathlib"
+      ],
+      "module": "OMAReductions.R_mse_1595838_R1",
+      "path": "reductions/mse-1595838.R1.lean",
+      "sha256": "0e73236a0feb0f99c55c711af142342a3f2051486e22a878c9f2fcff033ca37d",
+      "size": 719
+    },
+    {
+      "gitBlob": "90d3dbed63e99a3ad3fdce847acbb066b919a4f6",
+      "imports": [
+        "import OMAReductions.R_mse_1595838_R1",
+        "import Mathlib"
+      ],
+      "module": "OMAReductions.R_mse_1595838_R1_H2_R1",
+      "path": "reductions/mse-1595838.R1.H2.R1.lean",
+      "sha256": "1a23cd493fd74d09b8b5d939bcc62c2d88b9d14bbcf75b9ac1a701cca5cb4c00",
+      "size": 661
+    },
+    {
+      "gitBlob": "d2f4808f8e76b06ddeef52d45a9dad597037473a",
+      "imports": [
+        "import OMAReductions.R_mse_1595838_R1_H2_R1"
+      ],
+      "module": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1",
+      "path": "reductions/mse-1595838.R1.H2.R1.H2.R1.lean",
+      "sha256": "1f7856f9252209caa0fe8cd42f0226655593323386687649a4838ff4a3d35e8a",
+      "size": 1136
+    },
+    {
+      "gitBlob": "91703d3bfa5bbebd0d30f4fb53b79a120ad73753",
+      "imports": [
+        "import OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1",
+        "import Mathlib"
+      ],
+      "module": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2",
+      "path": "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.lean",
+      "sha256": "b2050417689cee738ee1bd579a3d88c7ebd87f43906854d031d7335962fe5d03",
+      "size": 4420
+    },
+    {
+      "gitBlob": "e42281c7deb818bc163f55685e32cc8f47c4a9a1",
+      "imports": [
+        "import OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2",
+        "import Mathlib"
+      ],
+      "module": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1",
+      "path": "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.lean",
+      "sha256": "3f089b0f9f4f52229a6dc3e91da3064fc0d2aa1e4cf97ead745f16ffca7fe3b2",
+      "size": 62134
+    },
+    {
+      "gitBlob": "3e19cc864d94307f17517a74af65fd1189a3b24a",
+      "imports": [
+        "import OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1",
+        "import Mathlib"
+      ],
+      "module": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1",
+      "path": "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean",
+      "sha256": "400c9f4b1fd01e471db44c5e30f1211d2f1b0f4fc6f8321f5b74262075c47c42",
+      "size": 2794
+    },
+    {
+      "gitBlob": "45a7b82f1e5790fb59fdcf08bafa0cc2f93fa693",
+      "imports": [
+        "import OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1",
+        "import Mathlib"
+      ],
+      "module": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1",
+      "path": "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+      "sha256": "0fb3b382d350578fa6dfb8f3ad974614aece92843529d9f5712f5c1e4d2b44fb",
+      "size": 2827
+    },
+    {
+      "gitBlob": "fe672715a7c32a4d0d6d1b60352f6ab5dc0ed77b",
+      "imports": [
+        "import OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1",
+        "import Mathlib"
+      ],
+      "module": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1",
+      "path": "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+      "sha256": "f6842e9cf785869ef7e869c2fd15fc2a4f1a0c0c391754ff0d531d5a9a3d9ebe",
+      "size": 9914
+    },
+    {
+      "gitBlob": "09a05cc8c38d04ef761aa3120ba56f5009bd55e3",
+      "imports": [
+        "import OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1",
+        "import Mathlib"
+      ],
+      "module": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+      "path": "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+      "sha256": "8fe002a429186629dda87479cf2b0c04822d255923f4552f5fc2698c295ac983",
+      "size": 10688
+    },
+    {
+      "gitBlob": "469d145845a424569ade0f424ccdaf255b2a3c29",
+      "imports": [
+        "import OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+        "import Mathlib"
+      ],
+      "module": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+      "path": "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+      "sha256": "ca0cd58f9e17dcc2071221194fe15a5caa12fe87dd4a256279f917a44942b13f",
+      "size": 13410
+    }
+  ],
+  "candidate": [
+    "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+    4884,
+    "0fd18cc25ce62a58d4acc739cd51f83e479257eb0c5cdf41ffeb3990d97dde74"
+  ],
+  "candidateTarget": "OMA.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2",
+  "candidateTheorem": "OMA.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.main",
+  "catalogGitBlob": "3b8f9b4560e215eb921d473e77cf610a4ae9f459",
+  "checkerSource": [
+    {
+      "gitBlob": "d399e72ec239fd59ca92b7bc720d42580d471c12",
+      "path": "tools/check.sh",
+      "sha256": "abdf1a2f5d7f981c146e1ac3b7576aaccc53c746022b068c4ee096ae6cb8e7b1",
+      "size": 24930
+    },
+    {
+      "gitBlob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "path": "tools/oma_stage.lean",
+      "sha256": "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4",
+      "size": 3990
+    },
+    {
+      "gitBlob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+      "path": "tools/oma_guard.lean",
+      "sha256": "026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f",
+      "size": 7009
+    },
+    {
+      "gitBlob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "path": "tools/oma_audit.lean",
+      "sha256": "d473a98797e10a52126c5960dcdd64c54fe1fb85124b8c4abecb6428d8da820f",
+      "size": 2563
+    },
+    {
+      "gitBlob": "8981041fb7aca5b9b8e79cc3e1394ebf6de1b1fd",
+      "path": "tools/proof_checkout.py",
+      "sha256": "e210d35b9f1b4d46264ad691a80c9058bfb3ffdd0faed53498f70d69c695f4d8",
+      "size": 4117
+    },
+    {
+      "gitBlob": "b8bb36bea38d803f3297a3d4b675f6c919177073",
+      "path": "tools/lint.py",
+      "sha256": "6bf0eefe1b61aaff666b0c24d4ce57fe5ca7c61966083ad88cc43e7d8f043eda",
+      "size": 76041
+    }
+  ],
+  "exactAlternativeManifestSHA256": "eeb2470330d4c10f5903d129b934f3a1799f6219b24ab6334365755177ea2808",
+  "expectedHypothesisCount": 4,
+  "expectedHypothesisNormalizedSHA": [
+    "ce1ea9626f7cf71febeb5deb3aa8a24816c80186a7e7454bc11f5b5b29e22245",
+    "5017bc4a1e28e3191c590c24284f07d714b0057704fc91b50892bd3ddfa1ac83",
+    "e59235931f31b60349bece59d6a3fbb6a46cb3116a270b73ca8d760d41ffc4a9",
+    "bdbc914b7e11132505132ebcbe96ade121d1e6d4224080fca0c7766776adcdc8"
+  ],
+  "formalConjecturesHead": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "formalConjecturesLakeManifestSHA": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+  "lakeDependencyRevisions": {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "leanCommit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "officialMain": "c5f83d399c2309dfdad4a4c00bcf8e110110b6b4",
+  "packageRelativeCandidate": "candidate-v3-four-way/reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+  "primaryDocs": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/c5f83d399c2309dfdad4a4c00bcf8e110110b6b4/VERIFY.md"
+  ],
+  "protectedPreviousTwoWayCandidateSHA": "acfd070bc7857604245b1a06abe9ac083ca97c835a92467bfa62de3de7ccf235",
+  "scope": "Exact detached, source-only four-way plan; no actual lint, Lean, stock, upload, publication, or trigger."
+}

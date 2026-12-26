@@ -1,0 +1,198 @@
+{
+  "compactLeafSize": 32,
+  "compatibilityAntecedentsRetainedByteExactlyOnEveryComplement": true,
+  "exactDeclaredMain": "OMA.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.main",
+  "exactMainTarget": "OMA.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2",
+  "hypothesisCapCharacters": 2000,
+  "hypothesisCharacterCounts": [
+    102,
+    1057,
+    1057,
+    1057
+  ],
+  "hypothesisUTF8ByteCounts": [
+    114,
+    1137,
+    1137,
+    1137
+  ],
+  "intervalWorkProxies": [
+    {
+      "admittedWheelValues": 44271,
+      "cases": 8864,
+      "formalRowRouteCounts": {
+        "basic": 6296,
+        "dyadic": 2460,
+        "residual": 108
+      },
+      "heaviestResidualRows": [
+        [
+          11570,
+          4838
+        ],
+        [
+          9751,
+          2511
+        ],
+        [
+          12655,
+          2205
+        ],
+        [
+          5935,
+          1632
+        ],
+        [
+          11269,
+          1624
+        ],
+        [
+          11345,
+          1544
+        ]
+      ],
+      "interval": [
+        4501,
+        13364
+      ],
+      "rawWheelPositions": 96937
+    },
+    {
+      "admittedWheelValues": 55252,
+      "cases": 6048,
+      "formalRowRouteCounts": {
+        "basic": 3574,
+        "dyadic": 2407,
+        "residual": 67
+      },
+      "heaviestResidualRows": [
+        [
+          16904,
+          4304
+        ],
+        [
+          14791,
+          4044
+        ],
+        [
+          14209,
+          3984
+        ],
+        [
+          17285,
+          3444
+        ],
+        [
+          17203,
+          3023
+        ],
+        [
+          18425,
+          2982
+        ]
+      ],
+      "interval": [
+        13365,
+        19412
+      ],
+      "rawWheelPositions": 121105
+    },
+    {
+      "admittedWheelValues": 83913,
+      "cases": 6048,
+      "formalRowRouteCounts": {
+        "basic": 3172,
+        "dyadic": 2803,
+        "residual": 73
+      },
+      "heaviestResidualRows": [
+        [
+          23869,
+          11575
+        ],
+        [
+          20929,
+          4828
+        ],
+        [
+          22868,
+          3684
+        ],
+        [
+          21305,
+          3528
+        ],
+        [
+          21163,
+          3066
+        ],
+        [
+          19550,
+          2897
+        ]
+      ],
+      "interval": [
+        19413,
+        25460
+      ],
+      "rawWheelPositions": 184882
+    },
+    {
+      "admittedWheelValues": 90633,
+      "cases": 6044,
+      "formalRowRouteCounts": {
+        "basic": 2916,
+        "dyadic": 3062,
+        "residual": 66
+      },
+      "heaviestResidualRows": [
+        [
+          29204,
+          20982
+        ],
+        [
+          29347,
+          5365
+        ],
+        [
+          29749,
+          4521
+        ],
+        [
+          26389,
+          4260
+        ],
+        [
+          30845,
+          3542
+        ],
+        [
+          28909,
+          2725
+        ]
+      ],
+      "interval": [
+        25461,
+        31504
+      ],
+      "rawWheelPositions": 203711
+    }
+  ],
+  "localVerifiedPrefixLedgerSHA256": "ae23a3e2036a07c114866403fb7ce88d97a325bc7354d378eb361a43d0f3be8c",
+  "maxProofBytes": 524288,
+  "officialStock": false,
+  "optionsBasedOnExactLocalCoverageNotStock": true,
+  "originalParentH2SHA256": "f47d36fbc0bf61bc8319a2835737c4f2c2d6261e54d0d1f4b83c85fb647d0ada",
+  "previousCandidateUnchangedSHA": "acfd070bc7857604245b1a06abe9ac083ca97c835a92467bfa62de3de7ccf235",
+  "registeredLeaf": "mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+  "routeSHA256": "276313c912520957919b71ad0a046fbbce4ff41e18979c644eaaa938a99bffe4",
+  "rowTableSHA256": "e968dd4151ce69a0480a7fd4c69d2f7e5c6136473b8e3a5f957d77747f028e37",
+  "scope": "Alternative static-only proposal, not the chosen V2 package; no lint, Lean, stock result, branch or submission.",
+  "source": [
+    "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+    4884,
+    "0fd18cc25ce62a58d4acc739cd51f83e479257eb0c5cdf41ffeb3990d97dde74"
+  ],
+  "unchangedParentSHA": "ca0cd58f9e17dcc2071221194fe15a5caa12fe87dd4a256279f917a44942b13f",
+  "uniquelyCoveredCases": 27004
+}

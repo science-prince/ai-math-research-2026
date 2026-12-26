@@ -1,0 +1,49 @@
+{
+  "availableStartKiB": 12173696,
+  "candidateSHA": "0fd18cc25ce62a58d4acc739cd51f83e479257eb0c5cdf41ffeb3990d97dde74",
+  "capKiB": 1048576,
+  "exactHypothesisNormalizedSHA": [
+    "ce1ea9626f7cf71febeb5deb3aa8a24816c80186a7e7454bc11f5b5b29e22245",
+    "5017bc4a1e28e3191c590c24284f07d714b0057704fc91b50892bd3ddfa1ac83",
+    "e59235931f31b60349bece59d6a3fbb6a46cb3116a270b73ca8d760d41ffc4a9",
+    "bdbc914b7e11132505132ebcbe96ade121d1e6d4224080fca0c7766776adcdc8"
+  ],
+  "exit": 0,
+  "floorKiB": 1572864,
+  "formalConjecturesHead": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "guard": null,
+  "lint": {
+    "errors": [],
+    "file": "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+    "hypotheses": [
+      "\u2200 n : \u2115, 4500 < n \u2192 n \u2264 13364 \u2192\n    (Nat.fib n).totient \u2260 (Nat.fib (n + 1)).totient",
+      "let smallTotient99989 (a : \u2115) : \u211a :=\n    (a : \u211a) * \u220f p \u2208 a.primeFactors.filter (fun p => p \u2264 99989), (1 - (p : \u211a)\u207b\u00b9)\n  let sizeCompatible99989 (u v : \u2115) : Prop :=\n    let d : \u2115 := if v % 2 = 1 then 4 else 2\n    let b := Nat.fib v\n    let t := (b.primeFactors.filter (fun p => \u00ac p \u2264 99989)).card\n    (99989 : \u211a) * smallTotient99989 b ^ d \u2264 (99989 + (d : \u211a) * t) * smallTotient99989 (Nat.fib u) ^ d\n  let smallTotient2000001 (a : \u2115) : \u211a :=\n    (a : \u211a) * \u220f p \u2208 a.primeFactors.filter (fun p => p \u2264 2000001), (1 - (p : \u211a)\u207b\u00b9)\n  let sizeCompatible2000001 (u v : \u2115) : Prop :=\n    let d : \u2115 := if v % 2 = 1 then 4 else 2\n    let b := Nat.fib v\n    let t := (b.primeFactors.filter (fun p => \u00ac p \u2264 2000001)).card\n    (2000001 : \u211a) * smallTotient2000001 b ^ d \u2264 (2000001 + (d : \u211a) * t) * smallTotient2000001 (Nat.fib u) ^ d\n  \u2200 n : \u2115, 13364 < n \u2192 n \u2264 19412 \u2192\n    sizeCompatible99989 n (n + 1) \u2192 sizeCompatible99989 (n + 1) n \u2192\n    sizeCompatible2000001 n (n + 1) \u2192 sizeCompatible2000001 (n + 1) n \u2192\n    (Nat.fib n).totient \u2260 (Nat.fib (n + 1)).totient",
+      "let smallTotient99989 (a : \u2115) : \u211a :=\n    (a : \u211a) * \u220f p \u2208 a.primeFactors.filter (fun p => p \u2264 99989), (1 - (p : \u211a)\u207b\u00b9)\n  let sizeCompatible99989 (u v : \u2115) : Prop :=\n    let d : \u2115 := if v % 2 = 1 then 4 else 2\n    let b := Nat.fib v\n    let t := (b.primeFactors.filter (fun p => \u00ac p \u2264 99989)).card\n    (99989 : \u211a) * smallTotient99989 b ^ d \u2264 (99989 + (d : \u211a) * t) * smallTotient99989 (Nat.fib u) ^ d\n  let smallTotient2000001 (a : \u2115) : \u211a :=\n    (a : \u211a) * \u220f p \u2208 a.primeFactors.filter (fun p => p \u2264 2000001), (1 - (p : \u211a)\u207b\u00b9)\n  let sizeCompatible2000001 (u v : \u2115) : Prop :=\n    let d : \u2115 := if v % 2 = 1 then 4 else 2\n    let b := Nat.fib v\n    let t := (b.primeFactors.filter (fun p => \u00ac p \u2264 2000001)).card\n    (2000001 : \u211a) * smallTotient2000001 b ^ d \u2264 (2000001 + (d : \u211a) * t) * smallTotient2000001 (Nat.fib u) ^ d\n  \u2200 n : \u2115, 19412 < n \u2192 n \u2264 25460 \u2192\n    sizeCompatible99989 n (n + 1) \u2192 sizeCompatible99989 (n + 1) n \u2192\n    sizeCompatible2000001 n (n + 1) \u2192 sizeCompatible2000001 (n + 1) n \u2192\n    (Nat.fib n).totient \u2260 (Nat.fib (n + 1)).totient",
+      "let smallTotient99989 (a : \u2115) : \u211a :=\n    (a : \u211a) * \u220f p \u2208 a.primeFactors.filter (fun p => p \u2264 99989), (1 - (p : \u211a)\u207b\u00b9)\n  let sizeCompatible99989 (u v : \u2115) : Prop :=\n    let d : \u2115 := if v % 2 = 1 then 4 else 2\n    let b := Nat.fib v\n    let t := (b.primeFactors.filter (fun p => \u00ac p \u2264 99989)).card\n    (99989 : \u211a) * smallTotient99989 b ^ d \u2264 (99989 + (d : \u211a) * t) * smallTotient99989 (Nat.fib u) ^ d\n  let smallTotient2000001 (a : \u2115) : \u211a :=\n    (a : \u211a) * \u220f p \u2208 a.primeFactors.filter (fun p => p \u2264 2000001), (1 - (p : \u211a)\u207b\u00b9)\n  let sizeCompatible2000001 (u v : \u2115) : Prop :=\n    let d : \u2115 := if v % 2 = 1 then 4 else 2\n    let b := Nat.fib v\n    let t := (b.primeFactors.filter (fun p => \u00ac p \u2264 2000001)).card\n    (2000001 : \u211a) * smallTotient2000001 b ^ d \u2264 (2000001 + (d : \u211a) * t) * smallTotient2000001 (Nat.fib u) ^ d\n  \u2200 n : \u2115, 25460 < n \u2192 n \u2264 31504 \u2192\n    sizeCompatible99989 n (n + 1) \u2192 sizeCompatible99989 (n + 1) n \u2192\n    sizeCompatible2000001 n (n + 1) \u2192 sizeCompatible2000001 (n + 1) n \u2192\n    (Nat.fib n).totient \u2260 (Nat.fib (n + 1)).totient"
+    ],
+    "imports": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+    "kind": "open",
+    "module": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+    "needsReduction": "mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1",
+    "ok": true,
+    "polarity": "proof",
+    "prerequisite": "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+    "problem": "mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1",
+    "target": "OMA.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2",
+    "theorem": "OMA.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.main",
+    "type": "reduction"
+  },
+  "lintBaseEnabled": true,
+  "logBytes": 4397,
+  "logFile": "static-lint.raw.log",
+  "logSHA": "b908bb8bd46c6dde8f9f5622bf17f5b723b531823087a74eca3a91170e678759",
+  "minAvailableKiB": 12122812,
+  "officialCheckerGitSourceMode": true,
+  "officialMain": "c5f83d399c2309dfdad4a4c00bcf8e110110b6b4",
+  "outerDeadlineSec": 60,
+  "peakRSSKiB": 101248,
+  "publicExactSelectedTreeSHA": "278d29fffabac51ead928932ff9dd0733fc69654e876db4d780dd12e1e2c3ff7",
+  "stockVerified": false,
+  "strictOk": true,
+  "wallSec": 0.906
+}

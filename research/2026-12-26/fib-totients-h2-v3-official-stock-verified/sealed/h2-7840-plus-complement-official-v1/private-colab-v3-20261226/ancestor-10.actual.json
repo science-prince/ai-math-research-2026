@@ -1,0 +1,43 @@
+{
+  "ancestorModule": "OMAReductions.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+  "artifacts": [
+    [
+      ".lake/build/lib/lean/OMAReductions/R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.olean",
+      464848,
+      "fb148ae3771cc82f93b5617a39041f7a5c5ec3a496b52bf3858cfe4f51789094"
+    ],
+    [
+      ".lake/build/lib/lean/OMAReductions/R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.ilean",
+      53831,
+      "7389c3e64169c6968dca04a84371ff3b792e667ec21477a39b577bf8c6fbf9bf"
+    ],
+    [
+      ".lake/build/lib/lean/OMAReductions/R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.trace",
+      3861,
+      "3b3e6f1b9a501801fb4366de6a644cb396fab175956aae28467fbf660655f7c6"
+    ]
+  ],
+  "availableStartKiB": 12159020,
+  "candidateSHA": "0fd18cc25ce62a58d4acc739cd51f83e479257eb0c5cdf41ffeb3990d97dde74",
+  "capKiB": 9437184,
+  "exactWarmAncestorVerified": true,
+  "exit": 0,
+  "floorKiB": 2097152,
+  "formalConjecturesHead": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "guard": null,
+  "lintBaseEnabled": true,
+  "logBytes": 276,
+  "logFile": "ancestor-10.raw.log",
+  "logSHA": "9024f92c26f0f14db90d5def570a8d57631f6a2eed5a9b410fd436f722f96c9e",
+  "minAvailableKiB": 11065944,
+  "officialCheckerGitSourceMode": true,
+  "officialMain": "c5f83d399c2309dfdad4a4c00bcf8e110110b6b4",
+  "outerDeadlineSec": 900,
+  "peakRSSKiB": 6013808,
+  "publicExactSelectedTreeSHA": "278d29fffabac51ead928932ff9dd0733fc69654e876db4d780dd12e1e2c3ff7",
+  "sourceSHA": "8fe002a429186629dda87479cf2b0c04822d255923f4552f5fc2698c295ac983",
+  "stockVerified": false,
+  "strictOk": true,
+  "wallSec": 222.942,
+  "warmCountAfter": 10
+}
