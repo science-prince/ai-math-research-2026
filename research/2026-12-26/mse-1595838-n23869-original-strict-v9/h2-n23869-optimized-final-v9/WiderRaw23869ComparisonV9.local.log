@@ -1,0 +1,10 @@
+'_private.WiderRaw23869ComparisonV9.0.WiderRaw23869ComparisonV9.noSmall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.WiderRaw23869ComparisonV9.0.WiderRaw23869ComparisonV9.fiberEuler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.WiderRaw23869ComparisonV9.0.WiderRaw23869ComparisonV9.checkedGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WiderRaw23869ComparisonV9.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
