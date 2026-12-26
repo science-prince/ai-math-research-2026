@@ -1,0 +1,7 @@
+'WiderStrippedRawAPGateV3.fromRemainder' depends on axioms: [propext, Quot.sound]
+'WiderStrippedRawAPGateV3.joinAP' does not depend on any axioms
+'WiderStrippedRawAPGateV3.pastBoundary' depends on axioms: [propext, Quot.sound]
+'WiderStrippedRawAPGateV3.strippedDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderStrippedRawAPGateV3.trialSound' depends on axioms: [propext, Quot.sound]
+'WiderStrippedRawAPGateV3.joinTrial' does not depend on any axioms
+'WiderStrippedRawAPGateV3.primeFromTrials' depends on axioms: [propext, Classical.choice, Quot.sound]

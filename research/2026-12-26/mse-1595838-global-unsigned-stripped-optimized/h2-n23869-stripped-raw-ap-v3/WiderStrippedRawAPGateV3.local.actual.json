@@ -1,0 +1,58 @@
+{
+  "diagnostics": [],
+  "exit": 0,
+  "guard": null,
+  "minAvailableKiB": 6455120,
+  "module": "WiderStrippedRawAPGateV3",
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderStrippedRawAPGateV3.fromRemainder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderStrippedRawAPGateV3.joinAP": [],
+    "WiderStrippedRawAPGateV3.joinTrial": [],
+    "WiderStrippedRawAPGateV3.pastBoundary": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderStrippedRawAPGateV3.primeFromTrials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderStrippedRawAPGateV3.strippedDivisor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderStrippedRawAPGateV3.trialSound": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2175564,
+  "pinsSHA": "ba9f850f0b84b31e4a6af3bbf78e8bb5a22709c7c5aa7c619e4f72425ae066e6",
+  "rawBytes": 577,
+  "rawSHA256": "3ea915d5f15f5075e8788f35bc971bae4e3c72187e8841e22998626f541bfa8f",
+  "resultingArtifacts": [
+    [
+      "WiderStrippedRawAPGateV3.olean",
+      158488,
+      "6e53116fcccb0cc1374a2aa169c4b3192e28c1695aa7a94c7394be9951cfd533"
+    ]
+  ],
+  "source": [
+    "WiderStrippedRawAPGateV3.lean",
+    3437,
+    "f1c54b10a28058b04e4f633c32df0eb73bf249202bbf27e0a2e5457d0582e9db"
+  ],
+  "startAvailableKiB": 7144240,
+  "strictVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedPrerequisites": {
+    "WiderGlobalUnsignedRankGateV1": "e78ee8055428f3ed7badfcababc4439a0baa36450520099dbfdba6f39dd2658e"
+  },
+  "wallSec": 8.4621
+}

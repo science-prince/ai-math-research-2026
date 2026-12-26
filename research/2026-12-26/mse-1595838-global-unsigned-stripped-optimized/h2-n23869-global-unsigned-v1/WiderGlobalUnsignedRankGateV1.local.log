@@ -1,0 +1,7 @@
+'WiderGlobalUnsignedRankGateV1.rankForms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderGlobalUnsignedRankGateV1.candidateMembership' depends on axioms: [propext, Quot.sound]
+'WiderGlobalUnsignedRankGateV1.excludedByGcd' depends on axioms: [propext, Quot.sound]
+'WiderGlobalUnsignedRankGateV1.admittedCoprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderGlobalUnsignedRankGateV1.budgetFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderGlobalUnsignedRankGateV1.productDvdBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderGlobalUnsignedRankGateV1.uniformEuler' depends on axioms: [propext, Classical.choice, Quot.sound]

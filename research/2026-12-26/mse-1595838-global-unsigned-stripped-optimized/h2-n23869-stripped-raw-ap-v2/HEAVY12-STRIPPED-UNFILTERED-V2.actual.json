@@ -1,0 +1,1070 @@
+{
+  "additionalFactorsRequired": 0,
+  "exactPositive": 12,
+  "filteredInputSHA": "b51edd70c97a54e8b6635c1d50ae39d4c2a29a884927cce409c8ae90f06ac0ad",
+  "refinedInputSHA": "e0316982b481c0f69f25bca2cafab3e4a15753dacd43a2a52b0346c1c862a2f8",
+  "rows": [
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 29204,
+      "rankCardinalityCaps": 806,
+      "rawExpandedEntries": 31288,
+      "relativeGapApprox": 0.00016439926869079842,
+      "sourceKnownPowers": [
+        [
+          3,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          97,
+          1
+        ],
+        [
+          281,
+          1
+        ],
+        [
+          5881,
+          1
+        ],
+        [
+          110557,
+          1
+        ],
+        [
+          162709,
+          1
+        ],
+        [
+          183569,
+          1
+        ],
+        [
+          952111,
+          1
+        ],
+        [
+          1280803,
+          1
+        ],
+        [
+          4000949,
+          1
+        ],
+        [
+          33643009,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 20098,
+      "strippedQuotientSHA256": "da24baa770014a2044a5fc69ad748b1ac9161f3256bb248e0a1a05dd165d89a6",
+      "uniqueExpandedEntries": 20605,
+      "wholeProductBits": 685026,
+      "wholeProductSHA256": "7c3c16d4efd4b9eb70b228f71e6498468549901c59d1f85b8a08000accc5c251"
+    },
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 23869,
+      "rankCardinalityCaps": 716,
+      "rawExpandedEntries": 20664,
+      "relativeGapApprox": 0.0009100098491515634,
+      "sourceKnownPowers": [
+        [
+          5,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          199,
+          1
+        ],
+        [
+          311,
+          1
+        ],
+        [
+          331,
+          1
+        ],
+        [
+          433,
+          1
+        ],
+        [
+          557,
+          1
+        ],
+        [
+          661,
+          1
+        ],
+        [
+          911,
+          1
+        ],
+        [
+          2417,
+          1
+        ],
+        [
+          2729,
+          1
+        ],
+        [
+          3851,
+          1
+        ],
+        [
+          8681,
+          1
+        ],
+        [
+          12959,
+          1
+        ],
+        [
+          18229,
+          1
+        ],
+        [
+          21701,
+          1
+        ],
+        [
+          39161,
+          1
+        ],
+        [
+          44269,
+          1
+        ],
+        [
+          47741,
+          1
+        ],
+        [
+          67271,
+          1
+        ],
+        [
+          109121,
+          1
+        ],
+        [
+          141961,
+          1
+        ],
+        [
+          229769,
+          1
+        ],
+        [
+          347821,
+          1
+        ],
+        [
+          1288981,
+          1
+        ],
+        [
+          20910121,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 16212,
+      "strippedQuotientSHA256": "2a9136f6718a9d97c2743c685a88d4e39e1bf0b84662017466a727d24a2f0827",
+      "uniqueExpandedEntries": 13976,
+      "wholeProductBits": 411661,
+      "wholeProductSHA256": "eec2975706dc0ae1b57ad05a5744072e0f9c0f76caaf48412683ca7f73e8b59f"
+    },
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 29347,
+      "rankCardinalityCaps": 825,
+      "rawExpandedEntries": 25328,
+      "relativeGapApprox": 0.0009341286502927712,
+      "sourceKnownPowers": [
+        [
+          3,
+          1
+        ],
+        [
+          43,
+          1
+        ],
+        [
+          59,
+          1
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          139,
+          1
+        ],
+        [
+          199,
+          1
+        ],
+        [
+          307,
+          1
+        ],
+        [
+          347,
+          1
+        ],
+        [
+          461,
+          1
+        ],
+        [
+          1913,
+          1
+        ],
+        [
+          4049,
+          1
+        ],
+        [
+          4969,
+          1
+        ],
+        [
+          9337,
+          1
+        ],
+        [
+          19489,
+          1
+        ],
+        [
+          28657,
+          1
+        ],
+        [
+          29347,
+          1
+        ],
+        [
+          46691,
+          1
+        ],
+        [
+          275449,
+          1
+        ],
+        [
+          514229,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 20169,
+      "strippedQuotientSHA256": "abe655be9d7156e46bdc4c9c00d66eb0fe062ef383ec67122f422068f52876a8",
+      "uniqueExpandedEntries": 17154,
+      "wholeProductBits": 564890,
+      "wholeProductSHA256": "0b536618d761f77b97d956ae350b9e8969def440263d9e0eb633933b5121378c"
+    },
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 20929,
+      "rankCardinalityCaps": 638,
+      "rawExpandedEntries": 17412,
+      "relativeGapApprox": 0.001474860321036208,
+      "sourceKnownPowers": [
+        [
+          5,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          131,
+          1
+        ],
+        [
+          139,
+          1
+        ],
+        [
+          233,
+          1
+        ],
+        [
+          461,
+          1
+        ],
+        [
+          521,
+          1
+        ],
+        [
+          599,
+          1
+        ],
+        [
+          911,
+          1
+        ],
+        [
+          1151,
+          1
+        ],
+        [
+          1289,
+          1
+        ],
+        [
+          1381,
+          1
+        ],
+        [
+          2081,
+          1
+        ],
+        [
+          3221,
+          1
+        ],
+        [
+          5981,
+          1
+        ],
+        [
+          8693,
+          1
+        ],
+        [
+          8971,
+          1
+        ],
+        [
+          17291,
+          1
+        ],
+        [
+          24571,
+          1
+        ],
+        [
+          28657,
+          1
+        ],
+        [
+          50051,
+          1
+        ],
+        [
+          113621,
+          1
+        ],
+        [
+          141961,
+          1
+        ],
+        [
+          202021,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 14244,
+      "strippedQuotientSHA256": "d897c0346c8f2cea61364a587c63f313e10b9f0877b95f5766830486930748ec",
+      "uniqueExpandedEntries": 11866,
+      "wholeProductBits": 344001,
+      "wholeProductSHA256": "4d8dbbc779ee6a3114edfd48dcfe32b11635dd201146dc452d7575ebd37c07c7"
+    },
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 29749,
+      "rankCardinalityCaps": 873,
+      "rawExpandedEntries": 23096,
+      "relativeGapApprox": 0.0017737846438531759,
+      "sourceKnownPowers": [
+        [
+          5,
+          3
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          101,
+          1
+        ],
+        [
+          151,
+          1
+        ],
+        [
+          239,
+          1
+        ],
+        [
+          251,
+          1
+        ],
+        [
+          701,
+          1
+        ],
+        [
+          911,
+          1
+        ],
+        [
+          1597,
+          1
+        ],
+        [
+          2381,
+          1
+        ],
+        [
+          3001,
+          1
+        ],
+        [
+          3571,
+          1
+        ],
+        [
+          8501,
+          1
+        ],
+        [
+          9521,
+          1
+        ],
+        [
+          10711,
+          1
+        ],
+        [
+          17851,
+          1
+        ],
+        [
+          23801,
+          1
+        ],
+        [
+          41651,
+          1
+        ],
+        [
+          51001,
+          1
+        ],
+        [
+          54601,
+          1
+        ],
+        [
+          141961,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 20401,
+      "strippedQuotientSHA256": "d02f7b7c1e943331bf2e54a52eef90758ae44d8a8441d5e92484b50764e5065e",
+      "uniqueExpandedEntries": 16451,
+      "wholeProductBits": 484913,
+      "wholeProductSHA256": "2c1abd3829438e21d12697103d49c3c3737d3e33c5407669b8f6559fa894eb18"
+    },
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 26389,
+      "rankCardinalityCaps": 792,
+      "rawExpandedEntries": 20132,
+      "relativeGapApprox": 0.007225505678173168,
+      "sourceKnownPowers": [
+        [
+          5,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          29,
+          2
+        ],
+        [
+          59,
+          1
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          131,
+          1
+        ],
+        [
+          233,
+          1
+        ],
+        [
+          521,
+          1
+        ],
+        [
+          911,
+          1
+        ],
+        [
+          1217,
+          1
+        ],
+        [
+          2081,
+          1
+        ],
+        [
+          5279,
+          1
+        ],
+        [
+          7541,
+          1
+        ],
+        [
+          17291,
+          1
+        ],
+        [
+          19489,
+          1
+        ],
+        [
+          24571,
+          1
+        ],
+        [
+          50051,
+          1
+        ],
+        [
+          158341,
+          1
+        ],
+        [
+          13195001,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 18106,
+      "strippedQuotientSHA256": "887bedd4062ffdab0d01109afd77dbcf396e20352efd261f8f7ccd1271c5ad0f",
+      "uniqueExpandedEntries": 13881,
+      "wholeProductBits": 412537,
+      "wholeProductSHA256": "9d586b765914934c24e1f58cc571c972006305a7434a1b4e9786f28f6c4cfc6e"
+    },
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 22868,
+      "rankCardinalityCaps": 665,
+      "rawExpandedEntries": 21398,
+      "relativeGapApprox": 0.0010618051789623517,
+      "sourceKnownPowers": [
+        [
+          2,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          53,
+          1
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          109,
+          1
+        ],
+        [
+          197,
+          1
+        ],
+        [
+          421,
+          1
+        ],
+        [
+          593,
+          1
+        ],
+        [
+          1693,
+          1
+        ],
+        [
+          4157,
+          1
+        ],
+        [
+          19801,
+          1
+        ],
+        [
+          38933,
+          1
+        ],
+        [
+          45737,
+          1
+        ],
+        [
+          87121,
+          1
+        ],
+        [
+          1378673,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 15718,
+      "strippedQuotientSHA256": "e47c27009bcdc22af8340cc014d160c901fd03ed2974dff3316ded845fb4c92d",
+      "uniqueExpandedEntries": 17576,
+      "wholeProductBits": 452502,
+      "wholeProductSHA256": "23e2b232721c9b8c51c9699c6990e961782e44c6f047c755b396d805a74b3adf"
+    },
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 30845,
+      "rankCardinalityCaps": 849,
+      "rawExpandedEntries": 27652,
+      "relativeGapApprox": 0.0018671271346092824,
+      "sourceKnownPowers": [
+        [
+          2,
+          3
+        ],
+        [
+          193,
+          1
+        ],
+        [
+          317,
+          1
+        ],
+        [
+          389,
+          1
+        ],
+        [
+          953,
+          1
+        ],
+        [
+          3299,
+          1
+        ],
+        [
+          2930371,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 21343,
+      "strippedQuotientSHA256": "d928b00e20eb1ac6cb752ab9330728f11eac9c2e71388657a0ea5b8d21ae0422",
+      "uniqueExpandedEntries": 15648,
+      "wholeProductBits": 638382,
+      "wholeProductSHA256": "99b7e4fe8d7592d5d0ef0aa933c4cd1580f4bb49cfdf62820c75102170f39914"
+    },
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 21305,
+      "rankCardinalityCaps": 608,
+      "rawExpandedEntries": 21184,
+      "relativeGapApprox": 0.0018471146456733277,
+      "sourceKnownPowers": [
+        [
+          2,
+          3
+        ],
+        [
+          269,
+          1
+        ],
+        [
+          317,
+          1
+        ],
+        [
+          953,
+          1
+        ],
+        [
+          4021,
+          1
+        ],
+        [
+          116849,
+          1
+        ],
+        [
+          26099851,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 14708,
+      "strippedQuotientSHA256": "3b60e6e653c5cc46cc02b28b5136a5466b836a6ba419cdd4a77a5b7a762c0abc",
+      "uniqueExpandedEntries": 11949,
+      "wholeProductBits": 460981,
+      "wholeProductSHA256": "9941d1eea6ab323fe117ff8198d7558b69cbfab98a0f62ed56cc82e0b15dc3aa"
+    },
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 21163,
+      "rankCardinalityCaps": 620,
+      "rawExpandedEntries": 19014,
+      "relativeGapApprox": 0.0023229616392585503,
+      "sourceKnownPowers": [
+        [
+          3,
+          1
+        ],
+        [
+          43,
+          1
+        ],
+        [
+          73,
+          1
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          149,
+          1
+        ],
+        [
+          199,
+          1
+        ],
+        [
+          233,
+          1
+        ],
+        [
+          307,
+          1
+        ],
+        [
+          521,
+          1
+        ],
+        [
+          1627,
+          1
+        ],
+        [
+          2221,
+          1
+        ],
+        [
+          5147,
+          1
+        ],
+        [
+          6733,
+          1
+        ],
+        [
+          8581,
+          1
+        ],
+        [
+          11987,
+          1
+        ],
+        [
+          21163,
+          1
+        ],
+        [
+          90481,
+          1
+        ],
+        [
+          205129,
+          1
+        ],
+        [
+          1365079,
+          1
+        ],
+        [
+          2476189,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 14469,
+      "strippedQuotientSHA256": "76374678fa59acffbf60342c6771929fe8276cd72ebb8de0737853373c3b7a88",
+      "uniqueExpandedEntries": 12843,
+      "wholeProductBits": 405454,
+      "wholeProductSHA256": "02a6e4cc960fb62325f6e92b2c314479736b88eacd42ed5ecbeeaf19857c9888"
+    },
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 19550,
+      "rankCardinalityCaps": 552,
+      "rawExpandedEntries": 20724,
+      "relativeGapApprox": 0.0008058590149094536,
+      "sourceKnownPowers": [
+        [
+          2,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          97,
+          1
+        ],
+        [
+          113,
+          1
+        ],
+        [
+          293,
+          1
+        ],
+        [
+          421,
+          1
+        ],
+        [
+          797,
+          1
+        ],
+        [
+          3457,
+          1
+        ],
+        [
+          3529,
+          1
+        ],
+        [
+          13033,
+          1
+        ],
+        [
+          42293,
+          1
+        ],
+        [
+          46649,
+          1
+        ],
+        [
+          54833,
+          1
+        ],
+        [
+          91237,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 13422,
+      "strippedQuotientSHA256": "ad3a7b6607267605d9c560e35aa099bed5ced6256107b5691e28e4b75612980a",
+      "uniqueExpandedEntries": 16856,
+      "wholeProductBits": 456791,
+      "wholeProductSHA256": "5083e54d7dfe6179a5f0390b981fd53d944b2cb7a12f4bb545011266f1cf92a8"
+    },
+    {
+      "exactCoprime": 1,
+      "exactSamePositiveGap": true,
+      "n": 28909,
+      "rankCardinalityCaps": 838,
+      "rawExpandedEntries": 21686,
+      "relativeGapApprox": 0.01027241148387532,
+      "sourceKnownPowers": [
+        [
+          5,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          97,
+          1
+        ],
+        [
+          353,
+          1
+        ],
+        [
+          491,
+          1
+        ],
+        [
+          709,
+          1
+        ],
+        [
+          911,
+          1
+        ],
+        [
+          1181,
+          1
+        ],
+        [
+          1471,
+          1
+        ],
+        [
+          8969,
+          1
+        ],
+        [
+          12391,
+          1
+        ],
+        [
+          35401,
+          1
+        ],
+        [
+          75521,
+          1
+        ],
+        [
+          433651,
+          1
+        ],
+        [
+          545161,
+          1
+        ],
+        [
+          676493,
+          1
+        ],
+        [
+          867301,
+          1
+        ],
+        [
+          4307591,
+          1
+        ],
+        [
+          8644091,
+          1
+        ]
+      ],
+      "strippedQuotientBits": 19805,
+      "strippedQuotientSHA256": "8e989105dfa14df1156d2efc10d0a94f1b353018c071fa16c94c2d5f8ebed345",
+      "uniqueExpandedEntries": 15025,
+      "wholeProductBits": 471089,
+      "wholeProductSHA256": "965bcceb8a968cb94a798f9f634d889f7d0a3b7ea344bfddcbb7f6d87f278a0c"
+    }
+  ],
+  "scope": "Fixed 12 exact numeric replays, not Lean- or stock-verified.",
+  "totalRawEntries": 269578
+}

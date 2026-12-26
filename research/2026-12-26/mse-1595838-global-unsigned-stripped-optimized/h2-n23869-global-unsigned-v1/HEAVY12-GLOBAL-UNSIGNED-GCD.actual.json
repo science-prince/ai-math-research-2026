@@ -1,0 +1,264 @@
+{
+  "allUniqueCandidateChecks": 22454,
+  "exactPositiveRows": 12,
+  "newLowerFibonacciPrimeIncidences": 19,
+  "runs": [
+    {
+      "cardinalityBoundSum": 806,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "8383537ee98fd563f326f2cf6437d6e3f0d6be5d6d1571986f908fbe0c9e000a",
+        "b2a56e390641434e4ddccfb942afd99e91bab5466bf8caf8f10e3011c054db96"
+      ],
+      "firstCandidateMultiplicity": 4680,
+      "lower": 29204,
+      "n": 29204,
+      "newUniqueAP": 2651,
+      "newVerifiedSupport": [
+        4000949,
+        33643009
+      ],
+      "oldUniqueAP": 2653,
+      "productBits": 60535,
+      "productSHA256": "76faa1fada0e1080abaab912e9d63a123d91e5510e1bf90429732376d76fe36f",
+      "relativeGapApprox": 0.00016439926869079842,
+      "strippedCandidateGCD": 1,
+      "upper": 29205
+    },
+    {
+      "cardinalityBoundSum": 716,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "9b21f3705fcc74b1901f76996c7228a620ebb7c4700d3a82cd91e4ab1b0d6424",
+        "933b1cd7ec79ecf6987cbb372f2973eee19212e6023f352b9aee270caf95ee03"
+      ],
+      "firstCandidateMultiplicity": 3024,
+      "lower": 23870,
+      "n": 23869,
+      "newUniqueAP": 1677,
+      "newVerifiedSupport": [
+        347821,
+        1288981,
+        20910121
+      ],
+      "oldUniqueAP": 1680,
+      "productBits": 34385,
+      "productSHA256": "7c87e1d0a792b8330ba58a1bfa1173ded3c7a1fb8ee468d5c29da84034097598",
+      "relativeGapApprox": 0.0009100098491515634,
+      "strippedCandidateGCD": 1,
+      "upper": 23869
+    },
+    {
+      "cardinalityBoundSum": 825,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "74f48cc5e5699e1e9d8790bb06342f6405e3b507e9f132fc8301b816f8cc7b3b",
+        "41137e4d2b038a5a70ee7de8e01c114094a0cf8b4ecb0249e01f1d433d926771"
+      ],
+      "firstCandidateMultiplicity": 3767,
+      "lower": 29348,
+      "n": 29347,
+      "newUniqueAP": 2251,
+      "newVerifiedSupport": [],
+      "oldUniqueAP": 2251,
+      "productBits": 52025,
+      "productSHA256": "2b312ab5247906bc80962ffc9408b6e85d5f3e30148d9485eba3f7b345cc59a4",
+      "relativeGapApprox": 0.0009341286502927712,
+      "strippedCandidateGCD": 1,
+      "upper": 29347
+    },
+    {
+      "cardinalityBoundSum": 638,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "47e8c2a0f2298fecc81d58155030dd9df87dab51659aafc150a100cd75b9133c",
+        "f4be1a61815f186b162b386c8580b8d00f63a4eb180bb8ff55937998aa88986f"
+      ],
+      "firstCandidateMultiplicity": 2533,
+      "lower": 20930,
+      "n": 20929,
+      "newUniqueAP": 1419,
+      "newVerifiedSupport": [],
+      "oldUniqueAP": 1419,
+      "productBits": 29000,
+      "productSHA256": "cced61a88b46fe39ae4efd6ac491b491d52743c37259ca471b225c0013ef6a91",
+      "relativeGapApprox": 0.001474860321036208,
+      "strippedCandidateGCD": 1,
+      "upper": 20929
+    },
+    {
+      "cardinalityBoundSum": 873,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "cdd6419ef95c631f40682ac9ae14e6d2a57c5a73f363dc7254dd045c9f80d5af",
+        "677a95348828df50b19d4d9527aa812411a6dd6fff33b3b1b42cd3b822f6b2bf"
+      ],
+      "firstCandidateMultiplicity": 3323,
+      "lower": 29750,
+      "n": 29749,
+      "newUniqueAP": 1968,
+      "newVerifiedSupport": [],
+      "oldUniqueAP": 1968,
+      "productBits": 42582,
+      "productSHA256": "d5b5bf58c0377840a147ec17529a9a4cd0dded4c5d68d6399530cac871cf6e89",
+      "relativeGapApprox": 0.0017737846438531759,
+      "strippedCandidateGCD": 1,
+      "upper": 29749
+    },
+    {
+      "cardinalityBoundSum": 792,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "c4b96c001f59e6ad508b87f39d1325afbee0f6a16ac5e5494d536489a9d9a165",
+        "021e41260ad76292329714c960332142c3d882d1d8fad52c14d3e64896da0ccc"
+      ],
+      "firstCandidateMultiplicity": 2946,
+      "lower": 26390,
+      "n": 26389,
+      "newUniqueAP": 1664,
+      "newVerifiedSupport": [
+        158341,
+        13195001
+      ],
+      "oldUniqueAP": 1666,
+      "productBits": 35290,
+      "productSHA256": "b6a1fca36f0c97b205772e6efc807f420dc4a13c53fd3f64cb664e966c9b9ce6",
+      "relativeGapApprox": 0.007225505678173168,
+      "strippedCandidateGCD": 1,
+      "upper": 26389
+    },
+    {
+      "cardinalityBoundSum": 665,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "face3be368b482e5cb6b3700e43278bd8750a7cfb93bd65035af51c417788f0c",
+        "3c8131de5e9bc78278d9374c3b5f2a2ce08f4bd3209e1aee39266eeffda16268"
+      ],
+      "firstCandidateMultiplicity": 3102,
+      "lower": 22869,
+      "n": 22868,
+      "newUniqueAP": 2546,
+      "newVerifiedSupport": [
+        1378673
+      ],
+      "oldUniqueAP": 2547,
+      "productBits": 56187,
+      "productSHA256": "35f324d528c7f883d7b019a2dd023999bbc3b3357f58a060061ab917cc65c49b",
+      "relativeGapApprox": 0.0010618051789623517,
+      "strippedCandidateGCD": 1,
+      "upper": 22868
+    },
+    {
+      "cardinalityBoundSum": 849,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "e4460d490a8b0aa1fab3a2e6fc3b03b0d9021809c67ee140f4a4a315a2eda0af",
+        "853e11e3478d053b1a7e1aaccc839dfc68496ac0c8ebdccf93b377fa209102ba"
+      ],
+      "firstCandidateMultiplicity": 3860,
+      "lower": 30846,
+      "n": 30845,
+      "newUniqueAP": 1617,
+      "newVerifiedSupport": [
+        2930371
+      ],
+      "oldUniqueAP": 1618,
+      "productBits": 37986,
+      "productSHA256": "6fa8abd0cec08896577cb6b8d4facd8f7942d8feae8e282417a867ba3df31274",
+      "relativeGapApprox": 0.0018671271346092824,
+      "strippedCandidateGCD": 1,
+      "upper": 30845
+    },
+    {
+      "cardinalityBoundSum": 608,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "9dcfdff70c21e3322aac92d426639f201224d5e2520caf3f8fa21d77db942008",
+        "19b49f817c8a897ecbd43fcadfe031c4dd58f588ec55dac9127b2cd4e4d61e4e"
+      ],
+      "firstCandidateMultiplicity": 2985,
+      "lower": 21306,
+      "n": 21305,
+      "newUniqueAP": 1231,
+      "newVerifiedSupport": [
+        26099851
+      ],
+      "oldUniqueAP": 1232,
+      "productBits": 27104,
+      "productSHA256": "aeb3846eb352e43ccaaf2668cf5a7d7e0743b225a323f1cdee047267eb7c80e4",
+      "relativeGapApprox": 0.0018471146456733277,
+      "strippedCandidateGCD": 1,
+      "upper": 21305
+    },
+    {
+      "cardinalityBoundSum": 620,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "2c3968e78d6efa4d1ef304147e756aa9ef363de5a7cd98d9ef40c5863d8d7030",
+        "452f3ce581a4576b93c96775b8d78f7df0096fe7db78ec81ff2b34777be59b72"
+      ],
+      "firstCandidateMultiplicity": 2868,
+      "lower": 21164,
+      "n": 21163,
+      "newUniqueAP": 1685,
+      "newVerifiedSupport": [
+        205129,
+        1365079,
+        2476189
+      ],
+      "oldUniqueAP": 1688,
+      "productBits": 37106,
+      "productSHA256": "48ccf12026b14d84f691cae2a959e00b5676b262642476bff7c49f71ad43dc85",
+      "relativeGapApprox": 0.0023229616392585503,
+      "strippedCandidateGCD": 1,
+      "upper": 21163
+    },
+    {
+      "cardinalityBoundSum": 552,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "f3a48937c513b2bc3d2ab4937e87085352a0f3b2e996fb7b1f244557255ca295",
+        "84753083d1b55d90784727e06bbf6e8efc43116328f85c01f214eba83ab908b1"
+      ],
+      "firstCandidateMultiplicity": 2616,
+      "lower": 19551,
+      "n": 19550,
+      "newUniqueAP": 2073,
+      "newVerifiedSupport": [],
+      "oldUniqueAP": 2073,
+      "productBits": 47010,
+      "productSHA256": "f2dab804d6d4bd6689b830aa494dc7d958e723ff88309e2a630547544556d805",
+      "relativeGapApprox": 0.0008058590149094536,
+      "strippedCandidateGCD": 1,
+      "upper": 19550
+    },
+    {
+      "cardinalityBoundSum": 838,
+      "exactGap": true,
+      "exactRelativeGapSHA256": [
+        "0e55c9a9c12348989968b3651cd063550a717c014da6c5b918bba03e78b8efea",
+        "db0140bfa994273a4c8ed61b58f57ec4915f5626c87c93d7798ebec4dea1729f"
+      ],
+      "firstCandidateMultiplicity": 2946,
+      "lower": 28910,
+      "n": 28909,
+      "newUniqueAP": 1672,
+      "newVerifiedSupport": [
+        433651,
+        545161,
+        676493,
+        867301,
+        4307591,
+        8644091
+      ],
+      "oldUniqueAP": 1678,
+      "productBits": 37493,
+      "productSHA256": "c9d7ac4d0d65636150fb1d915dee1ba93e3ea2390c56bf8d271188af95264dff",
+      "relativeGapApprox": 0.01027241148387532,
+      "strippedCandidateGCD": 1,
+      "upper": 28909
+    }
+  ],
+  "scope": "Exact arithmetic on fixed 12 rows, no Lean or official verdict.",
+  "sourceSHA256": "e0316982b481c0f69f25bca2cafab3e4a15753dacd43a2a52b0346c1c862a2f8"
+}

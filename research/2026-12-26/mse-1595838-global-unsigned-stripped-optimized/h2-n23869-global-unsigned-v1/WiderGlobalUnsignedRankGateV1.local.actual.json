@@ -1,0 +1,66 @@
+{
+  "diagnostics": [],
+  "exit": 0,
+  "guard": null,
+  "minAvailableKiB": 6565080,
+  "module": 1,
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderGlobalUnsignedRankGateV1.admittedCoprime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderGlobalUnsignedRankGateV1.budgetFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderGlobalUnsignedRankGateV1.candidateMembership": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderGlobalUnsignedRankGateV1.excludedByGcd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderGlobalUnsignedRankGateV1.productDvdBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderGlobalUnsignedRankGateV1.rankForms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderGlobalUnsignedRankGateV1.uniformEuler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2188036,
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedPrerequisiteReceipts": {},
+  "pinnedWheelActualSHA": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+  "rawBytes": 704,
+  "rawSHA256": "b87e4e573ff786f31f9bdea0893d410b7b7bd0425d597cf36acd846fedda89e7",
+  "resultingArtifacts": [
+    [
+      "WiderGlobalUnsignedRankGateV1.olean",
+      291056,
+      "60f69400e8a90ef84e05d7cab81678ad97b14cd0d11a17c0cb64ab2c75c13717"
+    ]
+  ],
+  "source": [
+    "WiderGlobalUnsignedRankGateV1.lean",
+    7297,
+    "a3ab35a974033ac39998ac09fe1026d405b2fcc91365bcb2b099a94c130a220f"
+  ],
+  "startAvailableKiB": 6794456,
+  "strictGenericDraftVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 3.8429
+}
