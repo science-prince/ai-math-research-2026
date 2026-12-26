@@ -1,0 +1,40 @@
+{
+  "cpuSecOldNew": [
+    12.7172,
+    10.8803
+  ],
+  "genericReceipt": "6455a403dd257bc270a726fdae1182aa9be78d1fbc8231a39eb1333e04b1e189",
+  "matchedRowCount": 96,
+  "matchedWindowStarts": [
+    13365,
+    18997,
+    15029
+  ],
+  "measuredPeakFractionSaved": 0.04969026004524979,
+  "measuredWallFractionSaved": 0.14212556997544723,
+  "newOriginalComparisonCases": 0,
+  "officialStockVerified": false,
+  "oldReceipt": "0cf49ad9cdbbd4b96a282ad74b5441fa2cd6342daf048df9542c5cb0798f0bba",
+  "oleanBytesOldNew": [
+    10080,
+    965432
+  ],
+  "peakRSSKiBOldNew": [
+    2699684,
+    2565536
+  ],
+  "priorFailureReceipt": "bcbb9ac6ad6d60372a4e119f9b70e8eedbfffba28f0fba8e91694c8064cdb060",
+  "registeredH2": "13365\u201319412",
+  "scope": "Local paired 96-row test only, not the full child.",
+  "sharedReceipt": "98aa851c6ca747077d140b434ec05bd81af1907a2c1cffc969ce43bbaca3f7d8",
+  "staticEqualityEndpoints": 6237,
+  "staticPlanSHA256": "eb08f0e39d93a134c1af404d451fc908fd64e068b2f456798b2c5306dbb7131d",
+  "staticProxyOldNew": [
+    2009616,
+    390000
+  ],
+  "wallSecOldNew": [
+    12.8295,
+    11.0061
+  ]
+}

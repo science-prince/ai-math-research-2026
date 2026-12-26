@@ -1,0 +1,49 @@
+{
+  "axes": {
+    "WiderH2RankWindowCacheV1.cached_sound": [
+      "propext",
+      "sorryAx",
+      "Quot.sound"
+    ],
+    "WiderH2RankWindowCacheV1.get_active_prepare": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2RankWindowCacheV1.support_active": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2RankWindowCacheV1.support_rankPairs": [
+      "propext"
+    ]
+  },
+  "capKiB": 4456448,
+  "caseCredit": 0,
+  "comparisonSamples": [],
+  "compilerIdle": true,
+  "cpuSystemSec": 0.8304,
+  "cpuUserSec": 2.2053,
+  "deadlineSec": 90,
+  "exit": 1,
+  "guard": null,
+  "guardSHA256": "69ae7bad850b3e5671f1c4a8dc74ca32c0a705bd284c06dc27dfefd51473f8ca",
+  "linuxRusageMaxRSSKiB": 2181800,
+  "minAvailableKiB": 7260156,
+  "minFloorKiB": 1572864,
+  "nonAuditLogTail": "WiderH2RankWindowCacheV1.lean:45:15: error: This simp argument is unused:\n  e\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Bool.false_and]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nWiderH2RankWindowCacheV1.lean:46:15: error: This simp argument is unused:\n  e\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Bool.true_and]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nWiderH2RankWindowCacheV1.lean:71:45: error: unsolved goals\ncase false\na w i : \u2115\nh : i < w\nh0 : (prepare (active a w) a w).getD i [] = WiderFrontBridge.front (a + i)\nh1 : (prepare (active a w) a w).getD (i + 1) [] = WiderFrontBridge.front (a + (i + 1))\n\u22a2 (prepare (active a w) a w)[i]?.getD [] = WiderFrontBridge.front (a + i) \u2227\n    (prepare (active a w) a w)[i + 1]?.getD [] = WiderFrontBridge.front (a + (i + 1))\n\ncase true\na w i : \u2115\nh : i < w\nh0 : (prepare (active a w) a w).getD i [] = WiderFrontBridge.front (a + i)\nh1 : (prepare (active a w) a w).getD (i + 1) [] = WiderFrontBridge.front (a + (i + 1))\n\u22a2 (prepare (active a w) a w)[i + 1]?.getD [] = WiderFrontBridge.front (a + (i + 1)) \u2227\n    (prepare (active a w) a w)[i]?.getD [] = WiderFrontBridge.front (a + i)\nWiderH2RankWindowCacheV1.lean:74:58: error: This simp argument is unused:\n  h0\n\nHint: Omit it from the simp argument list.\n  [apply] simp [packetRow, WiderFrontBaseline.smallRow, h1, Nat.add_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nWiderH2RankWindowCacheV1.lean:74:61: error: This simp argument is unused:\n  h1\n\nHint: Omit it from the simp argument list.\n  [apply] simp [packetRow, WiderFrontBaseline.smallRow, h0, Nat.add_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+  "officialStockVerified": false,
+  "oleanBytes": null,
+  "oleanSHA256": null,
+  "peakRSSKiB": 2180620,
+  "priorModuleReceipt": null,
+  "rawBytes": 2152,
+  "rawSHA256": "454a5730a54141138eece3ad718513d34535ec2a11f0100063ae8d317e3cea4c",
+  "role": "generic",
+  "sourceBytes": 4418,
+  "sourceSHA256": "e3fc4d9f92253255b56524e49fe788679d6f1660702457d0a9ee00899d9bdaaa",
+  "startAvailableKiB": 7491836,
+  "staticSHA256": "eb08f0e39d93a134c1af404d451fc908fd64e068b2f456798b2c5306dbb7131d",
+  "strictOk": false,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 3.3188
+}

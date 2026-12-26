@@ -1,0 +1,7 @@
+# Windowed rank support: verified equality and a matched pilot
+
+If the interval is [a,a+w], a rank r can divide an endpoint only if a ≤ ⌊(a+w)/r⌋r. For a retained list, share the 33 exact supports of consecutive endpoints for the 32 original comparison rows; the divisibility, Euler bound, wheel and residual logic do not change. The generic Lean bridge was checked, including cached_sound, under trust=0 and warnings-as-errors, with only propext and Quot.sound. The previous syntax-only failure is preserved separately.
+
+Independent exact replay of all 189 windows matched all 6,237 endpoint supports, counting shared boundary endpoints once per window. The shareable rank tests proxy 2,009,616 to 390,000 is an operation-count comparison, not elapsed time or RAM. The matched, actually measured Lean A/B used the same three original 32-row windows starting at 13,365, 18,997 and 15,029, exactly the same route words. Old vs shared: 12.8295 vs 11.0061 elapsed seconds, 12.7172 vs 10.8803 CPU seconds, and peak RSS 2,699,684 vs 2,565,536 KiB. These are a 14% time and 5% peak saving in the sample, but the compiled objects were 10,080 vs 965,432 bytes. Compiled object size is not the measured peak; large-object growth is a reason to test packed certificates before extrapolating to the full file.
+
+This is neither a new original comparison case nor an accepted direct H2 child, and no full-file stock run took place. The exact source inputs and both receipts are preserved. The proof remains private until the unchanged checker accepts it.

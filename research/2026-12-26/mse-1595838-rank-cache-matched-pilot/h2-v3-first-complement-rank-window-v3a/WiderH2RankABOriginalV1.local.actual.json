@@ -1,0 +1,49 @@
+{
+  "axes": {
+    "WiderH2RankABOriginalV1.exact13365": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2RankABOriginalV1.exact15029": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2RankABOriginalV1.exact18997": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "capKiB": 4456448,
+  "caseCredit": 0,
+  "comparisonSamples": [
+    13365,
+    18997,
+    15029
+  ],
+  "compilerIdle": true,
+  "cpuSystemSec": 0.7858,
+  "cpuUserSec": 11.9314,
+  "deadlineSec": 90,
+  "exit": 0,
+  "guard": null,
+  "guardSHA256": "a8d11a5eb31687917ddda32d4cc1e7b2659fa75d781025005e261b7225b44c10",
+  "linuxRusageMaxRSSKiB": 2699672,
+  "minAvailableKiB": 6644476,
+  "minFloorKiB": 1572864,
+  "nonAuditLogTail": "",
+  "officialStockVerified": false,
+  "oleanBytes": 10080,
+  "oleanSHA256": "3a85f43c76b9d72186322aac2959ae2469549be17fabd16d7331909bb8cb608f",
+  "peakRSSKiB": 2699684,
+  "priorModuleReceipt": null,
+  "rawBytes": 234,
+  "rawSHA256": "2cb46ebc43e8f20fb3f58407dbf07f013cc1f1642682bfa477665b1c6125c036",
+  "role": "old",
+  "sourceBytes": 927,
+  "sourceSHA256": "b8c700d58521c53fcc71571a3c6201b395ef333a3c3ca3ced26032c7b28e7904",
+  "startAvailableKiB": 7375860,
+  "staticSHA256": "eb08f0e39d93a134c1af404d451fc908fd64e068b2f456798b2c5306dbb7131d",
+  "strictOk": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 12.8295
+}

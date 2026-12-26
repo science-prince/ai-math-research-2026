@@ -1,0 +1,48 @@
+{
+  "axes": {
+    "WiderH2RankWindowCacheV2.cached_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2RankWindowCacheV2.get_active_prepare": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2RankWindowCacheV2.support_active": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderH2RankWindowCacheV2.support_rankPairs": [
+      "propext"
+    ]
+  },
+  "capKiB": 4456448,
+  "caseCredit": 0,
+  "comparisonSamples": [],
+  "compilerIdle": true,
+  "cpuSystemSec": 0.82,
+  "cpuUserSec": 1.8401,
+  "deadlineSec": 90,
+  "exit": 0,
+  "guard": null,
+  "guardSHA256": "a8d11a5eb31687917ddda32d4cc1e7b2659fa75d781025005e261b7225b44c10",
+  "linuxRusageMaxRSSKiB": 2193480,
+  "minAvailableKiB": 7205792,
+  "minFloorKiB": 1572864,
+  "nonAuditLogTail": "",
+  "officialStockVerified": false,
+  "oleanBytes": 186904,
+  "oleanSHA256": "3b426f2735067e2beacacf556c7f596fba8743e06aaf11697d9ac22a0a0ac8ba",
+  "peakRSSKiB": 2181360,
+  "priorModuleReceipt": null,
+  "rawBytes": 325,
+  "rawSHA256": "3f568487e22b6e532f6df0836f130787fbec50250e2cf5bb676145648f1b9659",
+  "role": "generic",
+  "sourceBytes": 4569,
+  "sourceSHA256": "f64530b477623d18b124710a47d98116f87ea535fb08a42cb703bc7c09670412",
+  "startAvailableKiB": 7440004,
+  "staticSHA256": "eb08f0e39d93a134c1af404d451fc908fd64e068b2f456798b2c5306dbb7131d",
+  "strictOk": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 2.8801
+}

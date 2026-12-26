@@ -1,0 +1,4 @@
+'WiderH2RankWindowCacheV2.support_rankPairs' depends on axioms: [propext]
+'WiderH2RankWindowCacheV2.support_active' depends on axioms: [propext, Quot.sound]
+'WiderH2RankWindowCacheV2.get_active_prepare' depends on axioms: [propext, Quot.sound]
+'WiderH2RankWindowCacheV2.cached_sound' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,48 @@
+WiderH2RankWindowCacheV1.lean:45:15: error: This simp argument is unused:
+  e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WiderH2RankWindowCacheV1.lean:46:15: error: This simp argument is unused:
+  e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WiderH2RankWindowCacheV1.lean:71:45: error: unsolved goals
+case false
+a w i : ℕ
+h : i < w
+h0 : (prepare (active a w) a w).getD i [] = WiderFrontBridge.front (a + i)
+h1 : (prepare (active a w) a w).getD (i + 1) [] = WiderFrontBridge.front (a + (i + 1))
+⊢ (prepare (active a w) a w)[i]?.getD [] = WiderFrontBridge.front (a + i) ∧
+    (prepare (active a w) a w)[i + 1]?.getD [] = WiderFrontBridge.front (a + (i + 1))
+
+case true
+a w i : ℕ
+h : i < w
+h0 : (prepare (active a w) a w).getD i [] = WiderFrontBridge.front (a + i)
+h1 : (prepare (active a w) a w).getD (i + 1) [] = WiderFrontBridge.front (a + (i + 1))
+⊢ (prepare (active a w) a w)[i + 1]?.getD [] = WiderFrontBridge.front (a + (i + 1)) ∧
+    (prepare (active a w) a w)[i]?.getD [] = WiderFrontBridge.front (a + i)
+WiderH2RankWindowCacheV1.lean:74:58: error: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [packetRow, WiderFrontBaseline.smallRow, h1, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WiderH2RankWindowCacheV1.lean:74:61: error: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [packetRow, WiderFrontBaseline.smallRow, h0, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'WiderH2RankWindowCacheV1.support_rankPairs' depends on axioms: [propext]
+'WiderH2RankWindowCacheV1.support_active' depends on axioms: [propext, Quot.sound]
+'WiderH2RankWindowCacheV1.get_active_prepare' depends on axioms: [propext, Quot.sound]
+'WiderH2RankWindowCacheV1.cached_sound' depends on axioms: [propext, sorryAx, Quot.sound]
