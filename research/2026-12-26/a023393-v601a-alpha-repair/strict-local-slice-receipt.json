@@ -1,0 +1,17 @@
+{
+  "elapsed": 7.989596,
+  "exit": 0,
+  "expectedRelativePath": "proofs/oeis-a023393.R1.H2.R2.H1.R1.H4.R1.H4.R1.H3.lean",
+  "localSliceBytes": 5781,
+  "localSliceSHA256": "decb51357353ad7f65cd3a30acfc728ec7e4fe93b175bfbca62f37762435c273",
+  "newBlob": "4ae3583ed59496848edf33a47f7b7a05b6952e7c",
+  "newBytes": 519299,
+  "newSHA256": "c9509d60cc6d7c91af0eab4b4de0accde0fd6d5aace18c7dcc9b88445c7c2870",
+  "oldBytes": 519297,
+  "oldSHA256": "992aab69d712c2ec93d93061a901aa94afdc739c43829c29d65718190c5394aa",
+  "peakKiB": 2450392,
+  "preflightKiB": 6123004,
+  "scope": "two binder alpha-renames; not full stock pass",
+  "stderr": "",
+  "stdout": "'A023393HighestSimpleGates.no_four_of_three_asym' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ThreeLowFourHighCapacity.capacity_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

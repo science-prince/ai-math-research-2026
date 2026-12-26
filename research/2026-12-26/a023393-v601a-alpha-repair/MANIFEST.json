@@ -1,0 +1,82 @@
+{
+  "stage": "A023393 V601a",
+  "scope": "stock previous rejection, two-label alpha repair and local slice pass only",
+  "verifiedOriginalStockRules": {
+    "tools/check.sh": {
+      "gitBlob": "d399e72ec239fd59ca92b7bc720d42580d471c12",
+      "sha256": "abdf1a2f5d7f981c146e1ac3b7576aaccc53c746022b068c4ee096ae6cb8e7b1",
+      "bytes": 24930
+    },
+    "tools/oma_stage.lean": {
+      "gitBlob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "sha256": "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4",
+      "bytes": 3990
+    },
+    "tools/oma_guard.lean": {
+      "gitBlob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+      "sha256": "026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f",
+      "bytes": 7009
+    },
+    "tools/lint.py": {
+      "gitBlob": "b8bb36bea38d803f3297a3d4b675f6c919177073",
+      "sha256": "6bf0eefe1b61aaff666b0c24d4ce57fe5ca7c61966083ad88cc43e7d8f043eda",
+      "bytes": 76041
+    }
+  },
+  "artifact": {
+    "A023393-V601a-exact-stock-source-v1.tar.gz": {
+      "bytes": 183935,
+      "sha256": "7dbc0eb6bd551a84e4be0bf56fe0df20d1aff8e18513d7cfb014eadb1347fe9b"
+    },
+    "README.md": {
+      "bytes": 2287,
+      "sha256": "5284cb39455e095f1054ed4ddca32a376bb766f8f56fae77962167eeb7cf79fb"
+    },
+    "V601a.minimal.diff": {
+      "bytes": 664,
+      "sha256": "8caf4cf4ced9e969b824056c14805b95594a10396faad591a442d981238623b5"
+    },
+    "V601a.official.lean": {
+      "bytes": 519299,
+      "sha256": "c9509d60cc6d7c91af0eab4b4de0accde0fd6d5aace18c7dcc9b88445c7c2870"
+    },
+    "capacity-syntax-slice.lean": {
+      "bytes": 5781,
+      "sha256": "decb51357353ad7f65cd3a30acfc728ec7e4fe93b175bfbca62f37762435c273"
+    },
+    "original-runtime-receipt-index.json": {
+      "bytes": 938,
+      "sha256": "e401073bf394ab2bcd14a48cd3fa0e92412087bee4329f8620818b6109d9bf28"
+    },
+    "original-stderr.log": {
+      "bytes": 99,
+      "sha256": "4f777c6542a766d5c219012c14d32ef5e880cc7cb90c38023eb5a10c76413de9"
+    },
+    "original-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-verdict.json": {
+      "bytes": 941,
+      "sha256": "ff1161fea1d3d54a98bb91c82a4471685ec018cf942a82218fd272c5a9fd48f9"
+    },
+    "strict-local-slice-receipt.json": {
+      "bytes": 875,
+      "sha256": "80d1da860f8c3c4eff86560b049b535bcffd3ee3cf596283545fcba99588864e"
+    },
+    "verify-alpha-repair.py": {
+      "bytes": 3843,
+      "sha256": "656a053e09295d8ecd508a4296188429f4594159fc976971fc304a60761a557f"
+    }
+  },
+  "pinnedInputs": {
+    "lts-research-recovery/20261226-deeper-v756p1-stock/A023393-V601-exact-stock-source-v1.tar.gz": {
+      "bytes": 183925,
+      "sha256": "d72e1d2246a48887d2eaaf2e76c59e557469fdd29c746b0eb3d6921d69f7fc18"
+    },
+    "lts-research-recovery/20261225-deeper-v602-split/V601.official.lean": {
+      "bytes": 519297,
+      "sha256": "992aab69d712c2ec93d93061a901aa94afdc739c43829c29d65718190c5394aa"
+    }
+  }
+}

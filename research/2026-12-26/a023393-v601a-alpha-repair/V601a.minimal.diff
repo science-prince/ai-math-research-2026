@@ -1,0 +1,16 @@
+--- V601.official.lean
++++ V601a.official.lean
+@@ -7266,5 +7266,5 @@
+     (lowHigh : ∀ a i,v a i≤ |x i-θ a| ∧ v a i≤ Real.pi-|x i-θ a|)
+     (high : ∀ i j,i ≠ j → x i ≤ x j → W i j ≤ x j-x i)
+-    (over : ∀ k i j,i ≠ j →
++    (hOver : ∀ k i j,i ≠ j →
+       gapCap w k < v (leftLow k) i+W i j+v (rightLow k) j) : False := by
+   let slot (i : Fin 4) := placement θ (x i)
+@@ -7277,5 +7277,5 @@
+     dsimp only [u,z]
+     rw [←E]
+-    exact over (slot i) i j h
++    exact hOver (slot i) i j h
+   exact no_four_of_three_asym slot x u z W (lowEnd θ) (highEnd θ) (gapCap w)
+     (span_le_complement anchor order sym low) SX high O
