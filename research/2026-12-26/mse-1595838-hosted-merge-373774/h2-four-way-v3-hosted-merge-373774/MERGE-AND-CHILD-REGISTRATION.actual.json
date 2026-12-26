@@ -1,0 +1,100 @@
+{
+  "baseSHA": "03a88a47f1511e4483551abe94ae2fbd09e213ba",
+  "headSHA": "53cbe3e6faa89b2af86d5fb211be17c1908e0ff0",
+  "localNativeAcceptedReductionBytes": 4884,
+  "localNativeAcceptedReductionSHA256": "0fd18cc25ce62a58d4acc739cd51f83e479257eb0c5cdf41ffeb3990d97dde74",
+  "mainBlobEqualsLocalNativeAcceptedReduction": true,
+  "mainReductionGitBlob": "c79dac2bf15672c2df3cf7c2f9919a76b2bad3bc",
+  "mainReductionPath": "reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+  "mergeCommitSHA": "aa060d4df22f1ce756d6d7e80efb662bfcf6ec33",
+  "merged": true,
+  "mergedAtUTC": "2026-12-26T10:15:32Z",
+  "nextPriority": "H2 first complement: exact original 6048 local comparisons joined; registered native stock still pending",
+  "pullNumber": 373774,
+  "pullURL": "https://github.com/lefttosolve2/open-math-agents/pull/373774",
+  "registeredChildren": [
+    {
+      "agentsObserved": null,
+      "boundsInclusive": [
+        4501,
+        13364
+      ],
+      "caseCount": 8864,
+      "exactQuotedTitlePullRequestMatchesAcrossStates": 0,
+      "exactTargetDeclarationSHA256": "df45d1e6525912c726eb7dd1c8e62a6f170a8aaf23feb4e5877d284254cc9fcd",
+      "formalConstant": "OMA.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H1",
+      "id": "mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "mainProofFile": "proofs/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean",
+      "mainProofPathHTTPStatus": 404,
+      "preservedCompatibilityPremises": 0,
+      "publicObservedAt": "2026-12-26T10:22:03.249Z",
+      "publicSnapshotBytes": 5802,
+      "publicSnapshotSHA256": "737ac7ee7aa982373eeac892c294bfa106ea4426dd003d470d883628e0e41491",
+      "registeredGET": 200,
+      "registeredPath": "https://lefttosolve.com/p/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1/agent.txt"
+    },
+    {
+      "agentsObserved": null,
+      "boundsInclusive": [
+        13365,
+        19412
+      ],
+      "caseCount": 6048,
+      "exactQuotedTitlePullRequestMatchesAcrossStates": 0,
+      "exactTargetDeclarationSHA256": "ca98701581c6a3d4b8ac4f17088b4977dd02ead8e98d1133039a58a5abb5a6c8",
+      "formalConstant": "OMA.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2",
+      "id": "mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "mainProofFile": "proofs/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+      "mainProofPathHTTPStatus": 404,
+      "preservedCompatibilityPremises": 4,
+      "publicObservedAt": "2026-12-26T10:22:03.218Z",
+      "publicSnapshotBytes": 6825,
+      "publicSnapshotSHA256": "e6caf5adfc8b4fd27193377bc88764713a343b85700e976f884930c53b582b46",
+      "registeredGET": 200,
+      "registeredPath": "https://lefttosolve.com/p/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2/agent.txt"
+    },
+    {
+      "agentsObserved": 0,
+      "boundsInclusive": [
+        19413,
+        25460
+      ],
+      "caseCount": 6048,
+      "exactQuotedTitlePullRequestMatchesAcrossStates": 0,
+      "exactTargetDeclarationSHA256": "e8d3a0c0a7087e733013f5860d4ec20f33c577a42c70c06cbcb105ccbbf9c38e",
+      "formalConstant": "OMA.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H3",
+      "id": "mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3",
+      "mainProofFile": "proofs/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.lean",
+      "mainProofPathHTTPStatus": 404,
+      "preservedCompatibilityPremises": 4,
+      "publicObservedAt": "2026-12-26T10:20Z",
+      "publicSnapshotBytes": 6825,
+      "publicSnapshotSHA256": "b0c3ebba9ef2d16380838c5cd098414d099f4562b2206a3fc07d3cdb542c6868",
+      "registeredGET": 200,
+      "registeredPath": "https://lefttosolve.com/p/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3/agent.txt"
+    },
+    {
+      "agentsObserved": 0,
+      "boundsInclusive": [
+        25461,
+        31504
+      ],
+      "caseCount": 6044,
+      "exactQuotedTitlePullRequestMatchesAcrossStates": 0,
+      "exactTargetDeclarationSHA256": "30e3909ffdb9bf2c208883b0a00ed007a14e0ed81372bb5828a450b44f46ee9c",
+      "formalConstant": "OMA.R_mse_1595838_R1_H2_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H4",
+      "id": "mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4",
+      "mainProofFile": "proofs/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.lean",
+      "mainProofPathHTTPStatus": 404,
+      "preservedCompatibilityPremises": 4,
+      "publicObservedAt": "2026-12-26T10:20Z",
+      "publicSnapshotBytes": 6825,
+      "publicSnapshotSHA256": "8ab19d7e816f1ca0b0d50623eb0cdf7ed201fbf9c4a71ed13beaf13fd302e452",
+      "registeredGET": 200,
+      "registeredPath": "https://lefttosolve.com/p/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4/agent.txt"
+    }
+  ],
+  "repo": "lefttosolve2/open-math-agents",
+  "scope": "Public merge and registration evidence only; no new direct proof verdict or Lean coverage.",
+  "verifiedRecordedAt": "2026-12-26T10:23:18.066157+00:00"
+}
