@@ -1,0 +1,112 @@
+{
+  "stage": "A023393 V771",
+  "scope": "same 42 V760 pieces; exact affine bridge only",
+  "artifacts": {
+    "README.md": {
+      "bytes": 4057,
+      "sha256": "596136b03898d845b2fd38209a5d52a1078810966ec77097d4821a88a1843e98"
+    },
+    "exact-log-tangent-replay.py": {
+      "bytes": 10450,
+      "sha256": "446e6d00b581a24629419526d579411cacb3f57954c5ec8194ad651bf684588c"
+    },
+    "exact-replay-receipt.json": {
+      "bytes": 339,
+      "sha256": "9d6b1f932940610b4e64d405d0a49ca8e14ebec2651aa637e963f02b28e7f2fc"
+    },
+    "independent-log-tangent-actual.json": {
+      "bytes": 69334,
+      "sha256": "873325a7b6eb3c834c89e6516d87e96905a500ef6d26342a0af3aad3b8ef6d17"
+    },
+    "scout-log-tangent-refits.py": {
+      "bytes": 9774,
+      "sha256": "e014df2532f695274770580a69473ceb6d18d8e64a8187cabd91c2717552b1cd"
+    },
+    "scouted-refits.json": {
+      "bytes": 68218,
+      "sha256": "7f968195319a4e8f5429be7c40ed5f3324db2b37e79e655866fd95371fdd313b"
+    }
+  },
+  "dependencies": {
+    "lts-research-recovery/20261226-deeper-v768a-affine-envelope-primitives/MANIFEST.json": {
+      "bytes": 1154,
+      "sha256": "65a30e4c12760ec87a4a4eea128dcc399f35a2005b205e9da0beafa0698d884e"
+    },
+    "lts-research-recovery/20261226-deeper-v768a-affine-envelope-primitives/README.md": {
+      "bytes": 1501,
+      "sha256": "4935a601fdd5aab2d3555c0aa4da8f7a8333134783bc7cc24b5d93f14fa8c57e"
+    },
+    "lts-research-recovery/20261226-deeper-v768a-affine-envelope-primitives/V768AContinuousAffineEnvelope.lean": {
+      "bytes": 5875,
+      "sha256": "ee81fa8a59e3ac1705b89b7a2040a4bba17a27d7d70964993c6f162d6bc198f6"
+    },
+    "lts-research-recovery/20261226-deeper-v768a-affine-envelope-primitives/arc-census-actual.json": {
+      "bytes": 20662,
+      "sha256": "2360abae707f4714509ddeebc8eaa635797bc6240ba6d9a871fe7bbccc7fac17"
+    },
+    "lts-research-recovery/20261226-deeper-v768a-affine-envelope-primitives/arc-census.py": {
+      "bytes": 1052,
+      "sha256": "c8b25960e2805534a2bb8a5f29cb426fdde92f01b5fb973b9b2dcaee6644429b"
+    },
+    "lts-research-recovery/20261226-deeper-v768a-affine-envelope-primitives/strict-lean-receipt.json": {
+      "bytes": 753,
+      "sha256": "8391eaecadc8a2b873e36ecb02608fc63f8e111899cc3d30b097fbd5c18f9296"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/MANIFEST.json": {
+      "bytes": 6232,
+      "sha256": "e2fcadaa7adff193fd1fa526908f23c010c3bb8f8a5ad0c2c9966aa462e74cfc"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/README.md": {
+      "bytes": 9355,
+      "sha256": "cda7e51c9e5714a9f285772f1d6d2886ec5a0e8fd52e90b56cf1179d807e3b5a"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/first-band-actual-results.json": {
+      "bytes": 13660,
+      "sha256": "382a7a15c7ed22d5a95397164ac5a9fd0fd31749dd3415b2e14148692f1cbd49"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/first-band-certificates.json": {
+      "bytes": 30293,
+      "sha256": "5af7ebd152e3231fa332613f8d1ff52a1e3c22ebbf22c8949a076b8bd1366ff2"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/first-band-coverage-ledger.py": {
+      "bytes": 9468,
+      "sha256": "c0cc464389338046c430715a4617a33ae22da0b57127a79d9f0da656ca21c2af"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/first-band-exact-replay.json": {
+      "bytes": 5510,
+      "sha256": "605aa78b5d219db2a664b17b73528937d14c0631aaf6dabb27b9ba8b2d2c6981"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/first-band-exact-replay.py": {
+      "bytes": 6549,
+      "sha256": "91c25b3df0ce261343f6fe659173c495da47f24edf81991ac11858b94e7a138c"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/first-band-flow-constructor.py": {
+      "bytes": 7517,
+      "sha256": "8abae88e83556e8ab16c46edf65cbf043df52d1c3a90ce346848754bc413b3f5"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/first-band-unsplit-flow-probe.py": {
+      "bytes": 4678,
+      "sha256": "20228acb25fc1b96c6078629d2023ffd5eb63bb6689a2935bb7e58aacf5c45dd"
+    },
+    "lts-research-recovery/20261226-deeper-v766-complete-affine-bridge/MANIFEST.json": {
+      "bytes": 1789,
+      "sha256": "fd78ae294a5f6ad97cd710bc152dc69b99cba5dfaf5e41da2358626b58d06146"
+    },
+    "lts-research-recovery/20261226-deeper-v766-complete-affine-bridge/README.md": {
+      "bytes": 6648,
+      "sha256": "9e4a6c77549e324a2347020b43caed0ec0e1dd489f386839368f4e7ce01912f8"
+    },
+    "lts-research-recovery/20261226-deeper-v766-complete-affine-bridge/affine-candidates.json": {
+      "bytes": 52641,
+      "sha256": "45c51b2907dd47f68db7f451f70e3d84644a7ca2ed12a3afff7f98196695bd00"
+    },
+    "lts-research-recovery/20261226-deeper-v766-complete-affine-bridge/exact-affine-replay.py": {
+      "bytes": 8732,
+      "sha256": "430960439d6b4b7ab1a3d4b986287ffba29cfd2b155d37d3eaf5f3a0fdf12594"
+    },
+    "lts-research-recovery/20261226-deeper-v766-complete-affine-bridge/independent-affine-actual.json": {
+      "bytes": 64006,
+      "sha256": "27a5cec002cc6126d85114fb8dc6910c14903f8fa01b7b5d9ac780a27d359101"
+    }
+  }
+}
