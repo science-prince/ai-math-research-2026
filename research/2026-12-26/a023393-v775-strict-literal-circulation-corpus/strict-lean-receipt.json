@@ -1,0 +1,10 @@
+{
+  "bytes": 109185,
+  "elapsed": 28.76983,
+  "exit": 0,
+  "peakKiB": 2100484,
+  "preflightKiB": 6501660,
+  "sha": "143485dd2392ceb95e7e0332526cfce4b98bbd3ed1fa748aefd280066dfcd563",
+  "stderr": "",
+  "stdout": "'A023393FinalLiteralCertificates.all_checked' depends on axioms: [propext]\n'A023393FinalLiteralCertificates.number_of_positive_cells' does not depend on any axioms\n'A023393FinalLiteralCertificates.literal_cell_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393FinalLiteralCertificates.literal_cell_has_trace_data' depends on axioms: [propext, Quot.sound]\n"
+}

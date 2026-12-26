@@ -1,0 +1,44 @@
+{
+  "stage": "A023393 V775",
+  "scope": "strict literal affine and signed-circuit verification; geometry integration pending",
+  "artifacts": {
+    "README.md": {
+      "bytes": 1888,
+      "sha256": "da20f55faf8dd6932da07ccc32b68c6fb0ab0582254278a4b2f3caca1c3688c8"
+    },
+    "V775FinalLiteralCertificates.lean": {
+      "bytes": 109185,
+      "sha256": "143485dd2392ceb95e7e0332526cfce4b98bbd3ed1fa748aefd280066dfcd563"
+    },
+    "generate-literal-corpus.py": {
+      "bytes": 8970,
+      "sha256": "c06ef9f24e8d6738fd50d9dda541f8dfd4b1b0402e74e720e490d3cde8b84ea2"
+    },
+    "literal-corpus-summary.json": {
+      "bytes": 306,
+      "sha256": "5ce26d9bb14752dab4e3c4557bf76e009731699aa36f3e447af8867c1b868696"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 602,
+      "sha256": "302f0cffacbd9022efeec57d868a06690893393fedf1933ec7048802b96e846b"
+    },
+    "verify-strict.py": {
+      "bytes": 2325,
+      "sha256": "504915d9a0ea4e0ac16905d9b4e898e1216c7ff2468e12ed93272e9523033e9d"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v771-log-tangent-complete/MANIFEST.json": {
+      "bytes": 5179,
+      "sha256": "ccf3f3fb0b7d53ba35b1ce1bcc7498ab635cd3989770e6f1e20bc6ff694206c4"
+    },
+    "20261226-deeper-v767-affine-kernel-domain/V767AffineDomainCertificate.lean": {
+      "bytes": 25749,
+      "sha256": "a155c4449b79ecec3d49c1c8b28bdc384d5aea92ea6567f886031f556fd5867e"
+    },
+    "20261226-deeper-v774-strict-real-circulation/MANIFEST.json": {
+      "bytes": 1282,
+      "sha256": "6bf2ebeea0b63194dd4907b1950e9503d24dbfd5f02f9a5fa68da1bb41cbabad"
+    }
+  }
+}
