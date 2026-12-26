@@ -1,0 +1,24 @@
+[
+  {
+    "band": 0,
+    "coveredRoots": 212,
+    "cycles": 293,
+    "edges": 1920,
+    "least": 72,
+    "orderEmpty": 36,
+    "payloadSHA256": "98aa9806acd6627ffd3d42850aff96a3066804566ba5ccc8f42be13a42b3c11c",
+    "splits": 117,
+    "unresolvedRoots": 4
+  },
+  {
+    "band": 1,
+    "coveredRoots": 212,
+    "cycles": 257,
+    "edges": 1684,
+    "least": 522,
+    "orderEmpty": 36,
+    "payloadSHA256": "78a6610e88011b9ef35bfd41194b420bb028582be7c484fba1cf5833d32bc75a",
+    "splits": 81,
+    "unresolvedRoots": 4
+  }
+]
