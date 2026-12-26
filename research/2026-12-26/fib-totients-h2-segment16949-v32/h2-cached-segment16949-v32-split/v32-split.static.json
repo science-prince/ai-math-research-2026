@@ -1,0 +1,136 @@
+{
+  "arithmeticLedgerSHA": "64dd9696d74e9bcc130a3c33004619e699ac444eea09be62eb8519695c5c4e7d",
+  "comparisonCount": 512,
+  "originalArithmeticSHA": "58c5d5eab3252ebd17d40e3fb117851ca11bf61d888d92a3308ac5fa19afea5a",
+  "originalSource": [
+    "WiderH2Segment16949.lean",
+    17761,
+    "f30b279c21edd2d1331450638c008bd92d7510ccea53bf06330b88f408edacff"
+  ],
+  "parts": [
+    {
+      "exactWordTextSHA": [
+        "41dd8f26f09e3c7f40a7e8871dcb208544ab3449a1960f3d22d05607c1886326",
+        "c4321c1f73fa21714c8d388b7f056125f20dfa101005c1fb1f8ce7bd4e2fee08",
+        "0a29bfa2a9c61c58955d44b3d3342c69e008c74624f171254171a3bdee7c7590",
+        "fb98b500c5629bd9ff1aab69e5995f68235d82c41028ae78e4946fc9a44d28ea",
+        "0e09a17129c5aebf8c14d08a8b0a94551f9d3642bfe9d6d0c81ad01aafe1797a",
+        "f3ab13cccc687b6d7ad6cb4efd3cfd69f01851c13e688d468b4869cb159ed504",
+        "faad96e718d66c9d726fc1b7695bf0a1a13d6eebbdd761aa9b43a685e9100ea5"
+      ],
+      "expectedAudit": "WiderH2Segment16949V32Part1.covered",
+      "part": 1,
+      "period": [
+        16949,
+        17172
+      ],
+      "probeCounts": [
+        368,
+        1520
+      ],
+      "rowTextSHA": [
+        "46ed01357ec7f0d2bf490fcddb6366c1de287f9769372ace52570e4fd31c4ab2",
+        "0c0641656b72eba47b3d0a3cbda61a2b362776b7c3323b12ee4897a057fe620c"
+      ],
+      "rows": [
+        17144,
+        17149
+      ],
+      "source": [
+        "WiderH2Segment16949V32Part1.lean",
+        7210,
+        "a526e35ea41379a475058ca1d0c379eae415863c5a60f321bd5169daf62f1bbb"
+      ],
+      "wordIndices": [
+        16949,
+        16981,
+        17013,
+        17045,
+        17077,
+        17109,
+        17141
+      ],
+      "wordPayloadSHA": "128121f174e1083bce22701ec3049b963494ed1bf2ee243cf44a92cf6d9058c7"
+    },
+    {
+      "exactWordTextSHA": [
+        "6894d4400630f3142442a3ea83fb9b80552573cb901670bfaf0a83c69d2aab7c"
+      ],
+      "expectedAudit": "WiderH2Segment17173V32Part2.covered",
+      "part": 2,
+      "period": [
+        17173,
+        17204
+      ],
+      "probeCounts": [
+        3023,
+        2115
+      ],
+      "rowTextSHA": [
+        "f99d32c55bfe5284dea68eea26b4950b2a0222648c17b505376522ee34d03e9e",
+        "44d492bd6c8ccc3a2bb52deccb924a6ed8b8b47ae0ebe0941e84eb6fb1851b3f"
+      ],
+      "rows": [
+        17203,
+        17204
+      ],
+      "source": [
+        "WiderH2Segment17173V32Part2.lean",
+        3182,
+        "23d4c87f489820e59b6d413902d1eb8a66399908febee75bdc3810d44bca7d49"
+      ],
+      "wordIndices": [
+        17173
+      ],
+      "wordPayloadSHA": "df6b42953fbb56f6371a5c52fce299a1586b56568e5ad66838a667bff85d059f"
+    },
+    {
+      "exactWordTextSHA": [
+        "81274c30f671f62f2c2dd42ff9f5bcc101e3db6eec9c93e1b3105998f0fa15a1",
+        "2038b437038d858fced58007d8ff62799a9ef051ff1b010d968ec37fd2b56885",
+        "a6bfee9a1bfd3919571b6634f39fb58736cf03eef419ea1a86a3485c7b551e57",
+        "80ccb2f8294823d8924db74509d1b31e3b9c5eeac53ba3d5722f68f63972ef16",
+        "5191b7867dfa9c8594e54c4709de6009262109ef4ba1fc0ac7dbd03994aa60fd",
+        "9d3c96455cb1ca61571507183ee092f06d331944a638f5dc25eb848620c6f339",
+        "4c5e7c08e74464ace9198ebc57bc6d3b92f099aeccebf22f2f8c05e8acaadb2d",
+        "9a59500a27836742948b3d6ad4717e7c009bc7a159ea3e7631b7a4d98622db32"
+      ],
+      "expectedAudit": "WiderH2Segment17205V32Part3.covered",
+      "part": 3,
+      "period": [
+        17205,
+        17460
+      ],
+      "probeCounts": [
+        3444,
+        43
+      ],
+      "rowTextSHA": [
+        "604a728d64bbc371dc667b6d07a72a3aafe9c854b4cc0cc20e984e5f2b358045",
+        "b4cbbc09f807206115c701288aea195d14dfc9f3d0d7ec2a129cbbd56a861380"
+      ],
+      "rows": [
+        17285,
+        17450
+      ],
+      "source": [
+        "WiderH2Segment17205V32Part3.lean",
+        7883,
+        "89611f598347ffd3f283c4a13e25fc40c626641afa57cae0819244128db8d5e2"
+      ],
+      "wordIndices": [
+        17205,
+        17237,
+        17269,
+        17301,
+        17333,
+        17365,
+        17397,
+        17429
+      ],
+      "wordPayloadSHA": "9ef60bf9b2b824b5b7365c4d84d76d8cf26b4e7708a727e22e0ed0aec128d594"
+    }
+  ],
+  "pinnedCoverageLedgerSHA": "79bf6f88dbae537681a1bfbc1b5feb2c63491d3a069cd6989b890453cf0b6bb7",
+  "scope": "Static exact split of the frozen arithmetic rows and words; no Lean or stock result yet."
+}

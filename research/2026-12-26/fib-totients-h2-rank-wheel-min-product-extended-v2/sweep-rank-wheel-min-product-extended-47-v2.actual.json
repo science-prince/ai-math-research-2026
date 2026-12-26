@@ -1,0 +1,663 @@
+{
+  "elapsedSec": 2.051256,
+  "inputRouteSHA256": "276313c912520957919b71ad0a046fbbce4ff41e18979c644eaaa938a99bffe4",
+  "inputRows": 314,
+  "rows": [
+    {
+      "candidateSHA": "d163dc62cc419bd6a6c38ea2e3166c79ad95c0615cf358f6c67f8681826e9631",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "2fdfce8b4f2a69dfb621d12194d7e142de65da3c01c305f75b7e79dbce5023ff",
+        "a6127bd3f9b6973b686d746963afd84830a4ec2b1e2646131699398ee4e4094a"
+      ],
+      "exactMarginBinarySHA": "37aea2a4045c00a8b11b70611919b66c16672fc30aa3c459a028e329da957f98",
+      "firstCandidate": 6113,
+      "firstRejectedByProduct": 1414373,
+      "gapApproxForReadability": 0.0009018644286228335,
+      "lastCandidate": 1406221,
+      "lowerIndex": 5095,
+      "n": 5095,
+      "oldCardinalityCap": 358,
+      "priorRoute": 151,
+      "productCap": 187,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "d74d7230c1042600d88f3dead4ba41b12b904e78532a9d80250d4568dd521094",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "0e45b9c1dd1dcfce366fa6ea9ac139b8b8d65903fdcb8d294eb4b2207b9f45aa",
+        "ae89ce5d66184d96023f7dea212ef1a724fb3f86362dc1a89b9e128ef1dc45d6"
+      ],
+      "exactMarginBinarySHA": "f23236183feeed001bd6664211eb6be2aadbe730ea3e62b5c90af46ba7e18c2a",
+      "firstCandidate": 1033,
+      "firstRejectedByProduct": 38729,
+      "gapApproxForReadability": 0.00646871548081835,
+      "lastCandidate": 38609,
+      "lowerIndex": 6345,
+      "n": 6344,
+      "oldCardinalityCap": 445,
+      "priorRoute": 78,
+      "productCap": 318,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "e6820c20be7d01fe7442acc8d92cf6ee30d4ea896ac19bbf2fe9a62c9407bfdc",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "6a9c5fddffd2aa380803fd31360ed0d9c83f97250d28f6a4e7d56f58f9369032",
+        "daf143eaddda492f9dd6fffb28da0d59224031b57d15500c3979359e5bb21eaa"
+      ],
+      "exactMarginBinarySHA": "f4a4e735f6bb74706a2e4e939565c0fc8fb468ad05fb91070299e6e97b913bb2",
+      "firstCandidate": 1009,
+      "firstRejectedByProduct": 10651,
+      "gapApproxForReadability": 0.016019056646355546,
+      "lastCandidate": 10639,
+      "lowerIndex": 7000,
+      "n": 6999,
+      "oldCardinalityCap": 491,
+      "priorRoute": 255,
+      "productCap": 397,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "c4794523c60339af0a7ca1e195d4b389a06a0179a5f105aed9cbbb000ebfcb9c",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "dda39d646579a019026fdf002a259774016ada5ae35e3d70d9485da02dfb4154",
+        "12b21831f9505a18a1caf74448707e17f400bda7f59c5634b56e2d2a6da201b1"
+      ],
+      "exactMarginBinarySHA": "957369d06178039930c2a09e3b0f53290d635158e26bd5133b5fbd535871ac5d",
+      "firstCandidate": 1319,
+      "firstRejectedByProduct": 36191,
+      "gapApproxForReadability": 0.006951875532415426,
+      "lastCandidate": 36181,
+      "lowerIndex": 7370,
+      "n": 7370,
+      "oldCardinalityCap": 517,
+      "priorRoute": 77,
+      "productCap": 372,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "d0f1cb22609d799327e1b88789633ef1cbde090451f2fb11c68b188943134fcc",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "ba85788d5058d3fbadb72c8e35fe0e1af5f26bbdb82de8726eb60a508927b63b",
+        "e5e19096317bada25a0f32d12ce7fc1d9ac5386773f8ce9eafcb3a2501632ec7"
+      ],
+      "exactMarginBinarySHA": "1c1ee7d53fd731823ba6a3c2d64d5a9a315c5d84f605427ad52555dbc2ced207",
+      "firstCandidate": 1009,
+      "firstRejectedByProduct": 54557,
+      "gapApproxForReadability": 0.001374078873153949,
+      "lastCandidate": 54449,
+      "lowerIndex": 7749,
+      "n": 7748,
+      "oldCardinalityCap": 544,
+      "priorRoute": 146,
+      "productCap": 375,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "0305b3ea93e40ca6d1212901c5ab46499abd87f8f2343f1200050628b5a33c28",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "bab3bc9a865e6e093308810a425ac1925e668c8ff410783ea28abcb0373b6a10",
+        "982380b67d516625c6d648327b96772c7e43b4c928db5c81c1b049cd83c34555"
+      ],
+      "exactMarginBinarySHA": "5c8d3d14f37f2e76996ce5531c35c3ae63fca068bb7ab0a30e3217b545d302a4",
+      "firstCandidate": 12611,
+      "firstRejectedByProduct": 1204447,
+      "gapApproxForReadability": 0.0002897106147833616,
+      "lastCandidate": 1191833,
+      "lowerIndex": 8408,
+      "n": 8407,
+      "oldCardinalityCap": 590,
+      "priorRoute": 255,
+      "productCap": 312,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "1009ff592981201706a2ef0b49a19503405d80a2c5564c1518eb2b6327b22dae",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "5eb693d11cf82e426b81e7bd299f2675c9ad06d92165055ede8b1dac2c3d9b0a",
+        "5cc7cc332750f629e1e444bfd89e7d42a8856e2731eaefe6e95cc80c93578b05"
+      ],
+      "exactMarginBinarySHA": "60f1369a52a964c653704b0b405f6ea8da3409158ff6d8cc0bced45f8cdbf44b",
+      "firstCandidate": 4373,
+      "firstRejectedByProduct": 1296299,
+      "gapApproxForReadability": 0.00011312233743113629,
+      "lastCandidate": 1289741,
+      "lowerIndex": 8744,
+      "n": 8743,
+      "oldCardinalityCap": 614,
+      "priorRoute": 255,
+      "productCap": 323,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "b61f827bc6616fe08a0c7c667cddf19d61cda37425776d83df3f69d498a09b65",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "f0ff7db9a40d0143003b806247eb8df376538eba0f57baf68526ab761827c8eb",
+        "eef367bd6f5c953edbd3e046e65b0f21e7accc7274a492e74add6d4d5fb21142"
+      ],
+      "exactMarginBinarySHA": "5945079aee1cb195d5858f8e5a7c465669a97f51617f8f50d4cc79a597e8803f",
+      "firstCandidate": 1009,
+      "firstRejectedByProduct": 12487,
+      "gapApproxForReadability": 0.015776354926381877,
+      "lastCandidate": 12479,
+      "lowerIndex": 9520,
+      "n": 9519,
+      "oldCardinalityCap": 669,
+      "priorRoute": 255,
+      "productCap": 533,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "bf902f3d3300ace665c0ed4fa700d99c56a8e1a56a6bfd225a17c3db48406e0e",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "a360aeeb0af70a0eec03925457c77173fdae3bb390bf42e3b4d0dd1d68db1b98",
+        "f38c2ad2d741ea9e1b4864bb1e3b648a0c7ef91a5425d5c81cef9dff0bbe59b2"
+      ],
+      "exactMarginBinarySHA": "039c29bb695b0e168d95870e7133c7557fb17faf37dac5f0df06652ea974ccee",
+      "firstCandidate": 7817,
+      "firstRejectedByProduct": 1787717,
+      "gapApproxForReadability": 0.0004785173411741395,
+      "lastCandidate": 1785109,
+      "lowerIndex": 10424,
+      "n": 10423,
+      "oldCardinalityCap": 732,
+      "priorRoute": 255,
+      "productCap": 376,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "e7b6b6ae370aeef8f94ce83626b546fedc8b37986836296b92e5a6b06f290466",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "cafbfc93d5e0010f6157b9ce557ef6daf75c4e0e64d12172b52d0a1ea9558e90",
+        "f54d48cc1a3d1fd765ef0d1551c10dab8c3a06facc81e6ac98f6714e6654f13d"
+      ],
+      "exactMarginBinarySHA": "e69fc88c912dd0c69f511cea0535752f5f457458e9190a52ab444ab7fa71cf20",
+      "firstCandidate": 1049,
+      "firstRejectedByProduct": 131221,
+      "gapApproxForReadability": 0.00014315847600378877,
+      "lastCandidate": 131057,
+      "lowerIndex": 10611,
+      "n": 10610,
+      "oldCardinalityCap": 745,
+      "priorRoute": 112,
+      "productCap": 474,
+      "unionBoundAlsoWins": false
+    },
+    {
+      "candidateSHA": "5553e1fb7a97d48c651263be0048321d52a6d15f8861c94c27ba82698afe3b6c",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "7b67c6686b689b9a207323d2b5fd16d35ab8b7d6d19c07a44ddf7a0ea6a8559f",
+        "e3ab1a36c502b3cd016740e4b9245e24d8d32638b04618d7647cc15c3f2498c0"
+      ],
+      "exactMarginBinarySHA": "42d07977669f09b926ccc173eea156656e9cae90ce554d268525da5a560e52b8",
+      "firstCandidate": 2857,
+      "firstRejectedByProduct": 2146357,
+      "gapApproxForReadability": 0.00013023405426154644,
+      "lastCandidate": 2143501,
+      "lowerIndex": 11432,
+      "n": 11431,
+      "oldCardinalityCap": 803,
+      "priorRoute": 255,
+      "productCap": 408,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "b234d75b9645fca46d254b3bc37ec424884e9ecb11296733ccc112371e878b9b",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "897a0454a207e52800933328ee48efa26db0aef54e7eaa2d5ae43833c0554e05",
+        "9964ac44abb73ac5d18915c9c0447760c0f8b286ed0a13064a522053ac9bf50d"
+      ],
+      "exactMarginBinarySHA": "13e7ae6fd8678f66d2857ce16623e0f68d6f67be666a099b644b93257e82a7e0",
+      "firstCandidate": 17653,
+      "firstRejectedByProduct": 2221211,
+      "gapApproxForReadability": 0.0006117467157860498,
+      "lastCandidate": 2215327,
+      "lowerIndex": 11768,
+      "n": 11767,
+      "oldCardinalityCap": 827,
+      "priorRoute": 255,
+      "productCap": 418,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "448938049c7e9291df022be5e2162f87e8dcb6d21ebe678c74c401225d643686",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "50e0e0e7cc6b6b9bd384f95486a0a0255bc507836b067f7ea9985336ecf58ace",
+        "be2102ce6aa0d27c9749bf4384fc7113e1ce43e6c0152c97952441a8c932e43a"
+      ],
+      "exactMarginBinarySHA": "c95a492ba382c629aac3c1afca6c3b2e0e677fb77aa71cd79cc6473b19f9cb92",
+      "firstCandidate": 1117,
+      "firstRejectedByProduct": 51461,
+      "gapApproxForReadability": 0.00029177502023767935,
+      "lastCandidate": 51397,
+      "lowerIndex": 13206,
+      "n": 13205,
+      "oldCardinalityCap": 928,
+      "priorRoute": 80,
+      "productCap": 645,
+      "unionBoundAlsoWins": false
+    },
+    {
+      "candidateSHA": "d7c94ae1080412908cac042fa2214f2b83ffb30ec6eaf6ef2d3efd3ff4922361",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "dbce138cf892bd747c8c0c2afb224c4b80cd48a54fb4f30d4a70f1672130b737",
+        "6baf062e84eb2e78eb094eb21746026238e58c2f6421ce2123dba4143131bc96"
+      ],
+      "exactMarginBinarySHA": "f5f55073176f04a95547d9a70d3b5d7136ae85660f3d8b6dafc07d6270a1d610",
+      "firstCandidate": 1009,
+      "firstRejectedByProduct": 20681,
+      "gapApproxForReadability": 0.014916090446258136,
+      "lastCandidate": 20663,
+      "lowerIndex": 13720,
+      "n": 13719,
+      "oldCardinalityCap": 964,
+      "priorRoute": 108,
+      "productCap": 730,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "9f73252e5989cb3d32f875749f1f6c3b9abf873d965aedc945b3627a5b55a7e6",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "c7dddcf5581a81bdb0e695dbe3d1633577b4106fb2e553dc42f04410e27c4acf",
+        "8a451db67817bd5a443142a7a04c427426315fc69a6acb6f85de2d2321c7417a"
+      ],
+      "exactMarginBinarySHA": "9007d27d8d7b5f9db36573493db212b7fde7f22d2828ced4eebe7175e4a54bae",
+      "firstCandidate": 1013,
+      "firstRejectedByProduct": 42929,
+      "gapApproxForReadability": 0.0004406199917953137,
+      "lastCandidate": 42901,
+      "lowerIndex": 14625,
+      "n": 14624,
+      "oldCardinalityCap": 1027,
+      "priorRoute": 80,
+      "productCap": 726,
+      "unionBoundAlsoWins": false
+    },
+    {
+      "candidateSHA": "36d78df5bf0f5bf42858f1a294ecae852c42e68b77b83b7086de7b1ff4409e22",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "c78da1be161c959645d1709ce4183523a78a66dc23a9b47f9d3ce7ee105ec6f0",
+        "32a24c3618dc7e7baa0e5a5968c99daa6f33298456b6f3f181dbed337a8401ae"
+      ],
+      "exactMarginBinarySHA": "d42ce2aca41c5da23e7f411b21cfc82ba8144f719c979b332e241688cdbf29fa",
+      "firstCandidate": 7493,
+      "firstRejectedByProduct": 3472541,
+      "gapApproxForReadability": 0.00034312503433455544,
+      "lastCandidate": 3468797,
+      "lowerIndex": 14984,
+      "n": 14984,
+      "oldCardinalityCap": 1053,
+      "priorRoute": 255,
+      "productCap": 516,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "4317cdefc056a91dda85c760b1edbf40d5fa2afc99905756e9766502e705ce6d",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "b4f7c7f28f79216b9d38341288c357204a6da4e68f5f3c166696d402d866c392",
+        "0189889903dbf314eeae2ea911bb9b4819d54db2c12b7c07419ddb0d16664a40"
+      ],
+      "exactMarginBinarySHA": "e1d9d3e62b2ab86f26f2cbecbb00aa2005d96450d590531925b00109a01bf042",
+      "firstCandidate": 1009,
+      "firstRejectedByProduct": 116549,
+      "gapApproxForReadability": 7.55977243970577e-05,
+      "lastCandidate": 116477,
+      "lowerIndex": 15309,
+      "n": 15308,
+      "oldCardinalityCap": 1075,
+      "priorRoute": 148,
+      "productCap": 692,
+      "unionBoundAlsoWins": false
+    },
+    {
+      "candidateSHA": "25ebc0cf9032676317642d0b2dbe0caaf6d1d735abf0c9526b5dc08dab15ff2d",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "b5288a74607a6d78712208b5ed57369fd7038311611385f88f29ef8f0f748b31",
+        "e077a7de50adc57a923a74a6324e9e4a5b9a655f757eca41ae6fc20c25af7676"
+      ],
+      "exactMarginBinarySHA": "dbe55af0b7bc339530c9601dfda3269d55bc13f753183d73b05ce0f8bfc12634",
+      "firstCandidate": 11597,
+      "firstRejectedByProduct": 3680431,
+      "gapApproxForReadability": 0.000766538185976371,
+      "lastCandidate": 3676567,
+      "lowerIndex": 15464,
+      "n": 15463,
+      "oldCardinalityCap": 1086,
+      "priorRoute": 255,
+      "productCap": 531,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "2cfa5847473ce940c7598626e1bc300bc6ae53760a530c91e17dcc79da075fd6",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "630f5e34e42007e7cdf8b9153accc9dd9c1b4b19f799ae778f72dadeb3b0c3b5",
+        "9e06c3ee098b499fe08f6b44f731d1b9156f102d83214a22dac47488b7d3b94a"
+      ],
+      "exactMarginBinarySHA": "8ddc3dcf4744daea7e1686534d2c4255625627cd1921a7dca976b5e7a8ccc90f",
+      "firstCandidate": 1039,
+      "firstRejectedByProduct": 24547,
+      "gapApproxForReadability": 0.03127448045564174,
+      "lastCandidate": 24511,
+      "lowerIndex": 16720,
+      "n": 16719,
+      "oldCardinalityCap": 1175,
+      "priorRoute": 142,
+      "productCap": 875,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "5fcd464c82cf14d8f19b45b8d2dd6a566b7be90c646debb94ae4a984d80fce84",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "71cecb450655731c9f14df37d149bb408cbc43c4735a73243df23b11a93d9751",
+        "ceddd3ba9a90fb4b8a7ce767294cb147cf032f3fd18f945e5d85fcde6d29d927"
+      ],
+      "exactMarginBinarySHA": "c29866c581e53c8276330deedb0f6797e39a9f356017d47708758f5911ef0b30",
+      "firstCandidate": 1009,
+      "firstRejectedByProduct": 22679,
+      "gapApproxForReadability": 0.03867979526597351,
+      "lastCandidate": 22657,
+      "lowerIndex": 17920,
+      "n": 17919,
+      "oldCardinalityCap": 1259,
+      "priorRoute": 108,
+      "productCap": 944,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "461a5c78baa74af440e664512b9d5b9b35c666a528fd865ced07f752ccf87b66",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "cafe228cc48b16dd3b9b4a28020e96f0ae12a3fa23778051a5135f7482701534",
+        "00e114d0f350664c7c336b180a246d1e39607a68fac9c5beaa04bef56e5149bf"
+      ],
+      "exactMarginBinarySHA": "acdfaa1cf8d99e02588169b51db277f576622ebbd043ff84a04c1af152a4510d",
+      "firstCandidate": 13613,
+      "firstRejectedByProduct": 4991801,
+      "gapApproxForReadability": 0.0008979562908813555,
+      "lastCandidate": 4987261,
+      "lowerIndex": 18152,
+      "n": 18151,
+      "oldCardinalityCap": 1275,
+      "priorRoute": 255,
+      "productCap": 609,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "e12be03eaf049b963c53acf9c6a6dc5c6c6fe507ce22b2a244454ac61bfc84d1",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "977bf3a71f8434298b41240d3d57c0569ff59d8398d098a7b2dbee56ce1ddbbd",
+        "ba387b5e32879496b6db41391d4504a47b9788d89efe4fb39c9d3d03e35a4361"
+      ],
+      "exactMarginBinarySHA": "bbb360ce09f40e0564efd6bdc270589eb4fe64c95b04e00624bf00df9a3b587f",
+      "firstCandidate": 1021,
+      "firstRejectedByProduct": 141133,
+      "gapApproxForReadability": 0.0030432059357488337,
+      "lastCandidate": 141017,
+      "lowerIndex": 20805,
+      "n": 20804,
+      "oldCardinalityCap": 1462,
+      "priorRoute": 82,
+      "productCap": 924,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "6dc2c5648ccb262a73bbf5157524d218e0c95012d6052e12a69540c44b070c65",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "df768ca194d0fe6af42cc0d2f7435d2354e53eb16b636755fc2545a1b10c9ed4",
+        "b46e15f982f1bdf758949da9fb7b54599f9c757bb4a59004aa52257912635972"
+      ],
+      "exactMarginBinarySHA": "329090ff06388e15bbd34417a9187325dcb6a42af1c2ed5842535501357173dc",
+      "firstCandidate": 32771,
+      "firstRejectedByProduct": 7177067,
+      "gapApproxForReadability": 0.0010538698648682946,
+      "lastCandidate": 7166143,
+      "lowerIndex": 21848,
+      "n": 21847,
+      "oldCardinalityCap": 1535,
+      "priorRoute": 122,
+      "productCap": 716,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "02eff86c59952c027c4d981726fd776a48aee7e258ca5d7903e0ce1fb9296ba4",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "3a0e3124ec5dc1a4e885ff5a8fd2cb5c31782c80dc5c7a32e4734365d9beb1bc",
+        "3041f090d67ec583b8520116ecd9212e13933f51ef337ff033ea1b2b6e8778c8"
+      ],
+      "exactMarginBinarySHA": "c6419476288089a8ba2051fc5a350f74ac0da661efdd47be21395bf4042efe4c",
+      "firstCandidate": 1039,
+      "firstRejectedByProduct": 33749,
+      "gapApproxForReadability": 0.04803156802138612,
+      "lastCandidate": 33721,
+      "lowerIndex": 22000,
+      "n": 21999,
+      "oldCardinalityCap": 1546,
+      "priorRoute": 78,
+      "productCap": 1117,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "d6a685da52b7e08e51ff9f451e6fd9e510a80fac84eef430ad8de5940c7981b2",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "ce8b7ed094c0e353bf47380fb108ce1d0a3af509c61ccbdbce75d76f92a8399e",
+        "bc697e70f6195e357d818457c7511520126ce1c9b16ffb6e894feda8a9886e4a"
+      ],
+      "exactMarginBinarySHA": "09e47821cf363203477bf1cc826b20e0988aa2c3535f289ab8a84230f774bfd5",
+      "firstCandidate": 1009,
+      "firstRejectedByProduct": 31193,
+      "gapApproxForReadability": 0.034965281729893036,
+      "lastCandidate": 31159,
+      "lowerIndex": 22960,
+      "n": 22959,
+      "oldCardinalityCap": 1613,
+      "priorRoute": 78,
+      "productCap": 1174,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "02cbe4341bf8fb62c5443ae57d00c631eb542b8fc1e08c9f249daf6cec702b78",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "57e8957bc59f64c4e4a1803c9a1160f5d9bc2f0ce4a2e9c6d9d655920d1e574d",
+        "3f876245d27d7d34e877147e59f4b8f802b82564e6772e1143d12ea05d70c839"
+      ],
+      "exactMarginBinarySHA": "8afbb95cca1b5de378f7a1f62b643dc93879f1da2dcbfb56f046b445a83cb89a",
+      "firstCandidate": 4567,
+      "firstRejectedByProduct": 1862603,
+      "gapApproxForReadability": 0.0037042982455780453,
+      "lastCandidate": 1860319,
+      "lowerIndex": 25124,
+      "n": 25124,
+      "oldCardinalityCap": 1765,
+      "priorRoute": 121,
+      "productCap": 906,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "f7a487b1bd5bf8d2ac991365f1c3732cc771129550eab50d51983641de8faa98",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "6b1bb311e111ec88380c2e0be3ec46ff4e9578d3fb499fd26273ba47e15a9c74",
+        "e63e48b5483c64441c4e2243fe6cbe39422083f5f6eaec2ceb27ed4d770aac92"
+      ],
+      "exactMarginBinarySHA": "fab4354e5774a44e7dd353e5ed4d650ef428db6ab4722df62eeb9f1b9b30f8cf",
+      "firstCandidate": 1009,
+      "firstRejectedByProduct": 28069,
+      "gapApproxForReadability": 0.03338969893688189,
+      "lastCandidate": 28057,
+      "lowerIndex": 25480,
+      "n": 25479,
+      "oldCardinalityCap": 1790,
+      "priorRoute": 255,
+      "productCap": 1317,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "6dbe05b10fc5edaf7cab880f7ff3a70a60650e22508c5bac446a0fa100128c3f",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "d9910a46a65b0e6db54df7cfda7ea167b1bd9325ae895d2cdac2184e8fed1bd9",
+        "d8731fa651e6a4296dbc6e829f4bd119f198f3d31798b47bed413721cb11ae39"
+      ],
+      "exactMarginBinarySHA": "b556e4b9564bd670cfffe89d6c56a3525d313f73129e86e21bc2e3a2e241b43b",
+      "firstCandidate": 1201,
+      "firstRejectedByProduct": 2045803,
+      "gapApproxForReadability": 0.004197160167078024,
+      "lastCandidate": 2043401,
+      "lowerIndex": 26444,
+      "n": 26444,
+      "oldCardinalityCap": 1858,
+      "priorRoute": 87,
+      "productCap": 947,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "7ebcefd4f707ac00aacc9dda27467405c3337ceeb2884edfc3383cfc0e7ee0d8",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "3d0701f3978184adf873f6079042c4c07bc5a033245065f623da2a4713bbb10e",
+        "83165487899f63cbfef1a4a9c8bb5f4c6f6e8de5ffe55c6b5c917f41b845746e"
+      ],
+      "exactMarginBinarySHA": "1b63530de5829bcbd683a89be579676731a11198cf395634e446e0562c34b250",
+      "firstCandidate": 6637,
+      "firstRejectedByProduct": 10136227,
+      "gapApproxForReadability": 0.0009197065952329652,
+      "lastCandidate": 10129589,
+      "lowerIndex": 26552,
+      "n": 26551,
+      "oldCardinalityCap": 1866,
+      "priorRoute": 120,
+      "productCap": 850,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "e17534339e3b8d390d690eaee6e4c654c1e82b15938597f857d3427d230de107",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "289652d27d87850045f915180a3d64c563c99d6f2004dfae56e56ec08afe768e",
+        "085d9740dc1d0321be47492b3b707d34b1da9a079246e1e828f0d0e193cc32fd"
+      ],
+      "exactMarginBinarySHA": "25695c026d89dba2626be82c76662d71845c197147d033eee7ab5ead37293228",
+      "firstCandidate": 40333,
+      "firstRejectedByProduct": 10365323,
+      "gapApproxForReadability": 0.001091958794670905,
+      "lastCandidate": 10358603,
+      "lowerIndex": 26888,
+      "n": 26887,
+      "oldCardinalityCap": 1889,
+      "priorRoute": 88,
+      "productCap": 860,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "cb78a5285f284ae69cfa269b493ca33d06d047e8064fa57af37e1ca2e0f64471",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "524ab8ee084a4feb4252ebd2e6317af380b038d7e7d3647bef32dbdfdbfa8e2e",
+        "e53cbdaafa32154b0c17b667be9a4a8ffa4d333064d94f66df68653ee4f90902"
+      ],
+      "exactMarginBinarySHA": "d1746237f1d2f0fe7681229efbb05506d5c8da0e2cb0d6a5681d0bdbe78a86d6",
+      "firstCandidate": 1009,
+      "firstRejectedByProduct": 29041,
+      "gapApproxForReadability": 0.005635026539608881,
+      "lastCandidate": 29039,
+      "lowerIndex": 28000,
+      "n": 27999,
+      "oldCardinalityCap": 1967,
+      "priorRoute": 255,
+      "productCap": 1441,
+      "unionBoundAlsoWins": false
+    },
+    {
+      "candidateSHA": "01c95ffd46af1bbd4bcd339d54d363fd6199317b807bf8a232567802fbbbeaed",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "a42393d733f5f3627fd413801ef120ff76340ec207638494143ef1fc4e946a7f",
+        "0f5952f3a2e2881fc0425e2f989027e3fb2ddf2e1548a8701bf9b6641e9e154d"
+      ],
+      "exactMarginBinarySHA": "673073cb2edda6beabb9bbc09c83503355b2e412133eedc6bb53a99c0b42f7ac",
+      "firstCandidate": 1039,
+      "firstRejectedByProduct": 34759,
+      "gapApproxForReadability": 0.024550816448058562,
+      "lastCandidate": 34721,
+      "lowerIndex": 28600,
+      "n": 28599,
+      "oldCardinalityCap": 2010,
+      "priorRoute": 255,
+      "productCap": 1448,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "233e34e4cbc5e376e984de255a8b90fc943d28d2efa27ae035c34762d62399a0",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "334789cb244923ede24946cc3313025af2cc4fcb1b351015acca7a5e05d60c9c",
+        "7b6757d921efd0d740486c8d8b6d9f7beac47780558efe736525ec2858ab06cb"
+      ],
+      "exactMarginBinarySHA": "f62549e37a46a5cec87d578733534bb9e59f0e438d0b73b482e5d594ad339a39",
+      "firstCandidate": 7477,
+      "firstRejectedByProduct": 12824771,
+      "gapApproxForReadability": 0.0009685346438756046,
+      "lastCandidate": 12809813,
+      "lowerIndex": 29912,
+      "n": 29911,
+      "oldCardinalityCap": 2102,
+      "priorRoute": 90,
+      "productCap": 944,
+      "unionBoundAlsoWins": true
+    },
+    {
+      "candidateSHA": "2e7c7e3b16ff098c6fffb142b604e4f3c6ed8c6296ef909de019a59a9652a032",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "e4b67b4395f664473c1b01350222a859f5bc27b63e74d73edc3c16b832b344a2",
+        "b4eae5c9f287403608b10b40e199157eb32d63507e8ef9fb964a09410fbeddab"
+      ],
+      "exactMarginBinarySHA": "a7c6cdfd131262fac630cadc2fac1d3f713040f86cf39f34ef426eb6c632d942",
+      "firstCandidate": 1019,
+      "firstRejectedByProduct": 32321,
+      "gapApproxForReadability": 0.009877418859622523,
+      "lastCandidate": 32299,
+      "lowerIndex": 29920,
+      "n": 29919,
+      "oldCardinalityCap": 2102,
+      "priorRoute": 255,
+      "productCap": 1527,
+      "unionBoundAlsoWins": false
+    },
+    {
+      "candidateSHA": "935028298d75e056ace64b9582c339aec72ca2d7a20abf2066565b6836e71480",
+      "exactLowerNumeratorAndDenominatorBinarySHA": [
+        "0757d6756c8b6f1215dc270cb68164290c67e170ff0685aeb24ce4cf5065f893",
+        "50a7d0e8bde2f96a4fb8b929ac50ec661e90a3cd835f9531a4e62c4bb225f78b"
+      ],
+      "exactMarginBinarySHA": "5620d687dd8c88271f1d09578904e27555eb2653eb5cf7eaeadf569e99377f24",
+      "firstCandidate": 1039,
+      "firstRejectedByProduct": 31919,
+      "gapApproxForReadability": 0.013090780970847904,
+      "lastCandidate": 31903,
+      "lowerIndex": 30400,
+      "n": 30399,
+      "oldCardinalityCap": 2136,
+      "priorRoute": 112,
+      "productCap": 1552,
+      "unionBoundAlsoWins": false
+    }
+  ],
+  "scope": "Exact integer replay of alternative rank-wheel Euler tail bound; no new Lean verification, stock, or official credit.",
+  "successByRoute": {
+    "77": 1,
+    "78": 3,
+    "80": 2,
+    "82": 1,
+    "87": 1,
+    "88": 1,
+    "90": 1,
+    "108": 2,
+    "112": 2,
+    "120": 1,
+    "121": 1,
+    "122": 1,
+    "142": 1,
+    "146": 1,
+    "148": 1,
+    "151": 1,
+    "255": 14
+  },
+  "successTrueResidual255": 14,
+  "successWithUnionBound": 28,
+  "successes": 35,
+  "wheelFactorCount": 15,
+  "wheelIntegerBinarySHA": "9f7a776c373f9228de18d936de8f47df1c1642bb920a3a00a882c4b3908fc992",
+  "wheelPrimeLimit": 47
+}
