@@ -1,0 +1,116 @@
+{
+  "actualStockSHA": "b4878c4cff3d18797c513bd67d34a3c78b1bdfd0cb66d032f5554d5115d976c5",
+  "candidateSHA": "0fd18cc25ce62a58d4acc739cd51f83e479257eb0c5cdf41ffeb3990d97dde74",
+  "exactBundleBytes": 12170,
+  "exactBundleSHA": "a87ae995f47e73d2b85dfd1f00d6a45ab121e3599753a8c5cdf3c971fbfd4744",
+  "exit": 0,
+  "files": [
+    [
+      "ancestor-01.actual.json",
+      1483,
+      "cff861e2f499b548f3f4fbe65bbae5249c147cdda55c0b9caf686984409bd32f"
+    ],
+    [
+      "ancestor-02.actual.json",
+      1496,
+      "e83a98195c4c68d0b68f9c30de0e94a5c32d63f43b69a34a564bd88e7b2c6889"
+    ],
+    [
+      "ancestor-03.actual.json",
+      1520,
+      "40af3704f43abad3e8eda37bc683668cb6781a30fb1cc32194b868dee303c9c7"
+    ],
+    [
+      "ancestor-04.actual.json",
+      1543,
+      "bebf0b5cab30a56cc5a615dcc65918e7bc1a22428c03e0c55b1f29c7c57969f6"
+    ],
+    [
+      "ancestor-05.actual.json",
+      1570,
+      "912d5594869608142bdb7ff11ce51597723af70434647641856b007e43f50190"
+    ],
+    [
+      "ancestor-06.actual.json",
+      1595,
+      "3f500f7a7192a17c5b78746e29feeee9f5a843ca8830e21cc87a4aecb67d78d8"
+    ],
+    [
+      "ancestor-07.actual.json",
+      1616,
+      "b24ba3346080d643093e327793c93bd7dfc4697cf77913d1000b0840512b6fe4"
+    ],
+    [
+      "ancestor-08.actual.json",
+      1640,
+      "25143dfd3162cc0318b8b6aa10e04f30e1ab5635cc88e9c8a4b9b8b87b6f6975"
+    ],
+    [
+      "ancestor-09.actual.json",
+      1665,
+      "8b0b2ac2b03412615ef69ecd09752ddb87c90eb62b109fe840823311fcfe66b2"
+    ],
+    [
+      "ancestor-10.actual.json",
+      1691,
+      "f2b805a32535ba6a43a8c2c5ea18352ca9fd8c2f1efcd685c3e144c56ebae985"
+    ],
+    [
+      "ancestor-11.actual.json",
+      1714,
+      "bff0bd9fbe04604cb943abe1cb3ed2649e16039f5de8a5cba9a532489acd118e"
+    ],
+    [
+      "gated-launch-v1.actual.json",
+      314,
+      "bf0a34496458d8a478790196bf8e0d631dd2228a62cd19ab27cfdab3730527a9"
+    ],
+    [
+      "manual-stock-launch-v1.actual.json",
+      303,
+      "4ae66806da41f9f8836a07c65b4b2a814ee63300259c3b3f9ac58e9b8dd2c3a1"
+    ],
+    [
+      "merged-lint.actual.json",
+      752,
+      "8fa5aebbd4349d88a2732a1f9ed5aeb8bd3049d235fc1be3477716a08ab02197"
+    ],
+    [
+      "official-stock.actual.json",
+      6144,
+      "b4878c4cff3d18797c513bd67d34a3c78b1bdfd0cb66d032f5554d5115d976c5"
+    ],
+    [
+      "official-stock.raw.log",
+      96,
+      "7104381e9a07e55363be61e0b0e7979fa814ad7483cf1d178ce77564d0e0f960"
+    ],
+    [
+      "official-verdict.actual.json",
+      4722,
+      "765edcaeef6aa143294fb20905783340659fa4d85ef1652c4facde60dbfa841f"
+    ],
+    [
+      "stage.actual.json",
+      888,
+      "249e3d076ece550c985ea1e158cf23f20e65d1561d87c48418d1edfeb366ff36"
+    ],
+    [
+      "static-lint.actual.json",
+      6013,
+      "eb4c4d4d3125b41611ab8ec045e990efe892483bd7ae31e4e38a9faad748c160"
+    ],
+    [
+      "v3-ready-for-stock.actual.json",
+      889,
+      "a53c99a4ceb4ff2697f6f6007d456812ddcfd9d5c205222906baab36b08c5788"
+    ]
+  ],
+  "fullH2Proof": false,
+  "guard": null,
+  "officialStockReductionAccepted": true,
+  "rawNativeReason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "uniqueLocalCasesAdded": 0,
+  "verifiedWarmAncestors": 11,
+  "wallSec": 222.319
+}
