@@ -1,0 +1,10 @@
+{
+  "bytes": 20068,
+  "elapsed": 4.818734,
+  "exit": 0,
+  "peakKiB": 1842868,
+  "preflightKiB": 6391888,
+  "sha": "51f5debe79cab66953b2c7609f50f526e637c7a982ce469affb28da3f3daf4b8",
+  "stderr": "",
+  "stdout": "'A023393LiteralCover.split_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393LiteralCover.sound_tightening' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393LiteralCover.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393LiteralCover.every_entry_checked' depends on axioms: [propext]\n'A023393LiteralCover.exact_piece_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393LiteralCover.count_roots' depends on axioms: [propext]\n"
+}

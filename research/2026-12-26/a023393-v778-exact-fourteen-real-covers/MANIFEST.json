@@ -1,0 +1,56 @@
+{
+  "stage": "A023393 V778",
+  "scope": "strict real coverage and indexed leaves for the 14 V760 residual pieces",
+  "artifacts": {
+    "README.md": {
+      "bytes": 1566,
+      "sha256": "6294f3ee177a197b7de86912583435744255d0ecc34ee1939548dc7114e81b11"
+    },
+    "V778ExactRealCover.lean": {
+      "bytes": 20068,
+      "sha256": "51f5debe79cab66953b2c7609f50f526e637c7a982ce469affb28da3f3daf4b8"
+    },
+    "exact-cover-tree.json": {
+      "bytes": 9311,
+      "sha256": "b0f9272e02608d6c5cc22b538239a0e5b3b0617341ab8f75c6a7fdc92db53682"
+    },
+    "generate-exact-cover.py": {
+      "bytes": 7097,
+      "sha256": "fe4764831d91a6ac2e6af5dc586161ae5ba1bab08cf39fcc81a103eb543ea317"
+    },
+    "generic-real-cover.lean.txt": {
+      "bytes": 5712,
+      "sha256": "baacc41396057eb56d7b0a6a4b483ff2f769a5504e1570bc133af65c00660661"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 741,
+      "sha256": "e5900f7288b1d3dabf65c968b9f6e5af0ee51f9098f71375ac95a3a17a40e44f"
+    },
+    "verify-strict.py": {
+      "bytes": 2495,
+      "sha256": "0a9f03324cd5787c893e28fdf24750245dcd962fcc04b119dc1a2ef34b3bd872"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v775-strict-literal-circulation-corpus/MANIFEST.json": {
+      "bytes": 1585,
+      "sha256": "aef4297a3b29f66f2dc6b3743b0b9cd8c9c4b6780836be3480b4e066d058203c"
+    },
+    "20261226-deeper-v777-eight-acute-empty-leaves/MANIFEST.json": {
+      "bytes": 1383,
+      "sha256": "2b7e0dce96ae306bd407a547beb4578d95af8740e2035130bbb36b79c501208a"
+    },
+    "20261226-deeper-v760-first-band-closure/first-band-certificates.json": {
+      "bytes": 30293,
+      "sha256": "5af7ebd152e3231fa332613f8d1ff52a1e3c22ebbf22c8949a076b8bd1366ff2"
+    },
+    "20261226-deeper-v766-complete-affine-bridge/affine-candidates.json": {
+      "bytes": 52641,
+      "sha256": "45c51b2907dd47f68db7f451f70e3d84644a7ca2ed12a3afff7f98196695bd00"
+    },
+    "20261226-deeper-v771-log-tangent-complete/MANIFEST.json": {
+      "bytes": 5179,
+      "sha256": "ccf3f3fb0b7d53ba35b1ce1bcc7498ab635cd3989770e6f1e20bc6ff694206c4"
+    }
+  }
+}

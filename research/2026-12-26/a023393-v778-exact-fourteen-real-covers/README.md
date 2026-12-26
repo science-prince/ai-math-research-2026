@@ -1,0 +1,7 @@
+# A023393 V778: strict real coverage of the fourteen V760 residual pieces
+
+The Python generator takes three existing exact forests (V760, V766 and V771) and checks their joins in the original key, path, bounds and leaf order. It consumes all entries and assigns each usable final radius box to its exact V775 index. There are 14 original roots, 49 binary closed cuts, 11 certified tightenings, 55 positive terminal indices and eight acute empties. Each cut uses both adjacent closed halves, so valid boundary configurations cannot be dropped. The exact median radius cap 6376 and radius order suffice to justify every accepted tightening: a prior ordered bound, the half-cap for r4, or the cap minus an independently available lower bound.
+
+The Lean kernel checks the full literal cover tree. The real theorem shows that a real vector in any of the original 14 exact subregions, with sorted radii, the sum cap and the necessary low-pair squared lower bound, belongs to a positive indexed leaf. All eight empties are checked within the cover as impossible, independently of the separate V777 theorem. Actual strict Lean 4.33.1 exit 0 in 4.818734 s, peak RSS 1,842,868 KiB; 20,068-byte exact source SHA 51f5debe79cab66953b2c7609f50f526e637c7a982ce469affb28da3f3daf4b8. Six axioms audits use standard axioms only.
+
+This proves the real cover and index link, not individual arc angle conditions. It does not claim that the earlier 62 pieces of the first high subband are Lean certified, nor any official result. The check remains separate from V601a highest-band proof.

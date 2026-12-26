@@ -1,0 +1,155 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Order.Fin.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+namespace A023393LiteralCover
+
+structure RadiusBox where
+  lo : Fin 7→Nat
+  hi : Fin 7→Nat
+
+def fromArrays (L U : Array Nat) : RadiusBox :=
+  ⟨fun i => L[i.val]?.getD 0,fun i => U[i.val]?.getD 0⟩
+
+def InBox (b : RadiusBox) (r : Fin 7→ℝ) : Prop :=
+  ∀ i, (b.lo i:ℝ)≤r i ∧ r i≤(b.hi i:ℝ)
+
+def leftBox (b : RadiusBox) (i : Fin 7) (cut : Nat) : RadiusBox :=
+  ⟨b.lo, fun j => if i=j then cut else b.hi j⟩
+
+def rightBox (b : RadiusBox) (i : Fin 7) (cut : Nat) : RadiusBox :=
+  ⟨fun j => if i=j then cut else b.lo j, b.hi⟩
+
+theorem split_complete (b : RadiusBox) (i : Fin 7) (k : Nat) {r : Fin 7→ℝ}
+    (h : InBox b r) : InBox (leftBox b i k) r ∨ InBox (rightBox b i k) r := by
+  rcases le_total (r i) (k:ℝ) with l | u
+  · left
+    intro j
+    refine ⟨(h j).1,?_⟩
+    by_cases E : i=j
+    · subst j
+      simpa [leftBox] using l
+    · simpa only [leftBox,if_neg E] using (h j).2
+  · right
+    intro j
+    refine ⟨?_,(h j).2⟩
+    by_cases E : i=j
+    · subst j
+      simpa [rightBox] using u
+    · simpa only [rightBox,if_neg E] using (h j).1
+
+inductive UpperRef where
+  | prior (j : Fin 7)
+  | halfCap
+  | capMinus (j : Fin 7)
+  deriving Inhabited
+
+structure Tighten where
+  lower : Fin 7→Fin 7
+  upper : Fin 7→UpperRef
+
+def proofArrays (L : Array (Fin 7)) (U : Array UpperRef) : Tighten :=
+  ⟨fun i=>L[i.val]?.getD 0,fun i=>U[i.val]?.getD .halfCap⟩
+
+def lowerOK (oldB newB : RadiusBox) (w : Tighten) (i : Fin 7) : Bool :=
+  decide (w.lower i≤i ∧ newB.lo i≤oldB.lo (w.lower i))
+
+def upperOK (oldB newB : RadiusBox) (w : Tighten) (i : Fin 7) : Bool :=
+  match w.upper i with
+  | .prior j => decide (i≤j ∧ oldB.hi j≤newB.hi i)
+  | .halfCap => decide (i≤4 ∧ 3188≤newB.hi i)
+  | .capMinus j => decide (i≤5 ∧ j≤4 ∧ 6376≤oldB.lo j+newB.hi i)
+
+def tighteningOK (oldB newB : RadiusBox) (w : Tighten) : Bool :=
+  (List.finRange 7).all (fun i=>lowerOK oldB newB w i && upperOK oldB newB w i)
+
+theorem sound_tightening {oldB newB : RadiusBox} {w : Tighten} {r : Fin 7→ℝ}
+    (h : tighteningOK oldB newB w=true) (rad : InBox oldB r)
+    (ord : Monotone r) (cap : r 4+r 5≤6376) : InBox newB r := by
+  intro i
+  have Q := Bool.and_eq_true_iff.mp (List.all_eq_true.mp h i (by simp))
+  have L : w.lower i≤i ∧ newB.lo i≤oldB.lo (w.lower i) := of_decide_eq_true Q.1
+  have Lo : (newB.lo i:ℝ)≤(oldB.lo (w.lower i):ℝ) := Nat.cast_le.mpr L.2
+  refine ⟨Lo.trans ((rad _).1.trans (ord L.1)), ?_⟩
+  have U := Q.2
+  cases E : w.upper i with
+  | prior j =>
+    have M : i≤j ∧ oldB.hi j≤newB.hi i := by
+      unfold upperOK at U
+      rw [E] at U
+      exact of_decide_eq_true U
+    exact (ord M.1).trans (((rad j).2).trans (Nat.cast_le.mpr M.2))
+  | halfCap =>
+    have M : i≤4 ∧ 3188≤newB.hi i := by
+      unfold upperOK at U
+      rw [E] at U
+      exact of_decide_eq_true U
+    have top : r 4≤r 5 := ord (by decide)
+    have left := ord M.1
+    have right : (3188:ℝ)≤(newB.hi i:ℝ) := by exact_mod_cast M.2
+    linarith only [cap,top,left,right]
+  | capMinus j =>
+    have M : i≤5 ∧ j≤4 ∧ 6376≤oldB.lo j+newB.hi i := by
+      unfold upperOK at U
+      rw [E] at U
+      exact of_decide_eq_true U
+    have A : (oldB.lo j:ℝ)≤r 4 := (rad j).1.trans (ord M.2.1)
+    have B := ord M.1
+    have C : (6376:ℝ)≤(oldB.lo j:ℝ)+(newB.hi i:ℝ) := by exact_mod_cast M.2.2
+    linarith only [A,B,C,cap]
+
+def boxSame (a b : RadiusBox) : Bool :=
+  (List.finRange 7).all (fun i=>decide (a.lo i=b.lo i ∧ a.hi i=b.hi i))
+
+theorem in_same_box {a b : RadiusBox} {r : Fin 7→ℝ} (h : boxSame a b=true)
+    (p : InBox a r) : InBox b r := by
+  intro i
+  have C : a.lo i=b.lo i ∧ a.hi i=b.hi i :=
+    of_decide_eq_true (List.all_eq_true.mp h i (by simp))
+  rw [←C.1,←C.2]
+  exact p i
+
+inductive Tree where
+  | cell (number : Nat)
+  | emptyAcute
+  | cut (index : Fin 7) (value : Nat) (left right : Tree)
+  | tighten (new : RadiusBox) (evidence : Tighten) (rest : Tree)
+
+def runs (bases : Nat→RadiusBox) (b : RadiusBox) : Tree → Bool
+  | .cell n => decide (n<55) && boxSame b (bases n)
+  | .emptyAcute => decide (b.hi 0^2+b.hi 1^2<4000000)
+  | .cut i k a c => runs bases (leftBox b i k) a && runs bases (rightBox b i k) c
+  | .tighten e w z => tighteningOK b e w && runs bases e z
+
+theorem cover_sound {bases : Nat→RadiusBox} {b : RadiusBox} {tree : Tree} {r : Fin 7→ℝ}
+    (checked : runs bases b tree = true) (inside : InBox b r)
+    (ord : Monotone r) (cap : r 4+r 5≤6376)
+    (r0 : 0≤r 0) (r1 : 0≤r 1) (acute : 4000000≤r 0^2+r 1^2) :
+    ∃ n<55, InBox (bases n) r := by
+  induction tree generalizing b with
+  | cell n =>
+    have C := Bool.and_eq_true_iff.mp checked
+    exact ⟨n,of_decide_eq_true C.1,in_same_box C.2 inside⟩
+  | emptyAcute =>
+    have g : b.hi 0^2+b.hi 1^2<4000000 := of_decide_eq_true checked
+    have h : (b.hi 0:ℝ)^2+(b.hi 1:ℝ)^2<4000000 := by exact_mod_cast g
+    have g0 := (inside 0).2
+    have g1 := (inside 1).2
+    have H0 := (sq_le_sq₀ r0 (r0.trans g0)).2 g0
+    have H1 := (sq_le_sq₀ r1 (r1.trans g1)).2 g1
+    exfalso
+    linarith only [H0,H1,h,acute]
+  | cut i k a c ih1 ih2 =>
+    have C := Bool.and_eq_true_iff.mp checked
+    rcases split_complete b i k inside with Q | Q
+    · exact ih1 C.1 Q
+    · exact ih2 C.2 Q
+  | tighten e w z ih =>
+    have C := Bool.and_eq_true_iff.mp checked
+    exact ih C.2 (sound_tightening C.1 inside ord cap)
+
+end A023393LiteralCover
+#print axioms A023393LiteralCover.split_complete
+#print axioms A023393LiteralCover.sound_tightening
+#print axioms A023393LiteralCover.cover_sound
