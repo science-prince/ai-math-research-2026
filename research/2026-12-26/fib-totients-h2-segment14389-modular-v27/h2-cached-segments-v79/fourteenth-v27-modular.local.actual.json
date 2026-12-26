@@ -1,0 +1,72 @@
+{
+  "actualElapsedSec": 67.587,
+  "actualPeakRSSKiB": 3651440,
+  "arithmeticAuditSHA": "362490c32d3579f075066412e739ad8106145a828afb6588a6cffbe5ddef3784",
+  "axMarkerFirstObservedSecAndRSSKiB": {
+    "WiderH2Segment14389ModularV27.covered": [
+      67.175,
+      3650588
+    ]
+  },
+  "capKiB": 4456448,
+  "caseWindow": [
+    14389,
+    14900
+  ],
+  "deadlineSec": 180,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudits": [
+    "WiderH2Segment14389ModularV27.covered"
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "minAvailableKiB": 6407164,
+  "newContiguousH2Cases": 512,
+  "newUniqueH2Cases": 511,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderH2Segment14389ModularV27.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedCoreArtifact": [
+    "WiderH2AdaptiveDevCore.olean",
+    6028464,
+    "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+  ],
+  "pinnedV26ActualSHA": "5d44e5b295187cf543537847b6926ed1682f807a349d7f44b109b0d696b6f49a",
+  "pinnedV26Artifact": [
+    "WiderHard14791V26.olean",
+    368760,
+    "101698555fb54c897bb45b6d9a87e06806d05198a6f7f377857761d11aacf54f"
+  ],
+  "priorContiguousH2Cases": 9888,
+  "priorPrefixLedgerSHA": "19fdaefcd280e80cf989925f337b28d3bf9a28b1212a3a139e78d4096bec68d2",
+  "priorUniqueH2CasesIncluding14791": 9890,
+  "rawBytes": 99,
+  "rawSHA256": "c030e5d6e1be71558d0b1217f1b43a8ca76bf8f9db512d99c0937bfe6c28fb34",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderH2Segment14389ModularV27.olean",
+      768320,
+      "7bd2528515171ef7a7d9a2e7a408c453a3d8192a216b5ac781ab1e6076719367"
+    ]
+  ],
+  "scope": "512 contiguous original H2 cases; previously validated n14791 not double-counted.",
+  "source": [
+    "WiderH2Segment14389ModularV27.lean",
+    13963,
+    "82655f10b3053c2ac02a7556094cb1737bab7323074eae32d7f223fe589b4ae7"
+  ],
+  "startAvailableKiB": 8341792,
+  "staticSubstitutionSHA": "9e3823a7288880e30b1b003ed08d56b5c3c16f1ec1b8d5297a43f2544701b399",
+  "strictTrustedExactNextContiguous": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedContiguousAfter": 10400,
+  "verifiedUniqueAfter": 10401
+}

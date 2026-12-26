@@ -1,0 +1,38 @@
+{
+  "exactRowComparisonIndex": 14791,
+  "exactRowSourceSHA": "3e46fadebaebd9df3e1a2ba1cceb3740e3bc6492773c4ffa521d32efb49c6cfa",
+  "expectedFinalAudit": "WiderH2Segment14389ModularV27.covered",
+  "extraCasesClaimed": 0,
+  "importedV26ActualSHA": "5d44e5b295187cf543537847b6926ed1682f807a349d7f44b109b0d696b6f49a",
+  "importedV26Artifact": [
+    "WiderHard14791V26.olean",
+    368760,
+    "101698555fb54c897bb45b6d9a87e06806d05198a6f7f377857761d11aacf54f"
+  ],
+  "importedV26Source": [
+    "WiderHard14791V26.lean",
+    17225,
+    "7a2d79cb6e8efe6d9dc1a979456e06f4430fa771c7ac9e377a4936413cbcea87"
+  ],
+  "initialContiguous": 9888,
+  "initialUnique": 9890,
+  "newSource": [
+    "WiderH2Segment14389ModularV27.lean",
+    13963,
+    "82655f10b3053c2ac02a7556094cb1737bab7323074eae32d7f223fe589b4ae7"
+  ],
+  "originalCatalogSource": [
+    "WiderH2Segment14389.lean",
+    14732,
+    "ce11b0f49851d3bf9566ad086448fcd93e14e9a195ac7e02ecdf956ec9fcf1c5"
+  ],
+  "priorLedgerSHA": "19fdaefcd280e80cf989925f337b28d3bf9a28b1212a3a139e78d4096bec68d2",
+  "range": [
+    14389,
+    14900
+  ],
+  "remainingOriginalResidualRowCount": 4,
+  "scope": "Static single original proof replacement; 512-case candidate, zero new Lean cases until a separate kernel check.",
+  "staticV26PlanSHA": "a8b635be424e194e89b202354811239e936241900a4d899bc998fbb63dab29b3",
+  "wholeTableUnchangedPackedWordCount": 16
+}
