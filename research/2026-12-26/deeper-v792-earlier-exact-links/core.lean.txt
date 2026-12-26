@@ -1,0 +1,81 @@
+import V788Real
+import V789Domain
+import V790EarlierStructure
+import V790EarlierRaw
+import V790EarlierLog
+import V790EarlierAcute
+import V790EarlierZero
+import V790EarlierFlat
+
+namespace A023393EarlierJoin
+open A023393FinalLiteralCertificates A023393UnifiedArcDispatch A023393LiteralCover
+open A023393LiteralChartOrders
+
+def baseBox (n : Nat) : RadiusBox :=
+  (A023393EarlierStructure.boxes[n]?).getD (fromArrays #[] #[])
+def earlyLo (n i : Nat) : Nat :=
+  if h : i<7 then (baseBox n).lo ⟨i,h⟩ else 5013
+def earlyHi (n i : Nat) : Nat :=
+  if h : i<7 then (baseBox n).hi ⟨i,h⟩ else 5013
+def earlyLeaf (n : Nat) : Option LiteralLeaf := A023393EarlierStructure.table[n]?
+def earlyX (k : Nat) : Bool := decide (k=2 ∨ k=3 ∨ k=4)
+
+def flatDesc (a : A023393EarlierFlat.Arc) : Descriptor :=
+  ⟨a.cell,min a.src a.dst,max a.src a.dst,a.a,a.b,a.c,a.d,a.u,a.v,a.w,a.den⟩
+
+def earlyLookup (r : Ref) : Option Descriptor :=
+  match r.kind with
+  | 0 => (atGroup A023393EarlierRaw.groups r.block r.row).map rawDesc
+  | 1 => (atGroup A023393EarlierLog.groups r.block r.row).map logDesc
+  | 2 => (atGroup A023393EarlierAcute.groups r.block r.row).map acuteDesc
+  | 3 => (atGroup A023393EarlierZero.groups r.block r.row).map zeroDesc
+  | 4 => (atGroup A023393EarlierFlat.groups r.block r.row).map flatDesc
+  | _ => none
+
+def earlyRadii (n k : Nat) (d : Descriptor) : Prop :=
+  d.x0=powEndpoint (earlyX k) (earlyLo n d.src) ∧
+  d.x1=powEndpoint (earlyX k) (earlyHi n d.src) ∧
+  d.y0=powEndpoint (yPow k) (earlyLo n d.dst) ∧
+  d.y1=powEndpoint (yPow k) (earlyHi n d.dst)
+
+instance (n k : Nat) (d : Descriptor) : Decidable (earlyRadii n k d) := by
+  unfold earlyRadii; infer_instance
+
+def descOK (n k : Nat) (D : Int) (e : LiteralStep) (d : Descriptor) : Bool :=
+  decide (d.cell=n ∧ proper d ∧ earlyRadii n k d ∧ rowMatch D d e ∧ kindsMatch k d) &&
+  ((List.range 7).all (fun j=>decide (entry e.row j=coordCoeff d j)) &&
+      decide ((7≤d.src→d.u=0) ∧ (7≤d.dst→d.v=0)))
+
+def linkOK (n : Nat) (D : Int) (e : LiteralStep) (r : Ref) : Bool :=
+  match earlyLookup r with
+  | none => false
+  | some d => descOK n r.kind D e d
+
+def earlyCellOK (n : Nat) (C : LiteralLeaf) (hs : List (List Ref)) : Bool :=
+  pairOK (fun w r=>pairOK (linkOK n C.geometry.divisor) w.steps r) C.arcs hs
+
+theorem earlyLink {n : Nat} {C : LiteralLeaf} {hs : List (List Ref)}
+    (H : earlyCellOK n C hs=true) {w : LiteralWalk} (hw : w∈C.arcs)
+    {e : LiteralStep} (he : e∈w.steps) :
+    ∃ r d, earlyLookup r=some d ∧ descOK n r.kind C.geometry.divisor e d=true := by
+  obtain ⟨bs,_,hbs⟩ := pairOK_sound
+    (fun (w : LiteralWalk) (r : List Ref)=>pairOK (linkOK n C.geometry.divisor) w.steps r)
+    (as:=C.arcs) (bs:=hs) H hw
+  obtain ⟨b,_,hb⟩ := pairOK_sound (linkOK n C.geometry.divisor) hbs he
+  change (match earlyLookup b with | none => false | some d => descOK n b.kind C.geometry.divisor e d)=true at hb
+  cases hm : earlyLookup b with
+  | none => simp [hm] at hb
+  | some d => exact ⟨b,d,hm,by simpa [hm] using hb⟩
+
+def earlyRowOf (n : Nat) : RowTag→DomainRow
+  | .upper i => ⟨i.val,0,1,0,powEndpoint (decide (i.val<2)) (earlyHi n i.val)⟩
+  | .lower i => ⟨i.val,0,-1,0,-powEndpoint (decide (i.val<2)) (earlyLo n i.val)⟩
+  | .cap => ⟨4,5,1,1,6390⟩
+  | t => rowOf n t
+
+def earlyDomainOK (n : Nat) (t : WeightedRow) (a : RowTag) : Bool :=
+  let d := earlyRowOf n a
+  decide (d.bound=t.upper) &&
+  (List.range 7).all (fun i => decide (entry t.coefficients i=coordCoeff (rowDesc d) i))
+
+end A023393EarlierJoin

@@ -1,0 +1,60 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1990,
+      "sha256": "d7d69476009771e0f55e04cca0d0e1511d926a8ab508a806de01fa0414499eac"
+    },
+    "V792EarlierLinks.lean": {
+      "bytes": 28105,
+      "sha256": "cdf8e86034247cc7c0b7cc9b9b5c613bdd00babeb6efc8fad581cdb7ba8c6343"
+    },
+    "V793EarlierReal.lean": {
+      "bytes": 13412,
+      "sha256": "8320097ca2888343d982f58121ebe38937780130d409074a2b6d97cda816251f"
+    },
+    "V794CompleteEarlier.lean": {
+      "bytes": 6417,
+      "sha256": "e378882d8fd5f1d44069856d78b643c1f9021586efb693d00840df70e117bc98"
+    },
+    "core.lean.txt": {
+      "bytes": 3539,
+      "sha256": "54481384fb790a8e503e21c89f69c9c129d45b92c03e99be3a8422fdcd15bd2f"
+    },
+    "earlier-exact-links.json": {
+      "bytes": 9161,
+      "sha256": "68067305c5b17732c8532c95bb495764dd2ebe4ff1d2e3a691a0fe86b0a5395f"
+    },
+    "generate-earlier-links.py": {
+      "bytes": 5991,
+      "sha256": "9249235e7e6f8789100436f8d5ab73457ad8b90c1e6bf8ec19b38399103438ef"
+    },
+    "strict-receipts.json": {
+      "bytes": 2089,
+      "sha256": "f77eaa745fe8742d3c940763d7a6e320dbcb80c6730326c47480bb26a5eff595"
+    },
+    "verify-strict.py": {
+      "bytes": 3206,
+      "sha256": "b3e6f104339f2ac217c751104bed3a1dc4b174733431178e0cf26be5c7763f0f"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v788-unified-arc-dispatch/MANIFEST.json": {
+      "bytes": 3034,
+      "sha256": "d1867d7d2f4b9502e8296c5054e9b1d76a297b766536265f8af45ec62b55a434"
+    },
+    "20261226-deeper-v789-fourteen-normalized-pieces/MANIFEST.json": {
+      "bytes": 1897,
+      "sha256": "8935c81df5a949b09fec3b89ba62d8385bbea1f1172aae39c7028a58d7ac990d"
+    },
+    "20261226-deeper-v790-early-corpus-transport/MANIFEST.json": {
+      "bytes": 1547,
+      "sha256": "eae4e1cd38d52fb61ca40a96fb9af1b76defe1220bec91385f31a89aa7f295bc"
+    },
+    "20261226-deeper-v791-earlier-literal-tables/MANIFEST.json": {
+      "bytes": 2087,
+      "sha256": "da39be6559dd57c5d2990cc02c6521077c3fd3ea801162fc495a936576135a3a"
+    }
+  },
+  "scope": "62 real normalized earlier exclusions under genuine source chart and actual physical pair geometry",
+  "stage": "A023393 V792\u2013V794"
+}

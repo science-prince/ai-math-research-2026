@@ -1,0 +1,41 @@
+{
+  "V792EarlierLinks": {
+    "bytes": 28105,
+    "elapsed": 21.799097,
+    "exit": 0,
+    "module": "V792EarlierLinks",
+    "oleanBytes": 3108552,
+    "oleanSHA256": "ed8670d440394f11608885985cf9ad759c0a1ca548f6e23076d1b79aa0343ed7",
+    "peakKiB": 3338012,
+    "preflightKiB": 7086284,
+    "sha": "cdf8e86034247cc7c0b7cc9b9b5c613bdd00babeb6efc8fad581cdb7ba8c6343",
+    "stderr": "",
+    "stdout": "'A023393EarlierJoin.exact_all_data' depends on axioms: [propext, Quot.sound]\n'A023393EarlierJoin.specific_data' depends on axioms: [propext, Quot.sound]\n'A023393EarlierJoin.each_early_step' depends on axioms: [propext, Quot.sound]\n"
+  },
+  "V793EarlierReal": {
+    "bytes": 13412,
+    "elapsed": 4.559929,
+    "exit": 0,
+    "module": "V793EarlierReal",
+    "oleanBytes": 748016,
+    "oleanSHA256": "e73d771959374bc533eafb18e3fcf49482e3363d8449cefc9de5431679cc9f1f",
+    "peakKiB": 2776424,
+    "preflightKiB": 7068404,
+    "sha": "8320097ca2888343d982f58121ebe38937780130d409074a2b6d97cda816251f",
+    "stderr": "",
+    "stdout": "'A023393EarlierJoin.early_line_matches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393EarlierJoin.linked_early_arccos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393EarlierJoin.all_early_literal_angles' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "V794CompleteEarlier": {
+    "bytes": 6417,
+    "elapsed": 6.2311,
+    "exit": 0,
+    "module": "V794CompleteEarlier",
+    "oleanBytes": 538736,
+    "oleanSHA256": "b9021ec54bc9f87f12bb5292e3bb50bde73d2e9e41a236192168fadd4958805d",
+    "peakKiB": 2769080,
+    "preflightKiB": 6590128,
+    "sha": "e378882d8fd5f1d44069856d78b643c1f9021586efb693d00840df70e117bc98",
+    "stderr": "",
+    "stdout": "'A023393EarlierJoin.exact_early_domain_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393EarlierJoin.early_indices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393EarlierJoin.sixty_two_original_normalized_pieces_infeasible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  }
+}
