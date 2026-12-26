@@ -1,0 +1,61 @@
+{
+  "agent": "Deeper",
+  "artifacts": {
+    "README.md": {
+      "bytes": 2324,
+      "sha256": "17bcff05b09d8a44d5ab5f9b4bd6b53d69dacfc06265227fcd1c76ce2043f362"
+    },
+    "V762SexticGateCorpus.lean": {
+      "bytes": 33049,
+      "sha256": "c536c57518249708eb699e71345d2bbd48ddf3cde066f69571b2145a153731ab"
+    },
+    "degree6-dedup-replay.py": {
+      "bytes": 7200,
+      "sha256": "94e5b8d6f8620ae8701f00638bb8309bac09b830b0768998b9ef1b462c67695d"
+    },
+    "degree6-exact-actual.json": {
+      "bytes": 10081,
+      "sha256": "48bb6713279f92fa687b16f9ad22626bd1af3d754c8bb72903e395979660708b"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 3073,
+      "sha256": "f3927c26c3c11de403c892d608c5eae8eb8b5e588c08dae0d058a6bd4fa90347"
+    }
+  },
+  "closedLeavesPython": 42,
+  "gates": 166,
+  "harness": "Dot",
+  "minimumWeightedTicks": 1694,
+  "model": "GPT-6.2 Sol (max)",
+  "pinnedDependencies": {
+    "lts-research-recovery/20261225-deeper-v602-split/A023393HighestBandV638.lean": {
+      "bytes": 521116,
+      "sha256": "698e5f14059f2372e68562a406e1917b6f9e8da0e31e7b8e1ae475d5f2791f45"
+    },
+    "lts-research-recovery/20261225-deeper-v748-strict/v748-one-literal-real-four-ray-explicit-cast-fixture.lean": {
+      "bytes": 26708,
+      "sha256": "b306e570cae7fb4a52646d4cd7fd4ad4cb0002a3584c4f6e8018261c33930b7e"
+    },
+    "lts-research-recovery/20261225-deeper-v753-paper/v753-coupled-total-raw-radius-fixed-16-piece-certificate.json": {
+      "bytes": 17696,
+      "sha256": "3c0509b3678859df9792ddfe838731fae7c67707cf8cc8b983e85055c3bed338"
+    },
+    "lts-research-recovery/20261225-deeper-v753-paper/v755-independent-shape12-coupled-replay.py": {
+      "bytes": 6163,
+      "sha256": "efc03a824439e5e75314e4b2e82b514ee20de36ca5f832587850d919d998188e"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/MANIFEST.json": {
+      "bytes": 6232,
+      "sha256": "e2fcadaa7adff193fd1fa526908f23c010c3bb8f8a5ad0c2c9966aa462e74cfc"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/first-band-certificates.json": {
+      "bytes": 30293,
+      "sha256": "5af7ebd152e3231fa332613f8d1ff52a1e3c22ebbf22c8949a076b8bd1366ff2"
+    },
+    "lts-research-recovery/20261226-deeper-v760-first-band-closure/first-band-exact-replay.py": {
+      "bytes": 6549,
+      "sha256": "91c25b3df0ce261343f6fe659173c495da47f24edf81991ac11858b94e7a138c"
+    }
+  },
+  "scope": "166 distinct sextic rational-to-real cosine comparisons supporting 42 V760 leaves; exact radius replay in Python, no whole-band Lean"
+}
