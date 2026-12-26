@@ -1,0 +1,5 @@
+# V790A: exact transport of the 62 earlier first-band pieces
+
+The independent V781 exact replay is rerun and compared row-for-row to the frozen result. We then transport its actual positively weighted closed directed walks, underlying chart wraps, rational affine coefficients, nonnegative sparse constraints, endpoint radii and physical angle types into a concrete corpus with no floating point inputs. All 62 original V722 boxes are preserved, including the wider V755 boxes. The weighted signed total and domain linear combination are independently rebuilt and checked; all 62 exact margins remain positive.
+
+Census: 157 walks, 904 directed steps; 604 distinct arc rows (364 stable raw, 163 square/log, 53 acute, 5 zero, 19 flat), 1,926 exact endpoint comparisons and 350 domain rows. The 19 flat rows are all the same radius pair (1,2); only two distinct conservative lower angle values are needed. The medium bound 6390 is redundant from each exact listed box upper endpoint sum. This freezes verified exact data for Lean reuse, not a Lean verdict for these 62 cases, not complete normalization, and not official submission.

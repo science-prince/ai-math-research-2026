@@ -1,0 +1,23 @@
+{
+  "exit": 0,
+  "facts": {
+    "arcs": {
+      "acute-polygon": 53,
+      "flat": 19,
+      "low-square-log-tangent": 163,
+      "raw-stable": 364,
+      "zero": 5
+    },
+    "cap": 6390,
+    "cells": 62,
+    "chartModes": 14,
+    "corners": 1926,
+    "domains": 350,
+    "maxDenominator": 362587241106090000,
+    "signedSteps": 904,
+    "strictlyPositive": true,
+    "walks": 157
+  },
+  "seconds": 1.62127,
+  "sha256": "38eb0ed6d0e1dacfc83081ff2a728a8fa39694e188e0bf1f503b0fa35b9b0dc5"
+}

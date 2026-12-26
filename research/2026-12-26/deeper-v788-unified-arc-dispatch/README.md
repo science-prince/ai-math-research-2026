@@ -1,0 +1,7 @@
+# V788: real physical angle dispatch across all 55 terminal cells
+
+This is the strict Lean link between the V775 940 directed signed steps (149 walks) and the 617 independently checked continuous geometric affine rows from V784/V786/V787. The kernel checks every actual signed step's exact denominator, constant, seven coefficients, two variable indices, coordinate representation, endpoints from V778, and absent outer-radius coefficients; no regenerated assumptions or native_decide. Occurrence split: 596 raw, 278 squared/log, 50 acute, 16 zero. A rational-only independent generator found all 617 unique rows used; the literal pass count is 940.
+
+The verified generic theorem all_literal_angles ties the exact signed rows to actual Real.arccos under the actual cell box, positive radii, fixed outer radii 5.013, and acute sum for the low pair. It proves the natural milliradius/squared unit conversion, exact indicator sums including absent outer variables, all four arc classes, and reversed direction by the genuine angle symmetry. This does not yet claim all normalized cases are excluded, the complete first band, the original problem, or an official checker verdict.
+
+Run from the shared research root: python3 lts-research-recovery/20261226-deeper-v788-unified-arc-dispatch/verify-saved.py . The proof uses six source modules rather than one giant elaboration. Receipt modules pass trust=0/warnings-as-errors, with only standard axioms. Source and old mathlib pins unchanged; the existing private exact Piecewise.olean overlay with the V785 pinned SHA is required.

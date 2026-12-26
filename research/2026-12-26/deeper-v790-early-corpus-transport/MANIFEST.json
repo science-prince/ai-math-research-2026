@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1130,
+      "sha256": "f93a24d5e9b20a543f97bf543fbcca29cf510f3df2862f4326c6c2af57e5bcd6"
+    },
+    "early-corpus-exact.json": {
+      "bytes": 175097,
+      "sha256": "38eb0ed6d0e1dacfc83081ff2a728a8fa39694e188e0bf1f503b0fa35b9b0dc5"
+    },
+    "exact-early-transport.py": {
+      "bytes": 6084,
+      "sha256": "fe7cbf5f0a81d3dc8d3074998023da29180e4d0c1c14293b21f1a089390e2c7f"
+    },
+    "exact-transport-receipt.json": {
+      "bytes": 490,
+      "sha256": "db1f4df4d919199aed571a7172e2ce4757964fe8a3085a9a5f895540e95a9d19"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v781-uniform-sixty-two-earlier-pieces/MANIFEST.json": {
+      "bytes": 2389,
+      "sha256": "11e0fd2dd88a0c8dfc3bd58ba0b66770a1173b7b299bb7ab6eecb5992f7375ff"
+    },
+    "20261226-deeper-v781-uniform-sixty-two-earlier-pieces/earlier-independent-exact-actual.json": {
+      "bytes": 73197,
+      "sha256": "06ad932bf33edda8f59c9fe1eb020a185d51b2fec91308e55f04893b19a127aa"
+    },
+    "20261226-deeper-v781-uniform-sixty-two-earlier-pieces/earlier-scout-candidates.json": {
+      "bytes": 59897,
+      "sha256": "85901798493c438d1f55b2ab7d2b4177d325e5c474789336c979496f8fff8ee0"
+    },
+    "20261226-deeper-v781-uniform-sixty-two-earlier-pieces/replay-uniform-cases.py": {
+      "bytes": 10968,
+      "sha256": "617d704dd07f3fc1d5de634008158ab459a1bd899460f0b51a2cb3eacf241083"
+    }
+  },
+  "scope": "exact replay and ready transport for 62 earlier pieces; no Lean or official result",
+  "stage": "A023393 V790A"
+}

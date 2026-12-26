@@ -1,0 +1,80 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1575,
+      "sha256": "675b7e280d219b3f10905c3f2af19fa1d93b7e2863779ae7c5b9decd0fcc49d7"
+    },
+    "V788Dispatch.lean": {
+      "bytes": 30850,
+      "sha256": "a4aeb29e279a2eea96757759f2e9f4c65133f75a89f54fd053092d549021a986"
+    },
+    "V788GeometryA.lean": {
+      "bytes": 92852,
+      "sha256": "207cb0aed0fc9706ad43fe3d462a5c27788974f4de93e4627cccad6ae0fdae6f"
+    },
+    "V788GeometryB.lean": {
+      "bytes": 95370,
+      "sha256": "ba649f583496c3cdad22f7bcabfd3ced03946406e5d673676ea4e39d411b7c14"
+    },
+    "V788Physical.lean": {
+      "bytes": 18461,
+      "sha256": "1b1eae64e5e5489ce5699e387c101983ec0648ab5a8f998f56bf97dd8b753636"
+    },
+    "V788Real.lean": {
+      "bytes": 12833,
+      "sha256": "e965d92ffb53d274feb7f22c6156bb3cef9c1ab762bab53905652fa07ad62417"
+    },
+    "V788Structure.lean": {
+      "bytes": 128622,
+      "sha256": "907f7ca44f2b6acbc6e22022a9e8ca250cab1aeb8991825de07744fc5f35ed24"
+    },
+    "exact-dispatch-hints.json": {
+      "bytes": 9662,
+      "sha256": "d68c88f60273d841b78c0a70fe5736cc6729709c2fcfc1c07db1dce404542c2e"
+    },
+    "generate-dispatch.py": {
+      "bytes": 5113,
+      "sha256": "a95455c4447e502af3173e943148733b6b4e04e6d295b52bb9231212c4c26f2e"
+    },
+    "strict-receipts.json": {
+      "bytes": 8441,
+      "sha256": "abe3ed2a8858a053f149dcb3b6ec4381e16064b7d913cf01cc782f204fcb32ab"
+    },
+    "verify-saved.py": {
+      "bytes": 2954,
+      "sha256": "c91fb0baa9799a350fe8529b70d703c253e70b709572d1c66e56ea53926b66b8"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v775-strict-literal-circulation-corpus/MANIFEST.json": {
+      "bytes": 1585,
+      "sha256": "aef4297a3b29f66f2dc6b3743b0b9cd8c9c4b6780836be3480b4e066d058203c"
+    },
+    "20261226-deeper-v776-physical-literal-bridge/MANIFEST.json": {
+      "bytes": 1289,
+      "sha256": "0809e717cdbb56447c2844f68702a00654ea3b10dcef058f92225ec0a7e1ca5f"
+    },
+    "20261226-deeper-v778-exact-fourteen-real-covers/MANIFEST.json": {
+      "bytes": 2074,
+      "sha256": "d2d65330bcf2bfb2c999618b641a06393896e6c7ec8c7153412d12756432c09e"
+    },
+    "20261226-deeper-v779-literal-chart-orders/MANIFEST.json": {
+      "bytes": 2069,
+      "sha256": "c0523dbe4b5e9d13f3795d81bb8c60de683f0b88ca121118062a4aa01190a4fa"
+    },
+    "20261226-deeper-v784-literal-raw-stable-arcs/MANIFEST.json": {
+      "bytes": 2053,
+      "sha256": "32b88219ba10e7d5550cb89d51f1c4d129a1325ef45ed06d458a5eea6aaddf8a"
+    },
+    "20261226-deeper-v785-v786-literal-square-log-arcs/MANIFEST.json": {
+      "bytes": 2713,
+      "sha256": "b6795dca938e1808f39e12d0eba04bbd3a90eb02e1aaa535756af6d606fa782b"
+    },
+    "20261226-deeper-v787-literal-acute-and-zero-arcs/MANIFEST.json": {
+      "bytes": 2398,
+      "sha256": "5f1496787097f94913495577b83212b952e86d238518832dffe1e616a91f37ef"
+    }
+  },
+  "scope": "940 matched directed affine angle rows across 55 cells under genuine geometric box/positivity premises; no full piece or official verdict",
+  "stage": "A023393 V788A/V788B"
+}
