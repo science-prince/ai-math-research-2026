@@ -1,0 +1,41 @@
+{
+  "V796OuterFence": {
+    "bytes": 6131,
+    "elapsed": 5.191137,
+    "exit": 0,
+    "module": "V796OuterFence",
+    "oleanBytes": 844752,
+    "oleanSHA256": "fec58b7362c6edfbf96ef77491403559ec7e6d4306a2312864c9fbd6e108cc27",
+    "peakKiB": 2782716,
+    "preflightKiB": 6955880,
+    "sha": "796f4f657655f9be2a676d5d8892218546d180bd6035735bc988ae41915cf2bd",
+    "stderr": "",
+    "stdout": "'A023393OuterFence.gamma_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OuterFence.gamma_concave' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OuterFence.unordered_concave_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OuterFence.coupled_sum_fence' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "V797ActualOuterCycles": {
+    "bytes": 4799,
+    "elapsed": 3.353561,
+    "exit": 0,
+    "module": "V797ActualOuterCycles",
+    "oleanBytes": 324584,
+    "oleanSHA256": "2ea945be7dfb08b3e6ebba28204b27e97b59698973de66aa327dd835371c1b4a",
+    "peakKiB": 2766348,
+    "preflightKiB": 6580172,
+    "sha": "8bbd824bb3117fbee32839b148f2aa40a4b51285af15ffdd65c3664ace23dc84",
+    "stderr": "",
+    "stdout": "'A023393OuterFence.all_outer_ring_charts' depends on axioms: [propext]\n'A023393OuterFence.outer_budget_from_chronology' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OuterFence.exact_ordinary_outer_fences' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "V798Shape12": {
+    "bytes": 11402,
+    "elapsed": 5.555537,
+    "exit": 0,
+    "module": "V798Shape12",
+    "oleanBytes": 769720,
+    "oleanSHA256": "6007e5da8823d772ca539a07543dfe56ddc2bfa70df77995d7d49d0fb6f36382",
+    "peakKiB": 2801748,
+    "preflightKiB": 7080420,
+    "sha": "a8c2d3b27a666e78e43c8bb56ffddd56455bd75bff2768447555723ca823e12d",
+    "stderr": "",
+    "stdout": "'A023393OuterFence.combined_concave_left' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OuterFence.exact_combined_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OuterFence.actual_shape12_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OuterFence.exact_shape12_outer_fence' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

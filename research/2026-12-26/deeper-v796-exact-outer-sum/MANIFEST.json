@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1416,
+      "sha256": "22a5c3aa4fa4f5b8bef80b5b3a4db4d122d6a2d1a649b653009aaa39280123f2"
+    },
+    "V796OuterFence.lean": {
+      "bytes": 6131,
+      "sha256": "796f4f657655f9be2a676d5d8892218546d180bd6035735bc988ae41915cf2bd"
+    },
+    "V797ActualOuterCycles.lean": {
+      "bytes": 4799,
+      "sha256": "8bbd824bb3117fbee32839b148f2aa40a4b51285af15ffdd65c3664ace23dc84"
+    },
+    "V798Shape12.lean": {
+      "bytes": 11402,
+      "sha256": "a8c2d3b27a666e78e43c8bb56ffddd56455bd75bff2768447555723ca823e12d"
+    },
+    "strict-receipts.json": {
+      "bytes": 2300,
+      "sha256": "2fa3ec43a6cb9ac1b662bd65a33a5cd9cbf025a3c01b75f44146d24aeb21ea7f"
+    },
+    "verify-strict.py": {
+      "bytes": 3109,
+      "sha256": "b59fad3fe1f9d94e2331b81c7bc30263e2590100088f8fb011cbb9be164c807c"
+    }
+  },
+  "dependencies": {
+    "20261225-deeper-v656-paper/v737-adjacent-medium-outer-cycle-monotone-fence-paper.md": {
+      "bytes": 2802,
+      "sha256": "2dbea3dc742755c0fc380e6d0d08ef169f5e7cca34cce7c47cfd61394825cded"
+    },
+    "20261225-deeper-v748-strict/V752-proof.md": {
+      "bytes": 1728,
+      "sha256": "b070fc6250330f3f212b14da00435c15da629591acf725ed4cbb8d80e7c8a2ff"
+    },
+    "20261226-deeper-v788-unified-arc-dispatch/MANIFEST.json": {
+      "bytes": 3034,
+      "sha256": "d1867d7d2f4b9502e8296c5054e9b1d76a297b766536265f8af45ec62b55a434"
+    },
+    "20261226-deeper-v789-fourteen-normalized-pieces/MANIFEST.json": {
+      "bytes": 1897,
+      "sha256": "8935c81df5a949b09fec3b89ba62d8385bbea1f1172aae39c7028a58d7ac990d"
+    }
+  },
+  "scope": "ordinary coupled sum and shape12 stronger real signed outer fences; only exact local proofs",
+  "stage": "V796-V798"
+}

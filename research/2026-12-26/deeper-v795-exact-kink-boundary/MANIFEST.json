@@ -1,0 +1,44 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 817,
+      "sha256": "1e015c9a07f4278901c33f1f574375d5d38e6811c1a85135963ee61dcaf77dcb"
+    },
+    "V795KinkCover.lean": {
+      "bytes": 17370,
+      "sha256": "84b26dea46eedaa25a04f670bc38efde36be770390b4da9ecb06a736c836416a"
+    },
+    "core.lean.txt": {
+      "bytes": 5586,
+      "sha256": "99679ed315ad9c0fb4ffdb937cf0c62d5ff9d7fee5cac129e761017275b6975f"
+    },
+    "exact-kink-cover-data.json": {
+      "bytes": 8141,
+      "sha256": "783fb05eb44952217464a402c8e9d8619fb0e1f3ba68d1fc923cf89ebcda24a2"
+    },
+    "generate-kink-cover.py": {
+      "bytes": 2602,
+      "sha256": "32ed31504fc18872f8990b1fba7ff2ffd2381c0a22e0722d4733fd0a37d85f74"
+    },
+    "strict-receipts.json": {
+      "bytes": 780,
+      "sha256": "b8e71f8783d7174ebc438c222aa1be563af83258ffef1e17eae0f138f263a8f5"
+    },
+    "verify-strict.py": {
+      "bytes": 3074,
+      "sha256": "18463fd7ab2a141f608c4d65c577257456fd5e1f30b7d488641ba31f2f9c19b2"
+    }
+  },
+  "dependencies": {
+    "20261225-deeper-v656-paper/v722-first-band-certificate.json": {
+      "bytes": 73031,
+      "sha256": "178c5d83a5e11b0278d980f83b5e49cc5117b850f743224dd754e8e88c53aa81"
+    },
+    "20261226-deeper-v788-unified-arc-dispatch/MANIFEST.json": {
+      "bytes": 3034,
+      "sha256": "d1867d7d2f4b9502e8296c5054e9b1d76a297b766536265f8af45ec62b55a434"
+    }
+  },
+  "scope": "strict 19 to 76 real kink cover, no complete first-band claim",
+  "stage": "V795"
+}

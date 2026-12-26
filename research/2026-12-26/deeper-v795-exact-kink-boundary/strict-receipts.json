@@ -1,0 +1,15 @@
+{
+  "V795KinkCover": {
+    "bytes": 17370,
+    "elapsed": 4.514375,
+    "exit": 0,
+    "module": "V795KinkCover",
+    "oleanBytes": 541080,
+    "oleanSHA256": "297c0397921db2e3858ae7b685708707af47b44a7ed2ad80ad1228a63efdc031",
+    "peakKiB": 1865012,
+    "preflightKiB": 6909496,
+    "sha": "84b26dea46eedaa25a04f670bc38efde36be770390b4da9ecb06a736c836416a",
+    "stderr": "",
+    "stdout": "'A023393KinkCover.four_closed_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393KinkCover.common_boundary_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393KinkCover.exact_defined_prefix_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393KinkCover.exact_kink_census' does not depend on any axioms\n"
+  }
+}
