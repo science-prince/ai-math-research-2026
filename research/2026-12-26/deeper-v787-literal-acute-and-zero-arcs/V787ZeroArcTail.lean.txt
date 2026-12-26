@@ -1,0 +1,52 @@
+
+namespace A023393LiteralAcute
+open Set A023393AffineEnvelope A023393ClippedCorner A023393LiteralRealGateBridge
+noncomputable section
+
+structure ZeroArc where
+  cell : Nat
+  src : Nat
+  dst : Nat
+  a : Int
+  b : Int
+  c : Int
+  d : Int
+  u : Int
+  v : Int
+  w : Int
+  den : Int
+
+def μ (q : Int) : ℝ := (q:ℝ)/1000
+def ycoef (n d : Int) : ℝ := (n:ℝ)*1000*oneTick/(d:ℝ)
+
+def zcorner (e : ZeroArc) (p q : Int) : Prop := e.u*p+e.v*q+e.w≤0
+def zeroOK (e : ZeroArc) : Bool :=
+  decide (0<e.den ∧ e.u*e.a+e.v*e.c+e.w≤0 ∧ e.u*e.a+e.v*e.d+e.w≤0 ∧
+      e.u*e.b+e.v*e.c+e.w≤0 ∧ e.u*e.b+e.v*e.d+e.w≤0)
+
+theorem zero_corner {e : ZeroArc} {p q : Int} (D : 0<e.den) (H : e.u*p+e.v*q+e.w≤0) :
+    coef e.u e.den*σ p+ycoef e.v e.den*μ q+cen e.w e.den≤0 := by
+  have Hr : (e.u:ℝ)*(p:ℝ)+(e.v:ℝ)*(q:ℝ)+(e.w:ℝ)≤0 := by exact_mod_cast H
+  have D0 : 0<(e.den:ℝ) := Int.cast_pos.mpr D
+  have E : coef e.u e.den*σ p+ycoef e.v e.den*μ q+cen e.w e.den =
+      (((e.u:ℝ)*(p:ℝ)+(e.v:ℝ)*(q:ℝ)+(e.w:ℝ))/(e.den:ℝ))*oneTick := by
+    unfold coef ycoef cen σ μ
+    ring
+  rw [E]
+  exact mul_nonpos_of_nonpos_of_nonneg (div_nonpos_of_nonpos_of_nonneg Hr D0.le) oneTick_pos.le
+
+theorem zero_arc_real (e : ZeroArc) (ok : zeroOK e=true) {p q : ℝ}
+    (hp : p∈Icc (σ e.a) (σ e.b)) (hq : q∈Icc (μ e.c) (μ e.d)) :
+    coef e.u e.den*p+ycoef e.v e.den*q+cen e.w e.den≤angular (Real.sqrt p) q := by
+  obtain ⟨D,a,b,c,d⟩ := (of_decide_eq_true ok :
+    0<e.den ∧ e.u*e.a+e.v*e.c+e.w≤0 ∧ e.u*e.a+e.v*e.d+e.w≤0 ∧
+      e.u*e.b+e.v*e.c+e.w≤0 ∧ e.u*e.b+e.v*e.d+e.w≤0)
+  have Q := rectangle_endpoint_affine (f:=fun _ _=>0)
+    (fun _ _=>concaveOn_const (0:ℝ) (convex_Icc (σ e.a) (σ e.b)))
+    (fun _ _=>concaveOn_const (0:ℝ) (convex_Icc (μ e.c) (μ e.d))) hp hq
+    (zero_corner D a) (zero_corner D c) (zero_corner D b) (zero_corner D d)
+  exact Q.trans (Real.arccos_nonneg _)
+
+end
+end A023393LiteralAcute
+#print axioms A023393LiteralAcute.zero_arc_real

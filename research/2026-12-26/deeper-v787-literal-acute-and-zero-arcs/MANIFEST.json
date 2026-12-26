@@ -1,0 +1,64 @@
+{
+  "stage": "A023393 V787",
+  "scope": "strict literal real inequalities for 36 acute and nine zero late arcs",
+  "artifacts": {
+    "README.md": {
+      "bytes": 1250,
+      "sha256": "e735b7e8cec1ccda984e22edc875c9e28478c49cc7bd3de751053b838a2fc024"
+    },
+    "V787AcuteArcTail.lean.txt": {
+      "bytes": 6654,
+      "sha256": "b71d1171431f3820099fae262e4b520d2de345b2f258e0b7dc56d4d0fd3f4dc8"
+    },
+    "V787Flatten.lean.txt": {
+      "bytes": 427,
+      "sha256": "01e0c19118f9877212f822bd4f0f197944516508714c052bb3602a6cd521e2ae"
+    },
+    "V787LiteralAcuteAndZeroArcs.lean": {
+      "bytes": 92852,
+      "sha256": "207cb0aed0fc9706ad43fe3d462a5c27788974f4de93e4627cccad6ae0fdae6f"
+    },
+    "V787ZeroArcTail.lean.txt": {
+      "bytes": 2008,
+      "sha256": "3a4810a2ddf76073ac3bd50abc5484ce8f0846fdfdc1de9730cd073013c1d6fc"
+    },
+    "generate-acute-and-zero-arcs.py": {
+      "bytes": 5303,
+      "sha256": "6f89c73da8db4570d995a5a20a4ff4404f168b0275d7b6f11961e0c7a2d41870"
+    },
+    "literal-acute-and-zero-data.json": {
+      "bytes": 6329,
+      "sha256": "e3f9f3e691003e3b5cc76a56086fb17eb8de4a08cb0fcd50ba66be34df36dda1"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 5613,
+      "sha256": "09424a3cc89baad4fba90d2fea26c6afbc62d081d81e46fec37893e32a513c41"
+    },
+    "verify-strict.py": {
+      "bytes": 10283,
+      "sha256": "18b03328962ef3f9d35698ba9acbc9b9d370b3e193e3abd6497f368980b99d7d"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v762-sextic-gate-corpus/V762SexticGateCorpus.lean": {
+      "bytes": 33049,
+      "sha256": "c536c57518249708eb699e71345d2bbd48ddf3cde066f69571b2145a153731ab"
+    },
+    "20261226-deeper-v785-v786-literal-square-log-arcs/V785SquareLogGeometry.lean": {
+      "bytes": 30984,
+      "sha256": "debb4eb31bc7e58a61e187fca3860ebb632b987c76a1c1e7a8dbcd0c787572a0"
+    },
+    "20261226-deeper-v773-acute-and-low-square-lean/AcutePolygon.lean": {
+      "bytes": 12202,
+      "sha256": "597ea31d0528025a601cb21010dabf21fe6c197f1d63ec52ba0224b8fd673c9b"
+    },
+    "20261226-deeper-v775-strict-literal-circulation-corpus/MANIFEST.json": {
+      "bytes": 1585,
+      "sha256": "aef4297a3b29f66f2dc6b3743b0b9cd8c9c4b6780836be3480b4e066d058203c"
+    },
+    "20261226-deeper-v780-strict-arc-endpoints/MANIFEST.json": {
+      "bytes": 1638,
+      "sha256": "f15060c36a338f3d7b9f287a78721d9902c794ab205343d7221d1d26b3558b79"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+namespace A023393ExactArcEndpoints
+
+theorem valid_flatten {α : Type} {pass : α→Bool} {blocks : List (List α)}
+    (g : blocks.all (fun b=>b.all pass) = true) : blocks.flatten.all pass=true := by
+  induction blocks with
+  | nil => rfl
+  | cons b bs ih =>
+    have s := Bool.and_eq_true_iff.mp g
+    have sb : b.all pass=true := s.1
+    rw [List.flatten_cons,List.all_append,sb,ih s.2]
+    rfl
+
+end A023393ExactArcEndpoints

@@ -1,0 +1,50 @@
+from pathlib import Path
+import hashlib, json, os, resource, subprocess, sys, time
+R=Path("lts-research-recovery"); T=R/"toolchain"; F=T/"formal-conjectures"; M=F/".lake/packages/mathlib"
+B=T/"lean-4.33.1-linux/bin/lean"
+base=R/"20261225-deeper-v748-strict/v748-one-literal-real-four-ray-explicit-cast-fixture.lean"
+P0,P1,P2=map(Path,["lts-research-recovery/20261225-deeper-v602-split/A023393HighestBandV638.lean","lts-research-recovery/20261226-deeper-v772-log-tangent-lean/LogTangent.lean","lts-research-recovery/20261226-deeper-v782-v783-real-arc-lifts/V782RealArcLifts.lean"])
+r0,r1,r2=(p.read_bytes() for p in (P0,P1,P2))
+for data,sha0 in zip((r0,r1,r2),("698e5f14059f2372e68562a406e1917b6f9e8da0e31e7b8e1ae475d5f2791f45","d944e6d130e3eff7c6b5989d1a6fdb1b72cae9c30c7b39b22c6f26def7827051","f83b6121f3edebd21fc5176921c147c4c67a86807abd52d35954c641564c7695")):
+ assert hashlib.sha256(data).hexdigest()==sha0
+s0=r0.decode().split("namespace A023393ClippedCorner",1)[1].split("/-- Coordinate-wise concavity",1)[0]
+s0="namespace A023393ClippedCorner"+s0+"\nend\nend A023393ClippedCorner\n"
+ss=[z.decode().splitlines() for z in (r1,r2)]
+imports=sorted({s for z in ss for s in z if s.startswith("import ")}|{"import Mathlib.Analysis.Convex.SpecificFunctions.Deriv","import Mathlib.Analysis.Convex.Piecewise","import Mathlib.Analysis.Convex.Jensen","import Mathlib.Analysis.SpecialFunctions.ExpDeriv","import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse"})
+q=("\n".join(imports)+"\n\n"+s0+"\n"+"\n".join(s for z in ss for s in z if not s.startswith("import "))+"\n").encode()+"\nnamespace A023393SquareLogInstantiation\nopen Set\nopen A023393ClippedCorner\nopen A023393LogAffineTransfer\nopen A023393AffineEnvelope\n\nnoncomputable section\n\ndef midpoint (l u : ℝ) : ℝ := (l+u)/2\ndef ratioLower (l u : ℝ) : ℝ := 2*((u-l)/(u+l))\ndef ratioUpper (l u : ℝ) : ℝ := let z := (u-l)/(u+l); 2*z/(1-z^2)\n\ndef logSlope (l u a b : ℝ) : ℝ :=\n  if l=u then 0 else -(a-b)/(midpoint l u*ratioLower l u)\n\ndef logIntercept (l u a b : ℝ) : ℝ :=\n  if l=u then a else a-(a-b)*((ratioUpper l (midpoint l u)-1)/ratioLower l u)\n\ntheorem log_affine_value {l u a b y : ℝ} (E : l≠u) :\n    logSlope l u a b*y+logIntercept l u a b =\n    a-(a-b)*((ratioUpper l (midpoint l u)+y/midpoint l u-1)/ratioLower l u) := by\n  simp only [logSlope,logIntercept,if_neg E,div_eq_mul_inv,mul_inv_rev]\n  ring\n\ntheorem log_contact_side_bound {l u x y a b : ℝ}\n    (l0 : 0<l) (lu : l≤u) (x0 : 0<x) (yBox : y∈Icc l u)\n    (gl : x-l≤2) (gu : u-x≤2)\n    (ha : a≤angular x l) (hb : b≤angular x u) (hdec : b≤a) :\n    logSlope l u a b*y+logIntercept l u a b≤angular x y := by\n  rcases lu.eq_or_lt with E | G\n  · have ye : y=l := le_antisymm (yBox.2.trans_eq E.symm) yBox.1\n    rw [ye]\n    simpa only [logSlope,logIntercept,if_pos E,zero_mul,zero_add] using ha\n  · have U0 : 0<u := l0.trans G\n    have R0 : 0<midpoint l u := by unfold midpoint; positivity\n    have RL : l≤midpoint l u := by unfold midpoint; linarith only [G]\n    have Dr : 0<ratioLower l u := by\n      unfold ratioLower\n      exact mul_pos zero_lt_two (div_pos (sub_pos.mpr G) (add_pos U0 l0))\n    have logD : ratioLower l u≤Real.log (u/l) := (log_ratio_bounds l0 G.le).1\n    have logC : Real.log (midpoint l u/l)≤ratioUpper l (midpoint l u) :=\n      (log_ratio_bounds l0 RL).2\n    have H := angular_log_concave x0 (convex_Icc (Real.log l) (Real.log u)) (fun t ht => by\n      have fL := Real.exp_le_exp.mpr ht.1\n      have fU := Real.exp_le_exp.mpr ht.2\n      rw [Real.exp_log l0] at fL\n      rw [Real.exp_log U0] at fU\n      exact abs_le.2 ⟨by linarith only [fL,gl],by linarith only [fU,gu]⟩)\n    have H' : ConcaveOn ℝ (Icc (Real.log l) (Real.log u)) (fun t=>angular x (Real.exp t)) :=\n      H.congr (fun t _=>angular_symm (Real.exp t) x)\n    rw [log_affine_value G.ne]\n    exact decreasing_log_secant_tangent l0 G R0 yBox H' ha hb hdec Dr logD logC\n\ntheorem square_log_arc_envelope {a b l u s y A B C a₀ a₁ b₀ b₁ : ℝ}\n    (a0 : 0<a) (aB : a≤b) (l2 : 2≤l)\n    (gl : b-l≤2) (gu : u-a≤2)\n    (sum : 4≤a^2+l^2) (antiCap : b^2≤l^2-4)\n    (sx : s∈Icc (a^2) (b^2)) (sy : y∈Icc l u)\n    (La : a₀≤angular a l) (Ua : a₁≤angular a u) (decA : a₁≤a₀)\n    (Lb : b₀≤angular b l) (Ub : b₁≤angular b u) (decB : b₁≤b₀)\n    (v00 : A*(a^2)+B*l+C≤logSlope l u a₀ a₁*l+logIntercept l u a₀ a₁)\n    (v01 : A*(a^2)+B*u+C≤logSlope l u a₀ a₁*u+logIntercept l u a₀ a₁)\n    (v10 : A*(b^2)+B*l+C≤logSlope l u b₀ b₁*l+logIntercept l u b₀ b₁)\n    (v11 : A*(b^2)+B*u+C≤logSlope l u b₀ b₁*u+logIntercept l u b₀ b₁) :\n    A*s+B*y+C≤angular (Real.sqrt s) y := by\n  have b0 := a0.trans_le aB\n  have l0 : 0<l := zero_lt_two.trans_le l2\n  have lu := sy.1.trans sy.2\n  have base (z : ℝ) (hz : z∈Icc l u) :\n      ConcaveOn ℝ (Icc (a^2) (b^2)) (fun p => angular (Real.sqrt p) z) := by\n    have Z2 : 2≤z := l2.trans hz.1\n    have Z0 := l0.trans_le hz.1\n    have Zsquare : l^2≤z^2 := (sq_le_sq₀ l0.le Z0.le).2 hz.1\n    have Q (p : ℝ) (hp : p∈Icc (a^2) (b^2)) :\n        0<p ∧ p≤z^2-4 ∧ 4≤p+z^2 ∧ |Real.sqrt p-z|≤2 := by\n      have P0 : 0<p := (sq_pos_of_pos a0).trans_le hp.1\n      have w0 : a≤Real.sqrt p := by rw [←Real.sqrt_sq a0.le]; exact Real.sqrt_le_sqrt hp.1\n      have w1 : Real.sqrt p≤b := by rw [←Real.sqrt_sq b0.le]; exact Real.sqrt_le_sqrt hp.2\n      have L : |Real.sqrt p-z|≤2 :=\n        abs_le.mpr ⟨by linarith only [w0,hz.2,gu],by linarith only [w1,hz.1,gl]⟩\n      exact ⟨P0,by linarith only [hp.2,Zsquare,antiCap],by linarith only [hp.1,Zsquare,sum],L⟩\n    have H := low_square_angle_concave (y:=z) concave_arccos01\n      (fun _ _ _ _ D=>Real.arccos_le_arccos D) Z2 (convex_Icc _ _) Q\n    apply H.congr\n    intro p hp\n    have E := Q p hp\n    have H0 := raw_cap_in_unit (Real.sqrt_pos.2 E.1) Z0 (by simpa only [Real.sq_sqrt E.1.le] using E.2.2.1) E.2.2.2\n    change Real.arccos (cap (Real.sqrt p) z)=Real.arccos (max 0 (cap (Real.sqrt p) z))\n    rw [max_eq_right H0.1]\n  have LA (t : ℝ) (ht : t∈Icc l u) :\n      logSlope l u a₀ a₁*t+logIntercept l u a₀ a₁≤angular (Real.sqrt (a^2)) t := by\n    rw [Real.sqrt_sq a0.le]\n    exact log_contact_side_bound l0 lu a0 ht (by linarith only [aB,gl]) gu La Ua decA\n  have LB (t : ℝ) (ht : t∈Icc l u) :\n      logSlope l u b₀ b₁*t+logIntercept l u b₀ b₁≤angular (Real.sqrt (b^2)) t := by\n    rw [Real.sqrt_sq b0.le]\n    exact log_contact_side_bound l0 lu b0 ht gl (by linarith only [aB,gu]) Lb Ub decB\n  exact p_box_from_affine_sides base sx sy LA LB v00 v01 v10 v11\n\nend\nend A023393SquareLogInstantiation\n#print axioms A023393SquareLogInstantiation.log_affine_value\n#print axioms A023393SquareLogInstantiation.log_contact_side_bound\n#print axioms A023393SquareLogInstantiation.square_log_arc_envelope\n".encode()
+v762=Path("lts-research-recovery/20261226-deeper-v762-sextic-gate-corpus/V762SexticGateCorpus.lean").read_bytes()
+assert hashlib.sha256(v762).hexdigest()=="c536c57518249708eb699e71345d2bbd48ddf3cde066f69571b2145a153731ab"
+assert hashlib.sha256(q).hexdigest()=="debb4eb31bc7e58a61e187fca3860ebb632b987c76a1c1e7a8dbcd0c787572a0"
+ss=[z.decode().splitlines() for z in (v762,q)]
+imps=sorted({l for s in ss for l in s if l.startswith("import ")})
+acute=Path("lts-research-recovery/20261226-deeper-v773-acute-and-low-square-lean/AcutePolygon.lean").read_bytes()
+assert hashlib.sha256(acute).hexdigest()=="597ea31d0528025a601cb21010dabf21fe6c197f1d63ec52ba0224b8fd673c9b"
+box="\nnamespace A023393AffineEnvelope\nopen Set\ndef clipLo"+acute.decode().split("def clipLo",1)[1].split("end A023393AffineEnvelope",1)[0]+"\nend A023393AffineEnvelope\n"
+g=(Path(__file__).resolve().parent/'generate-acute-and-zero-arcs.py').read_bytes()
+E=subprocess.run(["python3","-","--lean"],input=g,capture_output=True,timeout=16,check=True).stdout
+here=Path(__file__).resolve().parent
+tail=(here/'V787Flatten.lean.txt').read_bytes()+(here/'V787AcuteArcTail.lean.txt').read_bytes()+(here/'V787ZeroArcTail.lean.txt').read_bytes()
+q=("\n".join(imps)+"\n\n"+"\n".join(l for s in ss for l in s if not(l.startswith("import ") or l=="module"))+"\n"+box).encode()+tail+E
+if '--emit' in sys.argv:
+ sys.stdout.buffer.write(q);sys.exit(0)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(base)=="b306e570cae7fb4a52646d4cd7fd4ad4cb0002a3584c4f6e8018261c33930b7e"
+assert sha(B)=="e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+def head(x):return subprocess.check_output(["git","--no-optional-locks","-C",str(x),"rev-parse","HEAD"],text=True).strip()
+assert head(F)=="9097e2f90e66d2f6244209cb1c07f7120d17ec53" and head(M)=="0df444a360eaa60ab8c11dca51a86af692955474"
+P=[F]
+for r in json.loads((F/"lake-manifest.json").read_text())["packages"]:
+ if r["type"]=="git":
+  k=F/".lake/packages"/r["name"]; assert head(k)==r["rev"];P.append(k)
+available=next(int(x.split()[1]) for x in Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:"))
+assert available>=6400000
+active=subprocess.check_output(["ps","-eo","comm="],text=True).splitlines()
+assert not any(x.strip() in {"lean","lake"} for x in active),"other local Lean active"
+overlay=(R/"20261226-deeper-v785-exact-piecewise-overlay").resolve()
+assert sha(overlay/"Mathlib/Analysis/Convex/Piecewise.olean")=="502ea2c5f241f4f8697545b1331f37d2b6c4ef5f5490341311409afbe41f4d6f"
+e={"PATH":str(B.resolve().parent)+":/usr/bin:/bin","LEAN_PATH":str(overlay)+":"+":".join(str((x/".lake/build/lib/lean").resolve()) for x in P),"LANG":"C.UTF-8","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0"}
+t=time.perf_counter()
+c=subprocess.run(["nice","-n","19","taskset","-c",str(min(os.sched_getaffinity(0))),"timeout","60s",str(B),"-j","1","--trust=0","-M","3850","-DwarningAsError=true","--stdin"],input=q,env=e,capture_output=True,timeout=65)
+o=c.stdout.decode();err=c.stderr.decode()
+print(json.dumps(dict(sha=hashlib.sha256(q).hexdigest(),bytes=len(q),preflightKiB=available,exit=c.returncode,elapsed=round(time.perf_counter()-t,6),stdout=o,stderr=err,peakKiB=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss),sort_keys=True))
+sys.exit(c.returncode)

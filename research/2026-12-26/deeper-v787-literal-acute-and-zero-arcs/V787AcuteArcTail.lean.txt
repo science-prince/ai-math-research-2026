@@ -1,0 +1,173 @@
+
+namespace A023393LiteralAcute
+open Set
+open A023393AffineEnvelope
+open A023393ClippedCorner
+open A023393LiteralRealGateBridge
+open A023393SignedClosureFixture
+open A023393FourRaySexticFixture
+
+noncomputable section
+
+structure Arc where
+  cell : Nat
+  src : Nat
+  dst : Nat
+  a : Int
+  b : Int
+  c : Int
+  d : Int
+  z : Int
+  u : Int
+  v : Int
+  w : Int
+  den : Int
+  top0 : Nat
+  top1 : Nat
+  bottom0 : Nat
+  bottom1 : Nat
+  bottom2 : Nat
+
+def first (e : Arc) : Int := max e.a (4000000-e.d)
+def mid (e : Arc) : Int := max (first e) (min e.b (4000000-e.c))
+def bottom (e : Arc) (p : Int) : Int := max e.c (4000000-p)
+
+def acNum (p q : Int) : Int := (p+q-4000000)*1000000
+def acDen (z : Int) : Int := 2*z
+def qc (e : Arc) (p q : Int) (t : Nat) : Bool :=
+  decide (0<e.z ∧ e.z^2≤p*q*1000000000000 ∧ e.u*p+e.v*q+e.w≤e.den*(t:Int))
+  && if t=0 then true else goodGate (acNum p q) (acDen e.z) t
+
+def good (e : Arc) : Bool :=
+  decide (0<e.den ∧ acNum e.b e.d≤acDen e.z) &&
+  (qc e (first e) e.d e.top0 && (qc e e.b e.d e.top1 &&
+   (qc e (first e) (bottom e (first e)) e.bottom0 &&
+    (qc e (mid e) (bottom e (mid e)) e.bottom1 &&
+      qc e e.b (bottom e e.b) e.bottom2))))
+
+def σ (p : Int) : ℝ := (p:ℝ)/1000000
+def ζ (z : Int) : ℝ := (z:ℝ)/1000000000000
+def coef (a d : Int) : ℝ := (a:ℝ)*1000000*oneTick/(d:ℝ)
+def cen (a d : Int) : ℝ := (a:ℝ)*oneTick/(d:ℝ)
+
+theorem σ_mono : Monotone σ := fun p q H =>
+  div_le_div_of_nonneg_right (Int.cast_le.mpr H) (by norm_num)
+
+theorem σ_max (p q : Int) : σ (max p q)=max (σ p) (σ q) := by
+  rcases le_total p q with h | h
+  · rw [max_eq_right h,max_eq_right (σ_mono h)]
+  · rw [max_eq_left h,max_eq_left (σ_mono h)]
+
+theorem σ_min (p q : Int) : σ (min p q)=min (σ p) (σ q) := by
+  rcases le_total p q with h | h
+  · rw [min_eq_left h,min_eq_left (σ_mono h)]
+  · rw [min_eq_right h,min_eq_right (σ_mono h)]
+
+theorem σ_sub (p q : Int) : σ (p-q)=σ p-σ q := by
+  unfold σ
+  rw [Int.cast_sub,sub_div]
+
+theorem σ_four : σ 4000000=4 := by norm_num [σ]
+
+theorem σ_first (e : Arc) : σ (first e)=clipLo (σ e.a) (σ e.d) 4 := by
+  simp only [first,clipLo,σ_max,σ_sub,σ_four]
+
+theorem σ_mid (e : Arc) : σ (mid e)=clipMid (σ e.a) (σ e.b) (σ e.c) (σ e.d) 4 := by
+  simp only [mid,clipMid,σ_max,σ_min,σ_sub,σ_four,σ_first]
+
+theorem σ_bottom (e : Arc) (p : Int) : σ (bottom e p)=clipBottom (σ e.c) 4 (σ p) := by
+  simp only [bottom,clipBottom,σ_max,σ_sub,σ_four]
+
+theorem ac_ratio (p q z : Int) (z0 : 0<z) :
+    (σ p+σ q-4)/(2*ζ z) = (acNum p q:ℝ)/(acDen z:ℝ) := by
+  have z0' : (0:ℝ)<(z:ℝ) := Int.cast_pos.mpr z0
+  unfold σ ζ acNum acDen
+  push_cast
+  field_simp [z0'.ne']
+  ring
+
+theorem real_corner {e : Arc} {p q : Int} {t : Nat} (ok : qc e p q t=true) (d0 : 0<e.den) :
+    (0<ζ e.z ∧ (ζ e.z)^2≤σ p*σ q) ∧
+    coef e.u e.den*σ p+coef e.v e.den*σ q+cen e.w e.den
+      ≤ Real.arccos ((σ p+σ q-4)/(2*ζ e.z)) := by
+  have W := Bool.and_eq_true_iff.mp ok
+  obtain ⟨Z,P,Wt⟩ := (of_decide_eq_true W.1 :
+      0<e.z ∧ e.z^2≤p*q*1000000000000 ∧ e.u*p+e.v*q+e.w≤e.den*(t:Int))
+  have z0 : 0<ζ e.z := div_pos (Int.cast_pos.mpr Z) (by norm_num)
+  have pR : (e.z:ℝ)^2≤(p:ℝ)*(q:ℝ)*1000000000000 := by exact_mod_cast P
+  have pR' : (ζ e.z)^2≤σ p*σ q := by
+    unfold ζ σ
+    nlinarith only [pR]
+  refine ⟨⟨z0,pR'⟩,?_⟩
+  have W' : (e.u:ℝ)*(p:ℝ)+(e.v:ℝ)*(q:ℝ)+(e.w:ℝ)≤(e.den:ℝ)*(t:ℝ) := by exact_mod_cast Wt
+  have d0' : 0<(e.den:ℝ) := Int.cast_pos.mpr d0
+  have T : ((e.u:ℝ)*(p:ℝ)+(e.v:ℝ)*(q:ℝ)+(e.w:ℝ))/(e.den:ℝ)≤(t:ℝ) :=
+    (div_le_iff₀ d0').2 (by simpa only [mul_comm (t:ℝ)] using W')
+  have Eq : coef e.u e.den*σ p+coef e.v e.den*σ q+cen e.w e.den =
+      (((e.u:ℝ)*(p:ℝ)+(e.v:ℝ)*(q:ℝ)+(e.w:ℝ))/(e.den:ℝ))*oneTick := by
+    unfold coef σ cen
+    ring
+  rw [Eq]
+  apply (mul_le_mul_of_nonneg_right T oneTick_pos.le).trans
+  by_cases E : t=0
+  · subst t
+    simp only [Nat.cast_zero,zero_mul]
+    exact Real.arccos_nonneg _
+  · have G : goodGate (acNum p q) (acDen e.z) t=true := by simpa only [if_neg E] using W.2
+    have X := (ac_ratio p q e.z Z).le.trans (gate_scaled_cosine G)
+    have K := tick_range (gate_reflects_exact _ _ _ G).2.2.1
+    have K2 := Real.arccos_le_arccos X
+    have M : ((Int.ofNat t:Int):ℝ)=(t:ℝ) := Int.cast_natCast _
+    rw [Real.arccos_cos K.1 K.2] at K2
+    unfold scale at K2
+    rw [M] at K2
+    exact K2
+
+theorem acute_real (e : Arc) (G : good e=true) {p q : ℝ}
+    (px : p∈Icc (σ e.a) (σ e.b)) (qy : q∈Icc (σ e.c) (σ e.d))
+    (p0 : 0<p) (q0 : 0<q) (acute : 4≤p+q) :
+    coef e.u e.den*p+coef e.v e.den*q+cen e.w e.den≤angular (Real.sqrt p) (Real.sqrt q) := by
+  have B := Bool.and_eq_true_iff.mp G
+  obtain ⟨den0,maxQ⟩ := (of_decide_eq_true B.1 : 0<e.den ∧ acNum e.b e.d≤acDen e.z)
+  have T1 := Bool.and_eq_true_iff.mp B.2
+  have T2 := Bool.and_eq_true_iff.mp T1.2
+  have T3 := Bool.and_eq_true_iff.mp T2.2
+  have T4 := Bool.and_eq_true_iff.mp T3.2
+  have Z0 := real_corner T1.1 den0
+  have Z1 := real_corner T2.1 den0
+  have Z2 := real_corner T3.1 den0
+  have Z3 := real_corner T4.1 den0
+  have Z4 := real_corner T4.2 den0
+  have ζ0 := Z0.1.1
+  have zi : 0<e.z := (of_decide_eq_true (Bool.and_eq_true_iff.mp T1.1).1 :
+    0<e.z ∧ e.z^2≤first e*e.d*1000000000000 ∧ e.u*first e+e.v*e.d+e.w≤e.den*(e.top0:Int)).1
+  have D : 0<(acDen e.z:ℝ) := Int.cast_pos.mpr (mul_pos (by decide) zi)
+  have U : (σ e.b+σ e.d-4)/(2*ζ e.z)≤1 := by
+    rw [ac_ratio e.b e.d e.z zi]
+    exact (div_le_one D).2 (Int.cast_le.mpr maxQ)
+  rw [σ_first] at Z0
+  -- The product and angular lower envelope use exactly the same five literal corners.
+  have pr := clip_polygon_min_mul px qy acute
+    Z0.1.2 Z1.1.2 (by simpa only [σ_bottom,σ_first] using Z2.1.2)
+    (by simpa only [σ_bottom,σ_mid] using Z3.1.2)
+    (by simpa only [σ_bottom] using Z4.1.2)
+  have V := clip_polygon_acute_angle_envelope px qy acute p0 q0 ζ0 concave_arccos01
+    (fun _ _ _ _ L=>Real.arccos_le_arccos L) U pr Z0.2 Z1.2
+    (by simpa only [σ_bottom,σ_first] using Z2.2)
+    (by simpa only [σ_bottom,σ_mid] using Z3.2)
+    (by simpa only [σ_bottom] using Z4.2)
+  have hp := Real.sq_sqrt p0.le
+  have hq := Real.sq_sqrt q0.le
+  have N : 0≤cosarg (Real.sqrt p) (Real.sqrt q) := by
+    unfold cosarg
+    rw [hp,hq]
+    exact div_nonneg (sub_nonneg.mpr acute) (by positivity)
+  unfold angular
+  rw [max_eq_right N,cosarg,hp,hq]
+  exact V
+
+end
+end A023393LiteralAcute
+#print axioms A023393LiteralAcute.ac_ratio
+#print axioms A023393LiteralAcute.real_corner
+#print axioms A023393LiteralAcute.acute_real
