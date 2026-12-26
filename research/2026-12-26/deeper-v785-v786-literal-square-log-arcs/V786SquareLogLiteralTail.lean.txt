@@ -1,0 +1,242 @@
+namespace A023393ExactArcEndpoints
+
+theorem valid_flatten {α : Type} {pass : α→Bool} {blocks : List (List α)}
+    (g : blocks.all (fun b=>b.all pass) = true) : blocks.flatten.all pass=true := by
+  induction blocks with
+  | nil => rfl
+  | cons b bs ih =>
+    have s := Bool.and_eq_true_iff.mp g
+    have sb : b.all pass=true := s.1
+    rw [List.flatten_cons,List.all_append,sb,ih s.2]
+    rfl
+
+end A023393ExactArcEndpoints
+
+namespace A023393LiteralSquareLog
+open Set
+open A023393AffineEnvelope
+open A023393SquareLogInstantiation
+open A023393ClippedCorner
+open A023393LiteralRealGateBridge
+open A023393FourRaySexticFixture
+open A023393SignedClosureFixture
+
+noncomputable section
+
+structure Arc where
+  cell : Nat
+  src : Nat
+  dst : Nat
+  x0 : Nat
+  x1 : Nat
+  y0 : Nat
+  y1 : Nat
+  u : Int
+  v : Int
+  w : Int
+  den : Int
+  k00 : Nat
+  k01 : Nat
+  k10 : Nat
+  k11 : Nat
+
+def qnum (p q : Nat) : Int := (p:Int)^2+(q:Int)^2-4000000
+def qden (p q : Nat) : Int := 2*(p:Int)*(q:Int)
+def pairGate (p q k : Nat) : Bool :=
+  if k=0 then true else goodGate (qnum p q) (qden p q) k
+def edgeDen (l : Nat) : Int := 8*(l:Int)
+def edgeNum (l u a b : Nat) (high : Bool) : Int :=
+  (a:Int)*edgeDen l -
+    if l=u then 0 else ((a:Int)-(b:Int))*(if high then (u:Int)+7*(l:Int) else (u:Int)-(l:Int))
+
+def cornerCheck (e : Arc) (p a b : Nat) (high : Bool) : Bool :=
+  let q := if high then e.y1 else e.y0
+  decide ((e.u*(p:Int)^2+e.v*(q:Int)+e.w)*edgeDen e.y0 ≤ e.den*edgeNum e.y0 e.y1 a b high)
+
+def arcOK (e : Arc) : Bool :=
+  decide (0<e.den ∧ 0<e.x0 ∧ e.x0≤e.x1 ∧ 2000≤e.y0 ∧ e.y0≤e.y1
+    ∧ e.x1≤e.y0+2000 ∧ e.y1≤e.x0+2000 ∧ 4000000≤e.x0^2+e.y0^2 ∧ e.x1^2+4000000≤e.y0^2
+    ∧ e.k01≤e.k00 ∧ e.k11≤e.k10) &&
+  ((pairGate e.x0 e.y0 e.k00 && (pairGate e.x0 e.y1 e.k01 &&
+    (pairGate e.x1 e.y0 e.k10 && pairGate e.x1 e.y1 e.k11))) &&
+   (cornerCheck e e.x0 e.k00 e.k01 false && (cornerCheck e e.x0 e.k00 e.k01 true &&
+    (cornerCheck e e.x1 e.k10 e.k11 false && cornerCheck e e.x1 e.k10 e.k11 true))))
+
+def μ (p : Nat) : ℝ := (p:ℝ)/1000
+def pcoef (n d : Int) : ℝ := (n:ℝ)*1000000*oneTick/(d:ℝ)
+def ycoef (n d : Int) : ℝ := (n:ℝ)*1000*oneTick/(d:ℝ)
+def constant (n d : Int) : ℝ := (n:ℝ)*oneTick/(d:ℝ)
+def tickA (n : Nat) : ℝ := (n:ℝ)*oneTick
+
+theorem ratioUpper_eq {p q : ℝ} (p0 : 0<p) (q0 : 0<q) :
+    ratioUpper p q = (q^2-p^2)/(2*q*p) := by
+  have h : 0<q+p := add_pos q0 p0
+  have D : 1-((q-p)/(q+p))^2=4*q*p/(q+p)^2 := by
+    field_simp [h.ne']
+    ring
+  dsimp [ratioUpper]
+  rw [D]
+  field_simp [h.ne',p0.ne',q0.ne']
+  ring
+
+theorem ratioLower_pos {l u : ℝ} (l0 : 0<l) (E : l<u) : 0<ratioLower l u := by
+  exact mul_pos zero_lt_two (div_pos (sub_pos.mpr E) (add_pos (l0.trans E) l0))
+
+theorem ratio_at_endpoint {l u : ℝ} (l0 : 0<l) (E : l<u) (w : Bool) :
+    ((ratioUpper l (A023393SquareLogInstantiation.midpoint l u)+(if w then u else l)/A023393SquareLogInstantiation.midpoint l u-1)/ratioLower l u)
+      = (if w then u+7*l else u-l)/(8*l) := by
+  have u0 := l0.trans E
+  have q0 : 0<A023393SquareLogInstantiation.midpoint l u := by unfold A023393SquareLogInstantiation.midpoint; positivity
+  have S : 0<u+l := add_pos u0 l0
+  have D := ratioLower_pos l0 E
+  rw [ratioUpper_eq l0 q0]
+  apply (div_eq_iff D.ne').2
+  cases w
+  · simp only [Bool.false_eq_true,if_false]
+    unfold ratioLower A023393SquareLogInstantiation.midpoint
+    field_simp [l0.ne',S.ne']
+    ring
+  · simp only [if_true]
+    unfold ratioLower A023393SquareLogInstantiation.midpoint
+    field_simp [l0.ne',S.ne']
+    ring
+
+theorem literal_log_endpoint {l u a b : Nat} (l0 : 0<l) (lu : l≤u) (w : Bool) :
+    ((edgeNum l u a b w:ℝ)/(edgeDen l:ℝ))*oneTick =
+    logSlope (μ l) (μ u) (tickA a) (tickA b)*(if w then μ u else μ l)+
+      logIntercept (μ l) (μ u) (tickA a) (tickA b) := by
+  have L0 : 0<(l:ℝ) := Nat.cast_pos.mpr l0
+  rcases lu.eq_or_lt with E | G
+  · subst u
+    have D0 : (8:ℝ)*(l:ℝ)≠0 := (mul_pos (by norm_num) L0).ne'
+    simp [logSlope,logIntercept,edgeNum,edgeDen,tickA]
+    field_simp [L0.ne',D0]
+    simp
+  · have e : μ l<μ u := by
+      have h : (l:ℝ)<(u:ℝ) := Nat.cast_lt.mpr G
+      unfold μ
+      linarith only [h]
+    have k : 0<μ l := div_pos L0 (by norm_num)
+    rw [log_affine_value e.ne,ratio_at_endpoint k e w]
+    have D0 : (8:ℝ)*(l:ℝ)≠0 := (mul_pos (by norm_num) L0).ne'
+    cases w
+    · simp only [edgeNum,edgeDen,if_neg G.ne,μ,tickA,Int.cast_sub,Int.cast_mul,Int.cast_natCast,
+        Int.cast_ofNat,Bool.false_eq_true,if_false]
+      field_simp [L0.ne',D0]
+    · simp only [edgeNum,edgeDen,if_neg G.ne,μ,tickA,Int.cast_sub,Int.cast_mul,Int.cast_add,
+        Int.cast_natCast,Int.cast_ofNat,if_true]
+      field_simp [L0.ne',D0]
+
+theorem pair_gate_real {p q k : Nat} (p0 : 0<p) (q0 : 0<q) (G : pairGate p q k=true) :
+    tickA k ≤ angular (μ p) (μ q) := by
+  by_cases E : k=0
+  · subst k
+    exact (by simpa only [tickA,Nat.cast_zero,zero_mul,angular] using Real.arccos_nonneg (max 0 (cosarg (μ p) (μ q))))
+  · have ok : goodGate (qnum p q) (qden p q) k=true := by
+      simpa only [pairGate,if_neg E] using G
+    have rp : 0<(p:ℝ) := Nat.cast_pos.mpr p0
+    have rq : 0<(q:ℝ) := Nat.cast_pos.mpr q0
+    have cap_eq : cosarg (μ p) (μ q)=(qnum p q:ℝ)/(qden p q:ℝ) := by
+      unfold cosarg μ qnum qden
+      push_cast
+      field_simp [rp.ne',rq.ne']
+      ring
+    have cos := gate_scaled_cosine ok
+    have r := tick_range (gate_reflects_exact _ _ _ ok).2.2.1
+    have qpos : 0≤(qnum p q:ℝ)/(qden p q:ℝ) := by
+      have H := gate_reflects_exact _ _ _ ok
+      have J : 0≤(qnum p q:ℝ) := by exact_mod_cast H.1
+      exact div_nonneg J (Int.cast_pos.mpr H.2.1).le
+    have P := Real.arccos_le_arccos cos
+    have J : ((Int.ofNat k:Int):ℝ)=(k:ℝ) := Int.cast_natCast _
+    rw [Real.arccos_cos r.1 r.2] at P
+    unfold scale at P
+    rw [J] at P
+    simpa only [tickA,angular,cap_eq,max_eq_right qpos] using P
+
+theorem checked_log_corner_real (e : Arc) {p a b : Nat} (w : Bool) (D0 : 0<e.den)
+    (l0 : 0<e.y0) (lu : e.y0≤e.y1) (C : cornerCheck e p a b w=true) :
+    pcoef e.u e.den*(μ p)^2 +
+      ycoef e.v e.den*(if w then μ e.y1 else μ e.y0)+constant e.w e.den≤
+    logSlope (μ e.y0) (μ e.y1) (tickA a) (tickA b)*(if w then μ e.y1 else μ e.y0)+
+      logIntercept (μ e.y0) (μ e.y1) (tickA a) (tickA b) := by
+  let y := if w then e.y1 else e.y0
+  have Y : μ y = (if w then μ e.y1 else μ e.y0) := by cases w <;> rfl
+  have D : 0<(e.den:ℝ) := Int.cast_pos.mpr D0
+  have O : (0:Int)<(e.y0:Int) := by exact_mod_cast l0
+  have Z : 0<(edgeDen e.y0:ℝ) := Int.cast_pos.mpr (show 0<8*(e.y0:Int) from mul_pos (by decide) O)
+  have H : (e.u*(p:Int)^2+e.v*(y:Int)+e.w)*edgeDen e.y0 ≤
+      e.den*edgeNum e.y0 e.y1 a b w := of_decide_eq_true C
+  have Hr : ((e.u:ℝ)*(p:ℝ)^2+(e.v:ℝ)*(y:ℝ)+(e.w:ℝ))*
+        (edgeDen e.y0:ℝ) ≤ (e.den:ℝ)*(edgeNum e.y0 e.y1 a b w:ℝ) := by exact_mod_cast H
+  have Q := (div_le_div_iff₀ D Z).2 (by
+      simpa only [mul_comm (e.den:ℝ)] using Hr)
+  have R := mul_le_mul_of_nonneg_right Q oneTick_pos.le
+  rw [literal_log_endpoint l0 lu w] at R
+  rw [←Y] at R ⊢
+  have M : pcoef e.u e.den*(μ p)^2+ycoef e.v e.den*(μ y)+constant e.w e.den =
+      (((e.u:ℝ)*(p:ℝ)^2+(e.v:ℝ)*(y:ℝ)+(e.w:ℝ))/(e.den:ℝ))*oneTick := by
+    unfold pcoef ycoef constant μ
+    ring
+  rw [M]
+  exact R
+
+theorem literal_low_real (e : Arc) (ok : arcOK e = true) {s y : ℝ}
+    (sx : s∈Icc ((μ e.x0)^2) ((μ e.x1)^2))
+    (sy : y∈Icc (μ e.y0) (μ e.y1)) :
+    pcoef e.u e.den*s+ycoef e.v e.den*y+constant e.w e.den≤angular (Real.sqrt s) y := by
+  have H := Bool.and_eq_true_iff.mp ok
+  obtain ⟨D0,X0,X1,Y0,Y1,A,B,S,T,J0,J1⟩ :=
+    (of_decide_eq_true H.1 : 0<e.den ∧ 0<e.x0 ∧ e.x0≤e.x1 ∧ 2000≤e.y0 ∧ e.y0≤e.y1
+    ∧ e.x1≤e.y0+2000 ∧ e.y1≤e.x0+2000 ∧ 4000000≤e.x0^2+e.y0^2 ∧ e.x1^2+4000000≤e.y0^2
+    ∧ e.k01≤e.k00 ∧ e.k11≤e.k10)
+  have l0 := (by decide : 0<2000).trans_le Y0
+  have u0 := l0.trans_le Y1
+  have b0 := X0.trans_le X1
+  have a0 : 0<μ e.x0 := div_pos (Nat.cast_pos.mpr X0) (by norm_num)
+  have ab : μ e.x0≤μ e.x1 := div_le_div_of_nonneg_right (Nat.cast_le.mpr X1) (by norm_num)
+  have cy : (2:ℝ)≤μ e.y0 := by
+    have U : (2000:ℝ)≤(e.y0:ℝ) := by exact_mod_cast Y0
+    unfold μ
+    linarith only [U]
+  have Gx : μ e.x1-μ e.y0≤2 := by
+    have U : (e.x1:ℝ)≤(e.y0:ℝ)+2000 := by exact_mod_cast A
+    unfold μ
+    linarith only [U]
+  have Gy : μ e.y1-μ e.x0≤2 := by
+    have U : (e.y1:ℝ)≤(e.x0:ℝ)+2000 := by exact_mod_cast B
+    unfold μ
+    linarith only [U]
+  have Sz : 4≤(μ e.x0)^2+(μ e.y0)^2 := by
+    have U : (4000000:ℝ)≤(e.x0:ℝ)^2+(e.y0:ℝ)^2 := by exact_mod_cast S
+    unfold μ
+    nlinarith only [U]
+  have Tz : (μ e.x1)^2≤(μ e.y0)^2-4 := by
+    have U : (e.x1:ℝ)^2+4000000≤(e.y0:ℝ)^2 := by exact_mod_cast T
+    unfold μ
+    nlinarith only [U]
+  have qA : tickA e.k01≤tickA e.k00 :=
+    mul_le_mul_of_nonneg_right (Nat.cast_le.mpr J0) oneTick_pos.le
+  have qB : tickA e.k11≤tickA e.k10 :=
+    mul_le_mul_of_nonneg_right (Nat.cast_le.mpr J1) oneTick_pos.le
+  have P := Bool.and_eq_true_iff.mp H.2
+  have K0 := Bool.and_eq_true_iff.mp P.1
+  have K1 := Bool.and_eq_true_iff.mp K0.2
+  have K2 := Bool.and_eq_true_iff.mp K1.2
+  have C0 := Bool.and_eq_true_iff.mp P.2
+  have C1 := Bool.and_eq_true_iff.mp C0.2
+  have C2 := Bool.and_eq_true_iff.mp C1.2
+  exact square_log_arc_envelope a0 ab cy Gx Gy Sz Tz sx sy
+    (pair_gate_real X0 l0 K0.1) (pair_gate_real X0 u0 K1.1) qA
+    (pair_gate_real b0 l0 K2.1) (pair_gate_real b0 u0 K2.2) qB
+    (checked_log_corner_real e false D0 l0 Y1 C0.1)
+    (checked_log_corner_real e true D0 l0 Y1 C1.1)
+    (checked_log_corner_real e false D0 l0 Y1 C2.1)
+    (checked_log_corner_real e true D0 l0 Y1 C2.2)
+
+end
+end A023393LiteralSquareLog
+#print axioms A023393LiteralSquareLog.ratio_at_endpoint
+#print axioms A023393LiteralSquareLog.literal_log_endpoint
+#print axioms A023393LiteralSquareLog.checked_log_corner_real
+#print axioms A023393LiteralSquareLog.literal_low_real

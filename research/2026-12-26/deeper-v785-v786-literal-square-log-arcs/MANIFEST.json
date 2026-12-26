@@ -1,0 +1,72 @@
+{
+  "stage": "A023393 V785/V786",
+  "scope": "strict continuous geometry of 158 actual square/log arcs in late 55-leaf corpus",
+  "artifacts": {
+    "README.md": {
+      "bytes": 2083,
+      "sha256": "5cb6b1d49067fdd11ada8381d43df6994fdccea80a9941fb82e775787e9437b3"
+    },
+    "V785SquareLogGeometry.lean": {
+      "bytes": 30984,
+      "sha256": "debb4eb31bc7e58a61e187fca3860ebb632b987c76a1c1e7a8dbcd0c787572a0"
+    },
+    "V785SquareLogRealTail.lean.txt": {
+      "bytes": 5268,
+      "sha256": "c1f0f3e84c3b6d2f54831f4d1b9de9d3e40687d43ef039b558186ec2bf93bb74"
+    },
+    "V786LiteralSquareLogArcs.lean": {
+      "bytes": 99401,
+      "sha256": "c681d41b4becd63444695fbd622a95d9fd5a6cdce9cc234097e64442f8a84ef6"
+    },
+    "V786SquareLogLiteralTail.lean.txt": {
+      "bytes": 10124,
+      "sha256": "f8877479adc2125ed2bf60bb1786427262442b034d1be7e17b4327f816873554"
+    },
+    "generate-literal-square-log.py": {
+      "bytes": 4566,
+      "sha256": "2609eddcf6d7f28a9d3f2aafa37565a797c1395663a62737e53b3680d0f176b9"
+    },
+    "literal-square-log-data.json": {
+      "bytes": 19539,
+      "sha256": "45faaf0f3d28c0c21fa78ab2c797c896590f22ce3f1a497c32c61426324ad8e5"
+    },
+    "strict-lean-receipts.json": {
+      "bytes": 7909,
+      "sha256": "8c9350c4f916eeee492e14a8b5d2ca2f0e97a6155e302276b0b380586795216e"
+    },
+    "verify-v785.py": {
+      "bytes": 3642,
+      "sha256": "637c4a856c5822af66a6d2b6a25459a70f4f5f9798a4740d51d4d9dc4783d8ce"
+    },
+    "verify-v786.py": {
+      "bytes": 3172,
+      "sha256": "7effd23ac91f3e07919dceda1ff63e80ae150d7b84c70abace6bba781a4fc806"
+    }
+  },
+  "dependencies": {
+    "20261225-deeper-v602-split/A023393HighestBandV638.lean": {
+      "bytes": 521116,
+      "sha256": "698e5f14059f2372e68562a406e1917b6f9e8da0e31e7b8e1ae475d5f2791f45"
+    },
+    "20261226-deeper-v772-log-tangent-lean/LogTangent.lean": {
+      "bytes": 4008,
+      "sha256": "d944e6d130e3eff7c6b5989d1a6fdb1b72cae9c30c7b39b22c6f26def7827051"
+    },
+    "20261226-deeper-v782-v783-real-arc-lifts/V782RealArcLifts.lean": {
+      "bytes": 14799,
+      "sha256": "f83b6121f3edebd21fc5176921c147c4c67a86807abd52d35954c641564c7695"
+    },
+    "20261226-deeper-v762-sextic-gate-corpus/V762SexticGateCorpus.lean": {
+      "bytes": 33049,
+      "sha256": "c536c57518249708eb699e71345d2bbd48ddf3cde066f69571b2145a153731ab"
+    },
+    "20261226-deeper-v775-strict-literal-circulation-corpus/MANIFEST.json": {
+      "bytes": 1585,
+      "sha256": "aef4297a3b29f66f2dc6b3743b0b9cd8c9c4b6780836be3480b4e066d058203c"
+    },
+    "20261226-deeper-v780-strict-arc-endpoints/MANIFEST.json": {
+      "bytes": 1638,
+      "sha256": "f15060c36a338f3d7b9f287a78721d9902c794ab205343d7221d1d26b3558b79"
+    }
+  }
+}
