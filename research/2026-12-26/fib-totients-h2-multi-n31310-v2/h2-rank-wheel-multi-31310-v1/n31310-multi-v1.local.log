@@ -1,0 +1,21 @@
+'WiderRankWheel31310MultiV1.coprimeWheel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheel31310MultiV1.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.WiderRankWheel31310MultiV1.0.WiderRankWheel31310MultiV1.twoGroupsDisjoint' depends on axioms: [propext,
+ Quot.sound]
+'WiderRankWheel31310MultiV1.nodupXs' depends on axioms: [propext, Classical.choice, Quot.sound]
+WiderRankWheel31310MultiV1.lean:217:69: error: unsolved goals
+a : ℕ
+⊢ List.filter (pass 62) (List.map (fun j => a + 62 * j) (List.range' 0 (if True then 2920 else 920))) =
+    List.filter (pass 62) (List.map (fun j => a + 62 * j) (List.range' 0 (40 * 73)))
+WiderRankWheel31310MultiV1.lean:219:32: error: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [run, runSlice, slots, List.range_eq_range']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'WiderRankWheel31310MultiV1.candidate_count' depends on axioms: [propext, sorryAx]
+'WiderRankWheel31310MultiV1.budget_exact' depends on axioms: [propext]
+'WiderRankWheel31310MultiV1.eulerTail' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WiderRankWheel31310MultiV1.exactGap' does not depend on any axioms
+'WiderRankWheel31310MultiV1.comparison' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

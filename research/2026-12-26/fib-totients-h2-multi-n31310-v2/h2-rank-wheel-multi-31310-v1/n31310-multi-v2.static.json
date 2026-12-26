@@ -1,0 +1,15 @@
+{
+  "independentArithmeticAuditSHA": "daaa61b9af98676f179a053775c75d5de4067c196dee22bae4dfc2ae83a4d2e5",
+  "newSource": [
+    "WiderRankWheel31310MultiV2.lean",
+    74827,
+    "400c220e3ac1149d68c20184bef9865e8948b2dca388f7f43582331ca3154559"
+  ],
+  "oldSource": [
+    "WiderRankWheel31310MultiV1.lean",
+    74662,
+    "6bac85437c9a9f815b3f30b8594825a94c2f17c7e0a28a4b459ada79b21b95cf"
+  ],
+  "previousDiagnosticSHA": "09549055977f4ed8c8b0eee320cfd6a774919039b3be019c2a05011df0bb3bfb",
+  "scope": "Only use definitional normalization of the two window sizes and give partition audit a stable public name."
+}

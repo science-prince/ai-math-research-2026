@@ -1,0 +1,9 @@
+'WiderRankWheel31310MultiV2.coprimeWheel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheel31310MultiV2.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheel31310MultiV2.twoGroupsDisjoint' depends on axioms: [propext, Quot.sound]
+'WiderRankWheel31310MultiV2.nodupXs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheel31310MultiV2.candidate_count' depends on axioms: [propext]
+'WiderRankWheel31310MultiV2.budget_exact' depends on axioms: [propext]
+'WiderRankWheel31310MultiV2.eulerTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheel31310MultiV2.exactGap' does not depend on any axioms
+'WiderRankWheel31310MultiV2.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

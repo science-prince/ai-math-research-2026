@@ -1,0 +1,9 @@
+# n=31,310: verified four-progression rank-wheel partition
+
+The exact original comparison phi(F(31310)) ≠ phi(F(31311)) is proved by WiderRankWheel31310MultiV2.comparison. No extra assumption is added.
+
+Every nonsmooth rank divisor of 31,310 is a multiple of 31 or 101. The two parity anchors for each give four streams, two of step 62 then two of step 202. Assign a candidate to the earlier group whenever it lies in either of the first two residue classes. The later group's complementary modulus predicate excludes the 23 overlaps; Lean verifies directly that the groups are disjoint and there are no repeats within a group. Every actual large prime is still included. Eight exact nonzero Fibonacci remainders remove the smallest excluded candidates, giving 1,372 retained terms below 180,667. The minimum-product argument and integer cross-gap then prove the inequality. The older route tested 590 cutoff coprimality targets versus eight targeted remainder tests here. Large-wheel screening and 192 small products still need computation, so this is not a total runtime ratio.
+
+Strict Lean 4.33.1, single CPU, trust 0 and warnings as errors: EXIT 0 in 45.1898 s; peak 3,093,220 KiB; no diagnostics and no guard stop. Nine audits certify the exact comparison and intermediates (including the symbolic disjointness); only standard axioms, with the exact scalar gap axiom-free. Verified local artifact 2,436,352 bytes; SHA 9044531776678166da1329772aed0473a074d74e774f5dc4cb9a948dc1013e12. The V1 normalization failure is preserved as diagnostic evidence and not counted.
+
+Totals: 14,496 contiguous n = 4,501…18,996, plus disjoint n = 29,204, 30,428 and 31,310, giving 14,499 of 27,004. The earlier disjoint n = 18,151 is absorbed into contiguous coverage. This is not an official verdict or complete H2 solution.

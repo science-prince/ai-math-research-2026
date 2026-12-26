@@ -1,0 +1,89 @@
+{
+  "actualElapsedSec": 45.1898,
+  "actualPeakRSSKiB": 3093220,
+  "caseWindow": [
+    31310,
+    31310
+  ],
+  "diagnostics": [],
+  "exactRepairManifestSHA": "8fd5335a31d5621cd355f17710e8de850d0783df3345309f8297868ed4a0681a",
+  "exit": 0,
+  "expectedAudits": [
+    "WiderRankWheel31310MultiV2.budget_exact",
+    "WiderRankWheel31310MultiV2.candidate_count",
+    "WiderRankWheel31310MultiV2.comparison",
+    "WiderRankWheel31310MultiV2.coprimeWheel",
+    "WiderRankWheel31310MultiV2.coverage",
+    "WiderRankWheel31310MultiV2.eulerTail",
+    "WiderRankWheel31310MultiV2.exactGap",
+    "WiderRankWheel31310MultiV2.nodupXs",
+    "WiderRankWheel31310MultiV2.twoGroupsDisjoint"
+  ],
+  "guard": null,
+  "minAvailableKiB": 5231676,
+  "newFibonacciCases": 1,
+  "numericAuditSHA": "daaa61b9af98676f179a053775c75d5de4067c196dee22bae4dfc2ae83a4d2e5",
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderRankWheel31310MultiV2.budget_exact": [
+      "propext"
+    ],
+    "WiderRankWheel31310MultiV2.candidate_count": [
+      "propext"
+    ],
+    "WiderRankWheel31310MultiV2.comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel31310MultiV2.coprimeWheel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel31310MultiV2.coverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel31310MultiV2.eulerTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel31310MultiV2.exactGap": [],
+    "WiderRankWheel31310MultiV2.nodupXs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel31310MultiV2.twoGroupsDisjoint": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedGenericActualSHA": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+  "pinnedV35ActualSHA": "d5915561ea85421feaa3820c1dadc524c03bf3b4b8ac91f63c94565348dc072e",
+  "previousDiagnosticSHA": "09549055977f4ed8c8b0eee320cfd6a774919039b3be019c2a05011df0bb3bfb",
+  "priorLedgerSHA": "cf5a8748a28c930ecd76b76196b15373280da147636e8366567aaf189df27bc3",
+  "rawBytes": 792,
+  "rawSHA256": "28c4bb634e33653866578c8a82f005be6ada3e462d75ebc0c8e6efc37d6fbe49",
+  "resultingArtifacts": [
+    [
+      "WiderRankWheel31310MultiV2.olean",
+      2436352,
+      "9044531776678166da1329772aed0473a074d74e774f5dc4cb9a948dc1013e12"
+    ]
+  ],
+  "scope": "One exact original comparison at n31310, no official check or complete H2.",
+  "source": [
+    "WiderRankWheel31310MultiV2.lean",
+    74827,
+    "400c220e3ac1149d68c20184bef9865e8948b2dca388f7f43582331ca3154559"
+  ],
+  "startAvailableKiB": 7180144,
+  "strictNewOriginalComparisonVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedUniqueAfter": 14499
+}
