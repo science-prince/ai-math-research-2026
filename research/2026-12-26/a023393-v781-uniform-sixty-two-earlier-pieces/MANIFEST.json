@@ -1,0 +1,60 @@
+{
+  "stage": "A023393 V781",
+  "scope": "all 62 earlier pieces using uniform exact affine math, no Lean or official result for these earlier pieces",
+  "artifacts": {
+    "README.md": {
+      "bytes": 2111,
+      "sha256": "aed391de7093925d78d4c5749a44e63027a1af6f0ca8e6315c0b4a267db1de37"
+    },
+    "combined-first-high-band-ledger.json": {
+      "bytes": 163,
+      "sha256": "907c849f4c099f5dd3f10b42b7849e7e3f64c88f95ea210bc8a7d9cabcdb5665"
+    },
+    "earlier-independent-exact-actual.json": {
+      "bytes": 73197,
+      "sha256": "06ad932bf33edda8f59c9fe1eb020a185d51b2fec91308e55f04893b19a127aa"
+    },
+    "earlier-replay-observed-receipt.json": {
+      "bytes": 462,
+      "sha256": "ae172646b16aa6681ecaa268438efc51d14d30a677f04c1480c405a66b3117c7"
+    },
+    "earlier-scout-candidates.json": {
+      "bytes": 59897,
+      "sha256": "85901798493c438d1f55b2ab7d2b4177d325e5c474789336c979496f8fff8ee0"
+    },
+    "replay-uniform-cases.py": {
+      "bytes": 10968,
+      "sha256": "617d704dd07f3fc1d5de634008158ab459a1bd899460f0b51a2cb3eacf241083"
+    },
+    "scout-uniform-cases.py": {
+      "bytes": 10805,
+      "sha256": "019f4ba868bd1c3c908542c97ac2d2312e5cab44490561c4dca9bd4fde7966a4"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v771-log-tangent-complete/MANIFEST.json": {
+      "bytes": 5179,
+      "sha256": "ccf3f3fb0b7d53ba35b1ce1bcc7498ab635cd3989770e6f1e20bc6ff694206c4"
+    },
+    "20261226-deeper-v778-exact-fourteen-real-covers/MANIFEST.json": {
+      "bytes": 2074,
+      "sha256": "d2d65330bcf2bfb2c999618b641a06393896e6c7ec8c7153412d12756432c09e"
+    },
+    "20261225-deeper-v656-paper/v722-first-band-certificate.json": {
+      "bytes": 73031,
+      "sha256": "178c5d83a5e11b0278d980f83b5e49cc5117b850f743224dd754e8e88c53aa81"
+    },
+    "20261225-deeper-v656-paper/v730-fixed-acute-low-to-low-cycle-certificate.json": {
+      "bytes": 11463,
+      "sha256": "dfd1ed6528d61144c8a6fa5499d359c0c535fbe3aa3ce80f2cb800ead499015d"
+    },
+    "20261225-deeper-v656-paper/v740-independent-three-box3-complete-endpoint-actual.json": {
+      "bytes": 466,
+      "sha256": "024ed15ef86133de2688a54fe6b5b32e1ecd21f8bac7a95277fb4ba30ae34836"
+    },
+    "20261225-deeper-v753-paper/v753-coupled-total-raw-radius-fixed-16-piece-certificate.json": {
+      "bytes": 17696,
+      "sha256": "3c0509b3678859df9792ddfe838731fae7c67707cf8cc8b983e85055c3bed338"
+    }
+  }
+}

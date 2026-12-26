@@ -1,0 +1,24 @@
+{
+  "scout": {
+    "seconds": 7.98356,
+    "cases": 62,
+    "closed": 62
+  },
+  "exact": {
+    "cases": 62,
+    "seconds": 1.395107,
+    "cornerInequalities": 1926,
+    "nonnegativeMultipliers": 350,
+    "minWeightedTicks": "597552533/478387",
+    "fallbackArcs": {
+      "low-square-log-tangent": 163,
+      "raw-stable": 364,
+      "acute-polygon": 53,
+      "zero": 5,
+      "flat": 19
+    },
+    "cap": 6390,
+    "nonrestrictiveCap": true
+  },
+  "exit": 0
+}
