@@ -1,0 +1,20 @@
+{
+  "stage": "A023393 V601 actual",
+  "scope": "byte-exact original failure runtime receipt addendum",
+  "artifacts": {
+    "README.md": {
+      "bytes": 1045,
+      "sha256": "793fbbde3526dc1b83ac7fc0f23aa250cb3c5fb6b78163a3cfc885a0babf5afb"
+    },
+    "original-actual.json": {
+      "bytes": 795,
+      "sha256": "7d5a6980afbed4785a106a9b4aa1da2fd6ca0c729c41a1d61df18beeb3db6c5b"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v601a-alpha-repair/MANIFEST.json": {
+      "bytes": 2991,
+      "sha256": "f994fdb3c4c36cafc9495831dfc4d1c8a4358ef8749f9b4317560255c9e7dcc8"
+    }
+  }
+}

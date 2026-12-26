@@ -1,0 +1,5 @@
+# Supplementary raw Colab runtime receipt for V601
+
+The recovered original actual.json matches the previously observed Colab 795 bytes and SHA 7d5a6980afbed4785a106a9b4aa1da2fd6ca0c729c41a1d61df18beeb3db6c5b. It is an immutable supplement to the existing V601a stage rather than an alteration of that manifest. Exit 1, guard null, elapsed 2386.776635 s, minimum available 4500412 KiB; the original exact source was rejected by Lean for the reserved token, not interrupted or officially submitted.
+
+Interpretation: the wrapper peakAggregateKiB 119416 is not the full Lean process-tree peak. Its process-group-only sampler did not include the nested candidate launched under a separate process group by the original checker. An independently recorded point sample at 06:23:28Z directly observed Lean RSS 6572464 KiB; it is a point measurement, not a full-run maximum. A future authorized warm rerun should measure descendant PIDs in its external monitor, preserving checker bytes, native time limits and original audit. No rerun was started here.

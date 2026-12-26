@@ -1,0 +1,28 @@
+
+theorem endpoint_count : exactEndpoints.length=1705 := by decide +kernel
+theorem gate_count : exactGates.length=147 := by decide +kernel
+
+theorem every_endpoint_real (r : Endpoint) (h : r∈exactEndpoints) :
+    (r.affineNum:ℝ)/(r.affineDen:ℝ)≤(r.boundNum:ℝ)/(r.boundDen:ℝ) :=
+  let P := endpoint_sound r (List.all_eq_true.mp all_endpoint_checks r h)
+  P.1.trans P.2
+
+theorem every_gate_reflects (g : Gate) (h : g∈exactGates) :
+    0≤g.num ∧ 0<g.den ∧ g.tick≤500000 ∧
+      ((g.tick=500000 ∧ g.num=0) ∨
+        (g.tick≠500000 ∧ g.num*lowerPolyDen≤g.den*lowerPolyNum g.tick)) := by
+  have A := Bool.and_eq_true_iff.mp (List.all_eq_true.mp all_gate_checks g h)
+  obtain ⟨n,d,k⟩ := (of_decide_eq_true A.1 : 0≤g.num ∧ 0<g.den ∧ g.tick≤500000)
+  refine ⟨n,d,k,?_⟩
+  by_cases z : g.tick=500000
+  · exact Or.inl ⟨z,of_decide_eq_true (by simpa only [if_pos z] using A.2)⟩
+  · exact Or.inr ⟨z,of_decide_eq_true (by simpa only [if_neg z] using A.2)⟩
+
+end A023393ExactArcEndpoints
+
+#print axioms A023393ExactArcEndpoints.all_endpoint_checks
+#print axioms A023393ExactArcEndpoints.all_gate_checks
+#print axioms A023393ExactArcEndpoints.endpoint_count
+#print axioms A023393ExactArcEndpoints.gate_count
+#print axioms A023393ExactArcEndpoints.every_endpoint_real
+#print axioms A023393ExactArcEndpoints.every_gate_reflects

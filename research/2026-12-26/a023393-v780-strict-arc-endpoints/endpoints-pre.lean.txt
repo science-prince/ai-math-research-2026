@@ -1,0 +1,50 @@
+import Mathlib.Data.Real.Basic
+
+namespace A023393ExactArcEndpoints
+
+structure Gate where
+  num : Int
+  den : Int
+  tick : Nat
+
+structure Endpoint where
+  affineNum : Int
+  affineDen : Int
+  floor : Int
+  boundNum : Int
+  boundDen : Int
+
+def angleDen : Int := 1000000000000000
+def lowerPolyDen : Int := 720 * angleDen^6
+
+def lowerPolyNum (k : Nat) : Int :=
+  let n : Int := 3141592654 * Int.ofNat k
+  lowerPolyDen - 360*n^2*angleDen^4 + 30*n^4*angleDen^2 - n^6
+
+def gateChecked (g : Gate) : Bool :=
+  decide (0≤g.num ∧ 0<g.den ∧ g.tick≤500000) &&
+   if g.tick=500000 then decide (g.num=0)
+   else decide (g.num*lowerPolyDen≤g.den*lowerPolyNum g.tick)
+
+def endpointChecked (e : Endpoint) : Bool :=
+  decide (0<e.affineDen ∧ 0<e.boundDen ∧ e.affineNum≤e.floor*e.affineDen
+            ∧ e.floor*e.boundDen≤e.boundNum)
+
+theorem endpoint_sound (e : Endpoint) (G : endpointChecked e = true) :
+    (e.affineNum:ℝ)/(e.affineDen:ℝ)≤e.floor ∧
+      (e.floor:ℝ)≤(e.boundNum:ℝ)/(e.boundDen:ℝ) := by
+  have H : 0<e.affineDen ∧ 0<e.boundDen ∧ e.affineNum≤e.floor*e.affineDen
+      ∧ e.floor*e.boundDen≤e.boundNum := of_decide_eq_true G
+  exact ⟨(div_le_iff₀ (Int.cast_pos.mpr H.1)).2 (by exact_mod_cast H.2.2.1),
+    (le_div_iff₀ (Int.cast_pos.mpr H.2.1)).2 (by exact_mod_cast H.2.2.2)⟩
+
+theorem valid_flatten {α : Type} {pass : α→Bool} {blocks : List (List α)}
+    (g : blocks.all (fun b=>b.all pass) = true) : blocks.flatten.all pass=true := by
+  induction blocks with
+  | nil => rfl
+  | cons b bs ih =>
+    have s := Bool.and_eq_true_iff.mp g
+    have sb : b.all pass=true := s.1
+    rw [List.flatten_cons,List.all_append,sb,ih s.2]
+    rfl
+

@@ -1,0 +1,10 @@
+{
+  "bytes": 90019,
+  "elapsed": 7.510812,
+  "exit": 0,
+  "peakKiB": 1972864,
+  "preflightKiB": 6960024,
+  "sha": "7641d1957c73ef8b2e4b49ae23ee1208251bd4492f4ad67b6dbf02efc5d2ea7d",
+  "stderr": "",
+  "stdout": "'A023393ExactArcEndpoints.all_endpoint_checks' depends on axioms: [propext]\n'A023393ExactArcEndpoints.all_gate_checks' depends on axioms: [propext]\n'A023393ExactArcEndpoints.endpoint_count' does not depend on any axioms\n'A023393ExactArcEndpoints.gate_count' does not depend on any axioms\n'A023393ExactArcEndpoints.every_endpoint_real' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ExactArcEndpoints.every_gate_reflects' depends on axioms: [propext, Quot.sound]\n"
+}

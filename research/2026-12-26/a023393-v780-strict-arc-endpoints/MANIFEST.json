@@ -1,0 +1,48 @@
+{
+  "stage": "A023393 V780",
+  "scope": "strict exact endpoint rational and gate proof",
+  "artifacts": {
+    "README.md": {
+      "bytes": 1344,
+      "sha256": "367abd3ebb5e5b72a1cd6dfee8e795770d6dd666a480f4bad09f35558c883279"
+    },
+    "V780ExactArcEndpoints.lean": {
+      "bytes": 90019,
+      "sha256": "7641d1957c73ef8b2e4b49ae23ee1208251bd4492f4ad67b6dbf02efc5d2ea7d"
+    },
+    "endpoints-post.lean.txt": {
+      "bytes": 1366,
+      "sha256": "cca0011bf38e5970b7bfd0fe902fcb04fd9c9038839d7d97c1a24621db4b5eb9"
+    },
+    "endpoints-pre.lean.txt": {
+      "bytes": 1689,
+      "sha256": "91c4ab32803858586de91bdcaa5c1deff60d44ada2190b4ea751079346b9ce13"
+    },
+    "exact-arc-endpoint-corpus.json": {
+      "bytes": 369791,
+      "sha256": "2a504ef9894f1ecb2c863122e06e87407359cd87218baa7a1f5a1fe9f447b86e"
+    },
+    "generate-arc-endpoints.py": {
+      "bytes": 6200,
+      "sha256": "d2d9c4965d686ef68c696f0b84ed8aba1a37609de5c5ae38b7e7006fd1509f9d"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 703,
+      "sha256": "4bd7bb2f2d55a63763a6f0d3fef1d0542eb2bf3a2a920157a245121e9e563506"
+    },
+    "verify-strict.py": {
+      "bytes": 2430,
+      "sha256": "08482b271f49c675898a21d554980e54f15d86e4f8f35d97cfae33d427228e5c"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v771-log-tangent-complete/MANIFEST.json": {
+      "bytes": 5179,
+      "sha256": "ccf3f3fb0b7d53ba35b1ce1bcc7498ab635cd3989770e6f1e20bc6ff694206c4"
+    },
+    "20261226-deeper-v778-exact-fourteen-real-covers/MANIFEST.json": {
+      "bytes": 2074,
+      "sha256": "d2d65330bcf2bfb2c999618b641a06393896e6c7ec8c7153412d12756432c09e"
+    }
+  }
+}
