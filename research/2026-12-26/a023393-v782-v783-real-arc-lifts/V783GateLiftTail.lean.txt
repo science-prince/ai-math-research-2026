@@ -1,0 +1,37 @@
+
+namespace A023393GateToArcAngle
+open A023393ExactArcEndpoints
+open A023393LiteralRealGateBridge
+open A023393SignedClosureFixture
+
+theorem new_goodGate (g : Gate) (h : g∈exactGates) :
+    A023393FourRaySexticFixture.goodGate g.num g.den g.tick=true :=
+  List.all_eq_true.mp all_gate_checks g h
+
+theorem contact_angle_tick_bound {g : Gate} (h : g∈exactGates) {z : ℝ}
+    (hs : max 0 z≤(g.num:ℝ)/(g.den:ℝ)) :
+    scale oneTick (Int.ofNat g.tick)≤Real.arccos (max 0 z) := by
+  have hcos := hs.trans (gate_scaled_cosine (new_goodGate g h))
+  have H := every_gate_reflects g h
+  have r := tick_range H.2.2.1
+  have Y := Real.arccos_le_arccos hcos
+  rwa [Real.arccos_cos r.1 r.2] at Y
+
+theorem contact_endpoint_angle_bound {e : Endpoint} {g : Gate} {z : ℝ}
+    (he : e∈exactEndpoints) (hg : g∈exactGates)
+    (jump : (e.boundNum:ℝ)/(e.boundDen:ℝ)≤(g.tick:ℝ))
+    (hz : max 0 z≤(g.num:ℝ)/(g.den:ℝ)) :
+    ((e.affineNum:ℝ)/(e.affineDen:ℝ))*oneTick≤Real.arccos (max 0 z) := by
+  have H := (every_endpoint_real e he).trans jump
+  have X := mul_le_mul_of_nonneg_right H oneTick_pos.le
+  change _≤(g.tick:ℝ)*oneTick at X
+  have C := contact_angle_tick_bound hg hz
+  have M : ((Int.ofNat g.tick:Int):ℝ)=(g.tick:ℝ) := Int.cast_natCast _
+  unfold scale at C
+  rw [M] at C
+  exact X.trans C
+
+end A023393GateToArcAngle
+#print axioms A023393GateToArcAngle.new_goodGate
+#print axioms A023393GateToArcAngle.contact_angle_tick_bound
+#print axioms A023393GateToArcAngle.contact_endpoint_angle_bound

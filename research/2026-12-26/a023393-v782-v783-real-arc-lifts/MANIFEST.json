@@ -1,0 +1,60 @@
+{
+  "stage": "A023393 V782/V783",
+  "scope": "strict real arc lifting and gate-transfer infrastructure only",
+  "artifacts": {
+    "README.md": {
+      "bytes": 1596,
+      "sha256": "a6cf10b202bbf24f8b74a603c24d82ca332e377f7cce4cf2953c1b6b3f84b964"
+    },
+    "V782ArcLiftTail.lean.txt": {
+      "bytes": 5495,
+      "sha256": "6c777399b4543375627693139dbc72b588b9c3c7f60dcc8fdc019ee20b53a87d"
+    },
+    "V782RealArcLifts.lean": {
+      "bytes": 14799,
+      "sha256": "f83b6121f3edebd21fc5176921c147c4c67a86807abd52d35954c641564c7695"
+    },
+    "V783GateLiftTail.lean.txt": {
+      "bytes": 1525,
+      "sha256": "ea4393c5cdb443f7c5aee5ef4d0c87728fdac1d0da9a960662b6273edff02005"
+    },
+    "V783GateToArcAngle.lean": {
+      "bytes": 124587,
+      "sha256": "6ca5954c4764b0132cc80c46674acf2ae99bd5f5b59d23cf7bb1dd20669a6aa9"
+    },
+    "strict-lean-receipts.json": {
+      "bytes": 5177,
+      "sha256": "aa3446b9e5bff520a533383471ef9b70e47d211c4f1fc3630c3afe7ea470250e"
+    },
+    "verify-v782.py": {
+      "bytes": 2390,
+      "sha256": "2e8dd904171c817691e53faef94171f7fbd94041300562da2612ed0f52760df7"
+    },
+    "verify-v783.py": {
+      "bytes": 2823,
+      "sha256": "7ea00bf956b4a48e2baf550827e82c723b873d0506b6c94a57a937cff63af9fb"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v773-acute-and-low-square-lean/LowSquare.lean": {
+      "bytes": 9303,
+      "sha256": "322f68fbdbab07750dbe9e164a7c1607afc18f16a95475a45799c210cd13dafe"
+    },
+    "20261226-deeper-v762-sextic-gate-corpus/V762SexticGateCorpus.lean": {
+      "bytes": 33049,
+      "sha256": "c536c57518249708eb699e71345d2bbd48ddf3cde066f69571b2145a153731ab"
+    },
+    "20261226-deeper-v780-strict-arc-endpoints/V780ExactArcEndpoints.lean": {
+      "bytes": 90019,
+      "sha256": "7641d1957c73ef8b2e4b49ae23ee1208251bd4492f4ad67b6dbf02efc5d2ea7d"
+    },
+    "20261226-deeper-v781-uniform-sixty-two-earlier-pieces/MANIFEST.json": {
+      "bytes": 2389,
+      "sha256": "11e0fd2dd88a0c8dfc3bd58ba0b66770a1173b7b299bb7ab6eecb5992f7375ff"
+    },
+    "20261226-deeper-v772-log-tangent-lean/MANIFEST.json": {
+      "bytes": 1217,
+      "sha256": "44527212232e0e591d0c9f433487776acecb60b598fe74658d64bbc5c15d4f62"
+    }
+  }
+}

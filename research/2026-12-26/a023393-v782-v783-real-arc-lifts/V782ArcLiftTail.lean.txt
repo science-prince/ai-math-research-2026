@@ -1,0 +1,112 @@
+
+namespace A023393AffineEnvelope
+
+theorem cap_mono_right_sorted {x y Y : ℝ} (xpos : 0<x) (hxy : x≤y) (hyY : y≤Y) :
+    cap x y≤cap x Y := by
+  have y0 := xpos.trans_le hxy
+  have Y0 := y0.trans_le hyY
+  have q : x^2≤y*Y := by
+    have m := mul_le_mul hxy (hxy.trans hyY) xpos.le y0.le
+    simpa only [pow_two] using m
+  have E : cap x Y-cap x y = ((Y-y)*(y*Y+4-x^2))/(2*x*y*Y) := by
+    unfold cap
+    field_simp [xpos.ne',y0.ne',Y0.ne']
+    ring
+  have hn : 0≤y*Y+4-x^2 := by linarith only [q]
+  have Z : 0≤((Y-y)*(y*Y+4-x^2))/(2*x*y*Y) :=
+    div_nonneg (mul_nonneg (sub_nonneg.mpr hyY) hn) (by positivity)
+  linarith only [E,Z]
+
+theorem convex_cap_bounded_by_endpoints {a b x y : ℝ} (a0 : 0<a) (y2 : 2≤y)
+    (hx : x∈Icc a b) : cap x y≤max (cap a y) (cap b y) := by
+  have H := (raw_cap_convex y2).subset (show Icc a b⊆Ioi (0:ℝ) from
+      fun u hu=>a0.trans_le hu.1) (convex_Icc _ _)
+  have J : ConcaveOn ℝ (Icc a b) (fun u => -cap u y) := by
+    refine ⟨H.1,?_⟩
+    intro x hx z hz u v hu hv s
+    have E := H.2 hx hz hu hv s
+    simp only [smul_eq_mul] at E ⊢
+    linarith only [E]
+  let c := max (cap a y) (cap b y)
+  have h := interval_endpoint_affine J (x:=x) (m:=0) (k:= -c) hx
+    (by simpa only [zero_mul,zero_add] using neg_le_neg (le_max_left (cap a y) (cap b y)))
+    (by simpa only [zero_mul,zero_add] using neg_le_neg (le_max_right (cap a y) (cap b y)))
+  simp only [zero_mul,zero_add] at h
+  exact neg_le_neg_iff.mp h
+
+theorem flat_sorted_angle_bound {g : ℝ→ℝ} (anti : Antitone g) {a b x y U q : ℝ}
+    (a0 : 0<a) (u2 : 2≤U) (hx : x∈Icc a b) (hxy : x≤y) (hU : y≤U)
+    (q0 : 0≤q) (qA : cap a U≤q) (qB : cap b U≤q) :
+    g q≤g (max 0 (cap x y)) := by
+  apply anti
+  exact max_le q0 ((cap_mono_right_sorted (a0.trans_le hx.1) hxy hU).trans
+    ((convex_cap_bounded_by_endpoints a0 u2 hx).trans (max_le qA qB)))
+
+private theorem raw_box_conditions {a b c d x y : ℝ}
+    (A : 2≤a) (C : 2≤c) (B : b-c≤2) (D : d-a≤2)
+    (hx : x∈Icc a b) (hy : y∈Icc c d) :
+    0<x ∧ 0<y ∧ 4≤x^2+y^2 ∧ |x-y|≤2 := by
+  have ex : 2≤x := A.trans hx.1
+  have ey : 2≤y := C.trans hy.1
+  have p : (2:ℝ)^2≤x^2 := (sq_le_sq₀ zero_le_two (zero_le_two.trans ex)).2 ex
+  have q : (2:ℝ)^2≤y^2 := (sq_le_sq₀ zero_le_two (zero_le_two.trans ey)).2 ey
+  refine ⟨zero_lt_two.trans_le ex, zero_lt_two.trans_le ey,by linarith only [p,q], ?_⟩
+  apply abs_le.2
+  exact ⟨by linarith only [hx.1,hy.2,D],by linarith only [hx.2,hy.1,B]⟩
+
+theorem raw_stable_rectangle_clipped {g : ℝ→ℝ} (co : ConcaveOn ℝ (Icc (0:ℝ) 1) g)
+    (anti : AntitoneOn g (Icc (0:ℝ) 1)) {a b c d A B C x y : ℝ}
+    (a2 : 2≤a) (c2 : 2≤c) (gap1 : b-c≤2) (gap2 : d-a≤2)
+    (hx : x∈Icc a b) (hy : y∈Icc c d)
+    (h00 : A*a+B*c+C≤g (cap a c))
+    (h01 : A*a+B*d+C≤g (cap a d))
+    (h10 : A*b+B*c+C≤g (cap b c))
+    (h11 : A*b+B*d+C≤g (cap b d)) :
+    A*x+B*y+C≤g (max 0 (cap x y)) := by
+  have C1 (v : ℝ) (hv : v∈Icc c d) : ConcaveOn ℝ (Icc a b) (fun u => g (cap u v)) := by
+    apply raw_stable_angle_concave co anti (c2.trans hv.1) (convex_Icc _ _)
+    intro u hu
+    have J := raw_box_conditions a2 c2 gap1 gap2 hu hv
+    exact ⟨J.1,J.2.2.1,J.2.2.2⟩
+  have C2 (u : ℝ) (hu : u∈Icc a b) : ConcaveOn ℝ (Icc c d) (fun v => g (cap u v)) := by
+    have J : ConcaveOn ℝ (Icc c d) (fun v => g (cap v u)) := by
+      apply raw_stable_angle_concave co anti (a2.trans hu.1) (convex_Icc _ _)
+      intro v hv
+      have K := raw_box_conditions a2 c2 gap1 gap2 hu hv
+      exact ⟨K.2.1,by simpa only [add_comm] using K.2.2.1,
+        by simpa only [abs_sub_comm] using K.2.2.2⟩
+    refine J.congr ?_
+    intro v _
+    exact congrArg g (cap_symm v u)
+  have R := rectangle_endpoint_affine C1 C2 hx hy h00 h10 h01 h11
+  have Z := raw_box_conditions a2 c2 gap1 gap2 hx hy
+  have H := (raw_cap_in_unit Z.1 Z.2.1 Z.2.2.1 Z.2.2.2).1
+  simpa only [max_eq_right H] using R
+
+theorem p_box_from_affine_sides {f : ℝ→ℝ→ℝ} {a b c d x y A B C m₀ k₀ m₁ k₁ : ℝ}
+    (h : ∀ y∈Icc c d, ConcaveOn ℝ (Icc a b) (fun p=>f p y))
+    (hx : x∈Icc a b) (hy : y∈Icc c d)
+    (lo : ∀ t∈Icc c d,m₀*t+k₀≤f a t)
+    (hi : ∀ t∈Icc c d,m₁*t+k₁≤f b t)
+    (h00 : A*a+B*c+C≤m₀*c+k₀)
+    (h01 : A*a+B*d+C≤m₀*d+k₀)
+    (h10 : A*b+B*c+C≤m₁*c+k₁)
+    (h11 : A*b+B*d+C≤m₁*d+k₁) :
+    A*x+B*y+C≤f x y := by
+  have cy : c≤d := hy.1.trans hy.2
+  have S1 := interval_endpoint_affine (concaveOn_const (0:ℝ) (convex_Icc c d))
+    (x:=y) (m:=B-m₀) (k:=A*a+C-k₀) hy (by linarith only [h00]) (by linarith only [h01])
+  have S2 := interval_endpoint_affine (concaveOn_const (0:ℝ) (convex_Icc c d))
+    (x:=y) (m:=B-m₁) (k:=A*b+C-k₁) hy (by linarith only [h10]) (by linarith only [h11])
+  have L : A*a+B*y+C≤f a y := (show A*a+B*y+C≤m₀*y+k₀ by linarith only [S1]).trans (lo y hy)
+  have R : A*b+B*y+C≤f b y := (show A*b+B*y+C≤m₁*y+k₁ by linarith only [S2]).trans (hi y hy)
+  have E := interval_endpoint_affine (h y hy) hx (m:=A) (k:=B*y+C)
+    (by linarith only [L]) (by linarith only [R])
+  linarith only [E]
+
+end A023393AffineEnvelope
+#print axioms A023393AffineEnvelope.cap_mono_right_sorted
+#print axioms A023393AffineEnvelope.convex_cap_bounded_by_endpoints
+#print axioms A023393AffineEnvelope.flat_sorted_angle_bound
+#print axioms A023393AffineEnvelope.raw_stable_rectangle_clipped
+#print axioms A023393AffineEnvelope.p_box_from_affine_sides
