@@ -1,0 +1,120 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1967,
+      "sha256": "673eb0b041913ed61e93488bbab5842b3c941ab4668b7b04bb346018ed9a8e70"
+    },
+    "V800CoarseFlat-strict.json": {
+      "bytes": 527,
+      "sha256": "9aa927803181514689916099eefad3077bf7e76092773f3293520ad12af008ee"
+    },
+    "V800CoarseFlat.lean": {
+      "bytes": 3960,
+      "sha256": "ee6283c2a4dffa043a582656800cabcde345eccbbfbec866043dd5d2991d5cc6"
+    },
+    "V801CoarseCycles-strict.json": {
+      "bytes": 643,
+      "sha256": "3478c5773ea71a8184fdc75620e6b84c002379f980e8564287a22db3dbeeb842"
+    },
+    "V801CoarseCycles.lean": {
+      "bytes": 7267,
+      "sha256": "c24e7b00ec108e5bd328b652be1ea16d2a7154f349a466cd524cf06ec44cec21"
+    },
+    "V802CoarseA-strict.json": {
+      "bytes": 514,
+      "sha256": "7b89cc2571f2389a07d7cc8cde5d9b6c9d044581baea94ef4007cb28bae198c2"
+    },
+    "V802CoarseA.lean": {
+      "bytes": 31678,
+      "sha256": "fbd4ecc695ba052cf80a6863131162ac25d091c44fa0ce51d53d42e7f7ed8194"
+    },
+    "V802CoarseB-strict.json": {
+      "bytes": 515,
+      "sha256": "4ee479ece1f931d6650db864ae87f96df4bd38c93c759bc87545b661dc09ab95"
+    },
+    "V802CoarseB.lean": {
+      "bytes": 32279,
+      "sha256": "5e010b459be15f94d1bf4ab24be70e0cd06f8f3c629dd86063bdf9af8f76aed3"
+    },
+    "V802CoarseC-strict.json": {
+      "bytes": 516,
+      "sha256": "6abf15bc0336eca633b0f803ba089fdd22a6e9ff3439bd7a505d0c8fece5e512"
+    },
+    "V802CoarseC.lean": {
+      "bytes": 31389,
+      "sha256": "e625a2eb1154bcf190e5b065f197b301df71e8057433dac45e094c8a98b5e72a"
+    },
+    "V802CoarseD-strict.json": {
+      "bytes": 516,
+      "sha256": "2f2d204891a052064a16143f4446e4810e7c1053661b6361a931ce32bdbf6e3a"
+    },
+    "V802CoarseD.lean": {
+      "bytes": 29533,
+      "sha256": "676229cf1b6d6cfd25271d839ca0f8d5cd989b1a12bd34726ea0eaba1f74a716"
+    },
+    "V802CoarseE-strict.json": {
+      "bytes": 517,
+      "sha256": "79f6d1e1e7c346051aa9eb410fc72fb2cc03214511206ab4c5c4a2e68cd03085"
+    },
+    "V802CoarseE.lean": {
+      "bytes": 30176,
+      "sha256": "e1031716b03159840398a8a5e9acc8c244ac36c0f70fb13b963e5eaa7a54a016"
+    },
+    "V802CoarseF-strict.json": {
+      "bytes": 516,
+      "sha256": "8b5a619300b6fde286c9560b2b857d60f531839e16f53514baba0860d617563b"
+    },
+    "V802CoarseF.lean": {
+      "bytes": 30346,
+      "sha256": "5793406a01214d3ee29e8129c1c355aed5cac8e3e7237b87af68c0d2af7b2ba9"
+    },
+    "generate-coarse.py": {
+      "bytes": 4723,
+      "sha256": "d69579e8d86eaf5152df0849599c6d48acef19619d7a74d66aa698d139895e45"
+    },
+    "literal-coarse-cases.json": {
+      "bytes": 109044,
+      "sha256": "88df971dc4fa12967f0282d2cc835535830b6ea0aeb79897f346aba52320ece3"
+    },
+    "verify-saved.py": {
+      "bytes": 2044,
+      "sha256": "37dc2e60e41681f7d9e15ee98978e70264e439e0d5e44d022ff966df6be8be6b"
+    },
+    "verify-strict.py": {
+      "bytes": 3185,
+      "sha256": "2452bd7f6d97a8f2d5f5bed3f392e4125c7b6b8ed5c00cda8bc4d1e7ba77021b"
+    }
+  },
+  "dependencies": {
+    "20261225-deeper-v656-paper/v656-two-row-first-middle-signed-graph-full-certificate.json": {
+      "bytes": 23300,
+      "sha256": "45e409b14fc198f8280aa692791bcb874749595e75c3ce7db906e59ca157ca47"
+    },
+    "20261225-deeper-v656-paper/v660-targeted-first-middle-one-cut-full-certificate.json": {
+      "bytes": 14489,
+      "sha256": "70f6328bf54a273a05e5011e995e7154c968b752716bffe815af1b5d182da2f2"
+    },
+    "20261225-deeper-v656-paper/v662-fixed-nine-box-second-cut-certificate.json": {
+      "bytes": 13975,
+      "sha256": "41af098214586e7de84fa821600b59c27ee72d5d7115f488b966d790aa2a4ae0"
+    },
+    "20261226-deeper-v760-first-band-closure/first-band-exact-replay.py": {
+      "bytes": 6549,
+      "sha256": "91c25b3df0ce261343f6fe659173c495da47f24edf81991ac11858b94e7a138c"
+    },
+    "20261226-deeper-v781-uniform-sixty-two-earlier-pieces/replay-uniform-cases.py": {
+      "bytes": 10968,
+      "sha256": "617d704dd07f3fc1d5de634008158ab459a1bd899460f0b51a2cb3eacf241083"
+    },
+    "20261226-deeper-v788-unified-arc-dispatch/MANIFEST.json": {
+      "bytes": 3034,
+      "sha256": "d1867d7d2f4b9502e8296c5054e9b1d76a297b766536265f8af45ec62b55a434"
+    },
+    "20261226-deeper-v796-exact-outer-sum/MANIFEST.json": {
+      "bytes": 1735,
+      "sha256": "f48777c85bcbce942d103cfc281b7c9b1db4425dcc03d85371b55c393d470241"
+    }
+  },
+  "scope": "228 real coarse fixed signed box-layout witnesses, not a complete 216-to-31 route or official proof",
+  "stage": "V800-V802"
+}
