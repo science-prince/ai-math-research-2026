@@ -1,0 +1,11 @@
+'A023393ProjectionSmall.word_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionSmall.chart_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionSmall.sat_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionSmall.word_good_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393OppositeSix.from_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393OppositeSix.node0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393OppositeSix.opposite_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m23.261s
+user	0m19.739s
+sys	0m1.666s

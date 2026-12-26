@@ -1,0 +1,9 @@
+{
+  "preflight": {
+    "output": "SOURCE 73899 11144b569fbdc531af074cca6707023c78fb08873b0ec0186fec660fa1d4b23c\nMEM_AVAILABLE_KIB 6715196\n"
+  },
+  "actual": {
+    "exit_code": 0,
+    "output": "'A023393HighestBoxTree.sqrt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393HighestBoxTree.norm_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393HighestBoxTree.check_covers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393HighestBoxTree.root_norm_ok' depends on axioms: [propext]\n'A023393HighestBoxTree.node_book_ok' depends on axioms: [propext]\n'A023393HighestBoxTree.highest_box_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\nGUARD peak_kib=830888 wall_seconds=51.9796 stop=none lean_exit=0\n"
+  }
+}

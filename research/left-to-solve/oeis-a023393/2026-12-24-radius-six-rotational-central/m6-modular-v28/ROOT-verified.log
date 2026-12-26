@@ -1,0 +1,100 @@
+verify Base.lean
+'A023393Cos6.cos_sextic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cos6.P6_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393AngleTick6.increase_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393AngleTick6.radial_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393AngleTick6.tick_cosine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393AngleTick6.ordered_box_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Assignment.sorted_enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Assignment.circular_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393M5.w_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393M5.certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Joint.reciprocal_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Joint.q_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Joint.affine_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Joint.two_neighbors_shared_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Joint.jointExample_checked' depends on axioms: [propext]
+'A023393Joint.joint_example_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Joint.joint_example_beats_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Joint.interval_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Joint.q_other_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Joint.affine_gap_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Monge.phi_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Monge.q_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Monge.deriv_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Monge.derby_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Monge.angle_monge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Monge.arccos_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Monge.reverse_dual_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Monge.reverse_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Monge.angle_table_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Monge.reverse_gap_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycle.reverse_less_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycle.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycle.conjugate_rotate_traverses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycle.anti_diagonal_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycle.cut_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycle.strengthened_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycle.physical_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycle.cost_mixed_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycle.physical_cycle_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycle.even_positive_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycle.odd_positive_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Weight.int_charge_from_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Weight.checked_integer_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Weight.filtered_circumference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Weight.g_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Weight.charge_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Weight.pair_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Weight.circumference_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393M6.angle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393M6.weight_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393M6.revLow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393M6.cycLow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393M6.check6_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P000.lean
+'A023393M6.pieceQ007' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P001.lean
+'A023393M6.pieceQ015' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P002.lean
+'A023393M6.pieceQ023' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P003.lean
+'A023393M6.pieceQ031' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P004.lean
+'A023393M6.pieceQ039' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P005.lean
+'A023393M6.pieceQ047' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P006.lean
+'A023393M6.pieceQ055' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P007.lean
+'A023393M6.pieceQ063' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P008.lean
+'A023393M6.pieceQ071' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P009.lean
+'A023393M6.pieceQ079' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P010.lean
+'A023393M6.pieceQ087' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P011.lean
+'A023393M6.pieceQ095' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P012.lean
+'A023393M6.pieceQ103' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P013.lean
+'A023393M6.pieceQ111' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P014.lean
+'A023393M6.pieceQ119' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P015.lean
+'A023393M6.pieceQ127' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P016.lean
+'A023393M6.pieceQ135' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P017.lean
+'A023393M6.pieceQ143' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P018.lean
+'A023393M6.pieceQ151' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify P019.lean
+'A023393M6.pieceQ154' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+verify Merge.lean (qualified annotation corrected)
+'A023393M6.no_sorted_case6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393M6.no_case_exactly_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393M6.no_case_exactly_six_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 22 source modules compiled exit 0 in respective strict runs.

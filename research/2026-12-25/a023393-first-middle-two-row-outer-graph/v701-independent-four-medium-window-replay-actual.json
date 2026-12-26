@@ -1,0 +1,11 @@
+{
+  "exit": 0,
+  "sourceSha256": "78af3575a5a7f3b6c975ce95523e66a58ba09e606be22ca51d5ca9c54eab6730",
+  "observedOuterWall": 0.081731053,
+  "wallCapSeconds": 5,
+  "nice": 19,
+  "cpuSecondsCap": 5,
+  "virtualKiBCap": 122880,
+  "requiredAvailableKiB": 2621440,
+  "actualStdout": "MemAvailableKiB=9400392\nCPU=0\n{\"accepted\": [{\"bside\": 0, \"exactWords\": [[4, 8, 9, 3, 0, 2, 5, 1]], \"minNormalizedTicks\": \"3207\", \"named\": [\"110\"], \"path\": \"LRLRLRL\", \"shape\": 17, \"simpleWeights\": null}, {\"bside\": 0, \"exactWords\": [[4, 3, 2, 5, 1], [4, 8, 9, 3, 0, 2, 5, 1]], \"minNormalizedTicks\": \"152622/1231\", \"named\": [\"000\", \"110\"], \"path\": \"RLRLLRL\", \"shape\": 17, \"simpleWeights\": {\"minimumUnnormalizedTicks\": 456, \"openRange\": [\"1391/1692\", \"9514/11079\"], \"weights\": [5, 1]}}, {\"bside\": 4, \"exactWords\": [[4, 3, 2, 5, 1], [4, 8, 9, 3, 0, 2, 5, 1]], \"minNormalizedTicks\": \"152622/1231\", \"named\": [\"000\", \"110\"], \"path\": \"RLRLLRL\", \"shape\": 17, \"simpleWeights\": {\"minimumUnnormalizedTicks\": 456, \"openRange\": [\"1391/1692\", \"9514/11079\"], \"weights\": [5, 1]}}], \"directedEdgeChecks\": 1088, \"elapsedSeconds\": 0.033205, \"remainingIncidences\": 14, \"remainingOriginalModes\": 4, \"scope\": \"Independent physical sign and exact ordered-acute corner replay of V700 accepted witnesses only.\", \"vertexRecipeChecks\": 160}\n"
+}

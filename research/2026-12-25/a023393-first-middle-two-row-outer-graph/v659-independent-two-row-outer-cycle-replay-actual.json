@@ -1,0 +1,37 @@
+{
+  "version": "V659",
+  "sourceSHA256": "48f864c20cf4243a0174eb35cf1066d6a4f8e679c5bca7e61ad3d2570d6ba3f2",
+  "exit": 0,
+  "preflightKiB": 5119676,
+  "limits": {
+    "oneCpu": true,
+    "nice19": true,
+    "outerWallSeconds": 4.8,
+    "cpuSeconds": 4,
+    "virtualMemoryMiB": 100
+  },
+  "actual": {
+    "certificateSha256": "45e409b14fc198f8280aa692791bcb874749595e75c3ce7db906e59ca157ca47",
+    "counts": [
+      {
+        "band": 0,
+        "boxes": 6,
+        "cycleClosed": 128,
+        "radiallyClosed": 36,
+        "survivors": 52
+      },
+      {
+        "band": 1,
+        "boxes": 6,
+        "cycleClosed": 138,
+        "radiallyClosed": 36,
+        "survivors": 42
+      }
+    ],
+    "elapsedSeconds": 0.152678,
+    "minimumCycleMarginTicks": 201,
+    "positiveCycleEdgesChecked": 1834,
+    "scope": "Exclusions independently replayed from given witnesses; remaining dispositions not solutions; no Lean/official verdict."
+  },
+  "rawStdout": "PREFLIGHT 5119676\n{\"certificateSha256\": \"45e409b14fc198f8280aa692791bcb874749595e75c3ce7db906e59ca157ca47\", \"counts\": [{\"band\": 0, \"boxes\": 6, \"cycleClosed\": 128, \"radiallyClosed\": 36, \"survivors\": 52}, {\"band\": 1, \"boxes\": 6, \"cycleClosed\": 138, \"radiallyClosed\": 36, \"survivors\": 42}], \"elapsedSeconds\": 0.152678, \"minimumCycleMarginTicks\": 201, \"positiveCycleEdgesChecked\": 1834, \"scope\": \"Exclusions independently replayed from given witnesses; remaining dispositions not solutions; no Lean/official verdict.\"}\n"
+}

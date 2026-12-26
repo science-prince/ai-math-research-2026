@@ -1,0 +1,14 @@
+{
+  "exit": -15,
+  "guard": "timeout",
+  "elapsed": 902.3671231860062,
+  "peakSampledTotalRssKiB": 3691072,
+  "minimumAvailableKiB": 5594212,
+  "startAvailableKiB": 6756472,
+  "capKiB": 4718592,
+  "floorKiB": 1572864,
+  "outerSeconds": 900,
+  "candidateSHA256": "14cd917c889af2cf96310ce07a0cea18d31c8c389e94abd51a61917622098390",
+  "logSHA256": "d420fbbd871802cdcaaed26db14efbae2ca45442f327a0ec1a4325bed75bc9ee",
+  "verdict": null
+}

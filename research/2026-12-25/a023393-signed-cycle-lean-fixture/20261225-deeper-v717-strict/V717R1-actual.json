@@ -1,0 +1,31 @@
+{
+  "actualStrictAccepted": false,
+  "audits": {
+    "closed_nonpos": null,
+    "positive_mix_impossible": null,
+    "terminal_address_audit": null,
+    "terminal_bound": null,
+    "trace_bound": null,
+    "wrap_edge": null
+  },
+  "exitCode": -15,
+  "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "guard": "rss",
+  "imports": {
+    "Mathlib/Algebra/Order/CauSeq/Completion.olean": "79988928b5ac4ce4e091e556cf84260d70774e930c4f4158c8cddf88318873f6",
+    "Mathlib/Data/Real/Basic.olean": "559efb0e853f55be8ae0de97c10d22f58e7ed4b71a5e2e4c92bdfe764636b724",
+    "Mathlib/Tactic/Linarith.olean": "f87d414cd6ee07958edb9eb1ccb405173ee00e2df9dbbbffdb526a485c92d322",
+    "Mathlib/Tactic/NormNum.olean": "f6be00ff19229f44a6a58dff006a3896f6da3dee197d730fb566889c0c532843"
+  },
+  "inputSha256": "739f213ee3ecda8ed3e5f66af37033ce782729b219f5f73cd283e3e6ef4f6b27",
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "observedLeanSamples": 94,
+  "peakObservedGroupKiB": 1684892,
+  "preflightKiB": 9345840,
+  "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "V717R1 local strict signed-cycle fixture only; no physical premise or official proof.",
+  "seconds": 12.231304,
+  "trust": 0,
+  "warningsAsError": true
+}

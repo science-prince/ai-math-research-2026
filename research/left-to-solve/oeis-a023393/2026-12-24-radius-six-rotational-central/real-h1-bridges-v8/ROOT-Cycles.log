@@ -1,0 +1,4 @@
+'A023393Cycles.turn_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycles.reject_if_diagonal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycles.reject_if_walk_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393Cycles.insertion_rejects' depends on axioms: [propext, Classical.choice, Quot.sound]

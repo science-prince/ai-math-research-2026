@@ -1,0 +1,62 @@
+{
+  "scope": "paper rational controls only, not Lean or actual atlas replay",
+  "phaseGates": [
+    {
+      "tag": "low mutual",
+      "angle": "781/500",
+      "degree": 10,
+      "cosineCap": "41/5041",
+      "certifiedMargin": "11834427568369357971926304595637159/17864043750000000000000000000000000000"
+    },
+    {
+      "tag": "low-medium",
+      "angle": "211/500",
+      "degree": 6,
+      "cosineCap": "27427/30080",
+      "certifiedMargin": "248357668789760233/528750000000000000000"
+    },
+    {
+      "tag": "medium mutual",
+      "angle": "127/200",
+      "degree": 6,
+      "cosineCap": "103/128",
+      "certifiedMargin": "17673696285311/46080000000000000"
+    }
+  ],
+  "squaredChecks": [
+    {
+      "x": "141/100",
+      "y": "77/25",
+      "cosineCap": "2265/2632",
+      "marginToThreeQuarters": "65343/6927424"
+    },
+    {
+      "x": "71/50",
+      "y": "77/25",
+      "cosineCap": "18757/21868",
+      "marginToThreeQuarters": "6832019/478209424"
+    },
+    {
+      "x": "77/25",
+      "y": "19/5",
+      "cosineCap": "6227/7315",
+      "marginToThreeQuarters": "5425559/214036900"
+    },
+    {
+      "x": "16/5",
+      "y": "19/5",
+      "cosineCap": "517/608",
+      "marginToThreeQuarters": "9959/369664"
+    }
+  ],
+  "boxGeometryGates": {
+    "piEnclosureWidth": "25579354350950389845636918964/16008807461533458412030487827777862548828125",
+    "piLoMinusThree": "6665147524360110993736981525126391358931/47072693076787165401247189922332763671875",
+    "chosenUpperMinusPiHi": "36509634566082581733735904146127890505318727/89627976707971989162821357851785659790039062500",
+    "twoLowSitesClosest": "193/375",
+    "impossibleThreeMidPerArc": "267/500",
+    "interiorGapAtMostThirdTurn": "467/1500",
+    "exteriorFlankAtMostSixthTurn": "1/1500",
+    "equalizationSupport": "1/20"
+  }
+}

@@ -1,0 +1,1 @@
+Subsequent V28 modular Lean proof on this PR has now independently verified the full m6 case, including the final composition theorem with standard axioms only. This V24 packet preserves the earlier exact integer certificate and independent root replay, rather than claiming its numerical verifier itself is a Lean proof.

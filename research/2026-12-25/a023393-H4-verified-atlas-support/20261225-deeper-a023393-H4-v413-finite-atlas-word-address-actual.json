@@ -1,0 +1,9 @@
+{
+  "preflight": {
+    "output": "SOURCE 27233 da369757e8ffeac85fd8fdcfb8d3044a7b0cc96292ac1b1bac04889ef5c44847\nMEM_AVAILABLE_KIB 7106892\n"
+  },
+  "actual": {
+    "exit_code": 0,
+    "output": "'A023393SortedAtlas.only_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393SortedAtlas.covered' depends on axioms: [propext, Quot.sound]\n'A023393SortedAtlas.atlas_counts' does not depend on any axioms\n'A023393PackedLowAtlas.address_sound' depends on axioms: [propext, Quot.sound]\nGUARD peak_kib=830176 wall_seconds=18.3515 stop=none lean_exit=0\n"
+  }
+}

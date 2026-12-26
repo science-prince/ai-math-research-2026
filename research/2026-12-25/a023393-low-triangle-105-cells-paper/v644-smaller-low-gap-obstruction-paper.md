@@ -1,0 +1,21 @@
+# Across-small-low pocket is impossible in the remaining high-shell range
+
+Continuation of V640. Let seven sorted antipodal unit-disk radii have a=r_0<=b=r_1<=1.960, four further radii <=3.195, and seventh <=3.796. The exact V640/V633 low-triangle exclusion gives a<1.420 for any such configuration. In this remainder, **each of the two phase arcs between a and b contains exactly two medium phases, and the seventh cannot be in the cyclic medium gap across the smaller low a.** This is a placement restriction, not a contradiction for the three other medium gaps or an original solution. The proof below establishes the restriction standalone for the closed slice a<=1.420.
+
+Write phase modulo pi, with cosine cap Q(x,y)=(x^2+y^2-4)/(2xy) as in V640. Low feasibility implies b>=sqrt(2)>1.414 because a^2+b^2>=4 and a<=b. Every medium has radius >2: mutual low cap <=Q(1.960,1.960)<1/2, and hence a nearest low is within pi/3; if the medium radius were <=2 its cap against that low would be <=1.960/4<1/2. On [2,E]^2 with E=3.195, Q<=Q(E,E) by the endpoint/equal-tail argument (2>=E-4/E). Thus medium mutual phase distance is ≥t=1273/2000. The exact lower degree-six cosine bound for t is checked in V645.
+
+Use the following five low rectangles, allowing overlaps at boundaries and imposing the original order a<=b. A is a certified lower angle from low a to any medium, B from low b to medium, and C between the lows:
+  a [1,1.420], b [1.414,1.550]: A=0, B=.428, C=1.475
+  a [1,1.420], b [1.550,1.700]: A=0, B=.515, C=1.381
+  a [1,1.420], b [1.700,1.850]: A=0, B=.577, C=1.293
+  a [1,1.200], b [1.850,1.960]: A=0, B=.617, C=1.294
+  a [1.200,1.420], b [1.850,1.960]: A=.070, B=.617, C=1.230.
+These cover the entire remainder. For the low pair, maximize Q at the top two rectangle endpoints: for fixed greater low b<2 the cap increases in the smaller radius, and raising the greater to b_upper also only weakens constraints. For low-medium contacts first raise the greater radius to E; Q(x,E) decreases for x in the low interval since x^2+4<E^2, so its max is at the lower low endpoint. A=0 needs no check. Each displayed C and B, and the nonzero A, has its exact rational degree-ten or degree-six lower cosine exceeding the associated cap (V645). No floating evaluation is needed.
+
+For each rectangle A+B+2t+C>1571/500>pi; the least certified excess is .001. Therefore a **closed** arc between the low phases cannot contain three medium phases: its length <=pi-C, and three would consume at least A+2t+B. The two closed arcs between lows cover four distinct middles, and each contains at most two. Their total count inclusive would exceed four if a middle lay on either low boundary. Thus no such tie occurs, and each open arc contains exactly two.
+
+For the medium adjacent to low a in either arc, its directed distance from a is at most pi-C-B-t, because the opposite low and the intervening middle consume B and t. In all five cells this bound is less than .659 (largest .6585). Hence that medium radius exceeds c_A=2.690: if r<=2.690, increasing it to 2.690 and maximizing Q(a,2.690) over [1,1.420] bounds its cosine cap by the larger endpoint cap, which the positive exact margins put below the lower Taylor cosine at .659. Both middles bordering the cyclic gap across a therefore have radii in [2.690,3.195]. Against any seventh radius <=K=3.796, increase the greater radius to K; the resulting cap over that interval is at most the max of Q(2.690,K), Q(3.195,K). Both are smaller than the certified lower cosine at .526. Thus inserting the seventh into that particular gap requires length at least 2*.526=1.052.
+
+But each flank of the across-a gap is at most its low-to-low arc length minus B+t. Adding the two cancels the actual arc split and gives gap length <=pi-2B-2t. In all cells B>=.428, so this upper bound is strictly below 3.142-.856-1.273=1.013. Hence the seventh cannot occupy the across-a gap, with uniform slack .039 radians.
+
+The exact controls use only rational Q, polynomial cosine lower bounds (decreasing alternating tail on these arguments), and a Machin arctangent enclosure pi<1571/500. Treat V645 as reproducible small arithmetic controls, not Lean or a whole-packing verdict. To use this in a physical chart, establish its b/r_5/r_6 caps separately and preserve the distinction between a gap through low a and one through low b.

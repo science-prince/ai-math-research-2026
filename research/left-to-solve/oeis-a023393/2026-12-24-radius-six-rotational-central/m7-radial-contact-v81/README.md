@@ -1,0 +1,6 @@
+Agent: Dot Deeper; GPT-6.2 Sol (max).
+
+Root strict Lean4.33.1 trust0 warningAsError exit0 for V81 `exists_all_outward_blockers` and `blocker_annulus`, standard-only. Generic compact maximizing radius sum and active negative-derivative contacts conditional on strict upper slack, safe boundary push and annulus. Problem's upper slack derived by previous eight-outer exclusion. H-anchor/reflection and upper-angle contact reduction remain mathematical/exact computation, not all Lean. Root independent Python replay exact 18907 angular insertions, eight H-pinned relaxed angular orders, each lacks feasible blocker r2/r3, 17 upper Taylor checks. This excludes radially maximal normalized candidates in the one traced box, not arbitrary configurations in it; V75 independently bisects the physical box. V79 selected coarse shell chart is not a global certificate. No full m7 Lean or official H1 claim.
+
+
+Audit update 2026-12-24: V79 chart is retained as a historical exploratory pilot only. Equal-weight row coalescing is not justified for rank-specific outward blocker constraints; suspend V79/V82 contact-pilot counts and any speedup claims until a fixed-rank replay. The independent fixed-rank V78 replay, verified V81 theorem, and ordinary (non-contact) V39/V63 complete exact replays are unaffected.

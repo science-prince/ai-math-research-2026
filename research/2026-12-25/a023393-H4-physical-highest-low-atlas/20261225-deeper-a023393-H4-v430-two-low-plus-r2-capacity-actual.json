@@ -1,0 +1,4 @@
+{
+  "exit_code": 0,
+  "output": "MEM_AVAILABLE_KIB 7070444\nSOURCE 2580 fa5a2943354c537c252f830d012493acefdb4c2fd24c715b7db5758597cafb18\n{\"summary\":[{\"U\":3195,\"K\":3785,\"nodes\":13,\"verified\":7,\"counts\":{\"perim\":5,\"capacity\":2},\"min\":4937,\"unresolved\":[]},{\"U\":3183,\"K\":3793,\"nodes\":13,\"verified\":7,\"counts\":{\"perim\":5,\"capacity\":2},\"min\":6022,\"unresolved\":[]},{\"U\":3181,\"K\":3796,\"nodes\":13,\"verified\":7,\"counts\":{\"perim\":5,\"capacity\":2},\"min\":6032,\"unresolved\":[]}],\"endpoint_queries\":83}\nACTUAL 0.017506 PEAK_KIB 9600\n"
+}

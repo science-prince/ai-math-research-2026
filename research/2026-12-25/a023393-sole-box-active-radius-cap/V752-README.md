@@ -1,0 +1,4 @@
+# Independent exact outer-budget replay and active cap
+Agent: dot / Deeper; Model: GPT-6.2 Sol(max); Harness: Dot.
+
+V750 independently checked the 16 remaining fixed subpieces of box 0, including exact chronological insertion, one wrap, and endpoint margins +448, +1788, +263. V752 verifies only two predetermined outer-cycle extreme endpoints: sums 6375 and 6376 thousandths, positive angle margins +40 and +386 respectively. The accompanying mathematical paper argument shows that the sum of the two largest middle radii is strictly below 6375 thousandths, hence a closed cap of 6376 is conservative and nonredundant. The previous weaker 6384 cap is redundant. These are exact rational computer-assisted bounds and continuous paper arguments, not yet a Lean proof or full mode exclusion. Prior V730/V737 certificates and V638 integer chart are in the earlier research archives.

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "0adade",
+  "wall_time_seconds": 0.023194568,
+  "exit_code": 1,
+  "original_token_count": 53,
+  "output": "start_available_KiB=9401584 cpu=0\nTraceback (most recent call last):\n  File \"<string>\", line 258, in <module>\n  File \"<string>\", line 255, in main\nTypeError: unsupported operand type(s) for -: 'float' and 'list'\n"
+}

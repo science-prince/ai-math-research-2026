@@ -1,0 +1,120 @@
+{
+  "scope": "exact finite controls only; not Lean, an atlas benchmark, or an original solution",
+  "fixtureCount": 4,
+  "results": [
+    {
+      "id": "rigid-high-host-fails",
+      "phaseTicks": 14,
+      "gapDistributions": 70,
+      "placementCount": 30,
+      "minBudget": 18,
+      "feasiblePlacements": 0,
+      "feasibleSame": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "same-high-host-tight",
+      "phaseTicks": 13,
+      "gapDistributions": 35,
+      "placementCount": 30,
+      "minBudget": 13,
+      "feasiblePlacements": 4,
+      "feasibleSame": 4,
+      "firstWitness": {
+        "i": 0,
+        "j": 0,
+        "order": "ab",
+        "budget": 13,
+        "witness": {
+          "gaps": [
+            5,
+            2,
+            2,
+            2,
+            2
+          ],
+          "x": 0,
+          "y": 2,
+          "phaseA": 0,
+          "phaseB": 2,
+          "distance": 2
+        }
+      }
+    },
+    {
+      "id": "asymmetric-margins",
+      "phaseTicks": 15,
+      "gapDistributions": 330,
+      "placementCount": 30,
+      "minBudget": 13,
+      "feasiblePlacements": 30,
+      "feasibleSame": 10,
+      "firstWitness": {
+        "i": 0,
+        "j": 0,
+        "order": "ab",
+        "budget": 14,
+        "witness": {
+          "gaps": [
+            7,
+            2,
+            2,
+            2,
+            2
+          ],
+          "x": 1,
+          "y": 5,
+          "phaseA": 1,
+          "phaseB": 5,
+          "distance": 4
+        }
+      }
+    },
+    {
+      "id": "distinct-required",
+      "phaseTicks": 11,
+      "gapDistributions": 5,
+      "placementCount": 30,
+      "minBudget": 10,
+      "feasiblePlacements": 10,
+      "feasibleSame": 0,
+      "firstWitness": {
+        "i": 0,
+        "j": 2,
+        "order": "distinct",
+        "budget": 10,
+        "witness": {
+          "gaps": [
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "x": 0,
+          "y": 1,
+          "phaseA": 0,
+          "phaseB": 5,
+          "distance": 5
+        }
+      }
+    }
+  ],
+  "sharp": [
+    {
+      "seventhRadiusSquared": "16",
+      "margin": "-28",
+      "passes": false
+    },
+    {
+      "seventhRadiusSquared": "18",
+      "margin": "0",
+      "passes": true
+    },
+    {
+      "seventhRadiusSquared": "20",
+      "margin": "36",
+      "passes": true
+    }
+  ]
+}

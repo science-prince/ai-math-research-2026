@@ -1,0 +1,8 @@
+# A023393 H1: graphless radial certificate for six boundary rays (V24)
+The supplied strict Lean V23 module proves the positive-edge forms of the single-cycle lower bound (even and odd), with the exact physical bridge. Strict Lean 4.33.1 trust 0, both autoImplicit flags off, warnings errors, exit 0 and standard axioms only.
+
+The new complete integer-checked m6 cover uses eight nonsaturated radii in [1,4.216] and six fixed 5.013. It uses only 100 radial, 750 weighted, 764 reverse, and 1737 single-cycle cuts, over 6701 radial nodes. No angle graph, Floyd-Warshall or LP is used at any leaf. Degree-6 signed rational Taylor checks validate all 2380 cached angle rows; the independent replay uses 1106. The independent verifier uses the positive-edge form, not the recurrence used during discovery. Each split is closed and preserves both halves.
+
+Reproduce with the existing V6 T.txt: GRAPH_BUDGET=50000 node generate.js 8 250000 1 0 10000000 0 1000 4216 25 120000 T.txt alternate 2 5013; take CERTGZ as the content of cover.b64, then python audit.py "$(cat cover.b64)". The expected V6 T.txt digest is af84c6ba29ee7f429630c2d1fc55f0c512e908552138455e85a03b403d4b4808.
+
+The full Lean proof of the 6701-node certificate is still in progress; the present packet proves its positive formula and independently checks the actual m6 cover in exact integers, not an unconditional kernel m6 theorem. A negative control shows these cuts alone do not suffice for m7: the first one-milliradius surviving box is near [1300,1754,3180,3180,3180,3187,3768] (not a packing). No full H1 is claimed.

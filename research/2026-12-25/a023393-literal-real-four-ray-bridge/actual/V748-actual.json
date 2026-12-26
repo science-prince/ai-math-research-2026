@@ -1,0 +1,125 @@
+{
+  "actualStrictAccepted": true,
+  "audits": {
+    "actual_phase_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "all_twenty_exact_integer_gates": [
+      "propext"
+    ],
+    "closed_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "closed_physical_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cos_sextic_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "every_displayed_vertex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "exact_integer_gate_cosine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exact_minimum_sum": [],
+    "exact_vertex_indexing": [],
+    "gate_reflects_exact": [
+      "propext"
+    ],
+    "gate_scaled_cosine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "literal_real_cycle_excluded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positive_mix_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rational_polynomial_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "separation_caps_cosine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "terminal_address_audit": [
+      "propext"
+    ],
+    "terminal_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "tick_cosine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "trace_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "two_directed_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "wrap_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exitCode": 0,
+  "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "guard": null,
+  "imports": {
+    "Mathlib/Algebra/Field/NegOnePow.olean": "e39b546a6e69f0c8bae808d11d4679ce7fe4921edbd5918611e30633f9fbb26a",
+    "Mathlib/Algebra/Field/Periodic.olean": "ecea6c30673a4b140fdd17724541bce250428f68710210abf4b0ac247b80309e",
+    "Mathlib/Algebra/Order/CauSeq/Completion.olean": "79988928b5ac4ce4e091e556cf84260d70774e930c4f4158c8cddf88318873f6",
+    "Mathlib/Algebra/QuadraticDiscriminant.olean": "3bd9c251d1afa9052ea1a11793e08f51e30e1fe1839a203d81418be9108f050e",
+    "Mathlib/Analysis/Convex/Deriv.olean": "751993761f0c9b4969f51e83fb08d78d854d9eddd4181dff2355827dbab15927",
+    "Mathlib/Analysis/Real/Pi/Bounds.olean": "eaefd2b03defeb8442cebb36461664e932a2726c13c6025edc36d7c95858cc70",
+    "Mathlib/Analysis/SpecialFunctions/Exp.olean": "1a7b6980ff4f2eb0a965af8d9ce4f257e38e7ece149ae9db21651fb01db0be67",
+    "Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean": "8c2312807e275c4e12ed04799a2a2312f6bc539005554c34f055ef927e5741d1",
+    "Mathlib/Analysis/SpecialFunctions/Trigonometric/Bounds.olean": "db312b8cac9b48885647c21b94e69583768e64f92a43a0532758c23ffa1e010d",
+    "Mathlib/Analysis/SpecialFunctions/Trigonometric/Deriv.olean": "f873c4d301d0e7d160de9405b772d468093b94d31db0e8e300bce62b7e9a57a5",
+    "Mathlib/Data/Real/Basic.olean": "559efb0e853f55be8ae0de97c10d22f58e7ed4b71a5e2e4c92bdfe764636b724",
+    "Mathlib/Tactic/Linarith.olean": "f87d414cd6ee07958edb9eb1ccb405173ee00e2df9dbbbffdb526a485c92d322",
+    "Mathlib/Tactic/NormNum.olean": "f6be00ff19229f44a6a58dff006a3896f6da3dee197d730fb566889c0c532843",
+    "Mathlib/Tactic/Ring.olean": "0d6d9cfc5fb5f47b125e7a85bb0126257337c279edd7a735f4c5aaf810e38061"
+  },
+  "inputSha256": "b306e570cae7fb4a52646d4cd7fd4ad4cb0002a3584c4f6e8018261c33930b7e",
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "observedLeanSamples": 69,
+  "peakObservedGroupKiB": 1587992,
+  "preflightKiB": 8203640,
+  "rawSha256": "8cda7f5d8da03a89fc8697c8f46496d852546bfedd433ae2ff4b861d9afb4c77",
+  "scope": "V748 local exact real four-ray tuple only, certified cosine gates and actual-phase order. No continuous leaf or official proof.",
+  "seconds": 8.735166,
+  "trust": 0,
+  "warningsAsError": true
+}

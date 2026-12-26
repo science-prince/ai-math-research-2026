@@ -1,0 +1,56 @@
+{
+  "scope": "Highest angular certificate atlas only, r6∈[3.793,3.796] on the exact 168 normalized radius boxes, with actual chart Core/Low and real radius-box hypotheses supplied. The joined theorem is kernel-verified and uses only standard axioms. This is not yet the physical highest-band proof from original input, not H4 as a whole, and not the original packing conjecture.",
+  "source": {
+    "bytes": 223166,
+    "sha256": "ea25b678a44d1ef109978a9615780cf8479ee194f04891d70e5881db6de0553b",
+    "git_blob": "dfd2253c0316a555fb4fdce11b80ff1ca6e4d7b5"
+  },
+  "raw_log": {
+    "bytes": 7546,
+    "sha256": "db4f11ddc2ed1143a42a8362a541624d90cad3bc224a8b78c92b2a8c8939cc2f",
+    "git_blob": "4cbe40734d130f0b6c55535f05ef36f1b323109a"
+  },
+  "runtime": {
+    "runtime": "Lean 4.33.1, single pinned CPU, trust 0, warnings as errors, default recursion and heartbeats.",
+    "preflight_kib": 6694332,
+    "hard_rss_limit_kib": 2097152,
+    "actual_peak_kib": 843476,
+    "actual_wall_seconds": 568.8965,
+    "outer_seconds": 900,
+    "exit": 0,
+    "stopped_by_guard": false,
+    "independent_fresh_run": true
+  },
+  "counts": {
+    "radial_boxes": 168,
+    "shape_rows": 3024,
+    "selected_paths": 7919,
+    "flat": 7516,
+    "correlated": 403,
+    "trig_rows": 461
+  },
+  "axioms": {
+    "compiled_atlas": [
+      "propext"
+    ],
+    "every_leaf_box_positive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "every_leaf_shape_blocked": [
+      "propext",
+      "Quot.sound"
+    ],
+    "all_leaf_angular_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "prerequisites_not_proved_here": [
+    "Actual packing radii reach the required highest-band root rails.",
+    "Actual high-ray phase ordering is one of the certified shapes and lies in the true saturated-cut frame.",
+    "Actual physical chord and low-ray inequalities furnish Core/Low, including positional admissibility."
+  ],
+  "comparison": "V484 individually checked identical leaf data but its final 168-way simp exceeded recursion. V494 repeats the full exact numeric proof, discharges final universal aggregation with 12 blocks of 14 under default options, and verifies the final obstruction."
+}

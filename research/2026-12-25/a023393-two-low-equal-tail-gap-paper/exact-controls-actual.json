@@ -1,0 +1,118 @@
+{
+  "scope": "exact controls for the stated analytic formulas only; not Lean, not a search",
+  "program": "V610",
+  "symmetricRadiusSquared": [
+    {
+      "tailRadiusSquared": "9",
+      "U": "49/72",
+      "V": "49/72",
+      "S": "32/81",
+      "inSixRayRegime": true,
+      "hostBudgetMargin": "17",
+      "axisMarginA": "-263/5832",
+      "axisMarginB": "-263/5832",
+      "UVminusS": "353/5184",
+      "P": "245/324",
+      "squaredMargin": "-16807/104976",
+      "gate": false
+    },
+    {
+      "tailRadiusSquared": "19/2",
+      "U": "225/304",
+      "V": "225/304",
+      "S": "136/361",
+      "inSixRayRegime": true,
+      "hostBudgetMargin": "89/4",
+      "axisMarginA": "4393/109744",
+      "axisMarginB": "4393/109744",
+      "UVminusS": "15809/92416",
+      "P": "2475/2888",
+      "squaredMargin": "-759375/8340544",
+      "gate": false
+    },
+    {
+      "tailRadiusSquared": "10",
+      "U": "4/5",
+      "V": "4/5",
+      "S": "9/25",
+      "inSixRayRegime": true,
+      "hostBudgetMargin": "28",
+      "axisMarginA": "31/250",
+      "axisMarginB": "31/250",
+      "UVminusS": "7/25",
+      "P": "24/25",
+      "squaredMargin": "0",
+      "gate": true
+    },
+    {
+      "tailRadiusSquared": "11",
+      "U": "81/88",
+      "V": "81/88",
+      "S": "40/121",
+      "inSixRayRegime": true,
+      "hostBudgetMargin": "41",
+      "axisMarginA": "3073/10648",
+      "axisMarginB": "3073/10648",
+      "UVminusS": "4001/7744",
+      "P": "567/484",
+      "squaredMargin": "59049/234256",
+      "gate": true
+    }
+  ],
+  "gapCapacityTicks": {
+    "L": 70,
+    "k": 5,
+    "t": 10,
+    "A": 7,
+    "B": 7,
+    "C": 35,
+    "base": 58,
+    "same": 89,
+    "jrows": [
+      {
+        "j": 0,
+        "D": 21,
+        "minTotal": 79,
+        "feasible": false
+      },
+      {
+        "j": 1,
+        "D": 12,
+        "minTotal": 70,
+        "feasible": true
+      },
+      {
+        "j": 2,
+        "D": 12,
+        "minTotal": 70,
+        "feasible": true
+      },
+      {
+        "j": 3,
+        "D": 21,
+        "minTotal": 79,
+        "feasible": false
+      }
+    ],
+    "witness": {
+      "hostA": [
+        8,
+        18
+      ],
+      "hostB": [
+        7,
+        7
+      ],
+      "empty": [
+        10,
+        10,
+        10
+      ],
+      "twoArcs": [
+        35,
+        35
+      ],
+      "total": 70
+    }
+  }
+}

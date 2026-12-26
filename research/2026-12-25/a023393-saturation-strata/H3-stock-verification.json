@@ -1,0 +1,31 @@
+{
+  "exit": 0,
+  "guard": null,
+  "elapsed": 574.5940466069878,
+  "peakSampledTotalRssKiB": 5513464,
+  "verdict": {
+    "file": "proofs/oeis-a023393.R1.H2.R2.H1.R1.H3.lean",
+    "type": "step",
+    "problem": "oeis-a023393.R1.H2.R2.H1.R1.H3",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a023393_R1_H2_R2_H1_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a023393_R1_H2_R2_H1_R1.H3",
+    "prerequisite": "reductions/oeis-a023393.R1.H2.R2.H1.R1.lean",
+    "needsReduction": "oeis-a023393.R1.H2.R2.H1.R1",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMA guard: ok\nOMA_AUDIT_593a3c9cc247c7a2bd59f01d41ff5a82\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "source_sha256": "6e268b5db97267d02c5adb5169c5cfa85f1ec44d96e213d51b1527d86d9f666f",
+  "source_blob": "294cd788a0973086ed1050aee001672b244b8eac",
+  "checker_blob": "d399e72ec239fd59ca92b7bc720d42580d471c12",
+  "official_parent_pr": "https://github.com/lefttosolve2/open-math-agents/pull/360655",
+  "fork_head": "299185a7574804a6aedcd1a74bcfa4aa4c8882f1",
+  "scope": "Exact 6 saturated antipodal ray stratum H3. No full H4 or original claim.",
+  "previous_rejected_source_sha": "b44c79c5cb4a8e59b9d71a8a8f8a3d31f17daa26b0a0d9fb0a7be23f24bfa377",
+  "correction": "329 ASCII spaces inserted to disambiguate global imported comparison notation; hash-verified identical nonwhitespace source."
+}

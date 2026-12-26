@@ -1,0 +1,18 @@
+Root independent strict Lean 4.33.1 EXIT0; trust=0, warnings-as-errors, one thread. Exact SHA256 5c8d3e8650aa9f901e8916022876d0a9543e1aae4e45687d0ffc6cd8f637801b. Proof `seven_inner_band` restricts normalized seven-boundary case to 3.334 < r6 < 3.796; not full m7/H4 or full original.
+05ab83dc7fe19b2dd10137d36e08cb78001c358c
+'A023393ProjectionSmall.word_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionSmall.chart_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionSmall.sat_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionThresholds.no14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionThresholds.no8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionThresholds.no10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393ProjectionThresholds.no12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393LowSeven.lt_turn_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393LowSeven.charge_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393LowSeven.five_projected_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393LowSeven.projection_334' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393LowSeven.suffix_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393LowSeven.no_seven_outer_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393LowSeven.no_seven_outer_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393LowSeven.prefix_lower_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A023393LowSeven.seven_inner_band' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+{
+  "preflight": {
+    "output": "SOURCE 19938 500864ff0ff9c3af0433cac6126d9115b0deda8a98f7cf1079a53d0761195c03\nMEM_AVAILABLE_KIB 7096324\n"
+  },
+  "actual": {
+    "exit_code": 0,
+    "output": "'A023393PackedLowAtlas.table_good' does not depend on any axioms\n'A023393PackedLowAtlas.word_book_good' depends on axioms: [propext]\n'A023393PackedLowAtlas.actual_boxes_good' does not depend on any axioms\n'A023393PackedLowAtlas.covering_2' does not depend on any axioms\n'A023393PackedLowAtlas.root_2' depends on axioms: [propext]\n'A023393PackedLowAtlas.sparse_left_2' depends on axioms: [propext]\n'A023393PackedLowAtlas.sparse_right_2' depends on axioms: [propext]\n'A023393PackedLowAtlas.highest_mask_checked' depends on axioms: [propext, Quot.sound]\nGUARD peak_kib=832272 wall_seconds=23.3960 stop=none lean_exit=0\n"
+  }
+}

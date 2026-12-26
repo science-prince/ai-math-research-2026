@@ -1,0 +1,16 @@
+'_private.«lts-research-recovery».«v728-private-real-only-signed-cycle-fixture».0.A023393SignedClosureFixture.trace_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.«lts-research-recovery».«v728-private-real-only-signed-cycle-fixture».0.A023393SignedClosureFixture.closed_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.«lts-research-recovery».«v728-private-real-only-signed-cycle-fixture».0.A023393SignedClosureFixture.positive_mix_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.«lts-research-recovery».«v728-private-real-only-signed-cycle-fixture».0.A023393SignedClosureFixture.wrap_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.«lts-research-recovery».«v728-private-real-only-signed-cycle-fixture».0.A023393SignedClosureFixture.terminal_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.«lts-research-recovery».«v728-private-real-only-signed-cycle-fixture».0.A023393SignedClosureFixture.terminal_address_audit' depends on axioms: [propext]

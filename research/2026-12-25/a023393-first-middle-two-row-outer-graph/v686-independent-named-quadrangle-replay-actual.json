@@ -1,0 +1,11 @@
+{
+  "exit": 0,
+  "sourceSha256": "670af968d507872d6781f2ba7e9f68c0638974e4284bbe12369b24c81debeded",
+  "observedOuterWall": 0.032921678,
+  "wallCapSeconds": 5,
+  "nice": 19,
+  "cpuSecondsCap": 5,
+  "virtualKiBCap": 122880,
+  "requiredAvailableKiB": 2621440,
+  "actualStdout": "MemAvailableKiB=9336400\nCPU=0\n{\"closures\": [[14, 4, \"left-inner\", 2899], [17, 0, \"right-inner\", 2899], [14, 0, \"left-inner\", 2356], [17, 0, \"left-inner\", 1163]], \"cornerAudits\": 512, \"edgeTerms\": 2048, \"elapsedSeconds\": 0.026754, \"remainingIncidences\": 17, \"remainingOriginalModes\": 4, \"scope\": \"Independent sign/order and exact corner replay for the four named quadrangle positives only.\"}\n"
+}

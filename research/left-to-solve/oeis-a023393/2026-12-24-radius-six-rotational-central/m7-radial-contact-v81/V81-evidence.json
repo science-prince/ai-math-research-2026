@@ -1,0 +1,18 @@
+{
+  "launch": {
+    "chunk_id": "9d7b4a",
+    "wall_time_seconds": 1.000602583,
+    "session_id": 62071,
+    "original_token_count": 17,
+    "output": "4a625c583cff06e0504b6f16d8437c0e4c82c5f766eb6ae934b780d83aa21c87  -\n"
+  },
+  "strict": {
+    "chunk_id": "906877",
+    "wall_time_seconds": 0.000028862,
+    "exit_code": 0,
+    "original_token_count": 49,
+    "output": "'A023393MaxRad.exists_all_outward_blockers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393MaxRad.blocker_annulus' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "flags": "--stdin --threads=1 --memory=3350 --trust=0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -DElab.async=false",
+  "source_chars": 7204
+}

@@ -1,0 +1,9 @@
+{"exact_order_census": {"prefixes": 1968, "trials": 20755, "cuts": 18788, "old_survivors": 112}, "shape_count": 8, "multiplicities": [14, 14, 14, 14, 14, 14, 14, 14], "verified_angle_rows": 59, "seconds": 6.679673237998941}
+{"shape": [0, 3, 7, 7, 5, 7, 6, 1, 7, 4, 7, 7, 2, 7], "width": 61, "tree": {"nodes": 29, "farkas": 11, "floyd": 4}, "verified_angle_rows": 154, "seconds": 0.007613286998093827}
+{"shape": [0, 2, 7, 7, 4, 7, 1, 6, 7, 5, 7, 7, 3, 7], "width": 61, "tree": {"nodes": 15, "farkas": 5, "floyd": 3}, "verified_angle_rows": 113, "seconds": 0.005208548998780316}
+{"shape": [0, 2, 7, 7, 5, 7, 6, 1, 7, 4, 7, 7, 3, 7], "width": 61, "tree": {"nodes": 37, "farkas": 14, "floyd": 5}, "verified_angle_rows": 145, "seconds": 0.009465761999308597}
+{"shape": [0, 3, 7, 7, 4, 7, 1, 6, 7, 5, 7, 7, 2, 7], "width": 61, "tree": {"nodes": 57, "farkas": 17, "floyd": 12}, "verified_angle_rows": 144, "seconds": 0.011382198998035165}
+{"shape": [0, 3, 7, 7, 4, 7, 6, 1, 7, 5, 7, 7, 2, 7], "width": 61, "tree": {"nodes": 6335, "floyd": 1636, "farkas": 1532}, "verified_angle_rows": 1169, "seconds": 1.7190927690026}
+{"shape": [0, 2, 7, 7, 5, 7, 1, 6, 7, 4, 7, 7, 3, 7], "width": 61, "tree": {"nodes": 6815, "floyd": 1852, "farkas": 1556}, "verified_angle_rows": 1314, "seconds": 1.060142848000396}
+{"shape": [0, 2, 7, 7, 4, 7, 6, 1, 7, 5, 7, 7, 3, 7], "width": 61, "tree": {"nodes": 3999, "farkas": 820, "floyd": 1180}, "verified_angle_rows": 1065, "seconds": 1.169165866002004}
+{"shape": [0, 3, 7, 7, 5, 7, 1, 6, 7, 4, 7, 7, 2, 7], "width": 61, "tree": {"nodes": 5095, "floyd": 1538, "farkas": 1010}, "verified_angle_rows": 1289, "seconds": 0.891466016000777}

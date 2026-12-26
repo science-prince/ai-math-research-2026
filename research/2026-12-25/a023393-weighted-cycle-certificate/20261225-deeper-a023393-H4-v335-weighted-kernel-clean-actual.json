@@ -1,0 +1,16 @@
+{
+  "pre": {
+    "chunk_id": "cbff11",
+    "wall_time_seconds": 1.000980552,
+    "session_id": 68920,
+    "original_token_count": 26,
+    "output": "SOURCE 29540 5c41c2229d3af6fd0fd293956d38130c9ace9025cea67d21e4249278a1281848\nMEM_AVAILABLE_KIB 6740280\n"
+  },
+  "result": {
+    "chunk_id": "e16e6a",
+    "wall_time_seconds": 0.000022213,
+    "exit_code": 0,
+    "original_token_count": 666,
+    "output": "'A023393ClippedCorner.g_convex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ClippedCorner.clip_g_convex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ClippedCorner.concave_arccos01' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ClippedCorner.angular_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ClippedCorner.angular_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ClippedCorner.angular_log_concave' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ClippedCorner.lower_corner' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393HighestRecipeBridge.slot_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393HighestRecipeBridge.slot_cross' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393HighestRecipeBridge.no_pos_loop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393HighestCornerBridge.positive_of_corners' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393HighestCornerBridge.stable_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ThreeGapCapacity.no_four_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ThreeGapCapacity.three_caps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ProjectiveNormalize.rotate_cos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ProjectiveNormalize.reflect_cos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393ProjectiveNormalize.keep_signed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OrdinarySlot.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OrdinarySlot.inside_chain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393OrdinarySlot.slot_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393PositiveCycleCombination.add_nonnegative_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393PositiveCycleCombination.common_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393PositiveCycleCombination.lift_tick_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393PositiveCycleCombination.int_ratio_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393PositiveCycleCombination.two_cycles_example' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393RecordedDonorScores.exact_scores' depends on axioms: [propext, Quot.sound]\nGUARD peak_kib=833240 wall_seconds=11.2968 stop=none lean_exit=0\n"
+  }
+}

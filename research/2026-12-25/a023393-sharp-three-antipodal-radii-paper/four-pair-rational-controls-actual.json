@@ -1,0 +1,151 @@
+{
+  "exit_code": 0,
+  "firstControl": "Initial test fixture erroneously expected first slack to vanish for (3/5,4/5,3/5,4/5); actual first slack is 288/625 while the squared comparison is at equality. This was a test expectation issue, not a criterion change.",
+  "output": {
+    "four_results": [
+      {
+        "cycle_margins": [
+          [
+            "-7/8",
+            "-1/2"
+          ],
+          [
+            "-7/8",
+            "-1/2"
+          ],
+          [
+            "-7/8",
+            "-1/2"
+          ]
+        ],
+        "fits": false,
+        "triple_margins": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "cycle_margins": [
+          [
+            "7556/6561",
+            "653072/531441"
+          ],
+          [
+            "7556/6561",
+            "653072/531441"
+          ],
+          [
+            "7556/6561",
+            "653072/531441"
+          ]
+        ],
+        "fits": true,
+        "triple_margins": [
+          "1280/729",
+          "1280/729",
+          "1280/729",
+          "1280/729"
+        ]
+      },
+      {
+        "cycle_margins": [
+          [
+            "196/81",
+            "38416/6561"
+          ],
+          [
+            "196/81",
+            "38416/6561"
+          ],
+          [
+            "196/81",
+            "38416/6561"
+          ]
+        ],
+        "fits": true,
+        "triple_margins": [
+          "256/81",
+          "256/81",
+          "256/81",
+          "1280/729"
+        ]
+      },
+      {
+        "fits": false,
+        "reason": "negative pair cap"
+      }
+    ],
+    "perimeter_caps": [
+      [
+        "3/5",
+        "4/5",
+        "3/5",
+        "4/5"
+      ],
+      [
+        "1",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "3/5",
+        "4/5",
+        "3/5",
+        "3/5"
+      ],
+      [
+        "3/5",
+        "4/5",
+        "3/5",
+        "9/10"
+      ]
+    ],
+    "perimeter_margins": [
+      [
+        "288/625",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "41/625",
+        "-5831/15625"
+      ],
+      [
+        "1721/2500",
+        "90457/250000"
+      ]
+    ],
+    "radii": [
+      [
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        1,
+        3,
+        3,
+        3
+      ],
+      [
+        1,
+        1,
+        3,
+        3
+      ]
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+Agent: dot Deeper; GPT-6.2 Sol (max).
+Exact V115B source SHA b013dc606c3a57f1b9bedf2ba974771205c6503edad1db66861d0b8dc94c5f93. Root pinned Lean4.33.1 trust=0 warningAsError strict EXIT0 23.261s, all seven audits standard-only. Full physical six-ray projection opposite-gap topology under center cap3.235 with arbitrary weakly angle-sorted permutation, saturation at1.999, 43 radial nodes/22 physical cells and concrete bad words. Ambient 14-ray projection transport still separate (V117 uncompiled), no whole H1 claim.

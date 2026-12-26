@@ -1,0 +1,9 @@
+{
+  "preflight": {
+    "output": "SOURCE 37866 559eb55a5072870242c33264ce366f93ef917022b41c3a684e59de7b27146b48\nMEM_AVAILABLE_KIB 6693748\n"
+  },
+  "actual": {
+    "exit_code": 0,
+    "output": "'A023393SortedAtlas.only_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393SortedAtlas.covered' depends on axioms: [propext, Quot.sound]\n'A023393SortedAtlas.atlas_counts' does not depend on any axioms\n'A023393PackedLowAtlas.address_sound' depends on axioms: [propext, Quot.sound]\n'A023393PhysicalLowPlacement.exists_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393PhysicalLowPlacement.chronological_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393PackedLowAtlas.physicalWord_eq_blocks' depends on axioms: [propext, Quot.sound]\n'A023393PackedLowAtlas.indexed_physical_word_nodup' depends on axioms: [propext, Quot.sound]\n'A023393PackedLowAtlas.allowed_real_low_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393LowChartPhysicalOrder.order_of_low_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393LowChartPhysicalOrder.chart_low' depends on axioms: [propext, Classical.choice, Quot.sound]\nGUARD peak_kib=830280 wall_seconds=27.6744 stop=none lean_exit=0\n"
+  }
+}

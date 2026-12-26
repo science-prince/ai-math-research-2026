@@ -1,0 +1,23 @@
+# Robust seven-ray exclusion near the symmetric two-low boundary
+
+Paper-only corollary of the V608/V613 projection. No claim about boxes whose two lowest radii lie outside the stated interval, about outer rays, or about the original packing theorem. Exact arithmetic inequalities below are specified for independent reproduction.
+
+**Claim.** There do not exist seven sorted antipodal unit-disk pairs whose two smallest radii are each in [141/100,71/50], next four are all <=16/5, and largest is <=19/5. This is an open-width rectangular low neighborhood rather than the special a=b=sqrt(2) boundary. It covers the full range of high-shell r_5 and r_6 caps *only for these two-low radii*.
+
+Work on the phase circle of circumference pi. Let p,q be the low phases. Writing the cosine cap at radii x,y as Q(x,y)=(x^2+y^2-4)/(2xy), a signed antipodal pair must have projective angular separation at least acos(min(1,Q)) when Q is nonnegative. If a raw cap is negative the pair is impossible. Densely enumerate no phases: only use directed arc lengths and their complements.
+
+For the low-to-low cap take U_C=41/5041. Indeed, since the greater low radius is at most 71/50<2, Q increases in the smaller low radius, and then Q(b,b)=1-2/b^2 increases in b. The low separation is at least C_0=781/500 radians. This exact check is P_10(781/500)>41/5041, where P_{2n}(x)=sum_{i=0}^n (-1)^i x^{2i}/(2i)!; P_10 is a lower bound for cosine in this range because the later alternating terms decrease. The two arcs between the low phases thus both have length <=pi-C_0.
+
+Every other radius r exceeds 2. Some low phase is within half the longest low arc, and hence within pi/3 because C_0>=pi/3. If r<=2, by monotonicity in the larger radius Q(a,r)<=Q(a,2)=a/4<=71/200<1/2, contradicting the required cosine cap of at least cos(pi/3).
+
+For any low/medium contact, Q is bounded above by U_A=27427/30080. Increase the medium radius to E=16/5 while fixing the low radius to weaken the required margin, then maximize Q(x,E) over [141/100,71/50]. Its derivative in x is negative on this interval because x^2+4<E^2, so the maximum is at the lower endpoint. Exact inequality P_6(211/500)>27427/30080 now gives a uniform lower contact margin A_0=211/500.
+
+For medium/medium contacts, the moderate radius interval [2,E] satisfies 2>=E-4/E=39/20. V608 replacement shows Q(x,y)<=Q(E,E)=103/128. Exact inequality P_6(127/200)>103/128 gives a uniform margin t_0=127/200. All three exact cosine inequalities are inequalities of rational numbers only, with no transcendental approximations. The elementary pi bounds 3<pi<1571/500 can be checked by the standard Machin identity and short alternating arctangent truncations if wanted.
+
+Each of the two low-to-low arcs contains exactly two medium phases: one cannot contain three, since its length is at most pi-C_0 while three would require length at least 2A_0+2t_0>pi-C_0. There are four medium phases, so both arcs have exactly two. Their interior gap has length <=pi-C_0-2A_0<pi/3. Each medium phase adjacent in the selected ordering to a low phase is at distance along the corresponding arc at most pi-C_0-A_0-t_0<=pi/6 from that low endpoint, since the opposite margin and the intervening medium gap consume A_0+t_0. The last bound follows from A_0+t_0+C_0=2619/1000>5(1571/500)/6>5pi/6. Hence each medium gap across a low phase is also at most pi/3, being the sum of two such flanking lengths. All cyclic gaps between consecutive medium phases are at most pi/3.
+
+The same medium-to-nearest-low estimate forces each medium radius r>77/25. If r<=77/25, increase it to 77/25 for a weaker constraint and maximize Q(a,77/25) at one of the two low endpoints by the endpoint-maximum rule. The two endpoint caps are 74745/86856 and 75028/87472, both strictly less than sqrt(3)/2 by squaring. But a directional angle at most pi/6 requires Q>=sqrt(3)/2.
+
+Finally any seventh phase is at phase distance at most pi/6 from some medium because the largest consecutive medium gap is at most pi/3. Fix that medium radius r in [77/25,16/5] and raise the seventh radius to K=19/5, monotonic since it is the greater one. The largest possible Q(r,K) over this whole interval is the greater of the two endpoint values 6227/7315 and 517/608. Both are strictly smaller than sqrt(3)/2 by squaring. This contradicts nonoverlap at a phase distance at most pi/6.
+
+**Checks and scope.** Three rational lower Taylor comparisons, four positive squared-cap comparisons, two small circle-gap arguments. The result is sturdily below the allowed 3.8 largest-radius cap, but only while both smallest radii lie in [1.410,1.420]. No final broader numerical, Lean, or official status.

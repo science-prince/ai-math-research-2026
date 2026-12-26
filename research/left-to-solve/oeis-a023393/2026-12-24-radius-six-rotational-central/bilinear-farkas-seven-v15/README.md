@@ -1,0 +1,9 @@
+# A023393 quantitative ingredients for the seven-saturated case
+
+Lean 4.33.1, trust = 0, warnings as errors: all checked declarations use only standard axioms. This is supplementary research under the merged [quadratic-midpoint reduction #350177](https://github.com/lefttosolve2/open-math-agents/pull/350177), no complete H1 or original H2 claim.
+
+The first new bridge derives a bilinear lower bound on angular separation from all four endpoint chord inequalities in a radius box, under the stated range hypotheses. The McCormick lemma then yields two linear lower bounds, preserving each shared radius as a genuine common variable. The generic checked Farkas lemma combines nonnegative row weights with a lower bound on a linear form over the variable box. These verify the real and algebraic ingredients of the m7 local certificate, but this file does not kernel-replay all explicit integer certificate rows of V14/V16.
+
+A separate direct theorem, `A023393Seven.seven_antipodal_at_3280`, excludes any antipodal configuration of fourteen separated unit-disk centers inside center radius 3.280. It relies on radial saturation, at most five outer rays and at most three inner rays, and two tiny angle-assignment arguments that route all four- or five-saturated cases. (The close margin in one 3-ray dual is still exactly 15 angle ticks.) This supplies a conceptual Lean radius restriction for the seven unsaturated rays of the 28-center m=7 case. It is not a new lower-bound record: Fodor 2003 and Ekanayake–LaFountain, “Tight Partitions for Packing Circles in a Circle” (2024), prove the stronger unrestricted 14-disk bound about 4.328428554 in container-radius units. Here the antipodal exact formal statement uses 4.280.
+
+The source is a combined verification file including preceding support lemmas to be reproducible from the isolated Mathlib state. The log records actual successful strict compilation.

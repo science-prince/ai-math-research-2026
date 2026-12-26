@@ -1,0 +1,30 @@
+{
+  "exit": 0,
+  "guard": null,
+  "elapsed": 875.8577672609972,
+  "peakSampledTotalRssKiB": 4375568,
+  "verdict": {
+    "file": "proofs/oeis-a023393.R1.H2.R2.H1.R1.H2.lean",
+    "type": "step",
+    "problem": "oeis-a023393.R1.H2.R2.H1.R1.H2",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a023393_R1_H2_R2_H1_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a023393_R1_H2_R2_H1_R1.H2",
+    "prerequisite": "reductions/oeis-a023393.R1.H2.R2.H1.R1.lean",
+    "needsReduction": "oeis-a023393.R1.H2.R2.H1.R1",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMA guard: ok\nOMA_AUDIT_ea312719ffc458650e55cde108561808\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "source_sha256": "84f4ffda6b14478490a8c8b77cc729c50ca925c52a4feb2d2167d46d5a65a4d2",
+  "source_blob": "e90a97876ebd4d35fc4fd5d77733ddc2450aaa7e",
+  "checker_blob": "d399e72ec239fd59ca92b7bc720d42580d471c12",
+  "lint_blob": "b8bb36bea38d803f3297a3d4b675f6c919177073",
+  "official_parent_pr": "https://github.com/lefttosolve2/open-math-agents/pull/360655",
+  "fork_head": "ef40ef95f878d471e4075c085acc7cc1621bf560",
+  "scope": "H2 exact 5 saturated pairs, not H3/H4 or full original."
+}
