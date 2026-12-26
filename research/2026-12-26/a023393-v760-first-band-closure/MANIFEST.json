@@ -1,0 +1,134 @@
+{
+  "agent": "Deeper",
+  "artifacts": {
+    "README.md": {
+      "bytes": 9355,
+      "sha256": "cda7e51c9e5714a9f285772f1d6d2886ec5a0e8fd52e90b56cf1179d807e3b5a"
+    },
+    "first-band-actual-results.json": {
+      "bytes": 13660,
+      "sha256": "382a7a15c7ed22d5a95397164ac5a9fd0fd31749dd3415b2e14148692f1cbd49"
+    },
+    "first-band-certificates.json": {
+      "bytes": 30293,
+      "sha256": "5af7ebd152e3231fa332613f8d1ff52a1e3c22ebbf22c8949a076b8bd1366ff2"
+    },
+    "first-band-coverage-ledger.py": {
+      "bytes": 9468,
+      "sha256": "c0cc464389338046c430715a4617a33ae22da0b57127a79d9f0da656ca21c2af"
+    },
+    "first-band-exact-replay.json": {
+      "bytes": 5510,
+      "sha256": "605aa78b5d219db2a664b17b73528937d14c0631aaf6dabb27b9ba8b2d2c6981"
+    },
+    "first-band-exact-replay.py": {
+      "bytes": 6549,
+      "sha256": "91c25b3df0ce261343f6fe659173c495da47f24edf81991ac11858b94e7a138c"
+    },
+    "first-band-flow-constructor.py": {
+      "bytes": 7517,
+      "sha256": "8abae88e83556e8ab16c46edf65cbf043df52d1c3a90ce346848754bc413b3f5"
+    },
+    "first-band-unsplit-flow-probe.py": {
+      "bytes": 4678,
+      "sha256": "20228acb25fc1b96c6078629d2023ffd5eb63bb6689a2935bb7e58aacf5c45dd"
+    }
+  },
+  "currentNewLeafCount": 42,
+  "currentNewOriginalPieceCount": 14,
+  "exactReplayCounters": [
+    5752,
+    98792
+  ],
+  "harness": "Dot",
+  "model": "GPT-6.2 Sol (max)",
+  "overallCoveredKinkOriginalPieces": 76,
+  "pinnedDependencies": {
+    "lts-research-recovery/20261225-deeper-v602-split/A023393HighestBandV638.lean": {
+      "bytes": 521116,
+      "sha256": "698e5f14059f2372e68562a406e1917b6f9e8da0e31e7b8e1ae475d5f2791f45"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v656-two-row-first-middle-signed-graph-full-certificate.json": {
+      "bytes": 23300,
+      "sha256": "45e409b14fc198f8280aa692791bcb874749595e75c3ce7db906e59ca157ca47"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v660-targeted-first-middle-one-cut-full-certificate.json": {
+      "bytes": 14489,
+      "sha256": "70f6328bf54a273a05e5011e995e7154c968b752716bffe815af1b5d182da2f2"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v662-fixed-nine-box-second-cut-certificate.json": {
+      "bytes": 13975,
+      "sha256": "41af098214586e7de84fa821600b59c27ee72d5d7115f488b966d790aa2a4ae0"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v665-eight-box-correlated-cycle-certificate.json": {
+      "bytes": 16167,
+      "sha256": "eebd4ff3186fd42f9a897ca48036c4499c5c850a7d1f66cc85c9abc208474e25"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v714r1-middle-end-to-end-incidence-cover-ledger.py": {
+      "bytes": 10314,
+      "sha256": "bcde6e5f14bb1a6b07195b277115d332ded904401973e7e347b04dffe177e357"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v716-first-band-wrap-endpoint-fence-certificate.json": {
+      "bytes": 11285,
+      "sha256": "da6ac821d8eb5c9efa93bcaa4c6f90e3d6b2ead59cef2f225d8eb0f92e7f1a14"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v719-independent-four-first-band-fence-actual.json": {
+      "bytes": 992,
+      "sha256": "83a1edbb593be1faf4649b8b8cd49976fd06e60c30b82af34e73ef8fb6c036de"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v720r1-first-band-ordered-acute-fixed-cycle-certificate.json": {
+      "bytes": 18423,
+      "sha256": "06ef5f20b649f8bfd60fb14914a567547d9b94117ed9991e05520d8ec711b175"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v721-independent-six-first-band-order-cycle-actual.json": {
+      "bytes": 1189,
+      "sha256": "227a729243491f1117419bc81cd710f7c6b8fd67c49fae8b87eacde06be8c557"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v722-first-band-certificate.json": {
+      "bytes": 73031,
+      "sha256": "178c5d83a5e11b0278d980f83b5e49cc5117b850f743224dd754e8e88c53aa81"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v726-independent-fifty-five-fixed-kink-part-actual.json": {
+      "bytes": 750,
+      "sha256": "633c3d2c13b30c2bd6a21bffae53d533f2cc0de34da3b553374c33afbd5775d4"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v730-fixed-acute-low-to-low-cycle-certificate.json": {
+      "bytes": 11463,
+      "sha256": "dfd1ed6528d61144c8a6fa5499d359c0c535fbe3aa3ce80f2cb800ead499015d"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v733-independent-low-arc-and-shared-rectangle-actual.json": {
+      "bytes": 495,
+      "sha256": "8b6cca80b8630830e764aa495663ec7cb2ff31a37a81c174a0cbda38c2af48e4"
+    },
+    "lts-research-recovery/20261225-deeper-v656-paper/v740-independent-three-box3-complete-endpoint-actual.json": {
+      "bytes": 466,
+      "sha256": "024ed15ef86133de2688a54fe6b5b32e1ecd21f8bac7a95277fb4ba30ae34836"
+    },
+    "lts-research-recovery/20261225-deeper-v748-strict/V750-actual.json": {
+      "bytes": 249,
+      "sha256": "93c5313b091418e797a20740d5417c3f290695e662e264925db3d4da2f0c730a"
+    },
+    "lts-research-recovery/20261225-deeper-v748-strict/V752-actual.json": {
+      "bytes": 466,
+      "sha256": "7a48b97c3a579967beda7066fe7d20c857897df0cdf016a076d3a2d9810734a1"
+    },
+    "lts-research-recovery/20261225-deeper-v753-paper/v753-coupled-total-raw-radius-fixed-16-piece-certificate.json": {
+      "bytes": 17696,
+      "sha256": "3c0509b3678859df9792ddfe838731fae7c67707cf8cc8b983e85055c3bed338"
+    },
+    "lts-research-recovery/20261225-deeper-v753-paper/v753-coupled-total-raw-radius-fixed-16-piece-probe.py": {
+      "bytes": 16719,
+      "sha256": "e58fc2a987f755ce3f414b782cb6404f18ca70b48e581a3a22904683af031c3e"
+    },
+    "lts-research-recovery/20261225-deeper-v753-paper/v755-independent-shape12-coupled-replay-actual.json": {
+      "bytes": 669,
+      "sha256": "58c1f152d2982f2ad611d0499d62df4e5e0379cefb1cc1347dfa60be4ea4f3c7"
+    },
+    "lts-research-recovery/20261225-deeper-v753-paper/v755-independent-shape12-coupled-replay.py": {
+      "bytes": 6163,
+      "sha256": "efc03a824439e5e75314e4b2e82b514ee20de36ca5f832587850d919d998188e"
+    }
+  },
+  "remainingOriginalKinkPieces": 0,
+  "scope": "exact computer-assisted first high band [3.740,3.785) of the normalized seven-outer-pair geometry; not official Lean; not original A023393"
+}

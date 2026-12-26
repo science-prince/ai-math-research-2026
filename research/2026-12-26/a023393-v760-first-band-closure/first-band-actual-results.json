@@ -1,0 +1,621 @@
+{
+  "firstBand": "[3.740,3.785)",
+  "exactReplayExit": 0,
+  "exactReplayWallToolSeconds": 0.000023946,
+  "exactReplay": {
+    "results": {
+      "12,0,0": {
+        "angles": 2592,
+        "closed": 1,
+        "positive": [
+          {
+            "angleChecks": 2592,
+            "perArcMargin": "78527/99",
+            "vertices": 96,
+            "weightedMargin": 78527,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 96
+      },
+      "12,4,0": {
+        "angles": 2208,
+        "closed": 1,
+        "positive": [
+          {
+            "angleChecks": 2208,
+            "perArcMargin": "33748/101",
+            "vertices": 96,
+            "weightedMargin": 33748,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 96
+      },
+      "14,0,0": {
+        "angles": 9024,
+        "closed": 3,
+        "positive": [
+          {
+            "angleChecks": 2160,
+            "perArcMargin": "59207/51",
+            "vertices": 72,
+            "weightedMargin": 118414,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 5328,
+            "perArcMargin": "10862/999",
+            "vertices": 144,
+            "weightedMargin": 10862,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 1536,
+            "perArcMargin": "189/4",
+            "vertices": 192,
+            "weightedMargin": 4536,
+            "wrapCounts": [
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 408
+      },
+      "14,0,1": {
+        "angles": 8160,
+        "closed": 3,
+        "positive": [
+          {
+            "angleChecks": 2400,
+            "perArcMargin": "26541/101",
+            "vertices": 120,
+            "weightedMargin": 26541,
+            "wrapCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 3840,
+            "perArcMargin": "16439/997",
+            "vertices": 160,
+            "weightedMargin": 16439,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 1920,
+            "perArcMargin": "26809/52",
+            "vertices": 160,
+            "weightedMargin": 53618,
+            "wrapCounts": [
+              1,
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 440
+      },
+      "14,0,2": {
+        "angles": 5240,
+        "closed": 3,
+        "positive": [
+          {
+            "angleChecks": 1560,
+            "perArcMargin": "4476/11",
+            "vertices": 120,
+            "weightedMargin": 40284,
+            "wrapCounts": [
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 2720,
+            "perArcMargin": "1148/19",
+            "vertices": 160,
+            "weightedMargin": 5740,
+            "wrapCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 960,
+            "perArcMargin": "7271/6",
+            "vertices": 160,
+            "weightedMargin": 123607,
+            "wrapCounts": [
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 440
+      },
+      "14,4,0": {
+        "angles": 10256,
+        "closed": 4,
+        "positive": [
+          {
+            "angleChecks": 1152,
+            "perArcMargin": "151080/97",
+            "vertices": 72,
+            "weightedMargin": 151080,
+            "wrapCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 5328,
+            "perArcMargin": "18466/1003",
+            "vertices": 144,
+            "weightedMargin": 18466,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 1536,
+            "perArcMargin": "189/4",
+            "vertices": 192,
+            "weightedMargin": 4536,
+            "wrapCounts": [
+              1
+            ]
+          },
+          {
+            "angleChecks": 2240,
+            "perArcMargin": "28421/32",
+            "vertices": 160,
+            "weightedMargin": 85263,
+            "wrapCounts": [
+              1,
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 568
+      },
+      "14,4,1": {
+        "angles": 8080,
+        "closed": 3,
+        "positive": [
+          {
+            "angleChecks": 480,
+            "perArcMargin": "2593/2",
+            "vertices": 120,
+            "weightedMargin": 129650,
+            "wrapCounts": [
+              1
+            ]
+          },
+          {
+            "angleChecks": 2400,
+            "perArcMargin": "23031/101",
+            "vertices": 120,
+            "weightedMargin": 23031,
+            "wrapCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 5200,
+            "perArcMargin": "19353/1001",
+            "vertices": 200,
+            "weightedMargin": 19353,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 440
+      },
+      "14,4,2": {
+        "angles": 5240,
+        "closed": 3,
+        "positive": [
+          {
+            "angleChecks": 1560,
+            "perArcMargin": "4476/11",
+            "vertices": 120,
+            "weightedMargin": 40284,
+            "wrapCounts": [
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 2720,
+            "perArcMargin": "1148/19",
+            "vertices": 160,
+            "weightedMargin": 5740,
+            "wrapCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 960,
+            "perArcMargin": "7271/6",
+            "vertices": 160,
+            "weightedMargin": 123607,
+            "wrapCounts": [
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 440
+      },
+      "17,0,0": {
+        "angles": 8840,
+        "closed": 4,
+        "positive": [
+          {
+            "angleChecks": 2160,
+            "perArcMargin": "271322/1003",
+            "vertices": 72,
+            "weightedMargin": 271322,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 3720,
+            "perArcMargin": "32160/497",
+            "vertices": 120,
+            "weightedMargin": 64320,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 1680,
+            "perArcMargin": "10823/94",
+            "vertices": 120,
+            "weightedMargin": 10823,
+            "wrapCounts": [
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 1280,
+            "perArcMargin": "821/8",
+            "vertices": 160,
+            "weightedMargin": 9852,
+            "wrapCounts": [
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 472
+      },
+      "17,0,1": {
+        "angles": 9792,
+        "closed": 3,
+        "positive": [
+          {
+            "angleChecks": 2160,
+            "perArcMargin": "38550/53",
+            "vertices": 72,
+            "weightedMargin": 77100,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 5328,
+            "perArcMargin": "59/28",
+            "vertices": 144,
+            "weightedMargin": 2124,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 2304,
+            "perArcMargin": "59345/32",
+            "vertices": 192,
+            "weightedMargin": 178035,
+            "wrapCounts": [
+              1,
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 408
+      },
+      "17,0,2": {
+        "angles": 5240,
+        "closed": 3,
+        "positive": [
+          {
+            "angleChecks": 1560,
+            "perArcMargin": "4476/11",
+            "vertices": 120,
+            "weightedMargin": 40284,
+            "wrapCounts": [
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 2720,
+            "perArcMargin": "1148/19",
+            "vertices": 160,
+            "weightedMargin": 5740,
+            "wrapCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 960,
+            "perArcMargin": "7271/6",
+            "vertices": 160,
+            "weightedMargin": 123607,
+            "wrapCounts": [
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 440
+      },
+      "17,4,0": {
+        "angles": 13984,
+        "closed": 5,
+        "positive": [
+          {
+            "angleChecks": 1824,
+            "perArcMargin": "8317/97",
+            "vertices": 96,
+            "weightedMargin": 8317,
+            "wrapCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 2160,
+            "perArcMargin": "856/47",
+            "vertices": 120,
+            "weightedMargin": 1712,
+            "wrapCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 1680,
+            "perArcMargin": "6560/51",
+            "vertices": 120,
+            "weightedMargin": 13120,
+            "wrapCounts": [
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 1280,
+            "perArcMargin": "985/8",
+            "vertices": 160,
+            "weightedMargin": 11820,
+            "wrapCounts": [
+              1
+            ]
+          },
+          {
+            "angleChecks": 7040,
+            "perArcMargin": "54836/103",
+            "vertices": 160,
+            "weightedMargin": 54836,
+            "wrapCounts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 656
+      },
+      "17,4,1": {
+        "angles": 4896,
+        "closed": 3,
+        "positive": [
+          {
+            "angleChecks": 480,
+            "perArcMargin": "1729/2",
+            "vertices": 120,
+            "weightedMargin": 86450,
+            "wrapCounts": [
+              1
+            ]
+          },
+          {
+            "angleChecks": 1152,
+            "perArcMargin": "37315/33",
+            "vertices": 96,
+            "weightedMargin": 111945,
+            "wrapCounts": [
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 3264,
+            "perArcMargin": "4132/35",
+            "vertices": 192,
+            "weightedMargin": 12396,
+            "wrapCounts": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 408
+      },
+      "17,4,2": {
+        "angles": 5240,
+        "closed": 3,
+        "positive": [
+          {
+            "angleChecks": 1560,
+            "perArcMargin": "4476/11",
+            "vertices": 120,
+            "weightedMargin": 40284,
+            "wrapCounts": [
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 2720,
+            "perArcMargin": "1148/19",
+            "vertices": 160,
+            "weightedMargin": 5740,
+            "wrapCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "angleChecks": 960,
+            "perArcMargin": "7271/6",
+            "vertices": 160,
+            "weightedMargin": 123607,
+            "wrapCounts": [
+              1
+            ]
+          }
+        ],
+        "unclosed": 0,
+        "vertices": 440
+      }
+    },
+    "timeSeconds": 1.176707
+  },
+  "coverageAuditExit": 0,
+  "coverageAudit": {
+    "band": "[3.740,3.785)",
+    "disjointKinkClosureCounts": [
+      55,
+      2,
+      3,
+      2,
+      14
+    ],
+    "earlierBoxIncidenceCounts": [
+      [
+        "V656",
+        4,
+        52
+      ],
+      [
+        "V660",
+        5,
+        36
+      ],
+      [
+        "V662",
+        4,
+        31
+      ],
+      [
+        "V665",
+        4,
+        25
+      ]
+    ],
+    "elapsedSeconds": 0.005203,
+    "finalBox0OriginalPieces": 16,
+    "finalOriginalKinkPieces": 76,
+    "newAdaptiveLeaves": 42,
+    "newExactAngles": 98792,
+    "newExactVertices": 5752,
+    "preKinkVerified": 6,
+    "rowsAtKink": 19,
+    "unresolved": 0
+  },
+  "searchExit": 0,
+  "searchWallSeconds": 25.39083,
+  "searchCalls": 448,
+  "independentConstructorNotRequired": true
+}
