@@ -1,0 +1,92 @@
+{
+  "artifacts": {
+    "LIVE-REGISTRATION-OBSERVATION.json": {
+      "bytes": 464,
+      "sha256": "7f9a401a712a4067cc0d2bf7e4d0884dfe9f4e839d07ab227283370b8b910026"
+    },
+    "README.md": {
+      "bytes": 1942,
+      "sha256": "3d4aa465999116229162cbbc8c4906dfcd03e9b36d5b85ea5476e0a708a61498"
+    },
+    "RUN-PINS.json": {
+      "bytes": 931,
+      "sha256": "ee65b52153fbbbfd6d9dc2ab2eee4f0ecb39b71ef7d911599b1f5a728c3318f9"
+    },
+    "latest-telemetry.json": {
+      "bytes": 174,
+      "sha256": "d8b4ea2c12c726e12b09dcbc75393e9c411d5b5c83494be0b988fe8b4b5c8e24"
+    },
+    "launch.json": {
+      "bytes": 233,
+      "sha256": "cd84fc30d224aca3d8a97cb23957b20d2acb0243468c91f376524a0e1e7c1b08"
+    },
+    "launcher.log": {
+      "bytes": 899,
+      "sha256": "ba9a4f026e61bc4621c2f927d58e7c9296be0198b1ef700a5867a25a2566cb51"
+    },
+    "lint-final__actual.json": {
+      "bytes": 788,
+      "sha256": "ca63b82bc1e6fe8fb06d8ca1bad0ce7f7173851d6aae78195ab38feb50dd0bf2"
+    },
+    "lint-final__base-paths-confirmed-present.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-final__stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-final__stdout.log": {
+      "bytes": 498,
+      "sha256": "7a0d18d8624768cbe618bd272f471c7fcf398684ba9b56f23a193f97e21f19f5"
+    },
+    "packet-manifest.json": {
+      "bytes": 5336,
+      "sha256": "ba4c91893c5f62bf3729d7b4376cc6d78725b93658f166f0a6f8d52486392904"
+    },
+    "packet-stage.py": {
+      "bytes": 11374,
+      "sha256": "b496baf3657787a0e7702701534ff839662cc3e50021da2dec63e5184db12a02"
+    },
+    "runner.py": {
+      "bytes": 3313,
+      "sha256": "de0b0060512f1dd6b386a9b4e441acf2c54ade0bcd8da604d5fff16383209a1a"
+    },
+    "stock-final__actual.json": {
+      "bytes": 899,
+      "sha256": "ba9a4f026e61bc4621c2f927d58e7c9296be0198b1ef700a5867a25a2566cb51"
+    },
+    "stock-final__base-paths-confirmed-present.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stock-final__stderr.log": {
+      "bytes": 97,
+      "sha256": "29b3968da0e3c7e8f35df448171f91c7fd8284964da953c2b0960289010379de"
+    },
+    "stock-final__stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stock-final__verdict.json": {
+      "bytes": 746,
+      "sha256": "50c56bb96a221fd91caee7fe09a9fa010f60b6e4e93b02b4243f3be040a9fd2c"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v601-stock-actual-addendum/MANIFEST.json": {
+      "bytes": 588,
+      "sha256": "ce06fbc710289d633835c683532a5abd94ede2f391fa30ea05d60e9f43df3d12"
+    },
+    "20261226-deeper-v601a-alpha-repair/MANIFEST.json": {
+      "bytes": 2991,
+      "sha256": "f994fdb3c4c36cafc9495831dfc4d1c8a4358ef8749f9b4317560255c9e7dcc8"
+    },
+    "20261226-deeper-v601a-alpha-repair/V601a.official.lean": {
+      "bytes": 519299,
+      "sha256": "c9509d60cc6d7c91af0eab4b4de0accde0fd6d5aace18c7dcc9b88445c7c2870"
+    }
+  },
+  "scope": "exact registered highest subband H3 only; formal verifier acceptance not GitHub submission/merge",
+  "stage": "V601a actual native official stock PASS (private Colab CPU)"
+}
