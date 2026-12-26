@@ -1,0 +1,48 @@
+{
+  "expectedAudit": "WiderH2Segment17973V34Mixed.covered",
+  "knownActualSHA": "f7003970b9f6cc0cb36af929efb6c38b0d321f6d13080431845c7b567b39034a",
+  "knownArtifact": [
+    "WiderRankWheel18151V5.olean",
+    768312,
+    "8980c95d7d9d9cf635d75dc47387e389c298b6a26927df3022bff7577b2efd4f"
+  ],
+  "knownGenericActualSHA": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+  "oldRowOrder": [
+    17989,
+    18151,
+    18290,
+    18326,
+    18332,
+    18409,
+    18425
+  ],
+  "originalObservedProbes": 5028,
+  "originalSource": [
+    "WiderH2Segment17973.lean",
+    14840,
+    "92f2554764da5074bfca51a87837795774fc6c52ff890808a78c3a5f1ab87a97"
+  ],
+  "priorNumericalAuditSHA": "6639953916ab741ce9f7cbf6d06f7e12fefb2e0c456f6857cede2a23144aeb4a",
+  "range": [
+    17973,
+    18484
+  ],
+  "routePayloadSHA": "50da0774a6494b683455102607f95e2832f27afbeec981fbdf6d63b0ae943d8e",
+  "scope": "Static exact repack: original sixteen words, six unchanged residual rows and the already strictly verified n=18151 singleton.",
+  "singleton": 18151,
+  "source": [
+    "WiderH2Segment17973V34Mixed.lean",
+    15039,
+    "1a4f5cddbcb21c2f58a99507ceb5dc7382fdea6f2d5b2b3b3ba72ed69914bbac"
+  ],
+  "unchangedRowProbes": 4962,
+  "unchangedRows": [
+    17989,
+    18290,
+    18326,
+    18332,
+    18409,
+    18425
+  ],
+  "words": 16
+}

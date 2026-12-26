@@ -1,0 +1,66 @@
+{
+  "absorbedDisjointCases": [
+    18151
+  ],
+  "actualElapsedSec": 67.7257,
+  "actualPeakRSSKiB": 3746644,
+  "alreadyAbsorbedBefore": [],
+  "capKiB": 4456448,
+  "deadlineSec": 180,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudit": "WiderH2Segment17973V34Mixed.covered",
+  "explicitDisjointBefore": [
+    18151,
+    29204
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "independentArithmeticAuditSHA": "6639953916ab741ce9f7cbf6d06f7e12fefb2e0c456f6857cede2a23144aeb4a",
+  "minAvailableKiB": 5471384,
+  "mixedSourceManifest": "4ddff3c8ead5c0f4e43e15f351932fc07f29ef96dfec2c5d4c059ff56369bae3",
+  "newUnique": 511,
+  "officialStockVerified": false,
+  "originalCatalogSource": [
+    "WiderH2Segment17973.lean",
+    14840,
+    "92f2554764da5074bfca51a87837795774fc6c52ff890808a78c3a5f1ab87a97"
+  ],
+  "parsedAudits": {
+    "WiderH2Segment17973V34Mixed.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "previousWindowReceiptSHA": "0c4d36e8fa824df903585de759ec0dc8a623361ecc437df1c15462686741d4b8",
+  "priorCoverageLedgerSHA": "53c86b5787184078cad94973076555fa449c798f231692791db7f040e898735e",
+  "probes": 4962,
+  "range": [
+    17973,
+    18484
+  ],
+  "rawBytes": 97,
+  "rawSHA256": "2a1ebaa8bb117dcc899eba22ca8797f00d62531f42d3ff94656e5e27d6458e58",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderH2Segment17973V34Mixed.olean",
+      802024,
+      "9da81da42b6df4ae86af643e2f450d8793d761c04b80c2355c3ad1aee887f35c"
+    ]
+  ],
+  "scope": "Strict local unchanged adjacent comparison window, no official H2 verdict.",
+  "source": [
+    "WiderH2Segment17973V34Mixed.lean",
+    15039,
+    "1a4f5cddbcb21c2f58a99507ceb5dc7382fdea6f2d5b2b3b3ba72ed69914bbac"
+  ],
+  "stage": 34,
+  "startAvailableKiB": 7357952,
+  "strictOriginalWindowVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "uniqueAfter": 13985,
+  "verifiedContiguousEnd": 18484
+}
