@@ -1,0 +1,84 @@
+{
+  "actualElapsedSec": 22.9682,
+  "actualPeakRSSKiB": 2871324,
+  "caseWindow": [
+    30428,
+    30428
+  ],
+  "diagnostics": [],
+  "exactRepairManifestSHA": "221666c5cae12641d4ece27ee71dea23354e21d9fe007c70f84f257a9e6f0cb4",
+  "exit": 0,
+  "expectedAudits": [
+    "WiderRankWheel30428AdaptiveV2.budget_exact",
+    "WiderRankWheel30428AdaptiveV2.candidate_count",
+    "WiderRankWheel30428AdaptiveV2.comparison",
+    "WiderRankWheel30428AdaptiveV2.coprimeWheel",
+    "WiderRankWheel30428AdaptiveV2.coverage",
+    "WiderRankWheel30428AdaptiveV2.eulerTail",
+    "WiderRankWheel30428AdaptiveV2.exactGap",
+    "WiderRankWheel30428AdaptiveV2.nodupXs"
+  ],
+  "guard": null,
+  "minAvailableKiB": 6108056,
+  "newFibonacciCases": 1,
+  "numericAuditSHA": "dbd3f86a4d23182824215347eaec05ea5c99aecda46f837acd58307fde86537e",
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderRankWheel30428AdaptiveV2.budget_exact": [
+      "propext"
+    ],
+    "WiderRankWheel30428AdaptiveV2.candidate_count": [
+      "propext"
+    ],
+    "WiderRankWheel30428AdaptiveV2.comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel30428AdaptiveV2.coprimeWheel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel30428AdaptiveV2.coverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel30428AdaptiveV2.eulerTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRankWheel30428AdaptiveV2.exactGap": [],
+    "WiderRankWheel30428AdaptiveV2.nodupXs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedGenericActualSHA": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+  "pinnedV34ActualSHA": "61afe226c8ccdec8a45566a719eab4beb89ba31ab18fa3f9e7209e5eba3b0f42",
+  "previousDiagnosticSHA": "af30a7634ffd3fc59164156f367187c5d42ab2c64f21a63e68d183e71f6273ca",
+  "priorLedgerSHA": "11af5eceb6136ab93948ddc1b8c91eb1956a26e7decf7bc6c57bfab2145a8110",
+  "rawBytes": 728,
+  "rawSHA256": "d93d1fed755173cc6a59cf9a28e76e11bc09de6a5463d873adab57543ff2c99d",
+  "resultingArtifacts": [
+    [
+      "WiderRankWheel30428AdaptiveV2.olean",
+      1963520,
+      "66073bd98c042bc1d3d421af3b80a5697606791ce4dee875646afd02f59d8bf4"
+    ]
+  ],
+  "scope": "One exact original comparison at n30428, no official check or complete H2.",
+  "source": [
+    "WiderRankWheel30428AdaptiveV2.lean",
+    60305,
+    "10194addfa3c9490b9d519c8397242705e84dcb7cda6305baa607bc634570261"
+  ],
+  "startAvailableKiB": 7310340,
+  "strictNewOriginalComparisonVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedUniqueAfter": 13986
+}

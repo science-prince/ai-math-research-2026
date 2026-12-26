@@ -1,0 +1,11 @@
+'WiderRankWheel30428AdaptiveV1.coprimeWheel' depends on axioms: [propext, Classical.choice, Quot.sound]
+WiderRankWheel30428AdaptiveV1.lean:59:9: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mpr`
+WiderRankWheel30428AdaptiveV1.lean:60:2: error: No goals to be solved
+WiderRankWheel30428AdaptiveV1.lean:67:22: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`
+'WiderRankWheel30428AdaptiveV1.coverage' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WiderRankWheel30428AdaptiveV1.nodupXs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderRankWheel30428AdaptiveV1.candidate_count' depends on axioms: [propext]
+'WiderRankWheel30428AdaptiveV1.budget_exact' depends on axioms: [propext]
+'WiderRankWheel30428AdaptiveV1.eulerTail' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WiderRankWheel30428AdaptiveV1.exactGap' does not depend on any axioms
+'WiderRankWheel30428AdaptiveV1.comparison' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

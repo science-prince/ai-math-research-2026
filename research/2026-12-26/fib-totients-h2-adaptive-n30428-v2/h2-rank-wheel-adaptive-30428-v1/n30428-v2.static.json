@@ -1,0 +1,15 @@
+{
+  "independentArithmeticAuditSHA": "dbd3f86a4d23182824215347eaec05ea5c99aecda46f837acd58307fde86537e",
+  "newSource": [
+    "WiderRankWheel30428AdaptiveV2.lean",
+    60305,
+    "10194addfa3c9490b9d519c8397242705e84dcb7cda6305baa607bc634570261"
+  ],
+  "oldSource": [
+    "WiderRankWheel30428AdaptiveV1.lean",
+    60265,
+    "28f3f17a20686f0e9abfbe707a3fa0d8d5898e0102b7966508f4cb89e9b93f6f"
+  ],
+  "previousDiagnosticSHA": "af30a7634ffd3fc59164156f367187c5d42ab2c64f21a63e68d183e71f6273ca",
+  "scope": "Only replace nonexistent Bool.and_eq_true mp/mpr with Bool.and_eq_true_iff, and expose pass by unfolding; no mathematical or arithmetic changes."
+}
