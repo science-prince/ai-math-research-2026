@@ -1,0 +1,1323 @@
+{
+  "modules": {
+    "WiderH2AdaptiveDevCore": {
+      "actual": [
+        "h2-local-adaptive-core-v75/core.restored.local.actual.json",
+        1487,
+        "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f"
+      ],
+      "artifact": [
+        "h2-local-adaptive-core-v75/WiderH2AdaptiveDevCore.olean",
+        6028464,
+        "8815f00ef2f774aae164fbc10ede7d30c2e33a2c410a9edd4827e6bc90bc65d8"
+      ],
+      "axioms": {
+        "WiderH2Route.block_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderH2VerifiedChunk.sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderH2WindowProd.glue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderResidualBatch.allCertified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [],
+      "log": [
+        "h2-local-adaptive-core-v75/core.restored.local.log",
+        351,
+        "9017f530512b590a8d7de01d9e6a4e4f10efbf2ee117180f49ba8232d27fd9e8"
+      ],
+      "source": [
+        "h2-local-adaptive-core-v75/WiderH2AdaptiveDevCore.lean",
+        152825,
+        "20485ef28cd7e32835c4b043efb72535a082e683316b0d65be181fcaecd0f544"
+      ]
+    },
+    "WiderH2Segment13365": {
+      "actual": [
+        "h2-cached-segments-v79/twelfth-restored.local.actual.json",
+        1849,
+        "10a5329373dfe8432e275d2bac6f811d2786645b346a7c485085083a29f93922"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment13365.olean",
+        872688,
+        "6cddf4c072af5a8dd7ab9520db4607fd03bd774ef744e23eaae15a88eb77fe1a"
+      ],
+      "axioms": {
+        "WiderH2Segment13365.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segments-v79/twelfth-restored.local.log",
+        89,
+        "e7eaca2d6dc549afec6dec0315ada93587dbfbcbe0ba7f1317a967417d91d0a8"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderH2Segment13365.lean",
+        15989,
+        "d7f0369741df4ad441b3c16145c2860406021a1c202aa1b8b88f5d46c91de91d"
+      ]
+    },
+    "WiderH2Segment13877ModularV25": {
+      "actual": [
+        "h2-cached-segments-v79/thirteenth-v25-modular.local.actual.json",
+        2373,
+        "4930922cbacfea3b4b8837350167c817f5687bdc1956138fd16fc74d5ddeca9d"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment13877ModularV25.olean",
+        732928,
+        "5a5a9e4632afd3a8c272a6b9d38148986dc3f456a1cfb8c649cee1eb45759886"
+      ],
+      "axioms": {
+        "WiderH2Segment13877ModularV25.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderHard14209V24"
+      ],
+      "log": [
+        "h2-cached-segments-v79/thirteenth-v25-modular.local.log",
+        99,
+        "e1f39fbdc46a34a6a2daab0dfdc8f2ed919621f906e54d9db5300b70a39795cd"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderH2Segment13877ModularV25.lean",
+        13850,
+        "b9fcb6c18fa86ced2a19552e75541d4462da2e1e1503fb6cbe756bd202b68b95"
+      ]
+    },
+    "WiderH2Segment14389ModularV27": {
+      "actual": [
+        "h2-cached-segments-v79/fourteenth-v27-modular.local.actual.json",
+        2338,
+        "7a26a3e8a8b33932a7038a5b4d0f5c1ffe1ae9187f1103a2e1a0d6316ce72ae8"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment14389ModularV27.olean",
+        768320,
+        "7bd2528515171ef7a7d9a2e7a408c453a3d8192a216b5ac781ab1e6076719367"
+      ],
+      "axioms": {
+        "WiderH2Segment14389ModularV27.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderHard14791V26"
+      ],
+      "log": [
+        "h2-cached-segments-v79/fourteenth-v27-modular.local.log",
+        99,
+        "c030e5d6e1be71558d0b1217f1b43a8ca76bf8f9db512d99c0937bfe6c28fb34"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderH2Segment14389ModularV27.lean",
+        13963,
+        "82655f10b3053c2ac02a7556094cb1737bab7323074eae32d7f223fe589b4ae7"
+      ]
+    },
+    "WiderH2Segment14901": {
+      "actual": [
+        "h2-cached-segments-v79/fifteenth-restored.local.actual.json",
+        1851,
+        "1de675b06eb48ae0eb3540d6a932d83e8a781cb62a1ef5aca5398681ff548aec"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment14901.olean",
+        836280,
+        "5886df3409a0170525d97c61f7e64f4c625f79b18a2537c9f09e2ba083505fc2"
+      ],
+      "axioms": {
+        "WiderH2Segment14901.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segments-v79/fifteenth-restored.local.log",
+        89,
+        "d71d6cdd832a315780e63cbeb04b59c93a6925c82f78176b0ddbc97b84c6b130"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderH2Segment14901.lean",
+        15821,
+        "a601ae0a99a7d12654bd077c669ec80571663cafa2e6ab20411e7730559231ad"
+      ]
+    },
+    "WiderH2Segment15413": {
+      "actual": [
+        "h2-cached-segments-v79/sixteenth-restored.local.actual.json",
+        1851,
+        "1411b2e1c79382bf90ea1ad8290f14bd49144cf5805c2b0ac3d0d15b2f1bb4ec"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment15413.olean",
+        855744,
+        "759f93ac7d4f2a7bb2a1630535f0b0c98e6e88fbb437be5f47e98426fb70ee74"
+      ],
+      "axioms": {
+        "WiderH2Segment15413.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segments-v79/sixteenth-restored.local.log",
+        89,
+        "09ff269167774ea4bbe062d715b1ccb75364989d8ed2234a63fcb2c10b4bf89c"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderH2Segment15413.lean",
+        16821,
+        "969a86c9259438f65a7bbf1c6215a5fab7d524d49d74fac4737c0243bb426dc1"
+      ]
+    },
+    "WiderH2Segment15925": {
+      "actual": [
+        "h2-cached-segments-v79/seventeenth-restored.local.actual.json",
+        1851,
+        "7b13d4efd9136b23edd7a3eb00df662defb5b509f3376a40a19b67aebd1ce183"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment15925.olean",
+        746592,
+        "6cd069479b9951baca1c6a00c726596fb03021dd34c56f659572acc003ce4d44"
+      ],
+      "axioms": {
+        "WiderH2Segment15925.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segments-v79/seventeenth-restored.local.log",
+        89,
+        "be2bbbfd30c96d961b50a4769a001dad05032189cd58b354208482e26162732a"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderH2Segment15925.lean",
+        13696,
+        "34a774ea773a3cd7bbb589bb18731d9dcb4eb85252e67bf26d51d1bf3770fdc8"
+      ]
+    },
+    "WiderH2Segment16437": {
+      "actual": [
+        "h2-cached-segments-v79/eighteenth-restored.local.actual.json",
+        1851,
+        "302b2e24fae56beade844cd0f11f9a713f1bacb13f92a2315d925f683494b4d3"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment16437.olean",
+        800496,
+        "862aaee9c4c4ac47faf3cf02326cd8aac61e6eaf185b05127755b2a83085ddf1"
+      ],
+      "axioms": {
+        "WiderH2Segment16437.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segments-v79/eighteenth-restored.local.log",
+        89,
+        "f523c4f06ef73df6a7521f8e2fb32253ab05b67de3608837bd04abd186eecac3"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderH2Segment16437.lean",
+        14788,
+        "ffdfb2a3aa9588f21386ca5ebae31f63789b587d7ed8d4e3e4561efc95c53e50"
+      ]
+    },
+    "WiderH2Segment16949V32Part1": {
+      "actual": [
+        "h2-cached-segment16949-v32-split/part1.local.actual.json",
+        1713,
+        "785dcf0bd3514d393a6d4067788978072dc2cf52764a798ad963be4f6f5b2694"
+      ],
+      "artifact": [
+        "h2-cached-segment16949-v32-split/WiderH2Segment16949V32Part1.olean",
+        370280,
+        "39cbdcb41b2670afeece40681e47a18da7526283a0d04fa77b4bcaf2c597db15"
+      ],
+      "axioms": {
+        "WiderH2Segment16949V32Part1.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segment16949-v32-split/part1.local.log",
+        97,
+        "4cd9a6931b5fa749d647dd9d52d74e428a465f5650297b6432383d9edfbf8383"
+      ],
+      "source": [
+        "h2-cached-segment16949-v32-split/WiderH2Segment16949V32Part1.lean",
+        7210,
+        "a526e35ea41379a475058ca1d0c379eae415863c5a60f321bd5169daf62f1bbb"
+      ]
+    },
+    "WiderH2Segment17173V32Part2": {
+      "actual": [
+        "h2-cached-segment16949-v32-split/part2.local.actual.json",
+        1855,
+        "2ed4b0d115a0d141c90eafbd1fac2ae6f153e06506077f8243340ba9ce5c5920"
+      ],
+      "artifact": [
+        "h2-cached-segment16949-v32-split/WiderH2Segment17173V32Part2.olean",
+        173280,
+        "f8efbb17757d38b0d3d6397cab4040bec545499bfdd2591bf273ed4beb223a04"
+      ],
+      "axioms": {
+        "WiderH2Segment17173V32Part2.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segment16949-v32-split/part2.local.log",
+        97,
+        "ba06cd90f9df9a9922539e9333233f1772added6a51a9281a762e9300d91b7f3"
+      ],
+      "source": [
+        "h2-cached-segment16949-v32-split/WiderH2Segment17173V32Part2.lean",
+        3182,
+        "23d4c87f489820e59b6d413902d1eb8a66399908febee75bdc3810d44bca7d49"
+      ]
+    },
+    "WiderH2Segment17205V32Part3": {
+      "actual": [
+        "h2-cached-segment16949-v32-split/part3.local.actual.json",
+        1997,
+        "a58688c7ebdd810ede772c7da10837bc1919ff6878018541c3d0ba38a945ff94"
+      ],
+      "artifact": [
+        "h2-cached-segment16949-v32-split/WiderH2Segment17205V32Part3.olean",
+        393488,
+        "a696430f642d1fe02dd345fb58394cac27cb870e3a74404cece78a1e1edfb657"
+      ],
+      "axioms": {
+        "WiderH2Segment17205V32Part3.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segment16949-v32-split/part3.local.log",
+        97,
+        "bafaed948f6c964aefa15582f7ca833d8ce94563e7f9cb2e6d2774d17b3af54b"
+      ],
+      "source": [
+        "h2-cached-segment16949-v32-split/WiderH2Segment17205V32Part3.lean",
+        7883,
+        "89611f598347ffd3f283c4a13e25fc40c626641afa57cae0819244128db8d5e2"
+      ]
+    },
+    "WiderH2Segment17461": {
+      "actual": [
+        "h2-cached-segments-v79/WiderH2Segment17461-V33.local.actual.json",
+        1799,
+        "0c4d36e8fa824df903585de759ec0dc8a623361ecc437df1c15462686741d4b8"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment17461.olean",
+        759416,
+        "f58aac726ab552a4da9486d4478756383cfefb6572eee807a8355b95e06051e5"
+      ],
+      "axioms": {
+        "WiderH2Segment17461.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segments-v79/WiderH2Segment17461-V33.local.log",
+        89,
+        "cc8bae6308bb801e8853ff1fb3e9a410be01bea863e33a4b1b4a0f507c222c39"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderH2Segment17461.lean",
+        14640,
+        "6f22e7ac9d1feb4e2c24f13aede3a2f68bb5db8aeba38a64cd1ad4b0f2ed7f26"
+      ]
+    },
+    "WiderH2Segment17973V34Mixed": {
+      "actual": [
+        "h2-cached-segments-v79/WiderH2Segment17973-V34.local.actual.json",
+        2085,
+        "61afe226c8ccdec8a45566a719eab4beb89ba31ab18fa3f9e7209e5eba3b0f42"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment17973V34Mixed.olean",
+        802024,
+        "9da81da42b6df4ae86af643e2f450d8793d761c04b80c2355c3ad1aee887f35c"
+      ],
+      "axioms": {
+        "WiderH2Segment17973V34Mixed.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore",
+        "WiderRankWheel18151V5"
+      ],
+      "log": [
+        "h2-cached-segments-v79/WiderH2Segment17973-V34.local.log",
+        97,
+        "2a1ebaa8bb117dcc899eba22ca8797f00d62531f42d3ff94656e5e27d6458e58"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderH2Segment17973V34Mixed.lean",
+        15039,
+        "1a4f5cddbcb21c2f58a99507ceb5dc7382fdea6f2d5b2b3b3ba72ed69914bbac"
+      ]
+    },
+    "WiderH2Segment18485": {
+      "actual": [
+        "h2-cached-segments-v79/WiderH2Segment18485-V35.local.actual.json",
+        1991,
+        "d5915561ea85421feaa3820c1dadc524c03bf3b4b8ac91f63c94565348dc072e"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment18485.olean",
+        759504,
+        "ea1daf8340d4b28f091ea5992048650ea9efce2ab943812a481805174f3689a4"
+      ],
+      "axioms": {
+        "WiderH2Segment18485.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segments-v79/WiderH2Segment18485-V35.local.log",
+        89,
+        "70c0374c626f608e14bcfc5d90d556acdfc5ea3ae7acdd3b6e3e343c3c6f8b1f"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderH2Segment18485.lean",
+        14652,
+        "5e910a82d9483c04334fa6df75128c0f07eb028b323281f4b30e790451ec5a44"
+      ]
+    },
+    "WiderH2Segment18997": {
+      "actual": [
+        "h2-cached-segments-v79/WiderH2Segment18997-V36.local.actual.json",
+        2002,
+        "dd00bee79d3a1817251ca631b8b05a2cb0b2b442d7b2d583c8a46098364266a3"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment18997.olean",
+        841128,
+        "c2fef1de70758e61d9ede01cdf349537497158be8553d508d33688105e5235aa"
+      ],
+      "axioms": {
+        "WiderH2Segment18997.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segments-v79/WiderH2Segment18997-V36.local.log",
+        89,
+        "aefe618bc777f2169cd138696a4d11363636ab51c16c5de3541126e5a050b2d4"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderH2Segment18997.lean",
+        16768,
+        "4f23d37d08bd11bdcac3d1e4ac01310e4117ce059cc69f5c74644ba543be9830"
+      ]
+    },
+    "WiderHard14209V24": {
+      "actual": [
+        "h2-cached-segments-v79/hard-n14209-row-v24.local.actual.json",
+        12107,
+        "bce990ff667548b873ad0dd1748e7a953db5aff4faa9846adc4c1b805f7c7cc1"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderHard14209V24.olean",
+        418680,
+        "115305b738d3f3e81f8ef8584e82f80850fc34c3afe80608c566137e8933150e"
+      ],
+      "axioms": {
+        "WiderHardData14209V24.allGood": [
+          "propext"
+        ],
+        "WiderHardData14209V24.blocksGood": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderHardData14209V24.cFactor": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderHardData14209V24.checkPart0": [
+          "propext"
+        ],
+        "WiderHardData14209V24.checkPart1": [
+          "propext"
+        ],
+        "WiderHardData14209V24.checkPart2": [
+          "propext"
+        ],
+        "WiderHardData14209V24.checkPart3": [
+          "propext"
+        ],
+        "WiderHardData14209V24.checkPart4": [
+          "propext"
+        ],
+        "WiderHardData14209V24.checkPart5": [
+          "propext"
+        ],
+        "WiderHardData14209V24.checkPart6": [
+          "propext"
+        ],
+        "WiderHardData14209V24.coprimeD": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardData14209V24.dSmall": [
+          "propext"
+        ],
+        "WiderHardData14209V24.eligibleLiteral": [
+          "propext"
+        ],
+        "WiderHardData14209V24.exactTrialKeys": [],
+        "WiderHardData14209V24.factorsExact": [],
+        "WiderHardData14209V24.oldCofactor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardData14209V24.oldEligible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardData14209V24.oldGap": [
+          "propext"
+        ],
+        "WiderHardData14209V24.oldPair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardData14209V24.oldPrimes": [],
+        "WiderHardData14209V24.oldSmallGate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14209V24.actualComparison": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14209V24.checked0_0": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked0_1": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked0_2": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked0_3": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked1_0": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked1_1": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked1_2": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked1_3": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked2_0": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked2_1": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked2_2": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked3_0": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked3_1": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked3_2": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked4_0": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked4_1": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked4_2": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked5_0": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked5_1": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.checked5_2": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.join": [
+          "propext"
+        ],
+        "WiderHardWheel14209V24.original0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14209V24.original1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14209V24.original2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14209V24.original3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14209V24.original4": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14209V24.original5": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14209V24.originalWheel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14209V24.pack": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderWheelEligible29204V13"
+      ],
+      "log": [
+        "h2-cached-segments-v79/hard-n14209-row-v24.local.log",
+        3709,
+        "a8f0d909f0760ef5e34c585189baa8b88e9eef8f756278992af5dd8a3c8eaf46"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderHard14209V24.lean",
+        18092,
+        "86b22067a1ebca10f85bf7b0bfd071aaf1441d441f3f8bad4db5bde9ae2f0f61"
+      ]
+    },
+    "WiderHard14791V26": {
+      "actual": [
+        "h2-cached-segments-v79/hard-n14791-row-v26.local.actual.json",
+        11508,
+        "5d44e5b295187cf543537847b6926ed1682f807a349d7f44b109b0d696b6f49a"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderHard14791V26.olean",
+        368760,
+        "101698555fb54c897bb45b6d9a87e06806d05198a6f7f377857761d11aacf54f"
+      ],
+      "axioms": {
+        "WiderHardData14791V26.allGood": [
+          "propext"
+        ],
+        "WiderHardData14791V26.blocksGood": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderHardData14791V26.cFactor": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderHardData14791V26.checkPart0": [
+          "propext"
+        ],
+        "WiderHardData14791V26.checkPart1": [
+          "propext"
+        ],
+        "WiderHardData14791V26.checkPart2": [
+          "propext"
+        ],
+        "WiderHardData14791V26.checkPart3": [
+          "propext"
+        ],
+        "WiderHardData14791V26.checkPart4": [
+          "propext"
+        ],
+        "WiderHardData14791V26.checkPart5": [
+          "propext"
+        ],
+        "WiderHardData14791V26.checkPart6": [
+          "propext"
+        ],
+        "WiderHardData14791V26.coprimeD": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardData14791V26.dSmall": [
+          "propext"
+        ],
+        "WiderHardData14791V26.eligibleLiteral": [
+          "propext"
+        ],
+        "WiderHardData14791V26.exactTrialKeys": [],
+        "WiderHardData14791V26.factorsExact": [],
+        "WiderHardData14791V26.oldCofactor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardData14791V26.oldEligible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardData14791V26.oldGap": [
+          "propext"
+        ],
+        "WiderHardData14791V26.oldPair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardData14791V26.oldPrimes": [],
+        "WiderHardData14791V26.oldSmallGate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14791V26.actualComparison": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14791V26.checked0_0": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked0_1": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked0_10": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked0_2": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked0_3": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked0_4": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked0_5": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked0_6": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked0_7": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked0_8": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked0_9": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked1_0": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked1_1": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked1_10": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked1_2": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked1_3": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked1_4": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked1_5": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked1_6": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked1_7": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked1_8": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.checked1_9": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.join": [
+          "propext"
+        ],
+        "WiderHardWheel14791V26.original0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14791V26.original1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14791V26.originalWheel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderHardWheel14791V26.pack": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderWheelEligible29204V13"
+      ],
+      "log": [
+        "h2-cached-segments-v79/hard-n14791-row-v26.local.log",
+        3465,
+        "3fab0c9a33170e27ba0fec42432fb77b0d7630eee42146595dc5cac92e421f7a"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderHard14791V26.lean",
+        17225,
+        "7a2d79cb6e8efe6d9dc1a979456e06f4430fa771c7ac9e377a4936413cbcea87"
+      ]
+    },
+    "WiderHardPrime29204V9": {
+      "actual": [
+        "h2-cached-segments-v79/hard-n29204-prime-v9.local.actual.json",
+        2517,
+        "daffc139c2237a9263b8ec92f1a94be77c19a85710d0dfabebdd0c814f32f924"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderHardPrime29204V9.olean",
+        129256,
+        "c32f10dc3ca83c13463efdf09fb1ef68411626445bb63e1021e254e9fd437a82"
+      ],
+      "axioms": {
+        "WiderHardPrime29204V9.exactTrialKeys": [],
+        "WiderHardPrime29204V9.keysPrime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderModularData29204V7"
+      ],
+      "log": [
+        "h2-cached-segments-v79/hard-n29204-prime-v9.local.log",
+        162,
+        "9b0a935b0eeec08629d805c16e6697dabecef7a978e98786c2c6d0b5f3f452d2"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderHardPrime29204V9.lean",
+        1827,
+        "4e8451097d76580606575802f0bc8e7ccd0c677181941d366fb9c6b59ae5896e"
+      ]
+    },
+    "WiderModularData29204V7": {
+      "actual": [
+        "h2-cached-segments-v79/hard-n29204-modular-v7-data.local.actual.json",
+        4190,
+        "25bc511865c10a51f86a7f5ebee34f05f3af656c41801d726cddab0a4fcebec0"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderModularData29204V7.olean",
+        221296,
+        "5bc5a4561453c6dc94821e6b5b044a527ef066f66899d73805547aab03a62fcf"
+      ],
+      "axioms": {
+        "WiderModularData29204V7.allGood": [
+          "propext"
+        ],
+        "WiderModularData29204V7.blocksGood": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderModularData29204V7.dSmall": [
+          "propext"
+        ],
+        "WiderModularData29204V7.directWithoutUnsplitResidue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderModularData29204V7.factorsExact": [],
+        "WiderModularData29204V7.modular0": [
+          "propext"
+        ],
+        "WiderModularData29204V7.modular1": [
+          "propext"
+        ],
+        "WiderModularData29204V7.modular2": [
+          "propext"
+        ],
+        "WiderModularData29204V7.modular3": [
+          "propext"
+        ],
+        "WiderModularData29204V7.modular4": [
+          "propext"
+        ],
+        "WiderModularData29204V7.modular5": [
+          "propext"
+        ],
+        "WiderModularData29204V7.modular6": [
+          "propext"
+        ]
+      },
+      "imports": [
+        "WiderModularStripGenericV4"
+      ],
+      "log": [
+        "h2-cached-segments-v79/hard-n29204-modular-v7-data.local.log",
+        833,
+        "d917b7718e1a0b5a83afbe550488a6cf8f5aa48e1458be884cabe4fe9cc90b99"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderModularData29204V7.lean",
+        6876,
+        "8ffc937cdd1d2910b7340b53f8de10f84b013db4b6f1421fc80e1ae9179fd33c"
+      ]
+    },
+    "WiderModularStripGenericV4": {
+      "actual": [
+        "h2-cached-segments-v79/modular-generic-v4.local.actual.json",
+        2851,
+        "041113794da31cd8d10f157247749bebc8e44382e2d6f37b090370860bf64e64"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderModularStripGenericV4.olean",
+        290744,
+        "f069972f51a96b3291d975fbda0f040e83ec1b653a715159fe83be4ebfee01a7"
+      ],
+      "axioms": {
+        "WiderModularStripGenericV4.certificateSound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderModularStripGenericV4.splitCertificate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderModularStripGenericV4.stripManyExact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderModularStripGenericV4.toyData": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderModularStripGenericV4.toyUnchanged": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-cached-segments-v79/modular-generic-v4.local.log",
+        510,
+        "b7e5ecb31989782c2d7ceac0f637b068a6c961fefc95378a652b952ed2adeb18"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderModularStripGenericV4.lean",
+        9828,
+        "59cf6049a49af89d4bfe51f80841ac5ea05d98fb968eb36f1b9bff8a200e3b4a"
+      ]
+    },
+    "WiderOldSmallGate29204V10": {
+      "actual": [
+        "h2-cached-segments-v79/hard-n29204-modular-v10.local.actual.json",
+        3153,
+        "d78cb80aec299a53dd25100caf782e7118b84318a1a7733894e73d3d3f926137"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderOldSmallGate29204V10.olean",
+        22632,
+        "b6563876a2beb38571d7a305c9d83cd28ce8f92003d175e61a24e91a9d12e44e"
+      ],
+      "axioms": {
+        "WiderOldSmallGate29204V10.exactCofactor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderOldSmallGate29204V10.exactOldSmallGate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderOldSmallGate29204V10.exactTypedPair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderHardPrime29204V9"
+      ],
+      "log": [
+        "h2-cached-segments-v79/hard-n29204-modular-v10.local.log",
+        308,
+        "bc86e0e08663506fbeb4a3bac46f9bc9b7efd4b8cb53eb4484bd6aa1760a32bb"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderOldSmallGate29204V10.lean",
+        1250,
+        "e9e4b6f6d8263db91395f2ba9e47c831b401d537a122e3d8e1d1500f95fe27b2"
+      ]
+    },
+    "WiderRankWheel18151V5": {
+      "actual": [
+        "h2-rank-wheel-min-product-lean-v1/n18151-v5.local.actual.json",
+        2651,
+        "f7003970b9f6cc0cb36af929efb6c38b0d321f6d13080431845c7b567b39034a"
+      ],
+      "artifact": [
+        "h2-rank-wheel-min-product-lean-v1/WiderRankWheel18151V5.olean",
+        768312,
+        "8980c95d7d9d9cf635d75dc47387e389c298b6a26927df3022bff7577b2efd4f"
+      ],
+      "axioms": {
+        "WiderRankWheel18151V5.budget_exact": [
+          "propext"
+        ],
+        "WiderRankWheel18151V5.candidate_count": [
+          "propext"
+        ],
+        "WiderRankWheel18151V5.comparison": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderRankWheel18151V5.coverage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderRankWheel18151V5.eulerTail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderRankWheel18151V5.exactGap": [],
+        "WiderRankWheel18151V5.nodupXs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderRankWheelProductV1"
+      ],
+      "log": [
+        "h2-rank-wheel-min-product-lean-v1/n18151-v5.local.log",
+        568,
+        "5d6be0cf8ac62cfd850e47a04578a9bfc12a92a2d7d689941b8c01d1b2c3c885"
+      ],
+      "source": [
+        "h2-rank-wheel-min-product-lean-v1/WiderRankWheel18151V5.lean",
+        28426,
+        "5e1503cec93575929b9ea8f3d752db390984e6f3050728b9b8749112d4fe88c4"
+      ]
+    },
+    "WiderRankWheelProductV1": {
+      "actual": [
+        "h2-rank-wheel-min-product-lean-v1/generic-v1.local.actual.json",
+        2190,
+        "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65"
+      ],
+      "artifact": [
+        "h2-rank-wheel-min-product-lean-v1/WiderRankWheelProductV1.olean",
+        132056,
+        "adc7bd92987bbabf85136ed488431a8406e5d692a09a4d95a175dc2cb972fb01"
+      ],
+      "axioms": {
+        "WiderRankWheelProductV1.eulerWeight_le_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderRankWheelProductV1.eulerWeight_mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderRankWheelProductV1.eulerWeight_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderRankWheelProductV1.outside_card_le_missing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderRankWheelProductV1.tail_euler_from_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderRankWheelProductV1.tail_euler_from_product": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "log": [
+        "h2-rank-wheel-min-product-lean-v1/generic-v1.local.log",
+        634,
+        "6bdaadb36adadbf36570b22569db2d1371e8f192c0dbe225ffaacdab91df86ad"
+      ],
+      "source": [
+        "h2-rank-wheel-min-product-lean-v1/WiderRankWheelProductV1.lean",
+        5982,
+        "5f5c7f525e8b0dd0851ee820f0417682e603efbc5fd2326fcc7c65537897d370"
+      ]
+    },
+    "WiderWheelEligible29204V13": {
+      "actual": [
+        "h2-cached-segments-v79/hard-n29204-wheel-eligible-v13.local.actual.json",
+        5475,
+        "97a1e8689bec669d5292e75a4059f74906c52c4d38cdee44f37794f48fa9af96"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderWheelEligible29204V13.olean",
+        199648,
+        "89f71d632108313c15360d50360c506a8b4e3be6345977cd276e8b4a2ccc81d2"
+      ],
+      "axioms": {
+        "WiderWheelEligible29204V13.batch0": [
+          "propext"
+        ],
+        "WiderWheelEligible29204V13.batch1": [
+          "propext"
+        ],
+        "WiderWheelEligible29204V13.cCoprimeDivisor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderWheelEligible29204V13.cFactor": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderWheelEligible29204V13.eligibleLiteral": [
+          "propext"
+        ],
+        "WiderWheelEligible29204V13.exactEligibleBridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderWheelEligible29204V13.firstEightVerified": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderWheelEligible29204V13.oldEligible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderWheelEligible29204V13.oldWheelByFour": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderWheelEligible29204V13.survivorWithoutLargeFib": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderWheelSlices29204V11"
+      ],
+      "log": [
+        "h2-cached-segments-v79/hard-n29204-wheel-eligible-v13.local.log",
+        898,
+        "56ecb49541c4c78b479cc2c809c5b7cbfad7a2b6f4fe8b510fe1c80cd88a2b89"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderWheelEligible29204V13.lean",
+        6643,
+        "554f159f2f36f52493fccda79e5feaeb386f3c5832787cdf8376f2f5d7c8674c"
+      ]
+    },
+    "WiderWheelSlices29204V11": {
+      "actual": [
+        "h2-cached-segments-v79/hard-n29204-wheel-slices-v11.local.actual.json",
+        4608,
+        "af0f9f00dc9d9bb3114d952dfe1d2e23db678fc387637639f85a4b62a2eb4800"
+      ],
+      "artifact": [
+        "h2-cached-segments-v79/WiderWheelSlices29204V11.olean",
+        119864,
+        "13c8789bc3cc0ae0ae44bd4d357f61da7dc56425da54c92f3bdf6efd9ba74837"
+      ],
+      "axioms": {
+        "WiderWheelSlices29204V11.actualOldGap": [
+          "propext"
+        ],
+        "WiderWheelSlices29204V11.coprimeTreeFromSlices": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderWheelSlices29204V11.emptyTail": [
+          "propext"
+        ],
+        "WiderWheelSlices29204V11.exactOldProgressionBySlices": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderWheelSlices29204V11.quotientBlockSound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderWheelSlices29204V11.sample128": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderWheelSlices29204V11.sample32": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderWheelSlices29204V11.sample64": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "imports": [
+        "WiderOldSmallGate29204V10"
+      ],
+      "log": [
+        "h2-cached-segments-v79/hard-n29204-wheel-slices-v11.local.log",
+        730,
+        "1c3496248579f19281b7c8778b72d9a52b562d05c84b707a0c4fd4f393e58c71"
+      ],
+      "source": [
+        "h2-cached-segments-v79/WiderWheelSlices29204V11.lean",
+        5417,
+        "6f7f4a1f2f0b6a250c85ccf8ea2f7c029657b79198f51c550f78fa19007e2fea"
+      ]
+    }
+  }
+}

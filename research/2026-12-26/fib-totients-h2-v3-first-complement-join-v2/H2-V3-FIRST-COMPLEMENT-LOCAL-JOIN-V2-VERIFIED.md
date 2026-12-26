@@ -1,0 +1,9 @@
+# Verified local assembly of V3's first complementary child
+
+Lean 4.33.1, trust 0, one thread and warnings as errors verified one unconditional theorem covering every n=13,365 through 19,412 and its adapter to the **verbatim** first complementary V3 H2 definition. In particular, the child statement's four 99,989/2,000,001 size premises are unchanged and not used. The standalone theorem is in a local namespace; this is **not** an official acceptance or stock run. The original V3 reduction candidate is unchanged.
+
+The join uses the 14 previously compiled disjoint interval sources, with 25 exact transitive project source/artifact/receipt/log bindings. The last certified original interval extends to 19,508; the new theorem restricts it to 19,412 without extending any claim. Strict Lean returned EXIT 0 in 3.0174 s, peak 2,194,500 KiB, no diagnostics or guard; both axiom audits contain exactly propext, Classical.choice and Quot.sound. That measured time is for the local join *with existing compiled dependencies*, not for rechecking the 6,048 case proofs from scratch.
+
+The first attempt was preserved, not overwritten: unfolding H2 before intro introduced its local let binders and made n a function. The only source change in V2 is to zeta-reduce those lets before introducing the hypotheses; the H2 definition and all proofs before the adapter are byte-identical. The V2 verified artifact is 312,552 B, hash dace6b021d77a1f413010161e2dfa269d11d22967e389192d6e9b03490e3aab9. Source, exact receipt and lock are recorded with the reproducible guard.
+
+This packages 6,048 **already counted** cases as one checked local theorem. Unique strict total remains 15,011/27,004 (15,008 contiguous cases 4,501 through 19,508 plus three disjoint cases). No new score or submission status follows from this result.

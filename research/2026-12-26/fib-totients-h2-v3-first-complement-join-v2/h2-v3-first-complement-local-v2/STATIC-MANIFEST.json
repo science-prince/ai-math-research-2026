@@ -1,0 +1,237 @@
+{
+  "candidateSHA256": "0fd18cc25ce62a58d4acc739cd51f83e479257eb0c5cdf41ffeb3990d97dde74",
+  "compiledLocally": false,
+  "count": 6048,
+  "directImportDirectories": [
+    "h2-cached-segment16949-v32-split",
+    "h2-cached-segments-v79"
+  ],
+  "exactTouchedAntecedents": 4,
+  "imports": [
+    {
+      "actualReceiptSHA256": "10a5329373dfe8432e275d2bac6f811d2786645b346a7c485085083a29f93922",
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment13365.olean",
+        872688,
+        "6cddf4c072af5a8dd7ab9520db4607fd03bd774ef744e23eaae15a88eb77fe1a"
+      ],
+      "interval": [
+        13365,
+        13876
+      ],
+      "proof": "WiderH2Segment13365.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment13365.lean",
+      "sourceSHA256": "d7f0369741df4ad441b3c16145c2860406021a1c202aa1b8b88f5d46c91de91d"
+    },
+    {
+      "actualReceiptSHA256": "4930922cbacfea3b4b8837350167c817f5687bdc1956138fd16fc74d5ddeca9d",
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment13877ModularV25.olean",
+        732928,
+        "5a5a9e4632afd3a8c272a6b9d38148986dc3f456a1cfb8c649cee1eb45759886"
+      ],
+      "interval": [
+        13877,
+        14388
+      ],
+      "proof": "WiderH2Segment13877ModularV25.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment13877ModularV25.lean",
+      "sourceSHA256": "b9fcb6c18fa86ced2a19552e75541d4462da2e1e1503fb6cbe756bd202b68b95"
+    },
+    {
+      "actualReceiptSHA256": "7a26a3e8a8b33932a7038a5b4d0f5c1ffe1ae9187f1103a2e1a0d6316ce72ae8",
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment14389ModularV27.olean",
+        768320,
+        "7bd2528515171ef7a7d9a2e7a408c453a3d8192a216b5ac781ab1e6076719367"
+      ],
+      "interval": [
+        14389,
+        14900
+      ],
+      "proof": "WiderH2Segment14389ModularV27.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment14389ModularV27.lean",
+      "sourceSHA256": "82655f10b3053c2ac02a7556094cb1737bab7323074eae32d7f223fe589b4ae7"
+    },
+    {
+      "actualReceiptSHA256": "1de675b06eb48ae0eb3540d6a932d83e8a781cb62a1ef5aca5398681ff548aec",
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment14901.olean",
+        836280,
+        "5886df3409a0170525d97c61f7e64f4c625f79b18a2537c9f09e2ba083505fc2"
+      ],
+      "interval": [
+        14901,
+        15412
+      ],
+      "proof": "WiderH2Segment14901.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment14901.lean",
+      "sourceSHA256": "a601ae0a99a7d12654bd077c669ec80571663cafa2e6ab20411e7730559231ad"
+    },
+    {
+      "actualReceiptSHA256": "1411b2e1c79382bf90ea1ad8290f14bd49144cf5805c2b0ac3d0d15b2f1bb4ec",
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment15413.olean",
+        855744,
+        "759f93ac7d4f2a7bb2a1630535f0b0c98e6e88fbb437be5f47e98426fb70ee74"
+      ],
+      "interval": [
+        15413,
+        15924
+      ],
+      "proof": "WiderH2Segment15413.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment15413.lean",
+      "sourceSHA256": "969a86c9259438f65a7bbf1c6215a5fab7d524d49d74fac4737c0243bb426dc1"
+    },
+    {
+      "actualReceiptSHA256": "7b13d4efd9136b23edd7a3eb00df662defb5b509f3376a40a19b67aebd1ce183",
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment15925.olean",
+        746592,
+        "6cd069479b9951baca1c6a00c726596fb03021dd34c56f659572acc003ce4d44"
+      ],
+      "interval": [
+        15925,
+        16436
+      ],
+      "proof": "WiderH2Segment15925.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment15925.lean",
+      "sourceSHA256": "34a774ea773a3cd7bbb589bb18731d9dcb4eb85252e67bf26d51d1bf3770fdc8"
+    },
+    {
+      "actualReceiptSHA256": "302b2e24fae56beade844cd0f11f9a713f1bacb13f92a2315d925f683494b4d3",
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment16437.olean",
+        800496,
+        "862aaee9c4c4ac47faf3cf02326cd8aac61e6eaf185b05127755b2a83085ddf1"
+      ],
+      "interval": [
+        16437,
+        16948
+      ],
+      "proof": "WiderH2Segment16437.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment16437.lean",
+      "sourceSHA256": "ffdfb2a3aa9588f21386ca5ebae31f63789b587d7ed8d4e3e4561efc95c53e50"
+    },
+    {
+      "actualReceiptSHA256": "785dcf0bd3514d393a6d4067788978072dc2cf52764a798ad963be4f6f5b2694",
+      "artifact": [
+        "h2-cached-segment16949-v32-split/WiderH2Segment16949V32Part1.olean",
+        370280,
+        "39cbdcb41b2670afeece40681e47a18da7526283a0d04fa77b4bcaf2c597db15"
+      ],
+      "interval": [
+        16949,
+        17172
+      ],
+      "proof": "WiderH2Segment16949V32Part1.covered",
+      "source": "h2-cached-segment16949-v32-split/WiderH2Segment16949V32Part1.lean",
+      "sourceSHA256": "a526e35ea41379a475058ca1d0c379eae415863c5a60f321bd5169daf62f1bbb"
+    },
+    {
+      "actualReceiptSHA256": "2ed4b0d115a0d141c90eafbd1fac2ae6f153e06506077f8243340ba9ce5c5920",
+      "artifact": [
+        "h2-cached-segment16949-v32-split/WiderH2Segment17173V32Part2.olean",
+        173280,
+        "f8efbb17757d38b0d3d6397cab4040bec545499bfdd2591bf273ed4beb223a04"
+      ],
+      "interval": [
+        17173,
+        17204
+      ],
+      "proof": "WiderH2Segment17173V32Part2.covered",
+      "source": "h2-cached-segment16949-v32-split/WiderH2Segment17173V32Part2.lean",
+      "sourceSHA256": "23d4c87f489820e59b6d413902d1eb8a66399908febee75bdc3810d44bca7d49"
+    },
+    {
+      "actualReceiptSHA256": "a58688c7ebdd810ede772c7da10837bc1919ff6878018541c3d0ba38a945ff94",
+      "artifact": [
+        "h2-cached-segment16949-v32-split/WiderH2Segment17205V32Part3.olean",
+        393488,
+        "a696430f642d1fe02dd345fb58394cac27cb870e3a74404cece78a1e1edfb657"
+      ],
+      "interval": [
+        17205,
+        17460
+      ],
+      "proof": "WiderH2Segment17205V32Part3.covered",
+      "source": "h2-cached-segment16949-v32-split/WiderH2Segment17205V32Part3.lean",
+      "sourceSHA256": "89611f598347ffd3f283c4a13e25fc40c626641afa57cae0819244128db8d5e2"
+    },
+    {
+      "actualReceiptSHA256": "0c4d36e8fa824df903585de759ec0dc8a623361ecc437df1c15462686741d4b8",
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment17461.olean",
+        759416,
+        "f58aac726ab552a4da9486d4478756383cfefb6572eee807a8355b95e06051e5"
+      ],
+      "interval": [
+        17461,
+        17972
+      ],
+      "proof": "WiderH2Segment17461.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment17461.lean",
+      "sourceSHA256": "6f22e7ac9d1feb4e2c24f13aede3a2f68bb5db8aeba38a64cd1ad4b0f2ed7f26"
+    },
+    {
+      "actualReceiptSHA256": "61afe226c8ccdec8a45566a719eab4beb89ba31ab18fa3f9e7209e5eba3b0f42",
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment17973V34Mixed.olean",
+        802024,
+        "9da81da42b6df4ae86af643e2f450d8793d761c04b80c2355c3ad1aee887f35c"
+      ],
+      "interval": [
+        17973,
+        18484
+      ],
+      "proof": "WiderH2Segment17973V34Mixed.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment17973V34Mixed.lean",
+      "sourceSHA256": "1a4f5cddbcb21c2f58a99507ceb5dc7382fdea6f2d5b2b3b3ba72ed69914bbac"
+    },
+    {
+      "actualReceiptSHA256": "d5915561ea85421feaa3820c1dadc524c03bf3b4b8ac91f63c94565348dc072e",
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment18485.olean",
+        759504,
+        "ea1daf8340d4b28f091ea5992048650ea9efce2ab943812a481805174f3689a4"
+      ],
+      "interval": [
+        18485,
+        18996
+      ],
+      "proof": "WiderH2Segment18485.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment18485.lean",
+      "sourceSHA256": "5e910a82d9483c04334fa6df75128c0f07eb028b323281f4b30e790451ec5a44"
+    },
+    {
+      "actualReceiptSHA256": "dd00bee79d3a1817251ca631b8b05a2cb0b2b442d7b2d583c8a46098364266a3",
+      "artifact": [
+        "h2-cached-segments-v79/WiderH2Segment18997.olean",
+        841128,
+        "c2fef1de70758e61d9ede01cdf349537497158be8553d508d33688105e5235aa"
+      ],
+      "interval": [
+        18997,
+        19508
+      ],
+      "proof": "WiderH2Segment18997.covered",
+      "source": "h2-cached-segments-v79/WiderH2Segment18997.lean",
+      "sourceSHA256": "4f23d37d08bd11bdcac3d1e4ac01310e4117ce059cc69f5c74644ba543be9830"
+    }
+  ],
+  "noNewCaseCredit": true,
+  "officialStockVerified": false,
+  "priorJoinActualSHA": "b8becf731600733b7b5e902ddf0702049e4d310a4c033f0824158b149e9330ac",
+  "range": [
+    13365,
+    19412
+  ],
+  "repaired": "Only zeta-reduce the local lets before introducing n; exact theorem/type preserved",
+  "source": [
+    "WiderV3FirstComplementV1.lean",
+    3859,
+    "d1ac7dc5f24e976d58ada5429fecb16d29af9655684ac6ba3caeaf9e1069bfe4"
+  ],
+  "verbatimV3H2DefinitionSHA256": "86a083adec6db63fb3ff96dcbe36a97688c5ce23cc9e9b419b2acd200c603a93",
+  "verifiedParentLedgerSHA256": "fb855a6bba9d10acab456830266d37632995f4909372fafab13cdec36a06c95b"
+}

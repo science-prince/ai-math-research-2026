@@ -1,0 +1,10 @@
+WiderV3FirstComplementV1.lean:87:22: error: Application type mismatch: The argument
+  n
+has type
+  ℕ → ℚ
+but is expected to have type
+  ℕ
+in the application
+  unconditional n
+'WiderV3FirstComplementV1.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderV3FirstComplementV1.firstComplement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

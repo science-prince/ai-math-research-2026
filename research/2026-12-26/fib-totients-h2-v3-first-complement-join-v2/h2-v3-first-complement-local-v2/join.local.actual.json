@@ -1,0 +1,48 @@
+{
+  "capKiB": 4456448,
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "deadlineSec": 150,
+  "elapsedSec": 3.0174,
+  "exit": 0,
+  "floorKiB": 1572864,
+  "guard": null,
+  "manifestSHA": "a645fe90483ccf771df1baaff5871cda5ba865ea04bb31702704e183e8636768",
+  "minAvailableKiB": 6890568,
+  "newCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderV3FirstComplementV1.firstComplement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderV3FirstComplementV1.unconditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2194500,
+  "pinnedProjectClosureSHA": "0449d1f30412644bff85e2c63bc0cffda325b16249c11345d8819a5280f4e2ca",
+  "previouslyCheckedCases": 6048,
+  "range": [
+    13365,
+    19412
+  ],
+  "rawSHA256": "db7ec8ae8240fbe16ee065d22a2450ccb9068ff5b71d2646b6f5863760c6f9d0",
+  "resultingArtifact": [
+    "WiderV3FirstComplementV1.olean",
+    312552,
+    "dace6b021d77a1f413010161e2dfa269d11d22967e389192d6e9b03490e3aab9"
+  ],
+  "source": [
+    "WiderV3FirstComplementV1.lean",
+    3859,
+    "d1ac7dc5f24e976d58ada5429fecb16d29af9655684ac6ba3caeaf9e1069bfe4"
+  ],
+  "standAloneLocalH2AssemblyVerified": true,
+  "startAvailableKiB": 7137024,
+  "unmodifiedV3CandidateSHA": "0fd18cc25ce62a58d4acc739cd51f83e479257eb0c5cdf41ffeb3990d97dde74",
+  "verbatimH2SHA": "86a083adec6db63fb3ff96dcbe36a97688c5ce23cc9e9b419b2acd200c603a93",
+  "warnings": []
+}

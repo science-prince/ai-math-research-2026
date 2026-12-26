@@ -1,0 +1,47 @@
+{
+  "capKiB": 4456448,
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "deadlineSec": 150,
+  "elapsedSec": 13.1076,
+  "exit": 1,
+  "floorKiB": 1572864,
+  "guard": null,
+  "manifestSHA": "2cc18282b04ca51decaf7a1613d8d7d63b3ada368ec09be346db3149d9aafa37",
+  "minAvailableKiB": 6660988,
+  "newCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderV3FirstComplementV1.firstComplement": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderV3FirstComplementV1.unconditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2183700,
+  "pinnedProjectClosureSHA": "0449d1f30412644bff85e2c63bc0cffda325b16249c11345d8819a5280f4e2ca",
+  "previouslyCheckedCases": 6048,
+  "range": [
+    13365,
+    19412
+  ],
+  "rawSHA256": "e5f761a9f32ce4d351e47b4fe9af3c421b389ad73c8846e56d26d06d6d5e575a",
+  "resultingArtifact": null,
+  "source": [
+    "WiderV3FirstComplementV1.lean",
+    3853,
+    "b6d1af4b74a20d7f19712f2e4f06db261231d1b51deb012ec31ad3a4b2e87493"
+  ],
+  "standAloneLocalH2AssemblyVerified": false,
+  "startAvailableKiB": 6922916,
+  "unmodifiedV3CandidateSHA": "0fd18cc25ce62a58d4acc739cd51f83e479257eb0c5cdf41ffeb3990d97dde74",
+  "verbatimH2SHA": "86a083adec6db63fb3ff96dcbe36a97688c5ce23cc9e9b419b2acd200c603a93",
+  "warnings": [
+    "WiderV3FirstComplementV1.lean:87:22: error: Application type mismatch: The argument"
+  ]
+}
