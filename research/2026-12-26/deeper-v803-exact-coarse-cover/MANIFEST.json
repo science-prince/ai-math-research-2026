@@ -1,0 +1,116 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1553,
+      "sha256": "a5e3a285a6c54b40d95f5eb7ab7e494bd987e447403532195ececb5b85426ec7"
+    },
+    "V803CoarseRefinement-strict.json": {
+      "bytes": 551,
+      "sha256": "c57af9010ffc0dafcf043ef268f09293902b39c97d45e2054777d8577cca2348"
+    },
+    "V803CoarseRefinement.lean": {
+      "bytes": 5621,
+      "sha256": "fed13c2127382848388817bf5f5f2e27d192d32855d29b36244d3edcd7d84fa7"
+    },
+    "V804CoarseA-strict.json": {
+      "bytes": 419,
+      "sha256": "10ad70eeb06b7eec759cb6b02e55fb26eeb8c326d765b64f14ab796b57d4188c"
+    },
+    "V804CoarseA.lean": {
+      "bytes": 10032,
+      "sha256": "cf893eab144618f33bd35360cd6c71b0d37aa6e8a10cd785914d1106b5200930"
+    },
+    "V804CoarseAll-strict.json": {
+      "bytes": 426,
+      "sha256": "7b7485700e1248d09b3dfe764f84d1c25b3604543fdfa7ac026110f1b72adc02"
+    },
+    "V804CoarseAll.lean": {
+      "bytes": 557,
+      "sha256": "7f2a816a62ca0b1f689020f065400aac76ef9b989a70ed420a93da3c24c4ba78"
+    },
+    "V804CoarseB-strict.json": {
+      "bytes": 419,
+      "sha256": "5cb896eddd2c1ea4faebf8323f44f6d0748716726d50cff30deac4fd2ede317b"
+    },
+    "V804CoarseB.lean": {
+      "bytes": 22336,
+      "sha256": "35089e976e1688e4bed63733f6bf10f78c5feaf4d24e3255edcd8808c4973abb"
+    },
+    "V804CoarseC-strict.json": {
+      "bytes": 419,
+      "sha256": "f0c80b41bb5bf9e6ec8bf8a044019711a727821d7e25076719fc98c3e86b4c67"
+    },
+    "V804CoarseC.lean": {
+      "bytes": 14676,
+      "sha256": "674daa5bdb082188002098be671949494527bd32760fa7f95ce15abe3008646c"
+    },
+    "V804CoarseD-strict.json": {
+      "bytes": 419,
+      "sha256": "ef5d5e12d4c59fef235d72e2184b54f77dd91a65ce5a686d72bca7221beff289"
+    },
+    "V804CoarseD.lean": {
+      "bytes": 24026,
+      "sha256": "90967275cc352997c3fced4b03eb8d2d5480910be3d25d285c2f496b0d32eda2"
+    },
+    "V804CoarseE-strict.json": {
+      "bytes": 419,
+      "sha256": "e71dea19e6d26ab5a78e6b52689297b9b5999950efafdf3c33f4c5f68e46c66a"
+    },
+    "V804CoarseE.lean": {
+      "bytes": 25575,
+      "sha256": "1049116eb7521c52462391d130d2cd7e63c0a8a563cfd0c3744c4e649ed18305"
+    },
+    "V804CoarseF-strict.json": {
+      "bytes": 418,
+      "sha256": "b85b325ba57437cbdf4ea17efb220f9029e2433eb1a300190559bf0c2aaf0c99"
+    },
+    "V804CoarseF.lean": {
+      "bytes": 10280,
+      "sha256": "85597db68a5d64cac3a60d32ab0f922776536c5daa05389bb4eb8b7db3b76fa8"
+    },
+    "V804CoarseInventory-strict.json": {
+      "bytes": 406,
+      "sha256": "8ce564bf0aa3b47fe2f9e9799214f7e31960372d97a47d765b646eb0c6b15c88"
+    },
+    "V804CoarseInventory.lean": {
+      "bytes": 9526,
+      "sha256": "1786eef6db6aa5d8f544d0efd1a6c8994895d6247d7949188f774c8103e856ec"
+    },
+    "exact-coarse-routes.json": {
+      "bytes": 79170,
+      "sha256": "468a010de622b088d61056bf3cf74c6e86c8d14f8603950630ed0d1de7ba7bce"
+    },
+    "generate-coarse-routing.py": {
+      "bytes": 8067,
+      "sha256": "6c8dd9ce4d71ef1f8d3bcd40e2ea90595e94d1307378002568d6e16e07d36d59"
+    },
+    "verify-saved.py": {
+      "bytes": 2482,
+      "sha256": "7414f82c9c962d02e920df9fc62bfd9a2ae4182e48a0fcda2c07702963eab510"
+    },
+    "verify-strict.py": {
+      "bytes": 3341,
+      "sha256": "f02e7348e3409d22655ffa2d2c09aeda42bc2f5ae6183f8ed3679251050f743f"
+    }
+  },
+  "dependencies": {
+    "20261225-deeper-v656-paper/v665-eight-box-correlated-cycle-certificate.json": {
+      "bytes": 16167,
+      "sha256": "eebd4ff3186fd42f9a897ca48036c4499c5c850a7d1f66cc85c9abc208474e25"
+    },
+    "20261225-deeper-v656-paper/v714r1-middle-end-to-end-incidence-cover-ledger.py": {
+      "bytes": 10314,
+      "sha256": "bcde6e5f14bb1a6b07195b277115d332ded904401973e7e347b04dffe177e357"
+    },
+    "20261226-deeper-v795-exact-kink-boundary/MANIFEST.json": {
+      "bytes": 1470,
+      "sha256": "ed1d2917b5359a31a51dffab73f32e47595e002e6f9dcf330086d317d700dc04"
+    },
+    "20261226-deeper-v800-coarse-flat/MANIFEST.json": {
+      "bytes": 4481,
+      "sha256": "2681f00893944dbf0b4cc4ce55ad5dd237de1932e9defff2a9a03fff2138680f"
+    }
+  },
+  "scope": "full 216 initial signed chart/radial incidence cover conditional on 31 specific residuals, no official proof",
+  "stage": "V803-V804"
+}
