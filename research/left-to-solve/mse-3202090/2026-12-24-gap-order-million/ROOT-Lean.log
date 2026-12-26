@@ -1,0 +1,19 @@
+'MSE3202090.smallPowStepInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.smallPowInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.smallPowGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.smallPowNoUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.smallPowHyp' depends on axioms: [propext, Quot.sound]
+'MSE3202090.qnormMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.stripAlpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.stripBar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.splitNormCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.intSqPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.intSqNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.normOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.lucAlpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.lucLinearJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.lucDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSE3202090.finiteLucas' does not depend on any axioms
+'MSE3202090.lucWitness3' does not depend on any axioms
+'MSE3202090.lucWitness5' does not depend on any axioms
+'MSE3202090.knownSolution' does not depend on any axioms

@@ -1,0 +1,9 @@
+quadratic cases 15 [(16, 3, 5), (280, 5, 7)]
+whole form count 248804566 max h 2088 independent form checks 1097
+form hash de694938439bbdd63695cbebd44382b47298e3f7c4bea45428e0c11e23a7cf20
+twopower h gaps 18554 (gap,n) classes 715306 nonempty 715291 max q 29539911 max p 30512497 candidate q list 235700
+mod q^2 candidate hash e543f0a5976ed80c3016f433ac2378f99367d78dacb88d12621ff6bfcd79b604
+first/last mod q^2 candidates [(28680, 28921, 241, 3, None), (41926, 42023, 97, 69, None), (45186, 45259, 73, 3, None)] [(938706, 939019, 313, 27, None), (975916, 976013, 97, 57, None), (997498, 997739, 241, 29, None)]
+candidate (c,n,q) scans 5468973757 prime pair rows 1079608824 v2 pass 257423225 mod q survivors 26934 mod q^2 survivors 70 even-m solutions []
+Verified using parity/class-order reductions: unique (13,3,3,7) for gap >= 2 and <= 1000000 in 327.152 s
+
