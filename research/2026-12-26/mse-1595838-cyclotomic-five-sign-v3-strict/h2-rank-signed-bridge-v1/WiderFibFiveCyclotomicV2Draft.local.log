@@ -1,0 +1,228 @@
+WiderFibFiveCyclotomicV2Draft.lean:11:30: error: unknown tactic
+WiderFibFiveCyclotomicV2Draft.lean:11:26: error: unsolved goals
+R : Type u_1
+inst✝ : CommRing R
+u w : R
+hu : u ^ 2 + u = 1
+hw : w ^ 2 = u * w - 1
+⊢ u ^ 2 - 1 = -u
+WiderFibFiveCyclotomicV2Draft.lean:10:39: error: unsolved goals
+R : Type u_1
+inst✝ : CommRing R
+u w : R
+hu : u ^ 2 + u = 1
+hw : w ^ 2 = u * w - 1
+hua : u ^ 2 - 1 = -u
+⊢ w ^ 4 = u - w ∧ w ^ 5 = 1 ∧ w ^ 2 + w ^ 3 = -u - 1
+WiderFibFiveCyclotomicV2Draft.lean:70:6: error: Type mismatch: After simplification, term
+  Eq.trans (add_comm (w ^ 4) w) (Eq.symm hu0)
+ has type
+  w ^ 4 + w = u
+but is expected to have type
+  w ^ 4 + w ^ (4 * 4 % 5) = u
+WiderFibFiveCyclotomicV2Draft.lean:106:26: error: unsolved goals
+case re
+p : ℕ
+hp : Nat.Prime p
+hp5 : 5 < p
+this : Fact (Nat.Prime p) := { out := hp }
+K : Type := ZMod p
+U : Type := QuadraticAlgebra K 1 (-1)
+u0 : U := { re := 0, im := 1 }
+T : Type := QuadraticAlgebra U (-1) u0
+w : T := { re := 0, im := 1 }
+g : U →+* T := algebraMap U T
+f : K →+* U := algebraMap K U
+C : K →+* T := g.comp f
+u : T := g u0
+d : T := 1 + 2 * u
+chi : K := 5 ^ (p / 2)
+s : K := if positive p then 1 else -1
+⊢ ({ re := 0, im := 1 } * { re := 0, im := 1 } + { re := 0, im := 1 }).re = 1
+
+case im
+p : ℕ
+hp : Nat.Prime p
+hp5 : 5 < p
+this : Fact (Nat.Prime p) := { out := hp }
+K : Type := ZMod p
+U : Type := QuadraticAlgebra K 1 (-1)
+u0 : U := { re := 0, im := 1 }
+T : Type := QuadraticAlgebra U (-1) u0
+w : T := { re := 0, im := 1 }
+g : U →+* T := algebraMap U T
+f : K →+* U := algebraMap K U
+C : K →+* T := g.comp f
+u : T := g u0
+d : T := 1 + 2 * u
+chi : K := 5 ^ (p / 2)
+s : K := if positive p then 1 else -1
+⊢ ({ re := 0, im := 1 } * { re := 0, im := 1 } + { re := 0, im := 1 }).im = 0
+WiderFibFiveCyclotomicV2Draft.lean:110:25: error: unsolved goals
+case re.re
+p : ℕ
+hp : Nat.Prime p
+hp5 : 5 < p
+this : Fact (Nat.Prime p) := { out := hp }
+K : Type := ZMod p
+U : Type := QuadraticAlgebra K 1 (-1)
+u0 : U := { re := 0, im := 1 }
+T : Type := QuadraticAlgebra U (-1) u0
+w : T := { re := 0, im := 1 }
+g : U →+* T := algebraMap U T
+f : K →+* U := algebraMap K U
+C : K →+* T := g.comp f
+u : T := g u0
+d : T := 1 + 2 * u
+chi : K := 5 ^ (p / 2)
+s : K := if positive p then 1 else -1
+hu0 : u0 ^ 2 + u0 = 1
+hu : u ^ 2 + u = 1
+⊢ ({ re := 0, im := 1 } * { re := 0, im := 1 }).re.re = ((algebraMap U T) u0 * { re := 0, im := 1 } - 1).re.re
+
+case re.im
+p : ℕ
+hp : Nat.Prime p
+hp5 : 5 < p
+this : Fact (Nat.Prime p) := { out := hp }
+K : Type := ZMod p
+U : Type := QuadraticAlgebra K 1 (-1)
+u0 : U := { re := 0, im := 1 }
+T : Type := QuadraticAlgebra U (-1) u0
+w : T := { re := 0, im := 1 }
+g : U →+* T := algebraMap U T
+f : K →+* U := algebraMap K U
+C : K →+* T := g.comp f
+u : T := g u0
+d : T := 1 + 2 * u
+chi : K := 5 ^ (p / 2)
+s : K := if positive p then 1 else -1
+hu0 : u0 ^ 2 + u0 = 1
+hu : u ^ 2 + u = 1
+⊢ ({ re := 0, im := 1 } * { re := 0, im := 1 }).re.im = ((algebraMap U T) u0 * { re := 0, im := 1 } - 1).re.im
+
+case im.re
+p : ℕ
+hp : Nat.Prime p
+hp5 : 5 < p
+this : Fact (Nat.Prime p) := { out := hp }
+K : Type := ZMod p
+U : Type := QuadraticAlgebra K 1 (-1)
+u0 : U := { re := 0, im := 1 }
+T : Type := QuadraticAlgebra U (-1) u0
+w : T := { re := 0, im := 1 }
+g : U →+* T := algebraMap U T
+f : K →+* U := algebraMap K U
+C : K →+* T := g.comp f
+u : T := g u0
+d : T := 1 + 2 * u
+chi : K := 5 ^ (p / 2)
+s : K := if positive p then 1 else -1
+hu0 : u0 ^ 2 + u0 = 1
+hu : u ^ 2 + u = 1
+⊢ ({ re := 0, im := 1 } * { re := 0, im := 1 }).im.re = ((algebraMap U T) u0 * { re := 0, im := 1 } - 1).im.re
+
+case im.im
+p : ℕ
+hp : Nat.Prime p
+hp5 : 5 < p
+this : Fact (Nat.Prime p) := { out := hp }
+K : Type := ZMod p
+U : Type := QuadraticAlgebra K 1 (-1)
+u0 : U := { re := 0, im := 1 }
+T : Type := QuadraticAlgebra U (-1) u0
+w : T := { re := 0, im := 1 }
+g : U →+* T := algebraMap U T
+f : K →+* U := algebraMap K U
+C : K →+* T := g.comp f
+u : T := g u0
+d : T := 1 + 2 * u
+chi : K := 5 ^ (p / 2)
+s : K := if positive p then 1 else -1
+hu0 : u0 ^ 2 + u0 = 1
+hu : u ^ 2 + u = 1
+⊢ ({ re := 0, im := 1 } * { re := 0, im := 1 }).im.im = ((algebraMap U T) u0 * { re := 0, im := 1 } - 1).im.im
+WiderFibFiveCyclotomicV2Draft.lean:130:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d ^ 2
+in the target expression
+  C chi * C 5 = C chi * (d * d)
+
+p : ℕ
+hp : Nat.Prime p
+hp5 : 5 < p
+this : Fact (Nat.Prime p) := { out := hp }
+K : Type := ZMod p
+U : Type := QuadraticAlgebra K 1 (-1)
+u0 : U := { re := 0, im := 1 }
+T : Type := QuadraticAlgebra U (-1) u0
+w : T := { re := 0, im := 1 }
+g : U →+* T := algebraMap U T
+f : K →+* U := algebraMap K U
+C : K →+* T := g.comp f
+u : T := g u0
+d : T := 1 + 2 * u
+chi : K := 5 ^ (p / 2)
+s : K := if positive p then 1 else -1
+hu0 : u0 ^ 2 + u0 = 1
+hu : u ^ 2 + u = 1
+hw : w ^ 2 = u * w - 1
+d2 : d ^ 2 = C 5
+pOdd : p % 2 = 1
+hP : d ^ p = C chi * d
+hQ : d ^ p = C s * d
+⊢ C chi * C 5 = C chi * (d * d)
+WiderFibFiveCyclotomicV2Draft.lean:133:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d ^ 2
+in the target expression
+  C s * (d * d) = C s * C 5
+
+p : ℕ
+hp : Nat.Prime p
+hp5 : 5 < p
+this : Fact (Nat.Prime p) := { out := hp }
+K : Type := ZMod p
+U : Type := QuadraticAlgebra K 1 (-1)
+u0 : U := { re := 0, im := 1 }
+T : Type := QuadraticAlgebra U (-1) u0
+w : T := { re := 0, im := 1 }
+g : U →+* T := algebraMap U T
+f : K →+* U := algebraMap K U
+C : K →+* T := g.comp f
+u : T := g u0
+d : T := 1 + 2 * u
+chi : K := 5 ^ (p / 2)
+s : K := if positive p then 1 else -1
+hu0 : u0 ^ 2 + u0 = 1
+hu : u ^ 2 + u = 1
+hw : w ^ 2 = u * w - 1
+d2 : d ^ 2 = C 5
+pOdd : p % 2 = 1
+hP : d ^ p = C chi * d
+hQ : d ^ p = C s * d
+⊢ C s * (d * d) = C s * C 5
+WiderFibFiveCyclotomicV2Draft.lean:111:32: error: This simp argument is unused:
+  QuadraticAlgebra.re_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, w, g, pow_two, QuadraticAlgebra.im_one, QuadraticAlgebra.algebraMap_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WiderFibFiveCyclotomicV2Draft.lean:111:56: error: This simp argument is unused:
+  QuadraticAlgebra.im_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, w, g, pow_two, QuadraticAlgebra.re_one, QuadraticAlgebra.algebraMap_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WiderFibFiveCyclotomicV2Draft.lean:112:6: error: This simp argument is unused:
+  QuadraticAlgebra.algebraMap_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, w, g, pow_two, QuadraticAlgebra.re_one, QuadraticAlgebra.im_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'WiderFibFiveCyclotomicV2Draft.rootFiveFrobenius' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WiderFibFiveCyclotomicV2Draft.eulerFiveWithoutReciprocity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

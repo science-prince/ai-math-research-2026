@@ -1,0 +1,43 @@
+{
+  "diagnostics": [],
+  "exit": 0,
+  "guard": null,
+  "minAvailableKiB": 7224752,
+  "module": 11,
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderFibFiveCyclotomicV3Draft.eulerFiveWithoutReciprocity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibFiveCyclotomicV3Draft.rootFiveFrobenius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2205340,
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedPrerequisiteReceipts": {},
+  "pinnedWheelActualSHA": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+  "rawBytes": 228,
+  "rawSHA256": "1a5d0d2055c2e2c77ff36e23849a13b165d20dc806229d8d435b3fcc234c9efe",
+  "resultingArtifacts": [
+    [
+      "WiderFibFiveCyclotomicV3Draft.olean",
+      631488,
+      "b39139337f0a80564e958340c7f0c2aaa663ab7364e76488dc5414f54e209903"
+    ]
+  ],
+  "source": [
+    "WiderFibFiveCyclotomicV3Draft.lean",
+    6539,
+    "d61bc175a1b245b8cf2c257e9e583befd7011075797f1323f6d565268527fff0"
+  ],
+  "startAvailableKiB": 7472360,
+  "strictGenericDraftVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 6.064
+}

@@ -1,0 +1,51 @@
+{
+  "diagnostics": [
+    "WiderFibFiveCyclotomicV2Draft.lean:11:30: error: unknown tactic",
+    "WiderFibFiveCyclotomicV2Draft.lean:11:26: error: unsolved goals",
+    "WiderFibFiveCyclotomicV2Draft.lean:10:39: error: unsolved goals",
+    "WiderFibFiveCyclotomicV2Draft.lean:70:6: error: Type mismatch: After simplification, term",
+    "WiderFibFiveCyclotomicV2Draft.lean:106:26: error: unsolved goals",
+    "WiderFibFiveCyclotomicV2Draft.lean:110:25: error: unsolved goals",
+    "WiderFibFiveCyclotomicV2Draft.lean:130:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+    "WiderFibFiveCyclotomicV2Draft.lean:133:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+    "WiderFibFiveCyclotomicV2Draft.lean:111:32: error: This simp argument is unused:",
+    "WiderFibFiveCyclotomicV2Draft.lean:111:56: error: This simp argument is unused:",
+    "WiderFibFiveCyclotomicV2Draft.lean:112:6: error: This simp argument is unused:"
+  ],
+  "exit": 1,
+  "guard": null,
+  "minAvailableKiB": 6589832,
+  "module": 10,
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderFibFiveCyclotomicV2Draft.eulerFiveWithoutReciprocity": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibFiveCyclotomicV2Draft.rootFiveFrobenius": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2200428,
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedPrerequisiteReceipts": {},
+  "pinnedWheelActualSHA": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+  "rawBytes": 6942,
+  "rawSHA256": "760864496cb9528a5e49ab2f96eb193fe69c923bc3904bc47b3d16877b5202a1",
+  "resultingArtifacts": [],
+  "source": [
+    "WiderFibFiveCyclotomicV2Draft.lean",
+    5771,
+    "57ee467f550c725c411d0d3d7ebb0cae1ff4f21ca651e15bb99ef788c1e5ab2b"
+  ],
+  "startAvailableKiB": 6821708,
+  "strictGenericDraftVerified": false,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 5.0273
+}

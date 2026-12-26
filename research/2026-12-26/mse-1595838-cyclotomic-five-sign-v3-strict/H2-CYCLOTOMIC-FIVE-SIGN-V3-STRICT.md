@@ -1,0 +1,7 @@
+# Checked Euler sign in the finite Fibonacci residue proof
+
+The exact local Lean V3 module verifies two generic declarations. In a characteristic-p ring, the fifth-root conjugacy calculation gives the sign on the quadratic element `1+2u`. The instantiation in a two-step quadratic algebra over ZMod p then proves, for every prime p>5, `(5 : ZMod p)^(p/2) = 1` exactly on the chosen positive residues p mod 5 in {1,4}, and equals −1 otherwise. The argument uses the identities `u²+u=1`, `w²=u w−1` and `w⁵=1`, ordinary Frobenius, and cancellation of nonzero 5. This is a formal implementation of the classical sign criterion, not a new number-theory theorem or use of a checked numerical oracle. It avoids relying on an uninstalled quadratic reciprocity module.
+
+Lean 4.33.1, trust zero and warnings-as-errors: EXIT0 in 6.064 seconds with peak RSS 2,205,340 KiB and no diagnostic or guard stop. Both public axiom lists are [propext, Classical.choice, Quot.sound] only. Compiled artifact 631,488 bytes with SHA256 `b39139337f0a80564e958340c7f0c2aaa663ab7364e76488dc5414f54e209903`; actual proof receipt and log preserve this exactly. The earlier failing V2 evidence remains separate.
+
+This plugs into the already verified Fibonacci neighbor sign and even/odd scalar bounds, once their final signed progression adapter is actually checked. It is not itself a verified original Fibonacci totient comparison, and adds zero unique local cases or official verdicts.
