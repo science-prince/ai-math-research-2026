@@ -1,0 +1,23 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'LCAFree.feasibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider37.stripStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider37.stripNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider37.addStar' depends on axioms: [propext, Quot.sound]
+'Wider37.addStars' depends on axioms: [propext, Quot.sound]
+'Wider37.massWithStars' depends on axioms: [propext, Quot.sound]
+'Wider37.slackIdentity' depends on axioms: [propext, Quot.sound]
+'Wider37.positiveHubLossZero' depends on axioms: [propext, Quot.sound]
+'Wider37.normalScores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider37.goodWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+bounded_cores=63246
+compared_lengths=99737
+core_instances=3034
+edgeless_instances=120
+explicit_tail_checks=23234
+instances=5516
+neutral-edge_instances=2122
+neutral-hub_instances=240
+nontrivial_gcd=3032
+sharp_period_graphs=9
+sharp_period_lengths=369
+case_transcript_sha256=9efff2f29cd0f0a1f3bd1dc4b524ea15ae5b226b7f5d7b6afdada3fc1747a001
