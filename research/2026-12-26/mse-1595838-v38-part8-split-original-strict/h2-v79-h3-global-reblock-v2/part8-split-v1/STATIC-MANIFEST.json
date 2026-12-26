@@ -1,0 +1,82 @@
+{
+  "join": {
+    "expectedAudit": "WiderH2V38Part08Split.covered",
+    "requiresBothPreviousStrictSuccessful": true,
+    "source": [
+      "WiderH2V38Part08Split.lean",
+      254,
+      "1fef892e47fa78f9dda81fa6ec0574365092d3894227afda9b20753d4e49bd5f"
+    ]
+  },
+  "originalHypothesisSource": [
+    "WiderH2V38Part08.lean",
+    18178,
+    "2c12777f3f8fc24f6c94273cd56b1f1266a869042412f4cade7fa72bfed1ffc0"
+  ],
+  "originalRange": [
+    22261,
+    22772
+  ],
+  "parts": [
+    {
+      "expectedAudit": "WiderH2V38Part08A.covered",
+      "proxy": 853,
+      "routeSHA256": "eb9588e0944ceab85a410d11a37c7b727ec5afe7795fe146bdd64b1b54d757ed",
+      "routeStarts": [
+        22261,
+        22293,
+        22325,
+        22357,
+        22389,
+        22421,
+        22453,
+        22485,
+        22517,
+        22549
+      ],
+      "scope": [
+        22261,
+        22580
+      ],
+      "source": [
+        "WiderH2V38Part08A.lean",
+        9501,
+        "ca616694a45fa02b4db4b5e8ee2a7e3a95d361e1258501622671e3d55c476c9e"
+      ],
+      "untouchedResiduals": [
+        22495,
+        22505
+      ]
+    },
+    {
+      "expectedAudit": "WiderH2V38Part08B.covered",
+      "proxy": 4274,
+      "routeSHA256": "e51a975df8b3adb398a616bf748e950b4f2d2ccca7b65a54529d19a1ec2370e7",
+      "routeStarts": [
+        22581,
+        22613,
+        22645,
+        22677,
+        22709,
+        22741
+      ],
+      "scope": [
+        22581,
+        22772
+      ],
+      "source": [
+        "WiderH2V38Part08B.lean",
+        8908,
+        "53ecbee1a880d4219cca907fb55a65943cab080d4d5609087af7aad4c7d7c7a3"
+      ],
+      "untouchedResiduals": [
+        22723,
+        22724,
+        22745,
+        22747
+      ]
+    }
+  ],
+  "previousLedgerSHA": "b9e3909213b002b38f210f1d599b1adb6e5c5f763cff54be5451c9120425741c",
+  "scope": "Static unchanged source split only. No checked module, no new coverage or official submission."
+}

@@ -1,0 +1,59 @@
+{
+  "candidateSplitSHA": "088e2b24a384e9e67a374bfbdbcae1d2ddfea11474dadbcf9c894877d3cb5888",
+  "coreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "diagnostics": [],
+  "digestOfGuardScript": "88060cdbe0d1fff9f649fb1ade449d7759aaf23293929a442d43bdcde7f3d856",
+  "exit": 0,
+  "expectedAudit": "WiderH2V38Part08B.covered",
+  "guard": null,
+  "maxRSSKiB": 4456448,
+  "minAvailableFloorKiB": 1572864,
+  "minAvailableKiB": 6317300,
+  "newComparisonCases": 192,
+  "officialStockVerified": false,
+  "oldProbeProxy": 4274,
+  "parsedAudits": {
+    "WiderH2V38Part08B.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "partTag": "B",
+  "peakRSSKiB": 3116432,
+  "previousSplitEvidence": [
+    [
+      "A",
+      "19955b7b96161f94c8ef81757483cb4830a34029ae248ffae401bd1a87198611",
+      [
+        22261,
+        22580
+      ]
+    ]
+  ],
+  "priorLedgerSHA": "b9e3909213b002b38f210f1d599b1adb6e5c5f763cff54be5451c9120425741c",
+  "range": [
+    22581,
+    22772
+  ],
+  "rawBytes": 87,
+  "rawSHA256": "895fa72cf5090bd5e0a199b2fe366b6e9dbc165a7edc5e866c101f39cfa37fde",
+  "requiredStartAvailableKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderH2V38Part08B.olean",
+      386912,
+      "1b85bacf29e7dd4fe0e86482c66813603b8869610e4cbdad793e4f10aa7c9db2"
+    ]
+  ],
+  "source": [
+    "WiderH2V38Part08B.lean",
+    8908,
+    "53ecbee1a880d4219cca907fb55a65943cab080d4d5609087af7aad4c7d7c7a3"
+  ],
+  "startAvailableKiB": 7428244,
+  "strictModuleVerified": true,
+  "timeoutSec": 180,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 36.0053
+}
