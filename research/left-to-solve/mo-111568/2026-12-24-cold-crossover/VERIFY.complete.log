@@ -1,0 +1,36 @@
+Cold.lean: OK
+RESULT.md: OK
+replay.py: OK
+verify.sh: OK
+'Cold.complement_constant_impossible' depends on axioms: [propext, Quot.sound]
+'Cold.adjacent_integer_cluster' depends on axioms: [propext, Quot.sound]
+'Cold.nn_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.mono_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.aff_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.prod_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.phase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.phase_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.hard_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.hard_round_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.square_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.fair_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.fair_round_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.h_triangle_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.integrate_bound_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.product_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.trace_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.partition_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.zero_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.derivative_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.lambda0_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.phi_exponent_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.mixture_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.run_count_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cold.tail_4moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+literal cycle words: 131068 ; run/transfer coefficients: 16468
+exact uniform objective: ideals 7836132 ; literal supports 65808
+rational α, β₂, total intervals: ['0.17082038915566344', '0.1708204073522653', '0.12609902830325376', '0.12609904469024547', '0.2969194174589172', '0.29691945204251075']
+exact finite two-weight rank couplings: 12 (decimal log display only)
+dyadic witnesses on both sides: 2744 3977 ; 32 integer mantissa bins: [265, 258, 251, 242, 235, 231, 223, 219, 213, 210, 201, 200, 193, 190, 185, 181, 179, 174, 171, 168, 163, 162, 160, 154, 153, 149, 148, 146, 143, 139, 138, 137]
+transcript SHA256: f9ff89d6f0cd40d6016c17ec224549510fe5ed6ad433004291ad2ef65f37df68
+PASS
