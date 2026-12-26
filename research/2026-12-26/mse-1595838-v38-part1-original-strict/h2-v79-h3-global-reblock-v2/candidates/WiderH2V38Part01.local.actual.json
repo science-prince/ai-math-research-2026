@@ -1,0 +1,50 @@
+{
+  "candidateManifestSHA": "d9440a247957e36e6a450e7cdb7f5e4156bea08d94b443e561dc5212c5902ed1",
+  "coreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "diagnostics": [],
+  "digestOfGuardScript": "84fec9bacf41a2708ea9f1805f8f68755744b889862f154422cc9102ecad6bc2",
+  "exit": 0,
+  "expectedAudit": "WiderH2V38Part01.covered",
+  "guard": null,
+  "maxRSSKiB": 4456448,
+  "minAvailableFloorKiB": 1572864,
+  "minAvailableKiB": 5794512,
+  "newComparisonCases": 384,
+  "officialStockVerified": false,
+  "oldProbeProxy": 4162,
+  "parsedAudits": {
+    "WiderH2V38Part01.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "part": 1,
+  "peakRSSKiB": 3607712,
+  "primaryPlanSHA": "351febad5a1ae19b7a08e70611db4fe73b45264bd7df27a56f3b6836f6bc1c13",
+  "priorLedgerSHA": "37635cc4d31cd221c41a442a1aaed38eea1f2d56bee606e84fe8fe97b14fa8cc",
+  "range": [
+    20021,
+    20404
+  ],
+  "rawBytes": 86,
+  "rawSHA256": "8aa9460e800991ccb00452f9f74823c2450b23ae903aed9e0a92a56a47110fdb",
+  "requiredStartAvailableKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderH2V38Part01.olean",
+      626032,
+      "73f0d3053c091f47d30a4c9bc5a0595af6b8d405b4fed337724aeb38176cb620"
+    ]
+  ],
+  "source": [
+    "WiderH2V38Part01.lean",
+    13195,
+    "f2b5edeb2c7a94a73e68d96a817cae437211e5271e47a135f556904826bb0c4e"
+  ],
+  "startAvailableKiB": 7545512,
+  "strictOriginalSubwindowVerified": true,
+  "timeoutSec": 180,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 54.8597
+}

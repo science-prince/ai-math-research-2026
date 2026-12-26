@@ -1,0 +1,312 @@
+{
+  "plans": [
+    {
+      "expectedAudit": "WiderH2V38Part01.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        20021,
+        20404
+      ],
+      "oldProbeProxy": 4162,
+      "part": 1,
+      "source": [
+        "WiderH2V38Part01.lean",
+        13195,
+        "f2b5edeb2c7a94a73e68d96a817cae437211e5271e47a135f556904826bb0c4e"
+      ],
+      "unchangedRouteSHA": "60017ce39124996a06b88e35dfdadf20df119d6f08e6e0662ad87f069e3467d1"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part02.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        20405,
+        20916
+      ],
+      "oldProbeProxy": 3772,
+      "part": 2,
+      "source": [
+        "WiderH2V38Part02.lean",
+        18106,
+        "92acdd42b0dad6832c0a7e9263bb604a182bc69fe43be6a31ff4d976b3f6ca8b"
+      ],
+      "unchangedRouteSHA": "bded8f2b9b216fd136199286d2f7e8b431a73a9b4f41307f2aa57a930e0d4285"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part03.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        20917,
+        20948
+      ],
+      "oldProbeProxy": 4828,
+      "part": 3,
+      "source": [
+        "WiderH2V38Part03.lean",
+        2139,
+        "bbf9d79c397533f98d380fdb5911074d60124307020cf8a03c5449d4d8454e38"
+      ],
+      "unchangedRouteSHA": "840d8748293615b442af7251258c9ac053c171d9ccae04df672ab7b6959bbfac"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part04.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        20949,
+        21236
+      ],
+      "oldProbeProxy": 4091,
+      "part": 4,
+      "source": [
+        "WiderH2V38Part04.lean",
+        9980,
+        "204f09110d64ce079cdaf1d226b5b39a721d0c8fef0f89a9e68df04a9e330421"
+      ],
+      "unchangedRouteSHA": "c8ff21504d978606ab66c08d61c5f73795d7baa9acc4b3c7033445218ff87c08"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part05.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        21237,
+        21332
+      ],
+      "oldProbeProxy": 4287,
+      "part": 5,
+      "source": [
+        "WiderH2V38Part05.lean",
+        4635,
+        "82f718c886bf5c413d37cea818221fc8f050774d8db30bd0e3ce60ea9fdeb415"
+      ],
+      "unchangedRouteSHA": "a54ceff0a0932f25fdd75bbe772677f9221e4f90f369f9176010f5481e6c0a65"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part06.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        21333,
+        21748
+      ],
+      "oldProbeProxy": 3369,
+      "part": 6,
+      "source": [
+        "WiderH2V38Part06.lean",
+        15062,
+        "4ed942c9a140189e1206e2b41b6665e617a63dbb342e2355b61aef7de4332e3b"
+      ],
+      "unchangedRouteSHA": "c95d344044c867d92d16c35e552586e6ce7ec69653dd89ab5d6990666a1615c3"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part07.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        21749,
+        22260
+      ],
+      "oldProbeProxy": 4551,
+      "part": 7,
+      "source": [
+        "WiderH2V38Part07.lean",
+        19464,
+        "ef838a620abb475832e564c2122c95355c1a22bf152ce94bec17738ac04f3500"
+      ],
+      "unchangedRouteSHA": "a89bfec183ba921aad5ff5d4ab3b23f056c020d2c5b216c4323a29c078ac75a7"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part08.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        22261,
+        22772
+      ],
+      "oldProbeProxy": 5127,
+      "part": 8,
+      "source": [
+        "WiderH2V38Part08.lean",
+        18178,
+        "2c12777f3f8fc24f6c94273cd56b1f1266a869042412f4cade7fa72bfed1ffc0"
+      ],
+      "unchangedRouteSHA": "01a1e76d345c1ef6ab74d7767f25448cb7fa3c88b8a329621566d98ddc7eda84"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part09.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        22773,
+        22868
+      ],
+      "oldProbeProxy": 4332,
+      "part": 9,
+      "source": [
+        "WiderH2V38Part09.lean",
+        5770,
+        "6c3fa41a60664039601c20b9d9f7d7fb01ca78a39f2b2475699b00159a1f4d08"
+      ],
+      "unchangedRouteSHA": "8c5076604bfd2a146b9499f96b1ea92f4d04ace8a6e73eecef46538a802a5fb9"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part10.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        22869,
+        23028
+      ],
+      "oldProbeProxy": 2533,
+      "part": 10,
+      "source": [
+        "WiderH2V38Part10.lean",
+        6018,
+        "6238e3a7119f155e353cdb61ac3264ca82eccafb58ffd58efb0e4190c1c5903a"
+      ],
+      "unchangedRouteSHA": "a0ba8351115a9ae421205e69096a8d8118cdd9d04d039668b3eaae965c6749c6"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part11.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        23029,
+        23060
+      ],
+      "oldProbeProxy": 4191,
+      "part": 11,
+      "source": [
+        "WiderH2V38Part11.lean",
+        3198,
+        "8ed3b8530ca28014c8e14a2aa7c7a99a441a5c1ce030600338528398b5ae2851"
+      ],
+      "unchangedRouteSHA": "2fe00f6689f70e33134df88794fe3e79fd11091dae302e953ddafdd88f4da400"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part12.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        23061,
+        23412
+      ],
+      "oldProbeProxy": 3065,
+      "part": 12,
+      "source": [
+        "WiderH2V38Part12.lean",
+        13480,
+        "a48983e9e2f729f2f4b3be13cfd32b685b076f52b36ffb0d114f9c0b291224cd"
+      ],
+      "unchangedRouteSHA": "5d55f7c74c24c5200ec482a98d832d212127882a129c2a0c375121f15e2f7ee4"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part13.covered",
+      "hard23869Imported": true,
+      "imports": [
+        "WiderH2AdaptiveDevCore",
+        "WiderRaw23869ComparisonV9"
+      ],
+      "interval": [
+        23413,
+        23924
+      ],
+      "oldProbeProxy": 4858,
+      "part": 13,
+      "source": [
+        "WiderH2V38Part13.lean",
+        16390,
+        "48001331a5dd92d1ec65670f9fd58ebf709c2af18d9cf883477ff4dd5c00669d"
+      ],
+      "unchangedRouteSHA": "f408d5a67ced00f862c6a29e4c849efa6c24bce2606b217e14375d6af91abb16"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part14.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        23925,
+        24436
+      ],
+      "oldProbeProxy": 2497,
+      "part": 14,
+      "source": [
+        "WiderH2V38Part14.lean",
+        15971,
+        "efa6adb6e26bd9d70423371738c34c45151b1c9874943b54f6754e264be602a9"
+      ],
+      "unchangedRouteSHA": "028ee3036c883c874fdff3244b17b4831ac255d69a680ff395829718389602cf"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part15.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        24437,
+        24948
+      ],
+      "oldProbeProxy": 4848,
+      "part": 15,
+      "source": [
+        "WiderH2V38Part15.lean",
+        16005,
+        "f5643127ae704bbc07898e2e78313ef4bd4e0745f93c9280dd70ec8049536bfc"
+      ],
+      "unchangedRouteSHA": "6201035b8c4a5869508c238ad797a8f14cb7b1aa24a3a8caf56255c86210c3c5"
+    },
+    {
+      "expectedAudit": "WiderH2V38Part16.covered",
+      "hard23869Imported": false,
+      "imports": [
+        "WiderH2AdaptiveDevCore"
+      ],
+      "interval": [
+        24949,
+        25460
+      ],
+      "oldProbeProxy": 2510,
+      "part": 16,
+      "source": [
+        "WiderH2V38Part16.lean",
+        17047,
+        "f0bc9a22509db0bc9bcd8bb0835928c9d27c83d27b6b1fde53ee48a38ceb4641"
+      ],
+      "unchangedRouteSHA": "680a5cdcbcfe1ac2adb2df81bcfe9c850701fd880acda9bd49067791f5148e40"
+    }
+  ],
+  "requiresPrecedingContiguousThrough": 20020,
+  "scope": "Generated exact data-preserving local candidate modules only; not compiled or stock-verified. No case count.",
+  "staticPrimarySHA": "351febad5a1ae19b7a08e70611db4fe73b45264bd7df27a56f3b6836f6bc1c13"
+}

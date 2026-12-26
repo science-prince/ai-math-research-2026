@@ -1,0 +1,5 @@
+# V38 part 1: 384 newly verified exact Fibonacci comparisons
+
+The first reblocked module preserves the exact V79 route bytes and residual row data. It gives the original pointwise comparison for every n=20,021–20,404, via public `WiderH2V38Part01.covered`. That theorem was accepted by local pinned Lean 4.33.1 with trust zero, warnings-as-errors and only `propext`, `Classical.choice`, and `Quot.sound`. Exit 0, no diagnostic or guard stop, 54.8597s actual duration, peak 3,607,712 KiB. The receipt includes the compiled artifact and raw audit hashes. A reproducible source-only candidate manifest pins the whole reblocking design; here the only completed reblock proof is Part 1.
+
+The authoritative exact unique tally is **15,908/27,004 (58.91%)**: consecutive n=4,501–20,404 plus disjoint rows 23,869, 29,204, 30,428 and 31,310. No repeat credit or hosted H2 verdict is inferred. The earlier static reblock estimated old modular-probe counts; today's duration is an actual single Lean run, not an A/B speed comparison.
