@@ -1,0 +1,77 @@
+{
+  "artifacts": {
+    "NATIVE-RUN-PINS.json": {
+      "bytes": 987,
+      "sha256": "2f0ba7e3df4560079f40e8677effcbd20c649fcbc27436c355ee6869b6a25259"
+    },
+    "README.md": {
+      "bytes": 988,
+      "sha256": "23107ef5be38708e23575fda045573336b1dd6a6cd79afb31c8dbd40d674a39a"
+    },
+    "VERDICT-PRESENCE.json": {
+      "bytes": 253,
+      "sha256": "f9848672f9326069828a1044e11372846c48372e2ee49105d57dad5d30736d00"
+    },
+    "latest-telemetry.json": {
+      "bytes": 182,
+      "sha256": "9a0aa2ba547bb9b8d26173f21600a48d9deca132ae0e2f40b116ac1543bcb18c"
+    },
+    "stock-final__actual.json": {
+      "bytes": 910,
+      "sha256": "ea7081668db1cdac624e46a4cbff99cc73d4fc85ce5ee307590ca895e4f94c08"
+    },
+    "stock-final__base-paths-confirmed-present.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stock-final__stderr.log": {
+      "bytes": 85,
+      "sha256": "440e54e2a727d21a4b02e8c53f496d1989cc43a65f7f1fb43dd905ae6dd4b1f2"
+    },
+    "stock-final__stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v826-middle-complete/MANIFEST.json": {
+      "bytes": 14239,
+      "sha256": "256181efcc742917a2c11e17ec3d9b300b17c756886c2c2459a414ddd4d4854d"
+    },
+    "20261226-deeper-v828-compact-standalone/V828MiddleStockDraft.lean": {
+      "bytes": 520981,
+      "sha256": "9e0d6b0dbbb395753e97304c0fdc958d2f08c92d2e97d83e1e9cc48ea5780300"
+    },
+    "20261226-deeper-v828-compact-standalone/native-packet/A023393-H2-V828-9e0d6b0dbbb3-stock-draft.tar.json": {
+      "bytes": 760,
+      "sha256": "699964ebe98dcf03cc9a877370837391b17a0f261ede7c7c020c9136b6b178b9"
+    }
+  },
+  "result": {
+    "acceptedExact": false,
+    "base": "720f85a51c5ae498c0e3f6acd9c2b195faaee545",
+    "basePathsVerifiedAbsent": [
+      "proofs/oeis-a023393.R1.H2.R2.H1.R1.H4.R1.H4.R1.H2.lean",
+      "proofs/oeis-a023393.R1.H2.R2.H1.R1.H4.R1.H4.lean",
+      "proofs/oeis-a023393.R1.H2.R2.H1.R1.H4.lean",
+      "proofs/oeis-a023393.R1.H2.R2.H1.lean",
+      "proofs/oeis-a023393.R1.H2.lean",
+      "proofs/oeis-a023393.lean"
+    ],
+    "candidate": "9e0d6b0dbbb395753e97304c0fdc958d2f08c92d2e97d83e1e9cc48ea5780300",
+    "exitCode": -15,
+    "guard": "aggregateRSS",
+    "minimumHeadroomKiB": 3365508,
+    "mode": "stock",
+    "monitor": "psutil recursive descendants including native timeout groups",
+    "observedSamples": 787,
+    "peakAggregateKiB": 8395368,
+    "peakSingleLeanKiB": 7584912,
+    "preflightKiB": 12217564,
+    "seconds": 396.246022,
+    "stderrSHA256": "440e54e2a727d21a4b02e8c53f496d1989cc43a65f7f1fb43dd905ae6dd4b1f2",
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runtime": "private ordinary Colab CPU",
+  "stage": "V828 resource stop supplement only, no stage credit"
+}
