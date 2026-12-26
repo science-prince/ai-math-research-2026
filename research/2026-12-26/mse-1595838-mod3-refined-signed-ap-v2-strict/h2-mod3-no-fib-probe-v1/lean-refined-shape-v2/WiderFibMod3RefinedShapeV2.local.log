@@ -1,0 +1,3 @@
+'WiderFibMod3RefinedShapeV2.refined_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibMod3RefinedShapeV2.refined_nonsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibMod3RefinedShapeV2.refined_from_prime_residue' depends on axioms: [propext, Classical.choice, Quot.sound]

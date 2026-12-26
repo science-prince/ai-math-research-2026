@@ -1,0 +1,7 @@
+# Verified signed candidate progressions for the Fibonacci rank certificate
+
+Three generic declarations in `WiderFibMod3RefinedShapeV2` passed strict local Lean 4.33.1 with trust zero and warnings-as-errors. EXIT0, 3.8164s wall, peak 2,193,436 KiB, no diagnostics or guard. Each audit is restricted to `propext`, `Classical.choice`, and `Quot.sound`. The exact compiled artifact is 409,192 bytes, SHA256 `455ade95ea451ca5b08207115cd53b91f0601d2a37270875e7c670555ca7555d`. The receipt pins seven prior actual source/dependency checks.
+
+For prime p>5 with Fibonacci least rank r>2 at a positive hit, the combined theorem dispatches on the correct p mod 5 sign. If r is odd, the two signed classes are 1 and 2r−1 modulo 4r; if r≡2 mod 4, only the split class 1 modulo r is possible; if 4 divides r, split and nonsplit classes are respectively 1 and r−1 modulo 2r. This is the exact-shaped mathematical filter used in the stronger finite arithmetic analysis. It derives the classes by combining previously checked sign, Fibonacci neighbor and scalar/leastrank lemmas. No particular finite candidate membership, small-rank table or original totient comparison is asserted here.
+
+Thus the 9,001-case paper arithmetic result now has a verified general signed-shape ingredient, but its finite input, grid rounding, and selected original proof remain separate. No strict original index count or official hosted decision changes from this generic verification.

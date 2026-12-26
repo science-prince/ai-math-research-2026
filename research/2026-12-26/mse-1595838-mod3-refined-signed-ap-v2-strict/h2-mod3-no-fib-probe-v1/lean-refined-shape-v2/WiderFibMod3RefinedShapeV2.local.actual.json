@@ -1,0 +1,65 @@
+{
+  "diagnostics": [],
+  "digestOfGuardScript": "822f0551dedaa554a9fdd8b54a9259aee25aadafd582826a576328ab25f6f357",
+  "exit": 0,
+  "expectedAudits": [
+    "WiderFibMod3RefinedShapeV2.refined_from_prime_residue",
+    "WiderFibMod3RefinedShapeV2.refined_nonsplit",
+    "WiderFibMod3RefinedShapeV2.refined_split"
+  ],
+  "guard": null,
+  "maxRSSKiB": 4456448,
+  "minAvailableFloorKiB": 1572864,
+  "minAvailableKiB": 7248688,
+  "module": "WiderFibMod3RefinedShapeV2",
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderFibMod3RefinedShapeV2.refined_from_prime_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibMod3RefinedShapeV2.refined_nonsplit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibMod3RefinedShapeV2.refined_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2193436,
+  "pinnedPrerequisites": {
+    "WiderFibEvenRankCongruenceV2Draft.local.actual.json": "a3382f01d4aa39d920097d4ebece11dff3fedf6d8596b6a041662abbaf518f6c",
+    "WiderFibEvenRankScalarV2Draft.local.actual.json": "49997e317a7cd403316032485f88f88bcef3be16a156706d993cc8606090e380",
+    "WiderFibFiveCyclotomicV3Draft.local.actual.json": "e20fd979feae4b94841f47ab912870151f5deb9268301148355521145cbe999c",
+    "WiderFibNeighborByEulerV4Draft.local.actual.json": "df42fe9dbb2f0ed39ec68f8843991d524ddc00eda30e559c52d4d49488cb5ff8",
+    "WiderGlobalUnsignedRankGateV1.local.actual.json": "e78ee8055428f3ed7badfcababc4439a0baa36450520099dbfdba6f39dd2658e",
+    "core.restored.local.actual.json": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+    "generic-v1.local.actual.json": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65"
+  },
+  "rawBytes": 322,
+  "rawSHA256": "b90f1bd7fbb194785ef101c25f7baaeec071df72e0bac02664d59f87b72c199d",
+  "requiredStartAvailableKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderFibMod3RefinedShapeV2.olean",
+      409192,
+      "455ade95ea451ca5b08207115cd53b91f0601d2a37270875e7c670555ca7555d"
+    ]
+  ],
+  "scope": "Generic proof support only, no original case or official stock claim.",
+  "source": [
+    "WiderFibMod3RefinedShapeV2.lean",
+    5622,
+    "befc6c9415a76da7151faea340bee60da9a5ea881b20e27f7674f5ddeeb42fd9"
+  ],
+  "startAvailableKiB": 7502116,
+  "strictGenericVerified": true,
+  "timeoutSec": 90,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 3.8164
+}
