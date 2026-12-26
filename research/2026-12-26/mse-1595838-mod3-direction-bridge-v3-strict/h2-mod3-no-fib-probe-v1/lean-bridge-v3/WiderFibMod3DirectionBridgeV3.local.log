@@ -1,0 +1,8 @@
+'WiderFibMod3DirectionBridgeV3.fib_even_at_multiple_three' depends on axioms: [propext, Quot.sound]
+'WiderFibMod3DirectionBridgeV3.ratio_from_seventeen' depends on axioms: [propext, Quot.sound]
+'WiderFibMod3DirectionBridgeV3.known_euler_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibMod3DirectionBridgeV3.half_upper_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibMod3DirectionBridgeV3.forward_from_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibMod3DirectionBridgeV3.forward_mod3_from_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibMod3DirectionBridgeV3.rank_budget_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibMod3DirectionBridgeV3.rank_prefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

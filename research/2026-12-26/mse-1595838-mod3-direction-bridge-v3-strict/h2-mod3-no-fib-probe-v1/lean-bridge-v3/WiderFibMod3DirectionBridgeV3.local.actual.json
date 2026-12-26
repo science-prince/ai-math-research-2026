@@ -1,0 +1,89 @@
+{
+  "diagnostics": [],
+  "digestOfGuardScript": "af5d816589d74dba8b7e365888a270556004346b96b037cc195dd04b0e09df40",
+  "exit": 0,
+  "expectedAudits": [
+    "WiderFibMod3DirectionBridgeV3.fib_even_at_multiple_three",
+    "WiderFibMod3DirectionBridgeV3.forward_from_weights",
+    "WiderFibMod3DirectionBridgeV3.forward_mod3_from_lower",
+    "WiderFibMod3DirectionBridgeV3.half_upper_of_even",
+    "WiderFibMod3DirectionBridgeV3.known_euler_upper",
+    "WiderFibMod3DirectionBridgeV3.rank_budget_product",
+    "WiderFibMod3DirectionBridgeV3.rank_prefix_lower",
+    "WiderFibMod3DirectionBridgeV3.ratio_from_seventeen"
+  ],
+  "guard": null,
+  "maxRSSKiB": 4456448,
+  "minAvailableFloorKiB": 1572864,
+  "minAvailableKiB": 7264188,
+  "module": "WiderFibMod3DirectionBridgeV3",
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderFibMod3DirectionBridgeV3.fib_even_at_multiple_three": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderFibMod3DirectionBridgeV3.forward_from_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibMod3DirectionBridgeV3.forward_mod3_from_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibMod3DirectionBridgeV3.half_upper_of_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibMod3DirectionBridgeV3.known_euler_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibMod3DirectionBridgeV3.rank_budget_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibMod3DirectionBridgeV3.rank_prefix_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibMod3DirectionBridgeV3.ratio_from_seventeen": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2193884,
+  "pinnedPrerequisites": {
+    "WiderGlobalUnsignedRankGateV1.local.actual.json": "e78ee8055428f3ed7badfcababc4439a0baa36450520099dbfdba6f39dd2658e",
+    "core.restored.local.actual.json": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+    "generic-v1.local.actual.json": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65"
+  },
+  "rawBytes": 860,
+  "rawSHA256": "1916f8d096e9c1a6dd7fc5fc9d31ce03759e23693126c368580f572b048d1ec8",
+  "requiredStartAvailableKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderFibMod3DirectionBridgeV3.olean",
+      259464,
+      "130c7b916321c7bc109db9e179cac43092f4cf647b26c35f79f789fe028a7992"
+    ]
+  ],
+  "scope": "Generic proof support only, no original case or official stock claim.",
+  "source": [
+    "WiderFibMod3DirectionBridgeV3.lean",
+    6173,
+    "403c76b9eccbac59d3abc5ca8c912901196136eaa742b27a3acfb059315d0685"
+  ],
+  "startAvailableKiB": 7513828,
+  "strictGenericVerified": true,
+  "timeoutSec": 90,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 6.4402
+}

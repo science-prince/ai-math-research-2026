@@ -1,0 +1,11 @@
+{
+  "newGuardSHA": "af5d816589d74dba8b7e365888a270556004346b96b037cc195dd04b0e09df40",
+  "newSource": [
+    "WiderFibMod3DirectionBridgeV3.lean",
+    6173,
+    "403c76b9eccbac59d3abc5ca8c912901196136eaa742b27a3acfb059315d0685"
+  ],
+  "oldRawSHA": "fa1749ad3a88f7725a9f5cda88722be8fcfd69c1acb4ce096dcbfd0aeb5df4eb",
+  "oldReceiptSHA": "8ed5e128d7b71f3e75cf35fe963a91c60cfe021b9e1a9687589e7fd6a962915b",
+  "scope": "Source-only surgical correction of ratio induction simp recursion, invariant and all theorem statements unchanged, no new compiled module or count."
+}

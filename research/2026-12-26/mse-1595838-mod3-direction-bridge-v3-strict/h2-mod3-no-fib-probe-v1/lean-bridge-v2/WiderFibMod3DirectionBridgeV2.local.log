@@ -1,0 +1,15 @@
+WiderFibMod3DirectionBridgeV2.lean:44:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'WiderFibMod3DirectionBridgeV2.fib_even_at_multiple_three' depends on axioms: [propext, Quot.sound]
+'WiderFibMod3DirectionBridgeV2.ratio_from_seventeen' depends on axioms: [propext, sorryAx]
+'WiderFibMod3DirectionBridgeV2.known_euler_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibMod3DirectionBridgeV2.half_upper_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibMod3DirectionBridgeV2.forward_from_weights' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WiderFibMod3DirectionBridgeV2.forward_mod3_from_lower' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'WiderFibMod3DirectionBridgeV2.rank_budget_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibMod3DirectionBridgeV2.rank_prefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
