@@ -1,0 +1,690 @@
+{
+  "exactOriginalRouteSHA": "276313c912520957919b71ad0a046fbbce4ff41e18979c644eaaa938a99bffe4",
+  "exactReplayTextBytes": 212439,
+  "exactReplayTextSHA256": "0a0e6c6bdb8ab7009c3b174737505b93c8c53bd7bda441f78279b1ee4b1ea1fb",
+  "exactTableSHA": "e968dd4151ce69a0480a7fd4c69d2f7e5c6136473b8e3a5f957d77747f028e37",
+  "exactV3WorkPlanSHA": "eeb2470330d4c10f5903d129b934f3a1799f6219b24ab6334365755177ea2808",
+  "rows": [
+    {
+      "alternative": {
+        "signed": {
+          "displayOnlyMargin": 0.000258449832822574,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "5ed265f46824891fbb082a5ee8b143fd9ce2e8326c17a1cf0c243937c056d841",
+          "positiveMarginNumeratorSHA256": "20bbc8319785dac204f6823d9ca937600d11dc98bd90b9b6cbce65093d114ecd",
+          "probes": 768,
+          "uniformK": 64
+        },
+        "unsigned": {
+          "displayOnlyMargin": 0.00020452747680702962,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "76685e958fa007e230cfe949926b0dbd9807d4ec4389b4ab4fc9ff979c53048f",
+          "positiveMarginNumeratorSHA256": "5248ab83b5a70c7c93a835cb16b77cc143fe5aad360a49d1a5088a17aeb67c40",
+          "probes": 1536,
+          "uniformK": 128
+        }
+      },
+      "exactKnownLower": [
+        3,
+        13,
+        29,
+        97,
+        281,
+        5881,
+        110557,
+        162709,
+        183569,
+        952111,
+        1280803
+      ],
+      "exactKnownUpper": [
+        2,
+        5,
+        17,
+        61,
+        89,
+        197,
+        353,
+        661,
+        1181,
+        1297,
+        3541,
+        7433,
+        7789,
+        19801,
+        35401,
+        75521,
+        86461,
+        109441,
+        160481,
+        233641,
+        468577,
+        474541,
+        518101,
+        737501,
+        900241
+      ],
+      "lowerIndex": 29204,
+      "n": 29204,
+      "oldAdmittedProbes": 20982,
+      "originalCutoff": 1793133,
+      "testedRanks": 12,
+      "upperIndex": 29205
+    },
+    {
+      "alternative": {
+        "signed": {
+          "adaptiveLargestUnverified": {
+            "displayOnlyMargin": 4.220598023674586e-06,
+            "exactPositive": true,
+            "marginDenominatorSHA256": "f52608bdd5c0144fd2d9c6d577272321812bdb762dea22075ab35ab0272f3b80",
+            "positiveMarginNumeratorSHA256": "00939bb50ec0795e410ff7d35c69af269ed9c8441a4348a54b8856de0dd71f20",
+            "probeLimits": {
+              "1085": 6,
+              "11935": 0,
+              "154": 11,
+              "155": 7,
+              "1705": 3,
+              "217": 11,
+              "2170": 10,
+              "2387": 1,
+              "23870": 0,
+              "310": 9,
+              "341": 11,
+              "3410": 5,
+              "385": 8,
+              "434": 11,
+              "4774": 4,
+              "55": 7,
+              "62": 13,
+              "682": 10,
+              "77": 14,
+              "770": 14
+            },
+            "probes": 155
+          },
+          "displayOnlyMargin": 0.0007967030713430794,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "e95cd149276d3217352d6b02802c36874fce3416a8efe64a5ad1f0e630c3e309",
+          "positiveMarginNumeratorSHA256": "2ba7063e2a41a47bd7fa8752c53444402000e086f2c6ce5568f64a436627ab59",
+          "probes": 320,
+          "uniformK": 16
+        },
+        "unsigned": {
+          "adaptiveLargestUnverified": {
+            "displayOnlyMargin": 1.4027048517648306e-06,
+            "exactPositive": true,
+            "marginDenominatorSHA256": "1385ff02cc14d95fae3881a091bae25c7dfdbd51189bf624438ba1fe9d7457bb",
+            "positiveMarginNumeratorSHA256": "ab6e9f34327370ef236e4d7dca1f98ab0ab9ae247a268c20650e81845a5e4f18",
+            "probeLimits": {
+              "1085": 14,
+              "11935": 1,
+              "154": 21,
+              "155": 24,
+              "1705": 9,
+              "217": 17,
+              "2170": 26,
+              "2387": 6,
+              "23870": 2,
+              "310": 44,
+              "341": 25,
+              "3410": 18,
+              "385": 25,
+              "434": 35,
+              "4774": 15,
+              "55": 18,
+              "62": 31,
+              "682": 29,
+              "77": 31,
+              "770": 33
+            },
+            "probes": 424
+          },
+          "displayOnlyMargin": 0.00045652424513934197,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "ed840791f60fe3dcc2a55ed9fae7989c5e37e13068ddbd4378fa6f41b6ccf6e9",
+          "positiveMarginNumeratorSHA256": "afc9fa0ab23a2d8b4f7a932736619bd4a8c8f26709332f83962bc6932a6fe4fe",
+          "probes": 640,
+          "uniformK": 32
+        }
+      },
+      "exactKnownLower": [
+        5,
+        11,
+        13,
+        29,
+        71,
+        89,
+        199,
+        311,
+        331,
+        433,
+        557,
+        661,
+        911,
+        2417,
+        2729,
+        3851,
+        8681,
+        12959,
+        18229,
+        21701,
+        39161,
+        44269,
+        47741,
+        67271,
+        109121,
+        141961,
+        229769
+      ],
+      "exactKnownUpper": [
+        47737
+      ],
+      "lowerIndex": 23870,
+      "n": 23869,
+      "oldAdmittedProbes": 11575,
+      "originalCutoff": 334121,
+      "testedRanks": 20,
+      "upperIndex": 23869
+    },
+    {
+      "alternative": {
+        "signed": {
+          "displayOnlyMargin": 0.0006535365326078399,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "1b6bc83d86f1f12c727d74343df19b5b5a520842ef68d0cd922acf87adccb97f",
+          "positiveMarginNumeratorSHA256": "40f8cbf6737ecaa30c7bae1c943eef9e12a0a7495b3257edde2d176cb18686cb",
+          "probes": 208,
+          "uniformK": 16
+        },
+        "unsigned": {
+          "displayOnlyMargin": 3.8693162062551215e-05,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "5c5f662248bcbaa66343e725a692ec729fd0f15852705760d55b3789db3a9d4f",
+          "positiveMarginNumeratorSHA256": "05531007fcddd3ebdf9ff41d00e0d22c84167797c0dc1b17cc1cb27e16f4f60e",
+          "probes": 312,
+          "uniformK": 24
+        }
+      },
+      "exactKnownLower": [
+        3,
+        43,
+        59,
+        89,
+        139,
+        199,
+        307,
+        347,
+        461,
+        1913,
+        4049,
+        4969,
+        9337,
+        19489,
+        28657,
+        29347,
+        46691,
+        275449,
+        514229
+      ],
+      "exactKnownUpper": [
+        58693,
+        117389
+      ],
+      "lowerIndex": 29348,
+      "n": 29347,
+      "oldAdmittedProbes": 5365,
+      "originalCutoff": 527937,
+      "testedRanks": 13,
+      "upperIndex": 29347
+    },
+    {
+      "alternative": {
+        "signed": {
+          "displayOnlyMargin": 0.0008195023725626691,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "0d4ec1ea4e6af8c7c10ec7f8048bc91a9f9a445301b9c992c5b3ae6dd5a2ff56",
+          "positiveMarginNumeratorSHA256": "e6be9276b5c91c6ea94d5b7d41c292be08960f0bbd37d30b6835291dbb361be1",
+          "probes": 152,
+          "uniformK": 8
+        },
+        "unsigned": {
+          "displayOnlyMargin": 0.0008997107872932446,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "2b05741801903400aa1ecfd0481e468286de8eae0c8ea78f377dc341c729c997",
+          "positiveMarginNumeratorSHA256": "d3678410cff8d64ca8c3a66395cc0fa6d002d3533b40620b14b6a949eff11752",
+          "probes": 456,
+          "uniformK": 24
+        }
+      },
+      "exactKnownLower": [
+        5,
+        11,
+        13,
+        29,
+        71,
+        131,
+        139,
+        233,
+        461,
+        521,
+        599,
+        911,
+        1151,
+        1289,
+        1381,
+        2081,
+        3221,
+        5981,
+        8693,
+        8971,
+        17291,
+        24571,
+        28657,
+        50051,
+        113621,
+        141961,
+        202021
+      ],
+      "exactKnownUpper": [],
+      "lowerIndex": 20930,
+      "n": 20929,
+      "oldAdmittedProbes": 4828,
+      "originalCutoff": 224073,
+      "testedRanks": 19,
+      "upperIndex": 20929
+    },
+    {
+      "alternative": {
+        "signed": {
+          "displayOnlyMargin": 0.0006748120791211105,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "fdf253fdc95be2afea3a9344bd55f07f478cc2b36289c12fddc87d39db07758b",
+          "positiveMarginNumeratorSHA256": "b3eb0bbe1971129fe372a17e22aa40d984130491c7f6ff35bbe472035700b5f8",
+          "probes": 160,
+          "uniformK": 8
+        },
+        "unsigned": {
+          "displayOnlyMargin": 0.0010776001245304217,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "2cac4dd62bf70bdfdac89b5b4ba0ef0c49720a910b845eb36e150e90aeeedc93",
+          "positiveMarginNumeratorSHA256": "eab93a9b7a7c616be017e798c337cfdaddd6a75ad8576b7176c0084dc0cf6a4e",
+          "probes": 480,
+          "uniformK": 24
+        }
+      },
+      "exactKnownLower": [
+        5,
+        11,
+        13,
+        29,
+        71,
+        101,
+        151,
+        239,
+        251,
+        701,
+        911,
+        1597,
+        2381,
+        3001,
+        3571,
+        8501,
+        9521,
+        10711,
+        17851,
+        23801,
+        41651,
+        51001,
+        54601,
+        141961
+      ],
+      "exactKnownUpper": [
+        6673,
+        59497
+      ],
+      "lowerIndex": 29750,
+      "n": 29749,
+      "oldAdmittedProbes": 4521,
+      "originalCutoff": 275973,
+      "testedRanks": 20,
+      "upperIndex": 29749
+    },
+    {
+      "alternative": {
+        "signed": {
+          "displayOnlyMargin": 0.0022921116362650566,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "1f983d36817ccb8190d55385b1e3fc731f5b3008ffadcd1c573977d6a610c97c",
+          "positiveMarginNumeratorSHA256": "360df33615998b0d4ec533ae35780dcfcbd5a3ae26276dc8321d9057a2ef2a38",
+          "probes": 42,
+          "uniformK": 2
+        },
+        "unsigned": {
+          "displayOnlyMargin": 0.002595035234644385,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "d3439a4edf6b48738afcffa58962479d6103736cbdb756b1e4037a0b591dbd1f",
+          "positiveMarginNumeratorSHA256": "b726e9d604177d8b7573bdfcb8d93f132fcc992e1a42d47428fa5584293637bc",
+          "probes": 168,
+          "uniformK": 8
+        }
+      },
+      "exactKnownLower": [
+        5,
+        11,
+        13,
+        29,
+        59,
+        71,
+        131,
+        233,
+        521,
+        911,
+        1217,
+        2081,
+        5279,
+        7541,
+        17291,
+        19489,
+        24571,
+        50051
+      ],
+      "exactKnownUpper": [
+        89
+      ],
+      "lowerIndex": 26390,
+      "n": 26389,
+      "oldAdmittedProbes": 4260,
+      "originalCutoff": 101141,
+      "testedRanks": 21,
+      "upperIndex": 26389
+    },
+    {
+      "alternative": {
+        "signed": {
+          "displayOnlyMargin": 5.388070095996484e-05,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "38913d74ff59beaca227125475ef04774cb0efd6199acd1a0e71d6548ce9592b",
+          "positiveMarginNumeratorSHA256": "c11fbe20ed8f332ff46b70bfb59735cb84fe1a8a66de3755ce727bdc86ed3f53",
+          "probes": 64,
+          "uniformK": 4
+        },
+        "unsigned": {
+          "displayOnlyMargin": 0.0008922123116170905,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "99aba377acf45096ac43fd72fbe124df2d3e00fe8b743369e7687f642d66c3f3",
+          "positiveMarginNumeratorSHA256": "af497d215a8bab4fecbdd174b99e381a17b66256707f10b960641d9a71eaebd0",
+          "probes": 256,
+          "uniformK": 16
+        }
+      },
+      "exactKnownLower": [
+        2,
+        13,
+        17,
+        53,
+        89,
+        109,
+        197,
+        421,
+        593,
+        1693,
+        4157,
+        19801,
+        38933,
+        45737,
+        87121
+      ],
+      "exactKnownUpper": [
+        3
+      ],
+      "lowerIndex": 22869,
+      "n": 22868,
+      "oldAdmittedProbes": 3684,
+      "originalCutoff": 274981,
+      "testedRanks": 16,
+      "upperIndex": 22868
+    },
+    {
+      "alternative": {
+        "signed": {
+          "displayOnlyMargin": 0.0007900348418860846,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "2a3a4d366c3cd520b32c72c372c1b6fc0721ffc8dfcf2d97ad970e315c3792cb",
+          "positiveMarginNumeratorSHA256": "f6f76554d43833fb84ab9207feffebbbddad181e8a0506d623a5cee71992ee0b",
+          "probes": 96,
+          "uniformK": 8
+        },
+        "unsigned": {
+          "displayOnlyMargin": 0.0006151354397411819,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "33ff09c41b60c17fbfa081089b9d0cf58a26211dd0c9faec1183f764767082b3",
+          "positiveMarginNumeratorSHA256": "fe7f0415fdff295b51b93a530aac237da40d15357744a757c3a91fd421272e6b",
+          "probes": 192,
+          "uniformK": 16
+        }
+      },
+      "exactKnownLower": [
+        2,
+        193,
+        317,
+        389,
+        953,
+        3299
+      ],
+      "exactKnownUpper": [
+        5,
+        397,
+        557,
+        2417,
+        21701
+      ],
+      "lowerIndex": 30846,
+      "n": 30845,
+      "oldAdmittedProbes": 3542,
+      "originalCutoff": 317573,
+      "testedRanks": 12,
+      "upperIndex": 30845
+    },
+    {
+      "alternative": {
+        "signed": {
+          "displayOnlyMargin": 0.00021027031753892883,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "5de5c68925e70bc4d98b5f925c7fbe2f12c425517d5ee7ef8e524e2d2214a291",
+          "positiveMarginNumeratorSHA256": "999aadfc24890faffda112c661712181bb9f84b30e448a0ff915961afbcb5afd",
+          "probes": 96,
+          "uniformK": 8
+        },
+        "unsigned": {
+          "displayOnlyMargin": 0.0010128519643858537,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "eb06340a65e95f966325568474a3749e692f793f1e16155b85210ca7f1365ccb",
+          "positiveMarginNumeratorSHA256": "f4f85fdfa0de5e613d8578906e72502fdf6b0e940d4f0277cc89f552fa0c4d7c",
+          "probes": 288,
+          "uniformK": 24
+        }
+      },
+      "exactKnownLower": [
+        2,
+        269,
+        317,
+        953,
+        4021,
+        116849
+      ],
+      "exactKnownUpper": [
+        5
+      ],
+      "lowerIndex": 21306,
+      "n": 21305,
+      "oldAdmittedProbes": 3528,
+      "originalCutoff": 273005,
+      "testedRanks": 12,
+      "upperIndex": 21305
+    },
+    {
+      "alternative": {
+        "signed": {
+          "displayOnlyMargin": 0.0009529028375184164,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "76426a34876cf3592ca04b37f1dbd028f2950485cac96192573d3ead0ba1b43f",
+          "positiveMarginNumeratorSHA256": "523421511d6a54b811e4934e0892dcf95807e52e4f4aae39776945d813f5d7ad",
+          "probes": 112,
+          "uniformK": 8
+        },
+        "unsigned": {
+          "displayOnlyMargin": 0.0006172410752136371,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "e8cf25993179d4854aea5db2aca5a36a496e28be8fbd9b21b39257ab8ca21483",
+          "positiveMarginNumeratorSHA256": "9e8df7d4e2ffb29575dd28d0aa0afdf3d0a8437b6c8f92e5295d044c7a921470",
+          "probes": 224,
+          "uniformK": 16
+        }
+      },
+      "exactKnownLower": [
+        3,
+        43,
+        73,
+        89,
+        149,
+        199,
+        233,
+        307,
+        521,
+        1627,
+        2221,
+        5147,
+        6733,
+        8581,
+        11987,
+        21163,
+        90481
+      ],
+      "exactKnownUpper": [],
+      "lowerIndex": 21164,
+      "n": 21163,
+      "oldAdmittedProbes": 3066,
+      "originalCutoff": 199417,
+      "testedRanks": 14,
+      "upperIndex": 21163
+    },
+    {
+      "alternative": {
+        "signed": {
+          "displayOnlyMargin": 0.00032729166525621666,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "5458eb3f58f5025bd978d28c987a2977f225a0e201a019552a20b8cf5cfa8bf5",
+          "positiveMarginNumeratorSHA256": "f0f7e87e6a909a462155d4434c3033cc474f7e7bd032af9a862dd3c15ea82e59",
+          "probes": 40,
+          "uniformK": 4
+        },
+        "unsigned": {
+          "displayOnlyMargin": 0.00040739712976412543,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "cbbee74760c8faa71ce1a25679b3958beb3f6679c41386462dbb6e1daa31e50c",
+          "positiveMarginNumeratorSHA256": "f93d5ce1164e28c75e90dfc00f440e591f0e9e3de7cd1d4caa4b0a9849acca50",
+          "probes": 160,
+          "uniformK": 16
+        }
+      },
+      "exactKnownLower": [
+        2,
+        13,
+        37,
+        97,
+        113,
+        293,
+        421,
+        797,
+        3457,
+        3529,
+        13033,
+        42293,
+        46649,
+        54833,
+        91237
+      ],
+      "exactKnownUpper": [
+        5,
+        11,
+        101,
+        139,
+        151,
+        461,
+        1151,
+        1381,
+        1597,
+        3001,
+        3571,
+        3911,
+        5981,
+        9521,
+        10949,
+        28657,
+        51001,
+        66701,
+        324301
+      ],
+      "lowerIndex": 19551,
+      "n": 19550,
+      "oldAdmittedProbes": 2897,
+      "originalCutoff": 464561,
+      "testedRanks": 10,
+      "upperIndex": 19550
+    },
+    {
+      "alternative": {
+        "signed": {
+          "displayOnlyMargin": 0.004185938972767863,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "23ee7682d652ad0d4068b5812eb21b18f99da41cd1775f9bde032f7fc152ec66",
+          "positiveMarginNumeratorSHA256": "2e4c082e08ebd4415e93fc12fdcaf4f910fe4895dabc40be287e51fe2396fd1f",
+          "probes": 0,
+          "uniformK": 0
+        },
+        "unsigned": {
+          "displayOnlyMargin": 0.002690104631550388,
+          "exactPositive": true,
+          "marginDenominatorSHA256": "cfbe374d6449a86120741d6c7a5e965f2eed6b07bea26b7bbc4b5ad18399f965",
+          "positiveMarginNumeratorSHA256": "8e49f5951f5ae55d934457d0f92cf3b2bd9fb68ac02365312ff01a2b272c5145",
+          "probes": 34,
+          "uniformK": 2
+        }
+      },
+      "exactKnownLower": [
+        5,
+        11,
+        13,
+        29,
+        71,
+        97,
+        353,
+        491,
+        709,
+        911,
+        1181,
+        1471,
+        8969,
+        12391,
+        35401,
+        75521
+      ],
+      "exactKnownUpper": [],
+      "lowerIndex": 28910,
+      "n": 28909,
+      "oldAdmittedProbes": 2725,
+      "originalCutoff": 87289,
+      "testedRanks": 17,
+      "upperIndex": 28909
+    }
+  ],
+  "scope": "Numerical exact alternative only, not Lean or stock; counts are not timing.",
+  "sourceSHA256": "3c907852426a0bebbdfac83fc6bde7c27c8ea23b25ed279ff07227c075c0c359",
+  "summary": {
+    "originalAdmitted": 70973,
+    "rows": 12,
+    "uniformSignedEarly": 2058,
+    "uniformUnsignedEarly": 4746
+  }
+}
