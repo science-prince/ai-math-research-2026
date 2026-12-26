@@ -1,0 +1,10 @@
+{
+  "bytes": 4008,
+  "elapsed": 6.517935,
+  "exit": 0,
+  "peakKiB": 2683840,
+  "preflightKiB": 6452316,
+  "sha": "d944e6d130e3eff7c6b5989d1a6fdb1b72cae9c30c7b39b22c6f26def7827051",
+  "stderr": "",
+  "stdout": "'A023393LogAffineTransfer.log_symmetric_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393LogAffineTransfer.log_ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393LogAffineTransfer.decreasing_log_secant_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

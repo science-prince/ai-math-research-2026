@@ -1,0 +1,36 @@
+{
+  "stage": "A023393 V772",
+  "scope": "strict local log transfer, no official proof",
+  "artifacts": {
+    "LogTangent.lean": {
+      "bytes": 4008,
+      "sha256": "d944e6d130e3eff7c6b5989d1a6fdb1b72cae9c30c7b39b22c6f26def7827051"
+    },
+    "README.md": {
+      "bytes": 1138,
+      "sha256": "8b7e50ece2d75efdbf90e3a727f7221484de59de230d8456b554d5f2a2d0495e"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 543,
+      "sha256": "958c5e123e608dda216576e1e82621f1cb38370a9b2e3b86a47d90e5d457ab6c"
+    },
+    "verify-strict.py": {
+      "bytes": 2080,
+      "sha256": "a132fecf395840692ff2c549a7e24f9159e1ee3aa8e7acca8e7bc31ddb6414ac"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v771-log-tangent-complete/MANIFEST.json": {
+      "bytes": 5179,
+      "sha256": "ccf3f3fb0b7d53ba35b1ce1bcc7498ab635cd3989770e6f1e20bc6ff694206c4"
+    },
+    "20261226-deeper-v768a-affine-envelope-primitives/MANIFEST.json": {
+      "bytes": 1154,
+      "sha256": "65a30e4c12760ec87a4a4eea128dcc399f35a2005b205e9da0beafa0698d884e"
+    },
+    "20261225-deeper-v602-split/A023393HighestBandV638.lean": {
+      "bytes": 521116,
+      "sha256": "698e5f14059f2372e68562a406e1917b6f9e8da0e31e7b8e1ae475d5f2791f45"
+    }
+  }
+}

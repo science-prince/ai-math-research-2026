@@ -1,0 +1,5 @@
+# A023393 V772: strict real log-tangent transfer
+
+There are three end-to-end Lean proofs: the exact symmetric log-series bounds for 0 ≤ x < 1; the ratio substitution for any 0 < L ≤ U; and the global affine weakening of a decreasing log-coordinate secant. The last theorem assumes only concavity of f(exp x) on the specified interval and decreasing safe endpoint values. It allows any positive denominator lower bound D and numerator upper bound C, exactly matching the midpoint construction of V771 for all its 158 low-square arc appearances. The premise about the original angle is separate; this file does not yet establish those 158 individual premises, or establish a complete formal first-subband certificate.
+
+Strict Lean 4.33.1, pinned Mathlib and formal-conjectures, trust 0, warnings as errors. Verified exit 0 in 6.517935 s, peak RSS 2,683,840 KiB. Every theorem lists only propext, Classical.choice and Quot.sound. No sorry, native_decide or added axiom. Reproduce from workspace root with the included verify-strict.py and existing pinned toolchain. Outputs are separate from the unchanged V601 official checker session.
