@@ -1,0 +1,177 @@
+{
+  "diagnostics": [],
+  "exit": 0,
+  "guard": null,
+  "minAvailableKiB": 6765848,
+  "module": "WiderRaw23869PrimesSmallV4",
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderRaw23869PrimesSmallV4.p109121": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p12959": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p141961": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p18229": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p199": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p21701": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p229769": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p2417": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p2729": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p29": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p311": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p331": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p3851": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p39161": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p433": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p44269": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p47737": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p47741": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p557": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p661": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p67271": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p71": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p8681": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p89": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869PrimesSmallV4.p911": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2298368,
+  "pinsSHA": "4c0cd16cfa6d809cde97eb7f4b673fd692a9c3c584a60062b2bdc65c792f4f38",
+  "rawBytes": 2626,
+  "rawSHA256": "368a8fdead958e6ef9811256ddf297dfdd130ff50278357194b3d8f40f1ed096",
+  "resultingArtifacts": [
+    [
+      "WiderRaw23869PrimesSmallV4.olean",
+      83920,
+      "84c6189522af82ef66f9b86148a7ed0cff16d295f855fb9f7d57b50ea0d10cf7"
+    ]
+  ],
+  "source": [
+    "WiderRaw23869PrimesSmallV4.lean",
+    6946,
+    "64bdc24353425bb88f5451f06d03bbe1ef89cb014c0cc2963d257b0915dde1a0"
+  ],
+  "startAvailableKiB": 7047040,
+  "strictVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedPrerequisites": {
+    "WiderGlobalUnsignedRankGateV1": "e78ee8055428f3ed7badfcababc4439a0baa36450520099dbfdba6f39dd2658e",
+    "WiderRankWheelProductV1": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+    "WiderRaw23869SharedV4": "e258a887621f236ce3d28f7dfe683f73a51b3ad07313aa7ec075fd45bf2ad227",
+    "WiderStrippedRawAPGateV3": "a328e6cf8eda0d8bffc1a49e561d59d2f89a0eef9770c1bc498508c180782412"
+  },
+  "wallSec": 3.0199
+}

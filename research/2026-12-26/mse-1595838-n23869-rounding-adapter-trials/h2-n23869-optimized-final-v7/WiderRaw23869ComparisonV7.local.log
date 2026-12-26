@@ -1,0 +1,19 @@
+WiderRaw23869ComparisonV7.lean:36:79: error: Application type mismatch: The argument
+  hf
+has type
+  List.find? (fun a => a.rank == r) rows = some b
+but is expected to have type
+  List.find? (BEq.beq b.rank) ?m.138 = some r
+in the application
+  List.find?_some hf
+'_private.WiderRaw23869ComparisonV7.0.WiderRaw23869ComparisonV7.noSmall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.WiderRaw23869ComparisonV7.0.WiderRaw23869ComparisonV7.fiberEuler' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'_private.WiderRaw23869ComparisonV7.0.WiderRaw23869ComparisonV7.checkedGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WiderRaw23869ComparisonV7.comparison' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

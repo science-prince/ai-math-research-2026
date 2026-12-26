@@ -1,0 +1,20 @@
+WiderRaw23869ComparisonV6.lean:30:26: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+WiderRaw23869ComparisonV6.lean:30:4: error: Application type mismatch: The argument
+  List.isSome_find?
+has type
+  (List.find? ?m.57 ?m.56).isSome = List.any ?m.56 fun x => ?m.57 x
+but is expected to have type
+  ((List.find? (fun a => a.rank == r) rows).isSome = true) = ?m.59
+in the application
+  Eq.mpr List.isSome_find?
+'_private.WiderRaw23869ComparisonV6.0.WiderRaw23869ComparisonV6.noSmall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.WiderRaw23869ComparisonV6.0.WiderRaw23869ComparisonV6.fiberEuler' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'_private.WiderRaw23869ComparisonV6.0.WiderRaw23869ComparisonV6.checkedGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WiderRaw23869ComparisonV6.comparison' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

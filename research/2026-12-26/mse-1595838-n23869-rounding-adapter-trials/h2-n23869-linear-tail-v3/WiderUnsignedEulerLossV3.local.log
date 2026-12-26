@@ -1,0 +1,5 @@
+'WiderUnsignedEulerLossV3.productLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderUnsignedEulerLossV3.powerLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderUnsignedEulerLossV3.eulerPowerLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderUnsignedEulerLossV3.safeRoundUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderUnsignedEulerLossV3.commonDenominator' depends on axioms: [propext, Classical.choice, Quot.sound]

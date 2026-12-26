@@ -1,0 +1,55 @@
+{
+  "diagnostics": [],
+  "exit": 0,
+  "guard": null,
+  "minAvailableKiB": 6872020,
+  "module": "WiderRaw23869KnownSupportV4",
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderRaw23869KnownSupportV4.knownLowerFacts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869KnownSupportV4.knownUpperFacts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderRaw23869KnownSupportV4.lowerPowerFacts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2177792,
+  "pinsSHA": "4c0cd16cfa6d809cde97eb7f4b673fd692a9c3c584a60062b2bdc65c792f4f38",
+  "rawBytes": 315,
+  "rawSHA256": "926abc45d9e81c58ed8ed3fd013e0d0401abe2555c7642ecd6e1a84bd4b9861b",
+  "resultingArtifacts": [
+    [
+      "WiderRaw23869KnownSupportV4.olean",
+      147304,
+      "e41fa043a36ffe077ca6258b8b95894ff391a619b9e2634ca566a7c4fe61e27d"
+    ]
+  ],
+  "source": [
+    "WiderRaw23869KnownSupportV4.lean",
+    2444,
+    "7fdaca8198e3a972a5d849da278c8bf26c53045505c99f4e835dcb8e9b2ccb41"
+  ],
+  "startAvailableKiB": 7027652,
+  "strictVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedPrerequisites": {
+    "WiderGlobalUnsignedRankGateV1": "e78ee8055428f3ed7badfcababc4439a0baa36450520099dbfdba6f39dd2658e",
+    "WiderRankWheelProductV1": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+    "WiderRaw23869IdentitiesV4": "5304296efc52d6b759624d67a4bb942bdfe855fb9b5fa6ea5b32a3d2ef216f81",
+    "WiderRaw23869PrimesLargeV4": "c61967918ae6518d3c11bfc8d67f00b980f23296cf0e33e2a2ffbcfd063cc666",
+    "WiderRaw23869PrimesSmallV4": "536e16f9e6d51d45d42d5c6a1203193d73457c89ea2dde5ec18a1762701b1196",
+    "WiderRaw23869SharedV4": "e258a887621f236ce3d28f7dfe683f73a51b3ad07313aa7ec075fd45bf2ad227",
+    "WiderStrippedRawAPGateV3": "a328e6cf8eda0d8bffc1a49e561d59d2f89a0eef9770c1bc498508c180782412"
+  },
+  "wallSec": 2.2225
+}

@@ -1,0 +1,61 @@
+{
+  "diagnostics": [],
+  "exit": 0,
+  "guard": null,
+  "minAvailableKiB": 6847980,
+  "module": "WiderUnsignedEulerLossV3",
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderUnsignedEulerLossV3.commonDenominator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderUnsignedEulerLossV3.eulerPowerLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderUnsignedEulerLossV3.powerLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderUnsignedEulerLossV3.productLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderUnsignedEulerLossV3.safeRoundUp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2171180,
+  "pinsSHA": "b09a9ccb12a096dd3752867a71b3b669ae1190056fb2d4fc3867207ef6adf671",
+  "rawBytes": 497,
+  "rawSHA256": "2670b71898e1a968c0d893d15f84044bb36d68181394816a3010806ea69acb57",
+  "resultingArtifacts": [
+    [
+      "WiderUnsignedEulerLossV3.olean",
+      165064,
+      "150b1c0cc35309238a1b044b6c5ddc5e35756246effcd319b7f35dba26866390"
+    ]
+  ],
+  "source": [
+    "WiderUnsignedEulerLossV3.lean",
+    3807,
+    "8e0812b36eaaa19ef67426d0dad18aba02deedf12ebe0b9252b0c5c26853d42f"
+  ],
+  "startAvailableKiB": 7074840,
+  "strictVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedPrerequisites": {
+    "WiderGlobalUnsignedRankGateV1": "e78ee8055428f3ed7badfcababc4439a0baa36450520099dbfdba6f39dd2658e",
+    "WiderRankWheelProductV1": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+    "WiderStrippedRawAPGateV3": "a328e6cf8eda0d8bffc1a49e561d59d2f89a0eef9770c1bc498508c180782412"
+  },
+  "wallSec": 7.4419
+}

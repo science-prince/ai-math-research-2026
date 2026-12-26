@@ -1,0 +1,49 @@
+{
+  "diagnostics": [],
+  "exit": 0,
+  "guard": null,
+  "minAvailableKiB": 6716320,
+  "module": "WiderRaw23869IdentitiesV4",
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderRaw23869IdentitiesV4.actualLcm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869IdentitiesV4.allRowsChecked": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderRaw23869IdentitiesV4.splitIdentity": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2335180,
+  "pinsSHA": "4c0cd16cfa6d809cde97eb7f4b673fd692a9c3c584a60062b2bdc65c792f4f38",
+  "rawBytes": 246,
+  "rawSHA256": "c1112a785186050ce38c2279f209fe28b6f428fe9cace1723c97b904ba7ff9bd",
+  "resultingArtifacts": [
+    [
+      "WiderRaw23869IdentitiesV4.olean",
+      83208,
+      "4534d2370663f5a6688d7d45fe29db23acb8e412e3e0bcaf09065314d674aa19"
+    ]
+  ],
+  "source": [
+    "WiderRaw23869IdentitiesV4.lean",
+    2506,
+    "a54a603b669478d416129dce61dab66a9392b72c42089a4224a57b76148561a8"
+  ],
+  "startAvailableKiB": 7062248,
+  "strictVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedPrerequisites": {
+    "WiderGlobalUnsignedRankGateV1": "e78ee8055428f3ed7badfcababc4439a0baa36450520099dbfdba6f39dd2658e",
+    "WiderRankWheelProductV1": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+    "WiderRaw23869SharedV4": "e258a887621f236ce3d28f7dfe683f73a51b3ad07313aa7ec075fd45bf2ad227",
+    "WiderStrippedRawAPGateV3": "a328e6cf8eda0d8bffc1a49e561d59d2f89a0eef9770c1bc498508c180782412"
+  },
+  "wallSec": 3.0132
+}

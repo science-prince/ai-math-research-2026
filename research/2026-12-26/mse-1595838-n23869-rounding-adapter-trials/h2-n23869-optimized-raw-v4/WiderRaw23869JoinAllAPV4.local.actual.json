@@ -1,0 +1,45 @@
+{
+  "diagnostics": [],
+  "exit": 0,
+  "guard": null,
+  "minAvailableKiB": 6876160,
+  "module": "WiderRaw23869JoinAllAPV4",
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderRaw23869JoinAllAPV4.phaseCoverage": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2175912,
+  "pinsSHA": "4c0cd16cfa6d809cde97eb7f4b673fd692a9c3c584a60062b2bdc65c792f4f38",
+  "rawBytes": 82,
+  "rawSHA256": "ec85350f63e01a867360b3d7773a544d022b1a5a47d27bbc8de91fa329c95af3",
+  "resultingArtifacts": [
+    [
+      "WiderRaw23869JoinAllAPV4.olean",
+      197400,
+      "6f7a242c10c396b8331a6d565977e9e8312fbdbc3fc604d3d7358cf9b273b174"
+    ]
+  ],
+  "source": [
+    "WiderRaw23869JoinAllAPV4.lean",
+    5220,
+    "13f7e394ffbbea96e739812d45766441d0eaedbb120a5af4e478545855766d0f"
+  ],
+  "startAvailableKiB": 7130132,
+  "strictVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verifiedPrerequisites": {
+    "WiderGlobalUnsignedRankGateV1": "e78ee8055428f3ed7badfcababc4439a0baa36450520099dbfdba6f39dd2658e",
+    "WiderRankWheelProductV1": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+    "WiderRaw23869Chunks01V4": "33e6320d76ee87d95b5b0c52268204a381779202e4d5970fe7398135deaa3cbf",
+    "WiderRaw23869Chunks02V4": "3b3d278f7720563f56e6bed38c913dd5760eb60accec8ea020ce88ae6a4df218",
+    "WiderRaw23869Chunks03V4": "5f8ed8d01fd0e8bc659a07247613fe78c4005d40c62ff384b4bb4fda854529df",
+    "WiderRaw23869Chunks04V4": "37f56c51c1f0e57e06e4d48d70039115a763f8958aabe2ec2b173fca7d6f8d04",
+    "WiderRaw23869SharedV4": "e258a887621f236ce3d28f7dfe683f73a51b3ad07313aa7ec075fd45bf2ad227",
+    "WiderStrippedRawAPGateV3": "a328e6cf8eda0d8bffc1a49e561d59d2f89a0eef9770c1bc498508c180782412"
+  },
+  "wallSec": 3.2171
+}
