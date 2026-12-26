@@ -1,0 +1,112 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1405,
+      "sha256": "1b5e598af3f8b6016454307c4c4f5521b65fc6284937a50d77087e1bde67190f"
+    },
+    "V806CoarseCore-strict.json": {
+      "bytes": 422,
+      "sha256": "1248f86648a5dcf4ac434a4575214d01d1a971ea64129ffda57cc8c9cebc94a9"
+    },
+    "V806CoarseCore.lean": {
+      "bytes": 1431,
+      "sha256": "4f8560bd2edeb7c0289fc6ce500d86c53bf15047bb7b40ea018aa25bdec30f6a"
+    },
+    "V806CompleteNormalizedBand-strict.json": {
+      "bytes": 658,
+      "sha256": "76874894ed56c974b57aa8bdaf906df3064ee3a9f0fa717868e4183df81ec95f"
+    },
+    "V806CompleteNormalizedBand.lean": {
+      "bytes": 5754,
+      "sha256": "dc0c2c4cae29b31455b962f19f7270ba5ca66928cbc56951cc5813a5916cb0f8"
+    },
+    "V806Residual0-strict.json": {
+      "bytes": 527,
+      "sha256": "9e93a7bcce9c4787a7c5455452f8d18b318a9412ddbffe3f032c18e1991c9732"
+    },
+    "V806Residual0.lean": {
+      "bytes": 3813,
+      "sha256": "c987c4386d2028b27b878ca7df541380f38725d52b96250a0872c9c42741c0ca"
+    },
+    "V806Residual1-strict.json": {
+      "bytes": 528,
+      "sha256": "24aa5db31ee916f0ed92af035545fb70aa8fa18142c2830332e9ad090c82c389"
+    },
+    "V806Residual1.lean": {
+      "bytes": 3268,
+      "sha256": "9dc320b0ee04532ddbf165756e1f990a66d806546faf27539ea08e1c8028f723"
+    },
+    "V806Residual2-strict.json": {
+      "bytes": 529,
+      "sha256": "a7f3a9b39221f97d6eb96781602cb72623b9d7de3b98209a9994526b8e5671b3"
+    },
+    "V806Residual2.lean": {
+      "bytes": 4738,
+      "sha256": "9a90ea55bb0776cddefe7c2caa4f985e200b45d64643f56541c4a58ef8625c74"
+    },
+    "V806Residual3-strict.json": {
+      "bytes": 529,
+      "sha256": "6bfd479746b5175978fde057b53d4ee3aa615aa0781f78a10a3aac4b59287d66"
+    },
+    "V806Residual3.lean": {
+      "bytes": 3007,
+      "sha256": "1ae179c5333b1e02a292f5051cf09213e8cbe09eb613bba2a3f2aa6973c6bcaa"
+    },
+    "exact-residual-routing.json": {
+      "bytes": 2135,
+      "sha256": "036bafa17701ef8e5f8cd48fecab307e8933d774d033b92b0a0641d90e28765f"
+    },
+    "generate.py": {
+      "bytes": 9090,
+      "sha256": "c5db37b2b87b5f981bf131c330c98cc1cf34814f963feed555a83de1d7edb33b"
+    },
+    "verify-saved.py": {
+      "bytes": 2456,
+      "sha256": "4b258ded0f81619ed14842fb61749fb68dcce2228a5ed2120a2b8c6140a19fb5"
+    },
+    "verify-strict.py": {
+      "bytes": 3608,
+      "sha256": "9f18b3b41334b9e031a85e7ec72ac9592c5f8a820efe436c51ea9d3ad4328473"
+    }
+  },
+  "dependencies": {
+    "20261225-deeper-v656-paper/v716-first-band-wrap-endpoint-fence-certificate.json": {
+      "bytes": 11285,
+      "sha256": "da6ac821d8eb5c9efa93bcaa4c6f90e3d6b2ead59cef2f225d8eb0f92e7f1a14"
+    },
+    "20261225-deeper-v656-paper/v720r1-first-band-ordered-acute-fixed-cycle-certificate.json": {
+      "bytes": 18423,
+      "sha256": "06ef5f20b649f8bfd60fb14914a567547d9b94117ed9991e05520d8ec711b175"
+    },
+    "20261226-deeper-v795-exact-kink-boundary/V795KinkCover.lean": {
+      "bytes": 17370,
+      "sha256": "84b26dea46eedaa25a04f670bc38efde36be770390b4da9ecb06a736c836416a"
+    },
+    "20261226-deeper-v799-nineteen-original-roots/MANIFEST.json": {
+      "bytes": 2240,
+      "sha256": "279f45eab490f614845f82ad523a60d3a52a59dd1c959c1f5e0936dc69972f2c"
+    },
+    "20261226-deeper-v799-nineteen-original-roots/exact-source-routing.json": {
+      "bytes": 2466,
+      "sha256": "e4692b4891d00c8e3efc307cf90fd02b76dd58062f954f551bafe1e1160aabff"
+    },
+    "20261226-deeper-v803-exact-coarse-cover/MANIFEST.json": {
+      "bytes": 4192,
+      "sha256": "56a84667d30b75da1dac0e1a3515ae86c5e28f4c31b55ceb49b008e63c87feee"
+    },
+    "20261226-deeper-v803-exact-coarse-cover/exact-coarse-routes.json": {
+      "bytes": 79170,
+      "sha256": "468a010de622b088d61056bf3cf74c6e86c8d14f8603950630ed0d1de7ba7bce"
+    },
+    "20261226-deeper-v805-refit/MANIFEST.json": {
+      "bytes": 6445,
+      "sha256": "4e9915608fefabaefdb951133b56aefdb10c7c3e7b97bf0bb463aa71ab132283"
+    },
+    "20261226-deeper-v805-refit/flat-refits.json": {
+      "bytes": 207807,
+      "sha256": "a4e460f6dce62cc0799021d06e036d5bc86941dbdbfc3e5af20912cd7a62f2c9"
+    }
+  },
+  "scope": "complete normalized broad first band across 36 exact phase charts; original physical prelude and official packaging separate",
+  "stage": "V806"
+}

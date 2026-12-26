@@ -1,0 +1,7 @@
+# V806: complete first band in the normalized chart/rail geometry
+`broad_first_cover` excludes the whole first band including both endpoints 3.740 and 3.785 **under the normalized physical pose hypotheses**. These hypotheses are positive sorted real radii in the broad first-band rails (milli-units), physical radius 5.013 for seven outer rays, antipodal signed pair separations and one of all 36 explicitly enumerated chronological chart pairs. The result assumes no further partition, angle values, cut decisions or residual cases. Real closed splits give the 6×36 initial cover. All 31 carried entries are now closed: 6 old correlated roots by smaller actual cycles, 4 valid closed-tail contractions, 6 other closed roots, and 19 exact routes into the entire earlier V799 normalized proof. The latter includes all 76 kink subpieces.
+
+The missing adapter from arbitrary original configurations to those broad rails and two seam charts is separate, as is fitting a single official stock-checked proof source. Do not describe V806 as the original A023393, official H2, or full first-band configuration theorem without that adapter. V601a highest band is separate.
+
+Main exact: V806CompleteNormalizedBand.lean 5,754B SHA dc0c2c4cae29b31455b962f19f7270ba5ca66928cbc56951cc5813a5916cb0f8, strict native Lean4.33.1 trust0 warnings-as-errors, EXIT0 2.996295s, peak 2,766,952 KiB. Three standard-only audits.
+
