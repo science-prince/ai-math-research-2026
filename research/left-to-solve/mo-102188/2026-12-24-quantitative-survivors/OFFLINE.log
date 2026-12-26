@@ -1,0 +1,39 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Markov54.middle_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov54.middle_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov54.child_areas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov54.middle_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov54.child_intensity_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov54.decision_intensity_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov54.budget_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov54.powers_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov54.constant_gain_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov54.put_length' depends on axioms: [propext]
+'Markov54.put_live' depends on axioms: [propext, Quot.sound]
+'Markov54.clear_length' depends on axioms: [propext]
+'Markov54.clear_live' depends on axioms: [propext]
+'Markov54.service_length' depends on axioms: [propext]
+'Markov54.service_split' depends on axioms: [propext]
+'Markov54.live_concat' depends on axioms: [propext]
+'Markov54.service_live' depends on axioms: [propext]
+'Markov54.n_one' does not depend on any axioms
+'Markov54.n_two' does not depend on any axioms
+'Markov54.n_three' does not depend on any axioms
+'Markov54.n_four' does not depend on any axioms
+'Markov54.miss_if_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov54.rareODE_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markov54.rareODE_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+N 1 rank masks 1 histogram (0, 1) mean 1
+N 2 rank masks 3 histogram (0, 4, 2) mean 4/3
+N 3 rank masks 14 histogram (0, 54, 52, 14) mean 5/3
+N 4 rank masks 54 histogram (0, 1534, 2196, 1108, 202) mean 5029/2520
+N 5 rank masks 205 histogram (0, 74622, 143872, 103932, 35576, 4878) mean 105107/45360
+N 6 rank masks 787 histogram (0, 5536818, 13657346, 12730534, 6208808, 1607196, 176098) mean 1093447/415800
+N 7 rank masks 3049 histogram (0, 581797514, 1779615688, 2028189120, 1264307880, 467111128, 97150592, 8848878) mean 1521935759/518918400
+N 8 rank masks 11889 histogram (0, 82208885202, 305416172832, 412032348126, 310038686440, 146264406842, 43557745872, 7567026756, 589095930) mean 191801976599/59439744000
+N 9 rank masks 46574 histogram (0, 15034552278702, 66847983251224, 104512274457536, 91681919154616, 52051618548216, 19823605681404, 4947704536280, 737665878600, 50104309422) mean 312295235792321/88921857024000
+N 10 rank masks 183069 histogram (0, 3455374784352810, 18188340710463162, 32469942943009062, 32449321707155786, 21378876667627466, 9800915881522150, 3135385029711270, 673705382577880, 87942469619052, 5294832793362) mean 57615102414163339/15205637551104000
+literal permutations 368047 Hall subset checks 10427
+middle-square point checks 10912 exact depth allocations 8256
+rank histogram SHA256 5b4ce1734e0c9918fe2029bd2337a965ae3eb71138ad674fb4ae5dc318213e34
+PASS
