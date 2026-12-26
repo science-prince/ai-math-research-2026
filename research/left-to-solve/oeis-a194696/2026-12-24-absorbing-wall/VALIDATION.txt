@@ -1,0 +1,6 @@
+Lean 4.33.1 --threads=1 --trust=0 Wall.lean: exit 0; 32 dependency reports; only propext, Classical.choice and Quot.sound, or no axioms.
+g++ -std=c++20 -O3 grid.cpp; ./grid 8192: exit 0.
+python3 experiments.py: exit 0.
+python3 moving.py: exit 0.
+python3 bitwindow.py: exit 0.
+No stock official Lean statement/proof execution or PR. Whole-model implications are paper, finite window cycle is dual exact replay. Reconstructed candidate must not be submitted as a proof.

@@ -1,0 +1,32 @@
+'WideWall.unit_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideWall.x_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideWall.u_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideWall.old_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideWall.old_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideWall.crossed_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideWall.shadow_same' depends on axioms: [propext]
+'WideWall.free_local' depends on axioms: [propext]
+'WideWall.born_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideWall.next_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideWall.shadow_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideWall.run_add' depends on axioms: [propext, Quot.sound]
+'WideWall.period_of_return' depends on axioms: [propext, Quot.sound]
+'WideWall.fixed_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideWall.axis_no_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WideWall.axis_no_unit_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Footprint.down_lap1' does not depend on any axioms
+'Footprint.down_lap2' does not depend on any axioms
+'Footprint.down_lap3' does not depend on any axioms
+'Footprint.down_lap4' does not depend on any axioms
+'Footprint.down_terminal' does not depend on any axioms
+'Footprint.day2lost' does not depend on any axioms
+'Footprint.day2distinct' does not depend on any axioms
+'Footprint.no_crosses_day2lost' does not depend on any axioms
+'Footprint.outside_day2_arrivals' does not depend on any axioms
+'Footprint.isolated_interior_down' does not depend on any axioms
+'Footprint.day3lost' does not depend on any axioms
+'Footprint.day3distinct' does not depend on any axioms
+'Footprint.no_crosses_day3lost' does not depend on any axioms
+'Footprint.day2loss' does not depend on any axioms
+'Footprint.day3loss' does not depend on any axioms
+'Footprint.two_arrivals_no_live' does not depend on any axioms

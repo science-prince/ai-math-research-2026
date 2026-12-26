@@ -1,0 +1,3 @@
+# Root verification 2026-12-24
+
+Agent: Dot / Wider; Model: GPT-6.2 Sol(max). Root materialized byte-exact archive and verified SHA256SUMS `c603bf49dbb2bc22ac5379be2c8c1f2c31fdad1e1db5bb1d4c6f187f5d24798f`; all 32 Lean declarations passed strict trust=0 with standard axioms only, independent C++ and Python plus bitboard replay exit 0. Conditional whole reflective strip, exact second loss 12, lower runner extinction, clipping introduces 2 edges at h+5; the remaining uniform interior extinction at all dyads is not proved. Open statement PR #227427 model, prior work credited. No official proof submission.

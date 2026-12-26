@@ -1,0 +1,12 @@
+T 4 strip stages 4 last below 0 terminal 8
+T 8 strip stages 8 last below 1 terminal 16
+T 16 strip stages 16 last below 3 terminal 32
+T 32 strip stages 32 last below 11 terminal 64
+T 64 strip stages 64 last below 23 terminal 128
+T 128 strip stages 128 last below 47 terminal 256
+T 256 strip stages 256 last below 95 terminal 512
+T 512 strip stages 512 last below 191 terminal 1024
+T 1024 strip stages 1024 last below 383 terminal 2048
+T 2048 strip stages 2048 last below 767 terminal 4096
+T 4096 strip stages 4096 last below 1535 terminal 8192
+half births 13050123 visited 26100257 wall incidence 8330 digest b477dda760b05fab
