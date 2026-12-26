@@ -1,0 +1,67 @@
+{
+  "absorbedDisjointCases": [],
+  "actualElapsedSec": 66.7419,
+  "actualPeakRSSKiB": 3798116,
+  "alreadyAbsorbedBefore": [
+    18151
+  ],
+  "capKiB": 4456448,
+  "deadlineSec": 180,
+  "diagnostics": [],
+  "exit": 0,
+  "expectedAudit": "WiderH2Segment18997.covered",
+  "explicitDisjointBefore": [
+    29204,
+    30428,
+    31310
+  ],
+  "floorKiB": 1572864,
+  "guard": null,
+  "independentArithmeticAuditSHA": "c2d5a2af3b52f040240deefc24c5a179f63e0a082486b82b308c31293580b96e",
+  "minAvailableKiB": 3936440,
+  "mixedSourceManifest": null,
+  "newUnique": 512,
+  "officialStockVerified": false,
+  "originalCatalogSource": [
+    "WiderH2Segment18997.lean",
+    16768,
+    "4f23d37d08bd11bdcac3d1e4ac01310e4117ce059cc69f5c74644ba543be9830"
+  ],
+  "parsedAudits": {
+    "WiderH2Segment18997.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "previousWindowReceiptSHA": "d5915561ea85421feaa3820c1dadc524c03bf3b4b8ac91f63c94565348dc072e",
+  "priorCoverageLedgerSHA": "b8d390baf2f60c8bfcf994a715712e1f44c26112c762ae36120286774b2145ea",
+  "probes": 5055,
+  "range": [
+    18997,
+    19508
+  ],
+  "rawBytes": 89,
+  "rawSHA256": "aefe618bc777f2169cd138696a4d11363636ab51c16c5de3541126e5a050b2d4",
+  "requiredStartKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderH2Segment18997.olean",
+      841128,
+      "c2fef1de70758e61d9ede01cdf349537497158be8553d508d33688105e5235aa"
+    ]
+  ],
+  "scope": "Strict local unchanged adjacent comparison window, no official H2 verdict.",
+  "source": [
+    "WiderH2Segment18997.lean",
+    16768,
+    "4f23d37d08bd11bdcac3d1e4ac01310e4117ce059cc69f5c74644ba543be9830"
+  ],
+  "stage": 36,
+  "startAvailableKiB": 7284824,
+  "strictOriginalWindowVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "uniqueAfter": 15011,
+  "verifiedContiguousEnd": 19508
+}
