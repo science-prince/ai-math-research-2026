@@ -1,0 +1,12 @@
+Python 3.12.16
+canonical unordered shapes through size 15: 141083
+positive size/cost cells checked through size 15: 64
+complete moment triples matched across three routes: 8
+feasible exact counts k=1..8: 1 2 6 20 69 254 964 3784
+M, J, K: 144 64 90
+uniform omitted cost-layer contribution to each jet entry: < 1.34e-18
+F(log lo, 0): [0.000000000000005768721542, 0.000000000000005770052692] F(log hi, 0): [-0.000000000000005947819959, -0.000000000000005946488809]
+rho: [0.20624455034055, 0.20624455034056]
+mu: [1.55492032380, 1.55492032381]
+sigma^2: [0.19095215767, 0.19095215768]
+limiting covariance: [-0.50899929632, -0.50899929631]

@@ -1,0 +1,17 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'RootedTreeSize.Tree.cost_le_size' depends on axioms: [propext, Quot.sound]
+'RootedTreeSize.Forest.cost_le_size' depends on axioms: [propext, Quot.sound]
+'RootedTreeSize.Tree.size_plus_one_le_double_cost' depends on axioms: [propext, Quot.sound]
+'RootedTreeSize.Forest.size_le_double_cost' depends on axioms: [propext, Quot.sound]
+'RootedTreeSize.Tree.cost_positive' depends on axioms: [propext, Quot.sound]
+'RootedTreeSize.redundancy_support' depends on axioms: [propext, Quot.sound]
+'RootedTreeSize.size_support' depends on axioms: [propext, Quot.sound]
+'RootedTreeSize.infeasible_cost_too_small' depends on axioms: [propext, Quot.sound]
+'RootedTreeSize.unary_chain_grows_both' does not depend on any axioms
+'RootedTreeSize.binary_leaf_grows_cost_one_size_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedTreeSize.unaryChain_endpoint' depends on axioms: [propext]
+'RootedTreeSize.binaryComb_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedTreeSize.attainable_every_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedTreeSize.joint_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedTreeSize.variance_three_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedTreeSize.cost_gap_support' depends on axioms: [propext, Classical.choice, Quot.sound]
