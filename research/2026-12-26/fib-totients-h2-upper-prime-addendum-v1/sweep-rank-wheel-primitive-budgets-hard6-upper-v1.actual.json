@@ -1,0 +1,575 @@
+{
+  "distinctEvaluatedCandidateRanks": 104,
+  "distinctRankBudgets": 125,
+  "scope": "Targeted six-case exact follow-on retaining independently verified old upper-side prime factors. No new Lean checks or stock verdict.",
+  "seconds": 0.092137,
+  "summary": {
+    "0": {
+      "combinedPass": 1,
+      "groupPass": 1,
+      "groupTrueResidual": 1,
+      "newBeyondPreviousMax64": [
+        4549
+      ],
+      "newRelativeToPrevious": [
+        4549
+      ],
+      "newRelativeTrueResidual": 1,
+      "previousPass": 0,
+      "rows": [
+        {
+          "m": 4549,
+          "minimumCrossMarginSHA": "07dee698364618b88fe8d64373e8e7896fb8ea8aacf3be1b88c2b61f30fd3821",
+          "n": 4549,
+          "normalizedGapApprox": 0.001536087603576433,
+          "perRankCounts": {
+            "4549": 140
+          },
+          "productBitCounts": [
+            3138,
+            3138
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1301,
+            2081,
+            3001,
+            3251,
+            17291,
+            24571,
+            50051,
+            54601
+          ]
+        }
+      ]
+    },
+    "8": {
+      "combinedPass": 2,
+      "groupPass": 2,
+      "groupTrueResidual": 2,
+      "newBeyondPreviousMax64": [
+        4549,
+        19550
+      ],
+      "newRelativeToPrevious": [
+        4549,
+        19550
+      ],
+      "newRelativeTrueResidual": 2,
+      "previousPass": 0,
+      "rows": [
+        {
+          "m": 4549,
+          "minimumCrossMarginSHA": "2752bbd4b462597d9c82e0a65dd680c863c1558d107c3eefb34b22844a6117e3",
+          "n": 4549,
+          "normalizedGapApprox": 0.0015617596561940494,
+          "perRankCounts": {
+            "4549": 139
+          },
+          "productBitCounts": [
+            3153,
+            3153
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1301,
+            2081,
+            3001,
+            3251,
+            17291,
+            24571,
+            50051,
+            54601
+          ]
+        },
+        {
+          "m": 19551,
+          "minimumCrossMarginSHA": "413eb4b0c5fbc39aaa6fb7c5fdf2f3067f237096408fd1990c483bffd1c5dba6",
+          "n": 19550,
+          "normalizedGapApprox": 0.00044204351000499736,
+          "perRankCounts": {
+            "49": 1,
+            "57": 1,
+            "133": 5,
+            "147": 3,
+            "343": 12,
+            "399": 9,
+            "931": 28,
+            "1029": 22,
+            "2793": 51,
+            "6517": 158,
+            "19551": 293
+          },
+          "productBitCounts": [
+            13428,
+            13428
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1151,
+            1381,
+            1597,
+            3001,
+            3571,
+            3911,
+            5981,
+            9521,
+            10949,
+            28657,
+            51001,
+            66701,
+            324301
+          ]
+        }
+      ]
+    },
+    "16": {
+      "combinedPass": 3,
+      "groupPass": 3,
+      "groupTrueResidual": 3,
+      "newBeyondPreviousMax64": [
+        4549,
+        17204,
+        19550
+      ],
+      "newRelativeToPrevious": [
+        4549,
+        17204,
+        19550
+      ],
+      "newRelativeTrueResidual": 3,
+      "previousPass": 0,
+      "rows": [
+        {
+          "m": 4549,
+          "minimumCrossMarginSHA": "1642ccb7a37250916d44a11fcab35296726962c5f26d5ea5a22772ca6fc6fae4",
+          "n": 4549,
+          "normalizedGapApprox": 0.001568788545428127,
+          "perRankCounts": {
+            "4549": 137
+          },
+          "productBitCounts": [
+            3135,
+            3135
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1301,
+            2081,
+            3001,
+            3251,
+            17291,
+            24571,
+            50051,
+            54601
+          ]
+        },
+        {
+          "m": 17205,
+          "minimumCrossMarginSHA": "d8c9c5b316286171703c5af39908d4f04f8244ad6f75c8e2b8deeb3b02209c7c",
+          "n": 17204,
+          "normalizedGapApprox": 0.0002743024875850559,
+          "perRankCounts": {
+            "31": 1,
+            "37": 1,
+            "93": 3,
+            "111": 3,
+            "155": 5,
+            "185": 6,
+            "465": 10,
+            "555": 12,
+            "1147": 38,
+            "3441": 70,
+            "5735": 130,
+            "17205": 244
+          },
+          "productBitCounts": [
+            11851,
+            11851
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1597,
+            1871,
+            2243,
+            3571,
+            4049,
+            4969,
+            10949,
+            17203,
+            28657,
+            49369,
+            63443,
+            77419
+          ]
+        },
+        {
+          "m": 19551,
+          "minimumCrossMarginSHA": "a6ed2a99421e73bff84735d6efea8dc0373a24a6feb5c890c7f97bc508ebc513",
+          "n": 19550,
+          "normalizedGapApprox": 0.0009150330910936529,
+          "perRankCounts": {
+            "49": 1,
+            "57": 1,
+            "133": 5,
+            "147": 3,
+            "343": 11,
+            "399": 9,
+            "931": 27,
+            "1029": 22,
+            "2793": 50,
+            "6517": 156,
+            "19551": 291
+          },
+          "productBitCounts": [
+            13398,
+            13398
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1151,
+            1381,
+            1597,
+            3001,
+            3571,
+            3911,
+            5981,
+            9521,
+            10949,
+            28657,
+            51001,
+            66701,
+            324301
+          ]
+        }
+      ]
+    },
+    "32": {
+      "combinedPass": 3,
+      "groupPass": 3,
+      "groupTrueResidual": 3,
+      "newBeyondPreviousMax64": [
+        4549,
+        17204,
+        19550
+      ],
+      "newRelativeToPrevious": [
+        4549,
+        17204,
+        19550
+      ],
+      "newRelativeTrueResidual": 3,
+      "previousPass": 0,
+      "rows": [
+        {
+          "m": 4549,
+          "minimumCrossMarginSHA": "797babe5cdd0686952c528b4ab67aa7c196c5a47bc670e093fab9c4884da482e",
+          "n": 4549,
+          "normalizedGapApprox": 0.0015742654415808353,
+          "perRankCounts": {
+            "4549": 136
+          },
+          "productBitCounts": [
+            3155,
+            3155
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1301,
+            2081,
+            3001,
+            3251,
+            17291,
+            24571,
+            50051,
+            54601
+          ]
+        },
+        {
+          "m": 17205,
+          "minimumCrossMarginSHA": "cd21fbd399c7ace11c77db43ee410ef67ee341db8e4318f8452d6d3743723b8f",
+          "n": 17204,
+          "normalizedGapApprox": 0.0005942282337375297,
+          "perRankCounts": {
+            "31": 1,
+            "37": 1,
+            "93": 3,
+            "111": 3,
+            "155": 5,
+            "185": 6,
+            "465": 9,
+            "555": 11,
+            "1147": 37,
+            "3441": 68,
+            "5735": 128,
+            "17205": 242
+          },
+          "productBitCounts": [
+            11818,
+            11818
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1597,
+            1871,
+            2243,
+            3571,
+            4049,
+            4969,
+            10949,
+            17203,
+            28657,
+            49369,
+            63443,
+            77419
+          ]
+        },
+        {
+          "m": 19551,
+          "minimumCrossMarginSHA": "a6aff06243ff34e7c39c04ec2893e67dfb8a9399c871f4ac4762d20c429806b8",
+          "n": 19550,
+          "normalizedGapApprox": 0.0012089326670278538,
+          "perRankCounts": {
+            "49": 1,
+            "57": 1,
+            "133": 4,
+            "147": 3,
+            "343": 11,
+            "399": 8,
+            "931": 26,
+            "1029": 21,
+            "2793": 49,
+            "6517": 155,
+            "19551": 289
+          },
+          "productBitCounts": [
+            13407,
+            13407
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1151,
+            1381,
+            1597,
+            3001,
+            3571,
+            3911,
+            5981,
+            9521,
+            10949,
+            28657,
+            51001,
+            66701,
+            324301
+          ]
+        }
+      ]
+    },
+    "64": {
+      "combinedPass": 5,
+      "groupPass": 5,
+      "groupTrueResidual": 5,
+      "newBeyondPreviousMax64": [
+        4549,
+        5935,
+        17204,
+        19550,
+        29204
+      ],
+      "newRelativeToPrevious": [
+        4549,
+        5935,
+        17204,
+        19550,
+        29204
+      ],
+      "newRelativeTrueResidual": 5,
+      "previousPass": 0,
+      "rows": [
+        {
+          "m": 4549,
+          "minimumCrossMarginSHA": "36e2f9628442a1ed2ca023915ad7949616f0d0987da009aae107d2c28d4be5f2",
+          "n": 4549,
+          "normalizedGapApprox": 0.0015790528374405987,
+          "perRankCounts": {
+            "4549": 133
+          },
+          "productBitCounts": [
+            3142,
+            3142
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1301,
+            2081,
+            3001,
+            3251,
+            17291,
+            24571,
+            50051,
+            54601
+          ]
+        },
+        {
+          "m": 5936,
+          "minimumCrossMarginSHA": "a7ad1c9f868e65aaacc544770dc4abdf53f52d21db161a4679fcd7688094951b",
+          "n": 5935,
+          "normalizedGapApprox": 0.0001679624272760169,
+          "perRankCounts": {
+            "53": 1,
+            "56": 1,
+            "106": 2,
+            "112": 2,
+            "212": 5,
+            "371": 11,
+            "424": 8,
+            "742": 12,
+            "848": 15,
+            "1484": 23,
+            "2968": 42,
+            "5936": 79
+          },
+          "productBitCounts": [
+            3968,
+            3968
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            23741
+          ]
+        },
+        {
+          "m": 17205,
+          "minimumCrossMarginSHA": "a68f047d0e6b6fc0349bdfd990121cdbd6e755fde9c798f24ed8d42d9a169293",
+          "n": 17204,
+          "normalizedGapApprox": 0.000797884503122248,
+          "perRankCounts": {
+            "31": 1,
+            "37": 1,
+            "93": 2,
+            "111": 3,
+            "155": 5,
+            "185": 6,
+            "465": 9,
+            "555": 11,
+            "1147": 35,
+            "3441": 67,
+            "5735": 126,
+            "17205": 239
+          },
+          "productBitCounts": [
+            11835,
+            11835
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1597,
+            1871,
+            2243,
+            3571,
+            4049,
+            4969,
+            10949,
+            17203,
+            28657,
+            49369,
+            63443,
+            77419
+          ]
+        },
+        {
+          "m": 19551,
+          "minimumCrossMarginSHA": "2299ae0620294b9b26d8b99ce38b67790dabd487bf97356828cb957c820eda60",
+          "n": 19550,
+          "normalizedGapApprox": 0.0013748835937850068,
+          "perRankCounts": {
+            "49": 1,
+            "57": 1,
+            "133": 4,
+            "147": 3,
+            "343": 11,
+            "399": 8,
+            "931": 25,
+            "1029": 20,
+            "2793": 48,
+            "6517": 152,
+            "19551": 286
+          },
+          "productBitCounts": [
+            13431,
+            13431
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1151,
+            1381,
+            1597,
+            3001,
+            3571,
+            3911,
+            5981,
+            9521,
+            10949,
+            28657,
+            51001,
+            66701,
+            324301
+          ]
+        },
+        {
+          "m": 29204,
+          "minimumCrossMarginSHA": "909fdadb0da18cfc1493fe1d3d8e989ac0b06910d85fca4f29632ec32cdfe656",
+          "n": 29204,
+          "normalizedGapApprox": 0.0001925036292620361,
+          "perRankCounts": {
+            "49": 1,
+            "98": 1,
+            "149": 5,
+            "196": 3,
+            "298": 6,
+            "596": 11,
+            "1043": 30,
+            "2086": 31,
+            "4172": 59,
+            "7301": 176,
+            "14602": 183,
+            "29204": 346
+          },
+          "productBitCounts": [
+            20148,
+            20148
+          ],
+          "route": 255,
+          "supplementalUpperPrimes": [
+            1181,
+            1297,
+            3541,
+            7433,
+            7789,
+            19801,
+            35401,
+            75521,
+            86461,
+            109441,
+            160481,
+            233641,
+            468577,
+            474541,
+            518101,
+            737501,
+            900241
+          ]
+        }
+      ]
+    }
+  },
+  "targeted": [
+    4549,
+    5935,
+    11570,
+    17204,
+    19550,
+    29204
+  ],
+  "testedRows": 6
+}
