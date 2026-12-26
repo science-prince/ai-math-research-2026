@@ -1,0 +1,60 @@
+{
+  "artifacts": {
+    "README.md": {
+      "bytes": 1628,
+      "sha256": "d1f6a31787f497cc7f01e6329275e2a30c4177454577c853a97ec4110d90a853"
+    },
+    "V790EarlierAcute.lean": {
+      "bytes": 11304,
+      "sha256": "ab99f13ef5fcc703a148df7025b9c770436bcccac3a68d5cb20cd3be33286f49"
+    },
+    "V790EarlierFlat.lean": {
+      "bytes": 3396,
+      "sha256": "0947c6b92c127c645fb4bf4021f6ff58a678a1cb6728cfa9b351fb46f5c76695"
+    },
+    "V790EarlierLog.lean": {
+      "bytes": 26457,
+      "sha256": "081244e98d8b710d6096e3a072008e9635d326c8ace61022922c1625f4b778de"
+    },
+    "V790EarlierRaw.lean": {
+      "bytes": 52178,
+      "sha256": "9dac2d59dccf7f09a86a8fdf2e411236412ac8ae8b101338d83bbfa47bdd97e1"
+    },
+    "V790EarlierStructure.lean": {
+      "bytes": 112689,
+      "sha256": "d435405a606951e36421c08496f84415428a5923c6bedbb276215e6afcf8ef27"
+    },
+    "V790EarlierZero.lean": {
+      "bytes": 1120,
+      "sha256": "81d2f4d1410e000666b6e511ba6a563bb53cd80f03a2c6518710286c23a32ff3"
+    },
+    "V790FlatCore.lean": {
+      "bytes": 6039,
+      "sha256": "61f1ef25ea787fbc3244cff4f345e94517faba788089c17a32f0ca1b5bdcb5ac"
+    },
+    "generate-earlier-tables.py": {
+      "bytes": 3557,
+      "sha256": "fc12f893c9e79f9d3c09a0a6ac6567c4c44a21aa67f2985f1922761f8917c8fd"
+    },
+    "strict-receipts.json": {
+      "bytes": 3696,
+      "sha256": "d6047882b3109d4045a2f2b398669bc53054285a273dc8a4b913824771813828"
+    },
+    "verify-strict.py": {
+      "bytes": 3123,
+      "sha256": "179cd95dbb16fba94a5bf4712babdc8366671b2b58e89ff3e1fa03093fdb0ca3"
+    }
+  },
+  "dependencies": {
+    "20261226-deeper-v788-unified-arc-dispatch/MANIFEST.json": {
+      "bytes": 3034,
+      "sha256": "d1867d7d2f4b9502e8296c5054e9b1d76a297b766536265f8af45ec62b55a434"
+    },
+    "20261226-deeper-v790-early-corpus-transport/MANIFEST.json": {
+      "bytes": 1547,
+      "sha256": "eae4e1cd38d52fb61ca40a96fb9af1b76defe1220bec91385f31a89aa7f295bc"
+    }
+  },
+  "scope": "strict 62 earlier literal trace/rows plus all 604 angle validator rows and continuous flat case",
+  "stage": "A023393 V791"
+}

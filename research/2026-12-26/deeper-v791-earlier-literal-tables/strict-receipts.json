@@ -1,0 +1,93 @@
+{
+  "V790EarlierAcute": {
+    "bytes": 11304,
+    "elapsed": 2.983305,
+    "exit": 0,
+    "module": "V790EarlierAcute",
+    "oleanBytes": 554848,
+    "oleanSHA256": "d451848a898a56102135c02ca72a33f52d31403c0a543af7c6b2f65e6c3bac56",
+    "peakKiB": 2797216,
+    "preflightKiB": 7061256,
+    "sha": "ab99f13ef5fcc703a148df7025b9c770436bcccac3a68d5cb20cd3be33286f49",
+    "stderr": "",
+    "stdout": "'A023393EarlierAcute.exact_earlier_arcs' depends on axioms: [propext]\n'A023393EarlierAcute.count' does not depend on any axioms\n"
+  },
+  "V790EarlierFlat": {
+    "bytes": 3396,
+    "elapsed": 2.467723,
+    "exit": 0,
+    "module": "V790EarlierFlat",
+    "oleanBytes": 199216,
+    "oleanSHA256": "98b6b5f0430448246b4f1a17d3037993861a8396a917a0cd2ba88e6e867ca682",
+    "peakKiB": 2753620,
+    "preflightKiB": 7065896,
+    "sha": "0947c6b92c127c645fb4bf4021f6ff58a678a1cb6728cfa9b351fb46f5c76695",
+    "stderr": "",
+    "stdout": "'A023393EarlierFlat.exact_earlier_arcs' depends on axioms: [propext]\n'A023393EarlierFlat.count' does not depend on any axioms\n"
+  },
+  "V790EarlierLog": {
+    "bytes": 26457,
+    "elapsed": 4.83129,
+    "exit": 0,
+    "module": "V790EarlierLog",
+    "oleanBytes": 1465352,
+    "oleanSHA256": "b2beacbc04ea425c27c3e61eb0d6ff310b1d8143bbb4d8a8453a190250152ca2",
+    "peakKiB": 2983180,
+    "preflightKiB": 7134880,
+    "sha": "081244e98d8b710d6096e3a072008e9635d326c8ace61022922c1625f4b778de",
+    "stderr": "",
+    "stdout": "'A023393EarlierLog.exact_earlier_arcs' depends on axioms: [propext]\n'A023393EarlierLog.count' does not depend on any axioms\n"
+  },
+  "V790EarlierRaw": {
+    "bytes": 52178,
+    "elapsed": 6.991533,
+    "exit": 0,
+    "module": "V790EarlierRaw",
+    "oleanBytes": 2782800,
+    "oleanSHA256": "354bcab8ddd27273cf7d655d7549aed06b8e414e5701a7c5779ca2d7ce710652",
+    "peakKiB": 2934508,
+    "preflightKiB": 7075740,
+    "sha": "9dac2d59dccf7f09a86a8fdf2e411236412ac8ae8b101338d83bbfa47bdd97e1",
+    "stderr": "",
+    "stdout": "'A023393EarlierRaw.exact_earlier_arcs' depends on axioms: [propext]\n'A023393EarlierRaw.count' does not depend on any axioms\n"
+  },
+  "V790EarlierStructure": {
+    "bytes": 112689,
+    "elapsed": 20.122034,
+    "exit": 0,
+    "module": "V790EarlierStructure",
+    "oleanBytes": 8105624,
+    "oleanSHA256": "aef4d5c780a84fe2a62ba96bb306121152c6719c2c1c3b693f442111e980f04a",
+    "peakKiB": 3091864,
+    "preflightKiB": 6940388,
+    "sha": "d435405a606951e36421c08496f84415428a5923c6bedbb276215e6afcf8ef27",
+    "stderr": "",
+    "stdout": "'A023393EarlierStructure.exact_earlier_certificates' depends on axioms: [propext]\n'A023393EarlierStructure.actual_census' does not depend on any axioms\n"
+  },
+  "V790EarlierZero": {
+    "bytes": 1120,
+    "elapsed": 2.726248,
+    "exit": 0,
+    "module": "V790EarlierZero",
+    "oleanBytes": 75224,
+    "oleanSHA256": "3a21a2770848c0d89f81507a9fff24858c39206f8e065e089e7220ab476aab3c",
+    "peakKiB": 2732612,
+    "preflightKiB": 7066240,
+    "sha": "81d2f4d1410e000666b6e511ba6a563bb53cd80f03a2c6518710286c23a32ff3",
+    "stderr": "",
+    "stdout": "'A023393EarlierZero.exact_earlier_arcs' depends on axioms: [propext]\n'A023393EarlierZero.count' does not depend on any axioms\n"
+  },
+  "V790FlatCore": {
+    "bytes": 6039,
+    "elapsed": 3.292544,
+    "exit": 0,
+    "module": "V790FlatCore",
+    "oleanBytes": 456200,
+    "oleanSHA256": "6a9061ff617701efa89c9b522d4246923cd9f09e12a68f709dd31a11fdf3f5de",
+    "peakKiB": 2757236,
+    "preflightKiB": 7128416,
+    "sha": "61f1ef25ea787fbc3244cff4f345e94517faba788089c17a32f0ca1b5bdcb5ac",
+    "stderr": "",
+    "stdout": "'A023393EarlierFlat.sound_flat' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}
