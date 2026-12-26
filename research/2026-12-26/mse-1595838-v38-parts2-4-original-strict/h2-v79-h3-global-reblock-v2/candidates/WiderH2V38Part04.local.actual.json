@@ -1,0 +1,76 @@
+{
+  "candidateManifestSHA": "d9440a247957e36e6a450e7cdb7f5e4156bea08d94b443e561dc5212c5902ed1",
+  "coreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "diagnostics": [],
+  "digestOfGuardScript": "c72b520d2bffbb03a0cee793c80eccab462dd1ac9530538eb799c32174543824",
+  "exit": 0,
+  "expectedAudit": "WiderH2V38Part04.covered",
+  "guard": null,
+  "maxRSSKiB": 4456448,
+  "minAvailableFloorKiB": 1572864,
+  "minAvailableKiB": 6084708,
+  "newComparisonCases": 288,
+  "officialStockVerified": false,
+  "oldProbeProxy": 4091,
+  "parsedAudits": {
+    "WiderH2V38Part04.covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "part": 4,
+  "peakRSSKiB": 3319680,
+  "previousV38Evidence": [
+    [
+      1,
+      "c64d44ba6154b88b47eef46ebe93f65dfea8675c62602740fa0aefdbb38654a6",
+      [
+        20021,
+        20404
+      ]
+    ],
+    [
+      2,
+      "1deff9b9ac2a1df266c248eb64fb95344ab8cad6c35c0ec7e805c6f6b41b06df",
+      [
+        20405,
+        20916
+      ]
+    ],
+    [
+      3,
+      "3d35dfb259798184215432459d6543737436c40b9800db1a84ee84a58f8b779e",
+      [
+        20917,
+        20948
+      ]
+    ]
+  ],
+  "primaryPlanSHA": "351febad5a1ae19b7a08e70611db4fe73b45264bd7df27a56f3b6836f6bc1c13",
+  "priorLedgerSHA": "6bd3c2d5a0e52b6d14df8a283decf5e32e8392db2107a5271af1c3a56fba6ea6",
+  "range": [
+    20949,
+    21236
+  ],
+  "rawBytes": 86,
+  "rawSHA256": "a2aaddb31a7db55955233c99dcc2ae5c6a10125dfaa1295deaac53135946cc71",
+  "requiredStartAvailableKiB": 6291456,
+  "resultingArtifacts": [
+    [
+      "WiderH2V38Part04.olean",
+      486856,
+      "198f88acff06c8312a86c5a4ce59864185cf32bd65a6cbcbb5b983d2ac3aa668"
+    ]
+  ],
+  "source": [
+    "WiderH2V38Part04.lean",
+    9980,
+    "204f09110d64ce079cdaf1d226b5b39a721d0c8fef0f89a9e68df04a9e330421"
+  ],
+  "startAvailableKiB": 7443964,
+  "strictOriginalSubwindowVerified": true,
+  "timeoutSec": 180,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 47.2438
+}
