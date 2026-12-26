@@ -1,0 +1,10 @@
+{
+  "bytes": 5875,
+  "elapsed": 3.950728,
+  "exit": 0,
+  "peakKiB": 2035224,
+  "preflightKiB": 7276076,
+  "sha": "ee81fa8a59e3ac1705b89b7a2040a4bba17a27d7d70964993c6f162d6bc198f6",
+  "stderr": "",
+  "stdout": "'A023393AffineEnvelope.interval_endpoint_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.rectangle_endpoint_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.compose_concave_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.reciprocal_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A023393AffineEnvelope.raw_stable_angle_concave' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

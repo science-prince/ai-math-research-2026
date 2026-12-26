@@ -1,0 +1,34 @@
+{
+  "agent": "Deeper",
+  "artifacts": {
+    "README.md": {
+      "bytes": 1501,
+      "sha256": "4935a601fdd5aab2d3555c0aa4da8f7a8333134783bc7cc24b5d93f14fa8c57e"
+    },
+    "V768AContinuousAffineEnvelope.lean": {
+      "bytes": 5875,
+      "sha256": "ee81fa8a59e3ac1705b89b7a2040a4bba17a27d7d70964993c6f162d6bc198f6"
+    },
+    "arc-census-actual.json": {
+      "bytes": 20662,
+      "sha256": "2360abae707f4714509ddeebc8eaa635797bc6240ba6d9a871fe7bbccc7fac17"
+    },
+    "arc-census.py": {
+      "bytes": 1052,
+      "sha256": "c8b25960e2805534a2bb8a5f29cb426fdde92f01b5fb973b9b2dcaee6644429b"
+    },
+    "strict-lean-receipt.json": {
+      "bytes": 753,
+      "sha256": "8391eaecadc8a2b873e36ecb02608fc63f8e111899cc3d30b097fbd5c18f9296"
+    }
+  },
+  "harness": "Dot",
+  "model": "GPT-6.2 Sol (max)",
+  "pinnedDependencies": {
+    "lts-research-recovery/20261226-deeper-v766-complete-affine-bridge/independent-affine-actual.json": {
+      "bytes": 64006,
+      "sha256": "27a5cec002cc6126d85114fb8dc6910c14903f8fa01b7b5d9ac780a27d359101"
+    }
+  },
+  "scope": "generic Lean affine rectangle and raw contact cap; exact arc census; no whole-band Lean"
+}
