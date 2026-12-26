@@ -1,0 +1,32 @@
+{
+  "AP": [
+    "WiderFibEvenRankCongruenceV2Draft.lean",
+    2444,
+    "1478732b5be99efb874dc73da78c2e4dbc967dc8b1a69a77bb3bbfe097fb9617"
+  ],
+  "changes": [
+    "    change (Nat.fib (r*(j+1)+1):K)=(Nat.fib (r+1):K)^(j+1)\n",
+    "  letI : Fact (Nat.Prime p) := ⟨hp⟩",
+    "    have hz := Nat.fib_le_fib_succ k"
+  ],
+  "guardSHA": "e2b81f1401a439f1fd127e2a270461d85846df223948558e228eb692b55decad",
+  "previousReceiptSHA": "ca81039701bb923a2b4f93407e06c2d8549903946d71956a197b859f15d6c75b",
+  "previousSource": [
+    "WiderFibEvenRankScalarV1Draft.lean",
+    3161,
+    "8f3e4dd7472b24c22c02b30a35f7d83f7fbb282f064483f56e943a52e45bc0d8"
+  ],
+  "scalar": [
+    "WiderFibEvenRankScalarV2Draft.lean",
+    3129,
+    "4021830f05a07cdd7642a1db2d67bf48ec3b2c03d502e70eb144f840a4190cc8"
+  ],
+  "scope": "Source-only response to three known V1 diagnostics; no compile, no new coverage.",
+  "unchangedClaim": [
+    "cassiniTrace",
+    "fibAtMultiple",
+    "evenScalar",
+    "minusOnePow",
+    "evenAtMultiple"
+  ]
+}

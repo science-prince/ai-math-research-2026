@@ -1,0 +1,5 @@
+'WiderFibEvenRankScalarV2Draft.cassiniTrace' depends on axioms: [propext, Quot.sound]
+'WiderFibEvenRankScalarV2Draft.fibAtMultiple' depends on axioms: [propext, Quot.sound]
+'WiderFibEvenRankScalarV2Draft.evenScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderFibEvenRankScalarV2Draft.minusOnePow' depends on axioms: [propext, Quot.sound]
+'WiderFibEvenRankScalarV2Draft.evenAtMultiple' depends on axioms: [propext, Classical.choice, Quot.sound]

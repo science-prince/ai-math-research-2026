@@ -1,0 +1,311 @@
+{
+  "alternative": {
+    "refined": {
+      "completeReachableDirectedIntervalFrontierSHA": "2d5e49a2374eb000f33f744a70f6372133ec7ff4affdfcf5738e03a89e2b7bae",
+      "frontierHistory": [
+        [
+          55,
+          65,
+          65
+        ],
+        [
+          62,
+          65,
+          129
+        ],
+        [
+          77,
+          65,
+          156
+        ],
+        [
+          154,
+          65,
+          156
+        ],
+        [
+          155,
+          65,
+          156
+        ],
+        [
+          217,
+          65,
+          156
+        ],
+        [
+          310,
+          65,
+          156
+        ],
+        [
+          341,
+          65,
+          156
+        ],
+        [
+          385,
+          65,
+          156
+        ],
+        [
+          434,
+          65,
+          156
+        ],
+        [
+          682,
+          64,
+          156
+        ],
+        [
+          770,
+          65,
+          156
+        ],
+        [
+          1085,
+          65,
+          156
+        ],
+        [
+          1705,
+          65,
+          156
+        ],
+        [
+          2170,
+          65,
+          156
+        ],
+        [
+          2387,
+          65,
+          156
+        ],
+        [
+          3410,
+          65,
+          156
+        ],
+        [
+          4774,
+          65,
+          156
+        ],
+        [
+          11935,
+          64,
+          156
+        ],
+        [
+          23870,
+          65,
+          156
+        ]
+      ],
+      "lowerCostsDoNotCross": true,
+      "marginDenominatorSHA": "23b0597686ffbf2b8f336e47cc69b38b3cc168a3276f158b88daa2cc57194658",
+      "marginNumeratorSHA": "aa6c1c911d6308c55a72985d9e999169a94062c3cc9781a8935f1722675b225e",
+      "maxPrefixEachRank": 64,
+      "minimum": 109,
+      "oldAdmitted": 11575,
+      "positiveMarginApprox": 4.232370270048982e-06,
+      "previousGreedy": 155,
+      "ranks": [
+        {
+          "APcount": 9,
+          "boundary": 9241,
+          "denBits": 14,
+          "numBits": 14,
+          "probes": 7,
+          "rank": 55,
+          "testLimit": 7
+        },
+        {
+          "APcount": 12,
+          "boundary": 9239,
+          "denBits": 14,
+          "numBits": 14,
+          "probes": 10,
+          "rank": 62,
+          "testLimit": 10
+        },
+        {
+          "APcount": 17,
+          "boundary": 18481,
+          "denBits": 29,
+          "numBits": 29,
+          "probes": 14,
+          "rank": 77,
+          "testLimit": 14
+        },
+        {
+          "APcount": 7,
+          "boundary": 8779,
+          "denBits": 13,
+          "numBits": 13,
+          "probes": 5,
+          "rank": 154,
+          "testLimit": 5
+        },
+        {
+          "APcount": 11,
+          "boundary": 27281,
+          "denBits": 59,
+          "numBits": 59,
+          "probes": 6,
+          "rank": 155,
+          "testLimit": 6
+        },
+        {
+          "APcount": 13,
+          "boundary": 52081,
+          "denBits": 91,
+          "numBits": 91,
+          "probes": 6,
+          "rank": 217,
+          "testLimit": 6
+        },
+        {
+          "APcount": 14,
+          "boundary": 20771,
+          "denBits": 71,
+          "numBits": 71,
+          "probes": 8,
+          "rank": 310,
+          "testLimit": 8
+        },
+        {
+          "APcount": 22,
+          "boundary": 122761,
+          "denBits": 195,
+          "numBits": 195,
+          "probes": 9,
+          "rank": 341,
+          "testLimit": 9
+        },
+        {
+          "APcount": 18,
+          "boundary": 97021,
+          "denBits": 161,
+          "numBits": 161,
+          "probes": 7,
+          "rank": 385,
+          "testLimit": 7
+        },
+        {
+          "APcount": 14,
+          "boundary": 60761,
+          "denBits": 108,
+          "numBits": 108,
+          "probes": 6,
+          "rank": 434,
+          "testLimit": 6
+        },
+        {
+          "APcount": 18,
+          "boundary": 145949,
+          "denBits": 167,
+          "numBits": 167,
+          "probes": 7,
+          "rank": 682,
+          "testLimit": 7
+        },
+        {
+          "APcount": 21,
+          "boundary": 66221,
+          "denBits": 140,
+          "numBits": 140,
+          "probes": 11,
+          "rank": 770,
+          "testLimit": 11
+        },
+        {
+          "APcount": 31,
+          "boundary": 546841,
+          "denBits": 486,
+          "numBits": 486,
+          "probes": 3,
+          "rank": 1085,
+          "testLimit": 3
+        },
+        {
+          "APcount": 44,
+          "boundary": 1459481,
+          "denBits": 798,
+          "numBits": 798,
+          "probes": 1,
+          "rank": 1705,
+          "testLimit": 1
+        },
+        {
+          "APcount": 33,
+          "boundary": 308141,
+          "denBits": 461,
+          "numBits": 461,
+          "probes": 5,
+          "rank": 2170,
+          "testLimit": 5
+        },
+        {
+          "APcount": 62,
+          "boundary": 3251093,
+          "denBits": 1249,
+          "numBits": 1249,
+          "probes": 0,
+          "rank": 2387,
+          "testLimit": 0
+        },
+        {
+          "APcount": 49,
+          "boundary": 787711,
+          "denBits": 816,
+          "numBits": 816,
+          "probes": 4,
+          "rank": 3410,
+          "testLimit": 4
+        },
+        {
+          "APcount": 62,
+          "boundary": 3041039,
+          "denBits": 1247,
+          "numBits": 1247,
+          "probes": 0,
+          "rank": 4774,
+          "testLimit": 0
+        },
+        {
+          "APcount": 211,
+          "boundary": 36998501,
+          "denBits": 4984,
+          "numBits": 4984,
+          "probes": 0,
+          "rank": 11935,
+          "testLimit": 0
+        },
+        {
+          "APcount": 220,
+          "boundary": 19024391,
+          "denBits": 4990,
+          "numBits": 4990,
+          "probes": 0,
+          "rank": 23870,
+          "testLimit": 0
+        }
+      ],
+      "rigorousDPBoundBits": 64
+    }
+  },
+  "index": 23869,
+  "inputSHA": "0a0e6c6bdb8ab7009c3b174737505b93c8c53bd7bda441f78279b1ee4b1ea1fb",
+  "scope": "Exact numerical optimum for refined signed rank filters on the same 20 groups, exact known primes, each prefix limit 0..64; not a Lean or stock result, no Lean runtime claim.",
+  "smallPrimeRankSanity": {
+    "nonsplit": 340,
+    "primeCount": 666,
+    "rankOdd": 222,
+    "rankTwoMod4": 222,
+    "rankZeroMod4": 222,
+    "split": 326
+  }
+}

@@ -1,0 +1,9 @@
+# Strict kernel verification of the even-rank scalar lemma
+
+This stage genuinely verifies a reusable Lean theorem; it does not add a completed comparison, an official stock result, or a child proof. The strict case ledger remains 15,075 distinct cases. The attached arithmetic papers use the full 2-adic signed AP filter, which still needs separate congruence/Frobenius integration as Lean.
+
+For a prime p dividing F(2k) but not F(k), let A=F(k) and B=F(k+1) modulo p. The doubling identity forces A=2B. Cassini in trace form and F(2k+1)=A²+B² give F(2k+1)=−(−1)^k (mod p). An independent Fibonacci addition lemma gives F((2k)j+1)=F(2k+1)^j (mod p). Thus the scalar is 1 for odd k and (−1)^j for even k. These statements, Cassini trace, multiplicativity, and parity all passed the later strict compilation.
+
+The first attempt terminated in about 3 seconds with three local diagnostics and is preserved as a failure, not counted. Version 2 removes a redundant change, follows the local typeclass-style linter, and applies monotonicity at its implicit argument. It does not change theorem statements. On Lean 4.33.1 with trust=0, warnings as errors, a single bounded core, and the exact pinned imports, version 2 exited 0 after 6.4354 s, with a peak of 2,175,988 KiB. All five declaration audits include only permitted standard axioms; the exact source, log, receipt, pinned diagnostic repair, and artifact hash are included.
+
+The related exact arithmetic control on 314 fixed rows isolates the new AP rule from any new budget or denominator. It finds 257 no-early-probe crossings versus 246 before, and 304 versus 294 with K=8 per rank. The heavier 12-row test independently reduces signed early probes 2,058→1,054. The n=23869 fixed-family certified minimum is 109 versus 155 before. None of those numerical outcomes is a claim that formal n23869 has passed.

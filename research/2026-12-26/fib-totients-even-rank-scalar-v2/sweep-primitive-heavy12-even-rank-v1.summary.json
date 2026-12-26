@@ -1,0 +1,139 @@
+{
+  "exactOriginalTableSHA": "e968dd4151ce69a0480a7fd4c69d2f7e5c6136473b8e3a5f957d77747f028e37",
+  "exactReplayBytes": 314804,
+  "exactReplaySHA": "e0316982b481c0f69f25bca2cafab3e4a15753dacd43a2a52b0346c1c862a2f8",
+  "exactReplaySource": "sweep-primitive-heavy12-even-rank-v1.actual.json",
+  "exactRouteSHA": "276313c912520957919b71ad0a046fbbce4ff41e18979c644eaaa938a99bffe4",
+  "exactV3WorkPlanSHA": "eeb2470330d4c10f5903d129b934f3a1799f6219b24ab6334365755177ea2808",
+  "rows": {
+    "19550": {
+      "displayOnlyGap": 0.00032729166525621666,
+      "gapDenominatorSHA": "5458eb3f58f5025bd978d28c987a2977f225a0e201a019552a20b8cf5cfa8bf5",
+      "gapNumeratorSHA": "f0f7e87e6a909a462155d4434c3033cc474f7e7bd032af9a862dd3c15ea82e59",
+      "old": 2897,
+      "refined": 40,
+      "refinedPositive": true,
+      "signed": 40,
+      "unsigned": 160
+    },
+    "20929": {
+      "displayOnlyGap": 9.819994262408672e-05,
+      "gapDenominatorSHA": "ed0c2519d88e58af23087de8a6056dd1f7de16d633546ba7a58bb8570188ec3e",
+      "gapNumeratorSHA": "4a67f016edcf4986c3c3cd24ef79b06dafe68020ffd9811df6159e62e6be8a78",
+      "old": 4828,
+      "refined": 76,
+      "refinedPositive": true,
+      "signed": 152,
+      "unsigned": 456
+    },
+    "21163": {
+      "displayOnlyGap": 0.00020868635942636107,
+      "gapDenominatorSHA": "a88710243238e16f89db4407da37adffcab06975b6d6251b4b9c077352103fd1",
+      "gapNumeratorSHA": "4ed646086e233be49b73d6ec78fb665edd9afba04061ed8b097fd32dc25bf15f",
+      "old": 3066,
+      "refined": 28,
+      "refinedPositive": true,
+      "signed": 112,
+      "unsigned": 224
+    },
+    "21305": {
+      "displayOnlyGap": 0.0013413888240008797,
+      "gapDenominatorSHA": "d6b026bfc84212c82f54e968c08a05626c20bd009e97e0077294e552efe2ae19",
+      "gapNumeratorSHA": "007bdd9d9ed7f01cc6de8131b2606e6c9123a211442892d4c788890b149ab487",
+      "old": 3528,
+      "refined": 96,
+      "refinedPositive": true,
+      "signed": 96,
+      "unsigned": 288
+    },
+    "22868": {
+      "displayOnlyGap": 5.388070095996484e-05,
+      "gapDenominatorSHA": "38913d74ff59beaca227125475ef04774cb0efd6199acd1a0e71d6548ce9592b",
+      "gapNumeratorSHA": "c11fbe20ed8f332ff46b70bfb59735cb84fe1a8a66de3755ce727bdc86ed3f53",
+      "old": 3684,
+      "refined": 64,
+      "refinedPositive": true,
+      "signed": 64,
+      "unsigned": 256
+    },
+    "23869": {
+      "displayOnlyGap": 7.915820190686624e-05,
+      "gapDenominatorSHA": "1dd7bc2a43ce6fc69dfba640470a99ac93fe14f280fda0f02d5abf64d9b661fe",
+      "gapNumeratorSHA": "23d94dd703dc46abfe2785877d956a5cb2fe9846a78b7067b5adcfc7f14b4cfa",
+      "old": 11575,
+      "refined": 160,
+      "refinedPositive": true,
+      "signed": 320,
+      "unsigned": 640
+    },
+    "26389": {
+      "displayOnlyGap": 0.0038381533401845584,
+      "gapDenominatorSHA": "edbb486adbe3ea972507087ca110e3369e0a2dead1b8283473a6a531db575e6e",
+      "gapNumeratorSHA": "c7c4da89209a7f8dda8ab780d19a1a5532d9816edc65ae842aebbf863a59b058",
+      "old": 4260,
+      "refined": 42,
+      "refinedPositive": true,
+      "signed": 42,
+      "unsigned": 168
+    },
+    "28909": {
+      "displayOnlyGap": 0.0056435299971139535,
+      "gapDenominatorSHA": "5ab49524ee7a353271924627e6beb46eb5828af1ca613fb86d4c255958a84157",
+      "gapNumeratorSHA": "80ceaef524f36218a5346949939802d67547a1edd9b64e19d5153407f8c1e88b",
+      "old": 2725,
+      "refined": 0,
+      "refinedPositive": true,
+      "signed": 0,
+      "unsigned": 34
+    },
+    "29204": {
+      "displayOnlyGap": 8.87514633528412e-05,
+      "gapDenominatorSHA": "e03113d8902e5b399664da2ad54090d5425aabbb303cc12e6d7a0b6ace5d6a68",
+      "gapNumeratorSHA": "34fb0650fa0ede0e328dbbb5e091d9dfa003604364046665cfe29bec7542c463",
+      "old": 20982,
+      "refined": 288,
+      "refinedPositive": true,
+      "signed": 768,
+      "unsigned": 1536
+    },
+    "29347": {
+      "displayOnlyGap": 0.00012047352346963848,
+      "gapDenominatorSHA": "23c289688425c76895afcd8982ad34debd085d579025ce2a1829e2db9fac8903",
+      "gapNumeratorSHA": "d022fa393504549c8f2ca1b72ec8f89cad731fb4f79a40029ba9d7bd15f8fd6e",
+      "old": 5365,
+      "refined": 52,
+      "refinedPositive": true,
+      "signed": 208,
+      "unsigned": 312
+    },
+    "29749": {
+      "displayOnlyGap": 0.0008109144578922659,
+      "gapDenominatorSHA": "af59160551f7928fb9a7aa8af15f469bbc54da185973a8cdd0ff335d9e452a5d",
+      "gapNumeratorSHA": "f603710619d57adea7b14357f332ac9b4ea489d277bba066bdb47ef5bb9ea14f",
+      "old": 4521,
+      "refined": 160,
+      "refinedPositive": true,
+      "signed": 160,
+      "unsigned": 480
+    },
+    "30845": {
+      "displayOnlyGap": 0.0007773033691819847,
+      "gapDenominatorSHA": "dbbb99c7a5d14d0d1f747725768a165eb5c5c3447855680168fef8938c7ce7a9",
+      "gapNumeratorSHA": "b20de30ac043fa5cf9afc0f733d6bc76cd10b0af3d8f5d55746dec671558c79e",
+      "old": 3542,
+      "refined": 48,
+      "refinedPositive": true,
+      "signed": 96,
+      "unsigned": 192
+    }
+  },
+  "scope": "Numerical exact alternative only, not Lean or stock; counts are not timing.",
+  "selectedSameHeavy12": true,
+  "summary": {
+    "originalAdmitted": 70973,
+    "rows": 12,
+    "uniformRefinedEarly": 1054,
+    "uniformSignedEarly": 2058,
+    "uniformUnsignedEarly": 4746
+  }
+}

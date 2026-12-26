@@ -1,0 +1,599 @@
+{
+  "alternative": {
+    "signed": {
+      "completeReachableDirectedIntervalFrontierSHA": "2db1ba43da4fe52e8f0cdfbf8cc50a65832ad4c2a625ba0d58e2d6f654e41685",
+      "frontierHistory": [
+        [
+          55,
+          65,
+          65
+        ],
+        [
+          62,
+          65,
+          129
+        ],
+        [
+          77,
+          65,
+          156
+        ],
+        [
+          154,
+          65,
+          156
+        ],
+        [
+          155,
+          65,
+          156
+        ],
+        [
+          217,
+          65,
+          156
+        ],
+        [
+          310,
+          65,
+          156
+        ],
+        [
+          341,
+          65,
+          156
+        ],
+        [
+          385,
+          65,
+          156
+        ],
+        [
+          434,
+          65,
+          156
+        ],
+        [
+          682,
+          65,
+          156
+        ],
+        [
+          770,
+          65,
+          156
+        ],
+        [
+          1085,
+          65,
+          156
+        ],
+        [
+          1705,
+          65,
+          156
+        ],
+        [
+          2170,
+          65,
+          156
+        ],
+        [
+          2387,
+          65,
+          156
+        ],
+        [
+          3410,
+          65,
+          156
+        ],
+        [
+          4774,
+          65,
+          156
+        ],
+        [
+          11935,
+          64,
+          156
+        ],
+        [
+          23870,
+          65,
+          156
+        ]
+      ],
+      "lowerCostsDoNotCross": true,
+      "marginDenominatorSHA": "f52608bdd5c0144fd2d9c6d577272321812bdb762dea22075ab35ab0272f3b80",
+      "marginNumeratorSHA": "00939bb50ec0795e410ff7d35c69af269ed9c8441a4348a54b8856de0dd71f20",
+      "maxPrefixEachRank": 64,
+      "minimum": 155,
+      "oldAdmitted": 11575,
+      "positiveMarginApprox": 4.220598023674586e-06,
+      "previousGreedy": 155,
+      "ranks": [
+        {
+          "APcount": 9,
+          "boundary": 9241,
+          "denBits": 14,
+          "numBits": 14,
+          "probes": 7,
+          "rank": 55,
+          "testLimit": 7
+        },
+        {
+          "APcount": 15,
+          "boundary": 5393,
+          "denBits": 13,
+          "numBits": 13,
+          "probes": 13,
+          "rank": 62,
+          "testLimit": 13
+        },
+        {
+          "APcount": 17,
+          "boundary": 18481,
+          "denBits": 29,
+          "numBits": 29,
+          "probes": 14,
+          "rank": 77,
+          "testLimit": 14
+        },
+        {
+          "APcount": 13,
+          "boundary": 8009,
+          "denBits": 13,
+          "numBits": 13,
+          "probes": 11,
+          "rank": 154,
+          "testLimit": 11
+        },
+        {
+          "APcount": 12,
+          "boundary": 27901,
+          "denBits": 59,
+          "numBits": 59,
+          "probes": 7,
+          "rank": 155,
+          "testLimit": 7
+        },
+        {
+          "APcount": 18,
+          "boundary": 78121,
+          "denBits": 96,
+          "numBits": 96,
+          "probes": 11,
+          "rank": 217,
+          "testLimit": 11
+        },
+        {
+          "APcount": 15,
+          "boundary": 21391,
+          "denBits": 72,
+          "numBits": 72,
+          "probes": 9,
+          "rank": 310,
+          "testLimit": 9
+        },
+        {
+          "APcount": 24,
+          "boundary": 134353,
+          "denBits": 198,
+          "numBits": 198,
+          "probes": 11,
+          "rank": 341,
+          "testLimit": 11
+        },
+        {
+          "APcount": 19,
+          "boundary": 98561,
+          "denBits": 162,
+          "numBits": 162,
+          "probes": 8,
+          "rank": 385,
+          "testLimit": 8
+        },
+        {
+          "APcount": 19,
+          "boundary": 34721,
+          "denBits": 104,
+          "numBits": 104,
+          "probes": 11,
+          "rank": 434,
+          "testLimit": 11
+        },
+        {
+          "APcount": 22,
+          "boundary": 62743,
+          "denBits": 172,
+          "numBits": 172,
+          "probes": 10,
+          "rank": 682,
+          "testLimit": 10
+        },
+        {
+          "APcount": 24,
+          "boundary": 76231,
+          "denBits": 143,
+          "numBits": 143,
+          "probes": 14,
+          "rank": 770,
+          "testLimit": 14
+        },
+        {
+          "APcount": 34,
+          "boundary": 572881,
+          "denBits": 495,
+          "numBits": 495,
+          "probes": 6,
+          "rank": 1085,
+          "testLimit": 6
+        },
+        {
+          "APcount": 46,
+          "boundary": 1493581,
+          "denBits": 807,
+          "numBits": 807,
+          "probes": 3,
+          "rank": 1705,
+          "testLimit": 3
+        },
+        {
+          "APcount": 37,
+          "boundary": 353711,
+          "denBits": 455,
+          "numBits": 455,
+          "probes": 10,
+          "rank": 2170,
+          "testLimit": 10
+        },
+        {
+          "APcount": 62,
+          "boundary": 3251093,
+          "denBits": 1232,
+          "numBits": 1232,
+          "probes": 1,
+          "rank": 2387,
+          "testLimit": 1
+        },
+        {
+          "APcount": 50,
+          "boundary": 794531,
+          "denBits": 819,
+          "numBits": 819,
+          "probes": 5,
+          "rank": 3410,
+          "testLimit": 5
+        },
+        {
+          "APcount": 68,
+          "boundary": 1775927,
+          "denBits": 1160,
+          "numBits": 1160,
+          "probes": 4,
+          "rank": 4774,
+          "testLimit": 4
+        },
+        {
+          "APcount": 211,
+          "boundary": 36998501,
+          "denBits": 4984,
+          "numBits": 4984,
+          "probes": 0,
+          "rank": 11935,
+          "testLimit": 0
+        },
+        {
+          "APcount": 220,
+          "boundary": 19024391,
+          "denBits": 4990,
+          "numBits": 4990,
+          "probes": 0,
+          "rank": 23870,
+          "testLimit": 0
+        }
+      ],
+      "rigorousDPBoundBits": 64
+    },
+    "unsigned": {
+      "completeReachableDirectedIntervalFrontierSHA": "cd0cb03119c27695b637f1ffac370d03ad15617a667d10e79eabd94f83768cf7",
+      "frontierHistory": [
+        [
+          55,
+          65,
+          65
+        ],
+        [
+          62,
+          65,
+          129
+        ],
+        [
+          77,
+          65,
+          193
+        ],
+        [
+          154,
+          65,
+          257
+        ],
+        [
+          155,
+          65,
+          321
+        ],
+        [
+          217,
+          65,
+          385
+        ],
+        [
+          310,
+          65,
+          425
+        ],
+        [
+          341,
+          65,
+          425
+        ],
+        [
+          385,
+          65,
+          425
+        ],
+        [
+          434,
+          65,
+          425
+        ],
+        [
+          682,
+          65,
+          425
+        ],
+        [
+          770,
+          65,
+          425
+        ],
+        [
+          1085,
+          65,
+          425
+        ],
+        [
+          1705,
+          65,
+          425
+        ],
+        [
+          2170,
+          65,
+          425
+        ],
+        [
+          2387,
+          65,
+          425
+        ],
+        [
+          3410,
+          65,
+          425
+        ],
+        [
+          4774,
+          65,
+          425
+        ],
+        [
+          11935,
+          64,
+          425
+        ],
+        [
+          23870,
+          65,
+          425
+        ]
+      ],
+      "lowerCostsDoNotCross": true,
+      "marginDenominatorSHA": "1385ff02cc14d95fae3881a091bae25c7dfdbd51189bf624438ba1fe9d7457bb",
+      "marginNumeratorSHA": "ab6e9f34327370ef236e4d7dca1f98ab0ab9ae247a268c20650e81845a5e4f18",
+      "maxPrefixEachRank": 64,
+      "minimum": 424,
+      "oldAdmitted": 11575,
+      "positiveMarginApprox": 1.4027048517648306e-06,
+      "previousGreedy": 424,
+      "ranks": [
+        {
+          "APcount": 20,
+          "boundary": 8689,
+          "denBits": 14,
+          "numBits": 14,
+          "probes": 18,
+          "rank": 55,
+          "testLimit": 18
+        },
+        {
+          "APcount": 33,
+          "boundary": 5023,
+          "denBits": 13,
+          "numBits": 13,
+          "probes": 31,
+          "rank": 62,
+          "testLimit": 31
+        },
+        {
+          "APcount": 34,
+          "boundary": 17401,
+          "denBits": 29,
+          "numBits": 29,
+          "probes": 31,
+          "rank": 77,
+          "testLimit": 31
+        },
+        {
+          "APcount": 23,
+          "boundary": 7393,
+          "denBits": 13,
+          "numBits": 13,
+          "probes": 21,
+          "rank": 154,
+          "testLimit": 21
+        },
+        {
+          "APcount": 29,
+          "boundary": 39989,
+          "denBits": 61,
+          "numBits": 61,
+          "probes": 24,
+          "rank": 155,
+          "testLimit": 24
+        },
+        {
+          "APcount": 24,
+          "boundary": 45569,
+          "denBits": 93,
+          "numBits": 93,
+          "probes": 17,
+          "rank": 217,
+          "testLimit": 17
+        },
+        {
+          "APcount": 49,
+          "boundary": 33479,
+          "denBits": 60,
+          "numBits": 60,
+          "probes": 44,
+          "rank": 310,
+          "testLimit": 44
+        },
+        {
+          "APcount": 38,
+          "boundary": 120713,
+          "denBits": 199,
+          "numBits": 199,
+          "probes": 25,
+          "rank": 341,
+          "testLimit": 25
+        },
+        {
+          "APcount": 36,
+          "boundary": 93169,
+          "denBits": 163,
+          "numBits": 163,
+          "probes": 25,
+          "rank": 385,
+          "testLimit": 25
+        },
+        {
+          "APcount": 43,
+          "boundary": 42967,
+          "denBits": 107,
+          "numBits": 107,
+          "probes": 35,
+          "rank": 434,
+          "testLimit": 35
+        },
+        {
+          "APcount": 41,
+          "boundary": 60017,
+          "denBits": 173,
+          "numBits": 173,
+          "probes": 29,
+          "rank": 682,
+          "testLimit": 29
+        },
+        {
+          "APcount": 43,
+          "boundary": 53899,
+          "denBits": 140,
+          "numBits": 140,
+          "probes": 33,
+          "rank": 770,
+          "testLimit": 33
+        },
+        {
+          "APcount": 42,
+          "boundary": 403621,
+          "denBits": 484,
+          "numBits": 484,
+          "probes": 14,
+          "rank": 1085,
+          "testLimit": 14
+        },
+        {
+          "APcount": 53,
+          "boundary": 801349,
+          "denBits": 800,
+          "numBits": 800,
+          "probes": 9,
+          "rank": 1705,
+          "testLimit": 9
+        },
+        {
+          "APcount": 54,
+          "boundary": 227849,
+          "denBits": 467,
+          "numBits": 467,
+          "probes": 26,
+          "rank": 2170,
+          "testLimit": 26
+        },
+        {
+          "APcount": 69,
+          "boundary": 1966889,
+          "denBits": 1231,
+          "numBits": 1231,
+          "probes": 6,
+          "rank": 2387,
+          "testLimit": 6
+        },
+        {
+          "APcount": 64,
+          "boundary": 460349,
+          "denBits": 799,
+          "numBits": 799,
+          "probes": 18,
+          "rank": 3410,
+          "testLimit": 18
+        },
+        {
+          "APcount": 81,
+          "boundary": 1040731,
+          "denBits": 1168,
+          "numBits": 1168,
+          "probes": 15,
+          "rank": 4774,
+          "testLimit": 15
+        },
+        {
+          "APcount": 219,
+          "boundary": 20361109,
+          "denBits": 4950,
+          "numBits": 4950,
+          "probes": 1,
+          "rank": 11935,
+          "testLimit": 1
+        },
+        {
+          "APcount": 229,
+          "boundary": 10860851,
+          "denBits": 4784,
+          "numBits": 4784,
+          "probes": 2,
+          "rank": 23870,
+          "testLimit": 2
+        }
+      ],
+      "rigorousDPBoundBits": 64
+    }
+  },
+  "index": 23869,
+  "inputSHA": "0a0e6c6bdb8ab7009c3b174737505b93c8c53bd7bda441f78279b1ee4b1ea1fb",
+  "scope": "Exact numerical optimum within fixed 20 separate rank filters, exact initial known primes, each prefix limit 0..64; not a Lean or stock result, no runtime claim."
+}

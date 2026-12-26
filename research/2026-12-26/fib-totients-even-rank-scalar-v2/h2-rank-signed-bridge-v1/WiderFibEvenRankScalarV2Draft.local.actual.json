@@ -1,0 +1,55 @@
+{
+  "diagnostics": [],
+  "exit": 0,
+  "guard": null,
+  "minAvailableKiB": 6440868,
+  "module": 7,
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderFibEvenRankScalarV2Draft.cassiniTrace": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderFibEvenRankScalarV2Draft.evenAtMultiple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibEvenRankScalarV2Draft.evenScalar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibEvenRankScalarV2Draft.fibAtMultiple": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderFibEvenRankScalarV2Draft.minusOnePow": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2175988,
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedPrerequisiteReceipts": {},
+  "pinnedWheelActualSHA": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+  "rawBytes": 466,
+  "rawSHA256": "ccab7506215d5348f3580160a40f60ee4ac7bcf556d8ed734a8512ec04084049",
+  "resultingArtifacts": [
+    [
+      "WiderFibEvenRankScalarV2Draft.olean",
+      321416,
+      "433fbddfd5054ca4c4312592aa74d7379d451ea9883a7f1efff6ecaf93742f41"
+    ]
+  ],
+  "source": [
+    "WiderFibEvenRankScalarV2Draft.lean",
+    3129,
+    "4021830f05a07cdd7642a1db2d67bf48ec3b2c03d502e70eb144f840a4190cc8"
+  ],
+  "startAvailableKiB": 6690456,
+  "strictGenericDraftVerified": true,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 6.4354
+}

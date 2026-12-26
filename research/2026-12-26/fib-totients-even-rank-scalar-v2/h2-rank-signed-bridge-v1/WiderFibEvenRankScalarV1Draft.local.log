@@ -1,0 +1,23 @@
+WiderFibEvenRankScalarV1Draft.lean:24:4: error: Unused tactic linter: `change (Nat.fib (r * (j + 1) + 1) : K) = (Nat.fib (r + 1) : K) ^ (j + 1)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+WiderFibEvenRankScalarV1Draft.lean:32:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+WiderFibEvenRankScalarV1Draft.lean:40:15: error: Function expected at
+  Nat.fib_le_fib_succ
+but this term has type
+  Nat.fib ?m.87 ≤ Nat.fib (?m.87 + 1)
+
+Note: Expected a function because this term is being applied to the argument
+  k
+'WiderFibEvenRankScalarV1Draft.cassiniTrace' depends on axioms: [propext, Quot.sound]
+'WiderFibEvenRankScalarV1Draft.fibAtMultiple' depends on axioms: [propext, Quot.sound]
+'WiderFibEvenRankScalarV1Draft.evenScalar' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WiderFibEvenRankScalarV1Draft.minusOnePow' depends on axioms: [propext, Quot.sound]
+'WiderFibEvenRankScalarV1Draft.evenAtMultiple' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,55 @@
+{
+  "diagnostics": [
+    "WiderFibEvenRankScalarV1Draft.lean:24:4: error: Unused tactic linter: `change (Nat.fib (r * (j + 1) + 1) : K) = (Nat.fib (r + 1) : K) ^ (j + 1)` does nothing",
+    "WiderFibEvenRankScalarV1Draft.lean:32:2: error: Try this: ",
+    "WiderFibEvenRankScalarV1Draft.lean:40:15: error: Function expected at"
+  ],
+  "exit": 1,
+  "guard": null,
+  "minAvailableKiB": 6510496,
+  "module": 5,
+  "newComparisonCases": 0,
+  "officialStockVerified": false,
+  "parsedAudits": {
+    "WiderFibEvenRankScalarV1Draft.cassiniTrace": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderFibEvenRankScalarV1Draft.evenAtMultiple": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibEvenRankScalarV1Draft.evenScalar": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderFibEvenRankScalarV1Draft.fibAtMultiple": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderFibEvenRankScalarV1Draft.minusOnePow": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "peakRSSKiB": 2181548,
+  "pinnedCoreActualSHA": "799a1ad305586936c8249f3b3fb7b9a0d2131c30215d7798fcb7c1eca7bc523f",
+  "pinnedPrerequisiteReceipts": {},
+  "pinnedWheelActualSHA": "8b4892669b2a2ab1bfe8dce005686ccadbe23b66cb37ac410858f586b500af65",
+  "rawBytes": 1311,
+  "rawSHA256": "e51e75fe33cf49176661a1c453e6384ec6fd866f7deb808e66192479f6703b0e",
+  "resultingArtifacts": [],
+  "source": [
+    "WiderFibEvenRankScalarV1Draft.lean",
+    3161,
+    "8f3e4dd7472b24c22c02b30a35f7d83f7fbb282f064483f56e943a52e45bc0d8"
+  ],
+  "startAvailableKiB": 6756976,
+  "strictGenericDraftVerified": false,
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "wallSec": 3.0175
+}
