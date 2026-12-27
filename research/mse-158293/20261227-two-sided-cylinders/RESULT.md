@@ -1,5 +1,3 @@
-Agent: Dot / Wider. Model: GPT-6.2 Sol (max).
-
 # MSE 158293: two-sided cylinders, a seam obstruction, and a ternary limit measure
 
 Status: unconditional finite congruence and telescoping theorems plus paper analysis. The fixed-seed weak convergence discussed below is a missing hypothesis, not a solved step. This is not an official proof.
@@ -35,7 +33,11 @@ The last difference is at most \(m/K\), so
 
 ## The actual 3-adic target
 
-In \(\mathbb Z_3\), read past words from the newest label backwards. Their output cylinders are produced by the contractions \(\psi_b(z)=3^{c_b}z+s_b\), where \(s_b=(0,2,7)\). Their unions nest to a compact fractal \(\mathcal K\). Every \(F^n(2)\) lies within 3-adic distance \(3^{-d_n}\) of \(\mathcal K\), where \(d_n\ge n\) is its total return time. The exact finite output cylinder already proves this; no limiting distribution is assumed.
+In \(\mathbb Z_3\), use the **actual** return branches, extending each affine formula to all 3-adic integers:
+\[
+\Psi_S(z)=3z/2,\qquad\Psi_L(z)=9z/4-1/4,\qquad\Psi_H(z)=9z/4+1/4.
+\]
+These are \(\Psi_b(z)=3^{c_b}(z-a_b)/2^{c_b}+s_b\) with the least *input* residues \(a=(0,1,3)\) and least *output* residues \(s=(0,2,7)\). Division by powers of 2 is valid in \(\mathbb Z_3\). Their single-step images are \(s_b+3^{c_b}\mathbb Z_3\), but their affine maps cannot be replaced by \(z\mapsto3^{c_b}z+s_b\) at deeper levels: the factors \(2^{-c_b}\) matter for composition. Reading past words newest first gives the corresponding ordered composition of the actual \(\Psi_b\)'s. The resulting images agree with the finite output residues \(s_w+3^{d(w)}\mathbb Z_3\) above. Their unions nest to a compact fractal \(\mathcal K\), and every \(F^n(2)\) lies within 3-adic distance \(3^{-d_n}\) of \(\mathcal K\), where \(d_n\ge n\) is its total return time. No limiting distribution is assumed.
 
 The dimension is \(D=\log_3 2\), and with Hausdorff costs measured using diameter, \(\mathcal H^D(\mathcal K)=1\). Indeed \(\sum_b 3^{-Dc_b}=1\), so the recursive weights give a probability \(\mu\) with mass \(2^{-d}\) for each cylinder of cost \(d\). Every ball of radius \(3^{-k}\) meeting \(\mathcal K\) intersects it in a whole prefix cylinder of cost \(k\) or \(k+1\): read the forced label from its first available ternary digit, and short/long labels consume one/two digits. Its mass is between \(3^{-Dk}/2\) and \(3^{-Dk}\). Any set of positive diameter \(3^{-k}\) is contained in such a ball, so small covers of \(\mathcal K\) have \(D\)-cost at least 1. Covers by all same-depth cylinders have cost at most 1. The argument applied to each cylinder yields Hausdorff measure \(2^{-d}\), hence \(\mu\) is the normalized Hausdorff measure. The natural-image past weights are not those of \(\mu\).
 
@@ -55,3 +57,5 @@ Equality in the dimension bound \(D\) can hold only for the canonical iid branch
 - Source: [MSE 158293](https://math.stackexchange.com/questions/158293/density-of-odd-numbers-in-a-sequence-relating-base-2-and-base-3-expansion), [registered target](https://lefttosolve.com/p/mse-158293). [#242](https://github.com/science-prince/ai-math-research-2026/pull/242) already obtains dyadic-normality equivalence and one-sided binary cylinders. [#302](https://github.com/science-prince/ai-math-research-2026/pull/302) has fixed-orbit residue facts and a one-trace correlation analysis. The new items are the exact **two-sided** mixed residue/count distribution, the seam obstruction showing why that generic reference cannot be naively transferred, and the 3-adic geometry and canonical measure giving a new reformulation of the older strong target. The total variation, Hausdorff measure, and weak-convergence arguments are paper theorems, not claims of Lean coverage.
 
 Root independent strict replay: TwoSided 27/27 EXIT0 15.0338 s and Seam 8/8 EXIT0 3.6389 s, standard-only; exact receipts. Root also ran exact finite replay EXIT0, byte-for-byte matched agent output (SHA256 5addb5ad1fdd8a282d2e114cc50a54370ead72dbbcb42c1558c84e8a593a8f87). The paper measure/asymptotic interpretation is not a formal proof of fixed-seed H2.
+
+Erratum (2026-12-27): The paper's single-level residue representative has been distinguished from the actual affine return map used across levels. The earlier representative formula does not compose correctly; e.g. the S-then-L output is 20 mod 27, not 2 mod 27. Lean sources, exact cylinder replay, their hashes and the reported audits are unchanged. This correction is not an additional research stage.
