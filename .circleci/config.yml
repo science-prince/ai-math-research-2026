@@ -1,0 +1,42 @@
+version: 2.1
+# Manual-only one-off capacity probe for this public mathematics repository.
+parameters:
+  run_probe:
+    type: boolean
+    default: false
+jobs:
+  resource-probe:
+    machine:
+      image: ubuntu-2404:current
+    resource_class: large
+    steps:
+      - checkout
+      - run:
+          name: Verify free Linux VM resources and a deterministic smoke test
+          no_output_timeout: 2m
+          command: |
+            set -eu
+            nproc
+            free -h
+            df -h .
+            python3 - <<'PY'
+            import os, hashlib
+            n = os.cpu_count()
+            print("CPU_COUNT", n)
+            mem = next(line for line in open("/proc/meminfo") if line.startswith("MemTotal:"))
+            print(mem.strip())
+            assert n >= 4
+            assert int(mem.split()[1]) >= 12 * 1024 * 1024
+            assert sum(i*i for i in range(1,1001)) == 1000*1001*2001//6
+            print("PROBE_OK", hashlib.sha256(b"circleci-math-probe-v1").hexdigest())
+            PY
+workflows:
+  manual-free-probe:
+    when: << pipeline.parameters.run_probe >>
+    jobs:
+      - resource-probe:
+          filters:
+            branches:
+              only: ci/20261227-one-off-free-resource-probe
+            tags:
+              ignore: /.*/
