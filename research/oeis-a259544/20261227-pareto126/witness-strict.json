@@ -1,0 +1,31 @@
+{
+  "accepted": true,
+  "audits": {
+    "A259544QuickWitnessV1.good_of_nonzero_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A259544QuickWitnessV1.nonzeroPaint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A259544QuickWitnessV1.upper215": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "diskFreeAtStart": 12684214272,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "4c0187957af6583058e52cb727439b5981c42f7ee06c48f240349e455c14b9e7",
+  "memoryAvailableAtStart": 7411634176,
+  "observations": 12,
+  "oleanSha256": "0c4da9c065b33688a30d13d7313a24fb9f1c1ac3d293c33a8cf588a00da6f483",
+  "peakRssBytes": 520921088,
+  "sourceSha256": "1c512423a92ccdb407858b786bfebae5ef4a2d489d77e6611d239d8167c009b1",
+  "wallSeconds": 0.6898067350011843
+}

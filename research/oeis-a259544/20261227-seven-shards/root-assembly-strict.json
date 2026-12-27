@@ -1,0 +1,31 @@
+{
+  "accepted": true,
+  "audits": {
+    "A259544SevenK4V1.arithmeticShardCover": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A259544SevenK4V1.batchesFromCheckedDomain": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A259544SevenK4V1.noSevenFromCheckedDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A259544SevenK4V1.shardAnchorSize": [],
+    "A259544SevenK4V1.shardDomainSize": []
+  },
+  "diskFreeAtStart": 12683337728,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "a455a89b4b22a117dbc43e1b18323fa75dae60e4a22bcd16238260e6a54b840f",
+  "memoryAvailableAtStart": 7784517632,
+  "observations": 94,
+  "oleanSha256": "8c3100b29b38ac671421fc3362a779e7f1dfb2ed9d0db0157ab97b91257849a6",
+  "peakRssBytes": 638918656,
+  "sourceSha256": "f3e0723d24e3879841c7dc169efd1b202f65d335ef3f6726decf2900731437c6",
+  "wallSeconds": 4.828081757998007
+}

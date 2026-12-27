@@ -1,0 +1,9 @@
+Lean 4.33.1 x86_64 Linux, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6.
+Command Lean -j1 -M800 --stdin; observed exit 0; 1.021 seconds.
+'A259544QuickWitnessV1.nonzeroPaint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A259544QuickWitnessV1.good_of_nonzero_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A259544QuickWitnessV1.upper215' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A259544QuickWitnessV1.betterAt137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A259544QuickWitnessV1.widths137and197' does not depend on any axioms
+Source SHA-256 6773b9907aff290cc9939d869d82ab99126ef3a2d8e5c6a0dccc556d70270762.
+The K=137 witness is Lean checked. The entire numerical census is not packaged as Lean.

@@ -1,0 +1,183 @@
+{
+  "matched": true,
+  "shards": 435,
+  "anchors": 4495,
+  "ledger": "62d75581dac847e756e8dae28a1bb0481afd3b54310e37839023619c2303693c",
+  "groups": [
+    {
+      "d": 3,
+      "ledger": "0ae042a9696ab9b0e4681060bbbe80d0a0247ddf9f3fb394137c0fee12e67017",
+      "shards": 1,
+      "anchors": 1
+    },
+    {
+      "d": 4,
+      "ledger": "20b1e9bf8b1daaee01a59e8f1766bf5d7727f8f0d785060e6ab7a6e06657b680",
+      "shards": 3,
+      "anchors": 4
+    },
+    {
+      "d": 5,
+      "ledger": "ab901e8a87204f53f427b61f5c85754f0a6a68aaa7db50f6ece3aea762aa77d3",
+      "shards": 6,
+      "anchors": 10
+    },
+    {
+      "d": 6,
+      "ledger": "e85653f7971b9410c8af19d2ca79799479b19818bffb25f688cfcca80f052e69",
+      "shards": 10,
+      "anchors": 20
+    },
+    {
+      "d": 7,
+      "ledger": "13a6c9fc8c3e848bc34d6388940b78a477d747f72e9a3d992b669dc0f03d7b7f",
+      "shards": 15,
+      "anchors": 35
+    },
+    {
+      "d": 8,
+      "ledger": "d2881f813f0b89f60ae3025a9d861258359784441c420523c274a40e1bf03c61",
+      "shards": 21,
+      "anchors": 56
+    },
+    {
+      "d": 9,
+      "ledger": "9e513767679a44e6b530d7658c503c5e33d921c08c7ddc0518e1958c7ce36861",
+      "shards": 28,
+      "anchors": 84
+    },
+    {
+      "d": 10,
+      "ledger": "1ee4cc45a69ecbd7b34b774a0bffd99631c26b8a776fee49445639c53f15a152",
+      "shards": 36,
+      "anchors": 120
+    },
+    {
+      "d": 11,
+      "ledger": "c7a611b6ea7595eb6851b34e4004fcd80e8e957d1cd864c7947e742da1e4547f",
+      "shards": 45,
+      "anchors": 165
+    },
+    {
+      "d": 12,
+      "ledger": "1e52ab914122554f34dbe44a75842f4f010a4e750efe62097d9e9110046f9109",
+      "shards": 55,
+      "anchors": 220
+    },
+    {
+      "d": 13,
+      "ledger": "762619bd98eef44028200822937ac2ccb077acb6c49ee8b173e755447c3a05ae",
+      "shards": 66,
+      "anchors": 286
+    },
+    {
+      "d": 14,
+      "ledger": "f83cd471c249dfc3b8bc6b45645467f304a08ea2a6f65d9e191bb5fbab95395b",
+      "shards": 78,
+      "anchors": 364
+    },
+    {
+      "d": 15,
+      "ledger": "7c6771560f408f91f1b99fb7473c111b565b76422eaeb49362417db44fd68b9a",
+      "shards": 91,
+      "anchors": 455
+    },
+    {
+      "d": 16,
+      "ledger": "7a89294fef1984ad262ac5efb28d4a13e4d94fae550d480f27dc48497f63cd78",
+      "shards": 105,
+      "anchors": 560
+    },
+    {
+      "d": 17,
+      "ledger": "d4ddaec5bfe1be772d384e7eb951ee69f7831cede02591864c796edd11d82cb8",
+      "shards": 120,
+      "anchors": 680
+    },
+    {
+      "d": 18,
+      "ledger": "fd454617e977b453047c18520e87c2db3469883ddf5c617086c2d0692ba65b3b",
+      "shards": 136,
+      "anchors": 816
+    },
+    {
+      "d": 19,
+      "ledger": "2e178fe123feaf8295e9a03043d4451a20e2f04ef8bdbe36e1603eb0919e63cd",
+      "shards": 153,
+      "anchors": 969
+    },
+    {
+      "d": 20,
+      "ledger": "b73ee9fa280186944c6b40308e56522f8361fcb11680b8ba61e146b0942b73dd",
+      "shards": 171,
+      "anchors": 1140
+    },
+    {
+      "d": 21,
+      "ledger": "10cfb6b0d8e718f30cf588c7715ba0da9e8c9a6307211f52d2a30d9653427b41",
+      "shards": 190,
+      "anchors": 1330
+    },
+    {
+      "d": 22,
+      "ledger": "091fd8437adf29f0704111cd32af338c37ac10042a78db297e6a3d6a46db2d0c",
+      "shards": 210,
+      "anchors": 1540
+    },
+    {
+      "d": 23,
+      "ledger": "d531b5382bd2f756ea5e27956ac6820aee6598c75b85989a0a506c399aba35e1",
+      "shards": 231,
+      "anchors": 1771
+    },
+    {
+      "d": 24,
+      "ledger": "82d86c773b6931599a860871da431b5e57b69a4d8a014f3c17b1c4ab57c8a4fb",
+      "shards": 253,
+      "anchors": 2024
+    },
+    {
+      "d": 25,
+      "ledger": "cd27709153f355343785376a9952a8cc6fb3e8aa2cadf39fcbe8d09e7b76cb56",
+      "shards": 276,
+      "anchors": 2300
+    },
+    {
+      "d": 26,
+      "ledger": "5eed5d1e6d63dae0082c8f86668571f9b09004b910ff5d70b9121f92c7ac28f4",
+      "shards": 300,
+      "anchors": 2600
+    },
+    {
+      "d": 27,
+      "ledger": "79c168897d3ff469c4621c73bd98c2c806e0fe6ade8388f618c404b2a37f7ce4",
+      "shards": 325,
+      "anchors": 2925
+    },
+    {
+      "d": 28,
+      "ledger": "d7df3c19f2b9973930f3485ff8474a68550cfff0f25c16eaf704ae239d567906",
+      "shards": 351,
+      "anchors": 3276
+    },
+    {
+      "d": 29,
+      "ledger": "58eb05c26de254ad80bf52a9f1149f67061cb12effd4f7cca63dd9e6dcc85dd5",
+      "shards": 378,
+      "anchors": 3654
+    },
+    {
+      "d": 30,
+      "ledger": "5b74a1550d4df05a80d88d052a635d8602c17f76d620fced4e4638a7368f7b32",
+      "shards": 406,
+      "anchors": 4060
+    },
+    {
+      "d": 31,
+      "ledger": "06ffe21629d603d353baa91d6f26c5a828b2f7d7d0e79dbc0694fea08ce3cf9d",
+      "shards": 435,
+      "anchors": 4495
+    }
+  ],
+  "scope": "Regenerated input hashes and expected axiom text match the agent live-run ledger; does not itself rerun Lean for all shards."
+}
