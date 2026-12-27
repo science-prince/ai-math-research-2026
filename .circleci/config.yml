@@ -28,6 +28,6 @@ workflows:
       - stock-check:
           filters:
             branches:
-              only: ci/20261227-erdos23-n1-stock
+              only: ci/20261227-p-subset-bpp-stock
             tags:
               ignore: /.*/
