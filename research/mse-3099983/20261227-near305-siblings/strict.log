@@ -1,0 +1,11 @@
+'WiderSquareGridNear305Siblings.ordered_rows' does not depend on any axioms
+'WiderSquareGridNear305Siblings.ordered_cols' does not depend on any axioms
+'WiderSquareGridNear305Siblings.dimensions' does not depend on any axioms
+'WiderSquareGridNear305Siblings.labels_match_all_certificates' does not depend on any axioms
+'WiderSquareGridNear305Siblings.core_data_has_all_24' does not depend on any axioms
+'WiderSquareGridNear305Siblings.certified_cell' depends on axioms: [propext, Quot.sound]
+'WiderSquareGridNear305Siblings.core_all_square' depends on axioms: [propext, Quot.sound]
+'WiderSquareGridNear305Siblings.both_siblings_have_24' does not depend on any axioms
+'WiderSquareGridNear305Siblings.first_nonsquare_value' does not depend on any axioms
+'WiderSquareGridNear305Siblings.second_nonsquare_value' does not depend on any axioms
+'WiderSquareGridNear305Siblings.each_sibling_missing_cell_is_nonsquare' depends on axioms: [propext, Quot.sound]
