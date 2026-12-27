@@ -1,0 +1,157 @@
+{
+  "accepted": true,
+  "audits": {
+    "W18Valuation.adjacent_iff_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.cell_next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.cell_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.count_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.count_move_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.count_shift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Valuation.diagonal_cofactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.diagonal_exponents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.diagonal_marked_cofactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.diagonal_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.even_pair_count": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Valuation.even_pair_count_ternary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.iter_add": [],
+    "W18Valuation.iter_eq_three_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.joint_dvd_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.no_consecutive_odd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Valuation.orbit_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.parity_pair_charge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Valuation.pow_dvd_cofactor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Valuation.pow_two_mod_three": [
+      "propext"
+    ],
+    "W18Valuation.prefix_exact_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.prefix_exact_cell_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.prefix_exact_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.prefix_valuation_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.prefix_valuation_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.step_double": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Valuation.step_eq_three_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.step_joint_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.step_succ": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Valuation.step_three_dvd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Valuation.y_eq": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "diskFreeAtStart": 12687040512,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "9ce0ebd1644164476829fb2947644afac52b55b14795915e49468ebf6742e6e8",
+  "memoryAvailableAtStart": 7568424960,
+  "observations": 74,
+  "oleanSha256": "643882cde31981d7ffa48921cb2c718d736c3152a2185f01b4696b035df4ad03",
+  "peakRssBytes": 1681715200,
+  "sourceSha256": "3ea61bad70234434b6413e5e368bf555d8a393ca975fb52a95778aef2e547f27",
+  "wallSeconds": 3.8823589000021457
+}
