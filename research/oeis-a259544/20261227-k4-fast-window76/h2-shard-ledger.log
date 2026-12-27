@@ -1,0 +1,146 @@
+BEGIN version=V1 utc=2026-12-27T14:10:05Z core_sha=11f363d1b3ac4ff861d9469320806f58d03c0bd8db03ea7afb4c0b8eee1fa25d low=69 high=76 bands=68 total_limit=1180s resident_cap_kib=1950000 available_floor_kib=2097152
+PASS w=69 h=2 anchors=1 input_sha=c45cde7f889ea3c0581cc90c53024d82f368f348509d4e00a5092d89bb5a156d output_sha=6ccc15be81ff5697a61a4d09f09157e50d39b2da078eed8d342418de4e31bd41 exit=0 rss_kib=579380 available_kib=6536832 wall=1.691434s
+  'A259544H2NumericShardsV1.W69H2' depends on axioms: [propext]
+PASS w=69 h=3 anchors=2 input_sha=dd17a622d471d7130bcb63a3a1b0c86e29cd3089264c80ff337a6554828dd7a0 output_sha=4403aec183171d2fe3db11c32aec051f16206198b88372ba4b935dc9ba36e032 exit=0 rss_kib=603768 available_kib=6458156 wall=2.693700s
+  'A259544H2NumericShardsV1.W69H3' depends on axioms: [propext]
+PASS w=69 h=4 anchors=3 input_sha=afcca954c08c5ee9ba50741b68d600462b84ecd6857bd27dbc83ef560201152a output_sha=e88690ff12f3cef7845826df7fe6cbba8679c5d8c5f65a68a7f9becf980acd7a exit=0 rss_kib=657000 available_kib=6347148 wall=3.452876s
+  'A259544H2NumericShardsV1.W69H4' depends on axioms: [propext]
+PASS w=69 h=5 anchors=4 input_sha=b876ddea9c5a42ddabe76693c6b8e75efc765f476b356260ef179754dc367a30 output_sha=8f9d82b3a625b0fec3231ea6fa016efc0e417a4a0954fcae39a9a964bf68fd2b exit=0 rss_kib=667028 available_kib=6333404 wall=3.847658s
+  'A259544H2NumericShardsV1.W69H5' depends on axioms: [propext]
+PASS w=69 h=6 anchors=5 input_sha=4455458f580a4064801a96efe261137e7e8449ac4990f00672adb21511c2b78e output_sha=db0cd7160a7d400f0f2002d9f579eb0c8cd8e24127104e3f879fded3a27936db exit=0 rss_kib=739136 available_kib=6197844 wall=7.548641s
+  'A259544H2NumericShardsV1.W69H6' depends on axioms: [propext]
+WIDTH completed_check w=69 bands=5/5 contiguous=69
+PASS w=70 h=2 anchors=1 input_sha=9989e77d126653ca5954698f90ac69dd8652b785e10e7a0f380a65afb90deac5 output_sha=c95fc8428b0ae8732c01e58826d2b620e133c437b9e46b528b083c071d6dde34 exit=0 rss_kib=555628 available_kib=6387944 wall=2.325217s
+  'A259544H2NumericShardsV1.W70H2' depends on axioms: [propext]
+PASS w=70 h=3 anchors=2 input_sha=17720120d9faee3952dbd278b409c311947c76808bb54c9acb525463909d80f8 output_sha=2a21918ac9d948c527349a05dc61cf915e60d3137fee84dc010312a2cc8e835e exit=0 rss_kib=608184 available_kib=6411760 wall=2.722699s
+  'A259544H2NumericShardsV1.W70H3' depends on axioms: [propext]
+PASS w=70 h=4 anchors=3 input_sha=dbc9881b2038e98afd3b0a2133d99b9db84b8d083861035a7c529c9ab5c71d43 output_sha=f4b9e2cec0aba140965950ea693de56697ee6398b99b2a9048507c1c989052d5 exit=0 rss_kib=644480 available_kib=6394088 wall=2.423344s
+  'A259544H2NumericShardsV1.W70H4' depends on axioms: [propext]
+PASS w=70 h=5 anchors=4 input_sha=a903c3bb3e22caea2426fb49c49e952fec90c22b4118a5d23dc922738ff2f348 output_sha=ad21f4575acd420c28d1960a6ab2b81ee2a4011e316a098f059b03240c5adef4 exit=0 rss_kib=637808 available_kib=6369024 wall=2.171791s
+  'A259544H2NumericShardsV1.W70H5' depends on axioms: [propext]
+PASS w=70 h=6 anchors=5 input_sha=050a01293beb171f3c3b2ef4b09cce533e09983b3547cf3aece5a3ebda19bbd0 output_sha=a82cdef2c5228459d19d505e24db7d67fa0423f09f3c0069372307ce5cbc980e exit=0 rss_kib=732780 available_kib=6522520 wall=4.106540s
+  'A259544H2NumericShardsV1.W70H6' depends on axioms: [propext]
+PASS w=70 h=7 anchors=6 input_sha=c8ae66818475d4242b4d2c9d2fa1f6a825298a65073eb955847396a86329dd6a output_sha=20f557f44e3475ab7e4ed03ca29b6d137ca37316f533259a8ca1caf9db55a290 exit=0 rss_kib=722336 available_kib=6916724 wall=3.047655s
+  'A259544H2NumericShardsV1.W70H7' depends on axioms: [propext]
+WIDTH completed_check w=70 bands=6/6 contiguous=70
+PASS w=71 h=2 anchors=1 input_sha=f305b257d286df2d02fb1a950c3539aca4c4758a52ade2b5da09ab7a52cdaaf7 output_sha=95f401490c5187fe172b3cb3d4244c87df0ec04ad35277c6da0d2e98aa69a456 exit=0 rss_kib=551480 available_kib=7083520 wall=1.187711s
+  'A259544H2NumericShardsV1.W71H2' depends on axioms: [propext]
+PASS w=71 h=3 anchors=2 input_sha=ac577b84ef8bcbfc884340dcb5dff1e76130a58a174aff00175fd36118cec9ac output_sha=0fc7bd12aaa5cb3980101c1335c86e0b160ec25a89f9392150473e68d014743e exit=0 rss_kib=604192 available_kib=7106920 wall=2.160115s
+  'A259544H2NumericShardsV1.W71H3' depends on axioms: [propext]
+PASS w=71 h=4 anchors=3 input_sha=98f494f54977bb59b7ba8531f1e46c1d4750c4a4aef144cf068448439c5f53da output_sha=870037c919fc6d72aefc2554867003f0f9c9802cb1eefccce01e4c38c45f7826 exit=0 rss_kib=633156 available_kib=7195772 wall=2.431758s
+  'A259544H2NumericShardsV1.W71H4' depends on axioms: [propext]
+PASS w=71 h=5 anchors=4 input_sha=3f7a1ef2a16c91c1529a3969fa2cb81180c8503569454f278f1ff9e0125c467f output_sha=570648b089df745242d4038d65db0de3f0df92804cde59509c0b4fbde868838e exit=0 rss_kib=675200 available_kib=7117000 wall=4.030459s
+  'A259544H2NumericShardsV1.W71H5' depends on axioms: [propext]
+PASS w=71 h=6 anchors=5 input_sha=04ead3ada75b7c27de3c29cd2ac45ad5c89cf55c8b5a7b6413844bef65f15a11 output_sha=2b9b3bab077c11d833d0c2b93f85173f551c0c3d9db20822b831651801b4d73c exit=0 rss_kib=759768 available_kib=7028704 wall=4.512078s
+  'A259544H2NumericShardsV1.W71H6' depends on axioms: [propext]
+PASS w=71 h=7 anchors=6 input_sha=a7107d0635dd1be9a28f0b9d2f0145c7b64f9d2982617a32fb228886a0e766fd output_sha=e89e4455f0f21a8d07f550a3e2dfd7d83cb70315dd0bf94e3f5ac2e4ffeb3871 exit=0 rss_kib=679584 available_kib=7109312 wall=2.861371s
+  'A259544H2NumericShardsV1.W71H7' depends on axioms: [propext]
+PASS w=71 h=8 anchors=7 input_sha=6c6f900196ebf15208876bcbd150c62c0e0000bba2203acb4fbfa414d2005a6f output_sha=3bc678ee82dbafd2db0861505e51fe830f990bdacd4cc8bf4ed586541ec68870 exit=0 rss_kib=786988 available_kib=7009840 wall=4.055995s
+  'A259544H2NumericShardsV1.W71H8' depends on axioms: [propext]
+WIDTH completed_check w=71 bands=7/7 contiguous=71
+PASS w=72 h=2 anchors=1 input_sha=e6cbf90317a1f0d3c1c5878fc269644f3670c169540f847a69d245e293b9f7c1 output_sha=78799accfd09536a7ef53b2fe24eb49f41044daf0894bb92625d152ade1ac038 exit=0 rss_kib=598824 available_kib=7132772 wall=3.360474s
+  'A259544H2NumericShardsV1.W72H2' depends on axioms: [propext]
+PASS w=72 h=3 anchors=2 input_sha=23fdbbccb6f29f9929e59ca4281f037854fc73e9e5c85da827ae95c038a478ff output_sha=25e977868f44f8b6b8880a8132a3c8569af697632d734cada76db2104dd94a5c exit=0 rss_kib=631816 available_kib=7014988 wall=2.515234s
+  'A259544H2NumericShardsV1.W72H3' depends on axioms: [propext]
+PASS w=72 h=4 anchors=3 input_sha=34a405971996ceb40043b124c292b8f00a244a98057e30c2f212e8b1ea6d5fd6 output_sha=c5bb5c09157d53805213513ad6c7efc17667c013fb92dfd9511a9af3866eab72 exit=0 rss_kib=671128 available_kib=6990676 wall=2.398185s
+  'A259544H2NumericShardsV1.W72H4' depends on axioms: [propext]
+PASS w=72 h=5 anchors=4 input_sha=03fbb8d42a7e17237b074067e0e2c642103d403a53b55718bb45833ece96a86e output_sha=883d333d5966b52fb874378cdb14366f73f578ea94502fa19dc2030f5457a9cd exit=0 rss_kib=707464 available_kib=6944608 wall=4.048136s
+  'A259544H2NumericShardsV1.W72H5' depends on axioms: [propext]
+PASS w=72 h=6 anchors=5 input_sha=e909c13d2458dfabf3d82d4d84933f8ae088f8c452b9b80e01367368a94625d5 output_sha=ae609584969268d203d62ac434e45d1aae331bbb73d7650c4354295d8da371a0 exit=0 rss_kib=747792 available_kib=6890512 wall=5.828690s
+  'A259544H2NumericShardsV1.W72H6' depends on axioms: [propext]
+PASS w=72 h=7 anchors=6 input_sha=23d274ff50014b4352fc8c9af9bef29a02fba6363924ef277c12d102d827b757 output_sha=fa21a648095d90579174cafbe723d565f019aba10fdf9b215e7135b459d29aca exit=0 rss_kib=766224 available_kib=6907760 wall=5.264515s
+  'A259544H2NumericShardsV1.W72H7' depends on axioms: [propext]
+PASS w=72 h=8 anchors=7 input_sha=19999765d686e7fd2994934a1d2c8b013ca0f85e22d36d9b5a9900a3ea98481e output_sha=fcdee6dc00cca00c9fa02dfebf3f60608e506dab5a69aff705f9054b49d22883 exit=0 rss_kib=776900 available_kib=6971380 wall=4.322279s
+  'A259544H2NumericShardsV1.W72H8' depends on axioms: [propext]
+PASS w=72 h=9 anchors=8 input_sha=6e78addabe333c86b037c8c9c7371c00f96b2d400c10d9693ccedcd65eb9f78e output_sha=9225d0e40442515d369325aa2848bb3b76fea9e842ee8692b1d28f6f57da0479 exit=0 rss_kib=774736 available_kib=7049524 wall=3.517393s
+  'A259544H2NumericShardsV1.W72H9' depends on axioms: [propext]
+WIDTH completed_check w=72 bands=8/8 contiguous=72
+PASS w=73 h=2 anchors=1 input_sha=77886b2bd17d970db0660edbbd008eb57b48018c8ce091eb665d28d069e92fd1 output_sha=3093e068a62d0e2abfedc44f39dd9609da67e0bd0a740e79bef9e600081a4481 exit=0 rss_kib=570020 available_kib=7253108 wall=1.829688s
+  'A259544H2NumericShardsV1.W73H2' depends on axioms: [propext]
+PASS w=73 h=3 anchors=2 input_sha=bdc46eed2497a815b654da4683084b52cff8272d342ebc019b635f607424ba6a output_sha=f24cfeee0386a3b31d7e5cdc5accbffe07188ae6b8a598eb8d41f8596857b240 exit=0 rss_kib=619616 available_kib=7309372 wall=2.343807s
+  'A259544H2NumericShardsV1.W73H3' depends on axioms: [propext]
+PASS w=73 h=4 anchors=3 input_sha=98e4507581a26d4cb4ae7cf6dae1a9e3c592d0315c0c04ed657a73ac88492740 output_sha=0ed186634586a2b45333a9e6fc23ddf98748f209fa91f57a01d70352f7d2d5af exit=0 rss_kib=697904 available_kib=7232772 wall=3.435703s
+  'A259544H2NumericShardsV1.W73H4' depends on axioms: [propext]
+PASS w=73 h=5 anchors=4 input_sha=0ffb26c79e61204a3a72d30b0a30fe930ac36462f90cb6e4b71aff7abf0126d2 output_sha=550f6c9d84f5c3f11be1acf334cc45974331658fadf25071f51cf3844ee5d411 exit=0 rss_kib=664876 available_kib=7149180 wall=3.036007s
+  'A259544H2NumericShardsV1.W73H5' depends on axioms: [propext]
+PASS w=73 h=6 anchors=5 input_sha=ba331393e9796de85c710f6addea62a0a3fd403619ff96c7933b09edc65f3619 output_sha=1c3672f82817585c27b6f77c2fbd082aff041c8c08252881d7c6b59951609b98 exit=0 rss_kib=788876 available_kib=6950532 wall=4.681775s
+  'A259544H2NumericShardsV1.W73H6' depends on axioms: [propext]
+PASS w=73 h=7 anchors=6 input_sha=49a8a48880cca67e24cd28d8ab7fe1506520bbdcba25b347c6baaaaaf61cb430 output_sha=b2a0701ba0a3a2598122554e65c13c51e1e6e57dfa1ce963dfbd106dbb890df4 exit=0 rss_kib=758140 available_kib=6760972 wall=4.856719s
+  'A259544H2NumericShardsV1.W73H7' depends on axioms: [propext]
+PASS w=73 h=8 anchors=7 input_sha=e2ed8542df76718c3980c1c4040905b6bd37da2de9d7b1e5cfb56e25a1f5086b output_sha=98159631dcca5e5a1cc2fa412e00d275df785626c8374cd338ded235626ffc84 exit=0 rss_kib=772028 available_kib=6591184 wall=4.939009s
+  'A259544H2NumericShardsV1.W73H8' depends on axioms: [propext]
+PASS w=73 h=9 anchors=8 input_sha=4811a693ed023137d2a6dcbe9edabd8fca46ff472c2917d35180775bf8f772b9 output_sha=1b177ef5dc9779bfa9664fdc0174d45c66d2b464bf674e4222f16edbf3e41e2d exit=0 rss_kib=814020 available_kib=6818704 wall=10.591822s
+  'A259544H2NumericShardsV1.W73H9' depends on axioms: [propext]
+PASS w=73 h=10 anchors=9 input_sha=6811b267c68f91df3c69d21388f4609cdffd3a84ae811d02d56b1fe51a99b4d1 output_sha=7302de967054f5128fe0fbd663f88742a5e59cc5001da86c5ef846ab9d0f3750 exit=0 rss_kib=866952 available_kib=7089072 wall=6.870217s
+  'A259544H2NumericShardsV1.W73H10' depends on axioms: [propext]
+WIDTH completed_check w=73 bands=9/9 contiguous=73
+PASS w=74 h=2 anchors=1 input_sha=c62b8daa640e21efa56515aca847793b3be9fe9d4d2426dfdd103dbd4a7a04e2 output_sha=91301d0932f685147a52840bf7b7a03d3d2c1228bc534da96a350cfe508931ce exit=0 rss_kib=575188 available_kib=7404980 wall=2.243367s
+  'A259544H2NumericShardsV1.W74H2' depends on axioms: [propext]
+PASS w=74 h=3 anchors=2 input_sha=e20c1863565e875053f9568b92d79c39d06ba42c195fed2315c759361cdf4913 output_sha=8a8a60d6b4ed8f47f4babdf5417220475bc377661e85fc0b10449c8011681a01 exit=0 rss_kib=627796 available_kib=7341056 wall=2.771090s
+  'A259544H2NumericShardsV1.W74H3' depends on axioms: [propext]
+PASS w=74 h=4 anchors=3 input_sha=22bb4bdb4ca42aca8c21b8eaede3c2b23c6f2aef49edc143eb17aade33e6b741 output_sha=cddd59ba68092bc17a28af4af40e30b735ff11c0935d0771f34d496ec2cc760f exit=0 rss_kib=658792 available_kib=7292780 wall=2.583780s
+  'A259544H2NumericShardsV1.W74H4' depends on axioms: [propext]
+PASS w=74 h=5 anchors=4 input_sha=1ddccb2f72b5b3859d417beefc0190d4ac50b540c57c1fdf67857db62e7a2034 output_sha=1991030a00024d0f5820c7c93a03e46ebbb08c1d5c11f6ad7d0db02bd43a6369 exit=0 rss_kib=720336 available_kib=7248060 wall=3.416947s
+  'A259544H2NumericShardsV1.W74H5' depends on axioms: [propext]
+PASS w=74 h=6 anchors=5 input_sha=484312739b621cdd07ad7451f5e10ef6201b6a6fe742eb39ff1ec79531be5254 output_sha=2e9d4086996acf8461c52e1a4985d778f666264449bedbed853f5dfeca7c48c0 exit=0 rss_kib=792924 available_kib=7166552 wall=5.385932s
+  'A259544H2NumericShardsV1.W74H6' depends on axioms: [propext]
+PASS w=74 h=7 anchors=6 input_sha=9c8e0a584def2b9b2eb9f3cc78ed2de3633d8738a8ebb9853006c3e15397fe64 output_sha=322b4f87875a16cd7d0543f03c9774b5b8db0050ee1f9a67873612409682b3c1 exit=0 rss_kib=733068 available_kib=7212156 wall=4.021753s
+  'A259544H2NumericShardsV1.W74H7' depends on axioms: [propext]
+PASS w=74 h=8 anchors=7 input_sha=344c043dee614ce2820c55d1a75f179e07279f9fc05d2ddfd142855442015959 output_sha=c8b6fc668b4218517f0ff7b43491b83798e00942f1a23b847b3a07978bdcbb51 exit=0 rss_kib=805396 available_kib=7151240 wall=5.509538s
+  'A259544H2NumericShardsV1.W74H8' depends on axioms: [propext]
+PASS w=74 h=9 anchors=8 input_sha=75bb42e4862e96ec989951bfb3600281138dd028fbd559c1fa452f6249097a75 output_sha=3ac64036a73a98aa9d1655b759ac615e0bf3293c4ec81a7032713b137a1df541 exit=0 rss_kib=832028 available_kib=7141852 wall=7.535135s
+  'A259544H2NumericShardsV1.W74H9' depends on axioms: [propext]
+PASS w=74 h=10 anchors=9 input_sha=538a45269084cade812cbd962b6943649608133e6799b09a4fa9d6027bb7f895 output_sha=f508197c257b404df06db5259b4bab1cda571e36f638f6aa10fdb73920e426db exit=0 rss_kib=768548 available_kib=7198196 wall=4.680237s
+  'A259544H2NumericShardsV1.W74H10' depends on axioms: [propext]
+PASS w=74 h=11 anchors=10 input_sha=faccb719f3ece1c40aa13fbd6e26f95dfe64a0920ca91e344036d7fa4e9adef1 output_sha=05691c1e01027dc63ed0da1b39928a91a4ea4ce180b9efaab9603617d841967e exit=0 rss_kib=859012 available_kib=7114628 wall=4.528488s
+  'A259544H2NumericShardsV1.W74H11' depends on axioms: [propext]
+WIDTH completed_check w=74 bands=10/10 contiguous=74
+PASS w=75 h=2 anchors=1 input_sha=9abcac8d67722480d7a3ab53ba9be833b19be3835cf9d96644a5f7345edd7a23 output_sha=bb6b93497310152dc6ee7ed8f169edbc7ad5b33b0e7aa4fa37765ab8d2659216 exit=0 rss_kib=622420 available_kib=7349336 wall=2.240862s
+  'A259544H2NumericShardsV1.W75H2' depends on axioms: [propext]
+PASS w=75 h=3 anchors=2 input_sha=cf915609cfea548eb13b6773a851fc54ad7f26698ee3b97de6144ef2a24ef6b1 output_sha=b0982edc04c376e4b1269623e8526099824cecfe31ff81a28e90554f45282c79 exit=0 rss_kib=659296 available_kib=7309668 wall=2.224977s
+  'A259544H2NumericShardsV1.W75H3' depends on axioms: [propext]
+PASS w=75 h=4 anchors=3 input_sha=dcc80a2abc47beb502f9e74b8e4516d79b105d3e3775ec49ee6f2ca68b0e9350 output_sha=a3af584f636d2c547f91f97c77f21bf98ea6dc95647495bcd5aed9a1d366e415 exit=0 rss_kib=737492 available_kib=7169868 wall=2.975740s
+  'A259544H2NumericShardsV1.W75H4' depends on axioms: [propext]
+PASS w=75 h=5 anchors=4 input_sha=3f9fe4da429cbcbbbf324716d826b056bf5c3036090695a6f711c431bc7d4014 output_sha=382254193a5ceaef3c6a5ece5d19460b45de7f55dadd887e792b449709dc70ee exit=0 rss_kib=748392 available_kib=7070308 wall=3.391839s
+  'A259544H2NumericShardsV1.W75H5' depends on axioms: [propext]
+PASS w=75 h=6 anchors=5 input_sha=4068c32b3e3b81c3fecc25e2da33056f4de1fdbef88a8c299cb017277e08a6d4 output_sha=3508bb0d97285c3244b5c387eb6f9312ab183993639158093174ec0f24e13c38 exit=0 rss_kib=869032 available_kib=6876140 wall=5.205174s
+  'A259544H2NumericShardsV1.W75H6' depends on axioms: [propext]
+PASS w=75 h=7 anchors=6 input_sha=d7e14da29d27323a4a350eab38da41a89e22868d00210d2a09fadff8aa02ce5f output_sha=c90a1e6653646a8b7b6917dee45e152382d23d1936a18c09ad3d40e4f85f6ae7 exit=0 rss_kib=826300 available_kib=6871544 wall=4.964145s
+  'A259544H2NumericShardsV1.W75H7' depends on axioms: [propext]
+PASS w=75 h=8 anchors=7 input_sha=e56a122302d4b9c535e883087238aee7580e02a36c32d0e7cfcba0770949face output_sha=24d7f19bf76ca29816c0b5880862557dadd1e98c8cfe40c187344da271eeafe6 exit=0 rss_kib=919264 available_kib=6619768 wall=9.443562s
+  'A259544H2NumericShardsV1.W75H8' depends on axioms: [propext]
+PASS w=75 h=9 anchors=8 input_sha=1e4d925db08197a84b6a3ba0f6f143f0e0f69aee287a4824c7e932bb5d3170a8 output_sha=7f38a3f1085c4fa27eb27a3cb6236fbf4db20824ac9473823632dacf081de3f6 exit=0 rss_kib=864484 available_kib=6516760 wall=4.859040s
+  'A259544H2NumericShardsV1.W75H9' depends on axioms: [propext]
+PASS w=75 h=10 anchors=9 input_sha=4d4154a2b417e35cfd3d8853948cba1fb34cf92ebf69ba1f3d778692a3b4a697 output_sha=c492af0433ed3beec17a082859c9e44437b779db55422076362ad6d6da12dab3 exit=0 rss_kib=962448 available_kib=6083880 wall=13.448711s
+  'A259544H2NumericShardsV1.W75H10' depends on axioms: [propext]
+PASS w=75 h=11 anchors=10 input_sha=0b9d1b8a463cf86d6b4d6bc7e37c00728879cff939adfea147160ef3dbf5727b output_sha=082a177045bbe8118d6a8ff741ea7c1dad6f4c054a0ef2abe575cfe83c2d04e6 exit=0 rss_kib=880164 available_kib=6062212 wall=5.754161s
+  'A259544H2NumericShardsV1.W75H11' depends on axioms: [propext]
+PASS w=75 h=12 anchors=11 input_sha=1f63338d02424f8e1cfa7099cc7d3afce9c81c5c140ac2f1a241aeeb1535a7c2 output_sha=e8189ff500cd5dbf13d90e68e33bb21196897f822812da26b096397a3874785a exit=0 rss_kib=942116 available_kib=5755300 wall=13.676987s
+  'A259544H2NumericShardsV1.W75H12' depends on axioms: [propext]
+WIDTH completed_check w=75 bands=11/11 contiguous=75
+PASS w=76 h=2 anchors=1 input_sha=2fed91b3b2086601db736ad8501316604c816e57f85faf1679b28463165b2ca4 output_sha=41a396740ae16962a6644dff256e4999570c3daa80f57b97d5adbe392dd7e429 exit=0 rss_kib=586512 available_kib=6073400 wall=1.873851s
+  'A259544H2NumericShardsV1.W76H2' depends on axioms: [propext]
+PASS w=76 h=3 anchors=2 input_sha=13a1308f14121dfdc40a4d3634177abcc1b5cfb4709624353af231fc6dace217 output_sha=faee04949db8fdeb7b0da9ec7e8a164e8422cd22ddfa7eb5ad6946d36542355e exit=0 rss_kib=648988 available_kib=5971216 wall=3.163619s
+  'A259544H2NumericShardsV1.W76H3' depends on axioms: [propext]
+PASS w=76 h=4 anchors=3 input_sha=9f57ef3e888862452838bcb5618cd830669ff34e939cd3ff973d2067e7a01d2d output_sha=49f27568204739b0485955302bb7ca042cc211488ebd6acedf22902a7c8a7213 exit=0 rss_kib=735340 available_kib=6869504 wall=4.332859s
+  'A259544H2NumericShardsV1.W76H4' depends on axioms: [propext]
+PASS w=76 h=5 anchors=4 input_sha=2ecf735d2c0ae529039b398ec40b6a35f0926b72318e12711fe6c5c81f77c7bf output_sha=935ebd2236326c18f24c951135d1b55acee58921e9b644ac8e52da8f33c8cc26 exit=0 rss_kib=699400 available_kib=6863196 wall=3.365670s
+  'A259544H2NumericShardsV1.W76H5' depends on axioms: [propext]
+PASS w=76 h=6 anchors=5 input_sha=0e91b1617495178a16069285dd976102559b0dfb0280d1201902324e7d3b1c47 output_sha=06bb277f4c9798d92b719952d242b003d4cd75e5563feee26193d7fb2c2deba0 exit=0 rss_kib=852712 available_kib=6646176 wall=8.400259s
+  'A259544H2NumericShardsV1.W76H6' depends on axioms: [propext]
+PASS w=76 h=7 anchors=6 input_sha=9af65dcdd7bec2156c7f0965ef7fcd8a824168f2c137eb59f244985f16ca5c85 output_sha=7aa50e6c658ff4916bbd7d71ab0420f56ce519d446295eec4d2a57d3944863ab exit=0 rss_kib=840524 available_kib=6621076 wall=5.299586s
+  'A259544H2NumericShardsV1.W76H7' depends on axioms: [propext]
+PASS w=76 h=8 anchors=7 input_sha=17540e47204485feaa65eb089359994bdd8f2893bf5406c0de39c12bb7ee8303 output_sha=9b08ee68e50cc850dd4683b830447e47003dde42a570de191d5a571b48f6deba exit=0 rss_kib=764728 available_kib=6696808 wall=4.803980s
+  'A259544H2NumericShardsV1.W76H8' depends on axioms: [propext]
+PASS w=76 h=9 anchors=8 input_sha=45824bbddde59db537f2abb2ab98b7ddd358890d03c223a943b52e95e8b86cc0 output_sha=57f82a524066c619f20a82ed70490712ee9ed854fbc90e248434b5bd98326bb8 exit=0 rss_kib=873228 available_kib=6612044 wall=7.410586s
+  'A259544H2NumericShardsV1.W76H9' depends on axioms: [propext]
+PASS w=76 h=10 anchors=9 input_sha=65aadaa4e3b0f5d1672760a33e7b5f622003cad7f460b458a37280bfab418031 output_sha=7b9a47f2c74c9ea354e1519893eeb7408209347cf79f15ac151294d3c7f61996 exit=0 rss_kib=888500 available_kib=6620908 wall=7.461896s
+  'A259544H2NumericShardsV1.W76H10' depends on axioms: [propext]
+PASS w=76 h=11 anchors=10 input_sha=b772e5e2f54cceea4f144668fc60aca137621fbf3453355b3b5481cd9951dfa7 output_sha=d371c42c420a5621cc60d86909d72280813a2c9e408fc38d073f5635926a78aa exit=0 rss_kib=819160 available_kib=6683000 wall=4.094834s
+  'A259544H2NumericShardsV1.W76H11' depends on axioms: [propext]
+PASS w=76 h=12 anchors=11 input_sha=83bb2bdad489a8d6942efe4f3d8c5d8046983f039ab620fdefdc0e1290bd3098 output_sha=cb335ae8e1ea22156e520953d5f83214fdccbdbebc0cc10c0db7e1c212a08d46 exit=0 rss_kib=942412 available_kib=6577440 wall=11.048154s
+  'A259544H2NumericShardsV1.W76H12' depends on axioms: [propext]
+PASS w=76 h=13 anchors=12 input_sha=dfc1da6f4b7c4a93d70fefd3c6422e5e13f3857b8ac52fd8127563e369953b29 output_sha=a9b3d1325138680edcd7872873924ed6bf3be6b6356b8679b559b06f6161c3ba exit=0 rss_kib=913456 available_kib=6545144 wall=9.124399s
+  'A259544H2NumericShardsV1.W76H13' depends on axioms: [propext]
+WIDTH completed_check w=76 bands=12/12 contiguous=76
+END utc=2026-12-27T14:15:17Z pass=68/68 anchors=344 contiguous=76 maxrss_kib=962448 minavail_kib=5755300 ledger_sha=6fc40f8793a334bd7e8f3b2e0aadb934fb9d6fa66b8c35191cb8bfab7c284cd7 wall=312.361148s
