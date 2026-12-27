@@ -1,0 +1,17 @@
+{
+  "pipeline": 306,
+  "job": "60611121-a9d8-40f1-b283-c347a74ccaf7",
+  "workflow": "c100854e-61a8-45f8-8bda-3c23f602632e",
+  "head": "e5ea003822bd141521c636d04c68d06d0f8b3e5a",
+  "candidateSha256": "a020c830671747070d4e2ef33c30e1497a9ab4dc9f21eb221a3b5d9e45f96fe0",
+  "upstreamCommit": "2e867b9b0f64fc5e7d367519e317d59f789095a0",
+  "checkerBlob": "d399e72ec239fd59ca92b7bc720d42580d471c12",
+  "duration": "10m 31s stock-check",
+  "file": "reductions/oeis-a259544.R1.H1.R1.H1.R1.H1.R1.H1.R2.lean",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "lint_ok": true,
+  "log": "OMA guard: ok\nOMA_AUDIT_38c3a70b531ec3e57d9a16afdb1473f9\n'OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "actualArtifact": "https://output.circle-artifacts.com/output/job/60611121-a9d8-40f1-b283-c347a74ccaf7/artifacts/0/stock-check/verdict.json",
+  "observedBeijing": "2026-12-27 22:44"
+}
