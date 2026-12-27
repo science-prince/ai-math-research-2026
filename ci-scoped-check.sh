@@ -6,7 +6,7 @@ ROOT="$PWD"
 RESULT="$ROOT/ci-results"
 mkdir -p "$RESULT"
 BASE=2e867b9b0f64fc5e7d367519e317d59f789095a0
-CANDIDATE_SHA=798a2b881ab0c73b7c67d280469f3fd339b5bed1ca5f5c468acd8990031fd1aa
+CANDIDATE_SHA=ee8d4850530672bd6371c03ec59efbd17a8649797fbcf39c74f04c3b41f538e7
 trap 'rc=$?; printf "RUN_EXIT=%s\n" "$rc" | tee "$RESULT/job-exit.txt"; exit "$rc"' EXIT
 echo "SCOPED MATHLIB VALIDATION ONLY — not an official OMA solution"
 sha256sum "$ROOT/ci-scoped-candidate.lean"
@@ -38,9 +38,9 @@ fi
 cd "$FC"
 lake env lean --version | tee "$RESULT/lean-version.txt"
 lake exe cache get
-cp "$ROOT/ci-scoped-candidate.lean" "$FC/OddSigmaFullBridgeV3.lean"
+cp "$ROOT/ci-scoped-candidate.lean" "$FC/OddSigmaFullBridgeV4.lean"
 set +e
-timeout --signal=TERM --kill-after=10s 1200s /usr/bin/time -v lake env lean -j1 --trust=0 -M6000 -DwarningAsError=true -o "$RESULT/OddSigmaFullBridgeV3.olean" "$FC/OddSigmaFullBridgeV3.lean" >"$RESULT/lean.log" 2>&1
+timeout --signal=TERM --kill-after=10s 1200s /usr/bin/time -v lake env lean -j1 --trust=0 -M6000 -DwarningAsError=true -o "$RESULT/OddSigmaFullBridgeV4.olean" "$FC/OddSigmaFullBridgeV4.lean" >"$RESULT/lean.log" 2>&1
 rc=$?
 set -e
 export LEAN_EXIT="$rc" CANDIDATE_SHA RESULT ROOT
@@ -51,7 +51,7 @@ log=(p/"lean.log").read_text(errors="replace")
 expected=set(re.findall(r"^#print axioms (\S+)",src.read_text(),re.M))
 audits={n:re.findall(r"[\w.]+",a) for n,a in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log)}
 audits.update({n:[] for n in re.findall(r"'([^']+)' does not depend on any axioms",log)})
-obj=p/"OddSigmaFullBridgeV3.olean"
+obj=p/"OddSigmaFullBridgeV4.olean"
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 rc=int(os.environ["LEAN_EXIT"])
 ok=rc==0 and len(expected)==18 and set(audits)==expected and obj.exists() and all(set(v)<={"propext","Classical.choice","Quot.sound"} for v in audits.values())
