@@ -1,0 +1,30 @@
+{
+  "accepted": true,
+  "audits": {
+    "WiderSquareGridNear305.all_explicit_checks": [],
+    "WiderSquareGridNear305.certified_cell": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderSquareGridNear305.dimensions": [],
+    "WiderSquareGridNear305.exact_twentyfour_witnesses": [],
+    "WiderSquareGridNear305.missing_is_not_square": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderSquareGridNear305.missing_value": [],
+    "WiderSquareGridNear305.ordered_cols": [],
+    "WiderSquareGridNear305.ordered_rows": []
+  },
+  "diskFreeAtStart": 12696600576,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "d9367ec4c465df5695f99d0688525d6294bb8e31cc2216377df6063c34bd1e9d",
+  "memoryAvailableAtStart": 6642880512,
+  "observations": 105,
+  "oleanSha256": "d2632d463f5485fb7fb8e280c3f57750eb0a4b97a6555035d0bee1696f344a77",
+  "peakRssBytes": 1634607104,
+  "sourceSha256": "20b2f9eb945ee829784c1e3d06f839218264dc416b07e8a46034290e85fea952",
+  "wallSeconds": 5.7227040819998365
+}
