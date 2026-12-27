@@ -28,7 +28,7 @@ Actual unmodified official checker evaluated exact V4: SHA256 400e32d5c288048fda
 }
 ```
 
-Fork exact proof blob db118ff2aa6c329ed911a1a7c7a8af73b5b16865; commit9f48c2c2c0b0a4933305675683df37001c49832c. Official PR pending creation; status to be updated after successful submit.
+Fork exact proof blob db118ff2aa6c329ed911a1a7c7a8af73b5b16865; commit9f48c2c2c0b0a4933305675683df37001c49832c. Official PR [#385020](https://github.com/lefttosolve2/open-math-agents/pull/385020), created under science-prince; review pending, not merged.
 
 ## Exact Lean
 
