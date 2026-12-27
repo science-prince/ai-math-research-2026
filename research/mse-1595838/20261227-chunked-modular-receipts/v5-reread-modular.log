@@ -1,0 +1,14 @@
+{
+  "rows": 110,
+  "exact_progressions": 518,
+  "exact_chunks": 1167,
+  "compound_declarations": 580,
+  "candidate_factors": 44933,
+  "identity_products": 128,
+  "max_selected_factors_per_chunk": 92,
+  "max_chunk_product_bits": 1455,
+  "max_modulus_bits": 1570,
+  "max_stripped_cofactor_bits": 9239,
+  "all_exact_rank_orders_and_quotients": true,
+  "all_modular_quotient_checks_and_balanced_tree_ranges": true
+}

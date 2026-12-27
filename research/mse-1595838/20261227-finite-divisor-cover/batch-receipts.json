@@ -1,0 +1,894 @@
+{
+  "scope": "eight standalone Init arithmetic checks, not full Mathlib or OMA stock; 110 cases, 1167 receipts, three shared lemmas counted once",
+  "results": [
+    {
+      "accepted": true,
+      "audits": {
+        "WiderFibV6ArithmeticPreflight.sample4543": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample4549": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample4844": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample4964": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample4969": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5095": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5144": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5225": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5324": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5383": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5389": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5405": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5551": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5732": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5765": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5935": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample5984": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6110": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.cover_cases": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.exclude_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.member_dvd": [
+          "propext"
+        ]
+      },
+      "diskFreeAtStart": 12704641024,
+      "exitCode": 0,
+      "guard": null,
+      "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "logSha256": "09a479e3c4871693295ac2c4fbd6cf540c026ad2bc60041fd78ecdb8150e5739",
+      "memoryAvailableAtStart": 7744856064,
+      "observations": 529,
+      "oleanSha256": "045f6f410f44592cd30f5cb21b33aa84b280483f2acd7b029a5bfc97a3a73e8f",
+      "peakRssBytes": 1335873536,
+      "sourceSha256": "2bdbb560737df9083903187feb46fa019a80f7191980b602bc504ff36ba637dd",
+      "wallSeconds": 27.285531337001885
+    },
+    {
+      "accepted": true,
+      "audits": {
+        "WiderFibV6ArithmeticPreflight.sample6159": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6223": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6229": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6236": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6344": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6391": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6524": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6644": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6665": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6763": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6764": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6824": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample6999": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample7004": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample7010": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample7063": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample7069": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample7370": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.cover_cases": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.exclude_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.member_dvd": [
+          "propext"
+        ]
+      },
+      "diskFreeAtStart": 12703457280,
+      "exitCode": 0,
+      "guard": null,
+      "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "logSha256": "6d1b622b1d93f5bf2963092ee84ba94a53a690eb6865796a9ce449b8a778fc64",
+      "memoryAvailableAtStart": 7755345920,
+      "observations": 541,
+      "oleanSha256": "0ead997b5000a0fc55acff95bb881f7cee236ef5c36d6896eeb33cb522bfde38",
+      "peakRssBytes": 1355010048,
+      "sourceSha256": "bf665ad6c40f6378740368c77f7d67e78fe1b6e87ca0827279ac6fddbc601224",
+      "wallSeconds": 28.281941534998623
+    },
+    {
+      "accepted": true,
+      "audits": {
+        "WiderFibV6ArithmeticPreflight.sample7424": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample7445": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample7489": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample7625": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample7748": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample7844": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample7909": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample8071": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample8095": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample8210": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample8225": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample8227": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample8329": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample8407": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample8465": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample8743": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.cover_cases": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.exclude_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.member_dvd": [
+          "propext"
+        ]
+      },
+      "diskFreeAtStart": 12702265344,
+      "exitCode": 0,
+      "guard": null,
+      "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "logSha256": "6cd99ddd4e713adad455d3822cdaacaa35d86efecf0a8805698b75887f72fb79",
+      "memoryAvailableAtStart": 7768612864,
+      "observations": 542,
+      "oleanSha256": "c3e66d37914ad8dc8f9076d5714a8a3aa3db2f85d4f72607418f7a16143977c3",
+      "peakRssBytes": 1290346496,
+      "sourceSha256": "d61b7a046b907b761d2572303069b370d165288207759e1d067c1ead7d8e7807",
+      "wallSeconds": 28.150128768997092
+    },
+    {
+      "accepted": true,
+      "audits": {
+        "WiderFibV6ArithmeticPreflight.sample8749": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample8815": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample8990": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9164": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9169": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9284": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9295": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9470": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9519": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9545": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9583": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9589": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9751": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9842": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.cover_cases": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.exclude_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.member_dvd": [
+          "propext"
+        ]
+      },
+      "diskFreeAtStart": 12706050048,
+      "exitCode": 0,
+      "guard": null,
+      "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "logSha256": "e54f235620d78dcbe366b20d0dfd256bdd9cb30ed1c2bb0a8dc2646c465b375f",
+      "memoryAvailableAtStart": 7491239936,
+      "observations": 669,
+      "oleanSha256": "aa454069dba51de05da1d48357faa6a770c2c20adcfd46a2d57ce46eb66a10f5",
+      "peakRssBytes": 1222402048,
+      "sourceSha256": "31a6a62204b4ba706ffba592dabbcd38ec7dd9a1fca97620b4b67e8d9c1a143f",
+      "wallSeconds": 34.39982978100306
+    },
+    {
+      "accepted": true,
+      "audits": {
+        "WiderFibV6ArithmeticPreflight.sample10051": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample10085": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample10087": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample10135": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample10423": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample10429": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample10505": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample10610": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample10664": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample10724": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample10849": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11024": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11084": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11131": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11199": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample9890": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.cover_cases": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.exclude_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.member_dvd": [
+          "propext"
+        ]
+      },
+      "diskFreeAtStart": 12701155328,
+      "exitCode": 0,
+      "guard": null,
+      "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "logSha256": "0bd71ba6dcf82bd55dd0d8408685319924463c1e35131fec6dd85ed77aa8fafa",
+      "memoryAvailableAtStart": 7725416448,
+      "observations": 535,
+      "oleanSha256": "dd065cedc7af2468350e4ee275a5a2d7f1eda5878df6a76afa04b149c37f1b46",
+      "peakRssBytes": 1252687872,
+      "sourceSha256": "e14a1ff3c2a00b2d8da651b0c9d17b4e3fcbfe3f0df005fdd53e09255c08d28f",
+      "wallSeconds": 27.819250147000275
+    },
+    {
+      "accepted": true,
+      "audits": {
+        "WiderFibV6ArithmeticPreflight.sample11269": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11324": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11345": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11384": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11431": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11491": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11525": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.cover_cases": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.exclude_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.member_dvd": [
+          "propext"
+        ]
+      },
+      "diskFreeAtStart": 12700037120,
+      "exitCode": 0,
+      "guard": null,
+      "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "logSha256": "430d5f6a85125131468d2583bd83fffdf860250122c0d64c3ed9e6c03c3f9397",
+      "memoryAvailableAtStart": 7681019904,
+      "observations": 434,
+      "oleanSha256": "b7a77ca4fcc362feb2302e448f56a5264b4ac6d7ba5f9138e7ffba6c7ac708a6",
+      "peakRssBytes": 1004744704,
+      "sourceSha256": "d1c803a80a9e7160a5a936c3c81534c41c9d9c3bb860cb35bdcac994f15a1a20",
+      "wallSeconds": 22.591280051001377
+    },
+    {
+      "accepted": true,
+      "audits": {
+        "WiderFibV6ArithmeticPreflight.sample11570": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11689": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11744": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11765": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11767": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11815": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample11864": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample12103": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.cover_cases": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.exclude_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.member_dvd": [
+          "propext"
+        ]
+      },
+      "diskFreeAtStart": 12699189248,
+      "exitCode": 0,
+      "guard": null,
+      "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "logSha256": "778f736f404fd679f979bcfb6cef8f3bed6a33b3d35eeba7bd6c5e072eca012e",
+      "memoryAvailableAtStart": 7763529728,
+      "observations": 451,
+      "oleanSha256": "17c49dc260517f7f4d1a4f8e401048a369bdbbd6a80b75a22b60f4875973821f",
+      "peakRssBytes": 1046450176,
+      "sourceSha256": "ad5f4e6d5d9b0930b4e73761ba3e7cb43b0f92a0d81fbe9636e580f5bb9ee8ba",
+      "wallSeconds": 23.160444244000246
+    },
+    {
+      "accepted": true,
+      "audits": {
+        "WiderFibV6ArithmeticPreflight.sample12109": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample12125": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample12245": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample12349": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample12410": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample12425": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample12655": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample12704": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample12830": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample13205": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample13310": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample13369": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFibV6ArithmeticPreflight.sample13375": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.cover_cases": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.exclude_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "WiderFiniteRankCover.member_dvd": [
+          "propext"
+        ]
+      },
+      "diskFreeAtStart": 12698296320,
+      "exitCode": 0,
+      "guard": null,
+      "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "logSha256": "d70e53d0b327633b3fe0dacaebdc8623ec623674442901a342dd21d36fa76d12",
+      "memoryAvailableAtStart": 7729053696,
+      "observations": 541,
+      "oleanSha256": "cd2c184c963fbaa50badfd928275b0fdb90e9d7df44d4ae370a5bc7922a36efe",
+      "peakRssBytes": 1263001600,
+      "sourceSha256": "e52631647826eb48237db565e1f35defb0bcc9aca4e00def238f5cd0d3b0bdd5",
+      "wallSeconds": 28.091475512002944
+    }
+  ],
+  "unique_audits": [
+    "WiderFibV6ArithmeticPreflight.sample10051",
+    "WiderFibV6ArithmeticPreflight.sample10085",
+    "WiderFibV6ArithmeticPreflight.sample10087",
+    "WiderFibV6ArithmeticPreflight.sample10135",
+    "WiderFibV6ArithmeticPreflight.sample10423",
+    "WiderFibV6ArithmeticPreflight.sample10429",
+    "WiderFibV6ArithmeticPreflight.sample10505",
+    "WiderFibV6ArithmeticPreflight.sample10610",
+    "WiderFibV6ArithmeticPreflight.sample10664",
+    "WiderFibV6ArithmeticPreflight.sample10724",
+    "WiderFibV6ArithmeticPreflight.sample10849",
+    "WiderFibV6ArithmeticPreflight.sample11024",
+    "WiderFibV6ArithmeticPreflight.sample11084",
+    "WiderFibV6ArithmeticPreflight.sample11131",
+    "WiderFibV6ArithmeticPreflight.sample11199",
+    "WiderFibV6ArithmeticPreflight.sample11269",
+    "WiderFibV6ArithmeticPreflight.sample11324",
+    "WiderFibV6ArithmeticPreflight.sample11345",
+    "WiderFibV6ArithmeticPreflight.sample11384",
+    "WiderFibV6ArithmeticPreflight.sample11431",
+    "WiderFibV6ArithmeticPreflight.sample11491",
+    "WiderFibV6ArithmeticPreflight.sample11525",
+    "WiderFibV6ArithmeticPreflight.sample11570",
+    "WiderFibV6ArithmeticPreflight.sample11689",
+    "WiderFibV6ArithmeticPreflight.sample11744",
+    "WiderFibV6ArithmeticPreflight.sample11765",
+    "WiderFibV6ArithmeticPreflight.sample11767",
+    "WiderFibV6ArithmeticPreflight.sample11815",
+    "WiderFibV6ArithmeticPreflight.sample11864",
+    "WiderFibV6ArithmeticPreflight.sample12103",
+    "WiderFibV6ArithmeticPreflight.sample12109",
+    "WiderFibV6ArithmeticPreflight.sample12125",
+    "WiderFibV6ArithmeticPreflight.sample12245",
+    "WiderFibV6ArithmeticPreflight.sample12349",
+    "WiderFibV6ArithmeticPreflight.sample12410",
+    "WiderFibV6ArithmeticPreflight.sample12425",
+    "WiderFibV6ArithmeticPreflight.sample12655",
+    "WiderFibV6ArithmeticPreflight.sample12704",
+    "WiderFibV6ArithmeticPreflight.sample12830",
+    "WiderFibV6ArithmeticPreflight.sample13205",
+    "WiderFibV6ArithmeticPreflight.sample13310",
+    "WiderFibV6ArithmeticPreflight.sample13369",
+    "WiderFibV6ArithmeticPreflight.sample13375",
+    "WiderFibV6ArithmeticPreflight.sample4543",
+    "WiderFibV6ArithmeticPreflight.sample4549",
+    "WiderFibV6ArithmeticPreflight.sample4844",
+    "WiderFibV6ArithmeticPreflight.sample4964",
+    "WiderFibV6ArithmeticPreflight.sample4969",
+    "WiderFibV6ArithmeticPreflight.sample5095",
+    "WiderFibV6ArithmeticPreflight.sample5144",
+    "WiderFibV6ArithmeticPreflight.sample5225",
+    "WiderFibV6ArithmeticPreflight.sample5324",
+    "WiderFibV6ArithmeticPreflight.sample5383",
+    "WiderFibV6ArithmeticPreflight.sample5389",
+    "WiderFibV6ArithmeticPreflight.sample5405",
+    "WiderFibV6ArithmeticPreflight.sample5551",
+    "WiderFibV6ArithmeticPreflight.sample5732",
+    "WiderFibV6ArithmeticPreflight.sample5765",
+    "WiderFibV6ArithmeticPreflight.sample5935",
+    "WiderFibV6ArithmeticPreflight.sample5984",
+    "WiderFibV6ArithmeticPreflight.sample6110",
+    "WiderFibV6ArithmeticPreflight.sample6159",
+    "WiderFibV6ArithmeticPreflight.sample6223",
+    "WiderFibV6ArithmeticPreflight.sample6229",
+    "WiderFibV6ArithmeticPreflight.sample6236",
+    "WiderFibV6ArithmeticPreflight.sample6344",
+    "WiderFibV6ArithmeticPreflight.sample6391",
+    "WiderFibV6ArithmeticPreflight.sample6524",
+    "WiderFibV6ArithmeticPreflight.sample6644",
+    "WiderFibV6ArithmeticPreflight.sample6665",
+    "WiderFibV6ArithmeticPreflight.sample6763",
+    "WiderFibV6ArithmeticPreflight.sample6764",
+    "WiderFibV6ArithmeticPreflight.sample6824",
+    "WiderFibV6ArithmeticPreflight.sample6999",
+    "WiderFibV6ArithmeticPreflight.sample7004",
+    "WiderFibV6ArithmeticPreflight.sample7010",
+    "WiderFibV6ArithmeticPreflight.sample7063",
+    "WiderFibV6ArithmeticPreflight.sample7069",
+    "WiderFibV6ArithmeticPreflight.sample7370",
+    "WiderFibV6ArithmeticPreflight.sample7424",
+    "WiderFibV6ArithmeticPreflight.sample7445",
+    "WiderFibV6ArithmeticPreflight.sample7489",
+    "WiderFibV6ArithmeticPreflight.sample7625",
+    "WiderFibV6ArithmeticPreflight.sample7748",
+    "WiderFibV6ArithmeticPreflight.sample7844",
+    "WiderFibV6ArithmeticPreflight.sample7909",
+    "WiderFibV6ArithmeticPreflight.sample8071",
+    "WiderFibV6ArithmeticPreflight.sample8095",
+    "WiderFibV6ArithmeticPreflight.sample8210",
+    "WiderFibV6ArithmeticPreflight.sample8225",
+    "WiderFibV6ArithmeticPreflight.sample8227",
+    "WiderFibV6ArithmeticPreflight.sample8329",
+    "WiderFibV6ArithmeticPreflight.sample8407",
+    "WiderFibV6ArithmeticPreflight.sample8465",
+    "WiderFibV6ArithmeticPreflight.sample8743",
+    "WiderFibV6ArithmeticPreflight.sample8749",
+    "WiderFibV6ArithmeticPreflight.sample8815",
+    "WiderFibV6ArithmeticPreflight.sample8990",
+    "WiderFibV6ArithmeticPreflight.sample9164",
+    "WiderFibV6ArithmeticPreflight.sample9169",
+    "WiderFibV6ArithmeticPreflight.sample9284",
+    "WiderFibV6ArithmeticPreflight.sample9295",
+    "WiderFibV6ArithmeticPreflight.sample9470",
+    "WiderFibV6ArithmeticPreflight.sample9519",
+    "WiderFibV6ArithmeticPreflight.sample9545",
+    "WiderFibV6ArithmeticPreflight.sample9583",
+    "WiderFibV6ArithmeticPreflight.sample9589",
+    "WiderFibV6ArithmeticPreflight.sample9751",
+    "WiderFibV6ArithmeticPreflight.sample9842",
+    "WiderFibV6ArithmeticPreflight.sample9890",
+    "WiderFiniteRankCover.cover_cases",
+    "WiderFiniteRankCover.exclude_sound",
+    "WiderFiniteRankCover.member_dvd"
+  ]
+}
