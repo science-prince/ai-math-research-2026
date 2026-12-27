@@ -6,8 +6,8 @@ ROOT="$PWD"
 RESULT="$ROOT/ci-results"
 mkdir -p "$RESULT"
 BASE=2e867b9b0f64fc5e7d367519e317d59f789095a0
-PROOF='proofs/Erdos23.erdos_23.variants.n1.lean'
-CANDIDATE_SHA=c254dd42ab187ca3ca34bce594259c0b7bc5e8fdd36ef91cbe6b072cfc2c4802
+PROOF='proofs/ComplexityTheory.P_subset_BPP.lean'
+CANDIDATE_SHA=1c6a16f04ed9b06a4cd35b2aecdf550c4c2a42f509cd3119cb7db3e28539e455
 trap 'rc=$?; printf "RUN_EXIT=%s\n" "$rc" | tee "$RESULT/job-exit.txt"; exit "$rc"' EXIT
 echo BEGIN; nproc; free -h; df -h .
 sha256sum "$ROOT/ci-candidate.lean"
@@ -28,7 +28,7 @@ test "$(git -C "$OMA" rev-parse HEAD)" = "$BASE"
 cd "$OMA"
 printf '%s\n' "$BASE" > "$RESULT/upstream-commit.txt"
 test "$(git hash-object tools/check.sh)" = d399e72ec239fd59ca92b7bc720d42580d471c12
-test "$(git hash-object "$PROOF")" = ea8dcce36f7bfdde6321b1555962d1e3b3db8127
+test "$(git hash-object "$PROOF")" = bfc515683a63a45eb5b63d8d0d2f7b790b0de408
 cat "$PROOF" > "$RESULT/previous.lean"
 cp "$ROOT/ci-candidate.lean" "$PROOF"
 python3 -I tools/prooflen.py "$RESULT/previous.lean" "$PROOF" | tee "$RESULT/proof-length.txt"
