@@ -542,13 +542,13 @@ private theorem smooth_pair_bound (B : ℕ) (hB : 2 < B) :
   · have h2B : 2 ∈ Nat.smoothNumbers B := Nat.mem_smoothNumbers_of_lt (by decide) hB
     have h2vB := Nat.mul_mem_smoothNumbers h2B hvB
     have heq : ((2*t+1 : ℕ) : ℤ)^2 - ((s.prod id : ℕ) : ℤ)*((2*v : ℕ) : ℤ)^2 = 1 := by
-      push_cast
+      push_cast at hvZ ⊢
       nlinarith only [hvZ]
     have hb := hP (2*t+1) (2*v) (by omega) (by omega) h2vB heq
     change 2*t+1 ≤ b s at hb
     omega
   · have heq : ((t+1 : ℕ) : ℤ)^2 - ((s.prod id : ℕ) : ℤ)*(v : ℤ)^2 = 1 := by
-      push_cast
+      push_cast at hvZ ⊢
       nlinarith only [hvZ]
     have hb := hP (t+1) v (by omega) hvpos hvB heq
     change t+1 ≤ b s at hb
