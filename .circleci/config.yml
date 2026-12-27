@@ -1,5 +1,5 @@
 version: 2.1
-# Manual-only free verification of one public mathematical candidate.
+# Manual-only strict verification of a scoped research candidate.
 parameters:
   run_verify:
     type: boolean
@@ -12,12 +12,12 @@ jobs:
     steps:
       - checkout
       - run:
-          name: Run the pinned upstream stock checker
+          name: Run strict Mathlib cofactor bridge
           no_output_timeout: 25m
           command: |
             mkdir -p "$PWD/ci-results"
             set -o pipefail
-            timeout --signal=TERM --kill-after=10s 1380s bash ci-stock-check.sh 2>&1 | tee "$PWD/ci-results/check.log"
+            timeout --signal=TERM --kill-after=10s 2200s bash ci-scoped-check.sh 2>&1 | tee "$PWD/ci-results/check.log"
       - store_artifacts:
           path: ci-results
           destination: stock-check
@@ -28,6 +28,6 @@ workflows:
       - stock-check:
           filters:
             branches:
-              only: ci/20261227-p-subset-bpp-stock
+              only: ci/20261227-odd-sigma-mathlib-bridge
             tags:
               ignore: /.*/
