@@ -1,0 +1,14 @@
+Lean 4.33.1, x86_64 Linux, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6.
+
+[short endpoint lemma; CLI Lean -j1 -M700 --stdin; EXIT 0; 5.340 seconds]
+'A259544ShortSubsetV1.short_at_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A259544ShortSubsetV1.positive_bound_from_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+Source SHA-256 5df61a13b42bec62c672d3f995d7baa9710bf6be38ba45d37c424524d0ff1007.
+
+[compact existence witness; CLI Lean -j1 -M700 --stdin; EXIT 0; 0.670 seconds]
+'A259544QuickWitnessV1.nonzeroPaint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A259544QuickWitnessV1.good_of_nonzero_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A259544QuickWitnessV1.upper215' depends on axioms: [propext, Classical.choice, Quot.sound]
+Source SHA-256 1c512423a92ccdb407858b786bfebae5ef4a2d489d77e6611d239d8167c009b1.
+
+Both import the already strictly built NormalizeCoverV2 support from personal PR #433. Neither compiles the entire numerical search inside Lean.
