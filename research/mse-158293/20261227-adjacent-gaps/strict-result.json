@@ -1,0 +1,148 @@
+{
+  "accepted": true,
+  "audits": {
+    "W18Adjacent.adj_even": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Adjacent.count_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.count_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.count_ratio_cert": [],
+    "W18Adjacent.diff_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Adjacent.div_four_affine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Adjacent.early_adj_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Adjacent.early_iff_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.eventually_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.exact_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.flip_next_bit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.gap_near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.gap_one_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.high_cert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.iter_first": [],
+    "W18Adjacent.iter_increasing": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Adjacent.iter_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.lift_two_residues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.low_cert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.nextGap_avg": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Adjacent.nextGap_mono": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Adjacent.next_bit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.reach_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.realize_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.record_trace": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Adjacent.step_increasing": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Adjacent.step_mod_parity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Adjacent.survive_pow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.survive_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Adjacent.tail_power_constants": [],
+    "W18Adjacent.two_pow_div_three": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "diskFreeAtStart": 12674674688,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "385e6415b92456324cac05fe77813d3c435fef69106470bdcdeeb8fa278d7b5b",
+  "memoryAvailableAtStart": 6991970304,
+  "observations": 475,
+  "oleanSha256": "adcb54f8e7f2fdb596578a7dea189ad991829a63aaf9679d4588e042e56c4d6b",
+  "peakRssBytes": 1764044800,
+  "sourceSha256": "40acc790dba773f190ceff1e0ac8177c1e0e66937e665ee1eaca21e62a15b745",
+  "wallSeconds": 24.7346048219988
+}
