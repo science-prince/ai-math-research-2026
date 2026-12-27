@@ -1,36 +1,40 @@
 import FormalConjectures.Millennium.PvsNP
 
 /-!
-Based on the verified shortening by @science-prince at bfc51568 and the
-prior work of @ashnewmanjones (#469), @dmae97, @MMexicann and @taco2815.
-Use the original input stack for both phases of its lifecycle. Only one
-new stack is needed; it reverses the data while the residue is cleared.
+The deterministic simulation ignores random bits. Original proof by
+@ashnewmanjones (#469), with prior refinements by @dmae97, @MMexicann and @taco2815.
+Shortening by @science-prince from upstream c78e962c.
+The preparation phases clear their temporary option before jumping. This removes
+it from their invariants; exact phase lengths leave the time inequality to the end.
 -/
 -- Credit: @ashnewmanjones, @dmae97, @MMexicann, @taco2815, @science-prince
 -- Source: https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/ComplexityTheory.P_subset_BPP.lean
 
-open Turing Computability ComplexityTheory Function BitstringEncoding TM2 List
+open Turing Computability ComplexityTheory
+open Function BitstringEncoding TM2 List
 open Polynomial hiding update
 
 namespace PS
 
+abbrev LB := List Bool
+abbrev OB := Option Bool
+
 def R {σ} (f : σ → Option σ) (a : σ) (b : Option σ) (m : ℕ) :=
   (flip bind f)^[m] (some a) = b
 
-lemma R.tr {σ} {f : σ → Option σ} {a b : σ} {c : Option σ} {m n}
-    (h : R f a (some b) m) (k : R f b c n) : R f a c (n + m) := by
-  unfold R at *; rw [iterate_add_apply, h, k]
+lemma R.tr {σ} {f : σ → Option σ} {a b : σ} {c : Option σ} {m₁ m₂}
+    (h₁ : R f a (some b) m₁) (h₂ : R f b c m₂) : R f a c (m₂ + m₁) := by
+  unfold R at *; rw [iterate_add_apply, h₁, h₂]
 
-abbrev Ph := Fin 3
+inductive Ph | p | r | m deriving DecidableEq
+instance : Fintype Ph := ⟨{.p,.r,.m}, by rintro (_|_|_) <;> simp⟩
 
-variable (M : FinTM2)
+variable (M : FinTM2) (e : M.Γ M.k₀ ≃ Bool)
 
-abbrev A := M.Γ M.k₀
-abbrev G : Unit ⊕ M.K → Type := Sum.elim (fun _ => A M) M.Γ
-abbrev S := ∀ k, List (M.Γ k)
-abbrev V := M.σ × Option (A M)
+abbrev G : Bool ⊕ M.K → Type := fun k => Sum.casesOn k (fun _ => Bool) M.Γ
+abbrev St := ∀ k, List (M.Γ k)
 
-def lS : Stmt M.Γ M.Λ M.σ → Stmt (G M) (M.Λ ⊕ Ph) (V M)
+def lS : Stmt M.Γ M.Λ M.σ → Stmt (G M) (M.Λ ⊕ Ph) (M.σ × OB)
   | .push k f q => .push (.inr k) (fun v => f v.1) (lS q)
   | .peek k f q => .peek (.inr k) (fun v o => (f v.1 o, v.2)) (lS q)
   | .pop k f q => .pop (.inr k) (fun v o => (f v.1 o, v.2)) (lS q)
@@ -39,103 +43,98 @@ def lS : Stmt M.Γ M.Λ M.σ → Stmt (G M) (M.Λ ⊕ Ph) (V M)
   | .goto f => .goto fun v => .inl (f v.1)
   | .halt => .halt
 
-variable (e : A M ≃ Bool)
+abbrev Q := Stmt (G M) (M.Λ ⊕ Ph) (M.σ × OB)
 
-abbrev Q := Stmt (G M) (M.Λ ⊕ Ph) (V M)
-@[local simp] def pl : Q M → Q M := .pop (.inr M.k₀) (fun v o => (v.1,o))
+@[local simp] def popB (k : Bool) : Q M → Q M :=
+  .pop (.inl k) (fun v o => (v.1, o))
+
+@[local simp] def go (l : M.Λ ⊕ Ph) : Q M :=
+  .load (fun v => (v.1, none)) (.goto fun _ => l)
+
 @[local simp] def prg : M.Λ ⊕ Ph → Q M
   | .inl l => lS M (M.m l)
-  | .inr ⟨0,_⟩ =>
-    pl M <| .branch (fun v => v.2.map e == some true)
-      (pl M <|
-        .push (.inl ()) (·.2.getD (e.symm false)) <| .goto fun _ => .inr 0)
-      (.goto fun _ => .inr 1)
-  | .inr ⟨1,_⟩ =>
-    pl M <|
-      .branch (·.2.isSome) (.goto fun _ => .inr 1) (.goto fun _ => .inr 2)
-  | .inr _ =>
-    .pop (.inl ()) (fun v o => (v.1,o)) <| .branch (·.2.isSome)
-      (.push (.inr M.k₀) (·.2.getD (e.symm false)) <| .goto fun _ => .inr 2)
-      (.goto fun _ => .inl M.main)
+  | .inr .p =>
+    popB M false <| .branch (·.2 == some true)
+      (popB M false <| .push (.inl true) (·.2.getD false) (go M (.inr .p)))
+      (go M (.inr .r))
+  | .inr .r =>
+    popB M false <| .branch (·.2.isSome) (go M (.inr .r)) (go M (.inr .m))
+  | .inr .m =>
+    popB M true <| .branch (·.2.isSome)
+      (.push (.inr M.k₀) (fun v => e.symm (v.2.getD false)) (go M (.inr .m)))
+      (go M (.inl M.main))
 
 def N : FinTM2 :=
-  letI := M.kFin; letI := M.ΛFin; letI := M.σFin; letI := M.Γk₀Fin
-  { K := Unit ⊕ M.K, k₀ := .inr M.k₀, k₁ := .inr M.k₁, Γ := G M, Λ := M.Λ ⊕ Ph,
-    main := .inr 0, σ := V M, initialState := (M.initialState, none), Γk₀Fin := M.Γk₀Fin,
-    m := prg M e }
+  letI := M.kFin; letI := M.ΛFin; letI := M.σFin
+  { K := Bool ⊕ M.K, k₀ := .inl false, k₁ := .inr M.k₁, Γ := G M, Λ := M.Λ ⊕ Ph,
+    main := .inr .p, σ := M.σ × OB, initialState := (M.initialState, none),
+    Γk₀Fin := inferInstanceAs (Fintype Bool), m := prg M e }
 
-@[local simp] def mk (a : List (A M)) (s : S M) : ∀ k : Unit ⊕ M.K, List (G M k)
-  | .inl _ => a | .inr k => s k
-
-@[simp] lemma upd (a : List (A M)) (s : S M) :
-    (∀ a', update (mk M a s) (.inl ()) a' = mk M a' s) ∧
-    (∀ k v, update (mk M a s) (.inr k) v = mk M a (update s k v)) := by
-  constructor <;> intros <;> funext j <;> rcases j with (⟨⟩|j) <;> simp [update,mk] <;> split <;>
-    subst_vars <;> rfl
+@[local simp] def mk (i a : LB) (S : St M) : ∀ k : Bool ⊕ M.K, List (G M k)
+  | .inl false => i | .inl true => a | .inr k => S k
 
 variable {M e}
 
-def lC (c : M.Cfg) : (N M e).Cfg := ⟨c.l.map .inl, (c.var, none), mk M [] c.stk⟩
-@[local simp] def cf (l : Ph) (o : Option (A M)) (i a : List (A M)) : (N M e).Cfg :=
-  ⟨some (.inr l), (M.initialState,o), mk M a (update (fun _ => []) M.k₀ i)⟩
+@[simp] lemma upd (i a : LB) (S : St M) :
+    (∀ i', update (mk M i a S) (.inl false) i' = mk M i' a S) ∧
+    (∀ a', update (mk M i a S) (.inl true) a' = mk M i a' S) ∧
+    (∀ k v, update (mk M i a S) (.inr k) v = mk M i a (update S k v)) := by
+  refine ⟨fun i' => ?_, fun a' => ?_, fun k v => ?_⟩ <;>
+    (funext k'; rcases k' with (_ | _) | _ <;> simp [update, mk])
+  split <;> subst_vars <;> rfl
 
-lemma sA (q : Stmt M.Γ M.Λ M.σ) (v : M.σ) (s : S M) :
-    stepAux (lS M q) (v, none) (mk M [] s) = lC (e := e) (stepAux q v s) := by
-  induction q generalizing v s <;> simp only [lS, stepAux, upd] <;>
+@[local simp] def lC (c : M.Cfg) : (N M e).Cfg := ⟨c.l.map .inl, (c.var, none), mk M [] [] c.stk⟩
+@[local simp] def cf (l : Ph) (i a : LB) (S : St M) : (N M e).Cfg :=
+  ⟨some (.inr l), (M.initialState, none), mk M i a S⟩
+
+lemma sA (q : Stmt M.Γ M.Λ M.σ) (v : M.σ) (S : St M) :
+    stepAux (lS M q) (v, none) (mk M [] [] S) = lC (e := e) (stepAux q v S) := by
+  induction q generalizing v S <;> simp only [lS, stepAux, upd] <;>
     try first | rfl | apply_assumption
-  case branch f _ _ i j => cases f v <;> first | exact i v s | exact j v s
+  case branch f _ _ i j => cases f v <;> first | exact i v S | exact j v S
 
 lemma it (n : ℕ) (o : Option M.Cfg) :
     (flip bind (N M e).step)^[n] (o.map lC) = ((flip bind M.step)^[n] o).map lC := by
   refine ((Semiconj.iterate_right ?_ n) o).symm
-  rintro (_ | ⟨_ | l, v, s⟩) <;> [rfl; rfl; exact congrArg some (sA (M.m l) v s).symm]
+  rintro (_ | ⟨_ | l, v, S⟩) <;> [rfl; rfl; exact congrArg some (sA (M.m l) v S).symm]
 
-lemma st (l : Ph) (o : Option (A M)) (i a : List (A M)) {d : (N M e).Cfg}
-    (h : (N M e).step (cf l o i a) = some d) :
-    R (N M e).step (cf l o i a) (some d) 1 := h
+lemma st1 (l : Ph) (i a : LB) (S : St M) {d : (N M e).Cfg}
+    (h : stepAux (prg M e (.inr l)) (M.initialState, none) (mk M i a S) = d) :
+    R (N M e).step (cf l i a S) (some d) 1 := congrArg some h
 
-lemma rp (s : List Bool) (r a : List (A M)) (o : Option (A M)) :
-    R (N M e).step (cf 0 o ((delimit s).map e.symm ++ r) a)
-      (some (cf 1 (some (e.symm false)) r ((s.map e.symm).reverse ++ a))) (s.length + 1) := by
-  induction s generalizing a o with
-  | nil => exact st 0 o _ a (by simp [N,delimit,update_idem] <;> rfl)
-  | cons b s ih =>
+lemma rp (s r a : LB) (S : St M) :
+    R (N M e).step (cf .p (delimit s ++ r) a S)
+      (some (cf .r r (s.reverse ++ a) S)) (s.length + 1) := by
+  induction s generalizing a with
+  | nil => exact st1 .p _ a S (by simp <;> rfl)
+  | cons c s ih =>
     simpa [delimit, reverse_cons, append_assoc] using
-      (st 0 o ((delimit (b :: s)).map e.symm ++ r) a
-        (by simp [N,delimit,update_idem] <;> rfl)).tr
-          (ih (e.symm b :: a) (some (e.symm b)))
+      (st1 .p _ a S (by simp <;> rfl)).tr (ih (c :: a))
 
-lemma rm (a i : List (A M)) (o : Option (A M)) :
-    R (N M e).step (cf 2 o i a) (some (lC (initList M (a.reverse ++ i)))) (a.length + 1) := by
-  induction a generalizing o i with
-  | nil =>
-    have h : (initList M i).stk = update (fun _ => []) M.k₀ i := by
-      funext k; rcases eq_or_ne k M.k₀ with rfl|h <;> simp [initList,update,*]
-    simp only [reverse_nil,nil_append,lC,h]
-    exact st 2 o i [] (by simp [N,initList] <;> rfl)
-  | cons b a ih =>
-    simpa [reverse_cons,append_assoc] using
-      (st 2 o i (b :: a) (by simp [N,update_idem] <;> rfl)).tr (ih (b :: i) (some b))
-
-lemma rr (t a : List (A M)) (o : Option (A M)) :
-    R (N M e).step (cf 1 o t a) (some (lC (initList M a.reverse)))
-      (a.length + 1 + (t.length + 1)) := by
-  induction t generalizing o with
-  | nil => simpa using (st 1 o [] a (by simp [N,update_idem] <;> rfl)).tr (rm a [] none)
+lemma rr (t a : LB) (S : St M) :
+    R (N M e).step (cf .r t a S) (some (cf .m [] a S)) (t.length + 1) := by
+  induction t with
+  | nil => exact st1 .r [] a S (by simp <;> rfl)
   | cons b t ih =>
-    exact (st 1 o (b :: t) a (by simp [N,update_idem] <;> rfl)).tr (ih (some b))
+    simpa using (st1 .r (b :: t) a S (by simp <;> rfl)).tr ih
 
-lemma il (i : List (A M)) : initList (N M e) i = cf 0 none i [] := by
-  simp only [initList,cf]; congr 1; funext k
-  rcases k with (⟨⟩|k)
-  · rfl
-  · rcases eq_or_ne k M.k₀ with rfl|h <;> simp [N,mk,update,*]
+lemma rm (a : LB) (S : St M) :
+    R (N M e).step (cf .m [] a S)
+      (some (lC ⟨some M.main, M.initialState, update S M.k₀ ((a.map e.symm).reverse ++ S M.k₀)⟩))
+      (a.length + 1) := by
+  induction a generalizing S with
+  | nil => simpa using st1 .m [] [] S (by simp <;> rfl)
+  | cons c a ih =>
+    have := (st1 .m [] (c :: a) S (by simp <;> rfl)).tr (ih _)
+    simpa [update_idem, reverse_cons, append_assoc] using this
 
 lemma hl (s : List (M.Γ M.k₁)) : lC (e := e) (haltList M s) = haltList (N M e) s := by
-  simp only [lC,haltList]; congr 1; funext k
-  rcases k with (⟨⟩|k)
-  · rfl
-  · rcases eq_or_ne k M.k₁ with rfl|h <;> simp [N,mk,*]
+  simp only [lC, haltList]; congr 1; funext k
+  rcases k with (_ | _) | k <;> [rfl; rfl; skip]
+  simp only [mk]
+  split <;> split <;> subst_vars <;> first | rfl | simp_all [N]
+  rename_i h e
+  exact (h (Sum.inr_injective e)).elim
 
 end PS
 
@@ -145,28 +144,38 @@ theorem OMA.solution : type_of% @ComplexityTheory.P_subset_BPP := by
   let tm := M.tm
   let ia := M.inputAlphabet
   refine ⟨0, fun q => L q.1, ⟨{
-    tm := N tm ia, inputAlphabet := ia,
+    tm := N tm ia, inputAlphabet := Equiv.refl Bool,
     outputAlphabet := M.outputAlphabet, time := X + 2 + M.time,
     outputsFun := fun p => ?_ }⟩, by simp; norm_num⟩
   let s := bitEncode p.1
   let t := bitEncode p.2
   let E := delimit s ++ t
-  obtain ⟨⟨k,hk⟩,hkl⟩ := M.outputsFun p.1
+  have hi : initList (N tm ia) (delimit s ++ t) =
+      cf .p (delimit s ++ t) [] (fun _ => []) := by
+    simp only [initList, cf]; congr 1; funext k; rcases k with (_ | _) | _ <;> rfl
+  have hM : update (fun _ => []) tm.k₀ (s.map ia.symm) =
+      (initList tm (s.map ia.invFun)).stk := by
+    funext k
+    simp only [initList]
+    split <;> subst_vars <;> simp [update, *]
+  obtain ⟨⟨k, hk⟩, hkl⟩ := M.outputsFun p.1
   change k ≤ M.time.eval s.length at hkl
-  have h4 := it (e := ia) k (some (initList tm (s.map ia.symm)))
-  rw [hk] at h4
-  simp only [Option.map_some,hl] at h4
-  have h := (rp (e := ia) s (t.map ia.symm) [] none).tr
-    (rr (t.map ia.symm) ((s.map ia.symm).reverse ++ []) (some (ia.symm false)))
-  simp only [append_nil,reverse_reverse,length_reverse,length_map] at h
-  have hrun := h.tr (n := k) h4
-  have hb : k + ((s.length + 1) + (t.length + 1) + (s.length + 1)) ≤
+  have h4 := it (M := tm) (e := ia) k (some (initList tm (s.map ia.invFun)))
+  erw [hk] at h4
+  simp only [Option.map_some, hl] at h4
+  have h1 := rp (M := tm) (e := ia) s t [] (fun _ => [])
+  have h2 := rr (M := tm) (e := ia) t s.reverse (fun _ => [])
+  have h3 := rm (M := tm) (e := ia) s.reverse (fun _ => [])
+  simp only [append_nil, map_reverse, reverse_reverse, length_reverse] at h1 h2 h3
+  rw [hM] at h3
+  have hrun := hi ▸ ((h1.tr h2).tr h3).tr (m₂ := k) h4
+  have hb : k + (s.length + 1 + (t.length + 1 + (s.length + 1))) ≤
       (X + 2 + M.time).eval E.length := by
-    simp only [E,length_append,length_delimit,eval_add,eval_X,eval_ofNat]
     rw [Nat.add_comm k]
+    simp only [E, length_append, length_delimit, eval_add, eval_X, eval_ofNat]
     refine Nat.add_le_add (by omega) (le_trans hkl ?_)
     simp_rw [eval_eq_sum_range]
     gcongr; omega
-  change TM2OutputsInTime (N tm ia) ((delimit s ++ t).map ia.symm) _ _
-  rw [map_append]
-  exact Classical.choice ⟨⟨⟨_, il _ ▸ hrun⟩,hb⟩⟩
+  change TM2OutputsInTime (N tm ia) (List.map id E) _ _
+  rw [List.map_id]
+  exact Classical.choice ⟨⟨⟨_, hrun⟩, hb⟩⟩
