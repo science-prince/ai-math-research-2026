@@ -1,0 +1,106 @@
+{
+  "accepted": true,
+  "audits": {
+    "W18Shadow.distinct_word_unit_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.expand_inj": [
+      "propext"
+    ],
+    "W18Shadow.image_overlap_and_endpoint_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.long_square_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.pair_decode_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.raw_mod": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18Shadow.raw_same_length_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.ref_odd_second_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.ref_return_decode_coefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.ref_second_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.ref_total_second_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.ref_valuation_covariance_correlation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.return_square_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.shadow_energy_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.short_square_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.square_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.support_images": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18Shadow.two_pow_nonzero_mod3": [
+      "propext"
+    ],
+    "W18Shadow.word_equal_map_implies_equal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "diskFreeAtStart": 12684038144,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "9d51e6324fa82d3f25949a0994225e40b2f9afd9fd1a6c7a5f38e6b11e214256",
+  "memoryAvailableAtStart": 7748009984,
+  "observations": 97,
+  "oleanSha256": "10889b41d7924555694ee664b6ff9bab13dcd536474ecbaf47d04e23a4dacaa4",
+  "peakRssBytes": 1670844416,
+  "sourceSha256": "d94d3516c86303c99f48d3642f721499b77b7583d20100f375507d3ef821a440",
+  "wallSeconds": 5.12058101099683
+}
