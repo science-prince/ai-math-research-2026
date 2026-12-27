@@ -8,7 +8,7 @@ mkdir -p "$RESULT"
 BASE=2e867b9b0f64fc5e7d367519e317d59f789095a0
 TARGET='reductions/mse-158293.R3.lean'
 PARENT='statements/mse-158293.lean'
-CANDIDATE_SHA=7bf99306a97b9e79d5ce745d86c127bb570e6e6f73cec16f51f808d4a6aefacd
+CANDIDATE_SHA=b93cdffcf0d0a1b1102cff11a0cad88cf1d39c7d1db9830bb7f002ca48bb4e5a
 trap 'rc=$?; printf "RUN_EXIT=%s\n" "$rc" | tee "$RESULT/job-exit.txt"; exit "$rc"' EXIT
 echo BEGIN; nproc; free -h; df -h .
 sha256sum "$ROOT/ci-candidate.lean"
