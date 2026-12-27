@@ -91,7 +91,7 @@ theorem prime_not_dvd_iterated_sigma {p : ℕ} (hp : p.Prime) (hpodd : Odd p) :
   let N := p ^ 2 + p + 1
   have hsig : sigma 1 (p ^ 2) = N := by
     rw [sigma_one_apply_prime_pow hp]
-    norm_num [N, Finset.sum_range_succ] <;> ring
+    (norm_num [N, Finset.sum_range_succ]; ring)
   rw [hsig]
   intro h
   have hNpos : 0 < N := by dsimp [N]; positivity
