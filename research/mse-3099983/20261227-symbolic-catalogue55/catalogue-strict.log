@@ -1,0 +1,8 @@
+'WiderSquareGridLagrange55.additive_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderSquareGridLagrange55.square_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderSquareGridLagrange55.reject_mod11' depends on axioms: [propext, Quot.sound]
+'WiderSquareGridLagrange55.dimensions' does not depend on any axioms
+'WiderSquareGridLagrange55.table_check' depends on axioms: [propext, Quot.sound]
+'WiderSquareGridLagrange55.known_count' does not depend on any axioms
+'WiderSquareGridLagrange55.positive_edge_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderSquareGridLagrange55.negative_edge_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
