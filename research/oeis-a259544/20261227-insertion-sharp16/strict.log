@@ -1,0 +1,8 @@
+'A259544BatchInsertV1.insertion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A259544BatchInsertV1.affine_root_unique' depends on axioms: [propext]
+'A259544BatchInsertV1.forbiddenMixed_le' depends on axioms: [propext, Quot.sound]
+'A259544BatchInsertV1.forbiddenTwoNew_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A259544BatchInsertV1.goodBeyondQuarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A259544BatchInsertV1.goodAfterClusterShift' depends on axioms: [propext, Quot.sound]
+'A259544BatchInsertV1.clusteredSeven_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A259544BatchInsertV1.high_gap_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
