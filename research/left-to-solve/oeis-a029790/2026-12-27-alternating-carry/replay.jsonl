@@ -1,0 +1,17 @@
+{"alphabet":[0,7],"firstEmpty":59,"attempts":4439,"passed":2885,"hash":"8f385a67fde5a36da73e053be9deac05e9153cac727d1c30bd3b9cd8b9df1f7d","terms":["707"]}
+{"alphabet":[0,8],"firstEmpty":58,"attempts":4994,"passed":3172,"hash":"4230e0f09ae77205241b76b321efa172252b7249c6f872796e96aeae3a94d77d","terms":[]}
+{"alphabet":[1,2],"firstEmpty":44,"attempts":2508,"passed":1648,"hash":"a60a2cea9a15132d2a097da1b23a4d7b2f62c5f89ea387a2e7e95eaabc0ebd77","terms":[]}
+{"alphabet":[1,7],"firstEmpty":56,"attempts":10811,"passed":6939,"hash":"166e71c0f4ec3d967e808b991e94b127206315a5f106b1b128ef0c039c4c3d5c","terms":["1717177","17177"]}
+{"alphabet":[1,8],"firstEmpty":58,"attempts":7439,"passed":4803,"hash":"d0fab5eefd88870144465c1fe5779d3efaee59b75aafbbbe27655e85dec1775a","terms":["188"]}
+{"alphabet":[2,5],"firstEmpty":66,"attempts":19913,"passed":12755,"hash":"1bb833582868d68e99d24acb3bf2552af5cda0897dc9718132a407e16e6fff97","terms":["2522","552"]}
+{"alphabet":[2,6],"firstEmpty":55,"attempts":3625,"passed":2325,"hash":"03025a8cff68dfb8af833e071da3f4067be3164589a78f5b293bc63d68d3df68","terms":[]}
+{"alphabet":[2,7],"firstEmpty":40,"attempts":413,"passed":253,"hash":"8c62707fe9785ad5e5c00a26b7489405e00b958958276974fe38e33288d9176f","terms":["772"]}
+{"alphabet":[3,8],"firstEmpty":46,"attempts":3645,"passed":2357,"hash":"d70c7b9a30a1f323087d8ded0056eec0d9cb801e3081e84c739fa87afb39571c","terms":["8338"]}
+{"alphabet":[4,7],"firstEmpty":53,"attempts":6305,"passed":4005,"hash":"c5c9fe64bd9989040650636cad9cab4b3381841aaa5004e39e906ce38399980a","terms":["47"]}
+{"alphabet":[5,7],"firstEmpty":49,"attempts":3604,"passed":2274,"hash":"06bf827ade9b3a2cf375b03f891e2e3b26bb34a16652495943f25d6fa1a22f95","terms":["575757","577"]}
+{"alphabet":[5,8],"firstEmpty":60,"attempts":16740,"passed":10746,"hash":"7f783be993cf633ef7a06553e7461e177c9230bb9ab83dc92440b2728800a81f","terms":["558","8888588"]}
+{"alphabet":[6,8],"firstEmpty":40,"attempts":673,"passed":420,"hash":"ce84a4bccabe4dc40b242eec25959d44df143ddc19d29a4dba7b230118461ab8","terms":["66888"]}
+{"alphabet":[7,8],"firstEmpty":40,"attempts":748,"passed":476,"hash":"37b03aa37f1fffd1bfaa8bddc6dc98310bbb22f44d61404d4af4ed0e654e598a","terms":[]}
+{"bothAlgorithmsAgreeOnAllStates":true,"tBFS":85857,"tDFS":85857,"termTests":52018,"termLast":25,"expected":[47,188,552,558,577,707,772,2522,8338,17177,66888,575757,1717177,8888588]}
+{"carryCases":3178,"orientations":[[0,7,99,70,149,25],[7,0,99,7,185,27],[0,8,99,80,164,13],[8,0,99,8,183,14],[1,2,33,7,54,16],[2,1,33,4,59,16],[1,7,99,71,150,16],[7,1,99,17,167,16],[1,8,11,9,19,10],[8,1,11,2,19,10],[2,5,99,52,127,15],[5,2,99,25,155,15],[2,6,99,62,138,12],[6,2,99,26,153,12],[2,7,11,8,17,8],[7,2,11,3,17,8],[3,8,99,83,169,12],[8,3,99,38,137,12],[4,7,99,74,155,15],[7,4,99,47,127,15],[5,7,33,25,52,14],[7,5,33,19,44,14],[5,8,99,85,172,15],[8,5,99,58,133,15],[6,8,99,86,174,14],[8,6,99,68,146,14],[7,8,33,29,59,16],[8,7,33,26,54,14]]}
+{"leadingOrientations":[[7,0,12,2,14,7],[8,0,12,2,13,8],[1,2,2,2,2,1],[2,1,12,3,25,1],[1,7,7,2,7,7],[7,1,3,2,4,1],[1,8,6,3,13,1],[8,1,7,2,8,1],[2,5,7,3,14,2],[5,2,2,2,3,2],[2,6,3,2,4,6],[6,2,2,3,5,2],[2,7,2,2,2,7],[7,2,3,2,4,2],[3,8,4,2,4,3],[8,3,4,3,10,8],[4,7,6,3,15,7],[7,4,2,3,5,4],[5,7,8,2,9,7],[7,5,2,2,3,5],[5,8,6,3,13,8],[8,5,10,3,22,5],[6,8,6,2,7,8],[8,6,2,3,5,6],[7,8,3,3,7,8],[8,7,2,2,3,7]]}
