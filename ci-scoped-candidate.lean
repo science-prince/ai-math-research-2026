@@ -85,7 +85,7 @@ private theorem twice_le_add_one {p x : ℕ} (hpodd : Odd p) (hxodd : Odd x)
 /-- In fact even divisibility by p fails for the outer divisor sum. -/
 theorem prime_not_dvd_iterated_sigma {p : ℕ} (hp : p.Prime) (hpodd : Odd p) :
     ¬ p ∣ sigma 1 (sigma 1 (p ^ 2)) := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let _ : Fact p.Prime := ⟨hp⟩
   have hp2 := odd_mod_two hpodd
   have hp3 : 3 ≤ p := by have := hp.two_le; omega
   let N := p ^ 2 + p + 1
@@ -106,7 +106,7 @@ theorem prime_not_dvd_iterated_sigma {p : ℕ} (hp : p.Prime) (hpodd : Odd p) :
   have hD2 := odd_mod_two hDo
   have hq3 : 3 ≤ q := by have := hq.two_le; omega
   have hDpos : 0 < D := by obtain ⟨k, hk⟩ := hDo; omega
-  have hNb : (N : ZMod p) = 1 := by simp [N, ZMod.natCast_self]
+  have hNb : (N : ZMod p) = 1 := by simp [N]
   have hfacZ : (q : ZMod p) ^ b * (D : ZMod p) = (N : ZMod p) := by
     simpa only [Nat.cast_mul, Nat.cast_pow] using
       congrArg (fun z : ℕ => (z : ZMod p)) hfac
@@ -400,7 +400,7 @@ open OddSigmaPrimeV1
 theorem sigma_sq_prime {p : ℕ} (hp : p.Prime) :
     sigma 1 (p^2) = p^2+p+1 := by
   rw [sigma_one_apply_prime_pow hp]
-  norm_num [Finset.sum_range_succ] <;> ring
+  (norm_num [Finset.sum_range_succ]; ring)
 
 theorem geom_dvd_sigma {q n : ℕ} (hq : q.Prime) (hn : n ≠ 0) :
     geom q (n.factorization q) ∣ sigma 1 n := by
@@ -418,7 +418,7 @@ theorem geom_dvd_sigma {q n : ℕ} (hq : q.Prime) (hn : n ≠ 0) :
 
 private theorem odd_nat_int_mod {n : ℕ} (h : Odd n) : (n : ℤ) % 2 = 1 := by
   obtain ⟨k, hk⟩ := h
-  have hz : (n : ℤ) = (k : ℤ) + (k : ℤ) + 1 := by
+  have hz : (n : ℤ) = 2 * (k : ℤ) + 1 := by
     exact_mod_cast hk
   omega
 
@@ -545,7 +545,7 @@ theorem odd_sigma_sq {y : ℕ} (hy : Odd y) :
     Odd (sigma 1 (y^2)) := by
   have hy0 : y ≠ 0 := by
     intro e
-    simpa [e] using hy
+    simp [e] at hy
   rw [sigma_eq_prod_primeFactors_sum_range_factorization_pow_mul (pow_ne_zero _ hy0)]
   simp only [mul_one]
   apply odd_finset_prod
@@ -557,8 +557,7 @@ theorem odd_sigma_sq {y : ℕ} (hy : Odd y) :
     rw [hs] at hyo
     exact (Nat.odd_mul.mp hyo).1
   have hk : (y^2).factorization q = 2*(y.factorization q) := by
-    rw [Nat.factorization_pow]
-    simp only [Finsupp.smul_apply, nsmul_eq_mul]
+    rw [Nat.factorization_pow, Finsupp.smul_apply, two_nsmul, two_mul]
   change Odd (geom q ((y^2).factorization q))
   rw [hk]
   exact geom_evenexp_odd hq_odd _
@@ -576,12 +575,14 @@ theorem exponent_one_bound {y p : ℕ} (hy : Odd y) (hy1 : 1 < y)
   have hYle : y^2 ≤ A := by
     change y^2 ≤ sigma 1 (y^2)
     rw [sigma_one_apply]
-    exact Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Nat.mem_divisors.mpr ⟨dvd_rfl, hy0⟩)
+    exact Finset.single_le_sum (f := fun d : ℕ => d) (fun _ _ => Nat.zero_le _)
+      (Nat.mem_divisors.mpr ⟨dvd_rfl, hy0⟩)
   have hy2 : 2 ≤ y := by omega
   have hyQuad : 4 ≤ y*y := Nat.mul_le_mul hy2 hy2
   have hySq : 1 < y^2 := by rw [pow_two]; omega
   have hA : 1 < A := hySq.trans_le hYle
   rw [hAC] at hd
+  change 2*(p:ℤ) ≤ (A:ℤ)^2*((A:ℤ)^2-1)
   simpa only [pow_two] using cofactor_envelope hp hpo hA hAodd hd
 
 end OddSigmaCofactorBridgeV1
