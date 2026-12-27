@@ -23,10 +23,22 @@ git -C "$OMA" config remote.origin.promisor true
 git -C "$OMA" config remote.origin.partialclonefilter blob:none
 git -C "$OMA" fetch --depth 1 --filter=blob:none origin "$BASE"
 git -C "$OMA" sparse-checkout init --no-cone
-git -C "$OMA" sparse-checkout set --no-cone /tools/ /data/
+git -C "$OMA" sparse-checkout set --no-cone /tools/ /data/ '/reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean' '/reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean' '/reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean' '/reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.lean' '/reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean' '/reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean' '/reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.lean' '/reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.lean' '/reductions/mse-1595838.R1.H2.R1.H2.R1.lean' '/reductions/mse-1595838.R1.H2.R1.lean' '/reductions/mse-1595838.R1.lean' '/statements/mse-1595838.lean'
 git -C "$OMA" checkout -q --detach FETCH_HEAD
 test "$(git -C "$OMA" rev-parse HEAD)" = "$BASE"
 cd "$OMA"
+test "$(git hash-object 'reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean')" = c79dac2bf15672c2df3cf7c2f9919a76b2bad3bc
+test "$(git hash-object 'reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean')" = 469d145845a424569ade0f424ccdaf255b2a3c29
+test "$(git hash-object 'reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean')" = 09a05cc8c38d04ef761aa3120ba56f5009bd55e3
+test "$(git hash-object 'reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.lean')" = fe672715a7c32a4d0d6d1b60352f6ab5dc0ed77b
+test "$(git hash-object 'reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean')" = 45a7b82f1e5790fb59fdcf08bafa0cc2f93fa693
+test "$(git hash-object 'reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean')" = 3e19cc864d94307f17517a74af65fd1189a3b24a
+test "$(git hash-object 'reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.lean')" = e42281c7deb818bc163f55685e32cc8f47c4a9a1
+test "$(git hash-object 'reductions/mse-1595838.R1.H2.R1.H2.R1.H2.R2.lean')" = 91703d3bfa5bbebd0d30f4fb53b79a120ad73753
+test "$(git hash-object 'reductions/mse-1595838.R1.H2.R1.H2.R1.lean')" = d2f4808f8e76b06ddeef52d45a9dad597037473a
+test "$(git hash-object 'reductions/mse-1595838.R1.H2.R1.lean')" = 90d3dbed63e99a3ad3fdce847acbb066b919a4f6
+test "$(git hash-object 'reductions/mse-1595838.R1.lean')" = 8dc2f3415af054307d909b4e1b0b2b9e2ae633c8
+test "$(git hash-object 'statements/mse-1595838.lean')" = ae020b3126d8ccbffaaf6bcecad5fd3d08cb0d1a
 printf '%s\n' "$BASE" > "$RESULT/upstream-commit.txt"
 test "$(git hash-object tools/check.sh)" = d399e72ec239fd59ca92b7bc720d42580d471c12
 test -z "$(git ls-tree --name-only HEAD -- "$PROOF")"
