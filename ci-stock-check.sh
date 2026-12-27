@@ -7,7 +7,7 @@ RESULT="$ROOT/ci-results"
 mkdir -p "$RESULT"
 BASE=2e867b9b0f64fc5e7d367519e317d59f789095a0
 PROOF='proofs/mse-1595838.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean'
-CANDIDATE_SHA=4b2472027b28ed41d7fc194653601f265f5875287d1db310d74c1b0cacd00cbd
+CANDIDATE_SHA=5eb7fa792257da7e6de1c7a655ff2ea5938969b23ed3480b951d8d1a7f962c08
 trap 'rc=$?; printf "RUN_EXIT=%s\n" "$rc" | tee "$RESULT/job-exit.txt"; exit "$rc"' EXIT
 echo BEGIN; nproc; free -h; df -h .
 base64 -d "$ROOT/ci-candidate.lean.gz.b64" | gzip -d > "$ROOT/ci-candidate.lean"
