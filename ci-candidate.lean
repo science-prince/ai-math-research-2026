@@ -2,7 +2,7 @@ import OMAReductions.R_Erdos931_erdos_931_variants_additional_condition_R3_H2_R1
 import Mathlib.NumberTheory.Pell
 import Mathlib.NumberTheory.SmoothNumbers
 
-/-!
+/-
 # Erdős 931: finiteness in the tight doubling window
 
 The exact registered H2 is a subset of the tight-window equal-support cases.
@@ -474,7 +474,7 @@ private theorem pell_bound (B D : ℕ) :
         have hs : X 1 ≤ X 1 * X n := by
           have h := Nat.mul_le_mul_left (X 1) (Nat.succ_le_of_lt hmn)
           simpa only [Nat.mul_one] using h
-        rw [show n.succ = 1+n by omega, xadd]
+        rw [show n+1 = 1+n by omega, xadd 1 n]
         omega
     obtain ⟨L, hL, hindices⟩ :=
       Erdos931PellKernel.bounded_smooth_indices primeRules D B X Y xzero yzero xadd yadd hnorm xbound
@@ -536,18 +536,18 @@ private theorem smooth_pair_bound (B : ℕ) (hB : 2 < B) :
   have hvpos := Nat.pos_of_ne_zero (Nat.ne_zero_of_mem_smoothNumbers hvB)
   have hbs : b s ≤ M := Finset.single_le_sum (f := b) (fun z _ => Nat.zero_le (b z)) hs
   have hP := Classical.choose_spec (pell_bound B (s.prod id))
-  have hvZ : (t : ℤ)*((t : ℤ)+(d : ℤ)) = (v : ℤ)^2*(s.prod id : ℤ) := by
+  have hvZ : (t : ℤ)*((t : ℤ)+(d : ℤ)) = (v : ℤ)^2*((s.prod id : ℕ) : ℤ) := by
     exact_mod_cast hv
   rcases hd with rfl | rfl
   · have h2B : 2 ∈ Nat.smoothNumbers B := Nat.mem_smoothNumbers_of_lt (by decide) hB
     have h2vB := Nat.mul_mem_smoothNumbers h2B hvB
-    have heq : ((2*t+1 : ℕ) : ℤ)^2 - (s.prod id : ℤ)*((2*v : ℕ) : ℤ)^2 = 1 := by
+    have heq : ((2*t+1 : ℕ) : ℤ)^2 - ((s.prod id : ℕ) : ℤ)*((2*v : ℕ) : ℤ)^2 = 1 := by
       push_cast
       nlinarith only [hvZ]
     have hb := hP (2*t+1) (2*v) (by omega) (by omega) h2vB heq
     change 2*t+1 ≤ b s at hb
     omega
-  · have heq : ((t+1 : ℕ) : ℤ)^2 - (s.prod id : ℤ)*(v : ℤ)^2 = 1 := by
+  · have heq : ((t+1 : ℕ) : ℤ)^2 - ((s.prod id : ℕ) : ℤ)*(v : ℤ)^2 = 1 := by
       push_cast
       nlinarith only [hvZ]
     have hb := hP (t+1) v (by omega) hvpos hvB heq
@@ -686,7 +686,7 @@ private theorem short_exception {k x a : ℕ} (ha : 2 ≤ a)
   | succ u =>
     have hu : 0 < u := by
       by_cases h0 : u=0
-      · simp only [h0, pow_one] at hpow
+      · simp only [h0] at hpow
         omega
       · omega
     rw [Nat.pow_succ] at hpow
@@ -751,7 +751,13 @@ private theorem window_alternative {k l x y : ℕ} (hk : 3 ≤ k) (hl : 3 ≤ l)
                 exact heq
               have he : (x+1 ≤ a-1 ∧ a-1 ≤ x+k) ∨ (x+1 ≤ a+2 ∧ a+2 ≤ x+k) := by
                 rcases hshort.2.2 with h | h <;> omega
-              have hb := short_exception ha2 hshort.2.1 he heq'
+              have hspan : ∀ s : ℕ, x+1 ≤ s → s ≤ x+k →
+                  s=a-1 ∨ s=a ∨ s=a+1 ∨ s=a+2 := by
+                intro s hslo hshi
+                have h := hshort.2.1 (s-x) (by omega) (by omega)
+                have hix : x+(s-x)=s := by omega
+                simpa only [hix] using h
+              have hb := short_exception ha2 hspan he heq'
               omega
             · omega
           · obtain ⟨i, hi, hik, hside⟩ := hwide
