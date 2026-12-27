@@ -8,7 +8,7 @@ mkdir -p "$RESULT"
 BASE=2e867b9b0f64fc5e7d367519e317d59f789095a0
 TARGET='reductions/oeis-a259544.R1.H1.R1.H1.R1.H1.R1.H1.R2.lean'
 PARENT='reductions/oeis-a259544.R1.H1.R1.H1.R1.H1.R1.lean'
-CANDIDATE_SHA=1cc9668205981f99e0d6c36cd54564c783acfa69d787b1d8fa1a3e6e7ade4679
+CANDIDATE_SHA=12c5c5236cd3699c64d17c40955795950f6d7f1ddc6760024958572a7aced19d
 trap 'rc=$?; printf "RUN_EXIT=%s\n" "$rc" | tee "$RESULT/job-exit.txt"; exit "$rc"' EXIT
 echo BEGIN; nproc; free -h; df -h .
 sha256sum "$ROOT/ci-candidate.lean"
