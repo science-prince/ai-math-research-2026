@@ -7,7 +7,7 @@ RESULT="$ROOT/ci-results"
 mkdir -p "$RESULT"
 BASE=2e867b9b0f64fc5e7d367519e317d59f789095a0
 PROOF='proofs/ComplexityTheory.P_subset_BPP.lean'
-CANDIDATE_SHA=f79bfc3780f453ffd25a60add161e0f054c8bd6a187792bb8577bdb2383fab39
+CANDIDATE_SHA=6e27e7ee6957ba6c1aeabe687d623b3a6b48eaeac1db1df90512b8ff66adc484
 trap 'rc=$?; printf "RUN_EXIT=%s\n" "$rc" | tee "$RESULT/job-exit.txt"; exit "$rc"' EXIT
 echo BEGIN; nproc; free -h; df -h .
 sha256sum "$ROOT/ci-candidate.lean"
