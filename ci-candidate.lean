@@ -374,7 +374,7 @@ theorem lowerEightPure (side7 : H1) (h2 : H2) (h3 : H3) (h4 : H4)
         0 < u.length → 0 < v.length → u.sum * v.length = v.sum * u.length → u = v) → b+31≤z) {s : List Nat} {m : Nat}
     (len : s.length = 8) (ord : s.Pairwise (· < ·))
     (good : (∀ u v : List Nat, u.Sublist s → v.Sublist s →
-        0 < u.length → 0 < v.length → u.sum * v.length = v.sum * u.length → u = v)) (bd : ∀ x∈s,0<x ∧ x≤m) : 128≤m := by
+        0 < u.length → 0 < v.length → u.sum * v.length = v.sum * u.length → u = v)) (bd : ∀ x : Nat, x ∈ s → 0 < x ∧ x ≤ m) : 128≤m := by
   obtain ⟨a,s1,rfl,n1⟩ := uncons len
   obtain ⟨b,s2,rfl,n2⟩ := uncons n1
   obtain ⟨c,s3,rfl,n3⟩ := uncons n2
@@ -555,7 +555,7 @@ private theorem arrange (s : Finset Nat) :
   exact List.mem_toFinset.trans (perm.mem_iff.trans Finset.mem_toList)
 
 private theorem hasWitness {n m : Nat} {l : List Nat} (nd : l.Nodup)
-    (len : l.length = n) (bd : ∀ x∈l,0<x ∧ x≤m) (g : (∀ u v : List Nat, u.Sublist l → v.Sublist l →
+    (len : l.length = n) (bd : ∀ x : Nat, x ∈ l → 0 < x ∧ x ≤ m) (g : (∀ u v : List Nat, u.Sublist l → v.Sublist l →
       0 < u.length → 0 < v.length → u.sum * v.length = v.sum * u.length → u = v)) : (∃ S : Finset Nat, S.card = n ∧
       (∀ k∈S, 0 < k ∧ k ≤ m) ∧ hasDistinctMeans S) :=
   ⟨l.toFinset,(List.toFinset_card_of_nodup nd).trans len,
@@ -573,7 +573,7 @@ private theorem lowerAtA {n M witness : Nat} (nonempty : (∃ S : Finset Nat, S.
       (∀ k∈S, 0 < k ∧ k ≤ witness) ∧ hasDistinctMeans S))
     (lower : ∀ (l : List Nat) (m : Nat), l.length = n → l.Pairwise (· < ·) →
       (∀ u v : List Nat, u.Sublist l → v.Sublist l →
-      0 < u.length → 0 < v.length → u.sum * v.length = v.sum * u.length → u = v) → (∀ x∈l,0<x ∧ x≤m) → M ≤ m) : M ≤ a n := by
+      0 < u.length → 0 < v.length → u.sum * v.length = v.sum * u.length → u = v) → (∀ x : Nat, x ∈ l → 0 < x ∧ x ≤ m) → M ≤ m) : M ≤ a n := by
   unfold a
   refine le_csInf ⟨witness, nonempty⟩ ?_
   intro m hm
