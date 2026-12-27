@@ -50,6 +50,6 @@ print(json.dumps(d))
 PY
   if ! python3 -I -c 'import json,sys; assert json.load(open(sys.argv[1]))["accepted"]' "$resultdir/verdict.json"; then overall=1; fi
 }
-verify OddSigmaA38MathlibV3.lean OddSigmaA38MathlibV3 6a2db20ace09746b1777ab0a1c47e5d5dbd940dd4085570734318b856d5b3d06 24
-verify OddSigmaPrimePower77FiveV4.lean OddSigmaPrimePower77FiveV4 a21b7975cc8d3ac66cf1dde39d75aa662a7ef71a5776cded8f20e7162550b1c6 31
+verify OddSigmaA38MathlibV4.lean OddSigmaA38MathlibV4 982495c6a9f5be160d80505835ce51462a4bbbf7635e2e7006553515b0841ac1 24
+verify OddSigmaPrimePower77FiveV5.lean OddSigmaPrimePower77FiveV5 12eceb1282dafde024c515c2193d42b55687af74325c8f68b8ba7442d087f9ed 31
 exit "$overall"
