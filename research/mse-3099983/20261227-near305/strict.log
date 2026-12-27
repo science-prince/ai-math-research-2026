@@ -1,0 +1,8 @@
+'WiderSquareGridNear305.ordered_rows' does not depend on any axioms
+'WiderSquareGridNear305.ordered_cols' does not depend on any axioms
+'WiderSquareGridNear305.dimensions' does not depend on any axioms
+'WiderSquareGridNear305.all_explicit_checks' does not depend on any axioms
+'WiderSquareGridNear305.exact_twentyfour_witnesses' does not depend on any axioms
+'WiderSquareGridNear305.certified_cell' depends on axioms: [propext, Quot.sound]
+'WiderSquareGridNear305.missing_value' does not depend on any axioms
+'WiderSquareGridNear305.missing_is_not_square' depends on axioms: [propext, Quot.sound]
