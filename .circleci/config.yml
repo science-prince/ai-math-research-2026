@@ -19,17 +19,7 @@ jobs:
             nproc
             free -h
             df -h .
-            python3 - <<'PY'
-            import os, hashlib
-            n = os.cpu_count()
-            print("CPU_COUNT", n)
-            mem = next(line for line in open("/proc/meminfo") if line.startswith("MemTotal:"))
-            print(mem.strip())
-            assert n >= 4
-            assert int(mem.split()[1]) >= 12 * 1024 * 1024
-            assert sum(i*i for i in range(1,1001)) == 1000*1001*2001//6
-            print("PROBE_OK", hashlib.sha256(b"circleci-math-probe-v1").hexdigest())
-            PY
+            python3 -c 'import os, hashlib; n = os.cpu_count(); print("CPU_COUNT", n); mem = next(line for line in open("/proc/meminfo") if line.startswith("MemTotal:")); print(mem.strip()); assert n >= 4; assert int(mem.split()[1]) >= 12 * 1024 * 1024; assert sum(i*i for i in range(1,1001)) == 1000*1001*2001//6; print("PROBE_OK", hashlib.sha256(b"circleci-math-probe-v1").hexdigest())'
 workflows:
   manual-free-probe:
     when: << pipeline.parameters.run_probe >>
