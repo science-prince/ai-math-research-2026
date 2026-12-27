@@ -1,0 +1,26 @@
+{
+  "accepted": true,
+  "audits": {
+    "A259544ShortSubsetV1.positive_bound_from_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A259544ShortSubsetV1.short_at_end": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "diskFreeAtStart": 12685758464,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "e2e55ab3ecba9444a433f6541e000bdd1b9e1ccb4ec01b2c563e000682221bc7",
+  "memoryAvailableAtStart": 7503618048,
+  "observations": 53,
+  "oleanSha256": "f237878968e560d83b29783f925cb969a1f89c2c4c6f85d8aae5fda90f14279e",
+  "peakRssBytes": 570777600,
+  "sourceSha256": "5df61a13b42bec62c672d3f995d7baa9710bf6be38ba45d37c424524d0ff1007",
+  "wallSeconds": 2.750560699001653
+}
