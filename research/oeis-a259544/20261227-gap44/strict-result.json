@@ -1,0 +1,46 @@
+{
+  "accepted": true,
+  "audits": {
+    "A259544Gap44AllV1.batch_120": [
+      "propext"
+    ],
+    "A259544Gap44AllV1.batch_121": [
+      "propext"
+    ],
+    "A259544Gap44AllV1.batch_122": [
+      "propext"
+    ],
+    "A259544Gap44AllV1.batch_123": [
+      "propext"
+    ],
+    "A259544Gap44AllV1.batch_124": [
+      "propext"
+    ],
+    "A259544Gap44AllV1.batch_125": [
+      "propext"
+    ],
+    "A259544Gap44AllV1.batch_126": [
+      "propext"
+    ],
+    "A259544Gap44AllV1.checked_120_126": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A259544Gap44AllV1.complete_large_gap44": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "diskFreeAtStart": 12687556608,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "90fc2c46f2fdc99256b6faec0f3491d59d885ec189c91590ad38db514835d119",
+  "memoryAvailableAtStart": 7291494400,
+  "observations": 648,
+  "oleanSha256": "32afb776fe46d8c51260d89c85df40449559d2f085de00ea610f6e4467573e7c",
+  "peakRssBytes": 1216552960,
+  "sourceSha256": "fafa8a41b46b32676ad37314788f13983abb9c12deb37328ba705ed21c988a1a",
+  "wallSeconds": 33.396781894000014
+}
