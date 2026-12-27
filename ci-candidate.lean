@@ -633,9 +633,8 @@ private theorem officialMiddleSix :
     rcases mu with rfl | rfl | rfl | rfl | rfl | rfl <;> omega
   exact SixGapCertificate.no_six_small l.toFinset card bd (finsetOfGood nd hh)
 
-theorem main (seven : H1) (e1 : H2) (e2 : H3) (e3 : H4) :
-    OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1.H1 := by
-  intro n lo hi
+theorem main : H1 → H2 → H3 → H4 → OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1.H1 := by
+  intro seven e1 e2 e3 n lo hi
   have h : n = 7 ∨ n = 8 := by omega
   rcases h with rfl | rfl
   · change 64≤a 7
