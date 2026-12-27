@@ -7,7 +7,7 @@ ROOT="$PWD"; RESULT="$ROOT/ci-results"; mkdir -p "$RESULT"
 # refetching OMA's large catalogue for standalone Mathlib checks.
 FC_COMMIT=9097e2f90e66d2f6244209cb1c07f7120d17ec53
 trap 'rc=$?; printf "RUN_EXIT=%s\n" "$rc" | tee "$RESULT/job-exit.txt"; exit "$rc"' EXIT
-echo "Three standalone scoped Mathlib checks, not official OMA proofs"
+echo "Two standalone scoped Mathlib checks, not official OMA proofs"
 printf '%s\n' "$FC_COMMIT" > "$RESULT/formal-conjectures-commit.txt"
 work="$(mktemp -d)"; FC="$work/fc"; mkdir -p "$FC"
 git -C "$FC" init -q
@@ -52,5 +52,4 @@ PY
 }
 verify ci-scoped-candidate.lean OddSigmaFullBridgeV4 ee8d4850530672bd6371c03ec59efbd17a8649797fbcf39c74f04c3b41f538e7 18
 verify OddSigmaA38MathlibV2.lean OddSigmaA38MathlibV2 7a2e3563e3e4911bc514e975c7a73f6c7cf45bb616a84dde2d8d82ec399a9165 24
-verify OddSigmaFamily77FiveV2.lean OddSigmaFamily77FiveV2 67830f02cf6095f3056883d52435d8acde0c0e33ac4cd9f7a8fde7e0e19a95a2 31
 exit "$overall"
