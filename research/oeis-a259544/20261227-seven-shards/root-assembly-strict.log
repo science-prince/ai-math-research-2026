@@ -1,0 +1,5 @@
+'A259544SevenK4V1.shardDomainSize' does not depend on any axioms
+'A259544SevenK4V1.shardAnchorSize' does not depend on any axioms
+'A259544SevenK4V1.arithmeticShardCover' depends on axioms: [propext, Quot.sound]
+'A259544SevenK4V1.batchesFromCheckedDomain' depends on axioms: [propext, Quot.sound]
+'A259544SevenK4V1.noSevenFromCheckedDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
