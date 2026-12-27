@@ -1,0 +1,4 @@
+vertices=5132 edges=14677 exact_divisibility_tests=26337424
+ranked=5132 sinks=271 sources=3775 max_rank=20
+bytes=139414 sha256=923c2a45c3c1ef8b76a1bdb26b6c1560e52b365f0a413fa0e4745790c522dc1c
+PASS: complete induced graph; every edge is strictly downward
