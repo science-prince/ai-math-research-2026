@@ -1,0 +1,36 @@
+{
+  "accepted": true,
+  "audits": {
+    "FibonacciQuotientLucasCertificate.modPow_correct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "FibonacciQuotientLucasCertificate.normRow107": [
+      "propext"
+    ],
+    "FibonacciQuotientLucasCertificate.normRow113": [
+      "propext"
+    ],
+    "FibonacciQuotientLucasCertificate.normRow53": [
+      "propext"
+    ],
+    "FibonacciQuotientLucasCertificate.normRow73": [
+      "propext"
+    ],
+    "FibonacciQuotientLucasCertificate.prattData107": [],
+    "FibonacciQuotientLucasCertificate.prattData113": [],
+    "FibonacciQuotientLucasCertificate.prattData53": [],
+    "FibonacciQuotientLucasCertificate.prattData73": []
+  },
+  "diskFreeAtStart": 12697116672,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "aa98b7a8ee99d47602de4c9ec2ef56d3e159d24c2a318d1f52e89ce233bc7c0b",
+  "memoryAvailableAtStart": 7550914560,
+  "observations": 239,
+  "oleanSha256": "6d8a88204fc114ed379aa5cfbe8ee258aa6279473a1d1228ac2d17ab09ceb875",
+  "peakRssBytes": 608247808,
+  "sourceSha256": "b87fd259bd77a718a99f69e08d7ce2c07581f127f2065a41c2841a9db15401a6",
+  "wallSeconds": 12.199144899001112
+}
