@@ -7,7 +7,7 @@ RESULT="$ROOT/ci-results"
 mkdir -p "$RESULT"
 BASE=2e867b9b0f64fc5e7d367519e317d59f789095a0
 PROOF='proofs/Erdos931.erdos_931.variants.additional_condition.R3.H2.R1.H2.lean'
-CANDIDATE_SHA=e7eba77626c7012a7ab3b26f417851a87be4731f663704ea0c9d3da5dc2a67b6
+CANDIDATE_SHA=400e32d5c288048fdaf9a3618d83b3ec17f31a895c40927b4d28930fa5d6f6ed
 trap 'rc=$?; printf "RUN_EXIT=%s\n" "$rc" | tee "$RESULT/job-exit.txt"; exit "$rc"' EXIT
 echo BEGIN; nproc; free -h; df -h .
 sha256sum "$ROOT/ci-candidate.lean"
