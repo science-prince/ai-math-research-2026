@@ -162,7 +162,7 @@ theorem OMA.solution : type_of% @ComplexityTheory.P_subset_BPP := by
   change k ≤ M.time.eval s.length at hkl
   have h4 := it (M := tm) (e := ia) k (some (initList tm (s.map ia.invFun)))
   erw [hk] at h4
-  simp only [Option.map_some] at h4
+  simp only [Option.map_some, hl] at h4
   have h1 := rp (M := tm) (e := ia) s t [] (fun _ => [])
   have h2 := rr (M := tm) (e := ia) t s.reverse (fun _ => [])
   have h3 := rm (M := tm) (e := ia) s.reverse (fun _ => [])
