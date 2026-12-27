@@ -1,0 +1,34 @@
+{
+  "coverage": [
+    4501,
+    13364
+  ],
+  "blocks": 277,
+  "compared": 8864,
+  "baselineRoutes": 6296,
+  "wheelRoutes": 2460,
+  "wheelCounts": {
+    "1": 2422,
+    "30": 38
+  },
+  "denserExactResiduals": 108,
+  "allFourOtherGatesPassRows": 110,
+  "outsideMetadata": [
+    13369,
+    13375
+  ],
+  "smoothFactored": 30,
+  "smallPrimeSupport": 168,
+  "coprimeAPInclusionExclusionRecipes": 9456,
+  "dyadicBudgets": 2407,
+  "minimumOther": {
+    "n": 10591,
+    "route": 47,
+    "slackFloor18": "11368677421868"
+  },
+  "minimumResidual": {
+    "n": 9751,
+    "slackFloor18": "2948272246"
+  },
+  "failures": 0
+}
