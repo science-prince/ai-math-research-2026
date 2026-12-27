@@ -374,7 +374,7 @@ theorem lowerEightPure (side7 : H1) (h2 : H2) (h3 : H3) (h4 : H4)
         0 < u.length → 0 < v.length → u.sum * v.length = v.sum * u.length → u = v) → b+31≤z) {s : List Nat} {m : Nat}
     (len : s.length = 8) (ord : s.Pairwise (· < ·))
     (good : (∀ u v : List Nat, u.Sublist s → v.Sublist s →
-        0 < u.length → 0 < v.length → u.sum * v.length = v.sum * u.length → u = v)) (bd : ∀ x : Nat, x ∈ s → 0 < x ∧ x ≤ m) : 128≤m := by
+        0 < u.length → 0 < v.length → u.sum * v.length = v.sum * u.length → u = v)) (bd : ∀ x : Nat, x ∈ s → 0 < x ∧ x ≤ m) : Nat.le 128 m := by
   obtain ⟨a,s1,rfl,n1⟩ := uncons len
   obtain ⟨b,s2,rfl,n2⟩ := uncons n1
   obtain ⟨c,s3,rfl,n3⟩ := uncons n2
