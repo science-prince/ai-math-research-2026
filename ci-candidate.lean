@@ -1,6 +1,6 @@
 import FormalConjectures.Millennium.PvsNP
 
-/-!
+/-
 The deterministic simulation ignores random bits. Original proof by
 @ashnewmanjones (#469), with prior refinements by @dmae97, @MMexicann and @taco2815.
 Shortening by @science-prince from upstream c78e962c.
@@ -106,26 +106,26 @@ lemma rp (s r a : LB) (S : St M) :
     R (N M e).step (cf .p (delimit s ++ r) a S)
       (some (cf .r r (s.reverse ++ a) S)) (s.length + 1) := by
   induction s generalizing a with
-  | nil => exact st1 .p _ a S (by simp <;> rfl)
+  | nil => exact st1 .p _ a S (by simp; rfl)
   | cons c s ih =>
     simpa [delimit, reverse_cons, append_assoc] using
-      (st1 .p _ a S (by simp <;> rfl)).tr (ih (c :: a))
+      (st1 .p _ a S (by simp; rfl)).tr (ih (c :: a))
 
 lemma rr (t a : LB) (S : St M) :
     R (N M e).step (cf .r t a S) (some (cf .m [] a S)) (t.length + 1) := by
   induction t with
-  | nil => exact st1 .r [] a S (by simp <;> rfl)
+  | nil => exact st1 .r [] a S (by simp; rfl)
   | cons b t ih =>
-    simpa using (st1 .r (b :: t) a S (by simp <;> rfl)).tr ih
+    simpa using (st1 .r (b :: t) a S (by simp; rfl)).tr ih
 
 lemma rm (a : LB) (S : St M) :
     R (N M e).step (cf .m [] a S)
       (some (lC ⟨some M.main, M.initialState, update S M.k₀ ((a.map e.symm).reverse ++ S M.k₀)⟩))
       (a.length + 1) := by
   induction a generalizing S with
-  | nil => simpa using st1 .m [] [] S (by simp <;> rfl)
+  | nil => simpa using st1 .m [] [] S (by simp; rfl)
   | cons c a ih =>
-    have := (st1 .m [] (c :: a) S (by simp <;> rfl)).tr (ih _)
+    have := (st1 .m [] (c :: a) S (by simp; rfl)).tr (ih _)
     simpa [update_idem, reverse_cons, append_assoc] using this
 
 lemma hl (s : List (M.Γ M.k₁)) : lC (e := e) (haltList M s) = haltList (N M e) s := by
@@ -162,7 +162,7 @@ theorem OMA.solution : type_of% @ComplexityTheory.P_subset_BPP := by
   change k ≤ M.time.eval s.length at hkl
   have h4 := it (M := tm) (e := ia) k (some (initList tm (s.map ia.invFun)))
   erw [hk] at h4
-  simp only [Option.map_some, hl] at h4
+  simp only [Option.map_some] at h4
   have h1 := rp (M := tm) (e := ia) s t [] (fun _ => [])
   have h2 := rr (M := tm) (e := ia) t s.reverse (fun _ => [])
   have h3 := rm (M := tm) (e := ia) s.reverse (fun _ => [])
@@ -177,5 +177,5 @@ theorem OMA.solution : type_of% @ComplexityTheory.P_subset_BPP := by
     simp_rw [eval_eq_sum_range]
     gcongr; omega
   change TM2OutputsInTime (N tm ia) (List.map id E) _ _
-  rw [List.map_id]
+  erw [List.map_id]
   exact Classical.choice ⟨⟨⟨_, hrun⟩, hb⟩⟩
