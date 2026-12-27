@@ -1,0 +1,33 @@
+version: 2.1
+# Manual-only free verification of one public mathematical candidate.
+parameters:
+  run_verify:
+    type: boolean
+    default: false
+jobs:
+  stock-check:
+    machine:
+      image: ubuntu-2404:current
+    resource_class: large
+    steps:
+      - checkout
+      - run:
+          name: Run the pinned upstream stock checker
+          no_output_timeout: 25m
+          command: |
+            mkdir -p "$PWD/ci-results"
+            set -o pipefail
+            timeout --signal=TERM --kill-after=10s 1380s bash ci-stock-check.sh 2>&1 | tee "$PWD/ci-results/check.log"
+      - store_artifacts:
+          path: ci-results
+          destination: stock-check
+workflows:
+  manual-free-verification:
+    when: << pipeline.parameters.run_verify >>
+    jobs:
+      - stock-check:
+          filters:
+            branches:
+              only: ci/20261227-mse158293-r3-stock
+            tags:
+              ignore: /.*/
