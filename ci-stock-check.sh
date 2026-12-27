@@ -22,10 +22,11 @@ git -C "$OMA" config remote.origin.promisor true
 git -C "$OMA" config remote.origin.partialclonefilter blob:none
 git -C "$OMA" fetch --depth 1 --filter=blob:none origin "$BASE"
 git -C "$OMA" sparse-checkout init --no-cone
-git -C "$OMA" sparse-checkout set --no-cone /tools/ /data/
+git -C "$OMA" sparse-checkout set --no-cone /tools/ /data/ '/reductions/Erdos931.erdos_931.variants.additional_condition.R3.lean' '/reductions/Erdos931.erdos_931.variants.additional_condition.R3.H2.R1.lean'
 git -C "$OMA" checkout -q --detach FETCH_HEAD
 test "$(git -C "$OMA" rev-parse HEAD)" = "$BASE"
 cd "$OMA"
+test "$(git hash-object 'reductions/Erdos931.erdos_931.variants.additional_condition.R3.H2.R1.lean')" = f7561f3d65ab4980869dbb61471bcfc46f3f66ea
 printf '%s\n' "$BASE" > "$RESULT/upstream-commit.txt"
 test "$(git hash-object tools/check.sh)" = d399e72ec239fd59ca92b7bc720d42580d471c12
 test -z "$(git ls-tree --name-only HEAD -- "$PROOF")"
