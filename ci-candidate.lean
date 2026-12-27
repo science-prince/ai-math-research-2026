@@ -27,24 +27,30 @@ private lemma err_sq (k : ℕ) :
     have h : u k = u k / 4 * 4 + r := by
       simpa only [hr] using (Nat.div_add_mod' (u k) 4).symm
     exact_mod_cast h
-  rw [hs, Nat.odd_iff]
+  rw [hs]
   rcases hcases with h | h | h | h
-  · have hpar : ¬(u k % 2 = 1) := by omega
+  · have hpar : ¬Odd (u k) := by
+      intro ho
+      have hmod := Nat.odd_iff.mp ho
+      omega
     rw [show f (u k) = 6 * (u k / 4) + 1 by simp [f,h], if_neg hpar]
     push_cast
     rw [hd 0 h]
     ring
-  · have hpar : u k % 2 = 1 := by omega
+  · have hpar : Odd (u k) := Nat.odd_iff.mpr (by omega)
     rw [show f (u k) = 6 * (u k / 4) + 2 by simp [f,h], if_pos hpar]
     push_cast
     rw [hd 1 h]
     ring
-  · have hpar : ¬(u k % 2 = 1) := by omega
+  · have hpar : ¬Odd (u k) := by
+      intro ho
+      have hmod := Nat.odd_iff.mp ho
+      omega
     rw [show f (u k) = 6 * (u k / 4) + 3 by simp [f,h], if_neg hpar]
     push_cast
     rw [hd 2 h]
     ring
-  · have hpar : u k % 2 = 1 := by omega
+  · have hpar : Odd (u k) := Nat.odd_iff.mpr (by omega)
     rw [show f (u k) = 6 * (u k / 4) + 5 by simp [f,h], if_pos hpar]
     push_cast
     rw [hd 3 h]
@@ -117,7 +123,8 @@ theorem main : H1 → H2 → type_of% @OMA.S_mse_158293.main := by
       tendsto_const_nhds.mul hM
     have h4 : Tendsto (fun K : ℕ => (4 : ℝ)*C K) atTop (𝓝 (4*0)) :=
       tendsto_const_nhds.mul hC
-    convert (tendsto_const_nhds.sub h5).add h4 using 1 <;> norm_num
+    convert (tendsto_const_nhds.sub h5).add h4 using 1
+    norm_num
   refine lim.congr' ?_
   filter_upwards [eventually_gt_atTop (0 : ℕ)] with K hK
   have hdstep (j : ℕ) (hj : j < K) : 3*d K j = 2*d K (j+1)+e j := by
