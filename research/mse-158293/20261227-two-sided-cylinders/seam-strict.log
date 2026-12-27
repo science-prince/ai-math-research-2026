@@ -1,0 +1,8 @@
+'W18Seam.tot_shift' depends on axioms: [propext, Quot.sound]
+'W18Seam.tot_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W18Seam.shifted_tot_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W18Seam.W_split' depends on axioms: [propext, Quot.sound]
+'W18Seam.seam_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W18Seam.W_square_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W18Seam.seam_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W18Seam.dyadic_seam_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]

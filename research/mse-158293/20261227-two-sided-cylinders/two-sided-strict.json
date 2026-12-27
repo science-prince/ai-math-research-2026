@@ -1,0 +1,125 @@
+{
+  "accepted": true,
+  "audits": {
+    "W18TwoSided.anchor_lt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.append_branch": [],
+    "W18TwoSided.cylinders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18TwoSided.dvd_difference_of_remainders": [
+      "propext"
+    ],
+    "W18TwoSided.extend_addr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18TwoSided.future_residue": [
+      "propext"
+    ],
+    "W18TwoSided.inp_label_inj": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.input_cover": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.iter_ret_inj": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.lift_for_branch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18TwoSided.local_affine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.mixed_cylinder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18TwoSided.mixed_residue_cell": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.mixed_residue_exists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.mixed_residue_unique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.odd_power_inv_mod_two_power": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.out_label_inj": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.output_word_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18TwoSided.past_residue": [
+      "propext"
+    ],
+    "W18TwoSided.path_equal_word": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18TwoSided.path_eval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.residue_count_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18TwoSided.ret_inj": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.small_congruence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W18TwoSided.some_path": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.three_inv_mod_two_power": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W18TwoSided.two_pow_mod_three": [
+      "propext"
+    ]
+  },
+  "diskFreeAtStart": 12679274496,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "cc28eaa62c2ce4aaf60ab5b0a6c1edd0e8c69204e4aaadb31e7646601616335e",
+  "memoryAvailableAtStart": 7260135424,
+  "observations": 289,
+  "oleanSha256": "b2b89f58054a7f0e7e3a08ca103ca6b8a3db94649b23085956cc39c29f7ff0d4",
+  "peakRssBytes": 1691123712,
+  "sourceSha256": "a1d2204c810234f643e7c2a513284a87c621caf4e8dc58c7b74227791d0391d4",
+  "wallSeconds": 15.033770423000533
+}
