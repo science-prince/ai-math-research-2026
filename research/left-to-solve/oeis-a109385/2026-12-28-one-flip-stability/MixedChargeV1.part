@@ -1,0 +1,161 @@
+
+namespace PrimeFlip
+
+theorem fits_facet_iff {n : Nat} {p : Face n} {z : Vertex n} {i : Fin n} {b : Bool}
+    (hf : p i = none) : Fits (Facet p i b) z ↔ Fits p z ∧ z i = b := by
+  constructor
+  · intro h
+    refine ⟨?_,h i b (by simp [Facet])⟩
+    intro j c hj
+    have ne : j ≠ i := by intro e; subst j; simp [hf] at hj
+    exact h j c (by simpa [Facet,ne] using hj)
+  · rintro ⟨h,e⟩ j c hj
+    by_cases ne : j = i
+    · subst j
+      simpa [Facet] using e.trans (Option.some.inj (by simpa [Facet] using hj))
+    · exact h j c (by simpa [Facet,ne] using hj)
+
+inductive MixedCharge {n : Nat} (u : Nat → Prop) (x y : Vertex n) (q r : Face n) : Prop
+  | boundary (i : Fin n) (hf : r i = none)
+      (hp : Prime (Add (Sym u) x) r) (hb : Lo r = 0 ∨ Hi r = n)
+      (dy : Fits r y) (he : q = Facet r i (!y i))
+  | inserted (p : Face n) (i : Fin n) (hf : p i = none)
+      (hp : Prime (Add (Sym u) x) p) (hx : Fits p x)
+      (hr : r = Facet p i (!x i))
+      (kind : (q = p ∧ ¬Fits p y) ∨ (q = Facet p i (!y i) ∧ Fits p y))
+
+theorem mixed_charge_exists {n : Nat} {u : Nat → Prop} {x y : Vertex n} {q : Face n}
+    (fx : ¬u (Rank x))
+    (neighbor : (0 < Rank x ∧ u (Rank x-1)) ∨ (Rank x < n ∧ u (Rank x+1)))
+    (hnew : Prime (Drop (Add (Sym u) x) y) q) (hold : ¬ Prime (Sym u) q) :
+    ∃ r, Prime (Sym u) r ∧ ¬ Prime (Drop (Add (Sym u) x) y) r ∧ MixedCharge u x y q r := by
+  classical
+  obtain ⟨hin,exy⟩ := imp_drop_iff.mp hnew.1
+  by_cases hx : Fits q x
+  · by_cases hq : Prime (Add (Sym u) x) q
+    · have free : ∃ i, q i = none := by
+        apply Classical.byContradiction
+        intro no
+        exact singleton_new_add_not_prime hq hx (fun i hi => no ⟨i,hi⟩) neighbor
+      obtain ⟨i,hi⟩ := free
+      let r := Facet q i (!x i)
+      refine ⟨r,new_add_old_facet fx hq hx i hi,?_,MixedCharge.inserted q i hi hq hx rfl
+        (Or.inl ⟨rfl,exy⟩)⟩
+      intro hr
+      have he : r i = some (!x i) := by simp [r,Facet]
+      apply hr.2 i (!x i) he
+      simpa [r,relax_facet_free _ hi] using hnew.1
+    · obtain ⟨i,_,hy,hp,eq,_⟩ := new_prime_on_drop hnew hq
+      let p := Relax q i
+      have hi : p i = none := by simp [p,Relax]
+      have hpx : Fits p x := fits_relax i hx
+      have eq' : q = Facet p i (!y i) := eq
+      have opp : y i = !x i := by
+        have t := (fits_facet_iff hi).mp (eq' ▸ hx)
+        have td := t.2
+        rw [td, Bool.not_not]
+      let r := Facet p i (!x i)
+      refine ⟨r,new_add_old_facet fx hp hpx i hi,?_,MixedCharge.inserted p i hi hp hpx rfl
+        (Or.inr ⟨eq',hy⟩)⟩
+      exact fun h => (imp_drop_iff.mp h.1).2 ((fits_facet_iff hi).mpr ⟨hy,opp⟩)
+  · have cov : Imp (Sym u) q := (imp_unchanged_of_not_fits_add hx).mp hin
+    have oldDrop : Prime (Drop (Sym u) y) q := by
+      refine ⟨imp_drop_iff.mpr ⟨cov,exy⟩,?_⟩
+      intro i b hb h
+      apply hnew.2 i b hb
+      exact fun z hz => ⟨(h z hz).1,Or.inr (h z hz).2⟩
+    have notAdded : ¬ Prime (Add (Sym u) x) q := by
+      intro h
+      exact hold ⟨cov,fun i b hb ho => h.2 i b hb (fun z hz => Or.inr (ho z hz))⟩
+    obtain ⟨p,i,hp,hy,hi,hb,he⟩ := lower_or_upper_of_new_drop oldDrop hold
+    obtain ⟨j,_,_,hej,_,unique⟩ := new_prime_on_drop hnew notAdded
+    have e : Relax q i = p := by rw [he,relax_facet_free _ hi]
+    have eqi : q i = some (!y i) := by simp [he,Facet]
+    have same : i = j := by
+      apply unique i (!y i) eqi
+      rw [e]
+      exact fun z hz => Or.inr (hp.1 z hz)
+    have hpa : Prime (Add (Sym u) x) p := by simpa [← e,same] using hej
+    refine ⟨p,hp,fun h => (imp_drop_iff.mp h.1).2 hy,?_⟩
+    exact MixedCharge.boundary i hi hpa hb hy he
+
+theorem inserted_facet_not_prime {n : Nat} {u : Nat → Prop} {x : Vertex n}
+    {p : Face n} {i : Fin n} (hf : p i = none) (hq : Imp (Add (Sym u) x) p) :
+    ¬ Prime (Add (Sym u) x) (Facet p i (!x i)) := by
+  intro hp
+  apply hp.2 i (!x i) (by simp [Facet])
+  rwa [relax_facet_free _ hf]
+
+theorem mixed_charge_unique {n : Nat} {u : Nat → Prop} {x y : Vertex n} {q a r : Face n}
+    (fx : ¬u (Rank x)) (cap : RunCap (n := n) u)
+    (hr : Prime (Sym u) r) (c : MixedCharge u x y q r) (d : MixedCharge u x y a r) :
+    q = a := by
+  cases c with
+  | boundary i hi hp hb _ hq =>
+    cases d with
+    | boundary j hj _ _ _ ha =>
+      have ej : i = j := by
+        apply Classical.byContradiction
+        intro nej
+        have lower := width_free_pair hi hj nej
+        have upper := cap_boundary_width cap hr hb
+        omega
+      simpa [ej,ha] using hq
+    | inserted p j hj hp' _ hpr _ =>
+      rw [hpr] at hp
+      exact False.elim (inserted_facet_not_prime hj hp'.1 hp)
+  | inserted p i hi hp hx hpr hq =>
+    cases d with
+    | boundary j hj hp' hb' hy ha =>
+      rw [hpr] at hp'
+      exact False.elim (inserted_facet_not_prime hi hp.1 hp')
+    | inserted t j hj ht hxt htr ha =>
+      have epi : Relax r i = p := by rw [hpr,relax_facet_free _ hi]
+      have etj : Relax r j = t := by rw [htr,relax_facet_free _ hj]
+      have eqij : i = j :=
+        unique_parent_containing_vertex (fun h => fx (hr.1 x h))
+          (epi.symm ▸ hx) (etj.symm ▸ hxt)
+      have ept : p = t := epi.symm.trans (eqij ▸ etj)
+      subst j
+      subst t
+      rcases hq with ⟨eq, h0⟩ | ⟨eq,h0⟩
+      · rcases ha with ⟨ea,h1⟩ | ⟨ea,h1⟩
+        · exact eq.trans ea.symm
+        · exact False.elim (h0 h1)
+      · rcases ha with ⟨ea,h1⟩ | ⟨ea,h1⟩
+        · exact False.elim (h1 h0)
+        · exact eq.trans ea.symm
+
+/-- At any symmetric optimum, inserting a false vertex and deleting an
+arbitrary vertex cannot improve the number of primes. -/
+theorem symmetric_optimum_mixed_edit {n : Nat} (u : Nat → Prop)
+    (opt : SymOptimal (AllFaces n) u) (x y : Vertex n) (fx : ¬u (Rank x)) :
+    PrimeCount (Drop (Add (Sym u) x) y) ≤ PrimeCount (n := n) (Sym u) := by
+  classical
+  let a := Drop (Add (Sym u) x) y
+  let b := Sym (n := n) u
+  have neighbor := optimal_neighbor (AllFaces n) (all_faces_nodup n) all_faces_complete u opt x fx
+  have cap := symOptimal_runCap opt
+  have ex (q : Face n) (hc : Prime a q ∧ ¬ Prime b q) :=
+    mixed_charge_exists fx neighbor hc.1 hc.2
+  let g (q : Face n) : Face n := if h : Prime a q ∧ ¬ Prime b q then Classical.choose (ex q h) else q
+  have mapped (q : Face n) (ha : Prime a q) (hb : ¬ Prime b q) :
+      Prime b (g q) ∧ ¬ Prime a (g q) ∧ MixedCharge u x y q (g q) := by
+    have h : Prime a q ∧ ¬ Prime b q := ⟨ha,hb⟩
+    simpa [g,h] using Classical.choose_spec (ex q h)
+  have map (q : Face n) (ha : Prime a q) (hb : ¬ Prime b q) :
+      Prime b (g q) ∧ ¬ Prime a (g q) :=
+    ⟨(mapped q ha hb).1,(mapped q ha hb).2.1⟩
+  have inject (q : Face n) (ha : Prime a q) (hb : ¬ Prime b q)
+      (r : Face n) (ha' : Prime a r) (hb' : ¬ Prime b r) (he : g q = g r) : q = r := by
+    have h := (mapped r ha' hb').2.2
+    rw [← he] at h
+    exact mixed_charge_unique fx cap (map q ha hb).1 (mapped q ha hb).2.2 h
+  exact score_by_map_le (AllFaces n) (all_faces_nodup n) all_faces_complete (Blend b g)
+    (blend_map g map) (blend_inj g map inject)
+
+#print axioms mixed_charge_exists
+#print axioms mixed_charge_unique
+#print axioms symmetric_optimum_mixed_edit
+
+end PrimeFlip
