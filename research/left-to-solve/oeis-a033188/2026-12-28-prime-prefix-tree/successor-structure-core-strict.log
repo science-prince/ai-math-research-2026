@@ -1,0 +1,11 @@
+'A033188SuccessorStructure.cramer' depends on axioms: [propext, Quot.sound]
+'A033188SuccessorStructure.rational_congruence' depends on axioms: [propext, Quot.sound]
+'A033188SuccessorStructure.proportional_second' depends on axioms: [propext]
+'A033188SuccessorStructure.K_bounds' depends on axioms: [propext, Quot.sound]
+'A033188SuccessorStructure.det_bound' depends on axioms: [propext, Quot.sound]
+'A033188SuccessorStructure.quotient_height' depends on axioms: [propext, Quot.sound]
+'A033188SuccessorStructure.transverse_small_fraction' depends on axioms: [propext, Quot.sound]
+'A033188SuccessorStructure.cramer_other' depends on axioms: [propext, Quot.sound]
+'A033188SuccessorStructure.nonwrap_prediction' depends on axioms: [propext, Quot.sound]
+'A033188SuccessorStructure.resultant' depends on axioms: [propext, Quot.sound]
+EXIT=0 elapsed=5
