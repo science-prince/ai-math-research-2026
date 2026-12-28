@@ -1,0 +1,483 @@
+
+namespace PrimeFlipSpacedDrops
+open PrimeFlip PrimeFlipRankCap
+
+def Width {n : Nat} (p : Face n) : Nat := Hi p-Lo p
+
+def Hamming {n : Nat} (x y : Vertex n) : Nat :=
+  Rank (fun i=>!(x i == y i))
+
+def DeleteSet {n : Nat} (f holes : Vertex n→Prop) : Vertex n→Prop :=
+  fun x=>f x ∧ ¬holes x
+
+def BlockUnion {n : Nat} (blocks : List (List (Vertex n))) (x : Vertex n) : Prop :=
+  ∃ B, B∈blocks ∧ x∈B
+
+def Spacing {n : Nat} (blocks : List (List (Vertex n))) (limit : Nat) : Prop :=
+  ∀ B C, B∈blocks→C∈blocks→B≠C→∀ x y, x∈B→y∈C→limit<Hamming x y
+
+theorem faceIn_transitive {n : Nat} {a b c : Face n} (ab : FaceIn a b) (bc : FaceIn b c) :
+    FaceIn a c := fun i d h=>ab i d (bc i d h)
+
+theorem faceIn_relax_self {n : Nat} (p : Face n) (i : Fin n) : FaceIn p (Relax p i) := by
+  intro j b h
+  by_cases e : j=i
+  · subst j
+    simp [Relax] at h
+  · simpa [Relax,e] using h
+
+theorem prime_equal_larger_implicant {n : Nat} {f : Vertex n→Prop} {p q : Face n}
+    (P : Prime f p) (sub : FaceIn p q) (h : Imp f q) : p=q := by
+  funext i
+  cases E : q i with
+  | some b => exact sub i b E
+  | none =>
+    cases F : p i with
+    | none => rfl
+    | some b =>
+      have ss : FaceIn (Relax p i) q := by
+        intro j z hq
+        by_cases e : j=i
+        · subst j
+          simp [E] at hq
+        · simpa [Relax,e] using sub j z hq
+      exact (P.2 i b F (fun x hx=>h _ (face_in_fits ss hx))).elim
+
+theorem rank_or_and_sum {n : Nat} (x y : Vertex n) :
+    Rank (fun i=>x i || y i)+Rank (fun i=>x i && y i)=Rank x+Rank y := by
+  induction n with
+  | zero => simp [Rank,List.ofFn_zero]
+  | succ n ih =>
+    rw [rank_succ (fun i=>x i || y i),rank_succ (fun i=>x i && y i),rank_succ x,rank_succ y]
+    have h : Rank (Tail (fun i=>x i || y i))+Rank (Tail (fun i=>x i && y i)) =
+        Rank (Tail x)+Rank (Tail y) := ih (Tail x) (Tail y)
+    cases E : x 0 <;> cases F : y 0 <;> simp [Bit] <;> omega
+
+theorem width_eq_free_rank {n : Nat} (p : Face n) : Width p=Rank (FreeV p) := by
+  have h := free_rank_plus_lo p
+  unfold Width
+  omega
+
+theorem hamming_shared_face_bound {n : Nat} {p q R : Face n} {x y : Vertex n}
+    (pq : FaceIn p q) (pr : FaceIn p R) (xq : Fits q x) (yr : Fits R y) :
+    Hamming x y+Width p≤Width q+Width R := by
+  have hu := rank_or_and_sum (FreeV q) (FreeV R)
+  have d : Hamming x y≤Rank (fun i=>FreeV q i || FreeV R i) := by
+    apply rank_mono
+    intro i hi
+    cases eq : q i with
+    | none => simp [FreeV,eq]
+    | some b =>
+      cases eR : R i with
+      | none => simp [FreeV,eR]
+      | some c =>
+        have bc : b=c := Option.some.inj ((pq i b eq).symm.trans (pr i c eR))
+        have xy : x i=y i := (xq i b eq).trans (bc.trans (yr i c eR).symm)
+        simp [xy] at hi
+  have iv : Width p≤Rank (fun i=>FreeV q i && FreeV R i) := by
+    rw [width_eq_free_rank]
+    apply rank_mono
+    intro i hi
+    have z : p i=none := by simpa [FreeV] using hi
+    simp [FreeV,faceIn_free pq z,faceIn_free pr z]
+  rw [width_eq_free_rank q,width_eq_free_rank R]
+  omega
+
+theorem cube_hamming_within_width {n : Nat} {p : Face n} {x y : Vertex n}
+    (hx : Fits p x) (hy : Fits p y) : Hamming x y≤Width p := by
+  have ii : FaceIn p p := fun _ _ e=>e
+  have h := hamming_shared_face_bound ii ii hx hy
+  omega
+
+theorem exists_separating_free_bit {n : Nat} {p q : Face n} {z : Vertex n}
+    (sub : FaceIn p q) (hq : Fits q z) (bad : ¬Fits p z) :
+    ∃ i b, p i=some b ∧ q i=none ∧ z i≠b := by
+  apply Classical.byContradiction
+  intro no
+  apply bad
+  intro i b h
+  cases e : q i with
+  | none =>
+    by_cases match0 : z i=b
+    · exact match0
+    · exact (no ⟨i,b,h,e,match0⟩).elim
+  | some c =>
+    have B := Option.some.inj (h.symm.trans (sub i c e))
+    exact (hq i c e).trans B.symm
+
+theorem face_in_chosen_facet {n : Nat} {p q : Face n} {i : Fin n} {b : Bool}
+    (h : FaceIn p q) (_hf : q i=none) (fixed : p i=some b) :
+    FaceIn p (Facet q i b) := by
+  intro j c hc
+  by_cases e : j=i
+  · subst j
+    have eq : b=c := by simpa [Facet] using hc
+    exact fixed.trans (congrArg some eq)
+  · exact h j c (by simpa [Facet,e] using hc)
+
+theorem width_facet_exact_drop {n : Nat} {p : Face n} {i : Fin n} (h : p i=none) (b : Bool) :
+    Width (Facet p i b)+1=Width p := by
+  have L := lo_facet p i b h
+  have R := hi_facet p i b h
+  have W := lo_le_hi (Facet p i b)
+  have Z := lo_le_hi p
+  unfold Width
+  cases b <;> simp [Bit] at L R <;> omega
+
+theorem choose_avoiding_subface {n : Nat} {p : Face n} (holes : List (Vertex n))
+    (bad : ∀ z,z∈holes→¬Fits p z) {q : Face n} (sub : FaceIn p q) :
+    ∃ R, FaceIn p R ∧ FaceIn R q ∧ (∀ z,z∈holes→¬Fits R z) ∧ Width q≤Width R+holes.length := by
+  induction holes generalizing q with
+  | nil =>
+    exact ⟨q,sub,fun _ _ h=>h,(by intro z h; cases h),by simp⟩
+  | cons z zs ih =>
+    have tail (y : Vertex n) (hy : y∈zs) : ¬Fits p y := bad _ (List.mem_cons_of_mem _ hy)
+    by_cases hz : Fits q z
+    · obtain ⟨i,b,pb,qf,zz⟩ := exists_separating_free_bit sub hz (bad _ List.mem_cons_self)
+      have subq := face_in_chosen_facet sub qf pb
+      obtain ⟨R,pR,RQ,avoid,dim⟩ := ih tail subq
+      have orig := faceIn_transitive RQ (facet_faceIn q qf b)
+      have depth := width_facet_exact_drop qf b
+      refine ⟨R,pR,orig,?_,?_⟩
+      · intro y hy yfit
+        rcases List.mem_cons.mp hy with e|h
+        · subst y
+          apply zz
+          exact face_in_fits RQ yfit i b (by simp [Facet])
+        · exact avoid _ h yfit
+      · simp only [List.length_cons]
+        omega
+    · obtain ⟨R,pR,RQ,avoid,dim⟩ := ih tail sub
+      refine ⟨R,pR,RQ,?_,?_⟩
+      · intro y hy yfit
+        rcases List.mem_cons.mp hy with e|h
+        · subst y
+          exact hz (face_in_fits RQ yfit)
+        · exact avoid _ h yfit
+      · simp only [List.length_cons]
+        omega
+
+#print axioms faceIn_transitive
+#print axioms faceIn_relax_self
+#print axioms prime_equal_larger_implicant
+#print axioms rank_or_and_sum
+#print axioms hamming_shared_face_bound
+#print axioms cube_hamming_within_width
+#print axioms exists_separating_free_bit
+#print axioms face_in_chosen_facet
+#print axioms width_facet_exact_drop
+#print axioms choose_avoiding_subface
+
+end PrimeFlipSpacedDrops
+
+namespace PrimeFlipSpacedDrops
+open PrimeFlip PrimeFlipRankCap
+
+theorem old_prime_stays_iff_avoids {n : Nat} {f holes : Vertex n→Prop} {p : Face n}
+    (P : Prime f p) :
+    Prime (DeleteSet f holes) p ↔ ∀ z,Fits p z→¬holes z := by
+  constructor
+  · intro h z hz
+    exact (h.1 z hz).2
+  · intro good
+    refine ⟨fun z hz=>⟨P.1 z hz,good z hz⟩,?_⟩
+    intro i b atI el
+    exact P.2 i b atI (fun z hz=>(el z hz).1)
+
+theorem new_prime_old_parent_hits_deleted {n : Nat} {f holes : Vertex n→Prop}
+    {p Q : Face n} (pnew : Prime (DeleteSet f holes) p) (pold : ¬Prime f p)
+    (Qold : Prime f Q) (pQ : FaceIn p Q) :
+    ∃ z, holes z ∧ Fits Q z := by
+  apply Classical.byContradiction
+  intro no
+  have h : Imp (DeleteSet f holes) Q := by
+    intro z fz
+    exact ⟨Qold.1 _ fz,fun hz=>no ⟨z,hz,fz⟩⟩
+  have hEq := prime_equal_larger_implicant pnew pQ h
+  exact pold (hEq.symm ▸ Qold)
+
+theorem no_outside_block_hole_in_old_parent {n w r : Nat} {f : Vertex n→Prop}
+    {blocks : List (List (Vertex n))} (sep : Spacing blocks (w+r))
+    (cap : ∀ Q, Prime f Q→Width Q≤w) {Q : Face n} (Qold : Prime f Q)
+    {B C : List (Vertex n)} (bmem : B∈blocks) (cmem : C∈blocks) (diff : B≠C)
+    {z y : Vertex n} (zB : z∈B) (yC : y∈C) (zQ : Fits Q z) :
+    ¬Fits Q y := by
+  intro yQ
+  have high := sep B C bmem cmem diff z y zB yC
+  have cap0 := cap Q Qold
+  have below := cube_hamming_within_width zQ yQ
+  omega
+
+theorem pooled_new_prime_belongs_to_one_block {n w r : Nat} {f : Vertex n→Prop}
+    {blocks : List (List (Vertex n))}
+    (sep : Spacing blocks (w+r))
+    (cap : ∀ Q,Prime f Q→Width Q≤w) (bits : ∀ B,B∈blocks→B.length≤r)
+    {p : Face n} (pnew : Prime (DeleteSet f (BlockUnion blocks)) p) (pold : ¬Prime f p) :
+    ∃ B,B∈blocks ∧ Prime (DeleteSet f (fun x=>x∈B)) p := by
+  obtain ⟨Q,pQ,Qold⟩ := extend_prime f p (fun x fpx=>(pnew.1 x fpx).1)
+  obtain ⟨z,⟨B,Bmem,zB⟩,zQ⟩ := new_prime_old_parent_hits_deleted pnew pold Qold pQ
+  have avoidP (y : Vertex n) (h : y∈B) : ¬Fits p y :=
+    fun fy=>(pnew.1 y fy).2 ⟨B,Bmem,h⟩
+  obtain ⟨U,pU,UQ,Uavoid,Uwid⟩ := choose_avoiding_subface B avoidP pQ
+  have Utrue : Imp (DeleteSet f (BlockUnion blocks)) U := by
+    intro y fU
+    have yQ := face_in_fits UQ fU
+    refine ⟨Qold.1 y yQ,?_⟩
+    rintro ⟨C,Cmem,yC⟩
+    by_cases he : B=C
+    · subst C
+      exact Uavoid y yC fU
+    · exact no_outside_block_hole_in_old_parent sep cap Qold Bmem Cmem he zB yC zQ yQ
+  have eq := prime_equal_larger_implicant pnew pU Utrue
+  rw [←eq] at Uwid
+  have Qwid : Width Q≤Width p+r := by have br := bits B Bmem; omega
+  refine ⟨B,Bmem,⟨?_,?_⟩⟩
+  · intro y yp
+    exact ⟨(pnew.1 y yp).1,fun h=>avoidP y h yp⟩
+  · intro i d hi alt
+    obtain ⟨R,qR,Rold⟩ := extend_prime f (Relax p i) (fun y h=>(alt y h).1)
+    have pR := faceIn_transitive (faceIn_relax_self p i) qR
+    apply pnew.2 i d hi
+    intro y yr
+    refine ⟨(alt y yr).1,?_⟩
+    rintro ⟨C,Cmem,yC⟩
+    have e : B≠C := by
+      intro e
+      subst C
+      exact (alt y yr).2 yC
+    have high := sep B C Bmem Cmem e z y zB yC
+    have near := hamming_shared_face_bound pQ pR zQ (face_in_fits qR yr)
+    have rwid := cap R Rold
+    omega
+
+theorem single_block_new_prime_survives_pool {n w r : Nat} {f : Vertex n→Prop}
+    {blocks : List (List (Vertex n))} {B : List (Vertex n)} (Bmem : B∈blocks)
+    (sep : Spacing blocks (w+r)) (cap : ∀ Q,Prime f Q→Width Q≤w)
+    {p : Face n} (pnew : Prime (DeleteSet f (fun x=>x∈B)) p) (pold : ¬Prime f p) :
+    Prime (DeleteSet f (BlockUnion blocks)) p := by
+  obtain ⟨Q,pQ,Qold⟩ := extend_prime f p (fun x h=>(pnew.1 x h).1)
+  obtain ⟨z,zB,zQ⟩ := new_prime_old_parent_hits_deleted pnew pold Qold pQ
+  refine ⟨?_,?_⟩
+  · intro y yp
+    refine ⟨(pnew.1 y yp).1,?_⟩
+    rintro ⟨C,Cmem,yC⟩
+    by_cases e : B=C
+    · subst C
+      exact (pnew.1 _ yp).2 yC
+    · exact no_outside_block_hole_in_old_parent sep cap Qold Bmem Cmem e zB yC zQ (face_in_fits pQ yp)
+  · intro i d hi al
+    apply pnew.2 i d hi
+    intro y hyp
+    exact ⟨(al y hyp).1,fun h=>(al _ hyp).2 ⟨B,Bmem,h⟩⟩
+
+theorem new_prime_block_owner_unique {n w r : Nat} {f : Vertex n→Prop}
+    {blocks : List (List (Vertex n))} {B C : List (Vertex n)}
+    (Bmem : B∈blocks) (Cmem : C∈blocks)
+    (sep : Spacing blocks (w+r)) (cap : ∀ Q,Prime f Q→Width Q≤w)
+    {p : Face n} (PB : Prime (DeleteSet f (fun x=>x∈B)) p)
+    (PC : Prime (DeleteSet f (fun x=>x∈C)) p) (pold : ¬Prime f p) : B=C := by
+  by_cases e : B=C
+  · exact e
+  · obtain ⟨Q,pQ,Qold⟩ := extend_prime f p (fun x h=>(PB.1 x h).1)
+    obtain ⟨x,xB,xQ⟩ := new_prime_old_parent_hits_deleted PB pold Qold pQ
+    obtain ⟨y,yC,yQ⟩ := new_prime_old_parent_hits_deleted PC pold Qold pQ
+    exact (no_outside_block_hole_in_old_parent sep cap Qold Bmem Cmem e xB yC xQ yQ).elim
+
+theorem lost_prime_block_owner_unique {n w r : Nat} {f : Vertex n→Prop}
+    {blocks : List (List (Vertex n))} {B C : List (Vertex n)}
+    (Bmem : B∈blocks) (Cmem : C∈blocks)
+    (sep : Spacing blocks (w+r)) (cap : ∀ Q,Prime f Q→Width Q≤w)
+    {p : Face n} (P : Prime f p) (lostB : ¬Prime (DeleteSet f (fun x=>x∈B)) p)
+    (lostC : ¬Prime (DeleteSet f (fun x=>x∈C)) p) : B=C := by
+  by_cases e : B=C
+  · exact e
+  · have inB : ∃ x,x∈B ∧ Fits p x := by
+      apply Classical.byContradiction
+      intro no
+      apply lostB
+      exact (old_prime_stays_iff_avoids P).mpr (fun x hx hB=>no ⟨x,hB,hx⟩)
+    have inC : ∃ x,x∈C ∧ Fits p x := by
+      apply Classical.byContradiction
+      intro no
+      apply lostC
+      exact (old_prime_stays_iff_avoids P).mpr (fun x hx hC=>no ⟨x,hC,hx⟩)
+    obtain ⟨x,xB,xp⟩ := inB
+    obtain ⟨y,yC,yp⟩ := inC
+    exact (no_outside_block_hole_in_old_parent sep cap P Bmem Cmem e xB yC xp yp).elim
+
+theorem old_prime_lost_pool_iff_lost_one {n : Nat} {f : Vertex n→Prop} {p : Face n}
+    (P : Prime f p) (blocks : List (List (Vertex n))) :
+    (¬Prime (DeleteSet f (BlockUnion blocks)) p) ↔
+      ∃ B,B∈blocks ∧ ¬Prime (DeleteSet f (fun x=>x∈B)) p := by
+  constructor
+  · intro h
+    have W : ∃ x,BlockUnion blocks x ∧ Fits p x := by
+      apply Classical.byContradiction
+      intro no
+      apply h
+      exact (old_prime_stays_iff_avoids P).mpr (fun z hz hD=>no ⟨z,hD,hz⟩)
+    obtain ⟨x,⟨B,Bmem,xB⟩,xp⟩ := W
+    exact ⟨B,Bmem,fun stay=>(stay.1 x xp).2 xB⟩
+  · rintro ⟨B,Bmem,h⟩ stay
+    apply h
+    exact (old_prime_stays_iff_avoids P).mpr (fun x xP xB=>(stay.1 x xP).2 ⟨B,Bmem,xB⟩)
+
+#print axioms old_prime_stays_iff_avoids
+#print axioms new_prime_old_parent_hits_deleted
+#print axioms no_outside_block_hole_in_old_parent
+#print axioms pooled_new_prime_belongs_to_one_block
+#print axioms single_block_new_prime_survives_pool
+#print axioms new_prime_block_owner_unique
+#print axioms lost_prime_block_owner_unique
+#print axioms old_prime_lost_pool_iff_lost_one
+
+end PrimeFlipSpacedDrops
+
+namespace PrimeFlipSpacedDrops
+open PrimeFlip PrimeFlipRankCap PrimeFlipLubell
+
+noncomputable def FacePropCount (n : Nat) (P : Face n→Prop) : Nat :=
+  total (AllFaces n) (fun p=>Ind (P p))
+
+theorem primeCount_as_face_flag {n : Nat} (f : Vertex n→Prop) :
+    PrimeCount f=FacePropCount n (Prime f) := by
+  classical
+  unfold PrimeCount Score FacePropCount PList
+  rw [←Nat.mul_one ((AllFaces n).filter (fun q=>decide (Prime f q))).length,←total_const,total_filter]
+  apply total_pointwise_eq
+  intro p _
+  by_cases h : Prime f p <;> simp [Ind,h]
+
+theorem old_new_prime_count_identity {n : Nat} (f g : Vertex n→Prop) :
+    PrimeCount g+FacePropCount n (fun p=>Prime f p ∧ ¬Prime g p) =
+      PrimeCount f+FacePropCount n (fun p=>Prime g p ∧ ¬Prime f p) := by
+  rw [primeCount_as_face_flag g,primeCount_as_face_flag f]
+  unfold FacePropCount
+  rw [←total_add,←total_add]
+  apply total_pointwise_eq
+  intro p _
+  by_cases F : Prime f p <;> by_cases G : Prime g p <;> simp [Ind,F,G]
+
+theorem exact_unique_flag_sum {α : Type} (xs : List α) (P : α→Prop)
+    (nd : xs.Nodup) (one : ∀ x∈xs,∀ y∈xs,P x→P y→x=y) :
+    total xs (fun x=>Ind (P x))=Ind (∃ x,x∈xs ∧ P x) := by
+  classical
+  induction xs with
+  | nil => simp [Ind]
+  | cons x xs ih =>
+    have nd0 := List.nodup_cons.mp nd
+    by_cases yes : P x
+    · have W : ∃ y,y∈x::xs ∧ P y := ⟨x,List.mem_cons_self,yes⟩
+      have z : total xs (fun y=>Ind (P y))=0 := by
+        rw [←Nat.mul_zero xs.length,←total_const]
+        apply total_pointwise_eq
+        intro y hy
+        have no : ¬P y := by
+          intro yp
+          have eq := one x List.mem_cons_self y (List.mem_cons_of_mem _ hy) yes yp
+          exact nd0.1 (eq.symm ▸ hy)
+        simp [Ind,no]
+      rw [total_cons,z,Nat.add_zero]
+      unfold Ind
+      rw [if_pos yes,if_pos W]
+    · have ee : (∃ y,y∈x::xs ∧ P y) ↔ (∃ y,y∈xs ∧ P y) := by
+        constructor
+        · rintro ⟨y,hy,yp⟩
+          rcases List.mem_cons.mp hy with e|ev
+          · exact (yes (e ▸ yp)).elim
+          · exact ⟨y,ev,yp⟩
+        · rintro ⟨y,hy,yp⟩
+          exact ⟨y,List.mem_cons_of_mem _ hy,yp⟩
+      have Q := ih nd0.2 (fun x hx y hy px py=>one x (List.mem_cons_of_mem _ hx)
+        y (List.mem_cons_of_mem _ hy) px py)
+      rw [total_cons,Q,(show Ind (P x)=0 by simp [Ind,yes]),Nat.zero_add]
+      exact congrArg Ind (propext ee.symm)
+
+noncomputable def LostCount {n : Nat} (f : Vertex n→Prop) (holes : Vertex n→Prop) : Nat :=
+  FacePropCount n (fun p=>Prime f p ∧ ¬Prime (DeleteSet f holes) p)
+
+noncomputable def NewCount {n : Nat} (f : Vertex n→Prop) (holes : Vertex n→Prop) : Nat :=
+  FacePropCount n (fun p=>Prime (DeleteSet f holes) p ∧ ¬Prime f p)
+
+theorem spaced_pooled_new_exact_sum {n w r : Nat} {f : Vertex n→Prop}
+    {blocks : List (List (Vertex n))} (nd : blocks.Nodup)
+    (sep : Spacing blocks (w+r)) (cap : ∀ Q,Prime f Q→Width Q≤w)
+    (sizes : ∀ B,B∈blocks→B.length≤r) :
+    NewCount f (BlockUnion blocks) = total blocks (fun B=>NewCount f (fun x=>x∈B)) := by
+  unfold NewCount FacePropCount
+  rw [←total_exchange]
+  apply total_pointwise_eq
+  intro p _
+  have uniq (B : List (Vertex n)) (hb : B∈blocks) (C : List (Vertex n)) (hc : C∈blocks)
+      (bp : Prime (DeleteSet f (fun x=>x∈B)) p ∧ ¬Prime f p)
+      (cp : Prime (DeleteSet f (fun x=>x∈C)) p ∧ ¬Prime f p) : B=C :=
+    new_prime_block_owner_unique hb hc sep cap bp.1 cp.1 bp.2
+  rw [exact_unique_flag_sum blocks _ nd uniq]
+  apply congrArg Ind
+  apply propext
+  constructor
+  · rintro ⟨h,no⟩
+    obtain ⟨B,hb,pr⟩ := pooled_new_prime_belongs_to_one_block sep cap sizes h no
+    exact ⟨B,hb,pr,no⟩
+  · rintro ⟨B,hb,pr,no⟩
+    exact ⟨single_block_new_prime_survives_pool hb sep cap pr no,no⟩
+
+theorem spaced_pooled_lost_exact_sum {n w r : Nat} {f : Vertex n→Prop}
+    {blocks : List (List (Vertex n))} (nd : blocks.Nodup)
+    (sep : Spacing blocks (w+r)) (cap : ∀ Q,Prime f Q→Width Q≤w) :
+    LostCount f (BlockUnion blocks) = total blocks (fun B=>LostCount f (fun x=>x∈B)) := by
+  unfold LostCount FacePropCount
+  rw [←total_exchange]
+  apply total_pointwise_eq
+  intro p _
+  have uniq (B : List (Vertex n)) (hb : B∈blocks) (C : List (Vertex n)) (hc : C∈blocks)
+      (bp : Prime f p ∧ ¬Prime (DeleteSet f (fun x=>x∈B)) p)
+      (cp : Prime f p ∧ ¬Prime (DeleteSet f (fun x=>x∈C)) p) : B=C :=
+    lost_prime_block_owner_unique hb hc sep cap bp.1 bp.2 cp.2
+  rw [exact_unique_flag_sum blocks _ nd uniq]
+  apply congrArg Ind
+  apply propext
+  constructor
+  · rintro ⟨h,no⟩
+    obtain ⟨B,hb,pr⟩ := (old_prime_lost_pool_iff_lost_one h blocks).mp no
+    exact ⟨B,hb,h,pr⟩
+  · rintro ⟨B,hb,h,pr⟩
+    exact ⟨h,(old_prime_lost_pool_iff_lost_one h blocks).mpr ⟨B,hb,pr⟩⟩
+
+theorem separated_deletion_blocks_exact_count {n w r : Nat} {f : Vertex n→Prop}
+    {blocks : List (List (Vertex n))} (nd : blocks.Nodup)
+    (sep : Spacing blocks (w+r)) (cap : ∀ Q,Prime f Q→Width Q≤w)
+    (sizes : ∀ B,B∈blocks→B.length≤r) :
+    PrimeCount (DeleteSet f (BlockUnion blocks))+total blocks (fun _=>PrimeCount f) =
+    PrimeCount f+total blocks (fun B=>PrimeCount (DeleteSet f (fun x=>x∈B))) := by
+  have G : PrimeCount (DeleteSet f (BlockUnion blocks))+LostCount f (BlockUnion blocks) =
+      PrimeCount f+NewCount f (BlockUnion blocks) :=
+    old_new_prime_count_identity f _
+  have H : total blocks (fun B=>PrimeCount (DeleteSet f (fun x=>x∈B))+LostCount f (fun x=>x∈B)) =
+      total blocks (fun B=>PrimeCount f+NewCount f (fun x=>x∈B)) := by
+    apply total_pointwise_eq
+    intro B _
+    exact old_new_prime_count_identity f _
+  rw [total_add,total_add,←spaced_pooled_new_exact_sum nd sep cap sizes,←spaced_pooled_lost_exact_sum nd sep cap] at H
+  omega
+
+theorem separated_deletion_blocks_no_increase {n w r : Nat} {f : Vertex n→Prop}
+    {blocks : List (List (Vertex n))} (nd : blocks.Nodup)
+    (sep : Spacing blocks (w+r)) (cap : ∀ Q,Prime f Q→Width Q≤w)
+    (sizes : ∀ B,B∈blocks→B.length≤r)
+    (step : ∀ B,B∈blocks→PrimeCount (DeleteSet f (fun x=>x∈B))≤PrimeCount f) :
+    PrimeCount (DeleteSet f (BlockUnion blocks))≤PrimeCount f := by
+  have h := separated_deletion_blocks_exact_count nd sep cap sizes
+  have le := total_pointwise_le blocks (fun B=>PrimeCount (DeleteSet f (fun x=>x∈B)))
+    (fun _=>PrimeCount f) step
+  omega
+
+#print axioms primeCount_as_face_flag
+#print axioms old_new_prime_count_identity
+#print axioms exact_unique_flag_sum
+#print axioms spaced_pooled_new_exact_sum
+#print axioms spaced_pooled_lost_exact_sum
+#print axioms separated_deletion_blocks_exact_count
+#print axioms separated_deletion_blocks_no_increase
+
+end PrimeFlipSpacedDrops
