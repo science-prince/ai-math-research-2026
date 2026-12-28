@@ -1,0 +1,26 @@
+'PrimeFlipChainHeads.fits_principal_face' depends on axioms: [propext]
+'PrimeFlipChainHeads.zero_face_fits' does not depend on any axioms
+'PrimeFlipChainHeads.singleton_below_of_true' depends on axioms: [propext]
+'PrimeFlipChainHeads.relaxed_zero_face_vertices' depends on axioms: [propext, Quot.sound]
+'PrimeFlipChainHeads.row_ready_mono' does not depend on any axioms
+'PrimeFlipChainHeads.ready_of_pair_prime' depends on axioms: [propext]
+'PrimeFlipChainHeads.lower_head_has_strict_singleton_obstruction' depends on axioms: [propext, Quot.sound]
+'PrimeFlipChainHeads.bounded_predicate_attains_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipChainHeads.some_true_coordinate_if_not_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipChainHeads.visible_lower_head_forces_missing_singleton_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrimeFlipChainHeads.cube_top_keys_visible_strict_special_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrimeFlipChainHeads.strict_chain_has_new_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipChainHeads.fixed_special_row_visible_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipChainHeads.expanded_top_is_coordinate_antichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipChainHeads.expanded_top_omits_singleton_if_lower_seen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrimeFlipRectangleChains.peel_point_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipRectangleChains.peel_point_recovers' depends on axioms: [propext, Quot.sound]
+'PrimeFlipRectangleChains.peel_same_index_is_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipRectangleChains.peel_rank_interval_centred' depends on axioms: [propext, Classical.choice, Quot.sound]
+STRICT_IMPORT_EXIT 0

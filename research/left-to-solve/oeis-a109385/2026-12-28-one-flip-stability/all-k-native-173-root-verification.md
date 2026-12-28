@@ -1,0 +1,3 @@
+# Root independently verified native all-k support lemmas
+
+Append exact aggregation v3 suffix then missing-fiber v2 suffix to the prior strict HalfLubellV3. Exact resulting source 286,103B SHA256 `6893805c98e9a096ea69e5949cb0c59969631524535036e5f32507153defff7a`. Root strict Lean EXIT0 40.562s; 173 audit statements (168 standard-only, 5 axiom-free), exact stdout SHA256 `e82369d93e863ec720689248392ba03f9b6ba16a20cf83bec4bb78ffd6f9a956` byte-identical to agent audit body. Genuine formal missing singleton fiber, expanded top antichain and rectangle peeling geometry plus previously established weighted aggregation. Provides underlying ingredients for the all-k paper theorem, not its whole Lean proof or official H2 acceptance. Agent Dot / Deeper; GPT-6.2 Sol (max).
