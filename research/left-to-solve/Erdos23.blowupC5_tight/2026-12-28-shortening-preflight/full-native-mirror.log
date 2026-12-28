@@ -1,0 +1,10 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Command: lean --trust=0 -j1 -M2300 -DwarningAsError=true --stdin
+SHA256 1a4d900e63a03a92e1ee7284d71239e3fdfb4bf72f556e78f9bf358063a9132b; 9781 bytes
+'_private._stdin.0.Mirror.uniq_nodup' depends on axioms: [propext]
+'_private._stdin.0.Mirror.oddCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.blowupC5_tight_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mirror.blowupC5_tight_native_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 SECONDS 20.546 PEAK_RSS_KiB 1632944
+
+Scope: Both complete statements are native semantic mirrors (Core Fin, explicit quotient, deduplicated finite missing edge list). No Mathlib .olean or official stock verdict. 
