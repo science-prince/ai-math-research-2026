@@ -1,0 +1,280 @@
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+def FlipCoord {n : Nat} (x : Vertex n) (i : Fin n) : Vertex n := Put x i (!(x i))
+
+theorem flip_first_vertex {n : Nat} (b : Bool) (x : Vertex n) :
+    FlipCoord (PreVertex b x) 0=PreVertex (!b) x := by
+  funext i
+  induction i using Fin.cases with
+  | zero => simp [FlipCoord,Put]
+  | succ j => simp [FlipCoord,Put,Fin.succ_ne_zero]; rfl
+
+theorem flip_next_vertex {n : Nat} (b : Bool) (x : Vertex n) (j : Fin n) :
+    FlipCoord (PreVertex b x) j.succ=PreVertex b (FlipCoord x j) := by
+  funext i
+  induction i using Fin.cases with
+  | zero => simp [FlipCoord,Put,Ne.symm (Fin.succ_ne_zero j)]
+  | succ l =>
+    change (if l.succ=j.succ then !x j else x l) = (if l=j then !x j else x l)
+    simp only [Fin.succ_inj]
+
+theorem sum_flip_permutation {n : Nat} (i : Fin n) (v : Vertex n→Nat) :
+    total (allVertices n) (fun x=>v (FlipCoord x i)) = total (allVertices n) v := by
+  induction n with
+  | zero => exact Fin.elim0 i
+  | succ n ih =>
+    rw [allVertices,total_append,total_append,total_map,total_map,total_map,total_map]
+    induction i using Fin.cases with
+    | zero =>
+      simp only [flip_first_vertex,Bool.not_false,Bool.not_true]
+      exact Nat.add_comm _ _
+    | succ j =>
+      simp only [flip_next_vertex]
+      rw [ih j (fun x=>v (PreVertex false x)),ih j (fun x=>v (PreVertex true x))]
+
+noncomputable def DownDegree {n : Nat} (A : Vertex n→Prop) (y : Vertex n) : Nat :=
+  total (List.finRange n) (fun i=>Ind (y i=false ∧ A (Put y i true)))
+
+noncomputable def UpDegree {n : Nat} (A : Vertex n→Prop) (y : Vertex n) : Nat :=
+  total (List.finRange n) (fun i=>Ind (y i=true ∧ A (Put y i false)))
+
+noncomputable def SelectionMass {n : Nat} (A : Vertex n→Prop) : Nat :=
+  total (allVertices n) (fun x=>Ind (A x))
+
+theorem toggle_bit_ind {n : Nat} (A : Vertex n→Prop) (x : Vertex n) (i : Fin n) (b : Bool) :
+    Ind ((FlipCoord x i) i= !b ∧ A (Put (FlipCoord x i) i b)) = Ind (x i=b ∧ A x) := by
+  apply ind_congr
+  have he : (FlipCoord x i) i= !(x i) := by simp [FlipCoord,Put]
+  have fix (h : x i=b) : Put (FlipCoord x i) i b=x := by
+    funext j
+    by_cases e : j=i
+    · subst j; simp [Put,h]
+    · simp [Put,FlipCoord,e]
+  constructor
+  · rintro ⟨l,r⟩
+    have h : x i=b := by rw [he] at l; cases xi : x i <;> cases b <;> simp_all
+    exact ⟨h,by rwa [fix h] at r⟩
+  · rintro ⟨l,r⟩
+    exact ⟨by rw [he,l],by rwa [fix l]⟩
+
+theorem coordinate_mass_true {n : Nat} (x : Vertex n) :
+    total (List.finRange n) (fun i=>Ind (x i=true)) = Rank x := by
+  rw [rank_count_finRange]
+  calc
+    _ = total (List.finRange n) (fun i=>if x i then 1 else 0) :=
+      total_pointwise_eq _ _ _ (fun i _=>by cases x i <;> simp [Ind])
+    _ = total ((List.finRange n).filter x) (fun _=>1) := (total_filter _ _ _).symm
+    _ = _ := by simp [total_const]
+
+theorem coordinate_mass_false {n : Nat} (x : Vertex n) :
+    total (List.finRange n) (fun i=>Ind (x i=false)) = n-Rank x := by
+  calc
+    _ = total (List.finRange n) (fun i=>Ind (PrimeFlip.Neg x i=true)) :=
+      total_pointwise_eq _ _ _ (fun i _=>ind_congr (by cases h : x i <;> simp [PrimeFlip.Neg,h]))
+    _ = _ := by rw [coordinate_mass_true]; have := rank_neg x; omega
+
+theorem generic_direction_incidence {n : Nat} (A : Vertex n→Prop) (b : Bool) :
+    total (allVertices n) (fun y=>total (List.finRange n) (fun i=>Ind (y i= !b ∧ A (Put y i b)))) =
+      total (allVertices n) (fun x=>total (List.finRange n) (fun i=>Ind (x i=b ∧ A x))) := by
+  rw [total_exchange,total_exchange (allVertices n)]
+  apply total_pointwise_eq
+  intro i _
+  let v : Vertex n→Nat := fun x=>Ind (x i= !b ∧ A (Put x i b))
+  calc
+    _ = total (allVertices n) (fun x=>v (FlipCoord x i)) := (sum_flip_permutation i v).symm
+    _ = _ := total_pointwise_eq _ _ _ (fun x _=>toggle_bit_ind A x i b)
+
+theorem exact_down_degree_sum {n : Nat} (A : Vertex n→Prop) {t : Nat}
+    (only : ∀ x, A x→Rank x=t) :
+    total (allVertices n) (DownDegree A) = SelectionMass A*t := by
+  have ge := generic_direction_incidence A true
+  change total (allVertices n) (DownDegree A) =
+    total (allVertices n) (fun x=>total (List.finRange n) (fun i=>Ind (x i=true ∧ A x))) at ge
+  rw [ge,SelectionMass,←total_mul_constant]
+  apply total_pointwise_eq
+  intro x _
+  by_cases h : A x
+  · rw [show Ind (A x)=1 by simp [Ind,h],Nat.one_mul,←only x h,←coordinate_mass_true]
+    apply total_pointwise_eq
+    intro i _
+    exact ind_congr (and_iff_left h)
+  · rw [show Ind (A x)=0 by simp [Ind,h],Nat.zero_mul]
+    calc
+      _ = total (List.finRange n) (fun _=>0) := total_pointwise_eq _ _ _ (fun i _=>by simp [Ind,h])
+      _ = 0 := by simp [total_const]
+
+theorem exact_up_degree_sum {n : Nat} (A : Vertex n→Prop) {t : Nat}
+    (only : ∀ x, A x→Rank x=t) :
+    total (allVertices n) (UpDegree A) = SelectionMass A*(n-t) := by
+  have ge := generic_direction_incidence A false
+  change total (allVertices n) (UpDegree A) =
+    total (allVertices n) (fun x=>total (List.finRange n) (fun i=>Ind (x i=false ∧ A x))) at ge
+  rw [ge,SelectionMass,←total_mul_constant]
+  apply total_pointwise_eq
+  intro x _
+  by_cases h : A x
+  · rw [show Ind (A x)=1 by simp [Ind,h],Nat.one_mul,←only x h,←coordinate_mass_false]
+    apply total_pointwise_eq
+    intro i _
+    exact ind_congr (and_iff_left h)
+  · rw [show Ind (A x)=0 by simp [Ind,h],Nat.zero_mul]
+    calc
+      _ = total (List.finRange n) (fun _=>0) := total_pointwise_eq _ _ _ (fun i _=>by simp [Ind,h])
+      _ = 0 := by simp [total_const]
+
+theorem down_degree_positive {n : Nat} (A : Vertex n→Prop) (y : Vertex n) :
+    0<DownDegree A y ↔ UpperShadowAt A y := by
+  constructor
+  · intro pos
+    apply Classical.byContradiction
+    intro hn
+    apply (Nat.not_lt_zero 0)
+    calc
+      0 < DownDegree A y := pos
+      _ = total (List.finRange n) (fun _=>0) := total_pointwise_eq _ _ _ (fun i _=>by
+        have he : ¬(y i=false ∧ A (Put y i true)) := fun h=>hn ⟨i,h⟩
+        simp [Ind,he])
+      _ = 0 := by simp [total_const]
+  · rintro ⟨i,hi,hA⟩
+    exact indicator_ge_one _ _ i (by simp) ⟨hi,hA⟩
+
+theorem up_degree_positive {n : Nat} (A : Vertex n→Prop) (y : Vertex n) :
+    0<UpDegree A y ↔ LowerShadowAt A y := by
+  constructor
+  · intro pos
+    apply Classical.byContradiction
+    intro hn
+    apply (Nat.not_lt_zero 0)
+    calc
+      0 < UpDegree A y := pos
+      _ = total (List.finRange n) (fun _=>0) := total_pointwise_eq _ _ _ (fun i _=>by
+        have he : ¬(y i=true ∧ A (Put y i false)) := fun h=>hn ⟨i,h⟩
+        simp [Ind,he])
+      _ = 0 := by simp [total_const]
+  · rintro ⟨i,hi,hA⟩
+    exact indicator_ge_one _ _ i (by simp) ⟨hi,hA⟩
+
+noncomputable def DownShadowMass {n : Nat} (A : Vertex n→Prop) : Nat :=
+  total (allVertices n) (fun x=>Ind (UpperShadowAt A x))
+
+noncomputable def UpShadowMass {n : Nat} (A : Vertex n→Prop) : Nat :=
+  total (allVertices n) (fun x=>Ind (LowerShadowAt A x))
+
+theorem down_shadow_cap_bound {n : Nat} (A : Vertex n→Prop) {t K : Nat}
+    (only : ∀ x, A x→Rank x=t) (cap : ∀ x, DownDegree A x≤K) :
+    SelectionMass A*t ≤ DownShadowMass A*K := by
+  rw [←exact_down_degree_sum A only,DownShadowMass,←total_mul_constant]
+  apply total_pointwise_le
+  intro x _
+  by_cases h : UpperShadowAt A x
+  · simp [Ind,h,cap x]
+  · have zero : DownDegree A x=0 := by
+      have hn : ¬0<DownDegree A x := fun po=>h ((down_degree_positive A x).mp po)
+      omega
+    rw [zero]
+    exact Nat.zero_le _
+
+theorem up_shadow_cap_bound {n : Nat} (A : Vertex n→Prop) {t K : Nat}
+    (only : ∀ x, A x→Rank x=t) (cap : ∀ x, UpDegree A x≤K) :
+    SelectionMass A*(n-t) ≤ UpShadowMass A*K := by
+  rw [←exact_up_degree_sum A only,UpShadowMass,←total_mul_constant]
+  apply total_pointwise_le
+  intro x _
+  by_cases h : LowerShadowAt A x
+  · simp [Ind,h,cap x]
+  · have zero : UpDegree A x=0 := by
+      have hn : ¬0<UpDegree A x := fun po=>h ((up_degree_positive A x).mp po)
+      omega
+    rw [zero]
+    exact Nat.zero_le _
+
+#print axioms sum_flip_permutation
+#print axioms generic_direction_incidence
+#print axioms exact_down_degree_sum
+#print axioms exact_up_degree_sum
+#print axioms down_degree_positive
+#print axioms up_degree_positive
+#print axioms down_shadow_cap_bound
+#print axioms up_shadow_cap_bound
+
+theorem list_length_at_most_two {α : Type} (xs : List α) (nd : xs.Nodup)
+    (no : ∀ i j k, i∈xs → j∈xs → k∈xs → i≠j → i≠k → j≠k → False) :
+    xs.length≤2 := by
+  cases xs with
+  | nil => simp
+  | cons a xs =>
+    cases xs with
+    | nil => simp
+    | cons b xs =>
+      cases xs with
+      | nil => simp
+      | cons c xs =>
+        obtain ⟨ha,nd⟩ := List.nodup_cons.mp nd
+        obtain ⟨hb,_⟩ := List.nodup_cons.mp nd
+        exact False.elim (no a b c (by simp) (by simp) (by simp)
+          (fun e=>ha (by simp [e])) (fun e=>ha (by simp [e])) (fun e=>hb (by simp [e])))
+
+noncomputable def DirectionIndices {n : Nat} (A : Vertex n→Prop) (x : Vertex n) (b : Bool) : List (Fin n) :=
+  (List.finRange n).filter (fun i=>@decide (x i= !b ∧ A (Put x i b)) (Classical.propDecidable _))
+
+theorem direction_indices_length {n : Nat} (A : Vertex n→Prop) (x : Vertex n) (b : Bool) :
+    (DirectionIndices A x b).length =
+      total (List.finRange n) (fun i=>Ind (x i= !b ∧ A (Put x i b))) := by
+  unfold DirectionIndices
+  rw [←Nat.mul_one ((List.filter _ _).length),←total_const,total_filter]
+  apply total_pointwise_eq
+  intro i _
+  by_cases h : x i= !b ∧ A (Put x i b) <;> simp [Ind,h]
+
+theorem triangle_cap_two {n : Nat} {A : Vertex n→Prop} (cap : LocalCapTwo A)
+    (x : Vertex n) : DownDegree A x≤2 ∧ UpDegree A x≤2 := by
+  have bound (b : Bool) : (DirectionIndices A x b).length≤2 := by
+    have nd : (DirectionIndices A x b).Nodup := List.Pairwise.filter _ (List.nodup_finRange n)
+    apply list_length_at_most_two _ nd
+    intro i j k hi hj hk ij ik jk
+    have h1 : x i= !b ∧ A (Put x i b) := by simpa [DirectionIndices] using hi
+    have h2 : x j= !b ∧ A (Put x j b) := by simpa [DirectionIndices] using hj
+    have h3 : x k= !b ∧ A (Put x k b) := by simpa [DirectionIndices] using hk
+    exact cap x i j k b ij ik jk h1.1 h2.1 h3.1 ⟨h1.2,h2.2,h3.2⟩
+  have d := bound true
+  have p := bound false
+  rw [direction_indices_length] at d p
+  exact ⟨d,p⟩
+
+theorem exact_degree_two_incidence {α : Type} (xs : List α) (d : α→Nat) (P : α→Prop)
+    (pos : ∀ x, 0<d x ↔ P x) (cap : ∀ x, d x≤2) :
+    total xs d = total xs (fun x=>Ind (P x)) + total xs (fun x=>Ind (d x=2)) := by
+  rw [←total_add]
+  apply total_pointwise_eq
+  intro x _
+  have h := cap x
+  have lr : d x=0 ∨ d x=1 ∨ d x=2 := by omega
+  rcases lr with (a|a|a)
+  · have hn : ¬P x := fun p=>(Nat.not_lt_zero 0) (by simpa [a] using (pos x).mpr p)
+    simp [Ind,a,hn]
+  · have pp : P x := (pos x).mp (by omega)
+    simp [Ind,a,pp]
+  · have pp : P x := (pos x).mp (by omega)
+    simp [Ind,a,pp]
+
+theorem triangle_down_shadow_exact {n : Nat} (A : Vertex n→Prop) {t : Nat}
+    (only : ∀ x, A x→Rank x=t) (cap : LocalCapTwo A) :
+    SelectionMass A*t =
+      DownShadowMass A+total (allVertices n) (fun x=>Ind (DownDegree A x=2)) := by
+  rw [←exact_down_degree_sum A only]
+  exact exact_degree_two_incidence _ _ _ (down_degree_positive A) (fun x=>(triangle_cap_two cap x).1)
+
+theorem triangle_up_shadow_exact {n : Nat} (A : Vertex n→Prop) {t : Nat}
+    (only : ∀ x, A x→Rank x=t) (cap : LocalCapTwo A) :
+    SelectionMass A*(n-t) =
+      UpShadowMass A+total (allVertices n) (fun x=>Ind (UpDegree A x=2)) := by
+  rw [←exact_up_degree_sum A only]
+  exact exact_degree_two_incidence _ _ _ (up_degree_positive A) (fun x=>(triangle_cap_two cap x).2)
+
+#print axioms triangle_cap_two
+#print axioms exact_degree_two_incidence
+#print axioms triangle_down_shadow_exact
+#print axioms triangle_up_shadow_exact
+end PrimeFlipRankAdd
