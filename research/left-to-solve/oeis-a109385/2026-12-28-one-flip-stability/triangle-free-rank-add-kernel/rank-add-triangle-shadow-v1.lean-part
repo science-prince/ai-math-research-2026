@@ -1,0 +1,363 @@
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains
+
+def RankedAdd {n : Nat} (u : Nat→Prop) (t : Nat) (A : Vertex n→Prop) : Vertex n→Prop :=
+  fun x => u (Rank x) ∨ (Rank x=t ∧ A x)
+
+def LocalCapTwo {n : Nat} (A : Vertex n→Prop) : Prop :=
+  ∀ (x : Vertex n) (i j k : Fin n) (b : Bool), i≠j → i≠k → j≠k →
+    x i= !b → x j= !b → x k= !b →
+    ¬(A (Put x i b) ∧ A (Put x j b) ∧ A (Put x k b))
+
+theorem raise_rank_fits {n : Nat} {q : Face n} {x : Vertex n}
+    (hx : Fits q x) (h : Rank x < Hi q) :
+    ∃ i, q i=none ∧ x i=false ∧ Fits q (Put x i true) ∧ Rank (Put x i true)=Rank x+1 := by
+  change Rank x < Rank (HiV q) at h
+  obtain ⟨i,hhi,hx0⟩ := strict_rank_witness h
+  have hi : q i=none := by
+    cases e : q i with
+    | none => rfl
+    | some b =>
+      cases b
+      · simp [HiV,e] at hhi
+      · exact False.elim (Bool.noConfusion (hx0.symm.trans (hx i true e)))
+  refine ⟨i,hi,hx0,put_fits_free i true hi hx,?_⟩
+  simpa [hx0,Bit] using rank_put x i true
+
+theorem lower_rank_fits {n : Nat} {q : Face n} {x : Vertex n}
+    (hx : Fits q x) (h : Lo q < Rank x) :
+    ∃ i, q i=none ∧ x i=true ∧ Fits q (Put x i false) ∧ Rank (Put x i false)+1=Rank x := by
+  change Rank (LoV q) < Rank x at h
+  obtain ⟨i,hx1,hlo⟩ := strict_rank_witness h
+  have hi : q i=none := by
+    cases e : q i with
+    | none => rfl
+    | some b =>
+      cases b
+      · exact False.elim (Bool.noConfusion (hx1.symm.trans (hx i false e)))
+      · simp [LoV,e] at hlo
+  refine ⟨i,hi,hx1,put_fits_free i false hi hx,?_⟩
+  simpa [hx1,Bit] using rank_put x i false
+
+theorem rank_set_true {n : Nat} {x : Vertex n} {i : Fin n} (hi : x i=false) :
+    Rank (Put x i true)=Rank x+1 := by simpa [hi,Bit] using rank_put x i true
+
+theorem rank_set_false {n : Nat} {x : Vertex n} {i : Fin n} (hi : x i=true) :
+    Rank (Put x i false)+1=Rank x := by simpa [hi,Bit] using rank_put x i false
+
+theorem upper_rank_triangle {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (ht : ¬u t) (cap : LocalCapTwo A) {q : Face n}
+    (imp : Imp (RankedAdd u t A) q) (lo : Lo q<t) (hi : t+2≤Hi q) : False := by
+  obtain ⟨x,hx,rx⟩ := rank_achieved q (t-1) (by omega) (by omega)
+  obtain ⟨i,qi,xi,h1,r1⟩ := raise_rank_fits hx (by omega)
+  obtain ⟨j,qj,x1j,h2,r2⟩ := raise_rank_fits h1 (by omega)
+  obtain ⟨k,qk,x2k,_,_⟩ := raise_rank_fits h2 (by omega)
+  have ji : j≠i := by
+    intro e; subst j; simp [Put] at x1j
+  have kj : k≠j := by
+    intro e; subst k; simp [Put] at x2k
+  have ki : k≠i := by
+    intro e; subst k; simp [Put,ji.symm] at x2k
+  have xj : x j=false := by simpa [Put,ji] using x1j
+  have xk : x k=false := by simpa [Put,kj,ki] using x2k
+  have act (d : Fin n) (qd : q d=none) (xd : x d=false) : A (Put x d true) := by
+    have eq := rank_set_true xd
+    have rt : Rank (Put x d true)=t := by omega
+    rcases imp _ (put_fits_free d true qd hx) with h | h
+    · exact False.elim (ht (by simpa [rt] using h))
+    · exact h.2
+  exact cap x i j k true ji.symm ki.symm kj.symm xi xj xk
+    ⟨act i qi xi,act j qj xj,act k qk xk⟩
+
+theorem lower_rank_triangle {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (ht : ¬u t) (cap : LocalCapTwo A) {q : Face n}
+    (imp : Imp (RankedAdd u t A) q) (lo : Lo q+2≤t) (hi : t<Hi q) : False := by
+  obtain ⟨x,hx,rx⟩ := rank_achieved q (t+1) (by omega) (by omega)
+  obtain ⟨i,qi,xi,h1,r1⟩ := lower_rank_fits hx (by omega)
+  obtain ⟨j,qj,x1j,h2,r2⟩ := lower_rank_fits h1 (by omega)
+  obtain ⟨k,qk,x2k,_,_⟩ := lower_rank_fits h2 (by omega)
+  have ji : j≠i := by
+    intro e; subst j; simp [Put] at x1j
+  have kj : k≠j := by
+    intro e; subst k; simp [Put] at x2k
+  have ki : k≠i := by
+    intro e; subst k; simp [Put,ji.symm] at x2k
+  have xj : x j=true := by simpa [Put,ji] using x1j
+  have xk : x k=true := by simpa [Put,kj,ki] using x2k
+  have act (d : Fin n) (qd : q d=none) (xd : x d=true) : A (Put x d false) := by
+    have eq := rank_set_false xd
+    have rt : Rank (Put x d false)=t := by omega
+    rcases imp _ (put_fits_free d false qd hx) with h | h
+    · exact False.elim (ht (by simpa [rt] using h))
+    · exact h.2
+  exact cap x i j k false ji.symm ki.symm kj.symm xi xj xk
+    ⟨act i qi xi,act j qj xj,act k qk xk⟩
+
+theorem crossing_shape_exact {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (ht : ¬u t) (cap : LocalCapTwo A) {q : Face n}
+    (imp : Imp (RankedAdd u t A) q) (lo : Lo q<t) (hi : t<Hi q) :
+    Lo q+1=t ∧ Hi q=t+1 := by
+  have noHi : ¬t+2≤Hi q := fun h => upper_rank_triangle ht cap imp lo h
+  have noLo : ¬Lo q+2≤t := fun l => lower_rank_triangle ht cap imp l hi
+  omega
+
+theorem crossing_true_is_prime {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (ht : ¬u t) (cap : LocalCapTwo A) {q : Face n}
+    (imp : Imp (RankedAdd u t A) q) (lo : Lo q<t) (hi : t<Hi q) :
+    Prime (RankedAdd u t A) q := by
+  refine ⟨imp,?_⟩
+  intro i b hb ex
+  obtain ⟨a,c⟩ := crossing_shape_exact ht cap imp lo hi
+  have la := lo_relax q i
+  have hc := hi_relax q i
+  have rl : Lo (Relax q i)<t := by cases b <;> simp [hb] at la <;> omega
+  have rh : t<Hi (Relax q i) := by rw [hc]; omega
+  obtain ⟨al,ch⟩ := crossing_shape_exact ht cap ex rl rh
+  cases b <;> simp [hb] at la hc <;> omega
+
+#print axioms raise_rank_fits
+#print axioms lower_rank_fits
+#print axioms upper_rank_triangle
+#print axioms lower_rank_triangle
+#print axioms crossing_shape_exact
+#print axioms crossing_true_is_prime
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains
+
+def PointMeet {n : Nat} (x y : Vertex n) : Vertex n := fun i => x i && y i
+def PointJoin {n : Nat} (x y : Vertex n) : Vertex n := fun i => x i || y i
+
+theorem rank_two_middle_points {n : Nat} {q : Face n} (sz : Hi q=Lo q+2) :
+    ∃ x y : Vertex n, x≠y ∧ q=Span (PointMeet x y) (PointJoin x y) ∧
+      ∀ z : Vertex n, (Fits q z ∧ Rank z=Lo q+1) ↔ (z=x ∨ z=y) := by
+  have lr : Rank (LoV q)=Lo q := rfl
+  obtain ⟨i,qi,li,fi,ri⟩ := raise_rank_fits (loV_fits q) (by change Lo q<Hi q; omega)
+  obtain ⟨j,qj,lj',fij,rij⟩ := raise_rank_fits fi (by omega)
+  have ji : j≠i := by
+    intro e; subst j
+    simp [Put] at lj'
+  have lj : (LoV q) j=false := by simpa [Put,ji] using lj'
+  let x := Put (LoV q) i true
+  let y := Put (LoV q) j true
+  have xi : x i=true := by simp [x,Put]
+  have yj : y j=true := by simp [y,Put]
+  have yi : y i=false := by simp [y,Put,ji.symm,li]
+  have fy : Fits q y := put_fits_free j true qj (loV_fits q)
+  have ry : Rank y=Lo q+1 := rank_set_true lj
+  have htop : HiV q=Put x j true := by
+    symm
+    apply rank_at_high fij
+    rw [rij,ri,lr,sz]
+  have norm (k : Fin n) (ki : k≠i) (kj : k≠j) : HiV q k=(LoV q) k := by
+    rw [htop]
+    simp [x,Put,ki,kj]
+  have hxne : x≠y := by
+    intro eq
+    have e : x i = y i := congrFun eq i
+    rw [xi,yi] at e
+    contradiction
+  have hm : PointMeet x y=LoV q := by
+    funext k
+    by_cases ki : k=i
+    · subst k; simp [PointMeet,xi,yi,li]
+    · by_cases kj : k=j
+      · subst k; simp [PointMeet,x,Put,ji,lj,yj]
+      · cases e : (LoV q) k <;> simp [PointMeet,x,y,Put,ki,kj,e]
+  have hj : PointJoin x y=HiV q := by
+    funext k
+    rw [htop]
+    by_cases kj : k=j
+    · subst k; simp [PointJoin,yj,Put]
+    · by_cases ki : k=i
+      · subst k; simp [PointJoin,Put,kj,xi]
+      · simp [PointJoin,Put,kj,x,y,ki]
+  have spanEq : q=Span (PointMeet x y) (PointJoin x y) := by
+    have hh0 : Below (PointMeet x y) (PointJoin x y) := by
+      intro s
+      cases hx : x s <;> cases hy : y s <;> simp [PointMeet,PointJoin,hx,hy]
+    have hh := span_endpoints hh0
+    exact endpoints_determine (hm.symm.trans hh.1.symm) (hj.symm.trans hh.2.symm)
+  refine ⟨x,y,hxne,spanEq,?_⟩
+  intro z
+  constructor
+  · rintro ⟨fz,rz⟩
+    have down := (between_iff_fits.mp fz).1
+    have up := (between_iff_fits.mp fz).2
+    have eq (k : Fin n) (ki : k≠i) (kj : k≠j) : z k=(LoV q) k := by
+      cases e : (LoV q) k
+      · cases a : z k
+        · rfl
+        · have hh := up k a
+          rw [norm k ki kj,e] at hh
+          contradiction
+      · exact down k e
+    cases zi : z i <;> cases zj : z j
+    · exfalso
+      have ze : z=(LoV q) := by
+        funext k
+        by_cases ki : k=i
+        · subst k; exact zi.trans li.symm
+        · by_cases kj : k=j
+          · subst k; exact zj.trans lj.symm
+          · exact eq k ki kj
+      have := congrArg Rank ze
+      omega
+    · right
+      funext k
+      by_cases ki : k=i
+      · subst k; exact zi.trans yi.symm
+      · by_cases kj : k=j
+        · subst k; exact zj.trans yj.symm
+        · simpa [y,Put,kj] using eq k ki kj
+    · left
+      funext k
+      by_cases ki : k=i
+      · subst k; exact zi.trans xi.symm
+      · by_cases kj : k=j
+        · subst k; simpa [x,Put,ji,lj] using zj
+        · simpa [x,Put,ki] using eq k ki kj
+    · exfalso
+      have ze : z=HiV q := by
+        funext k
+        rw [htop]
+        by_cases kj : k=j
+        · subst k; simpa [Put] using zj
+        · by_cases ki : k=i
+          · subst k; simpa [Put,ji.symm,xi] using zi
+          · simpa [Put,kj,x,ki] using eq k ki kj
+      have e := congrArg Rank ze
+      change Rank z=Hi q at e
+      omega
+  · rintro (rfl|rfl)
+    · exact ⟨fi,ri⟩
+    · exact ⟨fy,ry⟩
+
+theorem crossing_pair_exact {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (ht : ¬u t) (cap : LocalCapTwo A) {q : Face n}
+    (imp : Imp (RankedAdd u t A) q) (lo : Lo q<t) (hi : t<Hi q) :
+    ∃ x y : Vertex n, x≠y ∧ A x ∧ A y ∧ q=Span (PointMeet x y) (PointJoin x y) ∧
+      ∀ z : Vertex n, (Fits q z ∧ Rank z=t) ↔ (z=x ∨ z=y) := by
+  obtain ⟨a,b⟩ := crossing_shape_exact ht cap imp lo hi
+  obtain ⟨x,y,ne,e,h⟩ := rank_two_middle_points (q := q) (by omega)
+  have eq (z : Vertex n) : (Fits q z ∧ Rank z=t) ↔ (z=x ∨ z=y) := by rw [←a,h]
+  have active (z : Vertex n) (hyp : z=x ∨ z=y) : A z := by
+    obtain ⟨fz,rz⟩ := (eq z).mpr hyp
+    rcases imp z fz with hh | hh
+    · exact False.elim (ht (by simpa [rz] using hh))
+    · exact hh.2
+  exact ⟨x,y,ne,active x (Or.inl rfl),active y (Or.inr rfl),e,eq⟩
+
+theorem candidate_imp_from_pair {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (uLo : u (t-1)) (uHi : u (t+1)) {q : Face n} (l : Lo q+1=t) (h : Hi q=t+1)
+    (mid : ∀ x, Fits q x → Rank x=t → A x) :
+    Imp (RankedAdd u t A) q := by
+  intro x hx
+  obtain ⟨lw,hi⟩ := rank_fits hx
+  by_cases e : Rank x=t
+  · exact Or.inr ⟨e,mid x hx e⟩
+  · refine Or.inl ?_
+    have rang : Rank x=t-1 ∨ Rank x=t+1 := by omega
+    rcases rang with (r|r)
+    · rwa [r]
+    · rwa [r]
+
+theorem candidate_prime_from_pair {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (ht : ¬u t) (cap : LocalCapTwo A) (uLo : u (t-1)) (uHi : u (t+1))
+    {q : Face n} (l : Lo q+1=t) (h : Hi q=t+1)
+    (mid : ∀ x, Fits q x → Rank x=t → A x) : Prime (RankedAdd u t A) q :=
+  crossing_true_is_prime ht cap (candidate_imp_from_pair uLo uHi l h mid) (by omega) (by omega)
+
+#print axioms rank_two_middle_points
+#print axioms crossing_pair_exact
+#print axioms candidate_imp_from_pair
+#print axioms candidate_prime_from_pair
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipEdge
+
+def LowerShadowAt {n : Nat} (A : Vertex n→Prop) (x : Vertex n) : Prop :=
+  ∃ i, x i=true ∧ A (Put x i false)
+
+def UpperShadowAt {n : Nat} (A : Vertex n→Prop) (x : Vertex n) : Prop :=
+  ∃ i, x i=false ∧ A (Put x i true)
+
+theorem hiVertex_relax_as_put {n : Nat} (q : Face n) (i : Fin n) :
+    HiV (Relax q i)=Put (HiV q) i true := by
+  funext j
+  by_cases e : j=i <;> simp [HiV,Relax,Put,e]
+
+theorem old_relax_exact_upper {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    {q : Face n} (old : Prime (Sym u) q) {i : Fin n} (hb : q i=some false) :
+    Imp (RankedAdd u t A) (Relax q i) ↔ t=Hi q+1 ∧ A (Put (HiV q) i true) := by
+  obtain ⟨body,_,next⟩ := prime_sym_iff.mp old
+  have rl : Lo (Relax q i)=Lo q := by simpa [hb] using lo_relax q i
+  have rh : Hi (Relax q i)=Hi q+1 := by simp [hi_relax,hb]
+  have off : ¬u (Hi q+1) := next (by have hn := hi_le_n (Relax q i); omega)
+  constructor
+  · intro imp
+    have hp := imp _ (hiV_fits (Relax q i))
+    have rr : Rank (HiV (Relax q i))=Hi q+1 := rh
+    rcases hp with hu | ⟨rt,ha⟩
+    · exact False.elim (off (by simpa [rr] using hu))
+    · exact ⟨rt.symm.trans rr,by rwa [hiVertex_relax_as_put] at ha⟩
+  · rintro ⟨tt,aa⟩ x hx
+    have ⟨h1,h2⟩ := rank_fits hx
+    by_cases e : Rank x=Hi q+1
+    · have he : x=HiV (Relax q i) := rank_at_high hx (e.trans rh.symm)
+      refine Or.inr ⟨e.trans tt.symm,?_⟩
+      rwa [he,hiVertex_relax_as_put]
+    · exact Or.inl (body _ (by omega) (by omega))
+
+theorem old_relax_exact_lower {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    {q : Face n} (old : Prime (Sym u) q) {i : Fin n} (hb : q i=some true) :
+    Imp (RankedAdd u t A) (Relax q i) ↔ t+1=Lo q ∧ A (Put (LoV q) i false) := by
+  obtain ⟨body,prev,_⟩ := prime_sym_iff.mp old
+  have rl : Lo (Relax q i)+1=Lo q := by simpa [hb] using lo_relax q i
+  have rh : Hi (Relax q i)=Hi q := by simp [hi_relax,hb]
+  have off : ¬u (Lo q-1) := prev (by omega)
+  constructor
+  · intro imp
+    have hp := imp _ (loV_fits (Relax q i))
+    have rr : Rank (LoV (Relax q i))=Lo q-1 := by change Lo (Relax q i)=Lo q-1; omega
+    rcases hp with hu | ⟨rt,ha⟩
+    · exact False.elim (off (by simpa [rr] using hu))
+    · exact ⟨by omega,by rwa [loV_relax_as_put] at ha⟩
+  · rintro ⟨tt,aa⟩ x hx
+    have ⟨h1,h2⟩ := rank_fits hx
+    by_cases e : Rank x=t
+    · have he : x=LoV (Relax q i) := rank_at_low hx (by omega)
+      refine Or.inr ⟨e,?_⟩
+      rwa [he,loV_relax_as_put]
+    · exact Or.inl (body _ (by omega) (by omega))
+
+theorem old_loss_exact {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    {q : Face n} (old : Prime (Sym u) q) :
+    ¬Prime (RankedAdd u t A) q ↔
+      (t+1=Lo q ∧ LowerShadowAt A (LoV q)) ∨ (t=Hi q+1 ∧ UpperShadowAt A (HiV q)) := by
+  constructor
+  · intro lost
+    apply Classical.byContradiction
+    intro bad
+    apply lost
+    refine ⟨fun x hx=>Or.inl (old.1 x hx),?_⟩
+    intro i b hb imp
+    cases b
+    · obtain ⟨r,h⟩ := (old_relax_exact_upper old hb).mp imp
+      exact bad (Or.inr ⟨r,i,by simp [HiV,hb],h⟩)
+    · obtain ⟨r,h⟩ := (old_relax_exact_lower old hb).mp imp
+      exact bad (Or.inl ⟨r,i,by simp [LoV,hb],h⟩)
+  · intro hit np
+    rcases hit with (⟨rt,i,hi,hA⟩|⟨rt,i,hi,hA⟩)
+    · have e : q i=some true := by simpa [LoV] using hi
+      exact np.2 i true e ((old_relax_exact_lower old e).mpr ⟨rt,hA⟩)
+    · have e : q i=some false := by simpa [HiV] using hi
+      exact np.2 i false e ((old_relax_exact_upper old e).mpr ⟨rt,hA⟩)
+
+#print axioms old_relax_exact_upper
+#print axioms old_relax_exact_lower
+#print axioms old_loss_exact
+end PrimeFlipRankAdd
