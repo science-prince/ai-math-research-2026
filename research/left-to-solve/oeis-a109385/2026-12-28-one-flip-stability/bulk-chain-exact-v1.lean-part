@@ -1,0 +1,403 @@
+
+namespace PrimeFlipBulk
+open PrimeFlip
+open PrimeFlipRankCap
+open PrimeFlipChains
+
+def Fibre {d m : Nat} (f : Vertex d → Vertex m → Prop) (r : Face d) : Vertex m → Prop :=
+  fun y => ∀ x, Fits r x → f x y
+
+def PairPrime {d m : Nat} (f : Vertex d → Vertex m → Prop) (r : Face d) (q : Face m) : Prop :=
+  Prime (Fibre f r) q ∧
+    ∀ i b, r i = some b → ¬ Imp (Fibre f (Relax r i)) q
+
+noncomputable def RowPrimes {d m : Nat} (f : Vertex d → Vertex m → Prop) (r : Face d) :
+    List (Face m) :=
+  (AllFaces m).filter (fun q => @decide (PairPrime f r q) (Classical.propDecidable _))
+
+theorem mem_rowPrimes {d m : Nat} {f : Vertex d→Vertex m→Prop} {r : Face d} {q : Face m} :
+    q ∈ RowPrimes f r ↔ PairPrime f r q := by simp [RowPrimes,all_faces_complete]
+
+noncomputable def BulkCount {d m : Nat} (f : Vertex d → Vertex m → Prop) : Nat :=
+  total (AllFaces d) (fun r => (RowPrimes f r).length)
+
+def Profiled {d m : Nat} (f : Vertex d → Vertex m → Prop) (c : MaxChain m) :
+    Vertex d → Vertex m → Prop :=
+  fun x y => f x (c.vertex (Rank y))
+
+theorem square_complete_fibre {d m : Nat} {f : Vertex d → Vertex m → Prop}
+    (h : ∀ x, SquareComplete (f x)) (r : Face d) : SquareComplete (Fibre f r) := by
+  intro y i j hij yi yj hy hyi hyij x hx
+  exact h x y i j hij yi yj (hy x hx) (hyi x hx) (hyij x hx)
+
+theorem fibre_profile {d m : Nat} (f : Vertex d→Vertex m→Prop) (c : MaxChain m) (r : Face d) :
+    Fibre (Profiled f c) r = Sym (fun k => Fibre f r (c.vertex k)) := by
+  rfl
+
+theorem visible_pair_carried {d m : Nat} {f : Vertex d → Vertex m → Prop}
+    (comp : ∀ x, SquareComplete (f x)) {r : Face d} {q : Face m}
+    (h : PairPrime f r q) (c : MaxChain m) (hv : Visible c q) :
+    PairPrime (Profiled f c) r q := by
+  refine ⟨?_,?_⟩
+  · rw [fibre_profile]
+    exact visible_prime_of_profile (square_complete_chain_saturated (square_complete_fibre comp r) c) h.1 hv
+  · intro i b hi hb
+    apply h.2 i b hi
+    intro z zq
+    have sat := square_complete_chain_saturated (square_complete_fibre comp (Relax r i)) c
+    apply sat (Lo q) (Hi q) (lo_le_hi _) (hi_le_n _)
+    · intro k ak kb
+      obtain ⟨y,hy,ry⟩ := rank_achieved q k ak kb
+      have hh := hb y hy
+      rw [fibre_profile] at hh
+      change Fibre f (Relax r i) (c.vertex (Rank y)) at hh
+      rwa [ry] at hh
+    · rw [←hv.1]
+      exact (between_iff_fits.mp zq).1
+    · rw [←hv.2]
+      exact (between_iff_fits.mp zq).2
+
+theorem pair_prime_same_ranks {d m : Nat} {u : Vertex d→Nat→Prop} {r : Face d}
+    {q p : Face m} (h : PairPrime (fun x y => u x (Rank y)) r q)
+    (same : SameRanks q p) : PairPrime (fun x y => u x (Rank y)) r p := by
+  let a (k : Nat) := ∀ x, Fits r x → u x k
+  have hf : Fibre (fun x (y : Vertex m) => u x (Rank y)) r = Sym a := rfl
+  refine ⟨?_,?_⟩
+  · rw [hf]
+    have hq := h.1
+    rw [hf] at hq
+    apply prime_sym_iff.mpr
+    simpa only [same.1,same.2] using prime_sym_iff.mp hq
+  · intro i b hri hp
+    apply h.2 i b hri
+    let ur (k : Nat) := ∀ x, Fits (Relax r i) x → u x k
+    have e : Fibre (fun x (y : Vertex m) => u x (Rank y)) (Relax r i) = Sym ur := rfl
+    rw [e] at hp ⊢
+    apply imp_sym_iff.mpr
+    simpa only [same.1,same.2] using imp_sym_iff.mp hp
+
+theorem visible_row_charge {d m : Nat} (f : Vertex d→Vertex m→Prop)
+    (comp : ∀ x, SquareComplete (f x)) (r : Face d) (c : MaxChain m) :
+    total (RowPrimes f r) (fun q => Charged q c) ≤ (RowPrimes (Profiled f c) r).length := by
+  classical
+  let G := RowPrimes f r
+  let S := RowPrimes (Profiled f c) r
+  let J : Face m → Face m → Nat := fun q p =>
+    @ite Nat (Visible c q ∧ SameRanks q p) (Classical.propDecidable _) 1 0
+  have nodes : G.Nodup := (all_faces_nodup m).filter _
+  have row : ∀ q ∈ G, Charged q c = total S (J q) := by
+    intro q hq
+    have hqp := mem_rowPrimes.mp hq
+    by_cases hv : Visible c q
+    · have p := visible_pair_carried comp hqp c hv
+      unfold Charged
+      rw [if_pos hv]
+      change Weight q = total ((AllFaces m).filter (fun a =>
+        @decide (PairPrime (Profiled f c) r a) (Classical.propDecidable _))) (J q)
+      rw [total_filter]
+      apply total_pointwise_eq
+      intro a ha
+      by_cases hsame : SameRanks q a
+      · have pp : PairPrime (Profiled f c) r a := pair_prime_same_ranks
+          (u := fun x k => f x (c.vertex k)) p hsame
+        simp [J,hv,hsame,pp]
+      · simp [J,hv,hsame]
+    · unfold Charged
+      rw [if_neg hv]
+      symm
+      calc
+        total S (J q) = total S (fun _ => 0) := total_pointwise_eq _ _ _ (by
+          intro p hp; simp [J,hv])
+        _ = 0 := by simp [total_const]
+  have col (p : Face m) : total G (fun q => J q p) ≤ 1 := by
+    apply count_indicator_atMostOne G (fun q => Visible c q ∧ SameRanks q p) nodes
+    rintro x y ⟨xv,xs⟩ ⟨yv,ys⟩
+    exact visible_unique c xv yv ⟨xs.1.trans ys.1.symm,xs.2.trans ys.2.symm⟩
+  change total G (fun q => Charged q c) ≤ S.length
+  calc
+    _ = total G (fun q => total S (J q)) := total_pointwise_eq _ _ _ row
+    _ = total S (fun p => total G (fun q => J q p)) := total_exchange G S J
+    _ ≤ total S (fun _ => 1) := total_pointwise_le _ _ _ (fun p _ => col p)
+    _ = S.length := by simp [total_const]
+
+theorem exact_row_sum {d m : Nat} (f : Vertex d→Vertex m→Prop) (r : Face d) :
+    total (chainCatalog m) (fun c => total (RowPrimes f r) (fun q => Charged q c)) =
+      (RowPrimes f r).length*(chainCatalog m).length := by
+  rw [←total_exchange _ _ (fun q c => Charged q c)]
+  calc
+    _ = total (RowPrimes f r) (fun _ => (chainCatalog m).length) :=
+      total_pointwise_eq _ _ _ (fun q _ => exact_catalog_incidence q)
+    _ = _ := total_const _ _
+
+theorem bulk_count_le_rank_profile {d m : Nat} (f : Vertex d→Vertex m→Prop)
+    (comp : ∀ x, SquareComplete (f x)) (B : Nat)
+    (upper : ∀ u : Vertex d→Nat→Prop, BulkCount (fun x (y : Vertex m) => u x (Rank y)) ≤ B) :
+    BulkCount f ≤ B := by
+  let rows := AllFaces d
+  let cat := chainCatalog m
+  let charges : Face d → MaxChain m → Nat := fun r c =>
+    total (RowPrimes f r) (fun q => Charged q c)
+  let L := cat.length
+  have hpos : 0 < L := catalog_nonempty m
+  have bound : BulkCount f*L ≤ L*B := calc
+    _ = total rows (fun r => (RowPrimes f r).length*L) :=
+      (total_mul_constant rows _ L).symm
+    _ = total rows (fun r => total cat (charges r)) :=
+      total_pointwise_eq _ _ _ (fun r _ => (exact_row_sum f r).symm)
+    _ = total cat (fun c => total rows (fun r => charges r c)) :=
+      total_exchange rows cat charges
+    _ ≤ total cat (fun _ => B) := total_pointwise_le _ _ _ (by
+      intro c hc
+      have one : total rows (fun r => charges r c) ≤ BulkCount (Profiled f c) :=
+        total_pointwise_le _ _ _ (fun r _ => visible_row_charge f comp r c)
+      exact Nat.le_trans one (upper (fun x k => f x (c.vertex k))))
+    _ = _ := total_const cat B
+  apply Nat.le_of_mul_le_mul_left _ hpos
+  rwa [Nat.mul_comm L (BulkCount f)]
+
+#print axioms square_complete_fibre
+#print axioms visible_pair_carried
+#print axioms pair_prime_same_ranks
+#print axioms visible_row_charge
+#print axioms exact_row_sum
+#print axioms bulk_count_le_rank_profile
+end PrimeFlipBulk
+
+namespace PrimeFlipBulk
+open PrimeFlip
+open PrimeFlipRankCap
+open PrimeFlipChains
+
+def Joint {α : Type} {d m : Nat} (l : Fin d → α) (r : Fin m → α) : Fin (d+m) → α :=
+  Fin.addCases l r
+
+def Outer {α : Type} {d m : Nat} (x : Fin (d+m) → α) : Fin d → α :=
+  fun i => x (Fin.castAdd m i)
+
+def Inner {α : Type} {d m : Nat} (x : Fin (d+m) → α) : Fin m → α :=
+  fun i => x (Fin.natAdd d i)
+
+@[simp] theorem joint_outer_eval {α : Type} {d m : Nat}
+    (l : Fin d→α) (r : Fin m→α) (i : Fin d) : Joint l r (Fin.castAdd m i)=l i :=
+  Fin.addCases_left i
+
+@[simp] theorem joint_inner_eval {α : Type} {d m : Nat}
+    (l : Fin d→α) (r : Fin m→α) (i : Fin m) : Joint l r (Fin.natAdd d i)=r i :=
+  Fin.addCases_right i
+
+@[simp] theorem outer_joint {α : Type} {d m : Nat} (l : Fin d→α) (r : Fin m→α) :
+    Outer (Joint l r)=l := by funext i; simp [Outer]
+
+@[simp] theorem inner_joint {α : Type} {d m : Nat} (l : Fin d→α) (r : Fin m→α) :
+    Inner (Joint l r)=r := by funext i; simp [Inner]
+
+theorem joint_decompose {α : Type} {d m : Nat} (x : Fin (d+m)→α) :
+    Joint (Outer (d:=d) x) (Inner (m:=m) x)=x := by
+  funext i
+  refine Fin.addCases (fun j => ?_) (fun j => ?_) i
+  · simp [Outer]
+  · simp [Inner]
+
+theorem joint_injective {α : Type} {d m : Nat} {l l' : Fin d→α} {r r' : Fin m→α}
+    (h : Joint l r=Joint l' r') : l=l' ∧ r=r' := by
+  refine ⟨?_,?_⟩
+  · simpa using congrArg (Outer (d:=d) (m:=m)) h
+  · simpa using congrArg (Inner (d:=d) (m:=m)) h
+
+def JoinedTruth {d m : Nat} (f : Vertex d→Vertex m→Prop) : Vertex (d+m)→Prop :=
+  fun x => f (Outer x) (Inner x)
+
+theorem fits_joint {d m : Nat} {r : Face d} {q : Face m} {x : Vertex (d+m)} :
+    Fits (Joint r q) x ↔ Fits r (Outer x) ∧ Fits q (Inner x) := by
+  constructor
+  · intro h
+    exact ⟨fun i b hb => h (Fin.castAdd m i) b (by simpa using hb),
+      fun i b hb => h (Fin.natAdd d i) b (by simpa using hb)⟩
+  · rintro ⟨hl,hr⟩ i
+    refine Fin.addCases (fun j => ?_) (fun j => ?_) i
+    · intro b hb
+      exact hl j b (by simpa using hb)
+    · intro b hb
+      exact hr j b (by simpa using hb)
+
+theorem cast_ne_natAdd {d m : Nat} (i : Fin d) (j : Fin m) :
+    Fin.castAdd m i ≠ Fin.natAdd d j := by
+  intro h
+  have he := congrArg Fin.val h
+  simp at he
+  omega
+
+theorem relax_joint_outer {d m : Nat} (r : Face d) (q : Face m) (i : Fin d) :
+    Relax (Joint r q) (Fin.castAdd m i)=Joint (Relax r i) q := by
+  funext k
+  refine Fin.addCases (fun j => ?_) (fun j => ?_) k
+  · by_cases h : j=i
+    · subst j; simp [Relax]
+    · have h' : Fin.castAdd m j ≠ Fin.castAdd m i := by
+        intro e; apply h; exact Fin.ext (congrArg (fun z : Fin (d+m) => z.val) e)
+      simp [Relax,h,h']
+  · simp [Relax,Ne.symm (cast_ne_natAdd i j)]
+
+theorem relax_joint_inner {d m : Nat} (r : Face d) (q : Face m) (i : Fin m) :
+    Relax (Joint r q) (Fin.natAdd d i)=Joint r (Relax q i) := by
+  funext k
+  refine Fin.addCases (fun j => ?_) (fun j => ?_) k
+  · simp [Relax,cast_ne_natAdd j i]
+  · by_cases h : j=i
+    · subst j; simp [Relax]
+    · have h' : Fin.natAdd d j ≠ Fin.natAdd d i := by
+        intro e; apply h; apply Fin.ext
+        have he := congrArg Fin.val e
+        simp at he
+        omega
+      simp [Relax,h,h']
+
+theorem implication_joint {d m : Nat} {f : Vertex d→Vertex m→Prop}
+    {r : Face d} {q : Face m} :
+    Imp (JoinedTruth f) (Joint r q) ↔ Imp (Fibre f r) q := by
+  constructor
+  · intro h y hy x hx
+    have hh : Fits (Joint r q) (Joint x y) := fits_joint.mpr (by simpa using And.intro hx hy)
+    simpa [JoinedTruth] using h (Joint x y) hh
+  · intro h x hx
+    obtain ⟨hxL,hxR⟩ := fits_joint.mp hx
+    exact h (Inner x) hxR (Outer x) hxL
+
+theorem prime_joint {d m : Nat} {f : Vertex d→Vertex m→Prop} {r : Face d} {q : Face m} :
+    Prime (JoinedTruth f) (Joint r q) ↔ PairPrime f r q := by
+  constructor
+  · intro P
+    refine ⟨⟨implication_joint.mp P.1,?_⟩,?_⟩
+    · intro i b hi hb
+      apply P.2 (Fin.natAdd d i) b (by simpa using hi)
+      rw [relax_joint_inner]
+      exact implication_joint.mpr hb
+    · intro i b hi hb
+      apply P.2 (Fin.castAdd m i) b (by simpa using hi)
+      rw [relax_joint_outer]
+      exact implication_joint.mpr hb
+  · intro p
+    refine ⟨implication_joint.mpr p.1.1,?_⟩
+    intro i
+    refine Fin.addCases (fun j => ?_) (fun j => ?_) i
+    · intro b hi hb
+      rw [relax_joint_outer] at hb
+      exact p.2 j b (by simpa using hi) (implication_joint.mp hb)
+    · intro b hi hb
+      rw [relax_joint_inner] at hb
+      exact p.1.2 j b (by simpa using hi) (implication_joint.mp hb)
+
+noncomputable def PairList {d m : Nat} (f : Vertex d→Vertex m→Prop) :
+    List (Face d × Face m) :=
+  (AllFaces d).flatMap (fun r => (RowPrimes f r).map (fun q => (r,q)))
+
+theorem pairList_len {d m : Nat} (f : Vertex d→Vertex m→Prop) :
+    (PairList f).length = BulkCount f := by
+  unfold BulkCount PairList
+  have l : ∀ s : List (Face d),
+      (s.flatMap (fun r => (RowPrimes f r).map (fun q => (r,q)))).length =
+        total s (fun r => (RowPrimes f r).length) := by
+    intro s
+    induction s with
+    | nil => rfl
+    | cons a s ih => rw [List.flatMap_cons,List.length_append,List.length_map,total_cons,ih]
+  exact l _
+
+theorem mem_pairList {d m : Nat} {f : Vertex d→Vertex m→Prop} {p : Face d × Face m} :
+    p ∈ PairList f ↔ PairPrime f p.1 p.2 := by
+  constructor
+  · intro h
+    obtain ⟨r,hr,hs⟩ := List.mem_flatMap.mp h
+    obtain ⟨q,hq,he⟩ := List.mem_map.mp hs
+    rw [←he]
+    exact mem_rowPrimes.mp hq
+  · intro h
+    apply List.mem_flatMap.mpr
+    exact ⟨p.1,all_faces_complete _,List.mem_map.mpr ⟨p.2,mem_rowPrimes.mpr h,rfl⟩⟩
+
+theorem pairList_nodup {d m : Nat} (f : Vertex d→Vertex m→Prop) : (PairList f).Nodup := by
+  have aux : ∀ s : List (Face d), s.Nodup →
+      (s.flatMap (fun r => (RowPrimes f r).map (fun q => (r,q)))).Nodup := by
+    intro s ns
+    induction s with
+    | nil => simp
+    | cons a s ih =>
+      simp only [List.flatMap_cons,List.Nodup,List.pairwise_append]
+      refine ⟨?_,ih (List.nodup_cons.mp ns).2,?_⟩
+      · exact List.Pairwise.map _ (fun q r neq e => neq (congrArg Prod.snd e))
+          ((all_faces_nodup m).filter _)
+      · intro p hp q hq he
+        obtain ⟨u,hu,eu⟩ := List.mem_map.mp hp
+        obtain ⟨v,hv,hw⟩ := List.mem_flatMap.mp hq
+        obtain ⟨w,_,ew⟩ := List.mem_map.mp hw
+        have hv_eq : a = v := congrArg Prod.fst (eu.trans (he.trans ew.symm))
+        exact (List.nodup_cons.mp ns).1 (by simpa only [←hv_eq] using hv)
+  exact aux _ (all_faces_nodup d)
+
+theorem joined_count {d m : Nat} (f : Vertex d→Vertex m→Prop) :
+    PrimeCount (JoinedTruth f) = BulkCount f := by
+  classical
+  rw [←pairList_len f]
+  let A := PList (AllFaces (d+m)) (JoinedTruth f)
+  let B := PairList f
+  change A.length = B.length
+  apply Nat.le_antisymm
+  · apply length_le_by_map A B ((all_faces_nodup (d+m)).filter _)
+      (fun p => (Outer (d:=d) p,Inner (m:=m) p))
+    · intro p hp
+      apply mem_pairList.mpr
+      apply prime_joint.mp
+      rw [joint_decompose]
+      exact (mem_plist.mp hp).2
+    · intro p q e
+      rw [←joint_decompose (d:=d) (m:=m) p,←joint_decompose (d:=d) (m:=m) q]
+      have h1 : Outer (d:=d) p = Outer (d:=d) q := congrArg Prod.fst e
+      have h2 : Inner (m:=m) p = Inner (m:=m) q := congrArg Prod.snd e
+      rw [h1,h2]
+  · apply length_le_by_map B A (pairList_nodup f)
+      (fun p => Joint p.1 p.2)
+    · intro p hp
+      apply mem_plist.mpr
+      exact ⟨all_faces_complete _,prime_joint.mpr (mem_pairList.mp hp)⟩
+    · intro p q e
+      obtain ⟨l,r⟩ := joint_injective e
+      exact Prod.ext l r
+
+theorem joined_profile_bound {d m : Nat} (f : Vertex d→Vertex m→Prop)
+    (comp : ∀ x, SquareComplete (f x)) (B : Nat)
+    (upper : ∀ u : Vertex d→Nat→Prop,
+      PrimeCount (JoinedTruth (fun x (y : Vertex m) => u x (Rank y))) ≤ B) :
+    PrimeCount (JoinedTruth f) ≤ B := by
+  rw [joined_count]
+  apply bulk_count_le_rank_profile f comp B
+  intro u
+  rw [←joined_count]
+  exact upper u
+
+def BulkTurn {d m : Nat} (v : Vertex m) (f : Vertex d→Vertex m→Prop) :
+    Vertex d→Vertex m→Prop :=
+  fun x y => f x (TurnVertex v y)
+
+theorem bulk_turn_joint {d m : Nat} (v : Vertex m) (f : Vertex d→Vertex m→Prop) :
+    JoinedTruth (BulkTurn v f) = TurnTruth (Joint (fun _ : Fin d => false) v) (JoinedTruth f) := by
+  funext x
+  have h₁ : Outer (TurnVertex (Joint (fun _ : Fin d => false) v) x) = Outer x := by
+    funext i; simp [Outer,TurnVertex,Tone]
+  have h₂ : Inner (TurnVertex (Joint (fun _ : Fin d => false) v) x) = TurnVertex v (Inner x) := by
+    funext i; simp [Inner,TurnVertex]
+  simp [JoinedTruth,BulkTurn,TurnTruth,h₁,h₂]
+
+theorem joined_common_orientation_profile_bound {d m : Nat} (f : Vertex d→Vertex m→Prop)
+    (v : Vertex m) (comp : ∀ x, SquareComplete (BulkTurn v f x)) (B : Nat)
+    (upper : ∀ u : Vertex d→Nat→Prop,
+      PrimeCount (JoinedTruth (fun x (y : Vertex m) => u x (Rank y))) ≤ B) :
+    PrimeCount (JoinedTruth f) ≤ B := by
+  rw [←turn_count_invariant (Joint (fun _ : Fin d => false) v) (JoinedTruth f),←bulk_turn_joint]
+  exact joined_profile_bound (BulkTurn v f) comp B upper
+
+#print axioms prime_joint
+#print axioms pairList_nodup
+#print axioms joined_count
+#print axioms joined_profile_bound
+#print axioms joined_common_orientation_profile_bound
+end PrimeFlipBulk
