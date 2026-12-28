@@ -32,8 +32,7 @@ def H2 : Prop :=
 
 theorem main : H1 → H2 → OMA.R_oeis_a109385_R1_H2_R1.H2 := by
   classical
-  intro h1 h2
-  intro n f hn hbin
+  intro h1 h2 n f hn hbin
   by_cases hs : symmetric f = true
   · exact Finset.le_sup (f := primeCount) (Finset.mem_filter.mpr
       ⟨OMA.R_oeis_a109385_R1.in_functions f, hs⟩)

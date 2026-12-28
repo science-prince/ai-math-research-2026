@@ -8,7 +8,7 @@ mkdir -p "$RESULT"
 BASE=e73ac3f44e22267b9a8719912477fb5924a3a2ef
 TARGET='reductions/oeis-a109385.R1.H2.R1.H2.R1.lean'
 PARENT='reductions/oeis-a109385.R1.H2.R1.lean'
-CANDIDATE_SHA=fa250af6da745d2b4e0e7ee1d521258788593e3d4fea52b303bb419cd0aa78e6
+CANDIDATE_SHA=b8748e97d48bca452aaa139d2c48c6fe98c944497092cc9177b2f6c3585a65c9
 trap 'rc=$?; printf "RUN_EXIT=%s\n" "$rc" | tee "$RESULT/job-exit.txt"; exit "$rc"' EXIT
 echo BEGIN; nproc; free -h; df -h .
 sha256sum "$ROOT/ci-candidate.lean"
@@ -22,9 +22,17 @@ git -C "$OMA" remote add origin https://github.com/lefttosolve2/open-math-agents
 git -C "$OMA" config remote.origin.promisor true
 git -C "$OMA" config remote.origin.partialclonefilter blob:none
 git -C "$OMA" fetch --depth 1 --filter=blob:none origin "$BASE"
+# Prefetch the exact required tree paths in a single normal batch after the
+# initial metadata fetch. Avoid many implicit per-blob promisor requests.
+git -C "$OMA" ls-tree -r FETCH_HEAD -- tools/ data/ "$PARENT" reductions/oeis-a109385.R1.lean statements/oeis-a109385.lean | awk '$2=="blob" {print $3}' | sort -u > "$work/oma-batch-blobs.txt"
+count="$(wc -l < "$work/oma-batch-blobs.txt")"
+echo "OMA_BATCH_BLOBS=$count"
+test "$count" -gt 0
+test "$count" -le 128
+git -C "$OMA" fetch --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none origin --stdin < "$work/oma-batch-blobs.txt"
 git -C "$OMA" sparse-checkout init --no-cone
 git -C "$OMA" sparse-checkout set --no-cone /tools/ /data/ "/$PARENT" /reductions/oeis-a109385.R1.lean /statements/oeis-a109385.lean
-git -C "$OMA" checkout -q --detach FETCH_HEAD
+GIT_NO_LAZY_FETCH=1 git -C "$OMA" checkout -q --detach FETCH_HEAD
 test "$(git -C "$OMA" rev-parse HEAD)" = "$BASE"
 cd "$OMA"
 printf '%s\n' "$BASE" > "$RESULT/upstream-commit.txt"
@@ -50,7 +58,7 @@ cd "$FC"
 lake env lean --version | tee "$RESULT/lean-version.txt"
 lake exe cache get
 cd "$OMA"
-export OMA_FC="$FC" OMA_CHECK_GIT_SOURCE=1 OMA_LINT_MERGED=1
+export OMA_FC="$FC" OMA_CHECK_GIT_SOURCE=1 OMA_LINT_MERGED=1 GIT_NO_LAZY_FETCH=1
 set +e
 bash tools/check.sh "$TARGET" "$RESULT/verdict.json"
 rc=$?
