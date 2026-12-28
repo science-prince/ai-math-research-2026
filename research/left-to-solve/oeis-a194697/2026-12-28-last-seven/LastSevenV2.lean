@@ -45,10 +45,10 @@ def oddTip (a j : Int) : P := (a+1+j, 2*a+1-j)
 structure Flow (N : G) : Prop where
   edgeSym : ∀ t p q, N t p q → N t q p
   heightBound : ∀ t p u, N t p u → height p ≤ ceiling t
-  incoming : ∀ t u p q, free N (t+1) u p q → ∃ w, free N t w u p
-  newborn : ∀ t u p q, free N (t+1) u p q → ¬ touched N t p
-  nextNear : ∀ t p v, N (t+1) p v ↔
-    N t p v ∨ (∃ u, free N t u p v) ∨ (∃ u, free N t u v p)
+  incoming : ∀ t u p q, 1 ≤ t → free N (t+1) u p q → ∃ w, free N t w u p
+  newborn : ∀ t u p q, 1 ≤ t → free N (t+1) u p q → ¬ touched N t p
+  nextNear : ∀ t p v, 1 ≤ t → (N (t+1) p v ↔
+    N t p v ∨ (∃ u, free N t u p v) ∨ (∃ u, free N t u v p))
   oddRow : ∀ (a : Nat) j u, N (2*a+1) (oddTip a j) u ↔
     pascal a j = true ∧ u = west (south (oddTip a j))
   evenRow : ∀ (a : Nat) j u, N (2*a+2) (evenTip (a+1) j) u ↔
@@ -234,7 +234,7 @@ theorem touches {t : Nat} {u p q : P} (o : free N t u p q) : N t p u :=
 theorem head_odd_step (F : Flow N) (a : Nat) (C : clean N (2*a+1)) :
     clean N (2*a+2) := by
   intro u p q f
-  obtain ⟨w,g⟩ := F.incoming (2*a+1) u p q (by simpa using f)
+  obtain ⟨w,g⟩ := F.incoming (2*a+1) u p q (by omega) (by simpa using f)
   have z := C _ _ _ g
   rw [ceiling_odd] at z
   obtain ⟨j,e⟩ : ∃ j, u = oddTip a j := ⟨_,top_odd a u z⟩
@@ -307,8 +307,8 @@ theorem axis_free {t : Nat} {u p q : P} (A : active p) (S : single N t p u)
   exact ⟨A,S,T,fun h => D ((S q).mp h),fun h => E.elim h.1 h.2.1⟩
 
 
-theorem receive (F : Flow N) {t : Nat} {u p q : P} (g : free N t u p q) :
-    N (t+1) q p := (F.nextNear t q p).mpr (.inr (.inr ⟨u,g⟩))
+theorem receive (F : Flow N) {t : Nat} {u p q : P} (H : 1 ≤ t) (g : free N t u p q) :
+    N (t+1) q p := (F.nextNear t q p H).mpr (.inr (.inr ⟨u,g⟩))
 
 theorem top_chart {a : Nat} {p : P} (Z : height p = ceiling (2*a+2)) :
     ∃ j, p = evenTip (a+1) j := by
@@ -330,7 +330,7 @@ theorem paired_single (F : Flow N) {a : Nat} (C : clean N (2*a+2))
   constructor
   · intro n
     have n' : N ((2*a+2)+1) (evenTip (a+1) i) v := by simpa using n
-    rcases (F.nextNear (2*a+2) _ _).mp n' with z | ⟨w,z⟩ | ⟨w,z⟩
+    rcases (F.nextNear (2*a+2) _ _ (by omega)).mp n' with z | ⟨w,z⟩ | ⟨w,z⟩
     · exact False.elim (dead ⟨v,z⟩)
     · exact False.elim (dead ⟨w,touches z⟩)
     · obtain ⟨j,e⟩ := top_chart (C _ _ _ z)
@@ -360,7 +360,7 @@ theorem paired_single (F : Flow N) {a : Nat} (C : clean N (2*a+2))
       have act : active (evenTip (a+1) (i-1)) := (evenTip_active (by omega)).mpr (by omega)
       have g := side_free F act (row_single_west F lt rt)
         (l:=i) (.inr ⟨by omega,rfl⟩)
-      simpa using receive F g
+      simpa using receive F (by omega) g
     · rw [if_neg b]
       have lt : pascal a (i+1) = true := (L _).mpr (by omega)
       have rt : pascal a (i+1-1) = false := by
@@ -370,7 +370,7 @@ theorem paired_single (F : Flow N) {a : Nat} (C : clean N (2*a+2))
       have act : active (evenTip (a+1) (i+1)) := (evenTip_active (by omega)).mpr (by omega)
       have g := side_free F act (row_single_south F lt rt)
         (l:=i) (.inl ⟨by omega,rfl⟩)
-      simpa using receive F g
+      simpa using receive F (by omega) g
 
 theorem pair_odd_kills (F : Flow N) {a : Nat} (C : clean N (2*a+2))
     (A : (a:Int)%4=0)
@@ -427,8 +427,8 @@ theorem outward_two_steps (F : Flow N) {a : Nat} (C : clean N (2*a+2))
     (L : ∀ j : Int, pascal a j = true ↔ 0 ≤ j ∧ j ≤ a ∧ j%4=0) :
     clean N (2*a+4) := by
   intro u p q f
-  obtain ⟨v,g⟩ := F.incoming (2*a+3) u p q (by simpa using f)
-  obtain ⟨w,b⟩ := F.incoming (2*a+2) v u p (by simpa using g)
+  obtain ⟨v,g⟩ := F.incoming (2*a+3) u p q (by omega) (by simpa using f)
+  obtain ⟨w,b⟩ := F.incoming (2*a+2) v u p (by omega) (by simpa using g)
   obtain ⟨j,e⟩ := top_chart (C _ _ _ b)
   subst v
   rcases top_even_turns F b with z|⟨l,_,rfl⟩|⟨l,_,rfl⟩
@@ -451,13 +451,13 @@ theorem outward_two_steps (F : Flow N) {a : Nat} (C : clean N (2*a+2))
     have ia := (evenTip_active (by omega)).mp g.1
     obtain ⟨v,w,ne,ff⟩ := pair_odd_kills F C A L (i:=j-1)
       (.inr (by omega)) ia.1 ia.2 g
-    have e := (f.2.1 v).mp (by simpa using receive F ff)
+    have e := (f.2.1 v).mp (by simpa using receive F (by omega) ff)
     exact False.elim (ne e)
   · have lm := (L _).mp l
     have ia := (evenTip_active (by omega)).mp g.1
     obtain ⟨v,w,ne,ff⟩ := pair_odd_kills F C A L (i:=j+1)
       (.inl (by omega)) ia.1 ia.2 g
-    have e := (f.2.1 v).mp (by simpa using receive F ff)
+    have e := (f.2.1 v).mp (by simpa using receive F (by omega) ff)
     exact False.elim (ne e)
 
 
@@ -495,12 +495,12 @@ theorem inward_one_step (F : Flow N) {a : Nat} (C : clean N (2*a+2))
     have ra : active (evenTip (a+1) (i+1)) := (evenTip_active (by omega)).mpr (by omega)
     have le := side_free F la (row_single_west F LL LR) (l:=i) (.inr ⟨by omega,rfl⟩)
     have re := side_free F ra (row_single_south F RL RR) (l:=i) (.inl ⟨by omega,rfl⟩)
-    have zl := (S _).mp (by simpa using receive F le)
-    have zr := (S _).mp (by simpa using receive F re)
+    have zl := (S _).mp (by simpa using receive F (by omega) le)
+    have zr := (S _).mp (by simpa using receive F (by omega) re)
     have e := zl.trans zr.symm
     simp only [evenTip,Prod.mk.injEq] at e
     omega
-  obtain ⟨v,g⟩ := F.incoming (2*a+2) u p q (by simpa using f)
+  obtain ⟨v,g⟩ := F.incoming (2*a+2) u p q (by omega) (by simpa using f)
   obtain ⟨j,e⟩ := top_chart (C _ _ _ g)
   subst u
   rcases top_even_turns F g with z|⟨l,_,rfl⟩|⟨l,_,rfl⟩
@@ -534,14 +534,14 @@ theorem full_wall_step (F : Flow N) {a : Nat} (C : clean N (2*a+2))
     by_cases e : i%2=0
     · exact ⟨_,(F.evenRow a _ _).mpr (.inl ⟨(L _).mpr (by omega),rfl⟩)⟩
     · exact ⟨_,(F.evenRow a _ _).mpr (.inr ⟨(L _).mpr (by omega),rfl⟩)⟩
-  obtain ⟨v,g⟩ := F.incoming (2*a+2) u p q (by simpa using f)
+  obtain ⟨v,g⟩ := F.incoming (2*a+2) u p q (by omega) (by simpa using f)
   obtain ⟨j,e⟩ := top_chart (C _ _ _ g)
   subst u
   rcases top_even_turns F g with z|⟨_,_,rfl⟩|⟨_,_,rfl⟩
   · rw [z,show 2*a+3=2*(a+1)+1 by omega,ceiling_odd]
     simp only [height,evenTip,Int.natCast_add]; omega
-  · exact False.elim (F.newborn (2*a+2) _ _ _ (by simpa using f) (wall _ f.1))
-  · exact False.elim (F.newborn (2*a+2) _ _ _ (by simpa using f) (wall _ f.1))
+  · exact False.elim (F.newborn (2*a+2) _ _ _ (by omega) (by simpa using f) (wall _ f.1))
+  · exact False.elim (F.newborn (2*a+2) _ _ _ (by omega) (by simpa using f) (wall _ f.1))
 
 theorem last_seven_clean (F : Flow N) (k : Nat)
     (C : clean N (2*(2^(k+2))-7)) : clean N (2*(2^(k+2))) := by
