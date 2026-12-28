@@ -1,0 +1,11 @@
+image histogram [(22, 2189), (70, 807), (98, 113), (112, 2), (118, 5080), (124, 1)]
+cycle 22 5880 588 ((0, 2940), (6, 100), (7, 1400), (8, 1440))
+cycle 70 5880 588 ((0, 2940), (6, 100), (7, 1400), (8, 1440))
+cycle 98 5880 588 ((0, 2940), (6, 100), (7, 1400), (8, 1440))
+cycle 112 5880 588 ((0, 2940), (6, 100), (7, 1400), (8, 1440))
+cycle 118 840 84 ((0, 420), (6, 20), (7, 400))
+cycle 124 5880 588 ((0, 2940), (6, 100), (7, 1400), (8, 1440))
+two-edge alternative [14, 13, 12, 15, 16, 18, 9, 11, 17, 6, 20, 7, 2, 1, 0, 3, 4, 8, 5, 28] seed 257 seed at127 22 Hamming gap 2
+absolute-mex vs scalar endpoint mask 5987 checks; periodic portion first overlong edge (132, 140)
+census trace SHA256 50da18604a3da5453d5a8bf4b5bf37053c906d6a2313e0aee710c75529a259a4
+absolute trace SHA256 4dc601b5cef632035c061e2d141e3f19f48176e662d4df5ec926d30eb8807dfb
