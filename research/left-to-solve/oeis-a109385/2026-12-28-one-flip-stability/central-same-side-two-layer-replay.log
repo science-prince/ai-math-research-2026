@@ -1,0 +1,9 @@
+n=3 cases=16 primeIdentities=58 equality=1 nonemptyDeletion=14 long=6 short=4 raised=12
+n=4 cases=1056 primeIdentities=6749 equality=3 nonemptyDeletion=1038 long=1560 short=1029 raised=560
+n=5 cases=32768 primeIdentities=465920 equality=2 nonemptyDeletion=32736 long=122880 short=25600 raised=40960
+n=6 cases=480 primeIdentities=27057 equality=26 nonemptyDeletion=384 long=4927 short=701 raised=8997
+n=7 cases=960 primeIdentities=120245 equality=51 nonemptyDeletion=796 long=28645 short=3250 raised=35597
+n=8 cases=480 primeIdentities=153225 equality=28 nonemptyDeletion=400 long=46275 short=2921 raised=38260
+n=9 cases=480 primeIdentities=490057 equality=14 nonemptyDeletion=400 long=92639 short=4107 raised=171880
+TOTAL cases=36240 exactPrimeIdentities=1263311 exactEquality=125 strictlyInferiorWithDeletion=35768 long=296932 short=37612 raised=296266 violations=0
+EXIT0
