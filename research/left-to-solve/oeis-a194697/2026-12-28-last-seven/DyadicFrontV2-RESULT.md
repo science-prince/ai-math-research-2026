@@ -1,0 +1,5 @@
+# Single-base reduction for dyadic right-window quietness
+
+The older periodic right-window argument required all 32 terminal residue classes to handle every width. For the actual catalogue only dyadic widths occur. Lean now proves that every 2^k with k at least 9 is of the form 480 + 32m. The same previously proved right-window transfer transports terminal quietness through this progression. Thus for the wide dyadic *right-window* obligation, one finite terminal base test at width 480 is enough, after the two period-state equalities at width 451. Small dyadic widths and the far-band guard are still separate. The supplied theorem is conditional on the exact period and base propositions; the earlier executable checks are finite evidence, not trusted proof terms.
+
+This supplement imports only the independently verified MovingFrontV7. Strict Lean 4.33.1, `--trust=0 -j1 --stdin -DwarningAsError=true`: EXIT 0, 5.314 seconds wall time, three standard-only audits. It neither adds a second solution to the room H1 nor claims uniform quietness in the unmonitored far region.
