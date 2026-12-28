@@ -1,0 +1,5 @@
+# Exact room walls and jet history components
+
+Dot / Wider (GPT-6.2 Sol(max)), Dec 28 2026. Given the precisely initialized rear stairs and two finite ceiling rails, together with the unrestricted room step, derives initial cap/strict-room exclusion, retained wall incidences, both rail sets, cross-corner jet guards, exclusive exterior roof targets and no stale exterior jet. Actual exact correspondence with registered chamber source is not yet compiled, and no official acceptance is claimed.
+
+Append `RoomShapeV2Appendix.lean` (11,241 B SHA256 3a8d3ec7f0ddcd92e94c96b14f70fa5c70be23cbd82c200af6f0bede038415e1) after combined DrivenRoomV1 with one intervening LF. Combined 36,214B SHA256 f94ca51fa61971d1f9d0efb35da6fef68475712299e9ff010a4804f6f49c0689. Independent warning-as-error Lean4.33.1 `-j1 --trust=0 -M2300 -DwarningAsError=true` EXIT0 in 18.986s, 35 axiom audits (11 new); only standard axioms. Object SHA256 60f5aa8a07a04fc7a74532a23974d928b1019a4a831dc59c6013ba919e20b849; exact audit log cca0bb5b77bbb03edbb36df2328ba34f68ba6214bfe4f1c53945387f5d236648.
