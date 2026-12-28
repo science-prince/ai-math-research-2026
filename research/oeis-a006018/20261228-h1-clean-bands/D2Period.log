@@ -1,0 +1,10 @@
+exit_code=0
+'WiderD2.flags_period' depends on axioms: [propext, Quot.sound]
+'WiderD2.iter_blocks' depends on axioms: [propext, Quot.sound]
+'WiderD2.ulong_past' depends on axioms: [propext, Quot.sound]
+'WiderD2.invariant_pred' depends on axioms: [propext, Quot.sound]
+'WiderD2.longFlag_period' depends on axioms: [propext, Quot.sound]
+
+real	0m2.711s
+user	0m2.124s
+sys	0m0.575s

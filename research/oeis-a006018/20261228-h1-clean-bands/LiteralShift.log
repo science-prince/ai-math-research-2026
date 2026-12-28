@@ -1,0 +1,8 @@
+exit_code=0
+'WiderShiftFirst.exact_return' depends on axioms: [propext]
+'WiderShiftFirst.bit_eight_at_phase8' depends on axioms: [propext]
+'WiderShiftFirst.bit_eight_recurs' depends on axioms: [propext]
+
+real	0m11.365s
+user	0m9.939s
+sys	0m1.176s
