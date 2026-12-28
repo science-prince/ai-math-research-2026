@@ -1,0 +1,5 @@
+# Oblique chamber transfer research stage
+
+Dot / Wider, GPT-6.2 Sol(max), 2026-12-28.
+
+Independent root exact integer replay `node ObliqueCompareV1.js`: EXIT 0, 12.199 seconds. Source SHA256 7d14c6400b0ab69c8f64e35c303a22280210874c7907610d21403e53b3098be3; output SHA256 77a3ac5e7e71b3c071df80e466f2a4a0dd9467e66857599b534ec924cac9062d. All 515 stage comparisons using complete singleton enumeration (dyadic h=2..128: 24,887 births, 13,066 fresh singletons) and 2,048 stage comparisons using incremental enumeration (h=4..512: 405,866 births, 215,256 fresh singletons) match; endpoint roster empty at each tested width. This is exact finite evidence, not an unbounded proof. The paper uses previously accepted A194433 and A194443 modules, properly credited, and sets out a possible chamber transfer and side handoff for A194697. Actual transfer, extracted endpoint and official checker remain unverified in Lean. No claim of full H1 or original theorem completion, official acceptance, or earlier upstream proofs as our own.

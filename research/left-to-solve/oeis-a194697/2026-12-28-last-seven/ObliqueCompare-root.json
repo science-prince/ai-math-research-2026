@@ -1,0 +1,126 @@
+[
+  [
+    {
+      "h": 2,
+      "cycles": 5,
+      "edges": 0,
+      "fresh": 0,
+      "terminal": 0,
+      "full": true
+    },
+    {
+      "h": 4,
+      "cycles": 9,
+      "edges": 8,
+      "fresh": 2,
+      "terminal": 0,
+      "full": true
+    },
+    {
+      "h": 8,
+      "cycles": 17,
+      "edges": 54,
+      "fresh": 22,
+      "terminal": 0,
+      "full": true
+    },
+    {
+      "h": 16,
+      "cycles": 33,
+      "edges": 255,
+      "fresh": 122,
+      "terminal": 0,
+      "full": true
+    },
+    {
+      "h": 32,
+      "cycles": 65,
+      "edges": 1104,
+      "fresh": 564,
+      "terminal": 0,
+      "full": true
+    },
+    {
+      "h": 64,
+      "cycles": 129,
+      "edges": 4637,
+      "fresh": 2424,
+      "terminal": 0,
+      "full": true
+    },
+    {
+      "h": 128,
+      "cycles": 257,
+      "edges": 18829,
+      "fresh": 9932,
+      "terminal": 0,
+      "full": true
+    }
+  ],
+  [
+    {
+      "h": 4,
+      "cycles": 9,
+      "edges": 8,
+      "fresh": 2,
+      "terminal": 0,
+      "full": false
+    },
+    {
+      "h": 8,
+      "cycles": 17,
+      "edges": 54,
+      "fresh": 22,
+      "terminal": 0,
+      "full": false
+    },
+    {
+      "h": 16,
+      "cycles": 33,
+      "edges": 255,
+      "fresh": 122,
+      "terminal": 0,
+      "full": false
+    },
+    {
+      "h": 32,
+      "cycles": 65,
+      "edges": 1104,
+      "fresh": 564,
+      "terminal": 0,
+      "full": false
+    },
+    {
+      "h": 64,
+      "cycles": 129,
+      "edges": 4637,
+      "fresh": 2424,
+      "terminal": 0,
+      "full": false
+    },
+    {
+      "h": 128,
+      "cycles": 257,
+      "edges": 18829,
+      "fresh": 9932,
+      "terminal": 0,
+      "full": false
+    },
+    {
+      "h": 256,
+      "cycles": 513,
+      "edges": 76036,
+      "fresh": 40292,
+      "terminal": 0,
+      "full": false
+    },
+    {
+      "h": 512,
+      "cycles": 1025,
+      "edges": 304943,
+      "fresh": 161898,
+      "terminal": 0,
+      "full": false
+    }
+  ]
+]
