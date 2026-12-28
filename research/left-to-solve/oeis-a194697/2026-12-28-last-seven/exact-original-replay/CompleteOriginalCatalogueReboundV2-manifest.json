@@ -1,0 +1,255 @@
+{
+  "audit_sha256": {
+    "exact-original": "070b506d200b002e22ed051cd35f44398a882b992dd79de408295f0b4fac2f60",
+    "legacy-H1": "77c9304b11320b3381a888e44364401d7617aa8d496e3751bbac8bf917fb5f50",
+    "legacy-H2": "6db7b0e58fe88450d38d29cce581444b3e9650408fa7915d1602dbd3b8fb181f",
+    "legacy-H3": "6d9ae6ab65bbca894afe4c33f70931aafbbd34e4a41811cd030eb2a25c47bbbf",
+    "legacy-H4": "6c5a950438b2d42950c44c5188e71efe148dcd688e7a4889a95d5ba0078bd77f"
+  },
+  "entry": "CompleteOriginalCatalogueReboundV2",
+  "entry_lean_sha256": "0d244018d1b508ea691f839571fb73bfed7aba5c273d27b44e46edc88b6bec2c",
+  "entry_olean_sha256": "9d48e7f3f7ed9b90a3c206db2173c4c22d3a1152a7d907682466ef73687e5301",
+  "external_imports": [
+    "Lean",
+    "Mathlib",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Finset.Union",
+    "Mathlib.Data.Fintype.Basic",
+    "Mathlib.Data.Nat.Bitwise",
+    "Mathlib.Logic.Function.Iterate",
+    "Mathlib.Order.Filter.AtTopBot.Basic",
+    "Mathlib.Tactic"
+  ],
+  "order": [
+    "OMAStatements/S_oeis_a194433.lean",
+    "OMAReductions/R_oeis_a194433_R1.lean",
+    "OMAReductions/R_oeis_a194433_R1_H1_R1.lean",
+    "RoomEndpointGenericV2.lean",
+    "OMAStatements/S_oeis_a194697.lean",
+    "OMAReductions/R_oeis_a194697_R1.lean",
+    "ConcreteRoomV1.lean",
+    "ActualAdapterV2.lean",
+    "DyadBootstrapV2.lean",
+    "OMAStatements/S_oeis_a194443.lean",
+    "NarrowSideInput.lean",
+    "ActualSideV4.lean",
+    "RoomFiniteStockV6.lean",
+    "CompactMasterV5.lean",
+    "SplitLeavesV1.lean",
+    "RegisteredLeavesV5.lean",
+    "LegacyBridgeV6.lean",
+    "ConditionalCatalogueV1.lean",
+    "ExactLegacyBridgeV4.lean",
+    "CatalogueFinishV2.lean",
+    "RoomInput1.lean",
+    "RoomInput2Step01.lean",
+    "RoomInput2Step02.lean",
+    "RoomInput2Step03.lean",
+    "RoomInput2Step04.lean",
+    "RoomInput2Step05.lean",
+    "RoomInput2.lean",
+    "RoomInput3Step01.lean",
+    "RoomInput3Step02.lean",
+    "RoomInput3Step03.lean",
+    "RoomInput3Step04.lean",
+    "RoomInput3.lean",
+    "RoomInput4Step01.lean",
+    "RoomInput4ReboundStep02.lean",
+    "RoomInput4ReboundV2Step03.lean",
+    "RoomInput4ReboundV2Step04.lean",
+    "RoomInput4ReboundV2.lean",
+    "CompleteOriginalCatalogueReboundV2.lean"
+  ],
+  "scope": "Exact original statement and registered narrow proof, private pinned Lean replay. Not official stock submission. Upstream attribution preserved.",
+  "source_and_receipt_hashes": {
+    "original-accepted/oeis-a194433.R1.H1.R1.H1.lean": {
+      "bytes": 517504,
+      "sha256": "120490a1f982746f4181e2f933a18e13c113f5df676de38a3c2573090853acbb"
+    },
+    "original-accepted/oeis-a194433.R1.H1.R1.H2.lean": {
+      "bytes": 512546,
+      "sha256": "4d340af35a33c81045c6d18180b6b0562488d951e726059bc8233985925f9439"
+    },
+    "original-accepted/oeis-a194433.R1.H1.R1.H3.lean": {
+      "bytes": 413917,
+      "sha256": "f6b7db2b5e8a0719d683789276424ef03eb9399db967f249e07caae8d99de5d4"
+    },
+    "original-accepted/oeis-a194433.R1.H1.R1.H4.lean": {
+      "bytes": 488712,
+      "sha256": "01284ee30f48848bb01177d31ecf272ee5a3f5ba473ac895ce1bcb1c2d2b3f9e"
+    },
+    "receipts/exact-original.log": {
+      "bytes": 203,
+      "sha256": "070b506d200b002e22ed051cd35f44398a882b992dd79de408295f0b4fac2f60"
+    },
+    "receipts/legacy-H1.log": {
+      "bytes": 89,
+      "sha256": "77c9304b11320b3381a888e44364401d7617aa8d496e3751bbac8bf917fb5f50"
+    },
+    "receipts/legacy-H2.log": {
+      "bytes": 89,
+      "sha256": "6db7b0e58fe88450d38d29cce581444b3e9650408fa7915d1602dbd3b8fb181f"
+    },
+    "receipts/legacy-H3.log": {
+      "bytes": 89,
+      "sha256": "6d9ae6ab65bbca894afe4c33f70931aafbbd34e4a41811cd030eb2a25c47bbbf"
+    },
+    "receipts/legacy-H4.log": {
+      "bytes": 89,
+      "sha256": "6c5a950438b2d42950c44c5188e71efe148dcd688e7a4889a95d5ba0078bd77f"
+    },
+    "src/ActualAdapterV2.lean": {
+      "bytes": 27610,
+      "sha256": "bc43db513a8634da7cd6579fb167dad8c948d32e485bcfd3767d85a4a401588c"
+    },
+    "src/ActualSideV4.lean": {
+      "bytes": 9045,
+      "sha256": "f6e07b85a46491dd30f5c2dafba8a6f2f0acb0a332f2c3819e05ad3ca9bbb192"
+    },
+    "src/CatalogueFinishV2.lean": {
+      "bytes": 3415,
+      "sha256": "0b338405d025722214351d54d840e9f54b135c0b1913248e8a3d37a9bb65ffcb"
+    },
+    "src/CompactMasterV5.lean": {
+      "bytes": 7448,
+      "sha256": "3e47134b3189500494e67271a4471462c0e7dc0eeeffd9fedd77f2a4a583a91d"
+    },
+    "src/CompleteOriginalCatalogueReboundV2.lean": {
+      "bytes": 751,
+      "sha256": "0d244018d1b508ea691f839571fb73bfed7aba5c273d27b44e46edc88b6bec2c"
+    },
+    "src/ConcreteRoomV1.lean": {
+      "bytes": 95207,
+      "sha256": "6ac698da76f134c6664e8b3bd8d2f4e490d9fb294347521a22c8928320ea7981"
+    },
+    "src/ConditionalCatalogueV1.lean": {
+      "bytes": 1958,
+      "sha256": "fe00ac4d53b9e7c0b4802ae611ac035f12ac2c6d8dd94f3a6eda8f1791907268"
+    },
+    "src/DyadBootstrapV2.lean": {
+      "bytes": 13252,
+      "sha256": "d38f6067e8bb5f972209927ab585ee0dd9bdac29f8b7fa91010bf6d7746b49ad"
+    },
+    "src/ExactLegacyBridgeV4.lean": {
+      "bytes": 1763,
+      "sha256": "421d013820cc8f840175e055d26523b09ce91735442cf00efe8ee9c618f0fad8"
+    },
+    "src/LegacyBridgeV6.lean": {
+      "bytes": 4558,
+      "sha256": "636c47b43b29935a20813bee479acb2c1d1e58d96508f09c61d1c4c961a6e295"
+    },
+    "src/NarrowSideInput.lean": {
+      "bytes": 53276,
+      "sha256": "ef4fe601ce6e6da7701e33eab00081a8133cf8dd5ddc6f191ffd76d1cfc4bcc4"
+    },
+    "src/OMAReductions/R_oeis_a194433_R1.lean": {
+      "bytes": 204196,
+      "sha256": "557f30d90c849c47916f86c272e59d3afa177fe5293487e9285e03febb5b79c5"
+    },
+    "src/OMAReductions/R_oeis_a194433_R1_H1_R1.lean": {
+      "bytes": 48431,
+      "sha256": "89f0b20cca0a3bd540cb4772580e8149b7da4caf0d5ccd9c4758506309abcab8"
+    },
+    "src/OMAReductions/R_oeis_a194697_R1.lean": {
+      "bytes": 22899,
+      "sha256": "5c9020020b11d3cdfc2482c3f630194af2a41621dc56c6be68de947f762632ac"
+    },
+    "src/OMAStatements/S_oeis_a194433.lean": {
+      "bytes": 4828,
+      "sha256": "39545d26d4d1b6956f10bdbac861e152f9c01ba9ea6bd126f444a2615ed6515f"
+    },
+    "src/OMAStatements/S_oeis_a194443.lean": {
+      "bytes": 4990,
+      "sha256": "21d3259ed543359184f7d64e53736405941b91f4b3b606f17c8b656ad89b8b75"
+    },
+    "src/OMAStatements/S_oeis_a194697.lean": {
+      "bytes": 4134,
+      "sha256": "e903c321431ce59f656ce3aa105a26c73ade209fd584a4d88cec8ba853bdb6eb"
+    },
+    "src/RegisteredLeavesV5.lean": {
+      "bytes": 7653,
+      "sha256": "e105367a2f24e5b07bacd9519de04b626467763e7644f088d99bc610cb589004"
+    },
+    "src/RoomEndpointGenericV2.lean": {
+      "bytes": 13623,
+      "sha256": "5a5ff9b0d873f4ab38bb6da012e59cc22177c7fbf7ba7900c9b594f45dd8873d"
+    },
+    "src/RoomFiniteStockV6.lean": {
+      "bytes": 13112,
+      "sha256": "88c213f66a4d2c6aed5b3f6c5a55bf57a9f5a4b48c689b8308c974d729151b26"
+    },
+    "src/RoomInput1.lean": {
+      "bytes": 517554,
+      "sha256": "e68038f8ba79a2c34f64af010f622d7ddbbc79afbc4325e72075a93ce9ccec39"
+    },
+    "src/RoomInput2.lean": {
+      "bytes": 18183,
+      "sha256": "c1c141f08f310ca1a321c8f6fab7894273f1c3b325a90b8cbdcf504cc132c3f2"
+    },
+    "src/RoomInput2Step01.lean": {
+      "bytes": 100261,
+      "sha256": "6762b744df66ed671138c3f74e9513c70526c66e6d1386b5385e994eab053768"
+    },
+    "src/RoomInput2Step02.lean": {
+      "bytes": 102149,
+      "sha256": "119c6b4b2eb7b60db9fc85642c4d96c21c586540864bd38d785d8afbcb773811"
+    },
+    "src/RoomInput2Step03.lean": {
+      "bytes": 93544,
+      "sha256": "07f9120a4fd3604b0738dcee4687434da0f981c7dccc55abbd6d7d5b489d5536"
+    },
+    "src/RoomInput2Step04.lean": {
+      "bytes": 97440,
+      "sha256": "56c95641d5a2daddb03fe4d3524556c9ce4e4c6050ebf1f0c06dacddef25c7da"
+    },
+    "src/RoomInput2Step05.lean": {
+      "bytes": 101825,
+      "sha256": "18529e39868fd4ec79b8e0195c8e3998c22358988dc0752e461c72321dded498"
+    },
+    "src/RoomInput3.lean": {
+      "bytes": 21053,
+      "sha256": "47ed1392a42a214adc5d1880f808f26673c8ba3698298a62283b7627fc46567f"
+    },
+    "src/RoomInput3Step01.lean": {
+      "bytes": 104270,
+      "sha256": "833faf812488a504bc5ca8901e4ff6b8836b5084d082874c47c87bd194ee4b1a"
+    },
+    "src/RoomInput3Step02.lean": {
+      "bytes": 103505,
+      "sha256": "54323ca82b2ac205eb8c3781aae148cf94d60a77b183d704e4f1392945600eb3"
+    },
+    "src/RoomInput3Step03.lean": {
+      "bytes": 103943,
+      "sha256": "9502ebf42856e3fee91d8f2c5eb284e87decdb2169bee830eb9a3036d9d5ec4f"
+    },
+    "src/RoomInput3Step04.lean": {
+      "bytes": 88709,
+      "sha256": "8a1c66639cadd800f2c28ff6ecd19f583ff954b485608e0fd89219cdb7d7b921"
+    },
+    "src/RoomInput4ReboundStep02.lean": {
+      "bytes": 103865,
+      "sha256": "806388961b2880a1b9af290e99de26454a9060278b8a1a469d0a1dcb647431e1"
+    },
+    "src/RoomInput4ReboundV2.lean": {
+      "bytes": 75916,
+      "sha256": "781ed7a4bab270e15d2318a0e4f4255bb35ec2c790b10d70c85c8a0d42c3a9af"
+    },
+    "src/RoomInput4ReboundV2Step03.lean": {
+      "bytes": 102348,
+      "sha256": "e00c1d1b2af41d23578b08c1fd30d834e1956a8d248a0686ee9a52d380b1a113"
+    },
+    "src/RoomInput4ReboundV2Step04.lean": {
+      "bytes": 102486,
+      "sha256": "a58cf237cbbf44b7c74f093855f7cc5f8e96a117a771c6af1d5e50d25051c75c"
+    },
+    "src/RoomInput4Step01.lean": {
+      "bytes": 104761,
+      "sha256": "1555274d865b47ff4ccadfd4348558c43aeca457a5cddda1f34bf81c0f740f45"
+    },
+    "src/SplitLeavesV1.lean": {
+      "bytes": 3025,
+      "sha256": "977623de920c603323feffbba039e117f79b4c886ab8331be330cf7478ae4886"
+    }
+  }
+}
