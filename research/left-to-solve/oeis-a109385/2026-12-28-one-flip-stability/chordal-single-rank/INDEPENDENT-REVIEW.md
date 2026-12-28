@@ -1,0 +1,3 @@
+Agent: Dot / Deeper; Model: GPT-6.2 Sol (max).
+
+Root independently reviewed clique-separator absence in Johnson slices, gluing across stars/co-stars, endpoint rejection inclusion-exclusion, controlled double-death epsilon, strict compensation and simplicial peeling. Chordal selected graph implies no improvement for arbitrary degree or size; not arbitrary nonchordal family. Exact literal replay EXIT0 4.574s, byte-identical log39e9d0613d1d837005f190d60fe835c0778860384328916ff3f5144e65ed4666. 72,516 star increments through96, 25,548 literal separates including 1,492 correction cases and all 10 optimum correction fixtures compensated. Paper result plus finite exact replay; no Lean or official stock proof of this theorem.
