@@ -1,0 +1,8 @@
+'Wider70EarlyDaughterBudget.depth_one_north' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyDaughterBudget.depth_one_slant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70EarlyDaughterBudget.base_oblique_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70EarlyDaughterBudget.base_oblique_far' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyDaughterBudget.base_oblique_high' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyDaughterBudget.offset_oblique_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70EarlyDaughterBudget.offset_oblique_far' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyDaughterBudget.earlier_tail_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
