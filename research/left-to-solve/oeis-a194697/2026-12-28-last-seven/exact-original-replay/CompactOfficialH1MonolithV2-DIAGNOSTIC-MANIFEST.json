@@ -1,0 +1,147 @@
+{
+  "original_bytes": 96134,
+  "original_sha256": "d7580b2754e308265723e7104231809fc3a87643802aeb00da0cdd83f9f96081",
+  "source_sha256": "72db02437f1f9f8022d5288df3a2abcbcedbd2f97c1079c57df38b7f1d67604a",
+  "reproduction": "Concatenate PART1 through PART3 as-is, with no separators, or base64 decode and zlib decompress the byte-identical mirror.",
+  "runtime": {
+    "exit": 1,
+    "seconds": 1958.86,
+    "peak_MiB": 9808,
+    "standardTrust": 0,
+    "warningsRetained": true,
+    "strict": false,
+    "stock": false
+  },
+  "parts": [
+    {
+      "file": "20261228-wider70-CompactOfficialH1MonolithV2-DIAGNOSTIC-PART1.log",
+      "bytes": 33000
+    },
+    {
+      "file": "20261228-wider70-CompactOfficialH1MonolithV2-DIAGNOSTIC-PART2.log",
+      "bytes": 33148
+    },
+    {
+      "file": "20261228-wider70-CompactOfficialH1MonolithV2-DIAGNOSTIC-PART3.log",
+      "bytes": 29986
+    }
+  ],
+  "structured_diagnostics": {
+    "bytes": 96134,
+    "sha": "d7580b2754e308265723e7104231809fc3a87643802aeb00da0cdd83f9f96081",
+    "status": {
+      "warning": 261,
+      "error": 101
+    },
+    "first_errors": [
+      [
+        "14711",
+        "4",
+        "",
+        "omega could not prove the goal:"
+      ],
+      [
+        "14732",
+        "40",
+        "",
+        "omega could not prove the goal:"
+      ],
+      [
+        "14732",
+        "40",
+        "",
+        "omega could not prove the goal:"
+      ],
+      [
+        "15855",
+        "46",
+        "",
+        "unsolved goals"
+      ],
+      [
+        "16396",
+        "70",
+        "",
+        "Type mismatch: After simplification, term"
+      ],
+      [
+        "16552",
+        "11",
+        "lean.unknownIdentifier",
+        "Unknown constant `Wider70CachedLeaf1.ToothpickGrowth.Room.Frozen.State.mk`"
+      ],
+      [
+        "16554",
+        "6",
+        "lean.unknownIdentifier",
+        "Unknown constant `Wider70CachedLeaf1.ToothpickGrowth.Room.Frozen.State.mk`"
+      ],
+      [
+        "21464",
+        "86",
+        "",
+        "omega could not prove the goal:"
+      ],
+      [
+        "21464",
+        "86",
+        "",
+        "omega could not prove the goal:"
+      ],
+      [
+        "22016",
+        "52",
+        "",
+        "omega could not prove the goal:"
+      ],
+      [
+        "22016",
+        "52",
+        "",
+        "omega could not prove the goal:"
+      ],
+      [
+        "22424",
+        "10",
+        "",
+        "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      [
+        "22729",
+        "8",
+        "",
+        "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      [
+        "26478",
+        "19",
+        "lean.unknownIdentifier",
+        "Unknown constant `Wider70CachedLeaf1.ToothpickGrowth.Room.GridSym.turn`"
+      ],
+      [
+        "26479",
+        "10",
+        "lean.unknownIdentifier",
+        "Unknown constant `Wider70CachedLeaf1.ToothpickGrowth.Room.GridSym.turn`"
+      ],
+      [
+        "26489",
+        "43",
+        "",
+        "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      [
+        "27302",
+        "63",
+        "",
+        "Application type mismatch: The argument"
+      ],
+      [
+        "27303",
+        "20",
+        "",
+        "Application type mismatch: The argument"
+      ]
+    ]
+  }
+}
