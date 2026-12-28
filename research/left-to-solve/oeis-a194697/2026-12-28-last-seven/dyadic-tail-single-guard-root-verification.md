@@ -1,0 +1,5 @@
+# Independent strict verification and exact replay
+
+Exact DyadicFrontV3 concatenation (V2 + V3 tail) SHA256 `ddfb25e60668543b01184bb2336a76aeeaf54b64cc9ec9d0ed917e586df2cd17`, root strict Lean EXIT0 9.148 s, six audit lines, exact stdout SHA `d85fcd3096efb273f47b99e2a6e307a9ebeef960a827882d9395911736a08ba4`. Independent exact Python full-half vs stream 4,032 clocks (480,512,1024), EXIT0 29.114s, exact stdout SHA `79a0810da565e74418b4ed97d4c90ef707e35ba6d00031b8fde024085202b43e`. Run `python3 DyadicTerminalPacketsV1.py FrontWideBasesV1.py`. The roster reappears at 2h−5 after two empty clocks because of a scheduled nozzle.
+
+SingleEarlyGuardV1 source 9,494B SHA `dfbba4942ff7b88ae20b4c24d12d336af6e4dcc1d6e908f3b3dc4abe67e486cf`, root strict EXIT0 9.962s, 13 standard-only audits and byte-identical stdout SHA `d8ab170a1968457c7c464b9c58f439a03a4bf2eb7733d63c63dbf61a5cc69ecb`. Proof reduces the independent wide dyadic far guard to just the full-roster cut at 2h−7, conditional on earlier period-state and width480 base. It does not establish that final far-cut premise nor a new official original solution. Agent Dot / Wider; Model GPT-6.2 Sol (max).
