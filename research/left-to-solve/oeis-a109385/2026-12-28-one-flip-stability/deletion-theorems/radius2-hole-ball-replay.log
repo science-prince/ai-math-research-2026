@@ -1,0 +1,10 @@
+{"d":0,"ball":1,"exact":true,"cases":2,"checkP":0,"checkZ":0,"scale":1,"maxP":0,"maxZ":1,"maxSum":1}
+{"d":1,"ball":2,"exact":true,"cases":4,"checkP":2,"checkZ":1,"scale":2,"maxP":1,"maxZ":2,"maxSum":2}
+{"d":2,"ball":4,"exact":true,"cases":16,"checkP":14,"checkZ":7,"scale":6,"maxP":4,"maxZ":6,"maxSum":6}
+{"d":3,"ball":7,"exact":true,"cases":128,"checkP":126,"checkZ":63,"scale":20,"maxP":15,"maxZ":20,"maxSum":20}
+{"d":4,"ball":11,"exact":true,"cases":2048,"checkP":2046,"checkZ":1023,"scale":210,"maxP":168,"maxZ":210,"maxSum":210}
+{"d":5,"ball":16,"exact":true,"cases":65536,"checkP":65534,"checkZ":32767,"scale":504,"maxP":420,"maxZ":504,"maxSum":504}
+{"d":6,"ball":22,"exact":false,"cases":6500,"checkP":6348,"checkZ":3629,"scale":4620,"maxP":3960,"maxZ":4620,"maxSum":4620}
+{"d":7,"ball":29,"exact":false,"cases":6500,"checkP":6412,"checkZ":3808,"scale":51480,"maxP":45045,"maxZ":51480,"maxSum":51480}
+{"d":8,"ball":37,"exact":false,"cases":6500,"checkP":6428,"checkZ":3904,"scale":90090,"maxP":80080,"maxZ":90090,"maxSum":90090}
+{"d":9,"ball":46,"exact":false,"cases":6500,"checkP":6451,"checkZ":4019,"scale":1361360,"maxP":1225224,"maxZ":1361360,"maxSum":1361360}

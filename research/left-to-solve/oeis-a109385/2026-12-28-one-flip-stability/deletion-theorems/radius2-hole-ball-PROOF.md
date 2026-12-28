@@ -1,0 +1,25 @@
+# Radius-two Hamming-ball deletions cannot improve a balanced-margin rank belt
+
+This is a new restricted paper lemma for A109385, not the whole conjecture or a stock proof. In an n=a+d+p cube let B be the full rank belt a..a+d, where a,p≥d. Any subset H of B contained in one Hamming ball of radius two can be deleted without increasing the prime count. No restriction is placed on the choice of vertices from that ball. The deleted set can use all ambient coordinates and contain order n² vertices.
+
+The old d-box weighted-incidence reduction counts every global prime no more than the sum of the local weights
+    w(q)=1/[C(a+i,i)C(p+j,j)],
+over local primes, where i,j count original fixed ones/zeros and i+j=s is local codimension. There are W=C(n,a+d)C(a+d,a) old boxes. It suffices to prove every local mass ≤1. Intersecting the ambient Hamming ball with an old d-box yields either no holes or holes in the local radius-two ball about the restricted center: mismatches on fixed coordinates only reduce the radius. Reorient free coordinates so that this center is the origin. The individual weight, despite any sign changes, is bounded by 1/C(d+s,s). Indeed C(a+i,i)C(p+j,j)≥C(d+i,i)C(d+j,j)≥C(d+s,s), where the last inequality follows because replacing a product of s ratios (d+r)/r by two products with lengths i,j replaces some large indices by smaller ones and only increases it.
+
+Consider a nonempty local hole set with origin status specified, singleton holes S_1, and a graph G of edge holes on d vertices. Let B' be the set of bad vertices consisting of S_1 and all vertices incident to an edge of G. Write b=|B'|, e=|E(G)|, t=#triangles of G, and k=|B'\S_1|. The origin may be present (true) or absent (a hole). For primes whose lower endpoint has at least one element, the following cases exhaust the possibilities.
+
+* Lower endpoint {v}: if that singleton is not itself a hole, the largest upper support includes every coordinate except neighbors of v in G; any other upper support can be enlarged without acquiring a hole. It need not be prime upon dropping the positive bit, so we only count an upper bound. A vertex outside B' contributes at most one codim-one prime. A candidate from B'\S_1 has nonzero graph degree, hence codim at least two. We can charge at most (d−b)/(d+1)+k/C(d+2,2).
+* Lower endpoint a pair: it must not itself be an edge hole, and every larger support is then true, so a prime's upper support must be full. Relaxing each positive literal must expose a hole containing the other positive vertex. Thus both vertices of the pair must be in B'. There are at most C(b,2)−e such terms of codim two.
+* Lower endpoint a triple: all supersets are true, so again upper support is full. Relaxing each positive bit exposes a hole only if each two-element subset of the triple is an edge hole. Exactly the triangles can contribute, of codim three. A lower endpoint of size at least four cannot be prime, since dropping one positive literal still leaves only true vertices.
+
+The positive-support weight is therefore no greater than
+    (d−b)/(d+1) + (C(b,2)+k−e)/C(d+2,2) + t/C(d+3,3).
+If b≥1, then k−e+3t/(d+3)≤b−1. Each graph edge is in at most b−2 triangles, so 3t≤(b−2)e when b≥2; for b=1 there are no graph edges. If k≤b−1 this is already sufficient. Otherwise k=b, every bad vertex is graph-incident and e≥b/2. Then b≥2 and
+    e−3t/(d+3) ≥ b(d−b+5)/(2(d+3)) ≥ 1,
+the last inequality being equivalent to (b−2)(d−b+3)≥0. Combine with C(d+3,3)=C(d+2,2)(d+3)/3. Consequently the positive-support weight is at most
+    (d−b)/(d+1)+(C(b,2)+b−1)/C(d+2,2) ≤ 1−2/(d+1).
+The last inequality follows after taking the difference from 1: the resulting numerator is (b+1)(d+2−b)+2 over (d+1)(d+2), and (b+1)(d+2−b)−2(d+1)=(b−1)(d−b)≥0.
+
+If the origin is a hole there are no primes with empty lower endpoint. The edge case b=0 then means the origin is the only hole; each of the d obvious facets contributes at most 1/(d+1), hence total ≤d/(d+1). If the origin is true, the nonempty hole family has b≥1. An empty-lower-endpoint prime is exactly a minimal set of fixed zero coordinates hitting every singleton or edge hole. Enumerate such hitting sets via a binary branching tree: from the current set, select a deterministic uncovered hole (size at most two), and branch by adding one of its vertices. Every inclusion-minimal cover is reached as a leaf by following only its vertices; it cannot terminate earlier since no proper subset is a cover. Different covers give distinct leaves even if a cover could be reached more than once. In a tree of branching at most two the sum of 2^{−depth} over leaves is at most one (split unit mass by at most one half per child), so
+    ∑_{minimal covers C} 2^{−|C|}≤1.
+The largest of 2^s/C(d+s,s) for 1≤s≤d is its s=1 value 2/(d+1): consecutive ratio 2(s+1)/(d+s+1)≤1 for s≤d−1. Thus all empty-lower-endpoint primes weigh at most 2/(d+1). The positive-support budget proved above leaves at least this much slack. Nothing exceeds one. An empty local hole set has exactly the full-box prime of weight one; d=0 is immediate. Summing concludes the global belt result.
