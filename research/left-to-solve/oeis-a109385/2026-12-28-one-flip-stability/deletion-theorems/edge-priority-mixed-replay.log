@@ -1,0 +1,9 @@
+{"d":0,"truthTables":2,"exhaustive":true,"chains":1,"totalPlain":0,"totalMarked":0,"totalTree":0,"totalTreeSteps":0,"pTests":0}
+{"d":1,"truthTables":4,"exhaustive":true,"chains":3,"totalPlain":1,"totalMarked":1,"totalTree":0,"totalTreeSteps":0,"pTests":2}
+{"d":2,"truthTables":16,"exhaustive":true,"chains":30,"totalPlain":10,"totalMarked":10,"totalTree":4,"totalTreeSteps":8,"pTests":18}
+{"d":3,"truthTables":256,"exhaustive":true,"chains":1530,"totalPlain":402,"totalMarked":402,"totalTree":840,"totalTreeSteps":1776,"pTests":478}
+{"d":4,"truthTables":65536,"exhaustive":true,"chains":1572840,"totalPlain":307560,"totalMarked":307560,"totalTree":1827072,"totalTreeSteps":4465152,"pTests":187672}
+{"d":5,"truthTables":10000,"exhaustive":false,"chains":1138320,"totalPlain":427896,"totalMarked":137620,"totalTree":1475328,"totalTreeSteps":4044792,"pTests":45777}
+{"d":6,"truthTables":3200,"exhaustive":false,"chains":394496,"totalPlain":143596,"totalMarked":36063,"totalTree":781566,"totalTreeSteps":2476271,"pTests":0}
+{"d":7,"truthTables":900,"exhaustive":false,"chains":112384,"totalPlain":41121,"totalMarked":8274,"totalTree":349066,"totalTreeSteps":1265839,"pTests":0}
+DIGEST 8c05914440eabc760d48e545c5bffb80e133e825e79c967424406aecc45abe44

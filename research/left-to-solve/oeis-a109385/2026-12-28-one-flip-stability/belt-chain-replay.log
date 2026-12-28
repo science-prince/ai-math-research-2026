@@ -1,0 +1,16 @@
+{"kind":"compensatedLocal","d":1,"exhaustive":true,"tables":1030,"pairs":2,"downsets":512,"cluster":949,"scale":2,"minCharge":0,"minPair":0}
+{"kind":"compensatedLocal","d":2,"exhaustive":true,"tables":1047,"pairs":7,"downsets":512,"cluster":989,"scale":18,"minCharge":0,"minPair":0}
+{"kind":"compensatedLocal","d":3,"exhaustive":true,"tables":1296,"pairs":16,"downsets":512,"cluster":791,"scale":80,"minCharge":0,"minPair":0}
+{"kind":"compensatedLocal","d":4,"exhaustive":true,"tables":66590,"pairs":30,"downsets":512,"cluster":827,"scale":3150,"minCharge":0,"minPair":0}
+{"kind":"compensatedLocal","d":5,"exhaustive":false,"tables":5074,"pairs":50,"downsets":512,"cluster":1119,"scale":21168,"minCharge":0,"minPair":0}
+{"kind":"compensatedLocal","d":6,"exhaustive":false,"tables":5101,"pairs":77,"downsets":512,"cluster":858,"scale":388080,"minCharge":0,"minPair":0}
+{"kind":"compensatedLocal","d":7,"exhaustive":false,"tables":5136,"pairs":112,"downsets":512,"cluster":736,"scale":18532800,"minCharge":0,"minPair":0}
+{"kind":"compensatedLocal","d":8,"exhaustive":false,"tables":5180,"pairs":156,"downsets":512,"cluster":784,"scale":44594550,"minCharge":0,"minPair":0}
+{"kind":"chainSaturation","n":0,"exhaustive":true,"caseCount":2,"squareCount":2,"convexCount":2,"onlyLocal":0,"maxPrime":1,"maxLocal":1,"symmetric":1}
+{"kind":"chainSaturation","n":1,"exhaustive":true,"caseCount":4,"squareCount":4,"convexCount":4,"onlyLocal":0,"maxPrime":1,"maxLocal":1,"symmetric":1}
+{"kind":"chainSaturation","n":2,"exhaustive":true,"caseCount":16,"squareCount":14,"convexCount":14,"onlyLocal":0,"maxPrime":2,"maxLocal":2,"symmetric":2}
+{"kind":"chainSaturation","n":3,"exhaustive":true,"caseCount":256,"squareCount":139,"convexCount":139,"onlyLocal":0,"maxPrime":6,"maxLocal":6,"symmetric":6}
+{"kind":"chainSaturation","n":4,"exhaustive":true,"caseCount":65536,"squareCount":10048,"convexCount":10036,"onlyLocal":12,"maxPrime":13,"maxLocal":13,"symmetric":13}
+{"kind":"chainSaturation","n":5,"exhaustive":false,"caseCount":30000,"squareCount":7718,"convexCount":7718,"onlyLocal":0,"maxPrime":27,"maxLocal":20,"symmetric":32}
+ENTROPY_INTEGER_LT true
+TABLE_DIGEST 3e469a794ff3824da0c289bac3754cda6034d74b2a33386267f9024ab7d7454c

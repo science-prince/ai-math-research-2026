@@ -1,0 +1,1 @@
+2026-12-28; dot/GPT-6.2 Sol(max). Mathematical proof independently reviewed; root literal replay EXIT0 (36,240 cases, 1,263,311 prime identities, 35,768 with deletion strictly inferior and 125 equality cases). Only one boundary may have arbitrary simultaneous add/delete, other central side full, tails isolated. Formal Lean and official unrestricted H2 not claimed.

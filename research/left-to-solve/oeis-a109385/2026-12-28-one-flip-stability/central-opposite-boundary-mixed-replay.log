@@ -1,0 +1,14 @@
+literal n=1 cases=4 exactPrimes=3 largestScore=1
+literal n=2 cases=20 exactPrimes=25 largestScore=2
+literal n=3 cases=132 exactPrimes=303 largestScore=6
+literal n=4 cases=2692 exactPrimes=11655 largestScore=12
+literal n=5 cases=2300 exactPrimes=26245 largestScore=30
+literal n=6 cases=3780 exactPrimes=92029 largestScore=90
+balanced n=3 cases=100 exactPrimes=253 largestObserved=6 optimum=6
+balanced n=4 cases=2880 exactPrimes=14159 largestObserved=13 optimum=13
+balanced n=5 cases=384 exactPrimes=6233 largestObserved=31 optimum=32
+balanced n=6 cases=384 exactPrimes=16547 largestObserved=92 optimum=92
+balanced n=7 cases=768 exactPrimes=80331 largestObserved=213 optimum=218
+balanced n=8 cases=384 exactPrimes=109541 largestObserved=565 optimum=576
+TOTAL literalCases=8928 exactPrimes=130260 weightedChainPairs=130260 balancedCases=4900 balancedPrimes=227064 shapeChecks=4577 independentIntervalDpChecks=126 violations=0
+EXIT0

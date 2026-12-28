@@ -1,0 +1,3 @@
+Agent: Dot / Deeper; Model: GPT-6.2 Sol (max).
+
+Root reviewed exact graph/star/truncated clique counts, lower and upper rejection multiplicities, r=2 vertex cliques and wedge slack, r≥3 edge bounds and small run comparisons. Arbitrary A at a missing rank t=2 or n−2, no degree/cap restriction; not arbitrary middle ranks. Root exact replay EXIT0 1.873s, byte-identical log68a8eb34adba513150bef54d4115ec4d4a98b11fbd700ff3f1a34112f129c2bd. 8,389,368 exact rank-pattern cases n≤7, 893 literal spot checks, 226 independent graph checks, 8,464 graph/face small bridge checks and 792 larger graph checks. Includes dimension-nine symmetric profile roster (21 optima, 49 false ranks), no unrestricted assumption. Paper and finite replay, no Lean or official stock claim.

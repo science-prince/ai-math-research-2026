@@ -1,0 +1,18 @@
+# Exact five-exceptional-coordinate census up to dimension twenty
+
+This is a finite one-rank augmentation audit, not a result for all truth tables. For every n=2..20, every symmetric prime-count optimum F, every false rank t, and every added subset of rank t whose membership depends on a fixed choice of at most five coordinates, the exact new score is no larger. There are 141 dimension/profile/rank cases. Within them the complete pattern spaces have cardinality 112,342,599,340 in total; symmetry reduction and a meet-in-the-middle zeta transform explicitly evaluated 1,145,149,601 representatives (some representatives overcount full orbits, because the residual stabilizer is not used). There are no partial-fill ties above dimension two and no increases. Counts are across profile/rank cases and are not counts of independent mathematical theorems.
+
+The previous four-exceptional-coordinate audit reached larger dimension n=64. This independent extension addresses a wider asymmetry class in n≤20. The all-rank-symmetric score is recovered independently by the same interval optimization recurrence, enumerating all optimal ties. As before, every fixed choice of special coordinates is equivalent to the displayed first k=min(5,n) by symmetry; a smaller choice is just a pattern ignoring trailing coordinates.
+
+## Why the factorization covers every pattern
+
+Represent the prime count as the finite Boolean-polynomial sum of subset indicators from the four-coordinate derivation. Each coefficient is an exact BigInt: expand
+    1_[R⊆A] ∏_D (1−1_[D⊆A])
+for each prime-candidate face orbit and accumulate signs with its exact ordinary-face multiplicity. The requirement sets R and D come from all one-literal parents. Extending a face that was originally impossible outside the edited rank cannot help. Each actual 32-bit key represents a set, not a signed number; valid masks use unsigned comparisons and a separate negative sentinel for impossible faces.
+
+Split the special-vertex assignments whose membership in A is potentially relevant into a center of Hamming weights 2 and 3 and an outer group of the remaining weights. The full coordinate-permutation group on the special axes preserves both groups and the baseline's rank symmetry. Enumerate every center-mask orbit exactly under this full group and select one representative. For each representative, retain all outer masks, so for any full pattern a special-axis permutation moves its center to a representative and takes its outer part to a mask that is tested there. The implementation independently checks that every nonzero polynomial coefficient is invariant under each adjacent transposition, a generating set for this group.
+
+For fixed center mask, discard terms requiring some absent center assignment and add their remaining coefficients in an exact subset-zeta table indexed by outer masks. The arrays are Floating-point only after asserting that the sum of absolute values of all aggregated BigInt coefficients is strictly less than 2^53. Every intermediate partial sum is then a sum of a subfamily and representable as an exact integer. The transform uses additions only; no approximate arithmetic affects scores or comparisons. The checker independently evaluates 104 low-dimensional cases using actual ternary cubes and 88 sign-bit-sensitive full-width cases with a second raw ordinary-interval evaluator, without the subset-polynomial transform.
+
+Run the exact companion script with Node as "node source.js 20". This finite count does not address more than five exceptional coordinates or unrestricted dimension, and does not solve the global problem.
+

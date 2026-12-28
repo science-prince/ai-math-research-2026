@@ -1,0 +1,929 @@
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+def FullRankBand (a b : Nat) (k : Nat) : Prop := a≤k ∧ k≤b
+def InsideRankBand (u : Nat→Prop) (a b : Nat) (k : Nat) : Prop :=
+  u k ∧ FullRankBand a b k
+def OutsideRankBand (u : Nat→Prop) (a b : Nat) (k : Nat) : Prop :=
+  u k ∧ (k<a ∨ b<k)
+
+theorem sym_inside_band_prime_iff {n : Nat} {u : Nat→Prop} {a b : Nat}
+    (left : 0<a→¬u (a-1)) (right : b<n→¬u (b+1)) (q : Face n) :
+    Prime (Sym (InsideRankBand u a b)) q ↔ Prime (Sym u) q ∧ a≤Lo q ∧ Hi q≤b := by
+  rw [prime_sym_iff,prime_sym_iff]
+  have lh := lo_le_hi q
+  constructor
+  · rintro ⟨all, lo, hi⟩
+    have al := (all _ (Nat.le_refl _) lh).2.1
+    have hb := (all _ lh (Nat.le_refl _)).2.2
+    refine ⟨⟨fun k x y=>(all k x y).1,?_,?_⟩,al,hb⟩
+    · intro l hu
+      by_cases aeq : Lo q=a
+      · exact left (by omega) (by rwa [←aeq])
+      · exact lo l ⟨hu,by unfold FullRankBand; omega⟩
+    · intro h hu
+      by_cases beq : Hi q=b
+      · exact right (by omega) (by rwa [←beq])
+      · exact hi h ⟨hu,by unfold FullRankBand; omega⟩
+  · rintro ⟨⟨all,lo,hi⟩,al,hb⟩
+    exact ⟨fun k x y=>⟨all k x y,by unfold FullRankBand; omega⟩,
+      fun h hx=>lo h hx.1,fun h hx=>hi h hx.1⟩
+
+theorem sym_outside_band_prime_iff {n : Nat} {u : Nat→Prop} {a b : Nat} (ab : a≤b)
+    (left : 0<a→¬u (a-1)) (right : b<n→¬u (b+1)) (q : Face n) :
+    Prime (Sym (OutsideRankBand u a b)) q ↔ Prime (Sym u) q ∧ (Hi q<a ∨ b<Lo q) := by
+  rw [prime_sym_iff,prime_sym_iff]
+  have lh := lo_le_hi q
+  constructor
+  · rintro ⟨all,lo,hi⟩
+    have split : Hi q<a ∨ b<Lo q := by
+      by_cases h : Hi q<a
+      · exact Or.inl h
+      · have al : a≤Lo q := by
+          apply Classical.byContradiction
+          intro bad
+          have atA := (all a (by omega) (by omega)).2
+          omega
+        rcases (all _ (Nat.le_refl _) lh).2 with x|x
+        · omega
+        · exact Or.inr x
+    refine ⟨⟨fun k x y=>(all k x y).1,?_,?_⟩,split⟩
+    · intro l hu
+      apply lo l
+      refine ⟨hu,?_⟩
+      rcases split with h|h
+      · exact Or.inl (by omega)
+      · apply Or.inr
+        by_cases he : Lo q=b+1
+        · have := (all _ (Nat.le_refl _) lh).1
+          exact False.elim (right (by have := hi_le_n q; omega) (by rwa [←he]))
+        · omega
+    · intro h hu
+      apply hi h
+      refine ⟨hu,?_⟩
+      rcases split with l|l
+      · apply Or.inl
+        by_cases he : Hi q=a-1
+        · have := (all _ lh (Nat.le_refl _)).1
+          exact False.elim (left (by omega) (by rwa [←he]))
+        · omega
+      · exact Or.inr (by omega)
+  · rintro ⟨⟨all,lo,hi⟩,split⟩
+    refine ⟨?_,fun h hx=>lo h hx.1,fun h hx=>hi h hx.1⟩
+    intro k x y
+    refine ⟨all k x y,?_⟩
+    rcases split with h|h
+    · exact Or.inl (by omega)
+    · exact Or.inr (by omega)
+
+theorem sym_prime_band_position {n : Nat} {u : Nat→Prop} {a b : Nat} (_ab : a≤b)
+    (left : 0<a→¬u (a-1)) (right : b<n→¬u (b+1)) {q : Face n} (h : Prime (Sym u) q) :
+    (a≤Lo q ∧ Hi q≤b) ∨ Hi q<a ∨ b<Lo q := by
+  by_cases ha : Hi q<a
+  · exact Or.inr (Or.inl ha)
+  by_cases hb : b<Lo q
+  · exact Or.inr (Or.inr hb)
+  have body := (prime_sym_iff.mp h).1
+  apply Or.inl
+  constructor
+  · apply Classical.byContradiction
+    intro e
+    exact left (by omega) (body _ (by omega) (by omega))
+  · apply Classical.byContradiction
+    intro e
+    exact right (by have := hi_le_n q; omega) (body _ (by omega) (by omega))
+
+theorem sym_prime_count_split_window {n : Nat} {u : Nat→Prop} {a b : Nat} (ab : a≤b)
+    (left : 0<a→¬u (a-1)) (right : b<n→¬u (b+1)) :
+    PrimeCount (n := n) (Sym u)=PrimeCount (n := n) (Sym (InsideRankBand u a b))+
+      PrimeCount (n := n) (Sym (OutsideRankBand u a b)) := by
+  rw [prime_count_indicator_total,prime_count_indicator_total,prime_count_indicator_total,←total_add]
+  apply total_pointwise_eq
+  intro q _
+  have h₁ := sym_inside_band_prime_iff left right q
+  have h₂ := sym_outside_band_prime_iff ab left right q
+  have e : Prime (Sym u) q ↔ Prime (Sym (InsideRankBand u a b)) q ∨
+      Prime (Sym (OutsideRankBand u a b)) q := by
+    rw [h₁,h₂]
+    constructor
+    · intro h
+      rcases sym_prime_band_position ab left right h with h0|h0
+      · exact Or.inl ⟨h,h0⟩
+      · exact Or.inr ⟨h,h0⟩
+    · rintro (⟨h,_⟩|⟨h,_⟩) <;> exact h
+  rw [ind_congr e]
+  apply ind_disjoint_or
+  rw [h₁,h₂]
+  rintro ⟨⟨_,ha,hb⟩,⟨_,hc⟩⟩
+  have := lo_le_hi q
+  omega
+
+theorem sym_single_band_prime_iff {n a b : Nat} (ab : a≤b) (bn : b≤n) (q : Face n) :
+    Prime (Sym (FullRankBand a b)) q ↔ Lo q=a ∧ Hi q=b := by
+  rw [prime_sym_iff]
+  have lh := lo_le_hi q
+  constructor
+  · rintro ⟨body,lo,hi⟩
+    have al := (body _ (Nat.le_refl _) lh).1
+    have hb := (body _ lh (Nat.le_refl _)).2
+    constructor
+    · apply Classical.byContradiction
+      intro h
+      exact lo (by omega) ⟨by omega,by omega⟩
+    · apply Classical.byContradiction
+      intro h
+      exact hi (by omega) ⟨by omega,by omega⟩
+  · rintro ⟨l,h⟩
+    refine ⟨fun k a b=>⟨by omega,by omega⟩,?_,?_⟩
+    · intro g f
+      have := f.1
+      omega
+    · intro g f
+      have := f.2
+      omega
+
+theorem sym_single_band_count {n a b : Nat} (ab : a≤b) (bn : b≤n) :
+    PrimeCount (n := n) (Sym (FullRankBand a b))=ShapeMass n a b := by
+  rw [prime_count_indicator_total,←shape_count_exact ab]
+  apply total_pointwise_eq
+  intro q _
+  exact ind_congr (sym_single_band_prime_iff ab bn q)
+
+theorem sym_two_separated_bands_count {n a l c b : Nat}
+    (al : a≤l) (g : l+1<c) (cb : c≤b) (bn : b≤n) :
+    PrimeCount (n := n) (Sym (fun k=>FullRankBand a l k ∨ FullRankBand c b k)) =
+      ShapeMass n a l+ShapeMass n c b := by
+  let f : Vertex n→Prop := Sym (fun k=>FullRankBand a l k ∨ FullRankBand c b k)
+  have off (x : Vertex n) (hx : Rank x=l+1) : ¬f x := by
+    rintro (h|h) <;> unfold FullRankBand at h <;> omega
+  have h₁ : ClipBelow f (l+1)=Sym (FullRankBand a l) := by
+    funext x
+    apply propext
+    unfold ClipBelow f Sym FullRankBand
+    omega
+  have h₂ : ClipAbove f (l+1)=Sym (FullRankBand c b) := by
+    funext x
+    apply propext
+    unfold ClipAbove f Sym FullRankBand
+    omega
+  change PrimeCount f=_
+  rw [prime_count_splits_at_empty_rank off,h₁,h₂,
+    sym_single_band_count al (by omega : l≤n),sym_single_band_count cb bn]
+
+#print axioms sym_inside_band_prime_iff
+#print axioms sym_outside_band_prime_iff
+#print axioms sym_prime_band_position
+#print axioms sym_prime_count_split_window
+#print axioms sym_single_band_prime_iff
+#print axioms sym_single_band_count
+#print axioms sym_two_separated_bands_count
+
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+def SwapRank (u : Nat→Prop) (t cut : Nat) (k : Nat) : Prop :=
+  (u k ∧ k≠cut) ∨ k=t
+
+theorem inside_bridge_eq_two_bands {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b) :
+    InsideRankBand u a b=(fun k=>FullRankBand a (t-1) k ∨ FullRankBand (t+1) b k) := by
+  have al := pr.al
+  have br := pr.br
+  funext k
+  apply propext
+  constructor
+  · rintro ⟨h,ka,kb⟩
+    by_cases z : k=t
+    · exact (pr.off (z ▸ h)).elim
+    · by_cases l : k<t
+      · exact Or.inl ⟨ka,by omega⟩
+      · exact Or.inr ⟨by omega,kb⟩
+  · rintro (⟨ka,kt⟩|⟨kt,kb⟩)
+    · exact ⟨pr.left k ka (by omega),ka,by omega⟩
+    · exact ⟨pr.right k (by omega) kb,by omega,kb⟩
+
+theorem swap_outer_barrier_left {n : Nat} {u : Nat→Prop} {a t b cut : Nat}
+    (pr : BridgeProfile n u a t b) (h : 0<a) : ¬SwapRank u t cut (a-1) := by
+  have al := pr.al
+  rintro (⟨x,_⟩|x)
+  · exact pr.aOff h x
+  · omega
+
+theorem swap_outer_barrier_right {n : Nat} {u : Nat→Prop} {a t b cut : Nat}
+    (pr : BridgeProfile n u a t b) (h : b<n) : ¬SwapRank u t cut (b+1) := by
+  have br := pr.br
+  rintro (⟨x,_⟩|x)
+  · exact pr.bOff h x
+  · omega
+
+theorem swap_agrees_outside {n : Nat} {u : Nat→Prop} {a t b cut : Nat}
+    (pr : BridgeProfile n u a t b) (ac : a≤cut) (cb : cut≤b) :
+    OutsideRankBand (SwapRank u t cut) a b=OutsideRankBand u a b := by
+  have al := pr.al
+  have br := pr.br
+  funext k
+  apply propext
+  constructor
+  · rintro ⟨(⟨h,_⟩|h),outer⟩
+    · exact ⟨h,outer⟩
+    · omega
+  · rintro ⟨x,h⟩
+    exact ⟨Or.inl ⟨x,by omega⟩,h⟩
+
+theorem left_swap_inside_exact {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b) :
+    InsideRankBand (SwapRank u t (t-1)) a b =
+      (fun k=>(a<t-1 ∧ FullRankBand a (t-2) k) ∨ FullRankBand t b k) := by
+  have al := pr.al
+  have br := pr.br
+  funext k
+  apply propext
+  constructor
+  · rintro ⟨(⟨h,ne⟩|z),ka,kb⟩
+    · by_cases l : k<t
+      · exact Or.inl ⟨by omega,ka,by omega⟩
+      · exact Or.inr ⟨by omega,kb⟩
+    · exact Or.inr ⟨by omega,kb⟩
+  · rintro (⟨h,ka,kt⟩|⟨kt,kb⟩)
+    · exact ⟨Or.inl ⟨pr.left k ka (by omega),by omega⟩,ka,by omega⟩
+    · by_cases z : k=t
+      · exact ⟨Or.inr z,by omega,kb⟩
+      · exact ⟨Or.inl ⟨pr.right k (by omega) kb,by omega⟩,by omega,kb⟩
+
+theorem right_swap_inside_exact {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b) :
+    InsideRankBand (SwapRank u t (t+1)) a b =
+      (fun k=>FullRankBand a t k ∨ FullRankBand (t+2) b k) := by
+  have al := pr.al
+  have br := pr.br
+  funext k
+  apply propext
+  constructor
+  · rintro ⟨(⟨h,ne⟩|z),ka,kb⟩
+    · by_cases l : k≤t
+      · exact Or.inl ⟨ka,l⟩
+      · exact Or.inr ⟨by omega,kb⟩
+    · exact Or.inl ⟨ka,by omega⟩
+  · rintro (⟨ka,kt⟩|⟨kt,kb⟩)
+    · by_cases z : k=t
+      · exact ⟨Or.inr z,ka,by omega⟩
+      · exact ⟨Or.inl ⟨pr.left k ka (by omega),by omega⟩,ka,by omega⟩
+    · exact ⟨Or.inl ⟨pr.right k (by omega) kb,by omega⟩,by omega,kb⟩
+
+theorem bridge_local_old_score {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b) :
+    PrimeCount (n := n) (Sym (InsideRankBand u a b))=ShapeMass n a (t-1)+ShapeMass n (t+1) b := by
+  have al := pr.al
+  have br := pr.br
+  rw [inside_bridge_eq_two_bands pr]
+  exact sym_two_separated_bands_count (by omega) (by omega) (by omega) pr.bn
+
+theorem bridge_local_left_swap_score {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b) :
+    PrimeCount (n := n) (Sym (InsideRankBand (SwapRank u t (t-1)) a b)) =
+      (if a<t-1 then ShapeMass n a (t-2) else 0)+ShapeMass n t b := by
+  rw [left_swap_inside_exact pr]
+  have al := pr.al
+  have br := pr.br
+  by_cases h : a<t-1
+  · simp only [h,true_and,if_true]
+    exact sym_two_separated_bands_count (by omega) (by omega) (by omega) pr.bn
+  · simp only [h,false_and,false_or,if_false,Nat.zero_add]
+    exact sym_single_band_count (by omega) pr.bn
+
+theorem bridge_local_right_swap_score {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b)
+    (bw : t+2≤b) :
+    PrimeCount (n := n) (Sym (InsideRankBand (SwapRank u t (t+1)) a b)) =
+      ShapeMass n a t+ShapeMass n (t+2) b := by
+  rw [right_swap_inside_exact pr]
+  exact sym_two_separated_bands_count (by have := pr.al; omega) (by omega) bw pr.bn
+
+theorem actual_bridge_mass_transfer_inequalities {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b)
+    (bw : t+2≤b) (opt : SymOptimal (AllFaces n) u) :
+    ((if a<t-1 then ShapeMass n a (t-2) else 0)+ShapeMass n t b ≤ ShapeMass n a (t-1)+ShapeMass n (t+1) b) ∧
+    (ShapeMass n a t+ShapeMass n (t+2) b ≤ ShapeMass n a (t-1)+ShapeMass n (t+1) b) := by
+  have al := pr.al
+  have br := pr.br
+  let X := PrimeCount (n := n) (Sym (OutsideRankBand u a b))
+  have eo :
+      PrimeCount (n := n) (Sym u)=(ShapeMass n a (t-1)+ShapeMass n (t+1) b)+X := by
+    rw [sym_prime_count_split_window (by omega : a≤b) pr.aOff pr.bOff,bridge_local_old_score pr]
+  have el :
+      PrimeCount (n := n) (Sym (SwapRank u t (t-1)))=
+      ((if a<t-1 then ShapeMass n a (t-2) else 0)+ShapeMass n t b)+X := by
+    rw [sym_prime_count_split_window (by omega : a≤b) (swap_outer_barrier_left pr) (swap_outer_barrier_right pr),
+      bridge_local_left_swap_score pr,swap_agrees_outside pr (by omega : a≤t-1) (by omega : t-1≤b)]
+  have er :
+      PrimeCount (n := n) (Sym (SwapRank u t (t+1)))=(ShapeMass n a t+ShapeMass n (t+2) b)+X := by
+    rw [sym_prime_count_split_window (by omega : a≤b) (swap_outer_barrier_left pr) (swap_outer_barrier_right pr),
+      bridge_local_right_swap_score pr bw,swap_agrees_outside pr (by omega : a≤t+1) (by omega : t+1≤b)]
+  have h1 : PrimeCount (n := n) (Sym (SwapRank u t (t-1)))≤PrimeCount (n := n) (Sym u) := opt _
+  have h2 : PrimeCount (n := n) (Sym (SwapRank u t (t+1)))≤PrimeCount (n := n) (Sym u) := opt _
+  rw [el,eo] at h1
+  rw [er,eo] at h2
+  omega
+
+#print axioms inside_bridge_eq_two_bands
+#print axioms swap_agrees_outside
+#print axioms left_swap_inside_exact
+#print axioms right_swap_inside_exact
+#print axioms bridge_local_old_score
+#print axioms bridge_local_left_swap_score
+#print axioms bridge_local_right_swap_score
+#print axioms actual_bridge_mass_transfer_inequalities
+
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+theorem shape_mass_eq_shape_list_length {n a b : Nat} (ab : a≤b) :
+    ShapeMass n a b=(ShapeFaces n a b).length := by
+  classical
+  rw [←shape_count_exact ab,indicator_total_eq_filter_length]
+  unfold ShapeFaces
+  congr 1
+  apply List.filter_congr
+  intro q _
+  by_cases h : Lo q=a ∧ Hi q=b <;> simp [h]
+
+theorem shape_mass_positive {n a b : Nat} (ab : a≤b) (bn : b≤n) :
+    0<ShapeMass n a b := by
+  rw [shape_mass_eq_shape_list_length ab]
+  obtain ⟨q,l,h⟩ := bridge_shape_exists (n := n) ab bn
+  exact List.length_pos_of_mem (mem_shape.mpr ⟨l,h⟩ : q ∈ ShapeFaces n a b)
+
+theorem shape_mass_up_bottom_ratio {n a b : Nat} (h : a<b) :
+    ShapeMass n a b*(b-a)=ShapeMass n (a+1) b*(a+1) := by
+  rw [shape_mass_eq_shape_list_length (by omega : a≤b),
+    shape_mass_eq_shape_list_length (by omega : a+1≤b)]
+  exact shift_shape_count n a b
+
+theorem shape_mass_down_top_ratio {n a b : Nat} (ab : a<b) (bn : b≤n) :
+    ShapeMass n a b*(b-a)=ShapeMass n a (b-1)*(n-b+1) := by
+  have h := shape_mass_up_bottom_ratio (n := n) (a := n-b) (b := n-a) (by omega)
+  have ea := shape_mass_reflection (n := n) (a := a) (b := b) (by omega) bn
+  have eb := shape_mass_reflection (n := n) (a := a) (b := b-1) (by omega) (by omega)
+  have e : n-(b-1)=n-b+1 := by omega
+  rw [e] at eb
+  have ss : n-a-(n-b)=b-a := by omega
+  rw [ss,←ea,←eb] at h
+  exact h
+
+theorem numeric_switch_loss_and_gain_left {L R LT RE ell r u v : Nat}
+    (capL : ell≤v+2) (hr : r≤u)
+    (h : LT+RE≤L+R)
+    (hL : LT*(v+2)=L*ell) (hR : RE*(r+1)=R*(u+1)) :
+    R*(u-r)*(v+2)≤L*(v+2-ell)*(r+1) := by
+  have h0 := Nat.mul_le_mul_right ((v+2)*(r+1)) h
+  have e0 : (LT+RE)*((v+2)*(r+1))=LT*(v+2)*(r+1)+RE*(r+1)*(v+2) := by grind
+  rw [e0,hL,hR] at h0
+  have eR : R*(u+1)*(v+2)=R*(r+1)*(v+2)+R*(u-r)*(v+2) := by
+    have e : u+1=(r+1)+(u-r) := by omega
+    conv => lhs; rw [e]
+    grind
+  have eL : L*(v+2)*(r+1)=L*ell*(r+1)+L*(v+2-ell)*(r+1) := by
+    have e : v+2=ell+(v+2-ell) := by omega
+    conv => lhs; rw [e]
+    grind
+  have er : (L+R)*((v+2)*(r+1))=L*(v+2)*(r+1)+R*(r+1)*(v+2) := by grind
+  rw [er,eR,eL] at h0
+  omega
+
+theorem numeric_switch_loss_and_gain_right {L R LE RT ell r u v : Nat}
+    (capR : r≤u+2) (hl : ell≤v)
+    (h : LE+RT≤L+R)
+    (hL : LE*(ell+1)=L*(v+1)) (hR : RT*(u+2)=R*r) :
+    L*(v-ell)*(u+2)≤R*(u+2-r)*(ell+1) := by
+  have h0 := Nat.mul_le_mul_right ((ell+1)*(u+2)) h
+  have e0 : (LE+RT)*((ell+1)*(u+2))=LE*(ell+1)*(u+2)+RT*(u+2)*(ell+1) := by grind
+  rw [e0,hL,hR] at h0
+  have eL : L*(v+1)*(u+2)=L*(ell+1)*(u+2)+L*(v-ell)*(u+2) := by
+    have e : v+1=(ell+1)+(v-ell) := by omega
+    conv => lhs; rw [e]
+    grind
+  have eR : R*(u+2)*(ell+1)=R*r*(ell+1)+R*(u+2-r)*(ell+1) := by
+    have e : u+2=r+(u+2-r) := by omega
+    conv => lhs; rw [e]
+    grind
+  have er : (L+R)*((ell+1)*(u+2))=L*(ell+1)*(u+2)+R*(u+2)*(ell+1) := by grind
+  rw [er,eL,eR] at h0
+  omega
+
+theorem actual_bridge_exact_switch_scores {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) (bw : t+2≤b) (opt : SymOptimal (AllFaces n) u)
+    (hr : b-(t+1)≤t) (hl : (t-1)-a≤n-t) :
+    let L := ShapeMass n a (t-1)
+    let R := ShapeMass n (t+1) b
+    let ell := (t-1)-a
+    let r := b-(t+1)
+    let v := n-t
+    R*(t-r)*(v+2)≤L*(v+2-ell)*(r+1) ∧ L*(v-ell)*(t+2)≤R*(t+2-r)*(ell+1) := by
+  dsimp
+  have al := pr.al
+  have br := pr.br
+  have bn := pr.bn
+  have ⟨hLeft,hRight⟩ := actual_bridge_mass_transfer_inequalities pr bw opt
+  constructor
+  · apply numeric_switch_loss_and_gain_left (by omega) hr hLeft
+    · by_cases aL : a<t-1
+      · rw [if_pos aL]
+        have h := shape_mass_down_top_ratio (n := n) aL (by omega : t-1≤n)
+        have e : n-(t-1)+1=n-t+2 := by omega
+        rw [e] at h
+        exact h.symm
+      · rw [if_neg aL]
+        have e : t-1-a=0 := by omega
+        simp [e]
+    · have h := shape_mass_up_bottom_ratio (n := n) (a := t) (b := b) (by omega)
+      have e : b-t=b-(t+1)+1 := by omega
+      rw [e] at h
+      exact h
+  · apply numeric_switch_loss_and_gain_right (by omega) hl hRight
+    · have h := shape_mass_down_top_ratio (n := n) (a := a) (b := t) (by omega) (by omega)
+      have e₁ : t-a=t-1-a+1 := by omega
+      have e₂ : t-1=t-1 := rfl
+      rw [e₁] at h
+      exact h
+    · have h := shape_mass_up_bottom_ratio (n := n) (a := t+1) (b := b) (by omega)
+      exact h.symm
+
+#print axioms shape_mass_eq_shape_list_length
+#print axioms shape_mass_positive
+#print axioms shape_mass_up_bottom_ratio
+#print axioms shape_mass_down_top_ratio
+#print axioms numeric_switch_loss_and_gain_left
+#print axioms numeric_switch_loss_and_gain_right
+#print axioms actual_bridge_exact_switch_scores
+
+end PrimeFlipRankAdd
+
+
+namespace SymmetricBridgeArithmetic
+
+def vNum (l v : Nat) : Nat := (v-l)*(v+2)
+def vDen (l v : Nat) : Nat := v+2-l
+def sNum (r s : Nat) : Nat := s*(r+s+2)
+def sDen (s : Nat) : Nat := s+2
+
+def Transfer (l r s v : Nat) : Prop :=
+  vNum l v * sNum r s ≤ (l+1)*(r+1)*sDen s*vDen l v
+
+instance (l r s v : Nat) : Decidable (Transfer l r s v) := inferInstanceAs (Decidable (_ ≤ _))
+
+theorem v_cross_mono {l v0 v : Nat} (hl : l≤v0) (hv : v0≤v) :
+    vNum l v0 * vDen l v ≤ vNum l v * vDen l v0 := by
+  obtain ⟨a,rfl⟩ := Nat.exists_eq_add_of_le hl
+  obtain ⟨b,rfl⟩ := Nat.exists_eq_add_of_le hv
+  unfold vNum vDen
+  have h1 : l+a-l=a := by omega
+  have h2 : l+a+b-l=a+b := by omega
+  have h3 : l+a+2-l=a+2 := by omega
+  have h4 : l+a+b+2-l=a+b+2 := by omega
+  rw [h1,h2,h3,h4]
+  have he : a*(l+a+2)*(a+b+2)+b*((a+2)*(a+b+2)+2*l) =
+      (a+b)*(l+a+b+2)*(a+2) := by grind
+  omega
+
+theorem s_cross_mono (r : Nat) {s0 s : Nat} (hs : s0≤s) :
+    sNum r s0 * sDen s ≤ sNum r s * sDen s0 := by
+  unfold sNum sDen
+  have h1 : s0*(s+2) ≤ s*(s0+2) := by
+    have e1 : s0*(s+2)=s0*s+2*s0 := by grind
+    have e2 : s*(s0+2)=s0*s+2*s := by grind
+    rw [e1,e2]
+    omega
+  have h2 : r+s0+2 ≤ r+s+2 := by omega
+  simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] using Nat.mul_le_mul h1 h2
+
+theorem shrink_v {l r s v0 v : Nat} (hl : l≤v0) (hv : v0≤v)
+    (h : Transfer l r s v) : Transfer l r s v0 := by
+  unfold Transfer at h ⊢
+  have hp : 0 < vDen l v := by unfold vDen; omega
+  apply Nat.le_of_mul_le_mul_right _ hp
+  calc
+    (vNum l v0*sNum r s)*vDen l v = (vNum l v0*vDen l v)*sNum r s := by ac_rfl
+    _ ≤ (vNum l v*vDen l v0)*sNum r s := Nat.mul_le_mul_right _ (v_cross_mono hl hv)
+    _ = (vNum l v*sNum r s)*vDen l v0 := by ac_rfl
+    _ ≤ ((l+1)*(r+1)*sDen s*vDen l v)*vDen l v0 := Nat.mul_le_mul_right _ h
+    _ = ((l+1)*(r+1)*sDen s*vDen l v0)*vDen l v := by ac_rfl
+
+theorem shrink_s {l r s0 s v : Nat} (hs : s0≤s) (h : Transfer l r s v) :
+    Transfer l r s0 v := by
+  unfold Transfer at h ⊢
+  have hp : 0 < sDen s := by unfold sDen; omega
+  apply Nat.le_of_mul_le_mul_right _ hp
+  calc
+    (vNum l v*sNum r s0)*sDen s = (sNum r s0*sDen s)*vNum l v := by ac_rfl
+    _ ≤ (sNum r s*sDen s0)*vNum l v := Nat.mul_le_mul_right _ (s_cross_mono r hs)
+    _ = (vNum l v*sNum r s)*sDen s0 := by ac_rfl
+    _ ≤ ((l+1)*(r+1)*sDen s*vDen l v)*sDen s0 := Nat.mul_le_mul_right _ h
+    _ = ((l+1)*(r+1)*sDen s0*vDen l v)*sDen s := by ac_rfl
+
+theorem shrink_both {l r s0 s v0 v : Nat} (hl : l≤v0) (hs : s0≤s) (hv : v0≤v)
+    (h : Transfer l r s v) : Transfer l r s0 v0 :=
+  shrink_v hl hv (shrink_s hs h)
+
+theorem transfer_gap_regime_a (l r : Nat) (hl : l≤r) (hr : 0<r) (hc : 2*l≤r+1)
+    (h : Transfer l r 1 (2*r)) :
+    (l=1 ∧ (r=1 ∨ r=2)) ∨ (l=2 ∧ r=3) := by
+  by_cases lh : 3≤l
+  · obtain ⟨a,rfl⟩ := Nat.exists_eq_add_of_le lh
+    have hr0 : 2*a+5≤r := by omega
+    obtain ⟨b,rfl⟩ := Nat.exists_eq_add_of_le hr0
+    unfold Transfer vNum sNum sDen vDen at h
+    have e1 : 2*(2*a+5+b)-(3+a)=3*a+7+2*b := by omega
+    have e2 : 2*(2*a+5+b)+2-(3+a)=3*a+9+2*b := by omega
+    rw [e1,e2] at h
+    have e :
+        (3+a+1)*(2*a+5+b+1)*(1+2)*(3*a+9+2*b)
+          +(2*a+5+b+1)*(4+13*a+3*a*a+(22+8*a)*b+4*b*b) =
+        (3*a+7+2*b)*(2*(2*a+5+b)+2)*(1*(2*a+5+b+1+2)) := by grind
+    have ep : 0<(2*a+5+b+1)*(4+13*a+3*a*a+(22+8*a)*b+4*b*b) :=
+      Nat.mul_pos (by omega) (by omega)
+    omega
+  · have ll : l=0 ∨ l=1 ∨ l=2 := by omega
+    rcases ll with rfl | rfl | rfl
+    · obtain ⟨b,rfl⟩ := Nat.exists_eq_add_of_le hr
+      unfold Transfer vNum sNum sDen vDen at h
+      simp only [Nat.sub_zero] at h
+      change (2*(1+b))*(2*(1+b)+2)*(1*(1+b+1+2)) ≤
+        (0+1)*(1+b+1)*(1+2)*(2*(1+b)+2) at h
+      have e :
+          (0+1)*(1+b+1)*(1+2)*(2*(1+b)+2)
+            +(b+2)*(4*b*b+14*b+4) =
+          (2*(1+b))*(2*(1+b)+2)*(1*(1+b+1+2)) := by grind
+      have ep : 0<(b+2)*(4*b*b+14*b+4) := Nat.mul_pos (by omega) (by omega)
+      omega
+    · by_cases lr : 3≤r
+      · obtain ⟨b,rfl⟩ := Nat.exists_eq_add_of_le lr
+        unfold Transfer vNum sNum sDen vDen at h
+        have e1 : 2*(3+b)-1=2*b+5 := by omega
+        have e2 : 2*(3+b)+2-1=2*b+7 := by omega
+        rw [e1,e2] at h
+        have e :
+            (1+1)*(3+b+1)*(1+2)*(2*b+7)+(b+4)*(4*b*b+22*b+18) =
+            (2*b+5)*(2*(3+b)+2)*(1*(3+b+1+2)) := by grind
+        have ep : 0<(b+4)*(4*b*b+22*b+18) := Nat.mul_pos (by omega) (by omega)
+        omega
+      · omega
+    · by_cases lr : 4≤r
+      · obtain ⟨b,rfl⟩ := Nat.exists_eq_add_of_le lr
+        unfold Transfer vNum sNum sDen vDen at h
+        have e1 : 2*(4+b)-2=2*b+6 := by omega
+        have e2 : 2*(4+b)+2-2=2*b+8 := by omega
+        rw [e1,e2] at h
+        have e :
+            (2+1)*(4+b+1)*(1+2)*(2*b+8)+(b+5)*(4*b*b+22*b+12) =
+            (2*b+6)*(2*(4+b)+2)*(1*(4+b+1+2)) := by grind
+        have ep : 0<(b+5)*(4*b*b+22*b+12) := Nat.mul_pos (by omega) (by omega)
+        omega
+      · omega
+
+theorem transfer_gap_regime_b (l r : Nat) (hl : l≤r) (hb : r+1<2*l)
+    (h : Transfer l r (2*l-r) (2*r)) : l=2 ∧ r=2 := by
+  let x := r-l
+  let y := 2*l-r-2
+  have e1 : l=x+y+2 := by dsimp [x,y]; omega
+  have e2 : r=2*x+y+2 := by dsimp [x,y]; omega
+  have e3 : 2*l-r=y+2 := by dsimp [x,y]; omega
+  unfold Transfer vNum sNum sDen vDen at h
+  rw [e3,e1,e2] at h
+  have ha : 2*(2*x+y+2)-(x+y+2)=3*x+y+2 := by omega
+  have hb0 : 2*(2*x+y+2)+2-(x+y+2)=3*x+y+4 := by omega
+  rw [ha,hb0] at h
+  have e :
+      (x+y+2+1)*(2*x+y+2+1)*(y+2+2)*(3*x+y+4)
+        +(2*x+y+2+1)*(x+y+2+1)*(12*x+9*x*y+8*y+3*y*y) =
+      (3*x+y+2)*(2*(2*x+y+2)+2)*((y+2)*(2*x+y+2+(y+2)+2)) := by grind
+  by_cases hx : x=0
+  · by_cases hy : y=0
+    · omega
+    · have ep : 0<(2*x+y+2+1)*(x+y+2+1)*(12*x+9*x*y+8*y+3*y*y) :=
+        Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
+      omega
+  · have ep : 0<(2*x+y+2+1)*(x+y+2+1)*(12*x+9*x*y+8*y+3*y*y) :=
+      Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
+    omega
+
+theorem four_transfer_pairs (l r s v : Nat) (hl : l≤r) (hr : 0<r) (hs : 0<s)
+    (hu : 2*l≤r+s) (hv : 2*r≤v) (h : Transfer l r s v) :
+    (l=1 ∧ (r=1 ∨ r=2)) ∨ (l=2 ∧ (r=2 ∨ r=3)) := by
+  by_cases hc : 2*l≤r+1
+  · have H := transfer_gap_regime_a l r hl hr hc (shrink_both (by omega) (by omega) hv h)
+    rcases H with H | ⟨H1,H2⟩
+    · exact Or.inl H
+    · exact Or.inr ⟨H1,Or.inr H2⟩
+  · have H := transfer_gap_regime_b l r hl (by omega) (shrink_both (by omega) (by omega) hv h)
+    exact Or.inr ⟨H.1,Or.inl H.2⟩
+
+theorem exact_transfer_candidates (l r s v : Nat) (hl : l≤r) (hr : 0<r) (hs : 0<s)
+    (hu : 2*l≤r+s) (hv : 2*r≤v) (h : Transfer l r s v) :
+    (l=1 ∧ r=1 ∧ s=1 ∧ v=2) ∨ (l=1 ∧ r=1 ∧ s=1 ∧ v=3) ∨
+    (l=1 ∧ r=1 ∧ s=2 ∧ v=2) ∨ (l=1 ∧ r=2 ∧ s=1 ∧ v=4) ∨
+    (l=2 ∧ r=2 ∧ s=2 ∧ v=4) ∨ (l=2 ∧ r=3 ∧ s=1 ∧ v=6) := by
+  rcases four_transfer_pairs l r s v hl hr hs hu hv h with ⟨rfl,rfl | rfl⟩ | ⟨rfl,rfl | rfl⟩
+  · have a : ¬3≤s := fun hh => (by decide : ¬Transfer 1 1 3 2)
+        (shrink_both (by decide) hh hv h)
+    have b : ¬4≤v := fun hh => (by decide : ¬Transfer 1 1 1 4)
+        (shrink_both (by decide) (by omega) hh h)
+    have c : ¬(2≤s ∧ 3≤v) := fun hh => (by decide : ¬Transfer 1 1 2 3)
+        (shrink_both (by decide) hh.1 hh.2 h)
+    omega
+  · have a : ¬2≤s := fun hh => (by decide : ¬Transfer 1 2 2 4)
+        (shrink_both (by decide) hh hv h)
+    have b : ¬5≤v := fun hh => (by decide : ¬Transfer 1 2 1 5)
+        (shrink_both (by decide) (by omega) hh h)
+    omega
+  · have a : ¬3≤s := fun hh => (by decide : ¬Transfer 2 2 3 4)
+        (shrink_both (by decide) hh hv h)
+    have b : ¬5≤v := fun hh => (by decide : ¬Transfer 2 2 2 5)
+        (shrink_both (by decide) (by omega) hh h)
+    omega
+  · have a : ¬2≤s := fun hh => (by decide : ¬Transfer 2 3 2 6)
+        (shrink_both (by decide) hh hv h)
+    have b : ¬7≤v := fun hh => (by decide : ¬Transfer 2 3 1 7)
+        (shrink_both (by decide) (by omega) hh h)
+    omega
+
+#print axioms v_cross_mono
+#print axioms s_cross_mono
+#print axioms shrink_v
+#print axioms shrink_s
+#print axioms transfer_gap_regime_a
+#print axioms transfer_gap_regime_b
+#print axioms four_transfer_pairs
+#print axioms exact_transfer_candidates
+
+end SymmetricBridgeArithmetic
+
+namespace SymmetricBridgeArithmetic
+
+theorem transfer_from_switch_scores {l r u v L R : Nat}
+    (hru : r<u) (_hlv : l≤v) (Lp : 0<L) (Rp : 0<R)
+    (hA : R*(u-r)*(v+2) ≤ L*(v+2-l)*(r+1))
+    (hB : L*(v-l)*(u+2) ≤ R*(u+2-r)*(l+1)) :
+    Transfer l r (u-r) v := by
+  have a1 : r+(u-r)+2=u+2 := by omega
+  have a2 : u-r+2=u+2-r := by omega
+  unfold Transfer vNum vDen sNum sDen
+  rw [a1,a2]
+  apply Nat.le_of_mul_le_mul_right _ (Nat.mul_pos Lp Rp)
+  have h := Nat.mul_le_mul hA hB
+  simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] using h
+
+def chooseCore : Nat → Nat → Nat
+  | _,0 => 1
+  | 0,_+1 => 0
+  | n+1,k+1 => chooseCore n k + chooseCore n (k+1)
+
+def BandScore (n a b : Nat) : Nat := chooseCore n b * chooseCore b a
+
+def SwitchExceptionUpper (l r u v : Nat) : Nat :=
+  BandScore (u+v) (u-1-l) (u-1) + BandScore (u+v) (u+1) (u+1+r)
+    + (if u+v=10 then 1 else 0)
+
+def CompetitorScore (n : Nat) : Nat :=
+  match n with
+  | 4 => BandScore 4 1 3
+  | 5 => BandScore 5 0 0 + BandScore 5 2 3 + BandScore 5 5 5
+  | 7 => BandScore 7 0 1 + BandScore 7 3 5 + BandScore 7 7 7
+  | 8 => BandScore 8 0 1 + BandScore 8 3 5 + BandScore 8 7 8
+  | 10 => BandScore 10 0 1 + BandScore 10 3 6 + BandScore 10 8 9
+  | _ => 0
+
+theorem six_small_competitors {l r s v : Nat} (hl : l≤r) (hr : 0<r) (hs : 0<s)
+    (hc : 2*l≤r+s) (hv : 2*r≤v) (h : Transfer l r s v) :
+    SwitchExceptionUpper l r (r+s) v < CompetitorScore (r+s+v) := by
+  rcases exact_transfer_candidates l r s v hl hr hs hc hv h with
+    ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ |
+    ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ <;> decide
+
+theorem right_width_at_least_margin {l r u v L R : Nat}
+    (hl : l≤r) (hr : 0<r) (hc : 2*l≤u) (hv : 2*r≤v)
+    (Lp : 0<L) (Rp : 0<R)
+    (hA : R*(u-r)*(v+2) ≤ L*(v+2-l)*(r+1))
+    (hB : L*(v-l)*(u+2) ≤ R*(u+2-r)*(l+1))
+    (hsmall : CompetitorScore (u+v) ≤ SwitchExceptionUpper l r u v) : u≤r := by
+  by_cases h : u≤r
+  · exact h
+  · have hru : r<u := by omega
+    have ht := transfer_from_switch_scores hru (by omega) Lp Rp hA hB
+    have hh := six_small_competitors hl hr (show 0<u-r by omega) (show 2*l≤r+(u-r) by omega) hv ht
+    have e : r+(u-r)=u := by omega
+    rw [e] at hh
+    omega
+
+theorem two_rank_gap_contradiction {l r u v : Nat}
+    (hleftCap : 2*l≤u) (hrightCap : 2*r+1≤v)
+    (hleftExpand : v≤l) (hrightExpand : u+1≤r) : False := by omega
+
+theorem equal_positive_wide_contradiction {w u v : Nat} (h : 0<w)
+    (hleftCap : 2*w≤u) (_hrightCap : 2*w≤v)
+    (_hleftDominates : v≤w) (hrightDominates : u≤w) : False := by omega
+
+theorem local_valley_contradiction {n a b leftWidth rightWidth : Nat} (hab : a≤b)
+    (ha : a≤n)
+    (hLeft : n-a+1≤leftWidth) (hRight : b+1≤rightWidth)
+    (hDisjoint : leftWidth+rightWidth≤n) : False := by omega
+
+theorem tail_start_balanced {a k : Nat} (hak : a≤k)
+    (hcap : k-a≤a+1) (htransfer : a≤k-a+1) :
+    a=k/2 ∨ a=(k+1)/2 := by omega
+
+theorem cap_bounds_peak_shape {a w c : Nat}
+    (h1 : w≤a+1) (h2 : a≤w+1) (h3 : w≤c+1) (h4 : c≤w+1) :
+    (a≤c+1 ∧ c≤a+1) ∨ (a+1=w ∧ c=w+1) ∨ (c+1=w ∧ a=w+1) := by omega
+
+#print axioms transfer_from_switch_scores
+#print axioms six_small_competitors
+#print axioms right_width_at_least_margin
+#print axioms two_rank_gap_contradiction
+#print axioms equal_positive_wide_contradiction
+#print axioms local_valley_contradiction
+#print axioms tail_start_balanced
+#print axioms cap_bounds_peak_shape
+
+end SymmetricBridgeArithmetic
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+theorem actual_bridge_run_caps {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) (opt : SymOptimal (AllFaces n) u) :
+    2*((t-1)-a)≤t ∧ 2*(b-(t+1))≤n-t := by
+  have al := pr.al
+  have br := pr.br
+  have bn := pr.bn
+  obtain ⟨p,l1,h1⟩ := bridge_shape_exists (n := n) (a := a) (b := t-1) (by omega) (by omega)
+  obtain ⟨q,l2,h2⟩ := bridge_shape_exists (n := n) (a := t+1) (b := b) (by omega) bn
+  have pp : Prime (Sym u) p := by
+    apply prime_sym_iff.mpr
+    rw [l1,h1]
+    have e : t-1+1=t := by omega
+    exact ⟨fun k h0 ht=>pr.left k h0 (by omega),pr.aOff,fun _ h=>pr.off (e ▸ h)⟩
+  have qp : Prime (Sym u) q := by
+    apply prime_sym_iff.mpr
+    rw [l2,h2]
+    exact ⟨fun k ht h0=>pr.right k (by omega) h0,fun _ h=>pr.off (by simpa only [Nat.add_sub_cancel] using h),pr.bOff⟩
+  have ic := optimal_lower_run_cap u opt p pp
+  have jc := optimal_upper_run_cap u opt q qp
+  rw [l1,h1] at ic
+  rw [l2,h2] at jc
+  omega
+
+theorem only_last_rank_can_survive {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) (ha : a≤1) (nb : n≤b+2)
+    (x : Vertex n) (hx : Sym (OutsideRankBand u a b) x) : Rank x=n ∧ n=b+2 := by
+  have rx := rank_le_n x
+  obtain ⟨h,hx|hx⟩ := hx
+  · have e : Rank x=a-1 := by omega
+    have pp : 0<a := by omega
+    exact (pr.aOff pp (by rwa [←e])).elim
+  · by_cases h1 : Rank x=b+1
+    · exact (pr.bOff (by omega) (by rwa [←h1])).elim
+    · omega
+
+theorem outside_bridge_at_most_last {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) (ha : a≤1) (nb : n≤b+2) :
+    PrimeCount (n := n) (Sym (OutsideRankBand u a b))≤
+      (if n=b+2 then ShapeMass n n n else 0) := by
+  classical
+  rw [prime_count_indicator_total]
+  by_cases he : n=b+2
+  · rw [if_pos he,←shape_count_exact (Nat.le_refl n)]
+    apply total_pointwise_le
+    intro q _
+    by_cases h : Prime (Sym (OutsideRankBand u a b)) q
+    · have L := (only_last_rank_can_survive pr ha nb _ (h.1 _ (loV_fits q))).1
+      have H := (only_last_rank_can_survive pr ha nb _ (h.1 _ (hiV_fits q))).1
+      change Lo q=n at L
+      change Hi q=n at H
+      simp [Ind,h,L,H]
+    · simp [Ind,h]
+  · rw [if_neg he]
+    calc
+      _ = total (AllFaces n) (fun _=>0) := by
+        apply total_pointwise_eq
+        intro q _
+        have h : ¬Prime (Sym (OutsideRankBand u a b)) q := by
+          intro hq
+          exact he (only_last_rank_can_survive pr ha nb _ (hq.1 _ (loV_fits q))).2
+        simp [Ind,h]
+      _ ≤ 0 := by simp [total_const]
+
+theorem sym_three_separated_bands_count {n a l c b d e : Nat}
+    (al : a≤l) (g1 : l+1<c) (cb : c≤b) (g2 : b+1<d) (de : d≤e) (en : e≤n) :
+    PrimeCount (n := n) (Sym (fun k=>FullRankBand a l k ∨ FullRankBand c b k ∨ FullRankBand d e k)) =
+      ShapeMass n a l+(ShapeMass n c b+ShapeMass n d e) := by
+  let f : Vertex n→Prop := Sym (fun k=>FullRankBand a l k ∨ FullRankBand c b k ∨ FullRankBand d e k)
+  have off (x : Vertex n) (hx : Rank x=l+1) : ¬f x := by
+    rintro (h|h|h) <;> unfold FullRankBand at h <;> omega
+  have h₁ : ClipBelow f (l+1)=Sym (FullRankBand a l) := by
+    funext x
+    apply propext
+    unfold ClipBelow f Sym FullRankBand
+    omega
+  have h₂ : ClipAbove f (l+1)=Sym (fun k=>FullRankBand c b k ∨ FullRankBand d e k) := by
+    funext x
+    apply propext
+    unfold ClipAbove f Sym FullRankBand
+    omega
+  change PrimeCount f=_
+  rw [prime_count_splits_at_empty_rank off,h₁,h₂,
+    sym_single_band_count al (by omega : l≤n),sym_two_separated_bands_count cb g2 de en]
+
+def ExactSmallCompetitor (n : Nat) (k : Nat) : Prop :=
+  match n with
+  | 4 => FullRankBand 1 3 k
+  | 5 => FullRankBand 0 0 k ∨ FullRankBand 2 3 k ∨ FullRankBand 5 5 k
+  | 7 => FullRankBand 0 1 k ∨ FullRankBand 3 5 k ∨ FullRankBand 7 7 k
+  | 8 => FullRankBand 0 1 k ∨ FullRankBand 3 5 k ∨ FullRankBand 7 8 k
+  | 10 => FullRankBand 0 1 k ∨ FullRankBand 3 6 k ∨ FullRankBand 8 9 k
+  | _ => False
+
+def ExactSmallCompetitorMass (n : Nat) : Nat :=
+  match n with
+  | 4 => ShapeMass 4 1 3
+  | 5 => ShapeMass 5 0 0+(ShapeMass 5 2 3+ShapeMass 5 5 5)
+  | 7 => ShapeMass 7 0 1+(ShapeMass 7 3 5+ShapeMass 7 7 7)
+  | 8 => ShapeMass 8 0 1+(ShapeMass 8 3 5+ShapeMass 8 7 8)
+  | 10 => ShapeMass 10 0 1+(ShapeMass 10 3 6+ShapeMass 10 8 9)
+  | _ => 0
+
+theorem exact_small_competitor_prime_count {n : Nat} (h : n=4 ∨ n=5 ∨ n=7 ∨ n=8 ∨ n=10) :
+    PrimeCount (n := n) (Sym (ExactSmallCompetitor n))=ExactSmallCompetitorMass n := by
+  rcases h with rfl|rfl|rfl|rfl|rfl
+  · exact sym_single_band_count (by decide) (by decide)
+  · exact sym_three_separated_bands_count (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  · exact sym_three_separated_bands_count (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  · exact sym_three_separated_bands_count (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  · exact sym_three_separated_bands_count (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+
+theorem exception_mass_exactly_beaten {l r s v : Nat} (hl : l≤r) (hr : 0<r) (hs : 0<s)
+    (hc : 2*l≤r+s) (hv : 2*r≤v) (h : SymmetricBridgeArithmetic.Transfer l r s v) :
+    let t := r+s
+    let a := t-1-l
+    let b := t+1+r
+    let n := t+v
+    ShapeMass n a (t-1)+ShapeMass n (t+1) b+(if n=b+2 then ShapeMass n n n else 0) <
+      ExactSmallCompetitorMass n := by
+  rcases SymmetricBridgeArithmetic.exact_transfer_candidates l r s v hl hr hs hc hv h with
+    ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ |
+    ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ <;> decide
+
+theorem symmetric_optimal_wide_bridge_side {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) (bw : t+2≤b) (opt : SymOptimal (AllFaces n) u)
+    (ordered : (t-1)-a≤b-(t+1)) : t≤b-(t+1) := by
+  have al := pr.al
+  have br := pr.br
+  have bn := pr.bn
+  by_cases H : t≤b-(t+1)
+  · exact H
+  let l := (t-1)-a
+  let r := b-(t+1)
+  let v := n-t
+  let s := t-r
+  have eu : r+s=t := by dsimp [s]; omega
+  have en : t+v=n := by dsimp [v]; omega
+  have ea : t-1-l=a := by dsimp [l]; omega
+  have eb : t+1+r=b := by dsimp [r]; omega
+  have hp : 0<r := by dsimp [r]; omega
+  have hs : 0<s := by dsimp [s,r]; omega
+  have Hrt : r<t := by dsimp [r]; omega
+  have hOrd : l≤r := ordered
+  have ⟨hu,hv⟩ := actual_bridge_run_caps pr opt
+  change 2*l≤t at hu
+  change 2*r≤v at hv
+  have hl : l≤v := by omega
+  have ⟨hL,hR⟩ := actual_bridge_exact_switch_scores pr bw opt (by omega) hl
+  have Sl : 0<ShapeMass n a (t-1) := shape_mass_positive (by omega) (by omega)
+  have Sr : 0<ShapeMass n (t+1) b := shape_mass_positive (by omega) bn
+  have tr : SymmetricBridgeArithmetic.Transfer l r s v :=
+    SymmetricBridgeArithmetic.transfer_from_switch_scores Hrt hl Sl Sr hL hR
+  have hu0 : 2*l≤r+s := by omega
+  have cas := SymmetricBridgeArithmetic.exact_transfer_candidates l r s v hOrd hp hs hu0 hv tr
+  have a1 : a≤1 := by omega
+  have n2 : n≤b+2 := by omega
+  have nc : n=4 ∨ n=5 ∨ n=7 ∨ n=8 ∨ n=10 := by omega
+  have hSmall := exception_mass_exactly_beaten hOrd hp hs hu0 hv tr
+  dsimp only at hSmall
+  rw [eu,en,ea,eb] at hSmall
+  have o : PrimeCount (n := n) (Sym (OutsideRankBand u a b))≤
+      (if n=b+2 then ShapeMass n n n else 0) :=
+    outside_bridge_at_most_last pr a1 n2
+  have q : PrimeCount (n := n) (Sym u) =
+      (ShapeMass n a (t-1)+ShapeMass n (t+1) b)+PrimeCount (n := n) (Sym (OutsideRankBand u a b)) := by
+    rw [sym_prime_count_split_window (by omega : a≤b) pr.aOff pr.bOff,bridge_local_old_score pr]
+  have nz := exact_small_competitor_prime_count nc
+  have ho : PrimeCount (n := n) (Sym (ExactSmallCompetitor n))≤PrimeCount (n := n) (Sym u) := opt _
+  rw [nz,q] at ho
+  omega
+
+#print axioms actual_bridge_run_caps
+#print axioms only_last_rank_can_survive
+#print axioms outside_bridge_at_most_last
+#print axioms sym_three_separated_bands_count
+#print axioms exact_small_competitor_prime_count
+#print axioms exception_mass_exactly_beaten
+#print axioms symmetric_optimal_wide_bridge_side
+
+end PrimeFlipRankAdd

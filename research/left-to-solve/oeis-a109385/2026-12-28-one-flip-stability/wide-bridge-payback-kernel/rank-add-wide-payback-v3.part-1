@@ -1,0 +1,426 @@
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+def Eligible {n : Nat} (A : Vertex n→Prop) (x : Vertex n) (i : Fin n) : Prop :=
+  x i=false ∧ A (Put x i true)
+
+theorem exact_top_from_two {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (ht : ¬u t) (cap : LocalCapTwo A) {q : Face n}
+    (imp : Imp (RankedAdd u t A) q) (lo : Lo q<t) (hi : t<Hi q) :
+    ∃ i j, i≠j ∧ Eligible A (LoV q) i ∧ Eligible A (LoV q) j ∧
+      HiV q=Put (Put (LoV q) i true) j true := by
+  obtain ⟨ll,hh⟩ := crossing_shape_exact ht cap imp lo hi
+  have lr : Rank (LoV q)=Lo q := rfl
+  obtain ⟨i,qi,xi,fi,ri⟩ := raise_rank_fits (loV_fits q) (by omega)
+  obtain ⟨j,qj,xj',fij,rij⟩ := raise_rank_fits fi (by omega)
+  have ji : j≠i := by
+    intro e; subst j; simp [Put] at xj'
+  have xj : LoV q j=false := by simpa [Put,ji] using xj'
+  have fitsA (d : Fin n) (qd : q d=none) (xd : LoV q d=false) : A (Put (LoV q) d true) := by
+    have eq := rank_set_true xd
+    have rt : Rank (Put (LoV q) d true)=t := by omega
+    rcases imp _ (put_fits_free d true qd (loV_fits q)) with h|h
+    · exact False.elim (ht (by simpa [rt] using h))
+    · exact h.2
+  refine ⟨i,j,ji.symm,⟨xi,fitsA i qi xi⟩,⟨xj,fitsA j qj xj⟩,?_⟩
+  symm
+  apply rank_at_high fij
+  omega
+
+theorem eligible_indices_mem {n : Nat} {A : Vertex n→Prop} {x : Vertex n} {i : Fin n} :
+    i∈DirectionIndices A x true ↔ Eligible A x i := by
+  classical
+  simp [DirectionIndices,Eligible]
+
+theorem eligible_pair_exact {n : Nat} {A : Vertex n→Prop} (cap : LocalCapTwo A)
+    (x : Vertex n) (i j : Fin n) (ij : i≠j) (ei : Eligible A x i) (ej : Eligible A x j) :
+    ∀ k, Eligible A x k → k=i ∨ k=j := by
+  intro k ek
+  by_cases ki : k=i
+  · exact Or.inl ki
+  · by_cases kj : k=j
+    · exact Or.inr kj
+    · exact False.elim (cap x i j k true ij (fun e=>ki e.symm) (fun e=>kj e.symm) ei.1 ej.1 ek.1 ⟨ei.2,ej.2,ek.2⟩)
+
+theorem eligible_pair_degree_two {n : Nat} {A : Vertex n→Prop} (cap : LocalCapTwo A)
+    {x : Vertex n} {i j : Fin n} (ij : i≠j) (ei : Eligible A x i) (ej : Eligible A x j) :
+    DownDegree A x=2 := by
+  let l := DirectionIndices A x true
+  have mi : i∈l := eligible_indices_mem.mpr ei
+  have mj : j∈l := eligible_indices_mem.mpr ej
+  have eq : l.length=DownDegree A x := direction_indices_length A x true
+  have leTwo := (triangle_cap_two cap x).1
+  have ge : ([i,j] : List (Fin n)).length≤l.length := by
+    apply List.Nodup.length_le_of_subset (by simp [ij])
+    intro k hk
+    rcases List.mem_cons.mp hk with h|h
+    · rwa [h]
+    · have e : k=j := by simpa using h
+      rwa [e]
+  simp only [List.length_cons,List.length_nil] at ge
+  omega
+
+theorem degree_two_eligible_pair {n : Nat} {A : Vertex n→Prop} {x : Vertex n}
+    (deg : DownDegree A x=2) :
+    ∃ i j, i≠j ∧ Eligible A x i ∧ Eligible A x j := by
+  let l := DirectionIndices A x true
+  have len : l.length=2 := (direction_indices_length A x true).trans deg
+  have nd : l.Nodup := List.Pairwise.filter _ (List.nodup_finRange n)
+  cases hv : l with
+  | nil => simp [hv] at len
+  | cons i xs =>
+    cases e : xs with
+    | nil => simp [hv,e] at len
+    | cons j ys =>
+      have hh : i≠j := by
+        rw [hv,e] at nd
+        have h := (List.nodup_cons.mp nd).1
+        exact fun eq=>h (by simp [eq])
+      exact ⟨i,j,hh,eligible_indices_mem.mp (by change i∈l; simp [hv]),
+        eligible_indices_mem.mp (by change j∈l; simp [hv,e])⟩
+
+theorem crossing_bottom_injective {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (ht : ¬u t) (cap : LocalCapTwo A) {p q : Face n}
+    (pt : Imp (RankedAdd u t A) p) (qt : Imp (RankedAdd u t A) q)
+    (pl : Lo p<t) (ql : Lo q<t) (ph : t<Hi p) (qh : t<Hi q)
+    (eq : LoV p=LoV q) : p=q := by
+  obtain ⟨i,j,ij,ei,ej,hh⟩ := exact_top_from_two ht cap pt pl ph
+  obtain ⟨a,b,ab,ea,eb,hk⟩ := exact_top_from_two ht cap qt ql qh
+  rw [←eq] at ea eb hk
+  have mem := eligible_pair_exact cap (LoV p) i j ij ei ej
+  rcases mem a ea with (e|e) <;> rcases mem b eb with (f|f)
+  · exact False.elim (ab (e.trans f.symm))
+  · exact endpoints_determine eq (hh.trans (by simpa [e,f] using hk.symm))
+  · rw [e,f] at hk
+    exact endpoints_determine eq (hh.trans ((on_comm (LoV p) j i).symm.trans hk.symm))
+  · exact False.elim (ab (e.trans f.symm))
+
+theorem below_set_true {n : Nat} (x : Vertex n) (i : Fin n) : Below x (Put x i true) := by
+  intro j h
+  by_cases e : j=i <;> simp [Put,e,h]
+
+theorem rank_two_face_from_eligible {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (ht : ¬u t) (cap : LocalCapTwo A) (uLo : u (t-1)) (uHi : u (t+1))
+    {x : Vertex n} (rx : Rank x+1=t) {i j : Fin n} (ij : i≠j)
+    (ei : Eligible A x i) (ej : Eligible A x j) :
+      ∃ q : Face n, LoV q=x ∧ Lo q<t ∧ t<Hi q ∧ Prime (RankedAdd u t A) q := by
+  let a := Put x i true
+  let b := Put x j true
+  let y := Put a j true
+  let q := Span x y
+  have aa : Below x a := below_set_true x i
+  have bb : Below a y := below_set_true a j
+  have below : Below x y := below_trans aa bb
+  have eh := span_endpoints below
+  have el : Lo q=Rank x := congrArg Rank eh.1
+  have er : Hi q=Rank y := congrArg Rank eh.2
+  have bbelow : Below b y := by
+    have eq : y=Put b i true := on_comm x i j
+    rw [eq]
+    exact below_set_true b i
+  have aj : a j=false := by simpa [a,Put,ij.symm] using ej.1
+  have ar : Rank a=Rank x+1 := rank_set_true ei.1
+  have br : Rank b=Rank x+1 := rank_set_true ej.1
+  have yr : Rank y=Rank a+1 := rank_set_true aj
+  have fa : Fits q a := by
+    apply between_iff_fits.mpr
+    change Below (LoV (Span x y)) a ∧ Below a (HiV (Span x y))
+    rw [eh.1,eh.2]
+    exact ⟨aa,bb⟩
+  have fb : Fits q b := by
+    apply between_iff_fits.mpr
+    change Below (LoV (Span x y)) b ∧ Below b (HiV (Span x y))
+    rw [eh.1,eh.2]
+    exact ⟨below_set_true x j,bbelow⟩
+  have ne : a≠b := by
+    intro e
+    have hh := congrFun e i
+    simp [a,b,Put,ij,ei.1] at hh
+  have zrank : Hi q=Lo q+2 := by omega
+  obtain ⟨p,r,_,_,eq⟩ := rank_two_middle_points (q := q) zrank
+  have hit (z : Vertex n) (fit : Fits q z) (rz : Rank z=t) : A z := by
+    have az := (eq a).mp ⟨fa,by omega⟩
+    have bz := (eq b).mp ⟨fb,by omega⟩
+    have zz := (eq z).mp ⟨fit,by omega⟩
+    rcases az with (e|e) <;> rcases bz with (f|f)
+    · exact False.elim (ne (e.trans f.symm))
+    · rcases zz with (g|g)
+      · exact (g.trans e.symm).symm ▸ ei.2
+      · exact (g.trans f.symm).symm ▸ ej.2
+    · rcases zz with (g|g)
+      · exact (g.trans f.symm).symm ▸ ej.2
+      · exact (g.trans e.symm).symm ▸ ei.2
+    · exact False.elim (ne (e.trans f.symm))
+  exact ⟨q,eh.1,by omega,by omega,candidate_prime_from_pair ht cap uLo uHi (by omega) (by omega) hit⟩
+
+#print axioms exact_top_from_two
+#print axioms eligible_pair_degree_two
+#print axioms degree_two_eligible_pair
+#print axioms crossing_bottom_injective
+#print axioms rank_two_face_from_eligible
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+theorem all_vertices_complete_local {n : Nat} (x : Vertex n) : x∈allVertices n := by
+  induction n with
+  | zero =>
+    have e : x=(fun i : Fin 0=>Fin.elim0 i) := by funext i; exact Fin.elim0 i
+    simp [allVertices,e]
+  | succ n ih =>
+    have e : PreVertex (x 0) (Tail x)=x := by
+      funext i
+      induction i using Fin.cases with
+      | zero => rfl
+      | succ j => rfl
+    rw [allVertices]
+    have mem (b : Bool) (h : x 0=b) : x∈(allVertices n).map (PreVertex b) :=
+      List.mem_map.mpr ⟨Tail x,ih (Tail x),by simpa only [h] using e⟩
+    cases h : x 0
+    · exact List.mem_append_left _ (mem false h)
+    · exact List.mem_append_right _ (mem true h)
+
+theorem all_vertices_nodup_local (n : Nat) : (allVertices n).Nodup := by
+  induction n with
+  | zero => simp [allVertices]
+  | succ n ih =>
+    have nd (b : Bool) : ((allVertices n).map (PreVertex b)).Nodup :=
+      List.Pairwise.map _ (fun _ _ h e=>h (by simpa using congrArg Tail e)) ih
+    rw [allVertices]
+    apply List.nodup_append.mpr
+    refine ⟨nd false,nd true,?_⟩
+    intro p hp q hq e
+    obtain ⟨x,_,rfl⟩ := List.mem_map.mp hp
+    obtain ⟨y,_,rfl⟩ := List.mem_map.mp hq
+    have h := congrFun e 0
+    contradiction
+
+theorem local_map_nodup {α β : Type} (s : List α) (g : α→β)
+    (nd : s.Nodup) (inj : ∀ x∈s, ∀ y∈s, g x=g y → x=y) : (s.map g).Nodup := by
+  induction s with
+  | nil => simp
+  | cons a s ih =>
+    obtain ⟨na,nd⟩ := List.nodup_cons.mp nd
+    rw [List.map_cons]
+    apply List.nodup_cons.mpr
+    refine ⟨?_,ih nd (fun x hx y hy h=>inj x (List.mem_cons_of_mem _ hx) y (List.mem_cons_of_mem _ hy) h)⟩
+    intro h
+    obtain ⟨x,hx,hg⟩ := List.mem_map.mp h
+    have e := inj x (List.mem_cons_of_mem _ hx) a List.mem_cons_self hg
+    exact na (e ▸ hx)
+
+noncomputable def CrossingFaces {n : Nat} (u : Nat→Prop) (t : Nat) (A : Vertex n→Prop) : List (Face n) :=
+  (AllFaces n).filter (fun q=>@decide (Lo q<t ∧ t<Hi q ∧ Imp (RankedAdd u t A) q) (Classical.propDecidable _))
+
+noncomputable def LowerDoubleAnchors {n : Nat} (t : Nat) (A : Vertex n→Prop) : List (Vertex n) :=
+  (allVertices n).filter (fun x=>@decide (Rank x+1=t ∧ DownDegree A x=2) (Classical.propDecidable _))
+
+theorem mem_crossing_faces {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop} {q : Face n} :
+    q∈CrossingFaces u t A ↔ Lo q<t ∧ t<Hi q ∧ Imp (RankedAdd u t A) q := by
+  simp [CrossingFaces,all_faces_complete]
+
+theorem mem_lower_double_anchor {n : Nat} {t : Nat} {A : Vertex n→Prop} {x : Vertex n} :
+    x∈LowerDoubleAnchors t A ↔ Rank x+1=t ∧ DownDegree A x=2 := by
+  simp [LowerDoubleAnchors,all_vertices_complete_local]
+
+theorem exact_crossing_lower_catalog {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (ht : ¬u t) (cap : LocalCapTwo A) (uLo : u (t-1)) (uHi : u (t+1)) :
+    (CrossingFaces u t A).length = (LowerDoubleAnchors t A).length := by
+  let f := CrossingFaces u t A
+  let a := LowerDoubleAnchors t A
+  let g : Face n→Vertex n := LoV
+  have ndF : f.Nodup := List.Pairwise.filter _ (all_faces_nodup n)
+  have ndA : a.Nodup := List.Pairwise.filter _ (all_vertices_nodup_local n)
+  have ndG : (f.map g).Nodup := local_map_nodup _ _ ndF (by
+    intro p mp q mq eq
+    obtain ⟨pl,ph,pt⟩ := mem_crossing_faces.mp mp
+    obtain ⟨ql,qh,qt⟩ := mem_crossing_faces.mp mq
+    exact crossing_bottom_injective ht cap pt qt pl ql ph qh eq)
+  have left : f.map g ⊆ a := by
+    intro x hx
+    obtain ⟨q,hq,rfl⟩ := List.mem_map.mp hx
+    obtain ⟨lo,hi,qt⟩ := mem_crossing_faces.mp hq
+    obtain ⟨i,j,ij,ei,ej,_⟩ := exact_top_from_two ht cap qt lo hi
+    exact mem_lower_double_anchor.mpr
+      ⟨(crossing_shape_exact ht cap qt lo hi).1,eligible_pair_degree_two cap ij ei ej⟩
+  have right : a ⊆ f.map g := by
+    intro x hx
+    obtain ⟨rx,deg⟩ := mem_lower_double_anchor.mp hx
+    obtain ⟨i,j,ij,ei,ej⟩ := degree_two_eligible_pair deg
+    obtain ⟨q,e,l,h,imp⟩ := rank_two_face_from_eligible ht cap uLo uHi rx ij ei ej
+    exact List.mem_map.mpr ⟨q,mem_crossing_faces.mpr ⟨l,h,imp.1⟩,e⟩
+  have h : (f.map g).length=a.length := Nat.le_antisymm
+    (List.Nodup.length_le_of_subset ndG left) (List.Nodup.length_le_of_subset ndA right)
+  simpa using h
+
+theorem exact_crossing_lower_degree_mass {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (ht : ¬u t) (cap : LocalCapTwo A) (uLo : u (t-1)) (uHi : u (t+1))
+    (only : ∀ x, A x→Rank x=t) :
+    (CrossingFaces u t A).length =
+      total (allVertices n) (fun x=>Ind (DownDegree A x=2)) := by
+  rw [exact_crossing_lower_catalog ht cap uLo uHi]
+  unfold LowerDoubleAnchors
+  rw [←Nat.mul_one ((List.filter _ _).length),←total_const,total_filter]
+  apply total_pointwise_eq
+  intro x _
+  by_cases hd : DownDegree A x=2
+  · obtain ⟨i,j,ij,ei,ej⟩ := degree_two_eligible_pair hd
+    have eq := only _ ei.2
+    have r := rank_set_true ei.1
+    have er : Rank x+1=t := r.symm.trans eq
+    simp [er,hd,Ind]
+  · simp [hd,Ind]
+
+#print axioms all_vertices_complete_local
+#print axioms all_vertices_nodup_local
+#print axioms exact_crossing_lower_catalog
+#print axioms exact_crossing_lower_degree_mass
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+def ReflectSelection {n : Nat} (A : Vertex n→Prop) : Vertex n→Prop :=
+  fun x=>A (PrimeFlip.Neg x)
+
+theorem neg_put_coordinate {n : Nat} (x : Vertex n) (i : Fin n) (b : Bool) :
+    PrimeFlip.Neg (Put x i b)=Put (PrimeFlip.Neg x) i (!b) := by
+  funext j
+  by_cases e : j=i <;> simp [PrimeFlip.Neg,Put,e]
+
+theorem reflect_local_cap_two {n : Nat} {A : Vertex n→Prop} (cap : LocalCapTwo A) :
+    LocalCapTwo (ReflectSelection A) := by
+  intro x i j k b ij ik jk xi xj xk h
+  have clause (l : Fin n) (hx : x l= !b) : PrimeFlip.Neg x l= !(!b) := by
+    simp [PrimeFlip.Neg,hx]
+  apply cap (PrimeFlip.Neg x) i j k (!b) ij ik jk (clause i xi) (clause j xj) (clause k xk)
+  simpa [ReflectSelection,neg_put_coordinate] using h
+
+theorem reflect_ranked_add {n : Nat} (u : Nat→Prop) {t : Nat} (th : t≤n)
+    (A : Vertex n→Prop) (x : Vertex n) :
+    RankedAdd u t A (PrimeFlip.Neg x) ↔
+      RankedAdd (fun k=>u (n-k)) (n-t) (ReflectSelection A) x := by
+  have rr := rank_neg x
+  have b : Rank (PrimeFlip.Neg x)= n-Rank x := by omega
+  have e : Rank (PrimeFlip.Neg x)=t ↔ Rank x=n-t := by omega
+  unfold RankedAdd ReflectSelection
+  rw [b]
+  have w : n-Rank x=t ↔ Rank x=n-t := by omega
+  rw [w]
+
+theorem crossing_reflect_mem {n : Nat} {u : Nat→Prop} {t : Nat} (th : t≤n)
+    {A : Vertex n→Prop} {q : Face n} :
+    NegFace q∈CrossingFaces (fun k=>u (n-k)) (n-t) (ReflectSelection A) ↔
+      q∈CrossingFaces u t A := by
+  rw [mem_crossing_faces,mem_crossing_faces,lo_neg_face,hi_neg_face]
+  have a : n-Hi q<n-t ↔ t<Hi q := by have := hi_le_n q; omega
+  have b : n-t<n-Lo q ↔ Lo q<t := by
+    have := hi_le_n q; have := lo_le_hi q; omega
+  rw [a,b]
+  have c : Imp (RankedAdd (fun k=>u (n-k)) (n-t) (ReflectSelection A)) (NegFace q) ↔
+      Imp (RankedAdd u t A) q := by
+    constructor
+    · intro h
+      apply (imp_reflect (f := RankedAdd u t A) (p := q)).mp
+      intro x hx
+      exact (reflect_ranked_add u th A x).mpr (h x hx)
+    · intro h x hx
+      exact (reflect_ranked_add u th A x).mp (imp_reflect.mpr h x hx)
+  rw [c]
+  exact ⟨fun h=>⟨h.2.1,h.1,h.2.2⟩,fun h=>⟨h.2.1,h.1,h.2.2⟩⟩
+
+theorem crossing_count_reflect {n : Nat} {u : Nat→Prop} {t : Nat} (th : t≤n)
+    {A : Vertex n→Prop} :
+    (CrossingFaces (fun k=>u (n-k)) (n-t) (ReflectSelection A)).length =
+      (CrossingFaces u t A).length := by
+  let f := CrossingFaces u t A
+  let g := CrossingFaces (n := n) (fun k=>u (n-k)) (n-t) (ReflectSelection A)
+  have ndF : f.Nodup := List.Pairwise.filter _ (all_faces_nodup n)
+  have ndG : g.Nodup := List.Pairwise.filter _ (all_faces_nodup n)
+  have ndM : (f.map NegFace).Nodup := local_map_nodup _ _ ndF (fun p _ q _ h=>by
+    simpa only [neg_face_neg_face] using congrArg NegFace h)
+  have l : f.map NegFace ⊆ g := by
+    intro q h
+    obtain ⟨p,hp,rfl⟩ := List.mem_map.mp h
+    exact (crossing_reflect_mem th).mpr hp
+  have r : g ⊆ f.map NegFace := by
+    intro p h
+    have hp : NegFace p∈f := (crossing_reflect_mem th).mp (by simpa only [neg_face_neg_face] using h)
+    exact List.mem_map.mpr ⟨NegFace p,hp,neg_face_neg_face p⟩
+  have eq : g.length=(f.map NegFace).length := Nat.le_antisymm
+    (List.Nodup.length_le_of_subset ndG r) (List.Nodup.length_le_of_subset ndM l)
+  simpa using eq
+
+theorem total_under_neg {n : Nat} (v : Vertex n→Nat) :
+    total (allVertices n) (fun x=>v (PrimeFlip.Neg x)) = total (allVertices n) v := by
+  induction n with
+  | zero =>
+    have e : PrimeFlip.Neg (fun i : Fin 0=>Fin.elim0 i) = (fun i : Fin 0=>Fin.elim0 i) := by
+      funext i
+      exact Fin.elim0 i
+    simp [allVertices,e]
+  | succ n ih =>
+    have e (b : Bool) (x : Vertex n) :
+        PrimeFlip.Neg (PreVertex b x)=PreVertex (!b) (PrimeFlip.Neg x) := by
+      funext j
+      induction j using Fin.cases with
+      | zero => rfl
+      | succ j => rfl
+    rw [allVertices,total_append,total_append,total_map,total_map,total_map,total_map]
+    simp only [e,Bool.not_false,Bool.not_true]
+    rw [ih (fun x=>v (PreVertex true x)),ih (fun x=>v (PreVertex false x))]
+    exact Nat.add_comm _ _
+
+theorem reflect_down_is_up {n : Nat} (A : Vertex n→Prop) (x : Vertex n) :
+    DownDegree (ReflectSelection A) (PrimeFlip.Neg x) = UpDegree A x := by
+  apply total_pointwise_eq
+  intro i _
+  apply ind_congr
+  have e : PrimeFlip.Neg (Put (PrimeFlip.Neg x) i true) = Put x i false := by
+    simp [neg_put_coordinate,neg_neg]
+  unfold ReflectSelection
+  rw [e]
+  cases h : x i <;> simp [PrimeFlip.Neg,h]
+
+theorem exact_crossing_upper_degree_mass {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (lo : 0<t) (hi : t<n) (ht : ¬u t) (cap : LocalCapTwo A)
+    (uLo : u (t-1)) (uHi : u (t+1)) (only : ∀ x, A x→Rank x=t) :
+    (CrossingFaces u t A).length =
+      total (allVertices n) (fun x=>Ind (UpDegree A x=2)) := by
+  rw [←crossing_count_reflect (Nat.le_of_lt hi)]
+  have tR : ¬u (n-(n-t)) := by
+    have e : n-(n-t)=t := by omega
+    simpa [e] using ht
+  have lR : u (n-((n-t)-1)) := by
+    have e : n-((n-t)-1)=t+1 := by omega
+    simpa [e] using uHi
+  have hR : u (n-((n-t)+1)) := by
+    have e : n-((n-t)+1)=t-1 := by omega
+    simpa [e] using uLo
+  have onR (x : Vertex n) (h : ReflectSelection A x) : Rank x=n-t := by
+    have exactR := only _ h
+    have rr := rank_neg x
+    omega
+  rw [exact_crossing_lower_degree_mass (u := fun k=>u (n-k)) (t := n-t) tR (reflect_local_cap_two cap) lR hR onR]
+  calc
+    _ = total (allVertices n) (fun x=>Ind (DownDegree (ReflectSelection A) (PrimeFlip.Neg x)=2)) :=
+      (total_under_neg (fun x=>Ind (DownDegree (ReflectSelection A) x=2))).symm
+    _ = _ := total_pointwise_eq _ _ _ (fun x _=>by rw [reflect_down_is_up])
+
+theorem exact_two_shadows_with_crossing {n : Nat} {u : Nat→Prop} {t : Nat} {A : Vertex n→Prop}
+    (lo : 0<t) (hi : t<n) (ht : ¬u t) (cap : LocalCapTwo A)
+    (uLo : u (t-1)) (uHi : u (t+1)) (only : ∀ x, A x→Rank x=t) :
+    SelectionMass A*t = DownShadowMass A+(CrossingFaces u t A).length ∧
+    SelectionMass A*(n-t) = UpShadowMass A+(CrossingFaces u t A).length :=
+  ⟨(triangle_down_shadow_exact A only cap).trans (by rw [exact_crossing_lower_degree_mass ht cap uLo uHi only]),
+    (triangle_up_shadow_exact A only cap).trans (by rw [exact_crossing_upper_degree_mass lo hi ht cap uLo uHi only])⟩
+
+#print axioms reflect_local_cap_two
+#print axioms crossing_count_reflect
+#print axioms total_under_neg
+#print axioms reflect_down_is_up
+#print axioms exact_crossing_upper_degree_mass
+#print axioms exact_two_shadows_with_crossing
+end PrimeFlipRankAdd

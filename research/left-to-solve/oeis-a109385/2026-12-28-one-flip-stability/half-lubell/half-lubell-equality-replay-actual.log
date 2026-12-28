@@ -1,0 +1,9 @@
+{"n":1,"tables":4,"equalities":2,"orderTests":3,"fibers":4,"D":2,"maxStrict":0,"maxPrimes":1}
+{"n":2,"tables":16,"equalities":6,"orderTests":30,"fibers":32,"D":4,"maxStrict":1,"maxPrimes":2}
+{"n":3,"tables":256,"equalities":14,"orderTests":1530,"fibers":192,"D":24,"maxStrict":9,"maxPrimes":6}
+{"n":4,"tables":65536,"equalities":26,"orderTests":1572840,"fibers":768,"D":96,"maxStrict":42,"maxPrimes":13}
+{"n":5,"tables":898,"equalities":50,"orderTests":19552,"fibers":3072,"D":160,"maxStrict":75,"maxPrimes":24}
+{"n":6,"tables":1159,"equalities":98,"orderTests":87520,"fibers":12288,"D":960,"maxStrict":465,"maxPrimes":47}
+{"n":7,"tables":1656,"equalities":194,"orderTests":1001136,"fibers":49152,"D":13440,"maxStrict":6615,"maxPrimes":97}
+HALF_LUBELL_EQUALITY_EXACT_REPLAY_PASS
+EXIT 0

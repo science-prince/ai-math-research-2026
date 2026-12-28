@@ -1,0 +1,16 @@
+orientation k=2 integerLevels=5 edgeStrictRows=260 signatures=14 pairedCases=11600 allEssential=1600 violations=0
+orientation k=3 integerLevels=4 edgeStrictRows=2652 signatures=326 pairedCases=457952 allEssential=8 violations=0
+energy k=1 cases=132 exactBalanced=3 exactStrict=129
+energy k=2 cases=132 exactBalanced=3 exactStrict=129
+energy k=3 cases=132 exactBalanced=3 exactStrict=129
+energy k=4 cases=132 exactBalanced=3 exactStrict=129
+energy k=5 cases=132 exactBalanced=3 exactStrict=129
+energy k=6 cases=132 exactBalanced=3 exactStrict=129
+energy k=7 cases=132 exactBalanced=3 exactStrict=129
+fourProfiles n=2 profiles=16 literalChecks=16 optimum=2 maximizers=6 outsideSignedSymmetric=0
+fourProfiles n=3 profiles=256 literalChecks=256 optimum=6 maximizers=4 outsideSignedSymmetric=0
+fourProfiles n=4 profiles=4096 literalChecks=4096 optimum=13 maximizers=8 outsideSignedSymmetric=0
+fourProfiles n=5 profiles=65536 literalChecks=65536 optimum=32 maximizers=4 outsideSignedSymmetric=0
+fourProfiles n=6 profiles=1048576 literalChecks=67 optimum=92 maximizers=4 outsideSignedSymmetric=0
+TOTAL energyCases=924 exactTerms=432828 balancedCases=21 minimumScaledEnergyGap=270 violations=0
+EXIT0

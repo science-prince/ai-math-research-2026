@@ -1,0 +1,365 @@
+
+namespace PrimeFlipLubell
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains
+
+def Fixed {n : Nat} (q : Face n) : Vertex n := fun i => (q i).isSome
+def Codim {n : Nat} (q : Face n) : Nat := Rank (Fixed q)
+
+def Last {n : Nat} (c : MaxChain n) (s : Nat) (i : Fin n) : Prop :=
+  0<s ∧ s≤n ∧ c.vertex (s-1) i=false ∧ c.vertex s i=true
+
+def Prefix {n : Nat} (c : MaxChain n) (q : Face n) : Prop :=
+  c.vertex (Codim q) = Fixed q
+
+def Covered {n : Nat} (c : MaxChain n) (q : Face n) (x : Vertex n) : Prop :=
+  Prefix c q ∧ ∃ i, Last c (Codim q) i ∧ Fits (Relax q i) x
+
+theorem last_lower_eq {n : Nat} {c : MaxChain n} {s : Nat} {i : Fin n}
+    (h : Last c s i) : c.vertex (s-1) = Put (c.vertex s) i false := by
+  have e : s-1+1=s := by have := h.1; omega
+  obtain ⟨j,hj,stay⟩ := c.next (s-1) (by have := h.1; have := h.2.1; omega)
+  rw [e] at stay
+  have ij : i=j := by
+    apply Classical.byContradiction
+    intro hne
+    have f := stay i hne
+    rw [h.2.2.1,h.2.2.2] at f
+    contradiction
+  funext k
+  by_cases e' : k=i
+  · subst k; simp [Put,h.2.2.1]
+  · exact (stay k (fun f => e' (f.trans ij.symm))).trans (by simp [Put,e'])
+
+theorem last_exists {n : Nat} (c : MaxChain n) {s : Nat} (hp : 0<s) (hu : s≤n) :
+    ∃ i, Last c s i := by
+  obtain ⟨i,hi,stay⟩ := c.next (s-1) (by omega)
+  have e : s-1+1=s := by omega
+  rw [e] at hi
+  have le := c.ordered (s-1) s (by omega) hu
+  have low : c.vertex (s-1) i=false := by
+    cases h : c.vertex (s-1) i with
+    | false => rfl
+    | true => exact False.elim (hi (h.trans (le i h).symm))
+  have up : c.vertex s i=true := by
+    cases h : c.vertex s i with
+    | false => exact False.elim (hi (low.trans h.symm))
+    | true => rfl
+  exact ⟨i,hp,hu,low,up⟩
+
+theorem last_unique {n : Nat} {c : MaxChain n} {s : Nat} {i j : Fin n}
+    (hi : Last c s i) (hj : Last c s j) : i=j := by
+  apply Classical.byContradiction
+  intro e
+  have hh := congrArg (fun x : Vertex n => x i) (last_lower_eq hj)
+  simp [Put,e,hi.2.2.1,hi.2.2.2] at hh
+
+theorem fixed_rank_relax {n : Nat} {q : Face n} {i : Fin n}
+    {b : Bool} (h : q i=some b) : Codim (Relax q i) + 1 = Codim q := by
+  have ex : Fixed (Relax q i) = Put (Fixed q) i false := by
+    funext j
+    by_cases e : j=i <;> simp [Fixed,Put,Relax,e]
+  unfold Codim
+  rw [ex]
+  have u := rank_put (Fixed q) i false
+  simp [Fixed,h,Bit] at u
+  omega
+
+theorem not_empty_of_prime {n : Nat} {f : Vertex n→Prop} {q : Face n}
+    (h : ∃ x, ¬f x) (p : Prime f q) : 0 < Codim q := by
+  obtain ⟨x,hx⟩ := h
+  apply Classical.byContradiction
+  intro hn
+  apply hx
+  apply p.1
+  intro i b hi
+  have f : (Fixed q) i=true := by simp [Fixed,hi]
+  have le := rank_mono (x := Put (fun _ : Fin n => false) i true) (y := Fixed q) (by
+    intro j hj
+    by_cases e : j=i
+    · subst j; exact f
+    · simp [Put,e] at hj)
+  have hh := rank_put (fun _ : Fin n => false) i true
+  simp [rank_all_zero,Bit] at hh
+  unfold Codim at hn
+  omega
+
+theorem force_equal_or_opposite {n : Nat} {f : Vertex n→Prop} {p q : Face n}
+    {i : Fin n} {b : Bool} (pp : Prime f p) (pq : Prime f q) (qi : q i=some b)
+    (hold : ∀ j a, j≠i → q j=some a → p j=some a) (pfl : Fixed p i=true) :
+    p=q := by
+  cases hi : p i with
+  | none => simp [Fixed,hi] at pfl
+  | some a =>
+    by_cases e : a=b
+    · subst a
+      have sub : ∀ j t, q j=some t → p j=some t := by
+        intro j t h
+        by_cases je : j=i
+        · subst j; exact hi.trans (qi.symm.trans h)
+        · exact hold j t je h
+      funext j
+      cases he : q j with
+      | some a => exact sub j a he
+      | none =>
+        cases hn : p j with
+        | none => rfl
+        | some a =>
+          exfalso
+          apply pp.2 j a hn
+          intro x hx
+          apply pq.1
+          intro k b hk
+          by_cases ne : k=j
+          · subst k; rw [he] at hk; contradiction
+          · exact hx k b (by simp [Relax,ne,sub k b hk])
+    · exfalso
+      apply pp.2 i a hi
+      intro x hx
+      by_cases he : x i=a
+      · exact pp.1 x (fits_restore_bit hi hx he)
+      · apply pq.1
+        intro j z h
+        by_cases je : j=i
+        · subst j
+          have hz : z=b := Option.some.inj (h.symm.trans qi)
+          subst z
+          cases a <;> cases b <;> cases hxi : x i <;> simp_all
+        · exact hx j z (by simp [Relax,je,hold j z je h])
+
+theorem parent_cover_unique_ordered {n : Nat} {f : Vertex n→Prop}
+    {c : MaxChain n} {x : Vertex n} {p q : Face n}
+    (pp : Prime f p) (pq : Prime f q)
+    (cp : Covered c p x) (cq : Covered c q x) (le : Codim q≤Codim p) :
+    p=q := by
+  obtain ⟨hp,j,hj,xp⟩ := cp
+  obtain ⟨hq,i,hi,xq⟩ := cq
+  have hiP : Fixed p i=true := by
+    rw [←hp]
+    exact c.ordered _ _ le hj.2.1 i hi.2.2.2
+  have app (k : Fin n) (a : Bool) (e : k≠i) (ha : q k=some a) : p k=some a := by
+    have t : c.vertex (Codim q-1) k=true := by
+      rw [last_lower_eq hi,hq]
+      simp [Put,e,Fixed,ha]
+    have u : c.vertex (Codim p-1) k=true :=
+      c.ordered _ _ (Nat.sub_le_sub_right le 1) (by have := hj.2.1; omega) k t
+    have e' : k≠j := by
+      intro ej
+      subst k
+      rw [hj.2.2.1] at u
+      contradiction
+    have v : Fixed p k=true := by
+      rw [←hp]
+      exact c.ordered _ _ (by omega) hj.2.1 k u
+    have xa : x k=a := xq k a (by simp [Relax,e,ha])
+    cases hpk : p k with
+    | none => simp [Fixed,hpk] at v
+    | some b =>
+      have xb : x k=b := xp k b (by simp [Relax,e',hpk])
+      exact congrArg some (xb.symm.trans xa)
+  have f : Fixed q i=true := by rw [←hq]; exact hi.2.2.2
+  cases hqi : q i with
+  | none => simp [Fixed,hqi] at f
+  | some b => exact force_equal_or_opposite pp pq hqi app hiP
+
+theorem parent_cover_unique {n : Nat} {f : Vertex n→Prop}
+    {c : MaxChain n} {x : Vertex n} {p q : Face n}
+    (pp : Prime f p) (pq : Prime f q) (cp : Covered c p x) (cq : Covered c q x) :
+    p=q := by
+  rcases Nat.le_total (Codim q) (Codim p) with le | le
+  · exact parent_cover_unique_ordered pp pq cp cq le
+  · exact (parent_cover_unique_ordered pq pp cq cp le).symm
+
+#print axioms last_lower_eq
+#print axioms last_exists
+#print axioms last_unique
+#print axioms fixed_rank_relax
+#print axioms not_empty_of_prime
+#print axioms force_equal_or_opposite
+#print axioms parent_cover_unique
+end PrimeFlipLubell
+
+namespace PrimeFlipLubell
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains
+
+noncomputable def Ind (p : Prop) : Nat := @ite Nat p (Classical.propDecidable _) 1 0
+
+theorem ind_congr {a b : Prop} (h : a↔b) : Ind a = Ind b := by rw [propext h]
+
+theorem fits_pre_vertex {n : Nat} {q : Face (n+1)} {y : Vertex n} {b : Bool} :
+    Fits q (PreVertex b y) ↔ (∀ a, q 0=some a → b=a) ∧ Fits (Tail q) y := by
+  constructor
+  · intro fit; exact ⟨fun a ha => fit 0 a ha,fun i a ha => fit i.succ a ha⟩
+  · rintro ⟨at0,tail⟩ i a ha
+    induction i using Fin.cases with
+    | zero => exact at0 a ha
+    | succ j => exact tail j a ha
+
+theorem codim_pre_succ {n : Nat} (q : Face (n+1)) :
+    Codim q = Codim (Tail q) + Bit (Fixed q 0) := by
+  unfold Codim
+  rw [rank_succ]
+  rfl
+
+theorem all_vertices_count (n : Nat) : (allVertices n).length = 2^n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp [allVertices,ih,Nat.pow_succ,Nat.mul_two]
+
+theorem fit_volume {n : Nat} (q : Face n) :
+    total (allVertices n) (fun x => Ind (Fits q x)) = 2^(n-Codim q) := by
+  classical
+  induction n with
+  | zero =>
+    have fit (x : Vertex 0) : Fits q x := fun i => Fin.elim0 i
+    simp [allVertices,Ind,fit]
+  | succ n ih =>
+    have le : Codim (Tail q) ≤ n := rank_le_n _
+    have split (b : Bool) :
+        total (allVertices n) (fun x => Ind (Fits q (PreVertex b x))) =
+          @ite Nat (∀ a, q 0=some a → b=a) (Classical.propDecidable _) (2^(n-Codim (Tail q))) 0 := by
+      by_cases he : ∀ a, q 0=some a → b=a
+      · rw [if_pos he,←ih (Tail q)]
+        apply total_pointwise_eq
+        intro x _
+        exact ind_congr (fits_pre_vertex.trans ⟨fun h=>h.2,fun h=>⟨he,h⟩⟩)
+      · rw [if_neg he]
+        calc
+          _ = total (allVertices n) (fun _ => 0) := total_pointwise_eq _ _ _ (fun x _ => by
+            have hn : ¬Fits q (PreVertex b x) := fun f => he (fits_pre_vertex.mp f).1
+            simp [Ind,hn])
+          _ = 0 := by simp [total_const]
+    rw [allVertices,total_append,total_map,total_map,split false,split true]
+    have hcod := codim_pre_succ q
+    cases h0 : q 0 with
+    | none =>
+      simp [Fixed,h0,Bit] at hcod
+      rw [hcod]
+      have eq : n+1-Codim (Tail q) = (n-Codim (Tail q))+1 := by omega
+      simp [eq,Nat.pow_succ,Nat.mul_two]
+    | some b =>
+      simp [Fixed,h0,Bit] at hcod
+      rw [hcod]
+      cases b <;> simp [show n+1-(Codim (Tail q)+1) = n-Codim (Tail q) by omega]
+
+theorem chain_catalog_card (n : Nat) : (chainCatalog n).length = Fct n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [←Nat.mul_one ((chainCatalog (n+1)).length),←total_const,chainCatalog,total_flatMap]
+    calc
+      _ = total (chainCatalog n) (fun _ => n+1) := total_pointwise_eq _ _ _ (fun c _ => by
+        rw [total_const]
+        simp)
+      _ = Fct (n+1) := by simp [total_const,ih,Fct]
+
+theorem exact_prefix_count {n : Nat} (q : Face n) :
+    total (chainCatalog n) (fun c => Ind (Prefix c q)) =
+      Fct (Codim q)*Fct (n-Codim q) := by
+  let p := Span (Fixed q) (Fixed q)
+  have ep := span_endpoints (x := Fixed q) (y := Fixed q) (fun _ h => h)
+  have a : Lo p = Codim q := congrArg Rank ep.1
+  have b : Hi p = Codim q := congrArg Rank ep.2
+  calc
+    _ = VisCount p := by
+      unfold VisCount
+      apply total_pointwise_eq
+      intro c _
+      have e : Prefix c q ↔ Visible c p := by
+        unfold Prefix Visible
+        rw [a,b,show LoV p = Fixed q from ep.1,show HiV p=Fixed q from ep.2]
+        exact ⟨fun h=>⟨h.symm,h.symm⟩,fun h=>h.1.symm⟩
+      rw [ind_congr e]
+      rfl
+    _ = _ := by rw [vis_count_factorials,a,b,Nat.sub_self,Fct,Nat.mul_one]
+
+theorem covered_mass_per_order {n : Nat} (c : MaxChain n) {q : Face n}
+    (pos : 0 < Codim q) :
+    total (allVertices n) (fun x=>Ind (Covered c q x)) =
+      Ind (Prefix c q) * 2^(n-Codim q+1) := by
+  classical
+  by_cases he : Prefix c q
+  · obtain ⟨i,hi⟩ := last_exists c pos (rank_le_n _)
+    have fi : Fixed q i=true := by rw [←he]; exact hi.2.2.2
+    have rk : Codim (Relax q i) + 1 = Codim q := by
+      cases e : q i with
+      | none => simp [Fixed,e] at fi
+      | some b => exact fixed_rank_relax e
+    have pow : n-Codim (Relax q i) = n-Codim q+1 := by
+      have hf : Codim q≤n := rank_le_n _
+      omega
+    have equiv (x : Vertex n) : Covered c q x ↔ Fits (Relax q i) x := by
+      constructor
+      · rintro ⟨_,j,hj,hx⟩
+        rwa [last_unique hj hi] at hx
+      · exact fun hx=>⟨he,i,hi,hx⟩
+    rw [show Ind (Prefix c q)=1 by simp [Ind,he],Nat.one_mul,←pow,←fit_volume (Relax q i)]
+    exact total_pointwise_eq _ _ _ (fun x _ => ind_congr (equiv x))
+  · rw [show Ind (Prefix c q)=0 by simp [Ind,he],Nat.zero_mul]
+    calc
+      _ = total (allVertices n) (fun _=>0) := total_pointwise_eq _ _ _ (fun x _ => by
+        simp [Ind,Covered,he])
+      _ = 0 := by simp [total_const]
+
+def ParentWeight {n : Nat} (q : Face n) : Nat :=
+  Fct (Codim q)*Fct (n-Codim q)*2^(n-Codim q+1)
+
+theorem exact_parent_weight {n : Nat} {q : Face n} (pos : 0<Codim q) :
+    total (chainCatalog n) (fun c=>total (allVertices n) (fun x=>Ind (Covered c q x))) =
+      ParentWeight q := by
+  calc
+    _ = total (chainCatalog n) (fun c=>Ind (Prefix c q)*2^(n-Codim q+1)) :=
+      total_pointwise_eq _ _ _ (fun c _=>covered_mass_per_order c pos)
+    _ = _ := by rw [total_mul_constant,exact_prefix_count,ParentWeight]
+
+noncomputable def WeightedPrimes {n : Nat} (f : Vertex n→Prop) : Nat :=
+  total (AllFaces n) (fun q=>@ite Nat (Prime f q) (Classical.propDecidable _) (ParentWeight q) 0)
+
+theorem exact_half_lubell {n : Nat} (f : Vertex n→Prop) (h : ∃ x, ¬f x) :
+    WeightedPrimes f ≤ Fct n*2^n := by
+  classical
+  let z : Face n → MaxChain n → Vertex n → Nat :=
+    fun q c x => Ind (Prime f q ∧ Covered c q x)
+  have each (c : MaxChain n) (x : Vertex n) : total (AllFaces n) (fun q=>z q c x) ≤ 1 :=
+    count_indicator_atMostOne _ (fun q=>Prime f q ∧ Covered c q x) (all_faces_nodup n)
+        (fun p q pp pq=>parent_cover_unique pp.1 pq.1 pp.2 pq.2)
+  calc
+    WeightedPrimes f =
+        total (AllFaces n) (fun q=>total (chainCatalog n) (fun c=>total (allVertices n) (z q c))) := by
+      unfold WeightedPrimes
+      apply total_pointwise_eq
+      intro q _
+      by_cases he : Prime f q
+      · rw [if_pos he,←exact_parent_weight (not_empty_of_prime h he)]
+        apply total_pointwise_eq
+        intro c _
+        apply total_pointwise_eq
+        intro x _
+        exact ind_congr (by simp [he])
+      · rw [if_neg he]
+        symm
+        calc
+          _ = total (chainCatalog n) (fun _=>0) := total_pointwise_eq _ _ _ (fun c _=>by
+            calc
+              _ = total (allVertices n) (fun _=>0) := total_pointwise_eq _ _ _ (fun x _=>by simp [z,Ind,he])
+              _ = 0 := by simp [total_const])
+          _ = 0 := by simp [total_const]
+    _ = total (chainCatalog n) (fun c=>total (AllFaces n) (fun q=>total (allVertices n) (z q c))) :=
+        total_exchange _ _ _
+    _ = total (chainCatalog n) (fun c=>total (allVertices n) (fun x=>total (AllFaces n) (fun q=>z q c x))) :=
+        total_pointwise_eq _ _ _ (fun c _=>total_exchange _ _ _)
+    _ ≤ total (chainCatalog n) (fun _=>2^n) := by
+      apply total_pointwise_le
+      intro c _
+      calc
+        _ ≤ total (allVertices n) (fun _=>1) := total_pointwise_le _ _ _ (fun x _=>each c x)
+        _ = 2^n := by rw [total_const,all_vertices_count,Nat.mul_one]
+    _ = _ := by rw [total_const,chain_catalog_card]
+
+#print axioms fit_volume
+#print axioms chain_catalog_card
+#print axioms exact_prefix_count
+#print axioms covered_mass_per_order
+#print axioms exact_parent_weight
+#print axioms exact_half_lubell
+end PrimeFlipLubell

@@ -1,0 +1,3 @@
+# Root independent review and replay
+
+Rank-three all-dimensional additions and rank-four/reflected additions + width-one bridge theorem: paper proofs reviewed, not Lean/official H2 claims. Exact independent root replays both exit 0; rank-three 8.180s, 2,131,020 graph cases, byte-identical log SHA256 `f958396663ed77cd6f39d43833eaa6a9c5ca8f352a898a2910cc2162bfd27918`; rank-four 18.513s, 62,146 exact local graph cases, byte-identical log SHA256 `66aad64a266cfb31acf1df71370018ae30458d1a4762e1e6052281c250883d40`. Each handles arbitrary additions to the specified single false rank, not arbitrary multi-rank changes or full H2. Agent Dot / Deeper; Model GPT-6.2 Sol (max).

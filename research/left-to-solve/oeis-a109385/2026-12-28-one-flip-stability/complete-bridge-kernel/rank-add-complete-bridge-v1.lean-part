@@ -1,0 +1,750 @@
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell PrimeFlipEdge
+
+theorem one_dimensional_top {n : Nat} {q : Face n} (one : Hi q=Lo q+1) :
+    ∃ i, q i=none ∧ LoV q i=false ∧ HiV q=Put (LoV q) i true := by
+  have r : Rank (LoV q)=Lo q := rfl
+  obtain ⟨i,qi,xi,fi,ri⟩ := raise_rank_fits (loV_fits q) (by omega)
+  exact ⟨i,qi,xi,(rank_at_high fi (by omega)).symm⟩
+
+theorem left_edge_rejection_exact {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) {A : Vertex n→Prop} (cap : LocalCapTwo A)
+    (short : a+1=t) {q : Face n} (L : Lo q=a) (H : Hi q=t) (sel : A (HiV q)) :
+    ¬Prime (RankedAdd u t A) q ↔ DownDegree A (LoV q)=2 := by
+  have imp := known_left_imp pr (by omega : a≤Lo q) H sel
+  constructor
+  · intro no
+    apply Classical.byContradiction
+    intro bad
+    apply no
+    refine ⟨imp,?_⟩
+    intro i b hb ip
+    have l := lo_relax q i
+    have r := hi_relax q i
+    cases b
+    · simp [hb] at l r
+      obtain ⟨j,k,jk,ej,ek,_⟩ := exact_top_from_two pr.off cap ip (by omega) (by omega)
+      have d := eligible_pair_degree_two cap jk ej ek
+      rw [loV_relax_false hb] at d
+      exact bad d
+    · simp [hb] at l r
+      have c := ranked_add_lower_barrier pr ip (by omega)
+      omega
+  · intro deg p
+    obtain ⟨i,qi,xi,top⟩ := one_dimensional_top (q := q) (by omega)
+    have ei : Eligible A (LoV q) i := ⟨xi,top ▸ sel⟩
+    obtain ⟨j,k,jk,ej,ek⟩ := degree_two_eligible_pair deg
+    have find : ∃ j, j≠i ∧ Eligible A (LoV q) j := by
+      by_cases h : j=i
+      · exact ⟨k,fun e=>jk (h.trans e.symm),ek⟩
+      · exact ⟨j,h,ej⟩
+    obtain ⟨j,ji,ej⟩ := find
+    have jlo : LoV q j=false := ej.1
+    have jhi : HiV q j=false := by rw [top]; simpa [Put,ji] using jlo
+    have qj : q j=some false := by simpa [HiV] using jhi
+    let Q := Relax q j
+    have rl : Lo Q=a := by
+      change Lo (Relax q j)=a
+      have ll := lo_relax q j
+      simpa [qj,L] using ll
+    have rh : Hi Q=t+1 := by
+      change Hi (Relax q j)=t+1
+      simp [hi_relax,qj,H]
+    have uLo : u (t-1) := pr.left _ (by omega) (by omega)
+    have uHi : u (t+1) := pr.right _ (by omega) (by have := pr.br; omega)
+    have qlow : LoV Q=LoV q := loV_relax_false qj
+    let x := HiV q
+    let y := Put (LoV q) j true
+    have fx : Fits Q x := fits_relax j (hiV_fits q)
+    have fy : Fits Q y := by
+      have fq : Fits Q (LoV q) := fits_relax j (loV_fits q)
+      exact put_fits_free j true (by simp [Q,Relax]) fq
+    have xrank : Rank x=t := H
+    have yrank : Rank y=t := (rank_set_true jlo).trans (by change Lo q+1=t; omega)
+    have ne : x≠y := by
+      intro e
+      have d := congrFun e j
+      change HiV q j = Put (LoV q) j true j at d
+      simp [jhi,Put] at d
+    obtain ⟨g,h,_,_,pairs⟩ := rank_two_middle_points (q := Q) (by omega)
+    have xs := (pairs x).mp ⟨fx,by omega⟩
+    have ys := (pairs y).mp ⟨fy,by omega⟩
+    have active (z : Vertex n) (fit : Fits Q z) (rz : Rank z=t) : A z := by
+      have zz := (pairs z).mp ⟨fit,by omega⟩
+      rcases xs with (ex|ex) <;> rcases ys with (ey|ey)
+      · exact False.elim (ne (ex.trans ey.symm))
+      · rcases zz with (e|e)
+        · exact (e.trans ex.symm).symm ▸ sel
+        · exact (e.trans ey.symm).symm ▸ ej.2
+      · rcases zz with (e|e)
+        · exact (e.trans ey.symm).symm ▸ ej.2
+        · exact (e.trans ex.symm).symm ▸ sel
+      · exact False.elim (ne (ex.trans ey.symm))
+    have et : Lo Q+1=t := (congrArg (fun k=>k+1) rl).trans short
+    exact p.2 j false qj (candidate_imp_from_pair uLo uHi et rh active)
+
+noncomputable def SelectedUnitEdges {n : Nat} (A : Vertex n→Prop) (x : Vertex n) : List (Face n) :=
+  (AllFaces n).filter fun q=>@decide (LoV q=x ∧ Hi q=Rank x+1 ∧ A (HiV q)) (Classical.propDecidable _)
+
+theorem mem_selected_unit_edges {n : Nat} {A : Vertex n→Prop} {x : Vertex n} {q : Face n} :
+    q∈SelectedUnitEdges A x ↔ LoV q=x ∧ Hi q=Rank x+1 ∧ A (HiV q) := by
+  simp [SelectedUnitEdges,all_faces_complete]
+
+theorem selected_unit_edge_degree {n : Nat} (A : Vertex n→Prop) (x : Vertex n) :
+    (SelectedUnitEdges A x).length=DownDegree A x := by
+  let es := SelectedUnitEdges A x
+  let is := DirectionIndices A x true
+  let g : Fin n→Face n := fun i=>Span x (Put x i true)
+  have ndE : es.Nodup := List.Pairwise.filter _ (all_faces_nodup n)
+  have ndI : is.Nodup := List.Pairwise.filter _ (List.nodup_finRange n)
+  have ndM : (is.map g).Nodup := local_map_nodup _ _ ndI (by
+    intro i hi j hj e
+    have xi := (eligible_indices_mem.mp hi).1
+    by_cases ij : i=j
+    · exact ij
+    · have e1 : HiV (g i)=Put x i true := (span_endpoints (below_set_true x i)).2
+      have e2 : HiV (g j)=Put x j true := (span_endpoints (below_set_true x j)).2
+      have d : Put x i true = Put x j true := e1.symm.trans ((congrArg HiV e).trans e2)
+      have h := congrFun d i
+      simp [Put,ij,xi] at h)
+  have r : is.map g⊆es := by
+    intro q h
+    obtain ⟨i,hi,rfl⟩ := List.mem_map.mp h
+    obtain ⟨l,r⟩ := span_endpoints (below_set_true x i)
+    have e := eligible_indices_mem.mp hi
+    exact mem_selected_unit_edges.mpr ⟨l,(congrArg Rank r).trans (rank_set_true e.1),r.symm ▸ e.2⟩
+  have l : es⊆is.map g := by
+    intro q h
+    obtain ⟨l,h,a⟩ := mem_selected_unit_edges.mp h
+    have LL : Lo q=Rank x := congrArg Rank l
+    obtain ⟨i,_,xi,e⟩ := one_dimensional_top (q := q) (by omega)
+    have eqTop : HiV q=Put x i true := by simpa [l] using e
+    have he : q=g i := by
+      obtain ⟨L,H⟩ := span_endpoints (below_set_true x i)
+      exact endpoints_determine (l.trans L.symm) (eqTop.trans H.symm)
+    exact List.mem_map.mpr
+      ⟨i,eligible_indices_mem.mpr ⟨by rwa [l] at xi,eqTop ▸ a⟩,he.symm⟩
+  have eq : es.length=(is.map g).length := Nat.le_antisymm
+    (List.Nodup.length_le_of_subset ndE l) (List.Nodup.length_le_of_subset ndM r)
+  rw [List.length_map,direction_indices_length] at eq
+  exact eq
+
+#print axioms one_dimensional_top
+#print axioms left_edge_rejection_exact
+#print axioms selected_unit_edge_degree
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+def LeftPotential {n : Nat} (A : Vertex n→Prop) (a t : Nat) (q : Face n) : Prop :=
+  Lo q=a ∧ Hi q=t ∧ A (HiV q)
+
+def RightPotential {n : Nat} (A : Vertex n→Prop) (t b : Nat) (q : Face n) : Prop :=
+  Lo q=t ∧ Hi q=b ∧ A (LoV q)
+
+def BlockedLeft {n : Nat} (u : Nat→Prop) (A : Vertex n→Prop) (a t : Nat) (q : Face n) : Prop :=
+  LeftPotential A a t q ∧ ¬Prime (RankedAdd u t A) q
+
+def BlockedRight {n : Nat} (u : Nat→Prop) (A : Vertex n→Prop) (t b : Nat) (q : Face n) : Prop :=
+  RightPotential A t b q ∧ ¬Prime (RankedAdd u t A) q
+
+theorem degree_two_has_lower_rank {n : Nat} {t : Nat} {A : Vertex n→Prop}
+    (only : ∀ x, A x→Rank x=t) {x : Vertex n} (deg : DownDegree A x=2) :
+    Rank x+1=t := by
+  obtain ⟨i,_,_,e,_⟩ := degree_two_eligible_pair deg
+  exact (rank_set_true e.1).symm.trans (only _ e.2)
+
+theorem blocked_left_short_exact {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b)
+    (A : Vertex n→Prop) (cap : LocalCapTwo A) (only : ∀ x, A x→Rank x=t) (short : a+1=t) :
+    total (AllFaces n) (fun q=>Ind (BlockedLeft u A a t q)) = (CrossingFaces u t A).length*2 := by
+  let z : Face n→Vertex n→Nat := fun q x=>
+    Ind (LoV q=x ∧ (Hi q=t ∧ A (HiV q) ∧ DownDegree A x=2))
+  have eq (q : Face n) : BlockedLeft u A a t q ↔ Hi q=t ∧ A (HiV q) ∧ DownDegree A (LoV q)=2 := by
+    constructor
+    · rintro ⟨⟨l,h,s⟩,no⟩
+      exact ⟨h,s,(left_edge_rejection_exact pr cap short l h s).mp no⟩
+    · rintro ⟨h,s,d⟩
+      have e := degree_two_has_lower_rank only d
+      change Lo q+1=t at e
+      have l : Lo q=a := by omega
+      exact ⟨⟨l,h,s⟩,(left_edge_rejection_exact pr cap short l h s).mpr d⟩
+  have tLo : u (t-1) := pr.left _ (by have := pr.al; omega) (by have := pr.al; omega)
+  have tHi : u (t+1) := pr.right _ (by omega) (by have := pr.br; omega)
+  calc
+    _ = total (AllFaces n) (fun q=>total (allVertices n) (z q)) := by
+      apply total_pointwise_eq
+      intro q _
+      rw [ind_congr (eq q),←indicator_same_vertex_sum (LoV q)]
+      apply total_pointwise_eq
+      intro x _
+      apply ind_congr
+      constructor <;> rintro ⟨r,h,a,d⟩
+      · exact ⟨r,h,a,by rwa [←r]⟩
+      · exact ⟨r,h,a,by rwa [r]⟩
+    _ = total (allVertices n) (fun x=>total (AllFaces n) (fun q=>z q x)) := total_exchange _ _ z
+    _ = _ := by
+      rw [exact_crossing_lower_degree_mass pr.off cap tLo tHi only,←total_mul_constant]
+      apply total_pointwise_eq
+      intro x _
+      by_cases d : DownDegree A x=2
+      · have r := degree_two_has_lower_rank only d
+        rw [show Ind (DownDegree A x=2)=1 by simp [Ind,d],Nat.one_mul,←d,←selected_unit_edge_degree A x]
+        unfold SelectedUnitEdges
+        rw [←indicator_total_eq_filter_length]
+        apply total_pointwise_eq
+        intro q _
+        exact ind_congr (by simp [r,d])
+      · rw [show Ind (DownDegree A x=2)=0 by simp [Ind,d],Nat.zero_mul]
+        calc
+          _ = total (AllFaces n) (fun _=>0) := total_pointwise_eq _ _ _ (fun q _=>by simp [z,Ind,d])
+          _ = 0 := by simp [total_const]
+
+theorem blocked_left_total_exact {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b)
+    (A : Vertex n→Prop) (cap : LocalCapTwo A) (only : ∀ x, A x→Rank x=t) :
+    total (AllFaces n) (fun q=>Ind (BlockedLeft u A a t q)) =
+      (if a+1=t then (CrossingFaces u t A).length*2 else 0) := by
+  by_cases short : a+1=t
+  · rw [if_pos short,blocked_left_short_exact pr A cap only short]
+  · rw [if_neg short]
+    have ls : a+2≤t := by have := pr.al; omega
+    calc
+      _ = total (AllFaces n) (fun _=>0) := total_pointwise_eq _ _ _ (fun q _=>by
+        have e : ¬BlockedLeft u A a t q := by
+          rintro ⟨⟨l,h,s⟩,bad⟩
+          exact bad (valid_left_star_prime pr cap ls l h s)
+        simp [Ind,e])
+      _ = 0 := by simp [total_const]
+
+theorem reflected_hi_vertex {n : Nat} (q : Face n) : HiV (NegFace q)=PrimeFlip.Neg (LoV q) := by
+  funext i
+  cases e : q i with
+  | none => simp [HiV,LoV,NegFace,PrimeFlip.Neg,e]
+  | some b => cases b <;> simp [HiV,LoV,NegFace,PrimeFlip.Neg,e]
+
+theorem reflect_bridge_profile {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b) :
+    BridgeProfile n (fun k=>u (n-k)) (n-b) (n-t) (n-a) := by
+  have pa := pr.al
+  have pb := pr.br
+  have pn := pr.bn
+  refine ⟨by omega,by omega,by omega,?_,?_,?_,?_,?_⟩
+  · simpa [show n-(n-t)=t by omega] using pr.off
+  · intro k l h
+    exact pr.right _ (by omega) (by omega)
+  · intro k l h
+    exact pr.left _ (by omega) (by omega)
+  · intro h
+    simpa [show n-((n-b)-1)=b+1 by omega] using pr.bOff (by omega)
+  · intro h
+    simpa [show n-((n-a)+1)=a-1 by omega] using pr.aOff (by omega)
+
+theorem reflect_ranked_prime_iff {n : Nat} {u : Nat→Prop} {t : Nat} (th : t≤n)
+    {A : Vertex n→Prop} {q : Face n} :
+    Prime (RankedAdd (fun k=>u (n-k)) (n-t) (ReflectSelection A)) (NegFace q) ↔
+      Prime (RankedAdd u t A) q := by
+  have same : RankedAdd (fun k=>u (n-k)) (n-t) (ReflectSelection A) =
+      (fun x=>RankedAdd u t A (PrimeFlip.Neg x)) := by
+    funext x
+    exact propext (reflect_ranked_add u th A x).symm
+  rw [same]
+  exact prime_reflect
+
+theorem blocked_right_reflect {n : Nat} {u : Nat→Prop} {t b : Nat} (th : t≤n) (bh : b≤n)
+    {A : Vertex n→Prop} {q : Face n} :
+    BlockedLeft (fun k=>u (n-k)) (ReflectSelection A) (n-b) (n-t) (NegFace q) ↔
+      BlockedRight u A t b q := by
+  have pl : n-Hi q=n-b ↔ Hi q=b := by have := hi_le_n q; omega
+  have ph : n-Lo q=n-t ↔ Lo q=t := by
+    have := hi_le_n q
+    have := lo_le_hi q
+    omega
+  unfold BlockedLeft BlockedRight LeftPotential RightPotential
+  rw [lo_neg_face,hi_neg_face,reflected_hi_vertex,reflect_ranked_prime_iff th,pl,ph]
+  have s : ReflectSelection A (PrimeFlip.Neg (LoV q)) ↔ A (LoV q) := by simp [ReflectSelection,neg_neg]
+  rw [s]
+  exact ⟨fun h=>⟨⟨h.1.2.1,h.1.1,h.1.2.2⟩,h.2⟩,fun h=>⟨⟨h.1.2.1,h.1.1,h.1.2.2⟩,h.2⟩⟩
+
+theorem blocked_right_total_exact {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b)
+    (A : Vertex n→Prop) (cap : LocalCapTwo A) (only : ∀ x, A x→Rank x=t) :
+    total (AllFaces n) (fun q=>Ind (BlockedRight u A t b q)) =
+      (if t+1=b then (CrossingFaces u t A).length*2 else 0) := by
+  have bn := pr.bn
+  have br := pr.br
+  have th : t≤n := by omega
+  let f : Face n→Nat := fun q=>
+    Ind (BlockedLeft (fun k=>u (n-k)) (ReflectSelection A) (n-b) (n-t) q)
+  have sel (x : Vertex n) (h : ReflectSelection A x) : Rank x=n-t := by
+    have hyp := only _ h
+    have rr := rank_neg x
+    omega
+  have e : n-b+1=n-t ↔ t+1=b := by omega
+  calc
+    _ = total (AllFaces n) (fun q=>f (NegFace q)) := total_pointwise_eq _ _ _
+      (fun q _=>ind_congr (blocked_right_reflect th bn).symm)
+    _ = total (AllFaces n) f := total_neg_faces f
+    _ = _ := by
+      unfold f
+      rw [blocked_left_total_exact (reflect_bridge_profile pr) (ReflectSelection A)
+        (reflect_local_cap_two cap) sel,crossing_count_reflect th]
+      simp only [e]
+
+#print axioms degree_two_has_lower_rank
+#print axioms blocked_left_short_exact
+#print axioms blocked_left_total_exact
+#print axioms reflect_bridge_profile
+#print axioms blocked_right_reflect
+#print axioms blocked_right_total_exact
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+theorem fresh_matches_three_potentials {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) {A : Vertex n→Prop} (cap : LocalCapTwo A) {q : Face n} :
+    NewFresh u t A q ↔
+      (LeftPotential A a t q ∧ Prime (RankedAdd u t A) q) ∨
+      ((RightPotential A t b q ∧ Prime (RankedAdd u t A) q) ∨
+        (Lo q<t ∧ t<Hi q ∧ Imp (RankedAdd u t A) q)) := by
+  constructor
+  · rintro ⟨p,no⟩
+    obtain ⟨x,fit,rx,_⟩ := fresh_prime_hits_rank p no
+    obtain ⟨l,h⟩ := rank_fits fit
+    by_cases hi : Hi q=t
+    · have e := upper_endpoint_prime_shape pr p hi
+      exact Or.inl ⟨⟨e.1,hi,e.2⟩,p⟩
+    · by_cases lo : Lo q=t
+      · have e := lower_endpoint_prime_shape pr p lo
+        exact Or.inr (Or.inl ⟨⟨lo,e.1,e.2⟩,p⟩)
+      · exact Or.inr (Or.inr ⟨by omega,by omega,p.1⟩)
+  · rintro (⟨⟨l,h,_⟩,p⟩|⟨⟨l,h,_⟩,p⟩|⟨l,h,s⟩)
+    · exact fresh_from_false_rank pr.off p (by have := pr.al; omega) (by omega)
+    · exact fresh_from_false_rank pr.off p (by omega) (by have := pr.br; omega)
+    · exact fresh_from_false_rank pr.off (crossing_true_is_prime pr.off cap s l h) (by omega) (by omega)
+
+theorem indicator_fresh_blocked_split {P Q R S : Prop}
+    (noPQ : ¬(P ∧ Q)) (noPR : ¬(P ∧ R)) (noQR : ¬(Q ∧ R)) :
+    Ind ((P∧S)∨((Q∧S)∨R))+Ind (P∧¬S)+Ind (Q∧¬S)=Ind P+Ind Q+Ind R := by
+  by_cases p : P
+  · have q : ¬Q := fun h=>noPQ ⟨p,h⟩
+    have r : ¬R := fun h=>noPR ⟨p,h⟩
+    by_cases s : S <;> simp [Ind,p,q,r,s]
+  · by_cases q : Q
+    · have r : ¬R := fun h=>noQR ⟨q,h⟩
+      by_cases s : S <;> simp [Ind,p,q,r,s]
+    · have e : (P∧S ∨ Q∧S ∨ R) ↔ R := by
+        constructor
+        · rintro (⟨h,_⟩|⟨h,_⟩|h)
+          · exact False.elim (p h)
+          · exact False.elim (q h)
+          · exact h
+        · exact fun h=>Or.inr (Or.inr h)
+      rw [ind_congr e]
+      simp [Ind,p,q]
+
+theorem count_fresh_plus_blocked {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) (A : Vertex n→Prop) (only : ∀ x, A x→Rank x=t) (cap : LocalCapTwo A) :
+    total (AllFaces n) (fun q=>Ind (NewFresh u t A q)) +
+      total (AllFaces n) (fun q=>Ind (BlockedLeft u A a t q)) +
+      total (AllFaces n) (fun q=>Ind (BlockedRight u A t b q)) =
+      SelectionMass A*chooseNat t (t-a)+SelectionMass A*chooseNat (n-t) (b-t)+
+      (CrossingFaces u t A).length := by
+  have al := pr.al
+  have br := pr.br
+  have bn := pr.bn
+  calc
+    _ = total (AllFaces n) (fun q=>Ind (LeftPotential A a t q)) +
+          total (AllFaces n) (fun q=>Ind (RightPotential A t b q)) +
+          total (AllFaces n) (fun q=>Ind (Lo q<t ∧ t<Hi q ∧ Imp (RankedAdd u t A) q)) := by
+      rw [←total_add,←total_add,←total_add,←total_add]
+      apply total_pointwise_eq
+      intro q _
+      rw [ind_congr (fresh_matches_three_potentials pr cap)]
+      unfold BlockedLeft BlockedRight
+      apply indicator_fresh_blocked_split
+      · rintro ⟨⟨l,_,_⟩,⟨r,_,_⟩⟩
+        omega
+      · rintro ⟨⟨_,h,_⟩,⟨_,h',_⟩⟩
+        omega
+      · rintro ⟨⟨l,_,_⟩,⟨l',_,_⟩⟩
+        omega
+    _ = _ := by
+      unfold LeftPotential RightPotential
+      rw [high_selected_shape_count A (by omega) (by omega) only,
+        low_selected_shape_count A (by omega) only,indicator_total_eq_filter_length]
+      rfl
+
+theorem exact_any_triangle_bridge_change {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) (A : Vertex n→Prop) (only : ∀ x, A x→Rank x=t) (cap : LocalCapTwo A) :
+    PrimeCount (RankedAdd u t A) +
+       (DownShadowMass A*chooseNat (t-1) (t-1-a) + UpShadowMass A*chooseNat (n-(t+1)) (b-(t+1))) +
+       (if a+1=t then (CrossingFaces u t A).length*2 else 0) +
+       (if t+1=b then (CrossingFaces u t A).length*2 else 0) =
+    PrimeCount (n := n) (Sym u) +
+       (SelectionMass A*chooseNat t (t-a) + SelectionMass A*chooseNat (n-t) (b-t) +
+       (CrossingFaces u t A).length) := by
+  rw [←old_gone_exact_count pr A only,←blocked_left_total_exact pr A cap only,
+    ←blocked_right_total_exact pr A cap only,count_change_partitions u t A,
+    Nat.add_assoc,Nat.add_assoc]
+  have e := count_fresh_plus_blocked pr A only cap
+  rw [Nat.add_assoc] at e
+  rw [e]
+
+theorem chooseNat_one (n : Nat) : chooseNat n 1=n := by
+  cases n with
+  | zero => rfl
+  | succ n => simpa [chooseNat_zero] using chooseNat_rank_factor n 0
+
+theorem narrow_triangle_bridge_stable {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) (A : Vertex n→Prop) (only : ∀ x, A x→Rank x=t)
+    (cap : LocalCapTwo A) (narrow : a+1=t ∨ t+1=b) :
+    PrimeCount (RankedAdd u t A) ≤ PrimeCount (n := n) (Sym u) := by
+  have al := pr.al
+  have br := pr.br
+  have bn := pr.bn
+  have t0 : 0<t := by omega
+  have tn : t<n := by omega
+  have uLo : u (t-1) := pr.left _ (by omega) (by omega)
+  have uHi : u (t+1) := pr.right _ (by omega) (by omega)
+  obtain ⟨lS,rS⟩ := exact_two_shadows_with_crossing t0 tn pr.off cap uLo uHi only
+  obtain ⟨lE,rE⟩ := crossing_count_le_both_shadows pr A only cap
+  have id := exact_any_triangle_bridge_change pr A only cap
+  by_cases shortL : a+1=t
+  · rw [if_pos shortL,show t-1-a=0 by omega,show t-a=1 by omega,chooseNat_zero,chooseNat_one,Nat.mul_one] at id
+    by_cases shortR : t+1=b
+    · rw [if_pos shortR,show b-(t+1)=0 by omega,show b-t=1 by omega,chooseNat_zero,chooseNat_one,Nat.mul_one] at id
+      omega
+    · rw [if_neg shortR] at id
+      have rat := chooseNat_rank_factor (n-(t+1)) (b-(t+1))
+      have tmp : (b-(t+1)+1)*chooseNat (n-t) (b-t) =
+          (n-t)*chooseNat (n-(t+1)) (b-(t+1)) := by
+        simpa only [show n-(t+1)+1=n-t by omega,show b-(t+1)+1=b-t by omega] using rat
+      have rwk := side_payback_weak
+        (M := SelectionMass A) (u := n-t) (D := UpShadowMass A) (E := (CrossingFaces u t A).length)
+        (w := b-(t+1)) (by omega) tmp (by omega) (by omega)
+      omega
+  · have shortR := narrow.resolve_left shortL
+    rw [if_neg shortL,if_pos shortR,show b-(t+1)=0 by omega,show b-t=1 by omega,chooseNat_zero,chooseNat_one,Nat.mul_one] at id
+    have rat := chooseNat_rank_factor (t-1) (t-1-a)
+    have tmp : (t-1-a+1)*chooseNat t (t-a) = t*chooseNat (t-1) (t-1-a) := by
+      simpa only [show t-1+1=t by omega,show t-1-a+1=t-a by omega] using rat
+    have lw := side_payback_weak
+      (M := SelectionMass A) (u := t) (D := DownShadowMass A) (E := (CrossingFaces u t A).length)
+      (w := t-1-a) (by omega) tmp (by omega) (by omega)
+    omega
+
+#print axioms fresh_matches_three_potentials
+#print axioms count_fresh_plus_blocked
+#print axioms exact_any_triangle_bridge_change
+#print axioms narrow_triangle_bridge_stable
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+def ShapeMass (n a b : Nat) : Nat := chooseNat n a*chooseNat (n-a) (b-a)
+
+theorem shape_count_exact {n a b : Nat} (ab : a≤b) :
+    total (AllFaces n) (fun q=>Ind (Lo q=a ∧ Hi q=b))=ShapeMass n a b := by
+  let A : Vertex n→Prop := fun x=>Rank x=a
+  have m : SelectionMass A=chooseNat n a := by
+    unfold SelectionMass A
+    rw [indicator_total_eq_filter_length]
+    have same : ((allVertices n).filter (fun x=>@decide (Rank x=a) (Classical.propDecidable _))) =
+        rankVertices n a := by
+      unfold rankVertices
+      apply List.filter_congr
+      intro x _
+      by_cases h : Rank x=a <;> simp [h]
+    rw [same,rankVertices_card]
+  calc
+    _ = total (AllFaces n) (fun q=>Ind (Lo q=a ∧ Hi q=b ∧ A (LoV q))) :=
+      total_pointwise_eq _ _ _ (fun q _=>ind_congr ⟨fun h=>⟨h.1,h.2,h.1⟩,fun h=>⟨h.1,h.2.1⟩⟩)
+    _ = _ := by rw [low_selected_shape_count A ab (fun _ h=>h),m,ShapeMass]
+
+theorem shape_mass_reflection {n a b : Nat} (ab : a≤b) (bn : b≤n) :
+    ShapeMass n a b=ShapeMass n (n-b) (n-a) := by
+  rw [←shape_count_exact ab,←shape_count_exact (by omega : n-b≤n-a)]
+  calc
+    _ = total (AllFaces n) (fun q=>Ind (Lo (NegFace q)=n-b ∧ Hi (NegFace q)=n-a)) := by
+      apply total_pointwise_eq
+      intro q _
+      apply ind_congr
+      rw [lo_neg_face,hi_neg_face]
+      have rr := hi_le_n q
+      have ll := lo_le_hi q
+      constructor <;> rintro ⟨x,y⟩ <;> exact ⟨by omega,by omega⟩
+    _ = _ := total_neg_faces (fun q=>Ind (Lo q=n-b ∧ Hi q=n-a))
+
+theorem filled_bridge_shape_prime {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b)
+    {q : Face n} (l : Lo q=a) (h : Hi q=b) :
+    Prime (Sym (fun k=>u k∨k=t)) q := by
+  apply prime_sym_iff.mpr
+  rw [l,h]
+  have al := pr.al
+  have bt := pr.br
+  refine ⟨?_,?_,?_⟩
+  · intro k l h
+    rcases Nat.lt_trichotomy k t with e|e|e
+    · exact Or.inl (pr.left k l e)
+    · exact Or.inr e
+    · exact Or.inl (pr.right k e h)
+  · intro a0 e
+    rcases e with e|e
+    · exact pr.aOff a0 e
+    · omega
+  · intro b0 e
+    rcases e with e|e
+    · exact pr.bOff b0 e
+    · omega
+
+theorem full_fill_is_rank_profile {n : Nat} (u : Nat→Prop) (t : Nat) :
+    RankedAdd u t (fun x : Vertex n=>Rank x=t)=Sym (fun k=>u k∨k=t) := by
+  funext x
+  exact propext (by simp [RankedAdd,Sym])
+
+theorem merge_fresh_shape {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b)
+    {q : Face n} : NewFresh u t (fun x : Vertex n=>Rank x=t) q ↔ Lo q=a ∧ Hi q=b := by
+  have al := pr.al
+  have br := pr.br
+  have bn := pr.bn
+  constructor
+  · rintro ⟨h,no⟩
+    obtain ⟨x,hx,rx,_⟩ := fresh_prime_hits_rank h no
+    have ⟨ll,hh⟩ := rank_fits hx
+    obtain ⟨p,l,r⟩ := bridge_shape_exists (n := n) (a := a) (b := b) (by omega) bn
+    have fp := filled_bridge_shape_prime pr l r
+    rw [full_fill_is_rank_profile] at h
+    have e := prime_same_run_on_overlap h fp (k := t) (by omega) (by omega) (by omega) (by omega)
+    exact ⟨e.1.trans l,e.2.trans r⟩
+  · rintro ⟨l,h⟩
+    have p := filled_bridge_shape_prime pr l h
+    rw [←full_fill_is_rank_profile] at p
+    exact fresh_from_false_rank pr.off p (by omega) (by omega)
+
+theorem merge_old_gone_shape {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b)
+    {q : Face n} : OldGone u t (fun x : Vertex n=>Rank x=t) q ↔
+      ((Lo q=a ∧ Hi q=t-1)∨(Lo q=t+1 ∧ Hi q=b)) := by
+  rw [gone_two_shadow_classes pr]
+  have br := pr.br
+  have bn := pr.bn
+  have al := pr.al
+  constructor
+  · rintro (⟨l,h,_⟩|⟨l,h,_⟩)
+    · exact Or.inl ⟨l,h⟩
+    · exact Or.inr ⟨l,h⟩
+  · rintro (⟨l,h⟩|⟨l,h⟩)
+    · obtain ⟨i,hi⟩ := some_fixed_false q (by omega)
+      have i0 : HiV q i=false := by simp [HiV,hi]
+      have e := rank_set_true i0
+      have rq : Rank (HiV q)=Hi q := rfl
+      exact Or.inl ⟨l,h,i,i0,by omega⟩
+    · obtain ⟨i,hi⟩ := some_fixed_true q (by omega)
+      have i1 : LoV q i=true := by simp [LoV,hi]
+      have e := rank_set_false i1
+      have rq : Rank (LoV q)=Lo q := rfl
+      exact Or.inr ⟨l,h,i,i1,by omega⟩
+
+theorem exact_symmetric_merge_count {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b) :
+    PrimeCount (n := n) (Sym (fun k=>u k∨k=t)) +
+      (ShapeMass n a (t-1)+ShapeMass n (t+1) b) =
+    PrimeCount (n := n) (Sym u)+ShapeMass n a b := by
+  have al := pr.al
+  have br := pr.br
+  let A : Vertex n→Prop := fun x=>Rank x=t
+  have nf : total (AllFaces n) (fun q=>Ind (NewFresh u t A q))=ShapeMass n a b := by
+    calc
+      _ = total (AllFaces n) (fun q=>Ind (Lo q=a ∧ Hi q=b)) :=
+        total_pointwise_eq _ _ _ (fun q _=>ind_congr (merge_fresh_shape pr))
+      _ = _ := shape_count_exact (by omega)
+  have of : total (AllFaces n) (fun q=>Ind (OldGone u t A q))=
+      ShapeMass n a (t-1)+ShapeMass n (t+1) b := by
+    calc
+      _ = total (AllFaces n) (fun q=>Ind (Lo q=a ∧ Hi q=t-1)+Ind (Lo q=t+1 ∧ Hi q=b)) := by
+        apply total_pointwise_eq
+        intro q _
+        rw [ind_congr (merge_old_gone_shape pr)]
+        apply ind_disjoint_or
+        rintro ⟨⟨l,_⟩,⟨r,_⟩⟩
+        omega
+      _ = _ := by rw [total_add,shape_count_exact (by omega : a≤t-1),shape_count_exact (by omega : t+1≤b)]
+  have e := count_change_partitions u t A
+  rw [nf,of] at e
+  unfold A at e
+  rwa [full_fill_is_rank_profile] at e
+
+theorem old_shape_where_supported {n : Nat} {u : Nat→Prop} {a t b : Nat} (pr : BridgeProfile n u a t b)
+    (only : ∀k, k≤n→u k→(a≤k ∧ k<t)∨(t<k ∧ k≤b))
+    {q : Face n} :
+    Prime (Sym u) q ↔ ((Lo q=a ∧ Hi q=t-1)∨(Lo q=t+1 ∧ Hi q=b)) := by
+  constructor
+  · intro p
+    have ll := lo_le_hi q
+    have hi := hi_le_n q
+    obtain ⟨body,prev,next⟩ := prime_sym_iff.mp p
+    rcases only (Lo q) (by omega) (body _ (by omega) ll) with ⟨l,t1⟩|⟨t2,l⟩
+    · have b1 : Hi q<t := by
+        apply Classical.byContradiction
+        intro bad
+        exact pr.off (body _ (by omega) (by omega))
+      have b2 : Hi q+1=t := by
+        apply Classical.byContradiction
+        intro bad
+        apply next (by have := pr.br; have := pr.bn; omega)
+        exact pr.left _ (by omega) (by omega)
+      exact Or.inl ⟨old_lower_band_from_upper_end pr p b2,by omega⟩
+    · have z : t+1=Lo q := by
+        apply Classical.byContradiction
+        intro bad
+        apply prev (by omega)
+        exact pr.right _ (by omega) (by omega)
+      exact Or.inr ⟨z.symm,old_upper_band_from_lower_end pr p z⟩
+  · rintro (⟨l,h⟩|⟨l,h⟩)
+    · exact old_left_prime_shape pr l h
+    · exact old_right_prime_shape pr l h
+
+theorem exact_supported_profile_score {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) (only : ∀k, k≤n→u k→(a≤k ∧ k<t)∨(t<k ∧ k≤b)) :
+    PrimeCount (n := n) (Sym u)=ShapeMass n a (t-1)+ShapeMass n (t+1) b := by
+  have al := pr.al
+  have br := pr.br
+  rw [prime_count_indicator_total]
+  calc
+    _ = total (AllFaces n) (fun q=>Ind (Lo q=a ∧ Hi q=t-1)+Ind (Lo q=t+1 ∧ Hi q=b)) := by
+      apply total_pointwise_eq
+      intro q _
+      rw [ind_congr (old_shape_where_supported pr only)]
+      apply ind_disjoint_or
+      rintro ⟨⟨l,_⟩,⟨r,_⟩⟩
+      omega
+    _ = _ := by rw [total_add,shape_count_exact (by omega : a≤t-1),shape_count_exact (by omega : t+1≤b)]
+
+theorem a_band_score_lower {n lo hi : Nat} (lh : lo≤hi) :
+    ShapeMass n lo hi ≤ PrimeCount (n := n) (Sym (fun k=>lo≤k ∧ k≤hi)) := by
+  rw [←shape_count_exact lh,prime_count_indicator_total]
+  apply total_pointwise_le
+  intro q _
+  by_cases e : Lo q=lo ∧ Hi q=hi
+  · have p : Prime (Sym (fun k=>lo≤k ∧ k≤hi)) q := by
+      apply prime_sym_iff.mpr
+      rw [e.1,e.2]
+      exact ⟨(fun _ a b=>⟨a,b⟩),(fun h z=>by omega),fun h z=>by omega⟩
+    simp [Ind,e,p]
+  · simp [Ind,e]
+
+#print axioms shape_count_exact
+#print axioms shape_mass_reflection
+#print axioms full_fill_is_rank_profile
+#print axioms exact_symmetric_merge_count
+#print axioms exact_supported_profile_score
+#print axioms a_band_score_lower
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+theorem chooseNat_four_scaled {v : Nat} (h : 4≤v) :
+    24*chooseNat v 4 = (v*(v-1))*((v-2)*(v-3)) := by
+  have p4 : 4*chooseNat v 4=v*chooseNat (v-1) 3 := by
+    simpa only [show v-1+1=v by omega] using chooseNat_rank_factor (v-1) 3
+  have p3 : 3*chooseNat (v-1) 3=(v-1)*chooseNat (v-2) 2 := by
+    simpa only [show v-2+1=v-1 by omega] using chooseNat_rank_factor (v-2) 2
+  have p2 : 2*chooseNat (v-2) 2=(v-2)*chooseNat (v-3) 1 := by
+    simpa only [show v-3+1=v-2 by omega] using chooseNat_rank_factor (v-3) 1
+  calc
+    _ = 6*(4*chooseNat v 4) := by rw [←Nat.mul_assoc]
+    _ = 6*(v*chooseNat (v-1) 3) := by rw [p4]
+    _ = (2*v)*(3*chooseNat (v-1) 3) := by
+      change (2*3)*(v*chooseNat (v-1) 3)=_
+      ac_rfl
+    _ = (2*v)*((v-1)*chooseNat (v-2) 2) := by rw [p3]
+    _ = (v*(v-1))*(2*chooseNat (v-2) 2) := by ac_rfl
+    _ = (v*(v-1))*((v-2)*(v-3)) := by rw [p2,chooseNat_one]
+
+theorem chooseNat_four_beats_two_edges {v : Nat} (h : 6≤v) :
+    2*chooseNat v 1 < chooseNat v 4 := by
+  have y : 60≤(v-1)*((v-2)*(v-3)) :=
+    Nat.mul_le_mul (by omega : 5≤v-1) (Nat.mul_le_mul (by omega : 4≤v-2) (by omega : 3≤v-3))
+  have yd : 48<(v-1)*((v-2)*(v-3)) := Nat.lt_of_lt_of_le (by decide) y
+  apply Nat.lt_of_mul_lt_mul_left (a := 24)
+  calc
+    _ = v*48 := by rw [chooseNat_one]; change 24*(2*v)=v*(24*2); ac_rfl
+    _ < v*((v-1)*((v-2)*(v-3))) := Nat.mul_lt_mul_of_pos_left yd (by omega)
+    _ = _ := by rw [chooseNat_four_scaled (by omega)]; ac_rfl
+
+theorem centered_bridge_cannot_optimize {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) (opt : SymOptimal (AllFaces n) u)
+    (eL : a+2=t) (eR : t+2=b) (eN : n=2*t) : False := by
+  have bN := pr.bn
+  by_cases large : 4≤t
+  · have reflected : ShapeMass n (t+1) b=ShapeMass n a (t-1) := by
+      rw [shape_mass_reflection (by omega : t+1≤b) bN]
+      rw [show n-b=a by omega,show n-(t+1)=t-1 by omega]
+    have comp : ShapeMass n a (t-1)+ShapeMass n (t+1) b < ShapeMass n a b := by
+      rw [reflected,ShapeMass,ShapeMass]
+      change chooseNat n a*chooseNat (n-a) (t-1-a)+chooseNat n a*chooseNat (n-a) (t-1-a) <
+        chooseNat n a*chooseNat (n-a) (b-a)
+      rw [show t-1-a=1 by omega,show b-a=4 by omega,←Nat.mul_add,←Nat.two_mul]
+      have m : 0<chooseNat n a := by
+        have hh := chooseNat_top_mono (by omega : a≤n) a
+        rw [chooseNat_diag] at hh
+        omega
+      exact Nat.mul_lt_mul_of_pos_left (chooseNat_four_beats_two_edges (by omega)) m
+    have optC := opt (fun k=>u k∨k=t)
+    change PrimeCount (n := n) (Sym (fun k=>u k∨k=t)) ≤ PrimeCount (n := n) (Sym u) at optC
+    have cnt := exact_symmetric_merge_count pr
+    omega
+  · have only (k : Nat) (kn : k≤n) (hk : u k) : (a≤k ∧ k<t)∨(t<k ∧k≤b) := by
+      rcases Nat.lt_trichotomy k t with h|h|h
+      · refine Or.inl ⟨?_,h⟩
+        apply Classical.byContradiction
+        intro nn
+        have e : k=a-1 := by omega
+        exact pr.aOff (by omega) (by rwa [←e])
+      · exact False.elim (pr.off (h ▸ hk))
+      · refine Or.inr ⟨h,?_⟩
+        apply Classical.byContradiction
+        intro nn
+        have e : k=b+1 := by omega
+        exact pr.bOff (by omega) (by rwa [←e])
+    have dd : t=2 ∨ t=3 := by omega
+    have better : ShapeMass n a (t-1)+ShapeMass n (t+1) b < ShapeMass n (t-1) (t+1) := by
+      rcases dd with e|e
+      · have na : n=4 := by omega
+        have aa : a=0 := by omega
+        have bb : b=4 := by omega
+        rw [na,aa,bb,e]
+        decide
+      · have na : n=6 := by omega
+        have aa : a=1 := by omega
+        have bb : b=5 := by omega
+        rw [na,aa,bb,e]
+        decide
+    have before := exact_supported_profile_score pr only
+    have alternative := a_band_score_lower (n := n) (lo := t-1) (hi := t+1) (by omega)
+    have optC := opt (fun k=>t-1≤k ∧ k≤t+1)
+    change PrimeCount (n := n) (Sym (fun k=>t-1≤k ∧ k≤t+1)) ≤ PrimeCount (n := n) (Sym u) at optC
+    omega
+
+theorem triangle_bridge_stable_at_symmetric_optimum {n : Nat} {u : Nat→Prop} {a t b : Nat}
+    (pr : BridgeProfile n u a t b) (opt : SymOptimal (AllFaces n) u)
+    (A : Vertex n→Prop) (only : ∀ x, A x→Rank x=t) (cap : LocalCapTwo A) :
+    PrimeCount (RankedAdd u t A) ≤ PrimeCount (n := n) (Sym u) := by
+  have al := pr.al
+  have br := pr.br
+  by_cases narrow : a+1=t ∨ t+1=b
+  · exact narrow_triangle_bridge_stable pr A only cap narrow
+  · have ls : a+2≤t := by omega
+    have rs : t+2≤b := by omega
+    have e : a+3≤t ∨ t+3≤b ∨ t≠n-t := by
+      apply Classical.byContradiction
+      intro no
+      have hh : t≤n := by have := pr.bn; omega
+      exact centered_bridge_cannot_optimize pr opt (by omega) (by omega) (by omega)
+    exact wide_triangle_bridge_stable_off_center pr (symOptimal_runCap opt) A only cap ls rs e
+
+#print axioms chooseNat_four_scaled
+#print axioms chooseNat_four_beats_two_edges
+#print axioms centered_bridge_cannot_optimize
+#print axioms triangle_bridge_stable_at_symmetric_optimum
+end PrimeFlipRankAdd

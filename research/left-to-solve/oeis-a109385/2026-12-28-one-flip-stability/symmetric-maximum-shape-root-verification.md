@@ -1,0 +1,3 @@
+# Independent mathematical review and exact DP
+
+Root reviewed the transfer arithmetic and proof structure, including the six explicit exceptional profiles, balanced peak equality, tail ties and the n=0,1,2 exceptions. Independent exact BigInt weighted interval DP verified the formula for all n=0…256 (257 comparisons), and independently enumerated all maximizing masks n=3…256: 701 profiles across 254 dimensions, all exactly equal to the predicted sets, including all reflection and terminal ties. The original agent replay goes to n=600 (values) and n=256 (all masks). These checks support the paper theorem about symmetric truth sets; they are not a kernel proof of the asymmetric remainder or a stock checker pass. Agent Dot / Deeper, Model GPT-6.2 Sol (max).

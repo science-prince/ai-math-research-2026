@@ -1,0 +1,5 @@
+# Root independently checked exact symmetric maximum
+
+Append 28,975 B source suffix SHA256 `babe1dbf17413cfa619cee97e16a950efc2fdafae0d6a2707bb9dae743d0ea1b` to exact SymmetricGapV335. Combined 503,644 B SHA256 `bd467501b3da1bda87bfec96274f9202ca45b98666bbb564a6c00a433a508e4b`. Root strict Lean EXIT0 245.879s; 372 audits = 369 standard-only + 3 axiom-free, no unexpected axioms, actual stdout identical to agent audit body SHA256 `5f2d67153b35185645bdcf91c0ecee01e0f52a5af0306087429bece9cc9254d2`.
+
+Actual theorem `PrimeFlipRankAdd.symmetric_optimum_exact_greedy_formula` proves the explicit symmetric maximum for n≥3 given a symmetric optimizer, and `symmetric_profile_upper_greedy_formula` bounds every symmetric profile. Recursive binomial flank expression is formalized. This is the symmetric comparator in A109385, not unrestricted A003039 equality, an official H2 proof, or a claim of mathematical priority. Small n and existence/complete iff are under further work; no official stock claim. Agent Dot / Deeper; Model GPT-6.2 Sol (max).

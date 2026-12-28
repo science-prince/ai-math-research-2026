@@ -1,0 +1,219 @@
+
+namespace PrimeFlipEdge
+open PrimeFlip
+open PrimeFlipRankCap
+open PrimeFlipChains
+
+def Supported {n : Nat} (hole : Vertex n→Prop) (x : Vertex n) : Prop :=
+  ∃ y, hole y ∧ Below x y
+
+def Forces {n : Nat} (hole : Vertex n→Prop) (x : Vertex n) (z : Fin n) : Prop :=
+  ∀ y, hole y → Below x y → y z = true
+
+def MinimalUnsupported {n : Nat} (hole : Vertex n→Prop) (x : Vertex n) : Prop :=
+  ¬ Supported hole x ∧ ∀ i, x i = true → Supported hole (Put x i false)
+
+def MinimalMark {n : Nat} (hole : Vertex n→Prop) (l : Vertex n) (z : Fin n) : Prop :=
+  Supported hole l ∧ Forces hole l z ∧
+    ∀ i, l i = true → ∃ y, hole y ∧ Below (Put l i false) y ∧ y z = false
+
+theorem witness_of_not_imp {n : Nat} {hole : Vertex n→Prop} {q : Face n}
+    (h : ¬Imp (fun x => ¬hole x) q) : ∃ y, Fits q y ∧ hole y := by
+  classical
+  apply Classical.byContradiction
+  intro hn
+  exact h (fun y fit hHole => hn ⟨y,fit,hHole⟩)
+
+theorem nozero_fits {n : Nat} {q : Face n} {x : Vertex n} (none : ∀ i, q i ≠ some false) :
+    Fits q x ↔ Below (LoV q) x := by
+  constructor
+  · exact fun h => (between_iff_fits.mp h).1
+  · intro h i b hb
+    cases b
+    · exact False.elim (none i hb)
+    · exact h i (by simp [LoV,hb])
+
+theorem onezero_fits {n : Nat} {q : Face n} {x : Vertex n} {z : Fin n}
+    (hz : q z = some false) (uniq : ∀ i, i ≠ z → q i ≠ some false) :
+    Fits q x ↔ Below (LoV q) x ∧ x z = false := by
+  constructor
+  · intro h
+    exact ⟨(between_iff_fits.mp h).1,h z false hz⟩
+  · rintro ⟨lo,hxz⟩ i b hb
+    cases b
+    · by_cases e : i = z
+      · subst i; exact hxz
+      · exact False.elim (uniq i e hb)
+    · exact lo i (by simp [LoV,hb])
+
+theorem loV_relax_as_put {n : Nat} (q : Face n) (i : Fin n) :
+    LoV (Relax q i) = Put (LoV q) i false := by
+  funext j
+  by_cases e : j=i <;> simp [LoV,Relax,Put,e]
+
+theorem loV_relax_false {n : Nat} {q : Face n} {i : Fin n}
+    (h : q i=some false) : LoV (Relax q i) = LoV q := by
+  funext j
+  by_cases e : j=i
+  · subst j; simp [LoV,Relax,h]
+  · simp [LoV,Relax,e]
+
+theorem pure_prime_minimal_unsupported {n : Nat} {hole : Vertex n→Prop} {q : Face n}
+    (hp : Prime (fun x => ¬hole x) q) (none : ∀ i, q i ≠ some false) :
+    MinimalUnsupported hole (LoV q) := by
+  refine ⟨?_,?_⟩
+  · rintro ⟨y,hHole,bl⟩
+    exact hp.1 y ((nozero_fits none).mpr bl) hHole
+  · intro i hi
+    have qi : q i = some true := by simpa [LoV] using hi
+    obtain ⟨y,hy,hHole⟩ := witness_of_not_imp (hp.2 i true qi)
+    have bl := (between_iff_fits.mp hy).1
+    rw [loV_relax_as_put] at bl
+    exact ⟨y,hHole,bl⟩
+
+theorem onezero_prime_minimal_mark {n : Nat} {hole : Vertex n→Prop} {q : Face n} {z : Fin n}
+    (hp : Prime (fun x => ¬hole x) q) (hz : q z = some false)
+    (uniq : ∀ i, i ≠ z → q i ≠ some false) : MinimalMark hole (LoV q) z := by
+  classical
+  refine ⟨?_,?_,?_⟩
+  · obtain ⟨y,hy,hHole⟩ := witness_of_not_imp (hp.2 z false hz)
+    have bl := (between_iff_fits.mp hy).1
+    rw [loV_relax_false hz] at bl
+    exact ⟨y,hHole,bl⟩
+  · intro y hHole bl
+    cases he : y z
+    · exact False.elim (hp.1 y ((onezero_fits hz uniq).mpr ⟨bl,he⟩) hHole)
+    · rfl
+  · intro i hi
+    have qi : q i = some true := by simpa [LoV] using hi
+    have ne : z≠i := by
+      intro e; subst z; rw [qi] at hz; contradiction
+    obtain ⟨y,hy,hHole⟩ := witness_of_not_imp (hp.2 i true qi)
+    have bl := (between_iff_fits.mp hy).1
+    rw [loV_relax_as_put] at bl
+    exact ⟨y,hHole,bl,hy z false (by simp [Relax,ne,hz])⟩
+
+theorem redundant_bit_same_hole_family {n : Nat} {hole : Vertex n→Prop}
+    {l x : Vertex n} {z : Fin n}
+    (le : Below l x) (lz : l z = false) (force : Forces hole l z)
+    {y : Vertex n} (hy : hole y) :
+    Below (Put x z false) y ↔ Below x y := by
+  constructor
+  · intro h
+    have ll : Below l (Put x z false) := by
+      intro j hj
+      by_cases e : j = z
+      · subst j; rw [lz] at hj; contradiction
+      · simpa [Put,e] using le j hj
+    intro j hj
+    by_cases e : j = z
+    · subst j; exact force y hy (below_trans ll h)
+    · exact h j (by simp [Put,e,hj])
+  · intro h j hj
+    by_cases e : j=z
+    · subst j; simp [Put] at hj
+    · exact h j (by simpa [Put,e] using hj)
+
+theorem unsupported_blocks_later_minimal {n : Nat} {hole : Vertex n→Prop}
+    {x y : Vertex n} (le : Below x y) (rankDiff : Rank x < Rank y)
+    (hx : ¬Supported hole x) : ¬MinimalUnsupported hole y := by
+  intro hy
+  obtain ⟨i,yi,xi⟩ := strict_rank_witness rankDiff
+  obtain ⟨z,hHole,hz⟩ := hy.2 i yi
+  have bound : Below x (Put y i false) := by
+    intro j hj
+    by_cases e : j=i
+    · subst j; rw [xi] at hj; contradiction
+    · simpa [Put,e] using le j hj
+  exact hx ⟨z,hHole,below_trans bound hz⟩
+
+theorem old_mark_blocks_later_minimal {n : Nat} {hole : Vertex n→Prop}
+    {l y : Vertex n} {z : Fin n} (le : Below l y) (lz : l z = false)
+    (yz : y z = true) (h : MinimalMark hole l z) : ¬MinimalUnsupported hole y := by
+  intro hy
+  obtain ⟨w,hw,hlw⟩ := hy.2 z yz
+  exact hy.1 ⟨w,hw,(redundant_bit_same_hole_family le lz h.2.1 hw).mp hlw⟩
+
+theorem old_mark_blocks_later_mark {n : Nat} {hole : Vertex n→Prop}
+    {l y : Vertex n} {z w : Fin n} (le : Below l y) (lz : l z=false)
+    (yz : y z=true) (h : MinimalMark hole l z) : ¬MinimalMark hole y w := by
+  intro hy
+  obtain ⟨v,hHole,hlv,vw⟩ := hy.2.2 z yz
+  have bh := (redundant_bit_same_hole_family le lz h.2.1 hHole).mp hlv
+  exact Bool.noConfusion ((hy.2.1 v hHole bh).symm.trans vw)
+
+def PlainAt {n : Nat} (hole : Vertex n→Prop) (c : MaxChain n) (k : Nat) : Prop :=
+  k ≤ n ∧ MinimalUnsupported hole (c.vertex k)
+
+def MarkAt {n : Nat} (hole : Vertex n→Prop) (c : MaxChain n) (k : Nat) (z : Fin n) : Prop :=
+  0 < k ∧ k ≤ n ∧ (c.vertex (k-1)) z = false ∧ (c.vertex k) z = true ∧
+    MinimalMark hole (c.vertex (k-1)) z
+
+theorem chain_no_later_event {n : Nat} {hole : Vertex n→Prop}
+    (c : MaxChain n) {k l : Nat} (hkl : k<l)
+    (first : PlainAt hole c k ∨ ∃ z, MarkAt hole c k z) :
+    ¬ (PlainAt hole c l ∨ ∃ z, MarkAt hole c l z) := by
+  rintro (⟨hl,hplain⟩ | ⟨w,wl,hl,clw,clt,hmark⟩)
+  · rcases first with ⟨hk,hk'⟩ | ⟨z,hk₀,hk,hz,hzt,hm⟩
+    · have rm : Rank (c.vertex k)<Rank (c.vertex l) := by
+        rw [c.rank_eq _ hk,c.rank_eq _ hl]; exact hkl
+      exact unsupported_blocks_later_minimal (c.ordered _ _ (by omega) hl) rm hk'.1 hplain
+    · have ord := c.ordered (k-1) l (by omega) hl
+      have zt := c.ordered k l (by omega) hl z hzt
+      exact old_mark_blocks_later_minimal ord hz zt hm hplain
+  · rcases first with ⟨hk,hk'⟩ | ⟨z,hk₀,hk,hz,hzt,hm⟩
+    · obtain ⟨y,hHole,hy⟩ := hmark.1
+      exact hk'.1 ⟨y,hHole,below_trans (c.ordered k (l-1) (by omega) (by omega)) hy⟩
+    · have ord := c.ordered (k-1) (l-1) (by omega) (by omega)
+      have zt := c.ordered k (l-1) (by omega) (by omega) z hzt
+      exact old_mark_blocks_later_mark ord hz zt hm hmark
+
+theorem chain_mark_unique {n : Nat} {hole : Vertex n→Prop} (c : MaxChain n)
+    {k : Nat} {z w : Fin n} (hz : MarkAt hole c k z) (hw : MarkAt hole c k w) : z=w := by
+  obtain ⟨j,hj,he⟩ := c.next (k-1) (by have := hz.1; have := hz.2.1; omega)
+  have e : k-1+1=k := by have := hz.1; omega
+  rw [e] at he
+  have zz : z=j := by
+    by_cases eq : z=j
+    · exact eq
+    · have h := he z eq
+      rw [hz.2.2.1,hz.2.2.2.1] at h
+      contradiction
+  have ww : w=j := by
+    by_cases eq : w=j
+    · exact eq
+    · have h := he w eq
+      rw [hw.2.2.1,hw.2.2.2.1] at h
+      contradiction
+  exact zz.trans ww.symm
+
+theorem chain_plain_mark_disjoint {n : Nat} {hole : Vertex n→Prop} (c : MaxChain n)
+    {k : Nat} {z : Fin n} (hp : PlainAt hole c k) : ¬MarkAt hole c k z := by
+  intro hm
+  obtain ⟨y,hy,hprev⟩ := hm.2.2.2.2.1
+  have hh := hm.2.2.2.2.2.1 y hy hprev
+  have step := c.next (k-1) (by have := hm.1; have := hm.2.1; omega)
+  have ee : k-1+1=k := by have := hm.1; omega
+  obtain ⟨i,hi,hs⟩ := step
+  rw [ee] at hs
+  have iz : z=i := by
+    by_cases e : z=i
+    · exact e
+    · have h := hs z e
+      rw [hm.2.2.1,hm.2.2.2.1] at h
+      contradiction
+  apply hp.2.1
+  refine ⟨y,hy,?_⟩
+  intro j hj
+  by_cases e : j=z
+  · subst j; exact hh
+  · have e' : j≠i := fun x => e (x.trans iz.symm)
+    exact hprev j ((hs j e').trans hj)
+
+#print axioms pure_prime_minimal_unsupported
+#print axioms onezero_prime_minimal_mark
+#print axioms redundant_bit_same_hole_family
+#print axioms chain_no_later_event
+#print axioms chain_mark_unique
+#print axioms chain_plain_mark_disjoint
+end PrimeFlipEdge

@@ -1,0 +1,35 @@
+# Exact additivity for sufficiently separated mixed edit blocks
+
+This theorem applies to arbitrary Boolean truth sets. It subsumes the width-based deletion-only result at threshold w+max(r,2), while the latter can use the slightly weaker threshold w+r. It gives another genuinely asymmetric subclass for A109385, not a proof of the unrestricted case.
+
+Let F0 be the original truth set, every inclusion-maximal true cube of which has dimension at most w. Partition the edited vertices into nonempty blocks E_i of size at most r, r>=1, with every pair in distinct blocks at Hamming distance strictly greater than T=w+max(r,2). In block i let D_i=E_i∩F0 be its deletions and A_i=E_i\F0 its additions. Write F_i=(F0\D_i)∪A_i and F=(F0\⋃D_i)∪⋃A_i. Put P(G)=number of prime cubes of G. Then, using integer differences,
+  P(F)-P(F0) = Σ_i (P(F_i)-P(F0)).
+The identity concerns exact new/lost prime sets as explained below.
+
+## 1. Cubes with an added vertex see only one block
+
+A cube true in F, or even in the addition-only set F0∪⋃A_i, either lies in F0 or has an added vertex. If its width is at most w+1, spacing already puts all its additions in one block. Otherwise partition it into parallel subcubes of width w+1 by fixing some of its free coordinates. Each must contain an added vertex, since every originally true cube extends to an originally prime cube and so has width at most w. Adjacent subcubes of the partition are contained in a (w+2)-subcube. Consequently any two additions chosen in these adjacent subcubes occur in a single block. The graph of subcubes is a Boolean cube and connected; any further additions in a subcube also lie in that block. So every true cube uses at most one block's additions.
+
+The same argument for widths gives a bound: if a cube of width u>w has additions, there are 2^(u-w-1) disjoint subcubes of width w+1, each needing one distinct addition from the same block. Hence u<=w+1+floor(log2 r)≤T. This also holds for cubes true solely in one F_i. For r=1 there is at most one such subcube and the width bound w+1; the threshold T=w+2 is chosen separately for potential interactions of old-prime extensions. For r>=2 the elementary inequality 1+floor(log2 r)≤r gives the stated T bound.
+
+## 2. Exact disjoint union of the new-prime sets
+
+Consider a genuinely new prime p in the pooled F. If p contains an added vertex, its additions come from a unique block i by Section 1. It is already true in F_i. Any proper extension true in F_i has width at most T since it still contains the same added vertex. If not true in F it would contain a deleted vertex from a different block, contradicting spacing between the two vertices in that cube. Hence it cannot have such an extension, and p is new in F_i.
+
+If p contains no added vertex it is already an implicant of F0. Extend to an old prime Q. Q must contain a deleted vertex z, or it would remain a larger true cube in F and force p=Q. Q can meet only one block's deletions; call it i. For each deleted vertex of Q choose one coordinate fixed in p and free in Q at which it disagrees with p. These at most r constraints exclude every hole of Q while leaving p inside. Their resulting subcube Q' of Q is true even in F (it avoids the only holes of Q). Hence by primality Q'=p, giving dim p≥dim Q-r.
+
+Suppose an immediate extension R' of p is true in F_i. It is not true in F, so contains a deletion y from another block j. If R' contains an addition (necessarily from block i), then its width dim p+1≤w+1 makes those two edits too close. If not, R' is true in F0 and extends to an old prime R. Both Q,R contain p; the union of their free coordinates has size at most dim Q+dim R-dim p≤w+r. The two vertices z,y can disagree only in that union, as any coordinate fixed by both parents agrees on p. This again contradicts spacing. Thus p is new in F_i.
+
+Conversely, if a prime new in F_i contains an addition it remains true in F: its width is at most T and thus no other-block deletion lies in it. If it has a proper extension true in F, that extension already contains an addition of block i, and Section 1 forbids use of other-block additions. Hence that extension would be true already in F_i (all its vertices taken from F0 avoid D_i), contrary to primality. If instead the new single-block prime contains no addition, any containing old prime Q must meet a D_i hole (else maximality in F_i would identify it with the old Q). The width of Q excludes any other-block edits inside Q, so p remains true; a proper extension of p in pooled F could only be newly enabled by some addition outside i. Any immediate extension R' of p has width ≤w+1. An addition y in R' from a different block would satisfy dist(y,z)≤w+1 for z the block-i deletion in Q, since Q and R' share p and their union of free coordinates has size ≤w+1. Contradiction. Thus p remains prime in the pool.
+
+Finally no face can be new in two blocks. If it contains an added vertex, only that block individually makes it true. Otherwise every old parent of it has a hole from each such block, impossible because an old prime has width≤w. We have a disjoint union of the same actual new faces, not just an inclusion of implicants.
+
+## 3. Exact disjoint union of the lost-prime sets
+
+An old prime is lost either because its own cube contains a deleted vertex, or because it remains true but has a proper true extension. It suffices to use immediate extensions, releasing one fixed coordinate. If it is lost pooled by deletion, the responsible block also loses it. If it is lost pooled by expansion, the immediate extension is not originally true, so it contains an addition. Its width at most w+1 and spacing put all additions of that extension in one block; the extension is true under that block alone, so the old prime is also lost there.
+
+Conversely, loss by a deletion under one block persists after all blocks. An immediate true extension under one block contains a block-local addition (it was not true in F0) and has width ≤w+1, so cannot be broken by a deletion from another block. Such loss persists as well.
+
+A lost prime cannot be lost in two blocks. Two deletions in the original cube are separated by ≤w. A deletion in the cube and another block's addition in an immediate extension are separated by ≤w+1. If two blocks each have an immediate extension, the two additions lie in intervals sharing the original cube; their union of free coordinates has size at most its width plus two, so their distance is ≤w+2. All contradict the strict spacing. Thus the actual lost sets are also a disjoint union. Subtract the two cardinal identities to get the score identity.
+
+For a symmetric maximizer F0, each singleton flip is nonincreasing by the existing exact one-edit theorem; for n>=5 each block of at most two flips is nonincreasing by the exact radius-two theorem. Therefore any number of separated singleton or two-edit blocks satisfying the displayed cross-distance condition is nonincreasing. In arbitrary F0 the identity alone does not determine the sign, and the finite replay includes positive totals for nonoptimal F0.

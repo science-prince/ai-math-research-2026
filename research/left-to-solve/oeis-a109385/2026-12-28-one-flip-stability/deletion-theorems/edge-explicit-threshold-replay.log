@@ -1,0 +1,27 @@
+cubic r 2 d 960 cut 241 proven_leak_under_reserve_exact
+log-integer r 2 d 1920 cut 481 proven_leak_under_reserve_exact
+cubic r 3 d 3240 cut 541 proven_leak_under_reserve_exact
+log-integer r 3 d 6480 cut 1081 proven_leak_under_reserve_exact
+cubic r 4 d 7680 cut 961 proven_leak_under_reserve_exact
+log-integer r 4 d 11520 cut 1441 proven_leak_under_reserve_exact
+cubic r 5 d 15000 cut 1501 proven_leak_under_reserve_exact
+log-integer r 5 d 24000 cut 2401 proven_leak_under_reserve_exact
+cubic r 6 d 25920 cut 2161 proven_leak_under_reserve_exact
+log-integer r 6 d 34560 cut 2881 proven_leak_under_reserve_exact
+cubic r 7 d 41160 cut 2941 proven_leak_under_reserve_exact
+log-integer r 7 d 47040 cut 3361 proven_leak_under_reserve_exact
+cubic r 8 d 61440 cut 3841 proven_leak_under_reserve_exact
+log-integer r 8 d 61440 cut 3841 proven_leak_under_reserve_exact
+cubic r 9 d 87480 cut 4861 proven_leak_under_reserve_exact
+log-integer r 9 d 97200 cut 5401 proven_leak_under_reserve_exact
+cubic r 10 d 120000 cut 6001 proven_leak_under_reserve_exact
+log-integer r 10 d 120000 cut 6001 proven_leak_under_reserve_exact
+cubic r 11 d 159720 cut 7261 proven_leak_under_reserve_exact
+log-integer r 11 d 145200 cut 6601 proven_leak_under_reserve_exact
+cubic r 12 d 207360 cut 8641 proven_leak_under_reserve_exact
+log-integer r 12 d 172800 cut 7201 proven_leak_under_reserve_exact
+cubic r 13 d 263640 cut 10141 proven_leak_under_reserve_exact
+log-integer r 13 d 202800 cut 7801 proven_leak_under_reserve_exact
+cubic r 14 d 329280 cut 11761 proven_leak_under_reserve_exact
+log-integer r 14 d 235200 cut 8401 proven_leak_under_reserve_exact
+PASS 26 exact thresholds

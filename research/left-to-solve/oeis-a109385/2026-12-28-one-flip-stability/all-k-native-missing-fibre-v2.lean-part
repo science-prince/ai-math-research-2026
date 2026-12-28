@@ -1,0 +1,343 @@
+
+namespace PrimeFlipChainHeads
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipBulk
+
+def PrincipalFace {n : Nat} (x : Vertex n) : Face n :=
+  fun i=>if x i then some true else none
+
+def ZeroVertex (n : Nat) : Vertex n := fun _=>false
+def ZeroFace (n : Nat) : Face n := fun _=>some false
+def SingletonVertex {n : Nat} (i : Fin n) : Vertex n := Put (ZeroVertex n) i true
+
+def RowReady {d m : Nat} (f : Vertex d→Vertex m→Prop) (x : Vertex d) (y : Vertex m) : Prop :=
+  ∀ z, Below y z→f x z
+
+theorem fits_principal_face {n : Nat} {x y : Vertex n} :
+    Fits (PrincipalFace x) y ↔ Below x y := by
+  constructor
+  · intro fit i hi
+    exact fit i true (by simp [PrincipalFace,hi])
+  · intro le i b hb
+    by_cases h : x i=true
+    · have e : b=true := by simpa [PrincipalFace,h] using hb.symm
+      subst b
+      exact le _ h
+    · simp [PrincipalFace,h] at hb
+
+theorem zero_face_fits (n : Nat) : Fits (ZeroFace n) (ZeroVertex n) := by
+  intro i b e
+  exact (Option.some.inj e)
+
+theorem singleton_below_of_true {n : Nat} {x : Vertex n} {i : Fin n} (xi : x i=true) :
+    Below (SingletonVertex i) x := by
+  intro j h
+  by_cases e : j=i
+  · exact e.symm ▸ xi
+  · simp [SingletonVertex,ZeroVertex,Put,e] at h
+
+theorem relaxed_zero_face_vertices {n : Nat} {x : Vertex n} {i : Fin n}
+    (h : Fits (Relax (ZeroFace n) i) x) :
+    x=ZeroVertex n ∨ x=SingletonVertex i := by
+  have other (j : Fin n) (j0 : j≠i) : x j=false := h j false (by simp [Relax,ZeroFace,j0])
+  cases he : x i
+  · left
+    funext j
+    by_cases e : j=i
+    · subst j
+      exact he
+    · exact other j e
+  · right
+    funext j
+    by_cases e : j=i
+    · subst j
+      simpa [SingletonVertex,Put] using he
+    · simpa [SingletonVertex,ZeroVertex,Put,e] using other j e
+
+theorem row_ready_mono {d m : Nat} {f : Vertex d→Vertex m→Prop}
+    {x : Vertex d} {y z : Vertex m} (h : RowReady f x y) (c : Below y z) :
+    RowReady f x z := fun _ h0=>h _ (below_trans c h0)
+
+theorem ready_of_pair_prime {d m : Nat} {f : Vertex d→Vertex m→Prop}
+    {r : Face d} {x : Vertex d} {y : Vertex m} (h : PairPrime f r (PrincipalFace y))
+    (xfits : Fits r x) : RowReady f x y := by
+  intro z zy
+  exact h.1.1 z (fits_principal_face.mpr zy) x xfits
+
+theorem lower_head_has_strict_singleton_obstruction {d m : Nat}
+    {f : Vertex d→Vertex m→Prop} {y : Vertex m}
+    (h : PairPrime f (ZeroFace d) (PrincipalFace y)) (i : Fin d) :
+    ¬RowReady f (SingletonVertex i) y := by
+  intro yes
+  have ready := ready_of_pair_prime h (zero_face_fits d)
+  apply h.2 i false rfl
+  intro z hz x hx
+  have le := fits_principal_face.mp hz
+  rcases relaxed_zero_face_vertices hx with e|e
+  · exact e.symm ▸ ready _ le
+  · exact e.symm ▸ yes _ le
+
+theorem bounded_predicate_attains_last (P : Nat→Prop) (m : Nat)
+    (w : ∃ t,t≤m ∧ P t) :
+    ∃ t,t≤m ∧ P t ∧ ∀ j,j≤m→P j→j≤t := by
+  induction m with
+  | zero =>
+    obtain ⟨j,h,hj⟩ := w
+    have e : j=0 := by omega
+    subst j
+    exact ⟨0,h,hj,fun j hj _=>hj⟩
+  | succ m ih =>
+    by_cases yes : P (m+1)
+    · exact ⟨m+1,Nat.le_refl _,yes,fun j h _=>h⟩
+    · obtain ⟨j,h,hj⟩ := w
+      have jn : j≤m := by
+        by_cases e : j=m+1
+        · exact (yes (e ▸ hj)).elim
+        · omega
+      obtain ⟨t,tle,ht,largest⟩ := ih ⟨j,jn,hj⟩
+      refine ⟨t,by omega,ht,?_⟩
+      intro j le hj
+      apply largest j _ hj
+      by_cases e : j=m+1
+      · exact (yes (e ▸ hj)).elim
+      · omega
+
+theorem some_true_coordinate_if_not_zero {n : Nat} {x : Vertex n} (nz : x≠ZeroVertex n) :
+    ∃ i,x i=true := by
+  apply Classical.byContradiction
+  intro no
+  apply nz
+  funext i
+  by_cases hi : x i=true
+  · exact (no ⟨i,hi⟩).elim
+  · cases E : x i
+    · rfl
+    · exact (hi E).elim
+
+theorem visible_lower_head_forces_missing_singleton_fibre {d m : Nat}
+    {f : Vertex d→Vertex m→Prop} (d0 : 0<d) (c : MaxChain m) {r : Nat} (rm : r≤m)
+    (lower : PairPrime f (ZeroFace d) (PrincipalFace (c.vertex r))) :
+    ∃ i : Fin d, ∀ s,s≤m→¬PairPrime f (PrincipalFace (SingletonVertex i)) (PrincipalFace (c.vertex s)) := by
+  let bad (s : Nat) : Prop := ∃ x, ¬RowReady f x (c.vertex s)
+  let i0 : Fin d := ⟨0,d0⟩
+  have hr : bad r := ⟨SingletonVertex i0,lower_head_has_strict_singleton_obstruction lower i0⟩
+  obtain ⟨t,tm,ht,large⟩ := bounded_predicate_attains_last bad m ⟨r,rm,hr⟩
+  have rt := large r rm hr
+  obtain ⟨x,hx⟩ := ht
+  have rzero := ready_of_pair_prime lower (zero_face_fits d)
+  have nz : x≠ZeroVertex d := by
+    intro e
+    apply hx
+    rw [e]
+    exact row_ready_mono rzero (c.ordered r t rt tm)
+  obtain ⟨i,xi⟩ := some_true_coordinate_if_not_zero nz
+  refine ⟨i,?_⟩
+  intro s sm key
+  have rx := ready_of_pair_prime key (fits_principal_face.mpr (singleton_below_of_true xi))
+  have st : t<s := by
+    by_cases yes : t<s
+    · exact yes
+    · exact (hx (row_ready_mono rx (c.ordered s t (by omega) tm))).elim
+  have allReady (z : Vertex d) : RowReady f z (c.vertex s) := by
+    by_cases yes : RowReady f z (c.vertex s)
+    · exact yes
+    · have sBad : bad s := ⟨z,yes⟩
+      have no := large s sm sBad
+      omega
+  apply key.2 i true (by simp [PrincipalFace,SingletonVertex,Put])
+  intro y hy x _
+  exact allReady x _ (fits_principal_face.mp hy)
+
+theorem cube_top_keys_visible_strict_special_order {d m : Nat} {f : Vertex d→Vertex m→Prop}
+    (c : MaxChain m) {x y : Vertex d} (le : Below x y) (ne : x≠y)
+    {r s : Nat} (_rm : r≤m) (sm : s≤m)
+    (hx : PairPrime f (PrincipalFace x) (PrincipalFace (c.vertex r)))
+    (hy : PairPrime f (PrincipalFace y) (PrincipalFace (c.vertex s))) :
+    s<r := by
+  by_cases good : s<r
+  · exact good
+  have diff : ∃ i, x i=false ∧ y i=true := by
+    apply Classical.byContradiction
+    intro no
+    apply ne
+    funext i
+    cases x0 : x i <;> cases y0 : y i
+    · rfl
+    · exact (no ⟨i,x0,y0⟩).elim
+    · have danger := le i x0
+      simp [y0] at danger
+    · rfl
+  obtain ⟨i,ni,yi⟩ := diff
+  apply (hy.2 i true (by simp [PrincipalFace,yi]) ?_).elim
+  intro z hz v hv
+  have zv := below_trans (c.ordered r s (by omega) sm) (fits_principal_face.mp hz)
+  have vfits : Below x v := by
+    intro j xj
+    have yj := le j xj
+    have e : j≠i := by
+      intro je
+      subst j
+      simp [ni] at xj
+    exact hv j true (by simp [Relax,PrincipalFace,e,yj])
+  exact ready_of_pair_prime hx (fits_principal_face.mpr vfits) _ zv
+
+#print axioms fits_principal_face
+#print axioms zero_face_fits
+#print axioms singleton_below_of_true
+#print axioms relaxed_zero_face_vertices
+#print axioms row_ready_mono
+#print axioms ready_of_pair_prime
+#print axioms lower_head_has_strict_singleton_obstruction
+#print axioms bounded_predicate_attains_last
+#print axioms some_true_coordinate_if_not_zero
+#print axioms visible_lower_head_forces_missing_singleton_fibre
+#print axioms cube_top_keys_visible_strict_special_order
+
+theorem strict_chain_has_new_coordinate {m : Nat} (c : MaxChain m) {r s : Nat}
+    (rs : r<s) (sm : s≤m) :
+    ∃ i, c.vertex r i=false ∧ c.vertex s i=true := by
+  have le := c.ordered r s (by omega) sm
+  have rr := c.rank_eq r (by omega)
+  have ss := c.rank_eq s sm
+  have ne : c.vertex r≠c.vertex s := by
+    intro e
+    rw [e,ss] at rr
+    omega
+  apply Classical.byContradiction
+  intro no
+  apply ne
+  funext i
+  cases hr : c.vertex r i <;> cases hs : c.vertex s i
+  · rfl
+  · exact (no ⟨i,hr,hs⟩).elim
+  · have x := le i hr
+    simp [hs] at x
+  · rfl
+
+theorem fixed_special_row_visible_unique {d m : Nat} {f : Vertex d→Vertex m→Prop}
+    (c : MaxChain m) (p : Face d) {r s : Nat} (rm : r≤m) (sm : s≤m)
+    (hr : PairPrime f p (PrincipalFace (c.vertex r)))
+    (hs : PairPrime f p (PrincipalFace (c.vertex s))) :
+    r=s := by
+  have block (u v : Nat) (uv : u<v) (vm : v≤m)
+      (hu : PairPrime f p (PrincipalFace (c.vertex u)))
+      (hv : PairPrime f p (PrincipalFace (c.vertex v))) : False := by
+    obtain ⟨i,hi,vi⟩ := strict_chain_has_new_coordinate c uv vm
+    apply hv.1.2 i true (by simp [PrincipalFace,vi])
+    intro x fit
+    apply hu.1.1 x
+    apply fits_principal_face.mpr
+    intro j uj
+    have vj := c.ordered u v (by omega) vm j uj
+    have ji : j≠i := by
+      intro e
+      subst j
+      simp [hi] at uj
+    exact fit j true (by simp [Relax,PrincipalFace,ji,vj])
+  by_cases l : r<s
+  · exact (block r s l sm hr hs).elim
+  · by_cases v : s<r
+    · exact (block s r v rm hs hr).elim
+    · omega
+
+def ExpandedTop {d m : Nat} (f : Vertex d→Vertex m→Prop) (c : MaxChain m)
+    (special : Vertex d) (ordinary : Vertex m) : Prop :=
+  ∃ t,t≤m ∧ Rank ordinary=t ∧ PairPrime f (PrincipalFace special) (PrincipalFace (c.vertex t))
+
+theorem expanded_top_is_coordinate_antichain {d m : Nat} {f : Vertex d→Vertex m→Prop}
+    (c : MaxChain m) {x y : Vertex d} {a b : Vertex m}
+    (hx : ExpandedTop f c x a) (hy : ExpandedTop f c y b)
+    (xs : Below x y) (as : Below a b) : x=y ∧ a=b := by
+  obtain ⟨r,rm,ar,hr⟩ := hx
+  obtain ⟨s,sm,bs,hs⟩ := hy
+  have rs : r≤s := by
+    rw [←ar,←bs]
+    exact rank_mono as
+  by_cases e : x=y
+  · subst y
+    have h := fixed_special_row_visible_unique c _ rm sm hr hs
+    exact ⟨rfl,same_rank_mono as (ar.trans (h.trans bs.symm))⟩
+  · have bad := cube_top_keys_visible_strict_special_order c xs e rm sm hr hs
+    omega
+
+theorem expanded_top_omits_singleton_if_lower_seen {d m : Nat} {f : Vertex d→Vertex m→Prop}
+    (d0 : 0<d) (c : MaxChain m) {t : Nat} (tm : t≤m)
+    (h : PairPrime f (ZeroFace d) (PrincipalFace (c.vertex t))) :
+    ∃ i : Fin d, ∀ x, ¬ExpandedTop f c (SingletonVertex i) x := by
+  obtain ⟨i,H⟩ := visible_lower_head_forces_missing_singleton_fibre d0 c tm h
+  refine ⟨i,?_⟩
+  rintro x ⟨r,rm,_,hx⟩
+  exact H r rm hx
+
+end PrimeFlipChainHeads
+
+namespace PrimeFlipRectangleChains
+
+def PeelIndex (q i j : Nat) : Nat := min i (q-j)
+
+def PeelPoint (q d t : Nat) : Nat×Nat :=
+  if t≤q then (d,t-d) else (t-(q-d),q-d)
+
+theorem peel_point_geometry {p q d t : Nat} (dp : d≤p) (dq : d≤q)
+    (dt : d≤t) (th : t≤p+q-d) :
+    let z := PeelPoint q d t
+    z.1≤p ∧ z.2≤q ∧ PeelIndex q z.1 z.2=d ∧ z.1+z.2=t := by
+  unfold PeelPoint PeelIndex
+  by_cases h : t≤q
+  · simp only [h,if_true]
+    have ex : d≤q-(t-d) := by omega
+    rw [Nat.min_eq_left ex]
+    omega
+  · simp only [h,if_false]
+    have z : q-(q-d)=d := by omega
+    rw [z,Nat.min_eq_right (by omega)]
+    omega
+
+theorem peel_point_recovers {q i j : Nat} (jq : j≤q) :
+    PeelPoint q (PeelIndex q i j) (i+j)=(i,j) := by
+  unfold PeelPoint PeelIndex
+  by_cases h : i+j≤q
+  · have e : i≤q-j := by omega
+    rw [if_pos h,Nat.min_eq_left e]
+    congr
+    omega
+  · have e : q-j≤i := by omega
+    rw [if_neg h,Nat.min_eq_right e]
+    have z : q-(q-j)=j := by omega
+    rw [z]
+    congr
+    omega
+
+theorem peel_same_index_is_chain {q i j i' j' : Nat}
+    (jq : j≤q) (j'q : j'≤q) (same : PeelIndex q i j=PeelIndex q i' j')
+    (le : i+j≤i'+j') : i≤i' ∧ j≤j' := by
+  unfold PeelIndex at same
+  by_cases h : i≤q-j <;> by_cases h' : i'≤q-j'
+  · rw [Nat.min_eq_left h,Nat.min_eq_left h'] at same
+    omega
+  · rw [Nat.min_eq_left h,Nat.min_eq_right (by omega)] at same
+    omega
+  · rw [Nat.min_eq_right (by omega),Nat.min_eq_left h'] at same
+    omega
+  · rw [Nat.min_eq_right (by omega),Nat.min_eq_right (by omega)] at same
+    omega
+
+theorem peel_rank_interval_centred {p q i j : Nat} (ip : i≤p) (jq : j≤q) :
+    let d := PeelIndex q i j
+    d≤i+j ∧ i+j≤p+q-d ∧ d+(p+q-d)=p+q := by
+  unfold PeelIndex
+  by_cases h : i≤q-j
+  · simp only [Nat.min_eq_left h]
+    omega
+  · simp only [Nat.min_eq_right (by omega : q-j≤i)]
+    omega
+
+end PrimeFlipRectangleChains
+
+#print axioms PrimeFlipChainHeads.strict_chain_has_new_coordinate
+#print axioms PrimeFlipChainHeads.fixed_special_row_visible_unique
+#print axioms PrimeFlipChainHeads.expanded_top_is_coordinate_antichain
+#print axioms PrimeFlipChainHeads.expanded_top_omits_singleton_if_lower_seen
+#print axioms PrimeFlipRectangleChains.peel_point_geometry
+#print axioms PrimeFlipRectangleChains.peel_point_recovers
+#print axioms PrimeFlipRectangleChains.peel_same_index_is_chain
+#print axioms PrimeFlipRectangleChains.peel_rank_interval_centred

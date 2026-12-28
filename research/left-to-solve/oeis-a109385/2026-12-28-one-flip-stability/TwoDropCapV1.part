@@ -1,0 +1,614 @@
+namespace PrimeFlip
+
+theorem rank_two_true {n : Nat} {v : Vertex n} {i j : Fin n} (hne : i ≠ j)
+    (hi : v i = true) (hj : v j = true)
+    (hother : ∀ k, v k = true → k = i ∨ k = j) : Rank v = 2 := by
+  let z : Vertex n := fun _ => false
+  let a := Put z i true
+  let b := Put a j true
+  have h0 : Rank z = 0 := rank_all_zero n
+  have ha : Rank a = 1 := by
+    have h := rank_put z i true
+    simpa [a,z,Bit,h0] using h
+  have hh : a j = false := by simp [a,Put,Ne.symm hne,z]
+  have hb : Rank b = 2 := by
+    simpa [b,hh,Bit,ha] using rank_put a j true
+  have e : v = b := by
+    funext k
+    by_cases hki : k = i
+    · subst k; simp [hi,b,a,Put,hne]
+    · by_cases hkj : k = j
+      · subst k; simp [hj,b,Put]
+      · have h : v k = false := Bool.eq_false_iff.mpr fun h =>
+          Or.elim (hother k h) hki hkj
+        simp [h,b,a,Put,hki,hkj,z]
+  rw [e,hb]
+
+theorem same_fixed_relax_sym {n : Nat} {u : Nat → Prop} {q : Face n} {i j : Fin n} {b : Bool}
+    (hi : q i = some b) (hj : q j = some b) :
+    Imp (Sym u) (Relax q i) ↔ Imp (Sym u) (Relax q j) := by
+  have li := lo_relax q i; have lj := lo_relax q j
+  have ui := hi_relax q i; have uj := hi_relax q j
+  have hlo : Lo (Relax q i) = Lo (Relax q j) := by
+    rw [hi] at li; rw [hj] at lj; omega
+  have hhi : Hi (Relax q i) = Hi (Relax q j) := by
+    rw [hi] at ui; rw [hj] at uj; omega
+  simp only [imp_sym_iff,hlo,hhi]
+
+/-- A two-parent gain via two released fixed ones comes from an interior
+low run with left endpoint 1 and right endpoint at most 3. This is the
+small protected range used for charging in the radius-two argument. -/
+theorem drop_two_lower_rank_case {n : Nat} {u : Nat → Prop} {q : Face n} {x y : Vertex n}
+    (h : Prime (DropTwo (Sym u) x y) q) {i j : Fin n} (hij : i ≠ j)
+    (hqI : q i = some true) (hqJ : q j = some true)
+    (hi : Imp (Sym u) (Relax q i)) (hj : Imp (Sym u) (Relax q j))
+    (cap : ∀ p : Face n, Prime (Sym u) p → Hi p ≤ 2*Lo p+1) :
+    Lo q = 2 ∧ Hi q ≤ 3 ∧ Prime (Sym u) (Relax q i) ∧ Prime (Sym u) (Relax q j) := by
+  have lo2 : Lo q = 2 := by
+    apply rank_two_true hij (by simp [LoV,hqI]) (by simp [LoV,hqJ])
+    intro k hk
+    by_cases eki : k = i
+    · exact Or.inl eki
+    · by_cases ekj : k = j
+      · exact Or.inr ekj
+      · have hqk : q k = some true := by simpa [LoV] using hk
+        have hki : Imp (Sym u) (Relax q k) := (same_fixed_relax_sym hqI hqk).mp hi
+        exact False.elim (drop_two_no_three_parents h hij (Ne.symm eki) (Ne.symm ekj)
+          hqI hqJ hqk hi hj hki)
+  have hlI := lo_relax q i; have hHI := hi_relax q i
+  have hlJ := lo_relax q j; have hHJ := hi_relax q j
+  simp [hqI,lo2] at hlI hHI
+  simp [hqJ,lo2] at hlJ hHJ
+  have hue : ∀ k, 1 ≤ k → k ≤ Hi q → u k := by
+    intro k h1 h2
+    exact imp_sym_iff.mp hi k (by omega) (by omega)
+  have hqHi := lo_le_hi q
+  have Upper : Hi q < n → ¬ u (Hi q+1) := by
+    intro hn he
+    obtain ⟨k,hk⟩ := some_fixed_false q hn
+    have hki : i ≠ k := by intro e; subst k; rw [hqI] at hk; cases hk
+    have hkj : j ≠ k := by intro e; subst k; rw [hqJ] at hk; cases hk
+    have hLo := lo_relax q k; have hHi := hi_relax q k
+    simp [hk] at hLo hHi
+    have hImp : Imp (Sym u) (Relax q k) := by
+      apply imp_sym_iff.mpr
+      intro r rLo rHi
+      by_cases er : r = Hi q + 1
+      · simpa [er] using he
+      · exact hue r (by omega) (by omega)
+    exact drop_two_no_three_parents h hij hki hkj hqI hqJ hk hi hj hImp
+  have Zero : ¬ u 0 := by
+    intro h0
+    let p := Relax (Relax q i) j
+    have hjj : Relax q i j = some true := by simpa [Relax,Ne.symm hij] using hqJ
+    have hl := lo_relax (Relax q i) j
+    have hh := hi_relax (Relax q i) j
+    simp [hjj] at hl hh
+    have lp : Lo p = 0 := by
+      change Lo (Relax (Relax q i) j) = 0
+      omega
+    have hp : Hi p = Hi q := hh.trans hHI
+    have prime : Prime (Sym u) p := by
+      apply prime_sym_iff.mpr
+      refine ⟨?_, ?_, ?_⟩
+      · intro k a b
+        by_cases e : k = 0
+        · simpa [e] using h0
+        · exact hue k (by omega) (by omega)
+      · intro hpos
+        omega
+      · simpa [hp] using Upper
+    have hm := cap p prime
+    omega
+  have pp (k : Fin n) (hk : q k = some true) : Prime (Sym u) (Relax q k) := by
+    have hlo := lo_relax q k
+    have hhi := hi_relax q k
+    simp [hk,lo2] at hlo hhi
+    apply prime_sym_iff.mpr
+    refine ⟨fun r a b => hue r (by omega) (by omega), ?_, ?_⟩
+    · intro _ hh
+      apply Zero
+      have e : Lo (Relax q k)-1 = 0 := by omega
+      simpa only [e] using hh
+    · rw [hhi]
+      exact Upper
+  have hcap := cap (Relax q i) (pp i hqI)
+  exact ⟨lo2, by omega, pp i hqI, pp j hqJ⟩
+
+#print axioms rank_two_true
+#print axioms same_fixed_relax_sym
+#print axioms drop_two_lower_rank_case
+
+end PrimeFlip
+namespace PrimeFlip
+
+theorem neg_neq_iff {n : Nat} (a b : Vertex n) : Neg a ≠ b ↔ a ≠ Neg b := by
+  constructor
+  · intro h e
+    apply h
+    rw [e,neg_neg]
+  · intro h e
+    apply h
+    exact (neg_neg a).symm.trans (congrArg Neg e)
+
+theorem drop_two_reflect {n : Nat} (u : Nat → Prop) (x y : Vertex n) :
+    (fun z => DropTwo (Sym u) x y (Neg z)) =
+      DropTwo (Sym (fun k => u (n-k))) (Neg x) (Neg y) := by
+  funext z
+  have e := congrFun (refl_sym (n := n) u) z
+  simp only [DropTwo,neg_neq_iff,e]
+
+theorem drop_two_upper_rank_case {n : Nat} {u : Nat → Prop} {q : Face n} {x y : Vertex n}
+    (h : Prime (DropTwo (Sym u) x y) q) {i j : Fin n} (hij : i ≠ j)
+    (hqI : q i = some false) (hqJ : q j = some false)
+    (hi : Imp (Sym u) (Relax q i)) (hj : Imp (Sym u) (Relax q j))
+    (cap : ∀ p : Face n, Prime (Sym u) p → n-Lo p ≤ 2*(n-Hi p)+1) :
+    n-Hi q = 2 ∧ n-Lo q ≤ 3 ∧ Prime (Sym u) (Relax q i) ∧ Prime (Sym u) (Relax q j) := by
+  let v : Nat → Prop := fun k => u (n-k)
+  have hq : Prime (DropTwo (Sym v) (Neg x) (Neg y)) (NegFace q) := by
+    have e := (prime_reflect (p := q)).mpr h
+    rwa [drop_two_reflect] at e
+  have hI : Imp (Sym v) (Relax (NegFace q) i) := by
+    rw [← neg_relax,← refl_sym u]
+    exact imp_reflect.mpr hi
+  have hJ : Imp (Sym v) (Relax (NegFace q) j) := by
+    rw [← neg_relax,← refl_sym u]
+    exact imp_reflect.mpr hj
+  have hc (p : Face n) (hp : Prime (Sym v) p) : Hi p ≤ 2*Lo p+1 := by
+    have h : Prime (Sym u) (NegFace p) := by
+      apply prime_reflect.mp
+      rw [refl_sym u, neg_face_neg_face]
+      exact hp
+    have hh := cap _ h
+    rw [lo_neg_face,hi_neg_face] at hh
+    have hb := hi_le_n p
+    have hb' := lo_le_hi p
+    omega
+  have e := drop_two_lower_rank_case hq hij (by simp [NegFace,hqI]) (by simp [NegFace,hqJ]) hI hJ hc
+  obtain ⟨ha,hb,hp1,hp2⟩ := e
+  rw [lo_neg_face] at ha
+  rw [hi_neg_face] at hb
+  refine ⟨ha,hb, ?_, ?_⟩
+  · apply prime_reflect.mp
+    rwa [neg_relax,refl_sym u]
+  · apply prime_reflect.mp
+    rwa [neg_relax,refl_sym u]
+
+theorem rank_one_true {n : Nat} {v : Vertex n} {i : Fin n}
+    (hi : v i = true) (hother : ∀ k, v k = true → k = i) : Rank v = 1 := by
+  let z : Vertex n := fun _ => false
+  let a := Put z i true
+  have hz : Rank z = 0 := rank_all_zero n
+  have ha : Rank a = 1 := by simpa [a,z,Bit,hz] using rank_put z i true
+  have e : v = a := by
+    funext k
+    by_cases hki : k = i
+    · subst k; simp [hi,a,Put]
+    · have h : v k = false := Bool.eq_false_iff.mpr fun h => hki (hother k h)
+      simp [h,a,Put,hki,z]
+  rw [e,ha]
+
+/-- Under the lower optimum-run width cap, two lost immediate parents of
+opposite signs cannot give a new prime in dimension at least two. -/
+theorem drop_two_mixed_parents_impossible {n : Nat} {u : Nat → Prop} {q : Face n} {x y : Vertex n}
+    (hn : 2 ≤ n) (h : Prime (DropTwo (Sym u) x y) q) {i j : Fin n} (hij : i ≠ j)
+    (hqI : q i = some true) (hqJ : q j = some false)
+    (hi : Imp (Sym u) (Relax q i)) (hj : Imp (Sym u) (Relax q j))
+    (cap : ∀ p : Face n, Prime (Sym u) p → Hi p ≤ 2*Lo p+1) : False := by
+  have lo1 : Lo q = 1 := by
+    apply rank_one_true (i := i) (by simp [LoV,hqI])
+    intro k hk
+    by_cases eq : k = i
+    · exact eq
+    · have hk' : q k = some true := by simpa [LoV] using hk
+      have ekj : j ≠ k := by
+        intro e
+        subst k
+        rw [hqJ] at hk'
+        cases hk'
+      have hki : Imp (Sym u) (Relax q k) := (same_fixed_relax_sym hqI hk').mp hi
+      exact False.elim (drop_two_no_three_parents h hij (Ne.symm eq) ekj hqI hqJ hk' hi hj hki)
+  have hi1 : Hi q + 1 = n := by
+    have hn1 : Rank (Neg (HiV q)) = 1 := by
+      apply rank_one_true (i := j) (by simp [Neg,HiV,hqJ])
+      intro k hk
+      by_cases eq : k = j
+      · exact eq
+      · have hk' : q k = some false := by simpa [Neg,HiV] using hk
+        have eki : i ≠ k := by
+          intro e
+          subst k
+          rw [hqI] at hk'
+          cases hk'
+        have hkj : Imp (Sym u) (Relax q k) := (same_fixed_relax_sym hqJ hk').mp hj
+        exact False.elim (drop_two_no_three_parents h hij eki (Ne.symm eq) hqI hqJ hk' hi hj hkj)
+    have hneg : Rank (Neg (HiV q)) + Hi q = n := rank_neg (HiV q)
+    omega
+  have loI := lo_relax q i; have hiI := hi_relax q i
+  have loJ := lo_relax q j; have hiJ := hi_relax q j
+  simp [hqI,lo1] at loI hiI
+  simp [hqJ,lo1] at loJ hiJ
+  have allRank (k : Nat) (hk : k ≤ n) : u k := by
+    by_cases he : k = n
+    · exact imp_sym_iff.mp hj k (by omega) (by omega)
+    · exact imp_sym_iff.mp hi k (by omega) (by omega)
+  let p := Relax (Relax q i) j
+  have hjj : Relax q i j = some false := by simpa [Relax,Ne.symm hij] using hqJ
+  have hl := lo_relax (Relax q i) j
+  have hh := hi_relax (Relax q i) j
+  simp [hjj] at hl hh
+  have lp : Lo p = 0 := by change Lo (Relax (Relax q i) j) = 0; omega
+  have hp : Hi p = n := by change Hi (Relax (Relax q i) j) = n; omega
+  have prime : Prime (Sym u) p := by
+    apply prime_sym_iff.mpr
+    exact ⟨fun k _ h2 => allRank k (by omega), by simp [lp], by simp [hp]⟩
+  have bad := cap p prime
+  omega
+
+#print axioms drop_two_upper_rank_case
+#print axioms drop_two_mixed_parents_impossible
+
+end PrimeFlip
+namespace PrimeFlip
+
+def Joins {n : Nat} (x y : Vertex n) : Vertex n := fun i => x i || y i
+
+def XDiff {n : Nat} (x y : Vertex n) (i : Fin n) : Prop := x i = true ∧ y i = false
+
+def OneDiff {n : Nat} (x y : Vertex n) : Prop :=
+  ∀ a b, XDiff x y a → XDiff x y b → a = b
+
+def PickDiff {n : Nat} (x y : Vertex n) (i : Fin n) : Prop :=
+  (OneDiff x y ∧ XDiff x y i) ∨ (¬ OneDiff x y ∧ OneDiff y x ∧ XDiff y x i)
+
+theorem pick_diff_unique {n : Nat} {x y : Vertex n} {i j : Fin n}
+    (hi : PickDiff x y i) (hj : PickDiff x y j) : i = j := by
+  rcases hi with ⟨h,hi⟩ | ⟨hn,h,hi⟩ <;> rcases hj with ⟨h',hj⟩ | ⟨hn',h',hj⟩
+  · exact h i j hi hj
+  · exact False.elim (hn' h)
+  · exact False.elim (hn h')
+  · exact h i j hi hj
+
+theorem choose_pick_diff {n : Nat} {x y : Vertex n} {i j : Fin n}
+    (hi : XDiff x y i) (hj : XDiff y x j) (hs : OneDiff x y ∨ OneDiff y x) :
+    PickDiff x y i ∨ PickDiff x y j := by
+  classical
+  by_cases h : OneDiff x y
+  · exact Or.inl (Or.inl ⟨h,hi⟩)
+  · exact Or.inr (Or.inr ⟨h,hs.resolve_left h,hj⟩)
+
+theorem rank_dominates_distinct_list {n : Nat} (v : Vertex n) (xs : List (Fin n))
+    (hd : xs.Nodup) (ht : ∀ i ∈ xs, v i = true) : xs.length ≤ Rank v := by
+  have e : List.ofFn v = (List.finRange n).map v := by
+    simp [List.finRange, List.map_ofFn, Function.comp_def]
+  have h := nd_subset_length xs ((List.finRange n).filter v) hd
+    (fun i hi => List.mem_filter.mpr ⟨List.mem_finRange i,ht i hi⟩)
+  unfold Rank
+  rw [e, List.countP_map]
+  change xs.length ≤ (List.finRange n).countP v
+  rwa [List.countP_eq_length_filter]
+
+theorem small_union_one_diff {n : Nat} (x y : Vertex n) (h : Rank (Joins x y) ≤ 3) :
+    OneDiff x y ∨ OneDiff y x := by
+  classical
+  apply Classical.byContradiction
+  intro no
+  have hx : ¬ OneDiff x y := fun q => no (Or.inl q)
+  have hy : ¬ OneDiff y x := fun q => no (Or.inr q)
+  have d (x y : Vertex n) (hs : ¬ OneDiff x y) :
+      ∃ i j, i ≠ j ∧ XDiff x y i ∧ XDiff x y j := by
+    apply Classical.byContradiction
+    intro k
+    apply hs
+    intro i j hi hj
+    apply Classical.byContradiction
+    exact fun hne => k ⟨i,j,hne,hi,hj⟩
+  obtain ⟨a,b,hab,ha,hb⟩ := d x y hx
+  obtain ⟨c,d,hcd,hc,hd⟩ := d y x hy
+  have disj {i j : Fin n} (ha : XDiff x y i) (hb : XDiff y x j) : i ≠ j := by
+    intro e
+    subst j
+    have z := ha.1.symm.trans hb.2
+    cases z
+  let l := [a,b,c,d]
+  have nd : l.Nodup := by
+    simp [l,hab,hcd,disj ha hc,disj ha hd,disj hb hc,disj hb hd]
+  have ht : ∀ i ∈ l, Joins x y i = true := by
+    intro i hi
+    simp [l] at hi
+    rcases hi with rfl | rfl | rfl | rfl
+    · simp [Joins,ha.1]
+    · simp [Joins,hb.1]
+    · simp [Joins,hc.1]
+    · simp [Joins,hd.1]
+  have r := rank_dominates_distinct_list (Joins x y) l nd ht
+  have e : l.length = 4 := rfl
+  omega
+
+theorem deletion_parent_bits {n : Nat} {q : Face n} {x y : Vertex n} {i j : Fin n} {b c : Bool}
+    (hij : i ≠ j) (hi : q i = some b) (hj : q j = some c)
+    (hx : Fits (Relax q i) x) (hy : Fits (Relax q j) y)
+    (hnx : ¬ Fits q x) (hny : ¬ Fits q y) :
+    x i = !b ∧ y i = b ∧ x j = c ∧ y j = !c := by
+  have a := congrArg Bool.not (fixed_bit_opposite hi hx hnx)
+  have d := congrArg Bool.not (fixed_bit_opposite hj hy hny)
+  refine ⟨by simpa using a.symm, ?_, ?_, by simpa using d.symm⟩
+  · exact hy i b (by simp [Relax,hij,hi])
+  · exact hx j c (by simp [Relax,Ne.symm hij,hj])
+
+theorem union_fits_hi_pair_lower {n : Nat} {q : Face n} {x y : Vertex n} {i j : Fin n}
+    (hi : q i = some true) (hj : q j = some true)
+    (hx : Fits (Relax q i) x) (hy : Fits (Relax q j) y) : Rank (Joins x y) ≤ Hi q := by
+  apply rank_mono
+  intro k hk
+  rcases (Bool.or_eq_true_iff).mp hk with h | h
+  · have h' : q k ≠ some false := by
+      intro e
+      have hkI : k ≠ i := by intro r; subst k; rw [hi] at e; cases e
+      have t := hx k false (by simp [Relax,hkI,e])
+      rw [h] at t
+      cases t
+    simpa [HiV] using h'
+  · have h' : q k ≠ some false := by
+      intro e
+      have hkJ : k ≠ j := by intro r; subst k; rw [hj] at e; cases e
+      have t := hy k false (by simp [Relax,hkJ,e])
+      rw [h] at t
+      cases t
+    simpa [HiV] using h'
+
+theorem reflected_diff_singleton {n : Nat} {x y : Vertex n} :
+    OneDiff (Neg x) (Neg y) ↔ OneDiff y x := by
+  have e (i : Fin n) : XDiff (Neg x) (Neg y) i ↔ XDiff y x i := by
+    cases hx : x i <;> cases hy : y i <;> simp [XDiff,Neg,hx,hy]
+  simp only [OneDiff,e]
+
+theorem union_reflected_hi_pair_upper {n : Nat} {q : Face n} {x y : Vertex n} {i j : Fin n}
+    (hi : q i = some false) (hj : q j = some false)
+    (hx : Fits (Relax q i) x) (hy : Fits (Relax q j) y) : Rank (Joins (Neg x) (Neg y)) ≤ n-Lo q := by
+  have x' : Fits (Relax (NegFace q) i) (Neg x) := by
+    rw [← neg_relax]
+    exact fits_neg_iff.mpr hx
+  have y' : Fits (Relax (NegFace q) j) (Neg y) := by
+    rw [← neg_relax]
+    exact fits_neg_iff.mpr hy
+  have h := union_fits_hi_pair_lower (q := NegFace q) (by simp [NegFace,hi]) (by simp [NegFace,hj]) x' y'
+  rwa [hi_neg_face] at h
+
+theorem fits_agree_outside_sole_free {n : Nat} {p : Face n} {x y : Vertex n} {i : Fin n}
+    (hf : p i = none) (hb : Hi p ≤ Lo p + 1) (hx : Fits p x) (hy : Fits p y)
+    (hne : x ≠ y) : Fits (Facet p i (!x i)) y := by
+  have hu (j : Fin n) (h : p j = none) : j = i := by
+    apply Classical.byContradiction
+    intro hj
+    have hwidth := width_free_pair h hf hj
+    omega
+  obtain ⟨k,hk,hxy⟩ := different_fit_needs_free hx hy hne
+  have e := hu k hk
+  subst k
+  have hb' : y i = !x i := by
+    cases h1 : x i <;> cases h2 : y i <;> simp_all
+  intro j b h
+  by_cases e : j = i
+  · subst j
+    have s : some (!x i) = some b := by
+      change (if i = i then some (!x i) else p i) = some b at h
+      rw [if_pos rfl] at h
+      exact h
+    exact hb'.trans (Option.some.inj s)
+  · exact hy j b (by simpa [Facet,e] using h)
+
+theorem new_to_single_drop_of_unique {n : Nat} {f : Vertex n → Prop} {x y : Vertex n}
+    {q : Face n} {i : Fin n} (hx : Fits (Relax q i) x)
+    (h : Prime (DropTwo f x y) q)
+    (hu : ∀ j b, q j = some b → Imp f (Relax q j) → j = i) :
+    Prime (Drop f x) q := by
+  have out := drop_two_fits_none h.1
+  refine ⟨imp_drop_iff.mpr ⟨out.2.2,out.1⟩,?_⟩
+  intro j b hj hp
+  have t := imp_drop_iff.mp hp
+  have e := hu j b hj t.1
+  rw [e] at t
+  exact t.2 hx
+
+theorem drop_two_swap {n : Nat} (f : Vertex n → Prop) (x y : Vertex n) :
+    DropTwo f x y = DropTwo f y x := by
+  funext i
+  apply propext
+  constructor <;> rintro ⟨a,b,c⟩ <;> exact ⟨b,a,c⟩
+
+#print axioms small_union_one_diff
+#print axioms deletion_parent_bits
+#print axioms union_reflected_hi_pair_upper
+#print axioms fits_agree_outside_sole_free
+#print axioms new_to_single_drop_of_unique
+
+end PrimeFlip
+namespace PrimeFlip
+
+inductive DropCharge {n : Nat} (x y : Vertex n) (q p : Face n) : Prop where
+  | boundary (hb : Lo p = 0 ∨ Hi p = n) (a : Vertex n) (ha : a = x ∨ a = y)
+      (haq : Fits p a) (i : Fin n) (hi : p i = none) (he : q = Facet p i (!a i))
+  | lower (hl : Lo p = 1) (hh : Hi p ≤ 3)
+      (i : Fin n) (hi : PickDiff x y i) (bi : q i = some true) (e : p = Relax q i)
+  | upper (hl : n-Lo p ≤ 3) (hh : Hi p+1 = n)
+      (i : Fin n) (hi : PickDiff x y i) (bi : q i = some false) (e : p = Relax q i)
+
+def RunCap {n : Nat} (u : Nat → Prop) : Prop :=
+  ∀ p : Face n, Prime (Sym u) p → Hi p ≤ 2*Lo p+1 ∧ n-Lo p ≤ 2*(n-Hi p)+1
+
+theorem cap_boundary_width {n : Nat} {u : Nat → Prop} (cap : RunCap (n := n) u)
+    {p : Face n} (hp : Prime (Sym u) p) (hb : Lo p = 0 ∨ Hi p = n) :
+    Hi p ≤ Lo p+1 := by
+  have r := cap p hp
+  have h := lo_le_hi p
+  rcases hb with h | h <;> omega
+
+theorem drop_two_charge_exists {n : Nat} {u : Nat → Prop} {x y : Vertex n} {q : Face n}
+    (hn : 2 ≤ n) (cap : RunCap (n := n) u)
+    (h : Prime (DropTwo (Sym u) x y) q) (hold : ¬ Prime (Sym u) q) :
+    ∃ p, Prime (Sym u) p ∧ ¬ Prime (DropTwo (Sym u) x y) p ∧ DropCharge x y q p := by
+  classical
+  have out := drop_two_fits_none h.1
+  let orig := Sym (n := n) u
+  let new := DropTwo orig x y
+  have gone {p : Face n} (ha : Fits p x ∨ Fits p y) : ¬ Prime new p := by
+    intro h
+    have o := drop_two_fits_none h.1
+    exact ha.elim o.1 o.2.1
+  have ex : ∃ i b, q i = some b ∧ Imp orig (Relax q i) := by
+    apply Classical.byContradiction
+    intro no
+    exact hold ⟨out.2.2, fun i b hb he => no ⟨i,b,hb,he⟩⟩
+  obtain ⟨i,b,bi,hi⟩ := ex
+  by_cases other : ∃ j c, i ≠ j ∧ q j = some c ∧ Imp orig (Relax q j)
+  · obtain ⟨j,c,hij,bj,hj⟩ := other
+    have lower (i j : Fin n) (hij : i ≠ j) (bi : q i = some true) (bj : q j = some true)
+        (hi : Imp orig (Relax q i)) (hj : Imp orig (Relax q j))
+        (hxi : Fits (Relax q i) x) (hyj : Fits (Relax q j) y) :
+        ∃ p, Prime orig p ∧ ¬ Prime new p ∧ DropCharge x y q p := by
+      obtain ⟨lo2,hh,pi,pj⟩ := drop_two_lower_rank_case h hij bi bj hi hj (fun p hp => (cap p hp).1)
+      have bs := deletion_parent_bits hij bi bj hxi hyj out.1 out.2.1
+      have di : XDiff y x i := by exact ⟨bs.2.1, by simpa using bs.1⟩
+      have dj : XDiff x y j := by exact ⟨bs.2.2.1,by simpa using bs.2.2.2⟩
+      have hs := small_union_one_diff x y (Nat.le_trans (union_fits_hi_pair_lower bi bj hxi hyj) hh)
+      have choose := choose_pick_diff dj di hs
+      have enter (k : Fin n) (hk : q k = some true) (pk : Prime orig (Relax q k))
+          (lost : ¬ Prime new (Relax q k)) (sel : PickDiff x y k) :
+          ∃ p, Prime orig p ∧ ¬ Prime new p ∧ DropCharge x y q p := by
+        refine ⟨Relax q k,pk,lost, DropCharge.lower ?_ ?_ k sel hk rfl⟩
+        · have rr := lo_relax q k
+          simp [hk,lo2] at rr
+          omega
+        · have rr := hi_relax q k
+          simp [hk] at rr
+          omega
+      exact choose.elim (enter j bj pj (gone (Or.inr hyj))) (enter i bi pi (gone (Or.inl hxi)))
+    have upper (i j : Fin n) (hij : i ≠ j) (bi : q i = some false) (bj : q j = some false)
+        (hi : Imp orig (Relax q i)) (hj : Imp orig (Relax q j))
+        (hxi : Fits (Relax q i) x) (hyj : Fits (Relax q j) y) :
+        ∃ p, Prime orig p ∧ ¬ Prime new p ∧ DropCharge x y q p := by
+      obtain ⟨hi2,hh,pi,pj⟩ := drop_two_upper_rank_case h hij bi bj hi hj (fun p hp => (cap p hp).2)
+      have bs := deletion_parent_bits hij bi bj hxi hyj out.1 out.2.1
+      have di : XDiff x y i := by exact ⟨by simpa using bs.1,bs.2.1⟩
+      have dj : XDiff y x j := by exact ⟨by simpa using bs.2.2.2,bs.2.2.1⟩
+      have hs0 := small_union_one_diff (Neg x) (Neg y)
+        (Nat.le_trans (union_reflected_hi_pair_upper bi bj hxi hyj) hh)
+      have hs : OneDiff x y ∨ OneDiff y x := hs0.elim
+        (fun h => Or.inr (reflected_diff_singleton.mp h))
+        (fun h => Or.inl (reflected_diff_singleton.mp h))
+      have choose := choose_pick_diff di dj hs
+      have enter (k : Fin n) (hk : q k = some false) (pk : Prime orig (Relax q k))
+          (lost : ¬ Prime new (Relax q k)) (sel : PickDiff x y k) :
+          ∃ p, Prime orig p ∧ ¬ Prime new p ∧ DropCharge x y q p := by
+        refine ⟨Relax q k,pk,lost, DropCharge.upper ?_ ?_ k sel hk rfl⟩
+        · have rr := lo_relax q k
+          simp [hk] at rr
+          omega
+        · have rr := hi_relax q k
+          simp [hk] at rr
+          omega
+      exact choose.elim (enter i bi pi (gone (Or.inl hxi))) (enter j bj pj (gone (Or.inr hyj)))
+    have picked := two_lost_parents_opposite h hij bi bj hi hj
+    cases b <;> cases c
+    · exact picked.elim (fun ⟨ix,jy⟩ => upper i j hij bi bj hi hj ix jy)
+        (fun ⟨iy,jx⟩ => upper j i (Ne.symm hij) bj bi hj hi jx iy)
+    · exact False.elim (drop_two_mixed_parents_impossible hn h (Ne.symm hij) bj bi hj hi (fun p hp => (cap p hp).1))
+    · exact False.elim (drop_two_mixed_parents_impossible hn h hij bi bj hi hj (fun p hp => (cap p hp).1))
+    · exact picked.elim (fun ⟨ix,jy⟩ => lower i j hij bi bj hi hj ix jy)
+        (fun ⟨iy,jx⟩ => lower j i (Ne.symm hij) bj bi hj hi jx iy)
+  · have hu (j : Fin n) (c : Bool) (bj : q j = some c) (hj : Imp orig (Relax q j)) : j = i := by
+      apply Classical.byContradiction
+      intro e
+      exact other ⟨j,c,Ne.symm e,bj,hj⟩
+    have once (a : Vertex n) (ha : a = x ∨ a = y) (hg : Prime (Drop orig a) q) :
+        ∃ p, Prime orig p ∧ ¬ Prime new p ∧ DropCharge x y q p := by
+      obtain ⟨p,k,hp,hf,hk,hb,hq⟩ := lower_or_upper_of_new_drop hg hold
+      have l := ha.elim (fun e => Or.inl (e ▸ hf)) (fun e => Or.inr (e ▸ hf))
+      exact ⟨p,hp,gone l,DropCharge.boundary hb a ha hf k hk hq⟩
+    rcases drop_two_old_parent_lost h bi hi with xl | yl
+    · exact once x (Or.inl rfl) (new_to_single_drop_of_unique xl h hu)
+    · have h' : Prime (DropTwo orig y x) q := by rwa [drop_two_swap orig y x]
+      exact once y (Or.inr rfl) (new_to_single_drop_of_unique yl h' hu)
+
+theorem face_release_recover {n : Nat} {q r : Face n} {i : Fin n} {b : Bool}
+    (hq : q i = some b) (hr : r i = some b) (he : Relax q i = Relax r i) : q = r := by
+  calc
+    q = Facet (Relax q i) i b := (refix hq).symm
+    _ = Facet (Relax r i) i b := congrArg (fun p => Facet p i b) he
+    _ = r := refix hr
+
+theorem drop_two_charge_unique {n : Nat} {u : Nat → Prop} {x y : Vertex n} {q r p : Face n}
+    (hn : 5 ≤ n) (cap : RunCap (n := n) u) (hp : Prime (Sym u) p)
+    (hnew : Prime (DropTwo (Sym u) x y) q) (c1 : DropCharge x y q p) (c2 : DropCharge x y r p) :
+    q = r := by
+  have oldHi := hi_le_n p
+  cases c1 with
+  | boundary hb a ha hfit i hi he =>
+    cases c2 with
+    | boundary hb' b hB hfit' j hj he' =>
+      have hsize := cap_boundary_width cap hp hb
+      have ea : a = b := by
+        apply Classical.byContradiction
+        intro ef
+        have fb := fits_agree_outside_sole_free hi hsize hfit hfit' ef
+        rw [← he] at fb
+        have out := drop_two_fits_none hnew.1
+        exact hB.elim (fun e => out.1 (e ▸ fb)) (fun e => out.2.1 (e ▸ fb))
+      have ei : i = j := by
+        apply Classical.byContradiction
+        intro e
+        have hw := width_free_pair hi hj e
+        omega
+      rw [he,he',ea,ei]
+    | lower hl hh _ _ _ _ => omega
+    | upper hl hh _ _ _ _ => omega
+  | lower hl hh i hi bi he =>
+    cases c2 with
+    | boundary hb _ _ _ _ _ _ => omega
+    | lower hl' hh' j hj bj he' =>
+      have ei := pick_diff_unique hi hj
+      subst j
+      exact face_release_recover bi bj (he.symm.trans he')
+    | upper hl' hh' _ _ _ _ => omega
+  | upper hl hh i hi bi he =>
+    cases c2 with
+    | boundary hb _ _ _ _ _ _ => omega
+    | lower hl' hh' _ _ _ _ => omega
+    | upper hl' hh' j hj bj he' =>
+      have ei := pick_diff_unique hi hj
+      subst j
+      exact face_release_recover bi bj (he.symm.trans he')
+
+/-- Full two-deletion comparison for every symmetric profile satisfying the
+two endpoint rank-width caps. No numerical enumeration or cardinal estimate
+is used in the charge map. -/
+theorem two_drop_noninc_of_cap {n : Nat} (hn : 5 ≤ n) (u : Nat → Prop)
+    (cap : RunCap (n := n) u) (x y : Vertex n) :
+    PrimeCount (DropTwo (Sym u) x y) ≤ PrimeCount (n := n) (Sym u) := by
+  classical
+  let a := DropTwo (Sym u) x y
+  let b := Sym (n := n) u
+  have ex (q : Face n) (hc : Prime a q ∧ ¬ Prime b q) :=
+    drop_two_charge_exists (by omega : 2 ≤ n) cap hc.1 hc.2
+  let g (q : Face n) : Face n := if h : Prime a q ∧ ¬ Prime b q then Classical.choose (ex q h) else q
+  have mapped (q : Face n) (ha : Prime a q) (hb : ¬ Prime b q) :
+      Prime b (g q) ∧ ¬ Prime a (g q) ∧ DropCharge x y q (g q) := by
+    have h : Prime a q ∧ ¬ Prime b q := ⟨ha,hb⟩
+    simpa [g,h] using Classical.choose_spec (ex q h)
+  have map (q : Face n) (ha : Prime a q) (hb : ¬ Prime b q) :
+      Prime b (g q) ∧ ¬ Prime a (g q) :=
+    ⟨(mapped q ha hb).1,(mapped q ha hb).2.1⟩
+  have inject (q : Face n) (ha : Prime a q) (hb : ¬ Prime b q)
+      (r : Face n) (ha' : Prime a r) (hb' : ¬ Prime b r) (he : g q = g r) : q = r := by
+    have h := (mapped r ha' hb').2.2
+    rw [← he] at h
+    exact drop_two_charge_unique hn cap (map q ha hb).1 ha (mapped q ha hb).2.2 h
+  exact score_by_map_le (AllFaces n) (all_faces_nodup n) all_faces_complete (Blend b g)
+    (blend_map g map) (blend_inj g map inject)
+
+#print axioms drop_two_charge_exists
+#print axioms drop_two_charge_unique
+#print axioms two_drop_noninc_of_cap
+
+end PrimeFlip

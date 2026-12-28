@@ -1,0 +1,10 @@
+{"n":1,"tables":4,"equal":2,"min":1,"parityPlus":1,"nonParityPlus":0}
+{"n":2,"tables":16,"equal":6,"min":8,"parityPlus":4,"nonParityPlus":4}
+{"n":3,"tables":256,"equal":14,"min":16,"parityPlus":8,"nonParityPlus":8}
+{"n":4,"tables":65536,"equal":26,"min":32,"parityPlus":16,"nonParityPlus":16}
+{"n":5,"necessaryCofactorPairs":1664,"sharpGap":32,"parityPlus":32}
+{"n":5,"samples":261,"equalities":50,"sharpGap":32}
+{"n":6,"samples":382,"equalities":98,"sharpGap":64}
+{"n":7,"samples":610,"equalities":194,"sharpGap":128}
+HALF_LUBELL_SHARP_GAP_REPLAY_PASS
+EXIT 0

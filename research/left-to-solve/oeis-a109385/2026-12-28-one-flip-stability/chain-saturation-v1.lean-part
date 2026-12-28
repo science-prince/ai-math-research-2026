@@ -1,0 +1,477 @@
+
+namespace PrimeFlipChains
+open PrimeFlip
+open PrimeFlipRankCap
+
+def Adjacent {n : Nat} (x y : Vertex n) : Prop :=
+  ∃ i : Fin n, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j
+
+structure MaxChain (n : Nat) where
+  vertex : Nat → Vertex n
+  rank_eq : ∀ k, k ≤ n → Rank (vertex k) = k
+  ordered : ∀ a b, a ≤ b → b ≤ n → Below (vertex a) (vertex b)
+  next : ∀ k, k < n → Adjacent (vertex k) (vertex (k+1))
+
+def RunSaturated {n : Nat} (f : Vertex n → Prop) (c : MaxChain n) : Prop :=
+  ∀ a b, a ≤ b → b ≤ n → (∀ k, a ≤ k → k ≤ b → f (c.vertex k)) →
+    ∀ z, Below (c.vertex a) z → Below z (c.vertex b) → f z
+
+def Visible {n : Nat} (c : MaxChain n) (q : Face n) : Prop :=
+  LoV q = c.vertex (Lo q) ∧ HiV q = c.vertex (Hi q)
+
+def SameRanks {n : Nat} (q p : Face n) : Prop := Lo q = Lo p ∧ Hi q = Hi p
+
+theorem below_trans {n : Nat} {x y z : Vertex n}
+    (h : Below x y) (k : Below y z) : Below x z := fun i hi => k i (h i hi)
+
+theorem between_iff_fits {n : Nat} {q : Face n} {x : Vertex n} :
+    Fits q x ↔ Below (LoV q) x ∧ Below x (HiV q) := by
+  constructor
+  · intro h
+    refine ⟨?_,fits_below_hiVertex h⟩
+    intro i hi
+    exact h i true (by simpa [LoV] using hi)
+  · rintro ⟨hl,hu⟩ i b hb
+    cases b
+    · cases hx : x i
+      · rfl
+      · have hin := hu i hx
+        simp [HiV,hb] at hin
+    · exact hl i (by simp [LoV,hb])
+
+theorem endpoints_determine {n : Nat} {q p : Face n}
+    (hl : LoV q = LoV p) (hh : HiV q = HiV p) : q = p := by
+  funext i
+  have a := congrArg (fun x : Vertex n => x i) hl
+  have b := congrArg (fun x : Vertex n => x i) hh
+  cases hq : q i with
+  | none =>
+    cases hp : p i with
+    | none => rfl
+    | some v => cases v <;> simp [LoV,HiV,hq,hp] at a b
+  | some v =>
+    cases hp : p i with
+    | none => cases v <;> simp [LoV,HiV,hq,hp] at a b
+    | some w => cases v <;> cases w <;> simp [LoV,HiV,hq,hp] at a b ⊢
+
+theorem visible_unique {n : Nat} (c : MaxChain n) {q p : Face n}
+    (hq : Visible c q) (hp : Visible c p) (h : SameRanks q p) : q = p := by
+  apply endpoints_determine
+  · rw [hq.1,hp.1,h.1]
+  · rw [hq.2,hp.2,h.2]
+
+theorem strict_rank_witness {n : Nat} {x y : Vertex n}
+    (h : Rank x < Rank y) : ∃ i, y i = true ∧ x i = false := by
+  classical
+  apply Classical.byContradiction
+  intro hnot
+  have hh : Below y x := by
+    intro i hiy
+    cases hx : x i
+    · exact False.elim (hnot ⟨i,hiy,hx⟩)
+    · rfl
+  exact (Nat.not_le_of_lt h) (rank_mono hh)
+
+theorem visible_prime_of_profile {n : Nat} {f : Vertex n → Prop} {c : MaxChain n}
+    (whole : RunSaturated f c) {q : Face n} (hq : Prime f q) (visible : Visible c q) :
+    Prime (Sym (fun k => f (c.vertex k))) q := by
+  have hlh := lo_le_hi q
+  have hh := hi_le_n q
+  have coll (k : Nat) (hl : Lo q ≤ k) (hu : k ≤ Hi q) : f (c.vertex k) := by
+    apply hq.1
+    apply between_iff_fits.mpr
+    rw [visible.1,visible.2]
+    exact ⟨c.ordered _ _ hl (Nat.le_trans hu hh),c.ordered _ _ hu hh⟩
+  apply prime_sym_iff.mpr
+  refine ⟨coll,?_,?_⟩
+  · intro low nextTrue
+    have loPrev : Lo q-1 ≤ n := by omega
+    have rlt : Rank (c.vertex (Lo q-1)) < Rank (LoV q) := by
+      rw [c.rank_eq _ loPrev]
+      change Lo q - 1 < Lo q
+      omega
+    obtain ⟨i,hi,prev0⟩ := strict_rank_witness rlt
+    have hb : q i = some true := by simpa [LoV] using hi
+    have intoH : HiV (Relax q i) = HiV q := by
+      funext j
+      by_cases e : j = i
+      · subst j; simp [HiV,Relax,hb]
+      · simp [HiV,Relax,e]
+    apply hq.2 i true hb
+    intro z hz
+    apply whole (Lo q-1) (Hi q) (by omega) hh
+    · intro k a b
+      by_cases e : k = Lo q-1
+      · simpa [e] using nextTrue
+      · exact coll k (by omega) b
+    · intro j hj
+      have neq : j ≠ i := by
+        intro e; subst j; rw [prev0] at hj; contradiction
+      have monot : Below (c.vertex (Lo q-1)) (LoV q) := by
+        rw [visible.1]
+        exact c.ordered _ _ (by omega) (by omega)
+      have jq : q j = some true := by
+        simpa [LoV] using monot j hj
+      exact hz j true (by simp [Relax,neq,jq])
+    · rw [←visible.2,←intoH]
+      exact fits_below_hiVertex hz
+  · intro high nextTrue
+    have hiNext : Hi q+1 ≤ n := by omega
+    have rlt : Rank (HiV q) < Rank (c.vertex (Hi q+1)) := by
+      rw [c.rank_eq _ hiNext]
+      change Hi q < Hi q+1
+      omega
+    obtain ⟨i,next1,hi⟩ := strict_rank_witness rlt
+    have hb : q i = some false := by
+      simpa [HiV] using hi
+    have intoL : LoV (Relax q i) = LoV q := by
+      funext j
+      by_cases e : j = i
+      · subst j; simp [LoV,Relax,hb]
+      · simp [LoV,Relax,e]
+    apply hq.2 i false hb
+    intro z hz
+    apply whole (Lo q) (Hi q+1) (by omega) hiNext
+    · intro k a b
+      by_cases e : k = Hi q+1
+      · simpa [e] using nextTrue
+      · exact coll k a (by omega)
+    · rw [←visible.1,←intoL]
+      exact (between_iff_fits.mp hz).1
+    · intro j hj
+      by_cases e : j = i
+      · simpa [e] using next1
+      · have qj : HiV q j = true := by
+          have h := fits_below_hiVertex hz j hj
+          simpa [HiV,Relax,e] using h
+        have monot : Below (HiV q) (c.vertex (Hi q+1)) := by
+          rw [visible.2]
+          exact c.ordered _ _ (by omega) hiNext
+        exact monot j qj
+
+noncomputable def Weight {n : Nat} (q : Face n) : Nat :=
+  total (AllFaces n) (fun p => @ite Nat (SameRanks q p) (Classical.propDecidable _) 1 0)
+
+noncomputable def Charged {n : Nat} (q : Face n) (c : MaxChain n) : Nat :=
+  @ite Nat (Visible c q) (Classical.propDecidable _) (Weight q) 0
+
+theorem count_indicator_atMostOne {α : Type} (s : List α) (pred : α → Prop)
+    (hs : s.Nodup) (honly : ∀ x y, pred x → pred y → x = y) :
+    total s (fun a => @ite Nat (pred a) (Classical.propDecidable _) 1 0) ≤ 1 := by
+  classical
+  induction s with
+  | nil => simp
+  | cons a s ih =>
+    have hn := List.nodup_cons.mp hs
+    by_cases ha : pred a
+    · have hh : total s (fun a => if pred a then 1 else 0) = 0 := by
+        calc
+          _ = total s (fun _ => 0) := total_pointwise_eq _ _ _ (by
+            intro b hb
+            have hbn : ¬pred b := fun hh => hn.1 ((honly a b ha hh).symm ▸ hb)
+            simp [hbn])
+          _ = 0 := by simp [total_const]
+      simp [ha,hh]
+    · simpa [ha] using ih hn.2
+
+theorem visible_charge_le_symmetric {n : Nat} (f : Vertex n → Prop) (c : MaxChain n)
+    (whole : RunSaturated f c) :
+    total (PList (AllFaces n) f) (fun q => Charged q c) ≤
+      PrimeCount (n := n) (Sym (fun k => f (c.vertex k))) := by
+  classical
+  let u (k : Nat) := f (c.vertex k)
+  let G := PList (AllFaces n) f
+  let S := PList (AllFaces n) (Sym u)
+  let J : Face n → Face n → Nat := fun q p =>
+    @ite Nat (Visible c q ∧ SameRanks q p) (Classical.propDecidable _) 1 0
+  have nodes : G.Nodup := (all_faces_nodup n).filter _
+  have row : ∀ q ∈ G, Charged q c = total S (J q) := by
+    intro q hq
+    have hqp := (mem_plist.mp hq).2
+    by_cases hv : Visible c q
+    · have ps := prime_sym_iff.mp (visible_prime_of_profile whole hqp hv)
+      unfold Charged
+      rw [if_pos hv]
+      change Weight q = total ((AllFaces n).filter (fun p => decide (Prime (Sym u) p))) (J q)
+      rw [total_filter]
+      apply total_pointwise_eq
+      intro p hp
+      by_cases hsame : SameRanks q p
+      · have pp : Prime (Sym u) p := by
+          apply prime_sym_iff.mpr
+          simpa only [hsame.1,hsame.2] using ps
+        simp [J,hv,hsame,pp]
+      · simp [J,hv,hsame]
+    · unfold Charged
+      rw [if_neg hv]
+      symm
+      calc
+        total S (J q) = total S (fun _ => 0) := total_pointwise_eq _ _ _ (by
+          intro p hp; simp [J,hv])
+        _ = 0 := by simp [total_const]
+  have col (p : Face n) : total G (fun q => J q p) ≤ 1 := by
+    apply count_indicator_atMostOne G (fun q => Visible c q ∧ SameRanks q p) nodes
+    rintro x y ⟨xv,xs⟩ ⟨yv,ys⟩
+    exact visible_unique c xv yv ⟨xs.1.trans ys.1.symm,xs.2.trans ys.2.symm⟩
+  change total G (fun q => Charged q c) ≤ S.length
+  calc
+    total G (fun q => Charged q c) = total G (fun q => total S (J q)) := total_pointwise_eq _ _ _ row
+    _ = total S (fun p => total G (fun q => J q p)) := total_exchange G S J
+    _ ≤ total S (fun _ => 1) := total_pointwise_le _ _ _ (fun p _ => col p)
+    _ = S.length := by simp [total_const]
+
+/-- Fully formal chain incidence comparison. The explicit finite
+chain list is to be equipped with its exact visible-endpoint incidence,
+which the combinatorial paper counts by permutations. -/
+theorem symmetric_bound_of_chain_saturation {n : Nat} (f : Vertex n → Prop)
+    (chainList : List (MaxChain n)) (hpos : 0 < chainList.length)
+    (saturation : ∀ c ∈ chainList, RunSaturated f c)
+    (incidence : ∀ q, Prime f q →
+      total chainList (fun c => Charged q c) = chainList.length)
+    (u : Nat → Prop) (optimal : SymOptimal (AllFaces n) u) :
+    PrimeCount f ≤ PrimeCount (n := n) (Sym u) := by
+  classical
+  let G := PList (AllFaces n) f
+  let B := PrimeCount (n := n) (Sym u)
+  have sumBound : G.length*chainList.length ≤ chainList.length*B := calc
+    G.length*chainList.length = total G (fun _ => chainList.length) := (total_const G chainList.length).symm
+    _ = total G (fun q => total chainList (fun c => Charged q c)) :=
+      total_pointwise_eq _ _ _ (fun q hq => (incidence q (mem_plist.mp hq).2).symm)
+    _ = total chainList (fun c => total G (fun q => Charged q c)) :=
+      total_exchange G chainList Charged
+    _ ≤ total chainList (fun _ => B) := total_pointwise_le _ _ _ (by
+      intro c hc
+      exact Nat.le_trans (visible_charge_le_symmetric f c (saturation c hc))
+        (optimal (fun k => f (c.vertex k))))
+    _ = chainList.length*B := total_const chainList B
+  change G.length ≤ B
+  apply Nat.le_of_mul_le_mul_left _ hpos
+  rw [Nat.mul_comm chainList.length G.length]
+  exact sumBound
+
+inductive TruePath {n : Nat} (f : Vertex n → Prop) : Vertex n → Vertex n → Prop where
+  | start {x : Vertex n} : f x → TruePath f x x
+  | extend {x y z : Vertex n} : TruePath f x y → Adjacent y z → f z → TruePath f x z
+
+def ConvexComponents {n : Nat} (f : Vertex n → Prop) : Prop :=
+  ∀ x y, TruePath f x y → ∀ z, Below x z → Below z y → f z
+
+theorem true_chain_has_path {n : Nat} {f : Vertex n → Prop} (c : MaxChain n)
+    {a b : Nat} (hab : a ≤ b) (hbn : b ≤ n)
+    (run : ∀ k, a ≤ k → k ≤ b → f (c.vertex k)) :
+    TruePath f (c.vertex a) (c.vertex b) := by
+  induction b with
+  | zero =>
+    have e : a = 0 := by omega
+    subst a
+    exact .start (run 0 (by omega) (by omega))
+  | succ b ih =>
+    by_cases e : a = b+1
+    · subst a; exact .start (run _ (by omega) (by omega))
+    · exact .extend (ih (by omega) (by omega) (fun k hl hh => run k hl (by omega)))
+        (c.next b (by omega)) (run _ (by omega) (by omega))
+
+theorem convex_components_chain_saturated {n : Nat} {f : Vertex n → Prop}
+    (h : ConvexComponents f) (c : MaxChain n) : RunSaturated f c := by
+  intro a b hab hbn run z hl hu
+  exact h _ _ (true_chain_has_path c hab hbn run) z hl hu
+
+theorem symmetric_bound_of_convex_components {n : Nat} (f : Vertex n → Prop)
+    (chainList : List (MaxChain n)) (hpos : 0 < chainList.length)
+    (components : ConvexComponents f)
+    (incidence : ∀ q, Prime f q →
+      total chainList (fun c => Charged q c) = chainList.length)
+    (u : Nat → Prop) (optimal : SymOptimal (AllFaces n) u) :
+    PrimeCount f ≤ PrimeCount (n := n) (Sym u) :=
+  symmetric_bound_of_chain_saturation f chainList hpos
+    (fun c _ => convex_components_chain_saturated components c) incidence u optimal
+
+#print axioms visible_unique
+#print axioms visible_prime_of_profile
+#print axioms visible_charge_le_symmetric
+#print axioms true_chain_has_path
+#print axioms convex_components_chain_saturated
+#print axioms symmetric_bound_of_chain_saturation
+#print axioms symmetric_bound_of_convex_components
+end PrimeFlipChains
+
+namespace PrimeFlipChains
+open PrimeFlip
+open PrimeFlipRankCap
+
+def On {n : Nat} (x : Vertex n) (i : Fin n) : Vertex n := Put x i true
+
+def SquareComplete {n : Nat} (f : Vertex n → Prop) : Prop :=
+  ∀ x i j, i ≠ j → x i = false → x j = false →
+    f x → f (On x i) → f (On (On x i) j) → f (On x j)
+
+def PathReady {n : Nat} (f : Vertex n → Prop) : Vertex n → List (Fin n) → Prop
+  | x, [] => f x
+  | x, i::rest => f x ∧ x i = false ∧ PathReady f (On x i) rest
+
+def Follow {n : Nat} : Vertex n → List (Fin n) → Vertex n
+  | x, [] => x
+  | x, i::rest => Follow (On x i) rest
+
+theorem ready_initial {n : Nat} {f : Vertex n → Prop} {x : Vertex n} {l : List (Fin n)}
+    (h : PathReady f x l) : f x := by
+  cases l with
+  | nil => exact h
+  | cons i l => exact h.1
+
+theorem on_comm {n : Nat} (x : Vertex n) (i j : Fin n) :
+    On (On x i) j = On (On x j) i := by
+  funext k
+  by_cases hi : k = i <;> by_cases hj : k = j <;> simp [On,Put,hi,hj]
+
+theorem pull_step {n : Nat} {f : Vertex n → Prop} (squares : SquareComplete f)
+    {x : Vertex n} {l : List (Fin n)} {i : Fin n} (h : PathReady f x l)
+    (mem : i ∈ l) : x i = false ∧ PathReady f (On x i) (l.erase i) := by
+  induction l generalizing x with
+  | nil => simp at mem
+  | cons j rest ih =>
+    obtain ⟨hx,hj,hr⟩ := h
+    by_cases e : i = j
+    · subst j
+      simpa using (show x i = false ∧ PathReady f (On x i) rest from ⟨hj,hr⟩)
+    · have hjne : j ≠ i := Ne.symm e
+      have hm : i ∈ rest := by
+        rcases List.mem_cons.mp mem with eq | hmem
+        · exact False.elim (e eq)
+        · exact hmem
+      obtain ⟨hi0,hready⟩ := ih hr hm
+      have hi : x i = false := by simpa [On,Put,e] using hi0
+      have fj : f (On x j) := ready_initial hr
+      have fji : f (On (On x j) i) := ready_initial hready
+      have fi := squares x j i hjne hj hi hx fj fji
+      have hcomm := on_comm x j i
+      have hrest : PathReady f (On (On x i) j) (rest.erase i) := hcomm ▸ hready
+      have hj' : On x i j = false := by simpa [On,Put,hjne] using hj
+      simp only [List.erase_cons, beq_iff_eq, hjne, ↓reduceIte]
+      exact ⟨hi,fi,hj',hrest⟩
+
+theorem ready_reaches_target {n : Nat} {f : Vertex n → Prop} (squares : SquareComplete f)
+    {x z : Vertex n} {l : List (Fin n)}
+    (hready : PathReady f x l) (hxz : Below x z)
+    (covered : ∀ i, z i = true → x i = false → i ∈ l) : f z := by
+  classical
+  have aux : ∀ k (steps : List (Fin n)) (start : Vertex n), steps.length = k →
+      PathReady f start steps → Below start z →
+      (∀ i, z i = true → start i = false → i ∈ steps) → f z := by
+    intro k
+    induction k using Nat.strongRecOn with
+    | ind k ih =>
+      intro steps start hlen ready below cover
+      by_cases e : start = z
+      · rw [←e]; exact ready_initial ready
+      · have hbits : ∃ i, z i = true ∧ start i = false := by
+          apply Classical.byContradiction
+          intro hno
+          apply e
+          funext i
+          cases hS : start i <;> cases hZ : z i
+          · rfl
+          · exact False.elim (hno ⟨i,hZ,hS⟩)
+          · exact False.elim (Bool.noConfusion ((below i hS).symm.trans hZ))
+          · rfl
+        obtain ⟨i,zi,si⟩ := hbits
+        have hi := cover i zi si
+        obtain ⟨_,pull⟩ := pull_step squares ready hi
+        have hsmall : (steps.erase i).length < k := by
+          have hlen' := List.length_erase_of_mem hi
+          have hp : 0 < steps.length := by
+            cases steps with
+            | nil => simp at hi
+            | cons a xs => simp
+          omega
+        apply ih _ hsmall (steps.erase i) (On start i) rfl pull
+        · intro j onj
+          by_cases e : j = i
+          · simpa [e] using zi
+          · exact below j (by simpa [On,Put,e] using onj)
+        · intro j zj joff
+          have ne : j ≠ i := by
+            intro e; subst j; simp [On,Put] at joff
+          apply (List.mem_erase_of_ne ne).mpr
+          exact cover j zj (by simpa [On,Put,ne] using joff)
+  exact aux l.length l x rfl hready hxz covered
+
+theorem follows_untouched {n : Nat} (x : Vertex n) (l : List (Fin n)) (i : Fin n)
+    (hne : i ∉ l) : Follow x l i = x i := by
+  induction l generalizing x with
+  | nil => rfl
+  | cons j rest ih =>
+    have ij : i ≠ j := fun eq => hne (eq ▸ List.mem_cons_self)
+    have no : i ∉ rest := fun hm => hne (List.mem_cons_of_mem _ hm)
+    change Follow (On x j) rest i = x i
+    rw [ih _ no]
+    simp [On,Put,ij]
+
+theorem chain_step_on {n : Nat} (c : MaxChain n) (k : Nat) (hk : k < n) :
+    ∃ i : Fin n, c.vertex k i = false ∧ c.vertex (k+1) = On (c.vertex k) i := by
+  obtain ⟨i,hne,eq⟩ := c.next k hk
+  have le := c.ordered k (k+1) (by omega) (by omega)
+  have hb : c.vertex k i = false ∧ c.vertex (k+1) i = true := by
+    cases h₁ : c.vertex k i <;> cases h₂ : c.vertex (k+1) i
+    · exact False.elim (hne (h₁.trans h₂.symm))
+    · exact ⟨rfl,rfl⟩
+    · exact False.elim (Bool.noConfusion ((le i h₁).symm.trans h₂))
+    · exact False.elim (hne (h₁.trans h₂.symm))
+  refine ⟨i,hb.1,?_⟩
+  funext j
+  by_cases e : j = i
+  · subst j; simp [On,Put,hb.2]
+  · simpa [On,Put,e] using (eq j e).symm
+
+theorem chain_segment_ready {n : Nat} {f : Vertex n → Prop} (c : MaxChain n)
+    {a b : Nat} (ab : a ≤ b) (bn : b ≤ n)
+    (run : ∀ k, a ≤ k → k ≤ b → f (c.vertex k)) :
+    ∃ l, PathReady f (c.vertex a) l ∧ Follow (c.vertex a) l = c.vertex b := by
+  have aux : ∀ m a b, b-a=m → a ≤ b → b ≤ n →
+      (∀ k, a ≤ k → k ≤ b → f (c.vertex k)) →
+      ∃ l, PathReady f (c.vertex a) l ∧ Follow (c.vertex a) l = c.vertex b := by
+    intro m
+    induction m using Nat.strongRecOn with
+    | ind m ih =>
+      intro a b hm ab bn run
+      by_cases hEq : a = b
+      · subst b
+        exact ⟨[],run _ (by omega) (by omega),rfl⟩
+      · obtain ⟨i,hi,step⟩ := chain_step_on c a (by omega)
+        obtain ⟨rest,ready,follow⟩ := ih (b-(a+1)) (by omega) (a+1) b rfl
+          (by omega) bn (fun k ha hb => run k (by omega) hb)
+        refine ⟨i::rest,⟨run _ (by omega) (by omega),hi,?_⟩,?_⟩
+        · rwa [←step]
+        · change Follow (On (c.vertex a) i) rest = c.vertex b
+          rwa [←step]
+  exact aux (b-a) a b rfl ab bn run
+
+theorem square_complete_chain_saturated {n : Nat} {f : Vertex n → Prop}
+    (squares : SquareComplete f) (c : MaxChain n) : RunSaturated f c := by
+  intro a b ab bn run z hlow hhigh
+  obtain ⟨l,ready,follow⟩ := chain_segment_ready c ab bn run
+  apply ready_reaches_target squares ready hlow
+  intro i zi ai
+  classical
+  apply Classical.byContradiction
+  intro no
+  have e := follows_untouched (c.vertex a) l i no
+  rw [follow,ai] at e
+  exact Bool.noConfusion ((hhigh i zi).symm.trans e)
+
+theorem symmetric_bound_of_square_complete {n : Nat} (f : Vertex n → Prop)
+    (chainList : List (MaxChain n)) (hpos : 0 < chainList.length)
+    (squares : SquareComplete f)
+    (incidence : ∀ q, Prime f q →
+      total chainList (fun c => Charged q c) = chainList.length)
+    (u : Nat → Prop) (optimal : SymOptimal (AllFaces n) u) :
+    PrimeCount f ≤ PrimeCount (n := n) (Sym u) :=
+  symmetric_bound_of_chain_saturation f chainList hpos
+    (fun c _ => square_complete_chain_saturated squares c) incidence u optimal
+
+#print axioms pull_step
+#print axioms ready_reaches_target
+#print axioms chain_segment_ready
+#print axioms square_complete_chain_saturated
+#print axioms symmetric_bound_of_square_complete
+end PrimeFlipChains

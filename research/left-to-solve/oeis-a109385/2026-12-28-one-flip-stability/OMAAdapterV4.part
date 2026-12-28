@@ -1,0 +1,316 @@
+/-!
+Exact adapter from the public `Assignment n` and `primeCount` definitions.
+The supporting symmetric-run and single-vertex injection lemmas are in
+PrimeFlip above. Earlier rank-run counting in personal #278 and bulk diamond
+symmetrization in personal #321 are acknowledged as distinct prior stages.
+-/
+namespace PrimeFlipOMA
+open Finset
+open OMA.S_oeis_a109385
+open PrimeFlip
+
+noncomputable def AsSet {n : Nat} (x : Vertex n) : Assignment n :=
+  univ.filter (fun i => x i = true)
+
+def AsVertex {n : Nat} (s : Assignment n) : Vertex n := fun i => decide (i ∈ s)
+
+theorem mem_asSet {n : Nat} (x : Vertex n) (i : Fin n) :
+    i ∈ AsSet x ↔ x i = true := by simp [AsSet]
+
+theorem set_vertex {n : Nat} (x : Vertex n) : AsVertex (AsSet x) = x := by
+  funext i
+  cases he : x i <;> simp [AsVertex, mem_asSet, he]
+
+theorem vertex_set {n : Nat} (s : Assignment n) : AsSet (AsVertex s) = s := by
+  ext i
+  simp [mem_asSet, AsVertex]
+
+theorem card_asSet {n : Nat} (x : Vertex n) : (AsSet x).card = Rank x := by
+  classical
+  have h := (List.nodup_finRange n).card_eq_countP (P := fun i : Fin n => x i = true)
+  have hb : (fun i : Fin n => decide (x i = true)) = x := by
+    funext i
+    cases hi : x i <;> simp
+  unfold Rank
+  rw [List.ofFn_eq_map, List.countP_map]
+  change (AsSet x).card = (List.finRange n).countP x
+  simpa only [List.toFinset_finRange, AsSet, hb] using h
+
+def Truth {n : Nat} (f : TruthSet n) : Vertex n → Prop := fun x => AsSet x ∈ f
+
+noncomputable def Lower {n : Nat} (p : Face n) : Assignment n := AsSet (LoV p)
+noncomputable def Upper {n : Nat} (p : Face n) : Assignment n := AsSet (HiV p)
+
+def FaceOf {n : Nat} (l h : Assignment n) : Face n :=
+  fun i => if i ∈ l then some true else if i ∈ h then none else some false
+
+theorem mem_lower {n : Nat} (p : Face n) (i : Fin n) : i ∈ Lower p ↔ p i = some true := by
+  simp [Lower,mem_asSet,LoV]
+
+theorem mem_upper {n : Nat} (p : Face n) (i : Fin n) : i ∈ Upper p ↔ p i ≠ some false := by
+  simp [Upper,mem_asSet,HiV]
+
+theorem lower_subset {n : Nat} (p : Face n) : Lower p ⊆ Upper p := by
+  intro i hi
+  have h := (mem_lower p i).mp hi
+  apply (mem_upper p i).mpr
+  simp [h]
+
+theorem low_FaceOf {n : Nat} (l h : Assignment n) : Lower (FaceOf l h) = l := by
+  ext i
+  by_cases hl : i ∈ l <;> by_cases hh : i ∈ h <;> simp [FaceOf,mem_lower,hl,hh]
+
+theorem up_FaceOf {n : Nat} {l h : Assignment n} (hs : l ⊆ h) : Upper (FaceOf l h) = h := by
+  ext i
+  by_cases hl : i ∈ l
+  · simp [FaceOf,mem_upper,hl,hs hl]
+  · by_cases hh : i ∈ h <;> simp [FaceOf,mem_upper,hl,hh]
+
+theorem face_low_up {n : Nat} (p : Face n) : FaceOf (Lower p) (Upper p) = p := by
+  funext i
+  cases hp : p i with
+  | none => simp [FaceOf,mem_lower,mem_upper,hp]
+  | some b => cases b <;> simp [FaceOf,mem_lower,mem_upper,hp]
+
+theorem fit_interval {n : Nat} (p : Face n) (x : Vertex n) :
+    Fits p x ↔ Lower p ⊆ AsSet x ∧ AsSet x ⊆ Upper p := by
+  constructor
+  · intro hp
+    refine ⟨?_,?_⟩
+    · intro i hi
+      exact (mem_asSet x i).mpr (hp i true ((mem_lower p i).mp hi))
+    · intro i hi
+      apply (mem_upper p i).mpr
+      intro h
+      have e := hp i false h
+      have e' := (mem_asSet x i).mp hi
+      rw [e] at e'
+      cases e'
+  · rintro ⟨hL,hH⟩ i b hp
+    cases b
+    · cases h : x i
+      · rfl
+      · have he := hH ((mem_asSet x i).mpr h)
+        exact False.elim ((mem_upper p i).mp he hp)
+    · exact (mem_asSet x i).mp (hL ((mem_lower p i).mpr hp))
+
+theorem implicant_interval {n : Nat} (f : TruthSet n) (l h : Assignment n) :
+    implicant f l h = true ↔ l ⊆ h ∧ ∀ x, l ⊆ x → x ⊆ h → x ∈ f := by
+  simp only [implicant, decide_eq_true_eq, Finset.mem_powerset]
+  exact ⟨fun ⟨hl,hh⟩ => ⟨hl,fun x xl xh => hh x xh xl⟩,
+         fun ⟨hl,hh⟩ => ⟨hl,fun x xh xl => hh x xl xh⟩⟩
+
+theorem imp_iff {n : Nat} (f : TruthSet n) (p : Face n) :
+    Imp (Truth f) p ↔ implicant f (Lower p) (Upper p) = true := by
+  constructor
+  · intro h
+    apply (implicant_interval f _ _).mpr
+    refine ⟨lower_subset p, ?_⟩
+    intro x xl xh
+    have hh : Fits p (AsVertex x) := (fit_interval p _).mpr
+      ⟨by simpa only [vertex_set] using xl, by simpa only [vertex_set] using xh⟩
+    simpa only [Truth,vertex_set] using h (AsVertex x) hh
+  · intro h x hx
+    obtain ⟨xl,xh⟩ := (fit_interval p x).mp hx
+    exact ((implicant_interval f _ _).mp h).2 _ xl xh
+
+theorem lower_relax_true {n : Nat} (p : Face n) (i : Fin n) :
+    Lower (Relax p i) = (Lower p).erase i := by
+  ext j
+  by_cases he : j = i
+  · simp [mem_lower, Finset.mem_erase, Relax, he]
+  · simp [mem_lower, Finset.mem_erase, Relax, he]
+
+theorem upper_relax_false {n : Nat} (p : Face n) (i : Fin n) :
+    Upper (Relax p i) = insert i (Upper p) := by
+  ext j
+  by_cases he : j = i <;> simp [mem_upper, Finset.mem_insert, Relax,he]
+
+theorem upper_relax_true {n : Nat} (p : Face n) (i : Fin n) (h : p i = some true) :
+    Upper (Relax p i) = Upper p := by
+  ext j
+  by_cases he : j = i
+  · subst j; simp [mem_upper, Relax,h]
+  · simp [mem_upper,Relax,he]
+
+theorem lower_relax_false {n : Nat} (p : Face n) (i : Fin n) (h : p i = some false) :
+    Lower (Relax p i) = Lower p := by
+  ext j
+  by_cases he : j = i
+  · subst j; simp [mem_lower,Relax,h]
+  · simp [mem_lower,Relax,he]
+
+def PrimeInterval {n : Nat} (f : TruthSet n) (l h : Assignment n) : Prop :=
+  l ⊆ h ∧ implicant f l h = true ∧
+    (∀ i ∈ l, implicant f (l.erase i) h = false) ∧
+    (∀ i ∈ Finset.univ \ h, implicant f l (insert i h) = false)
+
+theorem prime_face_iff {n : Nat} (f : TruthSet n) (p : Face n) :
+    Prime (Truth f) p ↔ PrimeInterval f (Lower p) (Upper p) := by
+  constructor
+  · rintro ⟨h,ht⟩
+    refine ⟨lower_subset p,(imp_iff f p).mp h,?_,?_⟩
+    · intro i hi
+      have he := (mem_lower p i).mp hi
+      apply Bool.eq_false_iff.mpr
+      intro hv
+      apply ht i true he
+      apply (imp_iff f (Relax p i)).mpr
+      simpa only [lower_relax_true, upper_relax_true p i he] using hv
+    · intro i hi
+      have he : p i = some false := by
+        apply Classical.byContradiction
+        intro e
+        exact (Finset.mem_sdiff.mp hi).2 ((mem_upper p i).mpr e)
+      apply Bool.eq_false_iff.mpr
+      intro hv
+      apply ht i false he
+      apply (imp_iff f (Relax p i)).mpr
+      simpa only [lower_relax_false p i he, upper_relax_false] using hv
+  · rintro ⟨_,h,hL,hH⟩
+    refine ⟨(imp_iff f p).mpr h,?_⟩
+    intro i b hi hv
+    have ht := (imp_iff f (Relax p i)).mp hv
+    cases b
+    · have he := Finset.mem_sdiff.mpr ⟨Finset.mem_univ i,fun he => (mem_upper p i).mp he hi⟩
+      rw [lower_relax_false p i hi,upper_relax_false,hH i he] at ht
+      cases ht
+    · have he := (mem_lower p i).mpr hi
+      rw [lower_relax_true,upper_relax_true p i hi,hL i he] at ht
+      cases ht
+
+theorem official_count_as_pairs {n : Nat} (f : TruthSet n) :
+    primeCount f = (by
+      classical
+      exact ((Finset.univ : Finset (Assignment n × Assignment n)).filter
+        (fun z => PrimeInterval f z.1 z.2)).card) := by
+  classical
+  have all : assignments n = (Finset.univ : Finset (Assignment n)) := by
+    ext x
+    simp [assignments]
+  unfold primeCount
+  rw [all]
+  have c := OMA.R_oeis_a109385_R1.card_pairs_by_second (Finset.univ : Finset (Assignment n))
+    (PrimeInterval f)
+  simp only [Finset.mem_univ, true_and] at c
+  rw [c]
+  apply Finset.sum_congr rfl
+  intro hi _
+  congr 1
+  ext lo
+  simp [PrimeInterval]
+
+theorem official_count_eq {n : Nat} (f : TruthSet n) :
+    primeCount f = PrimeCount (Truth f) := by
+  classical
+  rw [official_count_as_pairs]
+  let t := PList (AllFaces n) (Truth f)
+  have nd : t.Nodup := List.Pairwise.filter _ (all_faces_nodup n)
+  have hcard : t.toFinset.card = PrimeCount (Truth f) := List.toFinset_card_of_nodup nd
+  rw [← hcard]
+  symm
+  apply Finset.card_nbij' (fun p => (Lower p, Upper p)) (fun r => FaceOf r.1 r.2)
+  · intro p hp
+    have hh : Prime (Truth f) p := (mem_plist.mp (List.mem_toFinset.mp hp)).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(prime_face_iff f p).mp hh⟩
+  · intro r hr
+    have he := (Finset.mem_filter.mp hr).2
+    apply List.mem_toFinset.mpr
+    apply mem_plist.mpr
+    refine ⟨all_faces_complete _,(prime_face_iff f (FaceOf r.1 r.2)).mpr ?_⟩
+    simpa only [low_FaceOf,up_FaceOf he.1] using he
+  · intro p _
+    exact face_low_up p
+  · intro r hr
+    have he := (Finset.mem_filter.mp hr).2
+    exact Prod.ext (low_FaceOf _ _) (up_FaceOf he.1)
+
+theorem symmetric_equiv {n : Nat} (f : TruthSet n) :
+    symmetric f = true ↔ ∀ (x y : Assignment n), x.card = y.card → (x ∈ f ↔ y ∈ f) := by
+  have all : assignments n = (Finset.univ : Finset (Assignment n)) := by
+    ext x; simp [assignments]
+  simp [symmetric,all]
+
+noncomputable def FromProfile (n : Nat) (u : Nat → Prop) : TruthSet n := by
+  classical
+  exact Finset.univ.filter (fun s : Assignment n => u s.card)
+
+theorem fromProfile_truth (n : Nat) (u : Nat → Prop) : Truth (FromProfile n u) = Sym u := by
+  classical
+  funext x
+  simp [Truth,PrimeFlip.Sym,FromProfile,card_asSet]
+
+theorem fromProfile_symmetric (n : Nat) (u : Nat → Prop) : symmetric (FromProfile n u) = true := by
+  classical
+  apply (symmetric_equiv _).mpr
+  intro x y he
+  simp [FromProfile,he]
+
+theorem symmetric_profile {n : Nat} (f : TruthSet n) (hf : symmetric f = true) :
+    ∃ u : Nat → Prop, Truth f = Sym u := by
+  refine ⟨fun k => ∃ s : Assignment n, s.card = k ∧ s ∈ f, ?_⟩
+  funext x
+  apply propext
+  constructor
+  · exact fun h => ⟨AsSet x, card_asSet x, h⟩
+  · rintro ⟨s,hs,hsf⟩
+    apply ((symmetric_equiv f).mp hf s (AsSet x) ?_).mp hsf
+    exact hs.trans (card_asSet x).symm
+
+theorem official_bound_one_edit {n : Nat} (f g : TruthSet n) (z : Assignment n)
+    (hg : symmetric g = true)
+    (hop : primeCount g = ((functionsOn n).filter (fun t => symmetric t = true)).sup primeCount)
+    (he : ∀ x : Assignment n, x ≠ z → (x ∈ f ↔ x ∈ g)) : primeCount f ≤ primeCount g := by
+  classical
+  obtain ⟨u,hu⟩ := symmetric_profile g hg
+  have hx (v : Nat → Prop) : PrimeCount (n := n) (Sym v) ≤ PrimeCount (n := n) (Sym u) := by
+    rw [← fromProfile_truth n v, ← hu, ← official_count_eq (FromProfile n v), ← official_count_eq g, hop]
+    apply Finset.le_sup (f := primeCount)
+    exact Finset.mem_filter.mpr ⟨OMA.R_oeis_a109385_R1.in_functions (FromProfile n v),
+      fromProfile_symmetric n v⟩
+  by_cases hz : z ∈ f ↔ z ∈ g
+  · have e : f = g := by
+      ext s
+      by_cases sZ : s = z
+      · simpa [sZ] using hz
+      · exact he s sZ
+    exact Nat.le_of_eq (congrArg primeCount e)
+  · have hflip : z ∈ f ↔ z ∉ g := by tauto
+    have eq : Truth f = Flip (Sym u) (AsVertex z) := by
+      rw [← hu]
+      funext x
+      apply propext
+      by_cases e : AsSet x = z
+      · have e' : x = AsVertex z := by rw [← e,set_vertex]
+        simpa [Flip,Truth,e',vertex_set] using hflip
+      · have e' : x ≠ AsVertex z := by
+          intro hh
+          exact e (by rw [hh, vertex_set])
+        simpa [Truth,Flip,e'] using he (AsSet x) e
+    rw [official_count_eq f,official_count_eq g,eq,hu]
+    exact primeCount_symmetric_optimum_one_flip u hx (AsVertex z)
+
+end PrimeFlipOMA
+
+namespace PrimeFlipOMA
+
+theorem provisional_exact_h1_shape :
+    ∀ (n : ℕ) (f g : OMA.S_oeis_a109385.TruthSet n) (z : OMA.S_oeis_a109385.Assignment n),
+      OMA.S_oeis_a109385.symmetric g = true →
+      OMA.S_oeis_a109385.primeCount g =
+        ((OMA.S_oeis_a109385.functionsOn n).filter
+          (fun t => OMA.S_oeis_a109385.symmetric t = true)).sup OMA.S_oeis_a109385.primeCount →
+      (∀ x : OMA.S_oeis_a109385.Assignment n, x ≠ z → (x ∈ f ↔ x ∈ g)) →
+      OMA.S_oeis_a109385.primeCount f ≤
+        ((OMA.S_oeis_a109385.functionsOn n).filter
+          (fun t => OMA.S_oeis_a109385.symmetric t = true)).sup OMA.S_oeis_a109385.primeCount := by
+  intro n f g z hs hop hsides
+  rw [← hop]
+  exact official_bound_one_edit f g z hs hop hsides
+
+#print axioms prime_face_iff
+#print axioms official_count_eq
+#print axioms official_bound_one_edit
+#print axioms provisional_exact_h1_shape
+
+end PrimeFlipOMA

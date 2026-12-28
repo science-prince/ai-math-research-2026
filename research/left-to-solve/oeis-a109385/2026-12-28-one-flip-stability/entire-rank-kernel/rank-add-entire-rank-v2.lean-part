@@ -1,0 +1,338 @@
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell PrimeFlipEdge
+
+structure RightOnlyProfile (n : Nat) (u : Nat→Prop) (t b : Nat) : Prop where
+  br : t<b
+  bn : b≤n
+  off : ¬u t
+  right : ∀ k, t<k → k≤b → u k
+  lowerOff : 0<t → ¬u (t-1)
+  upperOff : b<n → ¬u (b+1)
+
+theorem right_only_imp {n : Nat} {u : Nat→Prop} {t b : Nat} (pr : RightOnlyProfile n u t b)
+    {A : Vertex n→Prop} {q : Face n} (L : Lo q=t) (H : Hi q≤b) (sel : A (LoV q)) :
+    Imp (RankedAdd u t A) q := by
+  intro x hx
+  obtain ⟨lo,hi⟩ := rank_fits hx
+  by_cases r : Rank x=t
+  · exact Or.inr ⟨r,by rwa [rank_at_low hx (r.trans L.symm)]⟩
+  · exact Or.inl (pr.right _ (by omega) (by omega))
+
+theorem right_only_barrier {n : Nat} {u : Nat→Prop} {t b : Nat} (pr : RightOnlyProfile n u t b)
+    {A : Vertex n→Prop} {q : Face n} (h : Imp (RankedAdd u t A) q) (l : Lo q≤b+1) :
+    Hi q≤b := by
+  apply Classical.byContradiction
+  intro no
+  obtain ⟨x,hx,rx⟩ := rank_achieved q (b+1) l (by omega)
+  have nb : b<n := by have := hi_le_n q; omega
+  rcases h x hx with (r|⟨r,_⟩)
+  · exact pr.upperOff nb (by rwa [rx] at r)
+  · have := pr.br
+    omega
+
+theorem right_only_star {n : Nat} {u : Nat→Prop} {t b : Nat} (pr : RightOnlyProfile n u t b)
+    {A : Vertex n→Prop} {q : Face n} (L : Lo q=t) (H : Hi q=b) (sel : A (LoV q)) :
+    Prime (RankedAdd u t A) q := by
+  refine ⟨right_only_imp pr L (by omega) sel,?_⟩
+  intro i c hc hp
+  have x := lo_relax q i
+  have y := hi_relax q i
+  cases c
+  · simp [hc] at x y
+    have h := right_only_barrier pr hp (by have := pr.br; omega)
+    omega
+  · simp [hc] at x y
+    have nz : 0<t := by omega
+    have l : Lo (Relax q i)=t-1 := by omega
+    have hx := hp _ (loV_fits (Relax q i))
+    have rr : Rank (LoV (Relax q i))=t-1 := l
+    rcases hx with h|⟨h,_⟩
+    · exact pr.lowerOff nz (by rwa [rr] at h)
+    · omega
+
+theorem right_only_fresh_class {n : Nat} {u : Nat→Prop} {t b : Nat} (pr : RightOnlyProfile n u t b)
+    {A : Vertex n→Prop} {q : Face n} :
+    NewFresh u t A q ↔ Lo q=t ∧ Hi q=b ∧ A (LoV q) := by
+  constructor
+  · rintro ⟨p,g⟩
+    obtain ⟨x,hx,rx,_⟩ := fresh_prime_hits_rank p g
+    obtain ⟨l,h⟩ := rank_fits hx
+    have eq : Lo q=t := by
+      apply Classical.byContradiction
+      intro no
+      obtain ⟨y,hy,ry⟩ := rank_achieved q (t-1) (by omega) (by omega)
+      rcases p.1 y hy with hy'|⟨r,_⟩
+      · exact pr.lowerOff (by omega) (by rwa [ry] at hy')
+      · omega
+    have ph : Hi q≤b := right_only_barrier pr p.1 (by have := pr.br; omega)
+    have sel : A (LoV q) := by
+      have er : Rank (LoV q)=t := eq
+      rcases p.1 _ (loV_fits q) with k|k
+      · exact False.elim (pr.off (by rwa [er] at k))
+      · exact k.2
+    refine ⟨eq,?_,sel⟩
+    apply Classical.byContradiction
+    intro no
+    obtain ⟨i,hi⟩ := some_fixed_false q (by have := pr.bn; omega)
+    have rl := lo_relax q i
+    have rh := hi_relax q i
+    simp [hi] at rl rh
+    exact p.2 i false hi (right_only_imp pr (rl.trans eq) (by omega) (by rwa [loV_relax_false hi]))
+  · rintro ⟨l,h,s⟩
+    exact fresh_from_false_rank pr.off (right_only_star pr l h s) (by omega) (by have := pr.br; omega)
+
+theorem right_only_gone_class {n : Nat} {u : Nat→Prop} {t b : Nat} (pr : RightOnlyProfile n u t b)
+    {A : Vertex n→Prop} {q : Face n} :
+    OldGone u t A q ↔ Lo q=t+1 ∧ Hi q=b ∧ LowerShadowAt A (LoV q) := by
+  constructor
+  · rintro ⟨old,no⟩
+    obtain ⟨body,_,next⟩ := prime_sym_iff.mp old
+    rcases (old_loss_exact old).mp no with ⟨l,s⟩|⟨r,s⟩
+    · refine ⟨l.symm,?_,s⟩
+      apply Classical.byContradiction
+      intro bad
+      rcases Nat.lt_or_gt_of_ne bad with h|h
+      · exact next (by have := pr.bn; omega) (pr.right _ (by have := lo_le_hi q; omega) (by omega))
+      · exact pr.upperOff (by have := hi_le_n q; omega) (body _ (by have := pr.br; omega) (by omega))
+    · exact False.elim (pr.lowerOff (by omega) (body _ (by have := lo_le_hi q; omega) (by omega)))
+  · rintro ⟨l,h,s⟩
+    have old : Prime (Sym u) q := by
+      apply prime_sym_iff.mpr
+      rw [l,h]
+      exact ⟨fun k a b=>pr.right k (by omega) b,fun _=>by simpa using pr.off,pr.upperOff⟩
+    exact ⟨old,(old_loss_exact old).mpr (Or.inl ⟨l.symm,s⟩)⟩
+
+theorem right_only_exact_change {n : Nat} {u : Nat→Prop} {t b : Nat} (pr : RightOnlyProfile n u t b)
+    (A : Vertex n→Prop) (only : ∀ x, A x→Rank x=t) :
+    PrimeCount (RankedAdd u t A)+UpShadowMass A*chooseNat (n-(t+1)) (b-(t+1)) =
+      PrimeCount (n := n) (Sym u)+SelectionMass A*chooseNat (n-t) (b-t) := by
+  have old : total (AllFaces n) (fun q=>Ind (OldGone u t A q)) =
+      UpShadowMass A*chooseNat (n-(t+1)) (b-(t+1)) := by
+    calc
+      _ = total (AllFaces n) (fun q=>Ind (Lo q=t+1 ∧ Hi q=b ∧ LowerShadowAt A (LoV q))) :=
+        total_pointwise_eq _ _ _ (fun q _=>ind_congr (right_only_gone_class pr))
+      _ = _ := low_selected_shape_count (LowerShadowAt A) (by have := pr.br; omega) (upper_shadow_selected_rank only)
+  have fresh : total (AllFaces n) (fun q=>Ind (NewFresh u t A q)) =
+      SelectionMass A*chooseNat (n-t) (b-t) := by
+    calc
+      _ = total (AllFaces n) (fun q=>Ind (Lo q=t ∧ Hi q=b ∧ A (LoV q))) :=
+        total_pointwise_eq _ _ _ (fun q _=>ind_congr (right_only_fresh_class pr))
+      _ = _ := low_selected_shape_count A (by have := pr.br; omega) only
+  rw [←old,←fresh]
+  exact count_change_partitions u t A
+
+theorem up_degree_bounded_by_rank {n : Nat} (A : Vertex n→Prop) (x : Vertex n) :
+    UpDegree A x≤Rank x := by
+  rw [←coordinate_mass_true]
+  apply total_pointwise_le
+  intro i _
+  by_cases e : x i=true <;> by_cases h : A (Put x i false) <;> simp [Ind,e,h]
+
+theorem one_rank_up_shadow_bound {n : Nat} (A : Vertex n→Prop) {t : Nat}
+    (only : ∀ x, A x→Rank x=t) :
+    SelectionMass A*(n-t) ≤ UpShadowMass A*(t+1) := by
+  apply up_shadow_cap_bound A only
+  intro x
+  by_cases h : LowerShadowAt A x
+  · rw [←upper_shadow_selected_rank only x h]
+    exact up_degree_bounded_by_rank A x
+  · have hn : ¬0<UpDegree A x := fun po=>h ((up_degree_positive A x).mp po)
+    omega
+
+theorem full_up_shadow_exact {n t : Nat} :
+    SelectionMass (fun x : Vertex n=>Rank x=t)*(n-t) =
+      UpShadowMass (fun x : Vertex n=>Rank x=t)*(t+1) := by
+  let A : Vertex n→Prop := fun x=>Rank x=t
+  rw [←exact_up_degree_sum A (fun _ h=>h),UpShadowMass,←total_mul_constant]
+  apply total_pointwise_eq
+  intro x _
+  by_cases he : LowerShadowAt A x
+  · have r := upper_shadow_selected_rank (fun _ h=>h) x he
+    rw [show Ind (LowerShadowAt A x)=1 by simp [Ind,he],Nat.one_mul,←r,←coordinate_mass_true]
+    apply total_pointwise_eq
+    intro i _
+    apply ind_congr
+    exact ⟨fun h=>h.1,fun hi=>⟨hi,by
+      change Rank (Put x i false)=t
+      have h := rank_set_false hi
+      omega⟩⟩
+  · rw [show Ind (LowerShadowAt A x)=0 by simp [Ind,he],Nat.zero_mul]
+    have hn : ¬0<UpDegree A x := fun hp=>he ((up_degree_positive A x).mp hp)
+    omega
+
+theorem complete_rank_mass_positive {n t : Nat} (th : t≤n) :
+    0<SelectionMass (fun x : Vertex n=>Rank x=t) := by
+  obtain ⟨q,l,_⟩ := bridge_shape_exists (n := n) (a := t) (b := t) (by omega) th
+  exact indicator_ge_one _ _ (LoV q) (all_vertices_complete_local _) l
+
+theorem right_only_stable_at_symmetric_optimum {n : Nat} {u : Nat→Prop} {t b : Nat}
+    (pr : RightOnlyProfile n u t b) (opt : SymOptimal (AllFaces n) u)
+    (A : Vertex n→Prop) (only : ∀ x, A x→Rank x=t) :
+    PrimeCount (RankedAdd u t A)≤PrimeCount (n := n) (Sym u) := by
+  let F : Vertex n→Prop := fun x=>Rank x=t
+  let c := chooseNat (n-(t+1)) (b-(t+1))
+  let p := chooseNat (n-t) (b-t)
+  have fullChange := right_only_exact_change pr F (fun _ h=>h)
+  change PrimeCount (RankedAdd u t F)+UpShadowMass F*c =
+    PrimeCount (n := n) (Sym u)+SelectionMass F*p at fullChange
+  have symmetricFill : PrimeCount (RankedAdd u t F)≤PrimeCount (n := n) (Sym u) := by
+    unfold F
+    rw [full_fill_is_rank_profile]
+    exact opt (fun k=>u k∨k=t)
+  have hc : SelectionMass F*p≤UpShadowMass F*c := by omega
+  have hf := full_up_shadow_exact (n := n) (t := t)
+  change SelectionMass F*(n-t)=UpShadowMass F*(t+1) at hf
+  have nz : 0<SelectionMass F := complete_rank_mass_positive (by have := pr.br; have := pr.bn; omega)
+  have comp : p*(t+1)≤(n-t)*c := by
+    apply Nat.le_of_mul_le_mul_left (c := SelectionMass F) _ nz
+    calc
+      _ = (SelectionMass F*p)*(t+1) := by ac_rfl
+      _ ≤ (UpShadowMass F*c)*(t+1) := Nat.mul_le_mul_right _ hc
+      _ = (UpShadowMass F*(t+1))*c := by ac_rfl
+      _ = _ := by rw [←hf,Nat.mul_assoc]
+  have pay : SelectionMass A*p≤UpShadowMass A*c := by
+    apply Nat.le_of_mul_le_mul_right (c := t+1) _ (by omega)
+    calc
+      _ = SelectionMass A*(p*(t+1)) := by ac_rfl
+      _ ≤ SelectionMass A*((n-t)*c) := Nat.mul_le_mul_left _ comp
+      _ = (SelectionMass A*(n-t))*c := by ac_rfl
+      _ ≤ (UpShadowMass A*(t+1))*c := Nat.mul_le_mul_right _ (one_rank_up_shadow_bound A only)
+      _ = _ := by ac_rfl
+  have eq := right_only_exact_change pr A only
+  change PrimeCount (RankedAdd u t A)+UpShadowMass A*c =
+    PrimeCount (n := n) (Sym u)+SelectionMass A*p at eq
+  omega
+
+#print axioms right_only_fresh_class
+#print axioms right_only_gone_class
+#print axioms right_only_exact_change
+#print axioms one_rank_up_shadow_bound
+#print axioms full_up_shadow_exact
+#print axioms right_only_stable_at_symmetric_optimum
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+theorem forward_true_run_end (n : Nat) (u : Nat→Prop) (k : Nat)
+    (kn : k≤n) (hk : u k) :
+    ∃ b, k≤b ∧ b≤n ∧ (∀ j, k≤j → j≤b → u j) ∧ (b<n→¬u (b+1)) := by
+  by_cases next : k<n ∧ u (k+1)
+  · obtain ⟨b,sl,sr,body,off⟩ := forward_true_run_end n u (k+1) (by omega) next.2
+    refine ⟨b,by omega,sr,?_,off⟩
+    intro j l h
+    by_cases e : j=k
+    · simpa [e] using hk
+    · exact body j (by omega) h
+  · refine ⟨k,Nat.le_refl _,kn,?_,?_⟩
+    · intro j lo hi
+      have e : j=k := by omega
+      simpa [e] using hk
+    · exact fun h h1=>next ⟨h,h1⟩
+termination_by n-k
+decreasing_by omega
+
+theorem right_run_profile_exists {n : Nat} {u : Nat→Prop} {t : Nat}
+    (off : ¬u t) (rt : t<n ∧ u (t+1)) (lt : ¬(0<t ∧ u (t-1))) :
+    ∃ b, RightOnlyProfile n u t b := by
+  obtain ⟨b,bl,bn,bod,bd⟩ := forward_true_run_end n u (t+1) (by have := rt.1; omega) rt.2
+  exact ⟨b,by omega,bn,off,(fun k l h=>bod k (by omega) h),(fun h0 f=>lt ⟨h0,f⟩),bd⟩
+
+theorem left_run_profile_exists {n : Nat} {u : Nat→Prop} {t : Nat} (tn : t≤n)
+    (lt : 0<t ∧ u (t-1)) :
+    ∃ a, a<t ∧ (∀ k, a≤k → k<t → u k) ∧ (0<a→¬u (a-1)) := by
+  have t0 := lt.1
+  have active : u (n-((n-t)+1)) := by
+    have rr : n-((n-t)+1)=t-1 := by omega
+    rw [rr]
+    exact lt.2
+  obtain ⟨b,l,h,body,off⟩ := forward_true_run_end n (fun k=>u (n-k))
+    (n-t+1) (by omega) active
+  refine ⟨n-b,by omega,?_,?_⟩
+  · intro k lo hi
+    have x := body (n-k) (by omega) (by omega)
+    have e : n-(n-k)=k := by omega
+    rwa [e] at x
+  · intro ah
+    have f := off (by omega : b<n)
+    have e : n-(b+1)=n-b-1 := by omega
+    rwa [e] at f
+
+theorem reflected_right_only_profile_exists {n : Nat} {u : Nat→Prop} {t : Nat}
+    (th : t≤n) (off : ¬u t) (lt : 0<t ∧ u (t-1)) (rt : ¬(t<n ∧ u (t+1))) :
+    ∃ b, RightOnlyProfile n (fun k=>u (n-k)) (n-t) b := by
+  have h0 := lt.1
+  have offR : ¬u (n-(n-t)) := by
+    have e : n-(n-t)=t := by omega
+    rwa [e]
+  have right : n-t<n ∧ u (n-((n-t)+1)) := by
+    refine ⟨by omega,?_⟩
+    have e : n-((n-t)+1)=t-1 := by omega
+    rw [e]
+    exact lt.2
+  have left : ¬(0<n-t ∧ u (n-((n-t)-1))) := by
+    rintro ⟨h,z⟩
+    apply rt
+    refine ⟨by omega,?_⟩
+    have e : n-((n-t)-1)=t+1 := by omega
+    rwa [e] at z
+  exact right_run_profile_exists (u := fun k=>u (n-k)) (t := n-t) offR right left
+
+theorem score_reflect_optimal_profile {n : Nat} {u : Nat→Prop} (opt : SymOptimal (AllFaces n) u) :
+    SymOptimal (AllFaces n) (fun k=>u (n-k)) := by
+  intro v
+  rw [←refl_sym,refl_score _ (all_faces_nodup n) all_faces_complete]
+  exact opt v
+
+theorem left_only_stable_at_symmetric_optimum {n : Nat} {u : Nat→Prop} {t : Nat}
+    (th : t≤n) (off : ¬u t) (lt : 0<t ∧ u (t-1)) (rt : ¬(t<n ∧ u (t+1)))
+    (opt : SymOptimal (AllFaces n) u) (A : Vertex n→Prop) (only : ∀ x, A x→Rank x=t) :
+    PrimeCount (RankedAdd u t A)≤PrimeCount (n := n) (Sym u) := by
+  obtain ⟨b,pr⟩ := reflected_right_only_profile_exists th off lt rt
+  have onR (x : Vertex n) (h : ReflectSelection A x) : Rank x=n-t := by
+    have hh := only _ h
+    have rr := rank_neg x
+    omega
+  have bound := right_only_stable_at_symmetric_optimum pr (score_reflect_optimal_profile opt)
+    (ReflectSelection A) onR
+  have e : RankedAdd (fun k=>u (n-k)) (n-t) (ReflectSelection A) =
+      fun x=>RankedAdd u t A (PrimeFlip.Neg x) := by
+    funext x
+    exact propext (reflect_ranked_add u th A x).symm
+  rw [e,←refl_sym] at bound
+  unfold PrimeCount at bound ⊢
+  simpa only [refl_score _ (all_faces_nodup n) all_faces_complete] using bound
+
+theorem two_run_profile_exists {n : Nat} {u : Nat→Prop} {t : Nat} (th : t≤n)
+    (off : ¬u t) (lt : 0<t ∧ u (t-1)) (rt : t<n ∧ u (t+1)) :
+    ∃ a b, BridgeProfile n u a t b := by
+  obtain ⟨a,al,abod,aoff⟩ := left_run_profile_exists th lt
+  obtain ⟨b,br,bn,bbod,boff⟩ := forward_true_run_end n u (t+1) (by have := rt.1; omega) rt.2
+  exact ⟨a,b,al,by omega,bn,off,abod,(fun k l h=>bbod k (by omega) h),aoff,boff⟩
+
+theorem triangle_free_single_rank_at_symmetric_optimum {n : Nat} {u : Nat→Prop} {t : Nat}
+    (th : t≤n) (off : ¬u t) (opt : SymOptimal (AllFaces n) u)
+    (A : Vertex n→Prop) (only : ∀ x, A x→Rank x=t) (cap : LocalCapTwo A) :
+    PrimeCount (RankedAdd u t A)≤PrimeCount (n := n) (Sym u) := by
+  obtain ⟨q,l,_⟩ := bridge_shape_exists (n := n) (a := t) (b := t) (by omega) th
+  have nbr := optimal_neighbor (AllFaces n) (all_faces_nodup n) all_faces_complete u opt (LoV q)
+    (by change ¬u (Lo q); rwa [l])
+  change (0<Lo q ∧ u (Lo q-1)) ∨ (Lo q<n ∧ u (Lo q+1)) at nbr
+  rw [l] at nbr
+  by_cases lt : 0<t ∧ u (t-1)
+  · by_cases rt : t<n ∧ u (t+1)
+    · obtain ⟨a,b,pr⟩ := two_run_profile_exists th off lt rt
+      exact triangle_bridge_stable_at_symmetric_optimum pr opt A only cap
+    · exact left_only_stable_at_symmetric_optimum th off lt rt opt A only
+  · obtain ⟨b,pr⟩ := right_run_profile_exists off (nbr.resolve_left lt) lt
+    exact right_only_stable_at_symmetric_optimum pr opt A only
+
+#print axioms forward_true_run_end
+#print axioms right_run_profile_exists
+#print axioms left_run_profile_exists
+#print axioms reflected_right_only_profile_exists
+#print axioms left_only_stable_at_symmetric_optimum
+#print axioms two_run_profile_exists
+#print axioms triangle_free_single_rank_at_symmetric_optimum
+end PrimeFlipRankAdd

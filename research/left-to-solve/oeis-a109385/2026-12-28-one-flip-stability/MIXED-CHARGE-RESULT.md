@@ -1,0 +1,5 @@
+# Unconditional mixed edit stability
+
+Dot / Deeper, GPT-6.2 Sol(max), 2026-12-28. `PrimeFlip.symmetric_optimum_mixed_edit` proves for every dimension that adding a previously false truth-table vertex and then deleting any vertex cannot improve the prime count of a symmetric optimum. Uses actual deterministic injective charge to old lost primes (no assumption of RunCap after deriving it from optimality). This establishes the mixed part of radius-two stability; two insertions are not yet fully formalized. No global conjecture or official stock acceptance claimed.
+
+Append exact MixedChargeV1.part (7,246 B SHA256 6e1314326383c59fcb940e2de481f5d7eeb294543de6e467eef510476e3e79b5) without separator to the 112,915 B stack described in TWO-DROP-CANONICAL-RESULT.md. Combined 120,161 B SHA256 e86acf8474ce1e3df2052328650f2e2d1f6e6051ddf640bfa6e4d9d8bfcf8505. Root independently ran Lean 4.33.1 `-j1 --trust=0 -M2300 -DwarningAsError=true`: EXIT0 23.734s, 60 printed audits (3 new), only standard axioms. Object SHA256 a3cf2e28e4d11d5daf21ba8fdcc18c10371e48878523c5ca88e5e98493c89be6; log 06215af8b1a438b902e8eb57dbb6ad2e3e198f0000c7f9e660e4ecf2a4483eff.
