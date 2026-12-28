@@ -1,0 +1,6 @@
+'WiderTripodBand.firstZero_spec' depends on axioms: [propext, Quot.sound]
+'WiderTripodBand.advance_concat' depends on axioms: [propext, Quot.sound]
+'WiderTripodBand.stepRows_state_independent' depends on axioms: [propext, Quot.sound]
+'WiderTripodBand.accel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTripodBand.fastAdvance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTripodBand.fastGood_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

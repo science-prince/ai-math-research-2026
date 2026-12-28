@@ -1,0 +1,115 @@
+W9Semantics.lean:16:40: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:26:33: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:9:16: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:33:16: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:43:4: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:62:35: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:68:21: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:68:35: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:70:18: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:71:4: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:82:65: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:91:4: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:128:4: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:134:42: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:135:4: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:137:63: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:144:6: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:151:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:174:39: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:176:6: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:178:21: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:182:2: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:49:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:199:65: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:201:23: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:185:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:213:10: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:206:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:216:24: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:215:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:233:25: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:236:27: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:238:42: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:251:44: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:253:6: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:257:36: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:258:30: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:259:40: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:227:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:267:8: error: (kernel) excessive memory consumption detected
+'TripodCleanStrip.no_birth' depends on axioms: [sorryAx, TripodCleanStrip.no_birth]
+'TripodCleanStrip.clean_strip' depends on axioms: [sorryAx, TripodCleanStrip.clean_strip]
+'TripodCleanStrip.swap_two_invol' depends on axioms: [TripodCleanStrip.swap_two_invol]
+'TripodCleanStrip.swap_two_le_of_positive' depends on axioms: [TripodCleanStrip.swap_two_le_of_positive]
+'TripodCleanStrip.center_two_choice' depends on axioms: [TripodCleanStrip.ShortChoice,
+ TripodCleanStrip.center_two_choice]
+'TripodCleanStrip.center_two_clean_strip' depends on axioms: [sorryAx, TripodCleanStrip.center_two_clean_strip]
+W9Semantics.lean:292:0: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:300:4: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:307:2: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:306:4: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:306:4: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:316:9: error: failed to infer `have` declaration type
+W9Semantics.lean:310:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:332:28: error: failed to infer `have` declaration type
+W9Semantics.lean:353:51: error: Tactic `rcases` failed: `x✝ : ?m.262` is not an inductive datatype
+W9Semantics.lean:329:50: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:331:39: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:368:2: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:321:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:377:16: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:377:25: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:379:42: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:380:16: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:380:25: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:370:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:390:18: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:390:27: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:391:18: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:391:27: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:394:28: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:395:26: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:397:23: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:382:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:406:16: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:408:43: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:409:16: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:399:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:419:18: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:420:18: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:420:27: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:424:26: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:426:23: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:411:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:435:58: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:438:79: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:442:32: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:449:19: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:450:30: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:450:78: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:453:94: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:457:56: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:459:50: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:460:48: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:470:19: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:471:31: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:471:79: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:428:8: error: declaration uses `sorry`
+W9Semantics.lean:428:8: error: (kernel) excessive memory consumption detected
+'WiderTripodBand.stepRows_sound' depends on axioms: [sorryAx, WiderTripodBand.stepRows_sound]
+W9Semantics.lean:479:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:489:7: error: failed to infer `have` declaration type
+W9Semantics.lean:488:44: error: unsolved goals
+C : Nat → Nat → Nat
+rule : sorry
+j : Nat
+hj : 0 < j
+⊢ Blocked C 1 j (if j = 2 then 0 else 1)
+W9Semantics.lean:487:8: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:524:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `?m.101` is a value of type
+  ?m.100
+W9Semantics.lean:520:48: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:520:62: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:530:23: error: (kernel) excessive memory consumption detected
+W9Semantics.lean:530:34: error: maximum number of errors (100; from option `maxErrors`) reached, exiting
