@@ -1,0 +1,9 @@
+# Terminal axial crop: exact remaining daughter ages
+
+Standalone Lean 4.33.1, standard trust=0, one job, warnings as errors: exit 0 in 5.669779 s. Six audited statements; only standard axioms. This is an arithmetic/address result, not yet the imported exact Lean room behavior or an official proof.
+
+Use the credited A194433 H4 physical daughter charts. For a dyadic axial parent of width Q, cap Q+1 and early time T=2Q−7, the two clocks are n=2Q−8 and n=2Q−7. A child width w has address U,V in 2w-grid, r=U+V+w. North cap is Q+1−3U−V−w+3, age n−(2r−2). Slant cap is Q+1−3U−3V−2w−2, age n−2(r+1).
+
+At the same width U=V=0, both child clips are immediately shut. For proper width the old paired grid gives Q−3U−V=2w i and Q−3(U+V)=2w i respectively; the old orient trichotomy is east V+2w≤U, centered U=V, or west U+2w≤V. When the north cap is neither shut nor unmasked, it is w+4 in the east. Existing 10w−4 threshold covers all except the specific address Q=8w, U=2w,V=0, where the two ages are 10w−6 and 10w−5. When slant is neither shut nor unmasked, its cap is 2w−1. Existing 6w−7 threshold covers all except Q=4w, U=V=0, with ages 6w−10 and 6w−9. The i=3 high-slant gap is impossible because 3 never divides a dyadic width (kernel-certified). All comparisons use true natural truncated ages. The two tiny deficits are genuine, not proof by strengthening the old thresholds without a warrant.
+
+Separately the credited accepted H2 already provides the geometric ingredient for the outer-wing residual: physicalDiamond converts at any native local clock v≤2H−2; signedExterior excludes wing at every v≥H−2. For actual frozen ordinary oblique time 2H−7 take v=2H−9 and H≥8. Drafting exact adapter still requires old module and notation verification. The finite crop replay and compact full-original modular proof remain separate pieces.
