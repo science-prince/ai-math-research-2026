@@ -1,0 +1,14 @@
+n=3 left=1 right=1 cofactor0=2 cofactor1=2 free=2 total=6 central=6 symmetric=6
+n=4 left=1 right=2 cofactor0=4 cofactor1=6 free=3 total=13 central=12 symmetric=13
+n=4 left=2 right=1 cofactor0=6 cofactor1=4 free=3 total=13 central=12 symmetric=13
+n=5 left=2 right=2 cofactor0=13 cofactor1=13 free=6 total=32 central=30 symmetric=32
+n=6 left=2 right=2 cofactor0=31 cofactor1=31 free=30 total=92 central=90 symmetric=92
+n=7 left=2 right=3 cofactor0=66 cofactor1=91 free=60 total=217 central=210 symmetric=218
+n=7 left=3 right=2 cofactor0=91 cofactor1=66 free=60 total=217 central=210 symmetric=218
+n=8 left=3 right=3 cofactor0=217 cofactor1=217 free=140 total=574 central=560 symmetric=576
+n=9 left=3 right=3 cofactor0=568 cofactor1=568 free=560 total=1696 central=1680 symmetric=1698
+n=10 left=3 right=4 cofactor0=1296 cofactor1=1689 free=1260 total=4245 central=4200 symmetric=4300
+n=10 left=4 right=3 cofactor0=1689 cofactor1=1296 free=1260 total=4245 central=4200 symmetric=4300
+n=11 left=4 right=4 cofactor0=4245 cofactor1=4245 free=3150 total=11640 central=11550 symmetric=11770
+TOTAL literalCoordinateCases=84 aboveCentral=338 equalSymmetric=5 belowSymmetric=334 violations=0
+EXIT0
