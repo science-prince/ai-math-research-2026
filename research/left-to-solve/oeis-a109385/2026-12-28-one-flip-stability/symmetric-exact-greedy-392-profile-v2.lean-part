@@ -1,0 +1,558 @@
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+theorem sym_prime_count_eq_on_bounded_ranks {n : Nat} {u v : Nat→Prop}
+    (e : ∀ k,k≤n→(u k↔v k)) :
+    PrimeCount (n := n) (Sym u)=PrimeCount (n := n) (Sym v) := by
+  have q : Sym (n := n) u=Sym v := by
+    funext x
+    apply propext
+    exact e (Rank x) (rank_le_n x)
+  rw [q]
+
+theorem symmetric_cube_zero_upper (u : Nat→Prop) :
+    PrimeCount (n := 0) (Sym u)≤1 := by
+  by_cases H : u 0
+  · have e : ∀ k,k≤0→(u k↔FullRankBand 0 0 k) := by
+      intro k hk
+      have z : k=0 := by omega
+      simp [z,H,FullRankBand]
+    rw [sym_prime_count_eq_on_bounded_ranks e,sym_single_band_count (by decide : 0≤0) (by decide : 0≤0)]
+    decide
+  · have e : ∀ k,k≤0→(u k↔RankPrefix u 0 k) := by
+      intro k hk
+      have z : k=0 := by omega
+      simp [z,H,RankPrefix]
+    rw [sym_prime_count_eq_on_bounded_ranks e,sym_prefix_zero_count]
+    decide
+
+theorem symmetric_cube_one_upper (u : Nat→Prop) :
+    PrimeCount (n := 1) (Sym u)≤1 := by
+  have band (a b : Nat) (ab : a≤b) (bn : b≤1) (cap : ShapeMass 1 a b≤1)
+      (e : ∀ k,k≤1→(u k↔FullRankBand a b k)) :
+      PrimeCount (n := 1) (Sym u)≤1 := by
+    rw [sym_prime_count_eq_on_bounded_ranks e,sym_single_band_count ab bn]
+    exact cap
+  by_cases L : u 0 <;> by_cases R : u 1
+  · apply band 0 1 (by decide) (by decide) (by decide)
+    intro k hk
+    have e : k=0 ∨ k=1 := by omega
+    rcases e with e|e <;> simp [e,FullRankBand,L,R]
+  · apply band 0 0 (by decide) (by decide) (by decide)
+    intro k hk
+    have e : k=0 ∨ k=1 := by omega
+    rcases e with e|e <;> simp [e,FullRankBand,L,R]
+  · apply band 1 1 (by decide) (by decide) (by decide)
+    intro k hk
+    have e : k=0 ∨ k=1 := by omega
+    rcases e with e|e <;> simp [e,FullRankBand,L,R]
+  · have e : ∀ k,k≤1→(u k↔RankPrefix u 0 k) := by
+      intro k hk
+      have eq : k=0 ∨ k=1 := by omega
+      rcases eq with e|e <;> simp [e,RankPrefix,L,R]
+    rw [sym_prime_count_eq_on_bounded_ranks e,sym_prefix_zero_count]
+    decide
+
+theorem symmetric_cube_two_upper (u : Nat→Prop) :
+    PrimeCount (n := 2) (Sym u)≤2 := by
+  have band (a b : Nat) (ab : a≤b) (bn : b≤2) (cap : ShapeMass 2 a b≤2)
+      (e : ∀ k,k≤2→(u k↔FullRankBand a b k)) :
+      PrimeCount (n := 2) (Sym u)≤2 := by
+    rw [sym_prime_count_eq_on_bounded_ranks e,sym_single_band_count ab bn]
+    exact cap
+  by_cases L : u 0 <;> by_cases M : u 1 <;> by_cases R : u 2
+  · apply band 0 2 (by decide) (by decide) (by decide)
+    intro k hk
+    have e : k=0 ∨ k=1 ∨ k=2 := by omega
+    rcases e with e|e|e <;> simp [e,FullRankBand,L,M,R]
+  · apply band 0 1 (by decide) (by decide) (by decide)
+    intro k hk
+    have e : k=0 ∨ k=1 ∨ k=2 := by omega
+    rcases e with e|e|e <;> simp [e,FullRankBand,L,M,R]
+  · have e : ∀ k,k≤2→(u k↔FullRankBand 0 0 k ∨ FullRankBand 2 2 k) := by
+      intro k hk
+      have eq : k=0 ∨ k=1 ∨ k=2 := by omega
+      rcases eq with e|e|e <;> simp [e,FullRankBand,L,M,R]
+    rw [sym_prime_count_eq_on_bounded_ranks e,
+      sym_two_separated_bands_count (by decide : 0≤0) (by decide : 0+1<2)
+        (by decide : 2≤2) (by decide : 2≤2)]
+    decide
+  · apply band 0 0 (by decide) (by decide) (by decide)
+    intro k hk
+    have e : k=0 ∨ k=1 ∨ k=2 := by omega
+    rcases e with e|e|e <;> simp [e,FullRankBand,L,M,R]
+  · apply band 1 2 (by decide) (by decide) (by decide)
+    intro k hk
+    have e : k=0 ∨ k=1 ∨ k=2 := by omega
+    rcases e with e|e|e <;> simp [e,FullRankBand,L,M,R]
+  · apply band 1 1 (by decide) (by decide) (by decide)
+    intro k hk
+    have e : k=0 ∨ k=1 ∨ k=2 := by omega
+    rcases e with e|e|e <;> simp [e,FullRankBand,L,M,R]
+  · apply band 2 2 (by decide) (by decide) (by decide)
+    intro k hk
+    have e : k=0 ∨ k=1 ∨ k=2 := by omega
+    rcases e with e|e|e <;> simp [e,FullRankBand,L,M,R]
+  · have e : ∀ k,k≤2→(u k↔RankPrefix u 0 k) := by
+      intro k hk
+      have eq : k=0 ∨ k=1 ∨ k=2 := by omega
+      rcases eq with e|e|e <;> simp [e,RankPrefix,L,M,R]
+    rw [sym_prime_count_eq_on_bounded_ranks e,sym_prefix_zero_count]
+    decide
+
+theorem symmetric_optimum_exact_greedy_formula_all {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) :
+    PrimeCount (n := n) (Sym u)=SymmetricBalancedMaximum n := by
+  by_cases n3 : 3≤n
+  · exact symmetric_optimum_exact_greedy_formula opt n3
+  have dims : n=0 ∨ n=1 ∨ n=2 := by omega
+  rcases dims with h|h|h <;> subst n
+  · have lb := opt (FullRankBand 0 0)
+    change PrimeCount (n := 0) (Sym (FullRankBand 0 0))≤_ at lb
+    rw [sym_single_band_count (by decide : 0≤0) (by decide : 0≤0)] at lb
+    change 1≤PrimeCount (n := 0) (Sym u) at lb
+    have v : SymmetricBalancedMaximum 0=1 := by
+      change ShapeMass 0 0 0+(GreedyTailMass 0 0+GreedyTailMass 0 0)=1
+      rw [GreedyTailMass] <;> decide
+    rw [v]
+    exact Nat.le_antisymm (symmetric_cube_zero_upper u) lb
+  · have lb := opt (FullRankBand 0 0)
+    change PrimeCount (n := 1) (Sym (FullRankBand 0 0))≤_ at lb
+    rw [sym_single_band_count (by decide : 0≤0) (by decide : 0≤1)] at lb
+    change 1≤PrimeCount (n := 1) (Sym u) at lb
+    have v : SymmetricBalancedMaximum 1=1 := by
+      change ShapeMass 1 0 0+(GreedyTailMass 1 0+GreedyTailMass 1 0)=1
+      rw [GreedyTailMass] <;> decide
+    rw [v]
+    exact Nat.le_antisymm (symmetric_cube_one_upper u) lb
+  · have lb := opt (FullRankBand 1 1)
+    change PrimeCount (n := 2) (Sym (FullRankBand 1 1))≤_ at lb
+    rw [sym_single_band_count (by decide : 1≤1) (by decide : 1≤2)] at lb
+    change 2≤PrimeCount (n := 2) (Sym u) at lb
+    have v : SymmetricBalancedMaximum 2=2 := by
+      change ShapeMass 2 1 1+(GreedyTailMass 2 0+GreedyTailMass 2 0)=2
+      rw [GreedyTailMass] <;> decide
+    rw [v]
+    exact Nat.le_antisymm (symmetric_cube_two_upper u) lb
+
+theorem symmetric_exact_maximum_attained_greedy (n : Nat) :
+    (∃ u : Nat→Prop, PrimeCount (n := n) (Sym u)=SymmetricBalancedMaximum n) ∧
+    (∀ v : Nat→Prop, PrimeCount (n := n) (Sym v)≤SymmetricBalancedMaximum n) := by
+  obtain ⟨u,hu⟩ := symmetric_maximum_attained n
+  have h := symmetric_optimum_exact_greedy_formula_all hu
+  exact ⟨⟨u,h⟩,fun v=>h ▸ hu v⟩
+
+#print axioms sym_prime_count_eq_on_bounded_ranks
+#print axioms symmetric_cube_zero_upper
+#print axioms symmetric_cube_one_upper
+#print axioms symmetric_cube_two_upper
+#print axioms symmetric_optimum_exact_greedy_formula_all
+#print axioms symmetric_exact_maximum_attained_greedy
+
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+def GreedyTailRanks (tie : Prop) : Nat→Nat→Prop
+  | 0, _ => False
+  | 1, r => r=0
+  | 2, r => r=1 ∨ (r=0 ∧ tie)
+  | m+3, r => FullRankBand ((m+3)/2) (m+2) r ∨ GreedyTailRanks tie (((m+3)/2)-1) r
+termination_by m _ => m
+decreasing_by omega
+
+theorem sym_prefix_last_run_decomposition {u : Nat→Prop} {a b : Nat}
+    (ab : a≤b) (off : 0<a→¬u (a-1)) (body : ∀ k,a≤k→k≤b→u k) :
+    RankPrefix u (b+1)=(fun k=>FullRankBand a b k ∨ RankPrefix u (a-1) k) := by
+  funext k
+  apply propext
+  constructor
+  · rintro ⟨uk,bk⟩
+    by_cases ha : a≤k
+    · exact Or.inl ⟨ha,by omega⟩
+    · have lt : k<a-1 := by
+        by_cases he : k=a-1
+        · exact (off (by omega) (he ▸ uk)).elim
+        · omega
+      exact Or.inr ⟨uk,lt⟩
+  · rintro (⟨l,h⟩|⟨uk,lk⟩)
+    · exact ⟨body _ l h,by omega⟩
+    · exact ⟨uk,by omega⟩
+
+theorem symmetric_optimal_half_prefix_follows_greedy_ranks {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) (m : Nat)
+    (last : ∀ k,m=k+1→2*k≤n ∧ u k ∧ (k<n→¬u (k+1))) :
+    RankPrefix u m=GreedyTailRanks (u 0) m := by
+  induction m using Nat.strongRecOn with
+  | ind m ih =>
+    cases m with
+    | zero =>
+      funext k
+      apply propext
+      rw [GreedyTailRanks]
+      exact ⟨fun H=>(Nat.not_lt_zero _) H.2,fun H=>H.elim⟩
+    | succ k =>
+      cases k with
+      | zero =>
+        have H := (last 0 rfl).2.1
+        funext t
+        apply propext
+        rw [GreedyTailRanks]
+        exact ⟨fun e=>by have h := e.2; omega,fun e=>⟨e.symm ▸ H,by omega⟩⟩
+      | succ k =>
+        cases k with
+        | zero =>
+          have H := (last 1 rfl).2.1
+          funext t
+          apply propext
+          rw [GreedyTailRanks]
+          constructor
+          · rintro ⟨ut,lt⟩
+            rcases (show t=1 ∨ t=0 by omega) with e|e
+            · exact Or.inl e
+            · exact Or.inr ⟨e,e ▸ ut⟩
+          · rintro (e|⟨e,ut⟩)
+            · exact ⟨e.symm ▸ H,by omega⟩
+            · exact ⟨e.symm ▸ ut,by omega⟩
+        | succ k =>
+          change (∀ j,k+3=j+1→2*j≤n ∧ u j ∧ (j<n→¬u (j+1))) at last
+          change RankPrefix u (k+3)=GreedyTailRanks (u 0) (k+3)
+          obtain ⟨kh,uk,off⟩ := last (k+2) (by omega)
+          have kn : k+2+1≤n := by omega
+          obtain ⟨a,al,body,aoff⟩ := left_run_profile_exists kn (u := u)
+            ⟨by omega,by rwa [show k+2+1-1=k+2 by omega]⟩
+          have ak : a≤k+2 := by omega
+          have inside (t : Nat) (lo : a≤t) (hi : t≤k+2) : u t := body t lo (by omega)
+          obtain ⟨p,lp,hp⟩ := bridge_shape_exists ak (by omega : k+2≤n)
+          have hprime : Prime (Sym u) p := by
+            apply prime_sym_iff.mpr
+            rw [lp,hp]
+            exact ⟨inside,aoff,off⟩
+          have e : a=(k+3)/2 := by
+            have h := symmetric_left_half_run_central_start opt hn hprime (by rwa [hp]) (by rw [hp]; omega)
+            rwa [lp,hp] at h
+          have old (i : Nat) (hi : a-1=i+1) : 2*i≤n ∧ u i ∧ (i<n→¬u (i+1)) := by
+            have no := aoff (by omega)
+            have no' : ¬u (i+1) := by rwa [←hi]
+            have yes : u i := by
+              by_cases H : u i
+              · exact H
+              · exact (symmetric_optimal_no_consecutive_false_ranks opt (by omega) H no').elim
+            exact ⟨by omega,yes,fun _=>no'⟩
+          have sub := ih (a-1) (by omega) old
+          have done : GreedyTailRanks (u 0) (k+3) =
+              (fun j=>FullRankBand ((k+3)/2) (k+2) j ∨ GreedyTailRanks (u 0) (((k+3)/2)-1) j) := by
+            funext j
+            rw [GreedyTailRanks]
+          calc
+            _ = (fun j=>FullRankBand a (k+2) j ∨ RankPrefix u (a-1) j) :=
+              sym_prefix_last_run_decomposition ak aoff inside
+            _ = _ := by rw [sub,e,done]
+
+theorem symmetric_optimal_left_flank_ranks {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) {p : Face n} (hp : Prime (Sym u) p)
+    (ha : 2*(Lo p-2)≤n) :
+    RankPrefix u (Lo p-1)=GreedyTailRanks (u 0) (Lo p-1) := by
+  apply symmetric_optimal_half_prefix_follows_greedy_ranks opt hn
+  intro k e
+  have pp := hi_le_n p
+  have leg := lo_le_hi p
+  have off := (prime_sym_iff.mp hp).2.1 (by omega)
+  have ff : ¬u (k+1) := by rwa [←e]
+  have on : u k := by
+    by_cases h : u k
+    · exact h
+    · exact (symmetric_optimal_no_consecutive_false_ranks opt (by omega) h ff).elim
+  exact ⟨by omega,on,fun _=>ff⟩
+
+theorem symmetric_optimum_all_ranks_from_peak {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) :
+    ∃ a b : Nat, a<b ∧ b≤n ∧ b-a=n/3 ∧
+      ((a=(n+1)/3 ∧ n-b=(n+2)/3) ∨ (a=(n+2)/3 ∧ n-b=(n+1)/3)) ∧
+      (∀ k,k≤n→(u k↔GreedyTailRanks (u 0) (a-1) k ∨ FullRankBand a b k ∨
+        GreedyTailRanks (u n) (n-b-1) (n-k))) := by
+  obtain ⟨p,hp,w,margins,_⟩ := symmetric_optimal_exact_peak_shape opt hn
+  let a := Lo p
+  let b := Hi p
+  have bn : b≤n := hi_le_n p
+  have ab : a≤b := lo_le_hi p
+  change b-a=n/3 at w
+  change (a=(n+1)/3 ∧ n-b=(n+2)/3) ∨ (a=(n+2)/3 ∧ n-b=(n+1)/3) at margins
+  have hL : 2*(a-2)≤n := by rcases margins with ⟨X,Y⟩|⟨X,Y⟩ <;> omega
+  have hR : 2*(n-b-2)≤n := by rcases margins with ⟨X,Y⟩|⟨X,Y⟩ <;> omega
+  have pR : Prime (Sym (fun k=>u (n-k))) (NegFace p) := by
+    rw [←refl_sym]
+    exact prime_reflect.mpr hp
+  have left := symmetric_optimal_left_flank_ranks opt hn hp hL
+  have right := symmetric_optimal_left_flank_ranks (score_reflect_optimal_profile opt) hn pR
+    (by rwa [lo_neg_face])
+  rw [lo_neg_face,Nat.sub_zero] at right
+  change RankPrefix u (a-1)=GreedyTailRanks (u 0) (a-1) at left
+  change RankPrefix (fun k=>u (n-k)) (n-b-1)=GreedyTailRanks (u n) (n-b-1) at right
+  obtain ⟨body,lo,hi⟩ := prime_sym_iff.mp hp
+  change ∀ k,a≤k→k≤b→u k at body
+  change 0<a→¬u (a-1) at lo
+  change b<n→¬u (b+1) at hi
+  refine ⟨a,b,by omega,bn,w,margins,?_⟩
+  intro k kn
+  rw [←left,←right]
+  change u k ↔ u k ∧ k<a-1 ∨ (a≤k ∧ k≤b) ∨ u (n-(n-k)) ∧ n-k<n-b-1
+  rw [show n-(n-k)=k by omega]
+  constructor
+  · intro uk
+    by_cases l : k<a
+    · have lv : k<a-1 := by
+        by_cases E : k=a-1
+        · exact (lo (by omega) (E ▸ uk)).elim
+        · omega
+      exact Or.inl ⟨uk,lv⟩
+    · by_cases r : k≤b
+      · exact Or.inr (Or.inl ⟨by omega,r⟩)
+      · have rv : n-k<n-b-1 := by
+          by_cases E : k=b+1
+          · exact (hi (by omega) (E ▸ uk)).elim
+          · omega
+        exact Or.inr (Or.inr ⟨uk,rv⟩)
+  · rintro (⟨uk,_⟩|⟨l,r⟩|⟨uk,_⟩)
+    · exact uk
+    · exact body _ l r
+    · exact uk
+
+#print axioms GreedyTailRanks
+#print axioms sym_prefix_last_run_decomposition
+#print axioms symmetric_optimal_half_prefix_follows_greedy_ranks
+#print axioms symmetric_optimal_left_flank_ranks
+#print axioms symmetric_optimum_all_ranks_from_peak
+
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+theorem greedy_tail_ranks_support (tie : Prop) (m r : Nat) :
+    GreedyTailRanks tie m r→r<m := by
+  induction m using Nat.strongRecOn with
+  | ind m ih =>
+    cases m with
+    | zero =>
+      rw [GreedyTailRanks]
+      exact False.elim
+    | succ j =>
+      cases j with
+      | zero =>
+        rw [GreedyTailRanks]
+        omega
+      | succ j =>
+        cases j with
+        | zero =>
+          rw [GreedyTailRanks]
+          omega
+        | succ j =>
+          change GreedyTailRanks tie (j+3) r→r<j+3
+          rw [GreedyTailRanks]
+          rintro (⟨_,h⟩|h)
+          · omega
+          · have H := ih (((j+3)/2)-1) (by omega) h
+            omega
+
+theorem rank_prefix_plus_band_count {n a b : Nat} {left : Nat→Prop}
+    (ab : a≤b) (bn : b≤n) (support : ∀ k,left k→k<a-1) :
+    PrimeCount (n := n) (Sym (fun k=>FullRankBand a b k ∨ left k)) =
+      ShapeMass n a b+PrimeCount (n := n) (Sym left) := by
+  have l : 0<a→¬(FullRankBand a b (a-1) ∨ left (a-1)) := by
+    intro h
+    rintro (⟨j,_⟩|j)
+    · omega
+    · have jj := support _ j
+      omega
+  have r : b<n→¬(FullRankBand a b (b+1) ∨ left (b+1)) := by
+    intro _
+    rintro (⟨_,j⟩|j)
+    · omega
+    · have jj := support _ j
+      omega
+  have I : InsideRankBand (fun k=>FullRankBand a b k ∨ left k) a b=FullRankBand a b := by
+    funext k
+    apply propext
+    exact ⟨fun h=>h.2,fun h=>⟨Or.inl h,h⟩⟩
+  have O : OutsideRankBand (fun k=>FullRankBand a b k ∨ left k) a b=left := by
+    funext k
+    apply propext
+    constructor
+    · rintro ⟨(⟨l,r⟩|h),out⟩
+      · omega
+      · exact h
+    · intro h
+      have j := support k h
+      exact ⟨Or.inr h,Or.inl (by omega)⟩
+  rw [sym_prime_count_split_window ab l r,I,O,sym_single_band_count ab bn]
+
+theorem greedy_tail_ranks_count {n : Nat} (tie : Prop) (m : Nat) (hm : m≤n+1) :
+    PrimeCount (n := n) (Sym (GreedyTailRanks tie m))=GreedyTailMass n m := by
+  induction m using Nat.strongRecOn with
+  | ind m ih =>
+    cases m with
+    | zero =>
+      rw [GreedyTailMass]
+      have e : GreedyTailRanks tie 0=RankPrefix (fun _=>True) 0 := by
+        funext k
+        apply propext
+        rw [GreedyTailRanks]
+        exact ⟨fun H=>H.elim,fun H=>(Nat.not_lt_zero _) H.2⟩
+      rw [e,sym_prefix_zero_count]
+    | succ j =>
+      cases j with
+      | zero =>
+        have e : GreedyTailRanks tie 1=FullRankBand 0 0 := by
+          funext k
+          apply propext
+          rw [GreedyTailRanks]
+          unfold FullRankBand
+          omega
+        rw [e,sym_single_band_count (by decide : 0≤0) (Nat.zero_le n),GreedyTailMass]
+        change ShapeMass n 0 0=ShapeMass n 0 0+GreedyTailMass n 0
+        rw [GreedyTailMass,Nat.add_zero]
+      | succ j =>
+        cases j with
+        | zero =>
+          have hn : 1≤n := by omega
+          have rhs : GreedyTailMass n 2=ShapeMass n 1 1 := by
+            rw [GreedyTailMass]
+            change ShapeMass n 1 1+GreedyTailMass n 0=ShapeMass n 1 1
+            rw [GreedyTailMass,Nat.add_zero]
+          rw [rhs]
+          by_cases T : tie
+          · have e : GreedyTailRanks tie 2=FullRankBand 0 1 := by
+              funext k
+              apply propext
+              rw [GreedyTailRanks]
+              simp [T,FullRankBand]
+              omega
+            rw [e,sym_single_band_count (by decide : 0≤1) hn]
+            simpa using (shape_mass_up_bottom_ratio (n := n) (a := 0) (b := 1) (by decide))
+          · have e : GreedyTailRanks tie 2=FullRankBand 1 1 := by
+              funext k
+              apply propext
+              rw [GreedyTailRanks]
+              simp [T,FullRankBand]
+              omega
+            rw [e,sym_single_band_count (by decide : 1≤1) hn]
+        | succ j =>
+          change j+3≤n+1 at hm
+          let a := (j+3)/2
+          change PrimeCount (n := n) (Sym (GreedyTailRanks tie (j+3)))=GreedyTailMass n (j+3)
+          have e : GreedyTailRanks tie (j+3) =
+              (fun k=>FullRankBand a (j+2) k ∨ GreedyTailRanks tie (a-1) k) := by
+            funext k
+            rw [GreedyTailRanks]
+          have hj : a-1<j+3 := by dsimp [a]; omega
+          have hx : a-1≤n+1 := by dsimp [a]; omega
+          have H := ih (a-1) hj hx
+          rw [e,rank_prefix_plus_band_count (by dsimp [a]; omega : a≤j+2) (by omega : j+2≤n)
+            (greedy_tail_ranks_support tie (a-1)),H,GreedyTailMass]
+
+def GreedyPeakProfile (n a b : Nat) (leftTie rightTie : Prop) (k : Nat) : Prop :=
+  GreedyTailRanks leftTie (a-1) k ∨ FullRankBand a b k ∨ GreedyTailRanks rightTie (n-b-1) (n-k)
+
+theorem greedy_peak_profile_left_prefix {n a b : Nat} (ab : a≤b) (_bn : b≤n)
+    (leftTie rightTie : Prop) :
+    RankPrefix (GreedyPeakProfile n a b leftTie rightTie) (a-1)=GreedyTailRanks leftTie (a-1) := by
+  funext k
+  apply propext
+  constructor
+  · rintro ⟨(h|⟨l,_⟩|r),u⟩
+    · exact h
+    · omega
+    · have v := greedy_tail_ranks_support _ _ _ r
+      omega
+  · intro H
+    exact ⟨Or.inl H,greedy_tail_ranks_support _ _ _ H⟩
+
+theorem greedy_peak_profile_right_prefix {n a b : Nat} (ab : a≤b) (_bn : b≤n)
+    (leftTie rightTie : Prop) :
+    RankPrefix (fun k=>GreedyPeakProfile n a b leftTie rightTie (n-k)) (n-b-1)=
+      GreedyTailRanks rightTie (n-b-1) := by
+  funext k
+  apply propext
+  constructor
+  · rintro ⟨(l|⟨_,r⟩|u),v⟩
+    · have h := greedy_tail_ranks_support _ _ _ l
+      omega
+    · omega
+    · rwa [show n-(n-k)=k by omega] at u
+  · intro H
+    have l := greedy_tail_ranks_support _ _ _ H
+    refine ⟨Or.inr (Or.inr ?_),l⟩
+    rwa [show n-(n-k)=k by omega]
+
+theorem greedy_peak_profile_central_prime {n a b : Nat} {p : Face n}
+    (pa : Lo p=a) (pb : Hi p=b) (leftTie rightTie : Prop) :
+    Prime (Sym (GreedyPeakProfile n a b leftTie rightTie)) p := by
+  have lh := lo_le_hi p
+  have ph := hi_le_n p
+  rw [pa,pb] at lh
+  rw [pb] at ph
+  apply prime_sym_iff.mpr
+  rw [pa,pb]
+  refine ⟨fun k l r=>Or.inr (Or.inl ⟨l,r⟩),?_,?_⟩
+  · intro ha
+    rintro (h|⟨l,_⟩|r)
+    · exact (Nat.lt_irrefl _ (greedy_tail_ranks_support _ _ _ h)).elim
+    · omega
+    · have q := greedy_tail_ranks_support _ _ _ r
+      omega
+  · intro hb
+    rintro (h|⟨_,r⟩|z)
+    · have q := greedy_tail_ranks_support _ _ _ h
+      omega
+    · omega
+    · have q := greedy_tail_ranks_support _ _ _ z
+      omega
+
+theorem greedy_peak_profile_count {n a b : Nat} (ab : a<b) (bn : b≤n)
+    (leftTie rightTie : Prop) :
+    PrimeCount (n := n) (Sym (GreedyPeakProfile n a b leftTie rightTie)) =
+      ShapeMass n a b+(GreedyTailMass n (a-1)+GreedyTailMass n (n-b-1)) := by
+  obtain ⟨p,pa,pb⟩ := bridge_shape_exists (by omega : a≤b) bn
+  have hp := greedy_peak_profile_central_prime pa pb leftTie rightTie
+  rw [symmetric_positive_run_count_split hp (by rwa [pa,pb]),pa,pb,
+    greedy_peak_profile_left_prefix (by omega) bn,greedy_peak_profile_right_prefix (by omega) bn,
+    greedy_tail_ranks_count _ _ (by omega),greedy_tail_ranks_count _ _ (by omega)]
+
+theorem symmetric_optimizer_iff_greedy_peaks {n : Nat} (hn : 3≤n) (u : Nat→Prop) :
+    SymOptimal (AllFaces n) u ↔
+    ∃ a b : Nat, ∃ lt rt : Prop, a<b ∧ b≤n ∧ b-a=n/3 ∧
+      ((a=(n+1)/3 ∧ n-b=(n+2)/3) ∨ (a=(n+2)/3 ∧ n-b=(n+1)/3)) ∧
+      (∀ k,k≤n→(u k↔GreedyPeakProfile n a b lt rt k)) := by
+  constructor
+  · intro opt
+    obtain ⟨a,b,h,bn,w,marge,profile⟩ := symmetric_optimum_all_ranks_from_peak opt hn
+    exact ⟨a,b,u 0,u n,h,bn,w,marge,profile⟩
+  · rintro ⟨a,b,lt,rt,ab,bn,w,marge,profile⟩
+    have mass : PrimeCount (n := n) (Sym u)=SymmetricBalancedMaximum n := by
+      rw [sym_prime_count_eq_on_bounded_ranks profile,greedy_peak_profile_count ab bn]
+      unfold SymmetricBalancedMaximum
+      rcases marge with ⟨A,C⟩|⟨C,A⟩
+      · have B : b=(n+1)/3+n/3 := by omega
+        rw [C,A,B]
+      · have B : n-a=(n+1)/3+n/3 := by omega
+        rw [shape_mass_reflection (by omega) bn,A,B,C]
+        omega
+    intro v
+    have H := (symmetric_exact_maximum_attained_greedy n).2 v
+    rw [←mass] at H
+    exact H
+
+#print axioms greedy_tail_ranks_support
+#print axioms rank_prefix_plus_band_count
+#print axioms greedy_tail_ranks_count
+#print axioms GreedyPeakProfile
+#print axioms greedy_peak_profile_left_prefix
+#print axioms greedy_peak_profile_right_prefix
+#print axioms greedy_peak_profile_central_prime
+#print axioms greedy_peak_profile_count
+#print axioms symmetric_optimizer_iff_greedy_peaks
+
+end PrimeFlipRankAdd
