@@ -1,0 +1,218 @@
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+def ClipBelow {n : Nat} (f : Vertex n→Prop) (t : Nat) : Vertex n→Prop :=
+  fun x=>f x ∧ Rank x<t
+
+def ClipAbove {n : Nat} (f : Vertex n→Prop) (t : Nat) : Vertex n→Prop :=
+  fun x=>f x ∧ t<Rank x
+
+theorem implicant_avoids_barrier {n : Nat} {f : Vertex n→Prop} {t : Nat}
+    (off : ∀ x, Rank x=t→¬f x) {q : Face n} (imp : Imp f q) :
+    Hi q<t ∨ t<Lo q := by
+  apply Classical.byContradiction
+  intro bad
+  have l : Lo q≤t := by have no := fun h:t<Lo q=>bad (Or.inr h); omega
+  have h : t≤Hi q := by have no := fun h:Hi q<t=>bad (Or.inl h); omega
+  obtain ⟨x,hx,r⟩ := rank_achieved q t l h
+  exact off x r (imp x hx)
+
+theorem clip_below_prime_iff {n : Nat} {f : Vertex n→Prop} {t : Nat}
+    (off : ∀ x, Rank x=t→¬f x) {q : Face n} :
+    Prime (ClipBelow f t) q ↔ Prime f q ∧ Hi q<t := by
+  constructor
+  · intro p
+    have hi : Hi q<t := (p.1 _ (hiV_fits q)).2
+    refine ⟨⟨fun x h=>(p.1 x h).1,?_⟩,hi⟩
+    intro i b hb ht
+    apply p.2 i b hb
+    rcases implicant_avoids_barrier off ht with (h|h)
+    · intro x hx
+      have rr := (rank_fits hx).2
+      exact ⟨ht x hx,by omega⟩
+    · have a := (rank_fits (fits_relax i (hiV_fits q))).1
+      change Lo (Relax q i)≤Hi q at a
+      omega
+  · rintro ⟨p,hi⟩
+    refine ⟨?_,?_⟩
+    · intro x h
+      have rr := (rank_fits h).2
+      exact ⟨p.1 x h,by omega⟩
+    · intro i b hb hp
+      exact p.2 i b hb (fun x h=>(hp x h).1)
+
+theorem clip_above_prime_iff {n : Nat} {f : Vertex n→Prop} {t : Nat}
+    (off : ∀ x, Rank x=t→¬f x) {q : Face n} :
+    Prime (ClipAbove f t) q ↔ Prime f q ∧ t<Lo q := by
+  constructor
+  · intro p
+    have lo : t<Lo q := (p.1 _ (loV_fits q)).2
+    refine ⟨⟨fun x h=>(p.1 x h).1,?_⟩,lo⟩
+    intro i b hb ht
+    apply p.2 i b hb
+    rcases implicant_avoids_barrier off ht with (h|h)
+    · have a := (rank_fits (fits_relax i (loV_fits q))).2
+      change Lo q≤Hi (Relax q i) at a
+      omega
+    · intro x hx
+      have rr := (rank_fits hx).1
+      exact ⟨ht x hx,by omega⟩
+  · rintro ⟨p,lo⟩
+    refine ⟨?_,?_⟩
+    · intro x h
+      have rr := (rank_fits h).1
+      exact ⟨p.1 x h,by omega⟩
+    · intro i b hb hp
+      exact p.2 i b hb (fun x h=>(hp x h).1)
+
+theorem prime_count_splits_at_empty_rank {n : Nat} {f : Vertex n→Prop} {t : Nat}
+    (off : ∀ x, Rank x=t→¬f x) :
+    PrimeCount f=PrimeCount (ClipBelow f t)+PrimeCount (ClipAbove f t) := by
+  rw [prime_count_indicator_total,prime_count_indicator_total,prime_count_indicator_total,←total_add]
+  apply total_pointwise_eq
+  intro q _
+  have eq : Prime f q ↔ Prime (ClipBelow f t) q ∨ Prime (ClipAbove f t) q := by
+    rw [clip_below_prime_iff off,clip_above_prime_iff off]
+    constructor
+    · intro p
+      rcases implicant_avoids_barrier off p.1 with h|h
+      · exact Or.inl ⟨p,h⟩
+      · exact Or.inr ⟨p,h⟩
+    · rintro (⟨p,_⟩|⟨p,_⟩) <;> exact p
+  rw [ind_congr eq]
+  apply ind_disjoint_or
+  rw [clip_below_prime_iff off,clip_above_prime_iff off]
+  rintro ⟨⟨_,h⟩,⟨_,l⟩⟩
+  have := lo_le_hi q
+  omega
+
+def RankBatch {n : Nat} (u : Nat→Prop) (A : Nat→Vertex n→Prop) (s : List Nat) : Vertex n→Prop :=
+  fun x=>u (Rank x) ∨ ∃ t∈s, Rank x=t ∧ A t x
+
+theorem rank_batch_nil {n : Nat} (u : Nat→Prop) (A : Nat→Vertex n→Prop) :
+    RankBatch u A []=Sym u := by
+  funext x
+  exact propext (by simp [RankBatch,Sym])
+
+theorem rank_batch_singleton {n : Nat} (u : Nat→Prop) (A : Nat→Vertex n→Prop) (t : Nat) :
+    RankBatch u A [t]=RankedAdd u t (A t) := by
+  funext x
+  exact propext (by simp [RankBatch,RankedAdd])
+
+theorem score_batch_disjoint_boundary {n : Nat} (u : Nat→Prop) (A : Nat→Vertex n→Prop)
+    (a z : Nat) (s : List Nat) (left : a<z) (right : ∀ t∈s, z<t) (off : ¬u z) :
+    PrimeCount (RankBatch u A (a::s))+PrimeCount (n := n) (Sym u) =
+      PrimeCount (RankedAdd u a (A a))+PrimeCount (RankBatch u A s) := by
+  let f0 : Vertex n→Prop := Sym u
+  let f1 := RankedAdd u a (A a)
+  let f2 := RankBatch u A s
+  let f3 := RankBatch u A (a::s)
+  have no0 (x : Vertex n) (rr : Rank x=z) : ¬f0 x := by
+    change ¬u (Rank x)
+    rwa [rr]
+  have no1 (x : Vertex n) (rr : Rank x=z) : ¬f1 x := by
+    rintro (h|⟨r,_⟩)
+    · exact no0 x rr h
+    · omega
+  have no2 (x : Vertex n) (rr : Rank x=z) : ¬f2 x := by
+    rintro (h|⟨t,ht,r,_⟩)
+    · exact no0 x rr h
+    · have := right t ht
+      omega
+  have no3 (x : Vertex n) (rr : Rank x=z) : ¬f3 x := by
+    rintro (h|⟨t,ht,r,_⟩)
+    · exact no0 x rr h
+    · rcases List.mem_cons.mp ht with h|h
+      · omega
+      · have := right t h
+        omega
+  have lo3 : ClipBelow f3 z=ClipBelow f1 z := by
+    funext x
+    apply propext
+    constructor
+    · rintro ⟨h,lo⟩
+      refine ⟨?_,lo⟩
+      rcases h with (h|⟨t,ht,r,hs⟩)
+      · exact Or.inl h
+      · rcases List.mem_cons.mp ht with h|h
+        · exact Or.inr ⟨r.trans h,by rwa [h] at hs⟩
+        · have := right t h
+          omega
+    · rintro ⟨h,lo⟩
+      refine ⟨?_,lo⟩
+      rcases h with (h|⟨r,hs⟩)
+      · exact Or.inl h
+      · exact Or.inr ⟨a,List.mem_cons_self,r,hs⟩
+  have hi3 : ClipAbove f3 z=ClipAbove f2 z := by
+    funext x
+    apply propext
+    constructor
+    · rintro ⟨h,hi⟩
+      refine ⟨?_,hi⟩
+      rcases h with (h|⟨t,ht,r,hs⟩)
+      · exact Or.inl h
+      · rcases List.mem_cons.mp ht with h|h
+        · omega
+        · exact Or.inr ⟨t,h,r,hs⟩
+    · rintro ⟨h,hi⟩
+      refine ⟨?_,hi⟩
+      rcases h with (h|⟨t,ht,r,hs⟩)
+      · exact Or.inl h
+      · exact Or.inr ⟨t,List.mem_cons_of_mem _ ht,r,hs⟩
+  have lo2 : ClipBelow f2 z=ClipBelow f0 z := by
+    funext x
+    apply propext
+    constructor
+    · rintro ⟨h,lo⟩
+      rcases h with (h|⟨t,ht,r,_⟩)
+      · exact ⟨h,lo⟩
+      · have := right t ht
+        omega
+    · exact fun h=>⟨Or.inl h.1,h.2⟩
+  have hi1 : ClipAbove f1 z=ClipAbove f0 z := by
+    funext x
+    apply propext
+    constructor
+    · rintro ⟨h,hi⟩
+      rcases h with (h|⟨r,_⟩)
+      · exact ⟨h,hi⟩
+      · omega
+    · exact fun h=>⟨Or.inl h.1,h.2⟩
+  change PrimeCount f3+PrimeCount f0=PrimeCount f1+PrimeCount f2
+  rw [prime_count_splits_at_empty_rank no3,prime_count_splits_at_empty_rank no0,
+    prime_count_splits_at_empty_rank no1,prime_count_splits_at_empty_rank no2,lo3,hi3,lo2,hi1]
+  ac_rfl
+
+theorem separated_triangle_free_rank_batch_stable {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (A : Nat→Vertex n→Prop) (s : List Nat)
+    (ordered : s.Pairwise (fun a b=>∃ z, a<z ∧ z<b ∧ ¬u z))
+    (valid : ∀ t∈s, t≤n ∧ ¬u t ∧ (∀ x, A t x→Rank x=t) ∧ LocalCapTwo (A t)) :
+    PrimeCount (RankBatch u A s)≤PrimeCount (n := n) (Sym u) := by
+  induction s with
+  | nil => rw [rank_batch_nil]; exact Nat.le_refl _
+  | cons a s ih =>
+    obtain ⟨head,tail⟩ := List.pairwise_cons.mp ordered
+    obtain ⟨an,ao,av,ac⟩ := valid a List.mem_cons_self
+    have bound := triangle_free_single_rank_at_symmetric_optimum an ao opt (A a) av ac
+    cases s with
+    | nil => simpa only [rank_batch_singleton] using bound
+    | cons b s =>
+      obtain ⟨z,l,r,off⟩ := head b List.mem_cons_self
+      have sep : ∀ k∈b::s, z<k := by
+        intro k hk
+        rcases List.mem_cons.mp hk with (q|q)
+        · simpa [q] using r
+        · obtain ⟨w,lw,rw,_⟩ := (List.pairwise_cons.mp tail).1 k q
+          omega
+      have e := score_batch_disjoint_boundary u A a z (b::s) l sep off
+      have pt := ih tail (fun t h=>valid t (List.mem_cons_of_mem _ h))
+      omega
+
+#print axioms implicant_avoids_barrier
+#print axioms clip_below_prime_iff
+#print axioms clip_above_prime_iff
+#print axioms prime_count_splits_at_empty_rank
+#print axioms score_batch_disjoint_boundary
+#print axioms separated_triangle_free_rank_batch_stable
+end PrimeFlipRankAdd

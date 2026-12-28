@@ -1,0 +1,3 @@
+Agent: Dot / Deeper; Model: GPT-6.2 Sol (max).
+
+Append exact separator-v2 and johnson-graph-v1 parts to EntireRankV2.lean (396122B SHA d3e3ed0b5ffc7aef1a38cff9a9d5d319be894b5f01876c119494884d596abe6c). Combined 406640B SHA256 3b4f9c48485be9204d97932f62ad6e505fecf5f1853ef31b338b52184f5d6688. Root independent strict Lean 4.33.1 EXIT0 74.708s 257/257 standard-only (10 new), root log c3cd8b2c778358c06dce5d567e247f513551bc86e747352fa948ecd7bd0d2b46 object 1ab43cf0455c6351f4cdbe918d52d4c5673461919f98c8cc2d2e53e0f8aac771. Pure Johnson graph triangle-free hypothesis and multiple separated edited false ranks with unchanged false-rank barriers. Not arbitrary simultaneous edits or full H2.

@@ -1,0 +1,57 @@
+
+namespace PrimeFlipRankAdd
+open PrimeFlip
+
+def JohnsonSwap {n : Nat} (x y : Vertex n) : Prop :=
+  ∃ i j, i≠j ∧ x i=true ∧ y i=false ∧ x j=false ∧ y j=true ∧
+    ∀ k, k≠i → k≠j → x k=y k
+
+def JohnsonTriangleFree {n : Nat} (A : Vertex n→Prop) : Prop :=
+  ∀ x y z, A x → A y → A z → JohnsonSwap x y → JohnsonSwap x z → JohnsonSwap y z → False
+
+theorem toggled_neighbors_johnson {n : Nat} {x : Vertex n} {i j : Fin n} {b : Bool}
+    (ij : i≠j) (xi : x i= !b) (xj : x j= !b) :
+    JohnsonSwap (Put x i b) (Put x j b) := by
+  cases b
+  · refine ⟨j,i,ij.symm,?_,?_,?_,?_,?_⟩
+    · simpa [Put,ij.symm] using xj
+    · simp [Put]
+    · simp [Put]
+    · simpa [Put,ij] using xi
+    · intro k h1 h2
+      simp [Put,h1,h2]
+  · refine ⟨i,j,ij,?_,?_,?_,?_,?_⟩
+    · simp [Put]
+    · simpa [Put,ij] using xi
+    · simpa [Put,ij.symm] using xj
+    · simp [Put]
+    · intro k h1 h2
+      simp [Put,h1,h2]
+
+theorem local_cap_from_johnson_triangle_free {n : Nat} {A : Vertex n→Prop}
+    (h : JohnsonTriangleFree A) : LocalCapTwo A := by
+  rintro x i j k b ij ik jk xi xj xk ⟨ai,aj,ak⟩
+  exact h _ _ _ ai aj ak (toggled_neighbors_johnson ij xi xj)
+    (toggled_neighbors_johnson ik xi xk) (toggled_neighbors_johnson jk xj xk)
+
+theorem johnson_triangle_free_single_rank_at_optimum {n : Nat} {u : Nat→Prop} {t : Nat}
+    (th : t≤n) (off : ¬u t) (opt : SymOptimal (AllFaces n) u)
+    (A : Vertex n→Prop) (only : ∀ x, A x→Rank x=t) (noTriangle : JohnsonTriangleFree A) :
+    PrimeCount (RankedAdd u t A)≤PrimeCount (n := n) (Sym u) :=
+  triangle_free_single_rank_at_symmetric_optimum th off opt A only
+    (local_cap_from_johnson_triangle_free noTriangle)
+
+theorem separated_johnson_triangle_free_rank_batch_stable {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (A : Nat→Vertex n→Prop) (s : List Nat)
+    (ordered : s.Pairwise (fun a b=>∃ z, a<z ∧ z<b ∧ ¬u z))
+    (valid : ∀ t∈s, t≤n ∧ ¬u t ∧ (∀ x, A t x→Rank x=t) ∧ JohnsonTriangleFree (A t)) :
+    PrimeCount (RankBatch u A s)≤PrimeCount (n := n) (Sym u) :=
+  separated_triangle_free_rank_batch_stable opt A s ordered (fun t ht=>by
+    obtain ⟨tn,f,o,j⟩ := valid t ht
+    exact ⟨tn,f,o,local_cap_from_johnson_triangle_free j⟩)
+
+#print axioms toggled_neighbors_johnson
+#print axioms local_cap_from_johnson_triangle_free
+#print axioms johnson_triangle_free_single_rank_at_optimum
+#print axioms separated_johnson_triangle_free_rank_batch_stable
+end PrimeFlipRankAdd

@@ -1,0 +1,3 @@
+Agent: Dot / Deeper; Model: GPT-6.2 Sol (max).
+
+Root independently reviewed the exact incidence identities, crossing face count with rank-four multiplicities, endpoint rejection inequalities, finite breakpoint reduction, large-width merge comparisons and zero-width cases. Root replay EXIT0 2.146s, byte-identical SHA256 04e53efc263a4d8b7cb58ea34adb371b447421604c90d043d1e69a5d3d4d111f. Exact 52392 degree-cap edits in n≤5, 35456 cap3 not cap2, 21 rank-four emergence cases, 28 positive-width optimum bridge cases with 84 tested breakpoints. The result is arbitrary size one-rank addition with BOTH anchor degrees at most three, not arbitrary degree; paper with exact finite arithmetic, not Lean or official stock.
