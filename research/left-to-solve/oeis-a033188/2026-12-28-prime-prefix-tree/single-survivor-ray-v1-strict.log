@@ -1,0 +1,7 @@
+'A033188SingleSurvivor.difference' depends on axioms: [propext, Quot.sound]
+'A033188SingleSurvivor.joint_modular_ray' depends on axioms: [propext, Quot.sound]
+'A033188SingleSurvivor.ray_modular_joint' depends on axioms: [propext, Quot.sound]
+'A033188SingleSurvivor.joint_fail_iff_short_ray' depends on axioms: [propext, Quot.sound]
+'A033188SingleSurvivor.ray_value_is_unique' depends on axioms: [propext, Quot.sound]
+'A033188SingleSurvivor.no_wrap_from_gap_cube' depends on axioms: [propext, Quot.sound]
+EXIT=0 elapsed=2
