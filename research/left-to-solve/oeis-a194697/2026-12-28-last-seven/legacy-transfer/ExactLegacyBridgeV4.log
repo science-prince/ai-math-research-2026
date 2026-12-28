@@ -1,0 +1,2 @@
+'Wider70ExactLegacy.board_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70ExactLegacy.original_from_legacy_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
