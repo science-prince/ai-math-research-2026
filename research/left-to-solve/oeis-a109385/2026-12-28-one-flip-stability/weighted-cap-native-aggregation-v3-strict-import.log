@@ -1,0 +1,10 @@
+'PrimeFlipWeightedCap.chooseNat_positive_under_bound' depends on axioms: [propext, Quot.sound]
+'PrimeFlipWeightedCap.exists_positive_finite_common_scale' depends on axioms: [propext, Quot.sound]
+'PrimeFlipWeightedCap.rank_cap_local_scaled_to_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipWeightedCap.rank_cap_weighted_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipWeightedCap.hiVertex_relax_preserved_of_true' depends on axioms: [propext, Quot.sound]
+'PrimeFlipWeightedCap.prime_top_restriction_exact' depends on axioms: [propext, Quot.sound]
+'PrimeFlipWeightedCap.geometric_weighted_sum_exact' depends on axioms: [propext, Quot.sound]
+'PrimeFlipWeightedCap.geometric_weighted_sum_four_ninths' depends on axioms: [propext, Quot.sound]
+'PrimeFlipWeightedCap.each_centered_product_le_quarter' depends on axioms: [propext, Quot.sound]
+STRICT_IMPORT_EXIT 0

@@ -1,0 +1,160 @@
+
+namespace PrimeFlipWeightedCap
+open PrimeFlip PrimeFlipRankCap
+
+def RankCeiling {n : Nat} (f : Vertex n→Prop) (k : Nat) : Prop :=
+  ∀ x, f x→Rank x≤k
+
+def HeadWeight (n k scale j : Nat) : Nat := scale/chooseNat (n-j) (k-j)
+
+theorem chooseNat_positive_under_bound {n j : Nat} (hj : j≤n) : 0<chooseNat n j := by
+  induction n generalizing j with
+  | zero =>
+    have h : j=0 := by omega
+    subst j
+    decide
+  | succ n ih =>
+    cases j with
+    | zero => rw [chooseNat_zero]; decide
+    | succ j =>
+      have pos := ih (j := j) (by omega)
+      change 0<chooseNat n (j+1)+chooseNat n j
+      omega
+
+theorem exists_positive_finite_common_scale (d : Nat→Nat) (k : Nat)
+    (positive : ∀ j,j≤k→0<d j) :
+    ∃ scale, 0<scale ∧ ∀ j,j≤k→d j ∣ scale := by
+  induction k with
+  | zero =>
+    refine ⟨d 0,positive _ (by decide),?_⟩
+    intro j hj
+    have h : j=0 := by omega
+    subst j
+    exact Nat.dvd_refl _
+  | succ k ih =>
+    obtain ⟨old,hpos,div⟩ := ih (fun j h=>positive j (by omega))
+    refine ⟨old*d (k+1),Nat.mul_pos hpos (positive _ (by omega)),?_⟩
+    intro j hj
+    by_cases e : j=k+1
+    · subst j
+      exact ⟨old,Nat.mul_comm _ _⟩
+    · obtain ⟨c,hc⟩ := div j (by omega)
+      exact ⟨c*d (k+1),by rw [hc,Nat.mul_assoc]⟩
+
+theorem rank_cap_local_scaled_to_global {n k a scale : Nat} {f : Vertex n→Prop}
+    (_kn : k≤n) (cap : RankCeiling f k) (scale_pos : 0<scale)
+    (common : ∀ j,j≤k→chooseNat (n-j) (k-j)∣scale)
+    (localBound : ∀ b,b∈rankVertices n k→
+      localMass f a (fun q=>HeadWeight n k scale (Hi q)) b≤scale*chooseNat k (k/2)) :
+    PrimeCount f≤chooseNat n k*chooseNat k (k/2)+PrimeCount (Trim f a) := by
+  have h := prime_count_rank_cap_reduction f a (rankVertices n k)
+    (fun q=>HeadWeight n k scale (Hi q)) scale (chooseNat k (k/2)) scale_pos ?_ localBound
+  · simpa only [rankVertices_card] using h
+  · intro q hq _
+    have ht : Hi q≤k := cap (HiV q) (hq.1 _ (hiV_fits q))
+    rw [rankVertices_superset_card]
+    change (if Hi q≤k then chooseNat (n-Hi q) (k-Hi q) else 0)*HeadWeight n k scale (Hi q)=scale
+    rw [if_pos ht]
+    unfold HeadWeight
+    rw [Nat.mul_comm]
+    exact Nat.div_mul_cancel (common _ ht)
+
+theorem rank_cap_weighted_reduction {n k a : Nat} {f : Vertex n→Prop}
+    (kn : k≤n) (cap : RankCeiling f k)
+    (localBound : ∀ scale, 0<scale→ (∀ j,j≤k→chooseNat (n-j) (k-j)∣scale) →
+      ∀ b,b∈rankVertices n k→
+        localMass f a (fun q=>HeadWeight n k scale (Hi q)) b≤scale*chooseNat k (k/2)) :
+    PrimeCount f≤chooseNat n k*chooseNat k (k/2)+PrimeCount (Trim f a) := by
+  have pos (j : Nat) (jk : j≤k) : 0<chooseNat (n-j) (k-j) :=
+    chooseNat_positive_under_bound (by omega)
+  obtain ⟨D,hD,div⟩ := exists_positive_finite_common_scale
+    (fun j=>chooseNat (n-j) (k-j)) k pos
+  exact rank_cap_local_scaled_to_global kn cap hD div (localBound D hD div)
+
+theorem hiVertex_relax_preserved_of_true {n : Nat} {p : Face n} {i : Fin n}
+    (h : p i=some true) : HiV (Relax p i)=HiV p := by
+  funext j
+  by_cases e : j=i
+  · subst j
+    simp [HiV,Relax,h]
+  · simp [HiV,Relax,e]
+
+theorem prime_top_restriction_exact {n k : Nat} {f : Vertex n→Prop} {p : Face n}
+    {b : Vertex n} (ceiling : RankCeiling f k) (hk : Rank b=k) (top : HiV p=b) :
+    Prime (Restriction f b) p ↔ Prime f p := by
+  constructor
+  · intro P
+    refine ⟨fun x h=>(P.1 x h).1,?_⟩
+    intro i v atI enlarge
+    cases v
+    · have nk : Hi (Relax p i)=k+1 := by
+        rw [hi_relax,if_pos atI]
+        change Rank (HiV p)+1=k+1
+        rw [top,hk]
+      have h := ceiling (HiV (Relax p i)) (enlarge _ (hiV_fits _))
+      change Hi (Relax p i)≤k at h
+      omega
+    · have stays : HiV (Relax p i)=b :=
+        (hiVertex_relax_preserved_of_true atI).trans top
+      apply P.2 i true atI
+      intro x hx
+      refine ⟨enlarge _ hx,?_⟩
+      have below := fits_below_hiVertex hx
+      rwa [stays] at below
+  · intro P
+    apply prime_restrict_below P
+    rw [top]
+    exact fun _ h=>h
+
+def GeometricWeightedSum : Nat→Nat
+  | 0 => 0
+  | m+1 => 4*GeometricWeightedSum m+(m+1)
+
+theorem geometric_weighted_sum_exact (m : Nat) :
+    9*GeometricWeightedSum m+(3*m+4)=4*4^m := by
+  induction m with
+  | zero => decide
+  | succ m ih =>
+    rw [GeometricWeightedSum,Nat.pow_succ]
+    rw [Nat.mul_add,←Nat.mul_assoc]
+    have h := congrArg (fun x : Nat=>x*4) ih
+    simp only [Nat.add_mul,Nat.mul_assoc] at h
+    omega
+
+theorem geometric_weighted_sum_four_ninths (m : Nat) :
+    9*GeometricWeightedSum m≤4*4^m := by
+  have h := geometric_weighted_sum_exact m
+  omega
+
+def FallingCentralNumerator (k : Nat) : Nat→Nat
+  | 0 => 1
+  | h+1 => FallingCentralNumerator k h*((k-h+1)/2)
+
+def RisingCapDenominator (n k : Nat) : Nat→Nat
+  | 0 => 1
+  | h+1 => RisingCapDenominator n k h*(n-k+1+h)
+
+theorem each_centered_product_le_quarter {n k : Nat} (hn : 3*k+1≤n) (h : Nat) :
+    4^h*FallingCentralNumerator k h≤RisingCapDenominator n k h := by
+  induction h with
+  | zero => simp [FallingCentralNumerator,RisingCapDenominator]
+  | succ h ih =>
+    have c : 4*((k-h+1)/2)≤ n-k+1+h := by omega
+    rw [Nat.pow_succ,FallingCentralNumerator,RisingCapDenominator]
+    have e : (4^h*4)*(FallingCentralNumerator k h*((k-h+1)/2)) =
+        (4^h*FallingCentralNumerator k h)*(4*((k-h+1)/2)) := by
+      simp [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
+    rw [e]
+    exact Nat.mul_le_mul ih c
+
+#print axioms chooseNat_positive_under_bound
+#print axioms exists_positive_finite_common_scale
+#print axioms rank_cap_local_scaled_to_global
+#print axioms rank_cap_weighted_reduction
+#print axioms hiVertex_relax_preserved_of_true
+#print axioms prime_top_restriction_exact
+#print axioms geometric_weighted_sum_exact
+#print axioms geometric_weighted_sum_four_ninths
+#print axioms each_centered_product_le_quarter
+
+end PrimeFlipWeightedCap
