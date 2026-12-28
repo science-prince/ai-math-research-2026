@@ -1,0 +1,1084 @@
+
+namespace PrimeFlip
+
+theorem optimum_forbids_shape_gain {n : Nat} (u v : Nat → Prop)
+    (opt : SymOptimal (AllFaces n) u) (a b c d : Nat)
+    (oldGood : ∀ q ∈ ShapeFaces n a b, Prime (Sym u) q)
+    (keep : ∀ q, Prime (Sym u) q → q ∉ ShapeFaces n a b → Prime (Sym v) q)
+    (newGood : ∀ q ∈ ShapeFaces n c d, Prime (Sym v) q)
+    (disjoint : ∀ q ∈ ShapeFaces n c d, ¬ Prime (Sym u) q)
+    (gain : (ShapeFaces n a b).length < (ShapeFaces n c d).length) : False := by
+  classical
+  let old := PList (AllFaces n) (Sym u)
+  let g : Face n → Bool := fun q => decide (Lo q = a ∧ Hi q = b)
+  let base := old.filter (fun q => !g q)
+  let xs := ShapeFaces n a b
+  let ys := ShapeFaces n c d
+  have eold : old.filter g = xs := by
+    change (PList (AllFaces n) (Sym u)).filter g = ShapeFaces n a b
+    unfold PList ShapeFaces
+    rw [List.filter_filter]
+    apply List.filter_congr
+    intro q _
+    by_cases h : Lo q = a ∧ Hi q = b
+    · have good := oldGood q (mem_shape.mpr h)
+      simp [g,h,good]
+    · simp [g,h]
+  have sumold : xs.length + base.length = old.length := by
+    rw [← eold]
+    exact filter_length_partition old g
+  have ndBase : base.Nodup :=
+    List.Pairwise.filter _ (List.Pairwise.filter _ (all_faces_nodup n))
+  have nd : (base ++ ys).Nodup := by
+    refine List.nodup_append.mpr ⟨ndBase,shape_nodup n c d,?_⟩
+    intro q h r k e
+    subst r
+    exact disjoint q k (mem_plist.mp (List.mem_filter.mp h).1).2
+  have incl : base ++ ys ⊆ PList (AllFaces n) (Sym v) := by
+    intro q h
+    apply mem_plist.mpr
+    refine ⟨all_faces_complete q,?_⟩
+    rcases List.mem_append.mp h with h | h
+    · have both := List.mem_filter.mp h
+      apply keep q (mem_plist.mp both.1).2
+      intro hMem
+      have bad := both.2
+      simp [g, (mem_shape.mp hMem).1,(mem_shape.mp hMem).2] at bad
+    · exact newGood q h
+  have newBound : (base ++ ys).length ≤ Score (AllFaces n) (Sym v) :=
+    List.Nodup.length_le_of_subset nd incl
+  have e : old.length = Score (AllFaces n) (Sym u) := rfl
+  have order := opt v
+  rw [List.length_append] at newBound
+  change xs.length < ys.length at gain
+  omega
+
+/-- A singleton true run immediately above an interior false rank must be
+matched by a true rank below that rank in a symmetric optimum. -/
+theorem singleton_upper_requires_lower {n : Nat} (u : Nat → Prop)
+    (opt : SymOptimal (AllFaces n) u) (p : Face n) (hp : Prime (Sym u) p)
+    (k : Nat) (hk : 0 < k) (lo : Lo p = k+1) (hi : Hi p = k+1) :
+    u (k-1) := by
+  classical
+  apply Classical.byContradiction
+  intro low
+  obtain ⟨body,prev,next⟩ := prime_sym_iff.mp hp
+  rw [lo,hi] at body
+  rw [lo] at prev
+  rw [hi] at next
+  have f : ¬u k := by simpa using prev (by omega)
+  let v : Nat → Prop := fun j => u j ∨ j = k
+  refine optimum_forbids_shape_gain u v opt (k+1) (k+1) k (k+1) ?_ ?_ ?_ ?_ ?_
+  · intro q h
+    obtain ⟨l,r⟩ := mem_shape.mp h
+    apply prime_sym_iff.mpr
+    rw [l,r]
+    exact ⟨body,prev,next⟩
+  · intro q h hne
+    obtain ⟨qt,ql,qr⟩ := prime_sym_iff.mp h
+    apply prime_sym_iff.mpr
+    refine ⟨fun j jl jr => Or.inl (qt j jl jr),?_,?_⟩
+    · intro jl w
+      rcases w with w | w
+      · exact ql jl w
+      · have eql : Lo q = k+1 := by omega
+        have e := prime_same_run_on_overlap h hp (k:=k+1)
+          (by omega) (by have xx := lo_le_hi q; omega) (by omega) (by omega)
+        exact hne (mem_shape.mpr ⟨by omega,by omega⟩)
+    · intro jr w
+      rcases w with w | w
+      · exact qr jr w
+      · exact low (qt (k-1) (by have l := lo_le_hi q; omega) (by omega))
+  · intro q h
+    obtain ⟨l,r⟩ := mem_shape.mp h
+    apply prime_sym_iff.mpr
+    rw [l,r]
+    refine ⟨?_,?_,?_⟩
+    · intro j jl jr
+      by_cases e : j = k
+      · exact Or.inr e
+      · exact Or.inl (body j (by omega) jr)
+    · intro _ w
+      rcases w with w | w
+      · exact low w
+      · omega
+    · intro jr w
+      rcases w with w | w
+      · exact next jr w
+      · omega
+  · intro q h h0
+    obtain ⟨l,r⟩ := mem_shape.mp h
+    exact f ((prime_sym_iff.mp h0).1 k (by omega) (by omega))
+  · have pos : 0 < (ShapeFaces n (k+1) (k+1)).length :=
+      List.length_pos_of_mem (mem_shape.mpr ⟨lo,hi⟩ : p ∈ ShapeFaces n (k+1) (k+1))
+    have h := shift_shape_count n k (k+1)
+    rw [show k+1-k=1 by omega,Nat.mul_one] at h
+    rw [h]
+    simpa using Nat.mul_lt_mul_of_pos_left (by omega : 1 < k+1) pos
+
+theorem singleton_lower_requires_upper {n : Nat} (u : Nat → Prop)
+    (opt : SymOptimal (AllFaces n) u) (p : Face n) (hp : Prime (Sym u) p)
+    (k : Nat) (hp0 : 0 < k) (hn : k < n) (lo : Lo p = k-1) (hi : Hi p = k-1) :
+    u (k+1) := by
+  have refOpt : SymOptimal (AllFaces n) (fun j => u (n-j)) := by
+    intro v
+    rw [← refl_sym, refl_score _ (all_faces_nodup n) all_faces_complete]
+    exact opt v
+  have rp : Prime (Sym (fun j => u (n-j))) (NegFace p) := by
+    rw [← refl_sym]
+    exact prime_reflect.mpr hp
+  have t := singleton_upper_requires_lower _ refOpt _ rp (n-k) (by omega)
+    (by rw [lo_neg_face,hi]; omega) (by rw [hi_neg_face,lo]; omega)
+  have e : n-(n-k-1)=k+1 := by omega
+  change u (n-(n-k-1)) at t
+  rwa [e] at t
+
+#print axioms optimum_forbids_shape_gain
+#print axioms singleton_upper_requires_lower
+#print axioms singleton_lower_requires_upper
+
+end PrimeFlip
+
+namespace PrimeFlip
+
+theorem bool_not_of_ne {x y : Bool} (h : x ≠ y) : x = !y := by
+  cases x <;> cases y <;> simp_all
+
+theorem fits_restore_bit {n : Nat} {r : Face n} {z : Vertex n} {i : Fin n} {b : Bool}
+    (f : r i = some b) (h : Fits (Relax r i) z) (hb : z i = b) : Fits r z := by
+  intro j c hj
+  by_cases e : j = i
+  · subst j
+    exact hb.trans (Option.some.inj (f.symm.trans hj))
+  · exact h j c (by simp [Relax,e,hj])
+
+theorem addTwo_comm {n : Nat} (f : Vertex n → Prop) (x y : Vertex n) :
+    AddTwo f x y = AddTwo f y x := by
+  funext z
+  apply propext
+  change (z = x ∨ z = y ∨ f z) ↔ (z = y ∨ z = x ∨ f z)
+  constructor <;> rintro (a | b | c)
+  · exact Or.inr (Or.inl a)
+  · exact Or.inl b
+  · exact Or.inr (Or.inr c)
+  · exact Or.inr (Or.inl a)
+  · exact Or.inl b
+  · exact Or.inr (Or.inr c)
+
+theorem single_of_double_prime_avoids {n : Nat} {f : Vertex n → Prop} {x y : Vertex n} {q : Face n}
+    (h : Prime (AddTwo f x y) q) (hy : ¬Fits q y) : Prime (Add f x) q := by
+  constructor
+  · intro z hz
+    rcases h.1 z hz with h0 | h0 | h0
+    · exact Or.inl h0
+    · exact False.elim (hy (h0 ▸ hz))
+    · exact Or.inr h0
+  · intro i b hb hi
+    apply h.2 i b hb
+    intro z hz
+    rcases hi z hz with h0 | h0
+    · exact Or.inl h0
+    · exact Or.inr (Or.inr h0)
+
+def Unlocked {n : Nat} (u : Nat → Prop) (z : Vertex n) (r : Face n) : Prop :=
+  ∃ i b, r i = some b ∧ Imp (Add (Sym u) z) (Relax r i)
+
+theorem unlocked_parent_fits {n : Nat} {u : Nat → Prop} {z : Vertex n} {r : Face n}
+    (h : Prime (Sym u) r) {i : Fin n} {b : Bool} (hb : r i = some b)
+    (hi : Imp (Add (Sym u) z) (Relax r i)) : Fits (Relax r i) z := by
+  apply Classical.byContradiction
+  intro no
+  exact h.2 i b hb ((imp_unchanged_of_not_fits_add no).mp hi)
+
+theorem add_facet_unlocked {n : Nat} {u : Nat → Prop} {x : Vertex n} {q : Face n}
+    (h : Imp (Add (Sym u) x) q) {i : Fin n} (hi : q i = none) :
+    Unlocked u x (Facet q i (!x i)) := by
+  refine ⟨i,!x i,by simp [Facet],?_⟩
+  rwa [relax_facet_free _ hi]
+
+theorem overlap_for_single_survivor {n : Nat} {u : Nat → Prop} {x y : Vertex n} {q : Face n}
+    (nx : ¬u (Rank x)) (ny : ¬u (Rank y))
+    (h : Prime (AddTwo (Sym u) x y) q) (hx : Fits q x) (hy : ¬Fits q y)
+    {i : Fin n} (hi : q i = none) (un : Unlocked u y (Facet q i (!x i))) :
+    ∃ j : Fin n, i ≠ j ∧ q j = some (!y j) ∧ x i = y j ∧
+      Imp (Add (Sym u) y) (Relax (Facet q i (!x i)) j) ∧
+      (∀ k, x k ≠ y k ↔ k = i ∨ k = j) ∧ Rank x = Rank y := by
+  classical
+  let r := Facet q i (!x i)
+  have eqi : Relax r i = q := relax_facet_free _ hi
+  have ri : r i = some (!x i) := by simp [r,Facet]
+  have qx := single_of_double_prime_avoids h hy
+  have oldr := new_add_old_facet nx qx hx i hi
+  obtain ⟨j,b,rj,hj⟩ := un
+  have fy := unlocked_parent_fits oldr rj hj
+  have ji : j ≠ i := by
+    intro e
+    subst j
+    exact hy (eqi ▸ fy)
+  have ij := Ne.symm ji
+  have qj : q j = some b := by simpa [r,Facet,ji] using rj
+  have xj := hx j b qj
+  have hef : (Relax r j) i = some (!x i) := by
+    unfold Relax
+    rw [if_neg ij]
+    exact ri
+  have yi : y i = !x i := fy i _ hef
+  have yj : y j = !b := by
+    apply bool_not_of_ne
+    intro e
+    exact ny (oldr.1 y (fits_restore_bit rj fy e))
+  have same : b = !x i := by
+    apply Classical.byContradiction
+    intro dif
+    apply h.2 j b qj
+    intro w hw
+    by_cases ej : w j = b
+    · have fit := fits_restore_bit qj hw ej
+      rcases qx.1 w fit with ex | ez
+      · exact Or.inl ex
+      · exact Or.inr (Or.inr ez)
+    · have er : Relax q j = Relax (Relax r j) i := by rw [← eqi,relax_comm]
+      have hrw : Fits (Relax (Relax r j) i) w := er ▸ hw
+      have fi : (Relax r j) i = some (!x i) := by simp [Relax,ij,ri]
+      by_cases ei : w i = !x i
+      · rcases hj w (fits_restore_bit fi hrw ei) with ey | ez
+        · exact Or.inr (Or.inl ey)
+        · exact Or.inr (Or.inr ez)
+      · have hv : Fits r (Twist w i j) := by
+          intro k c hk
+          by_cases ki : k = i
+          · subst k
+            have ec : (!x i) = c := Option.some.inj (ri.symm.trans hk)
+            rw [twist_left _ ij,← ec]
+            have a := bool_not_of_ne ej
+            have d := bool_not_of_ne dif
+            rwa [d,Bool.not_not] at a
+          · by_cases kj : k = j
+            · subst k
+              have ec : b = c := Option.some.inj (rj.symm.trans hk)
+              rw [twist_right,← ec]
+              have e := bool_not_of_ne ei
+              rw [Bool.not_not] at e
+              have b' := bool_not_of_ne dif
+              rw [Bool.not_not] at b'
+              exact e.trans b'.symm
+            · rw [twist_else _ ki kj]
+              exact hrw k c (by simp [Relax,ki,kj,hk])
+        have t := oldr.1 _ hv
+        exact Or.inr (Or.inr (by simpa [Sym,twist_rank w ij] using t))
+  have xy : x i = y j := by rw [yj,same,Bool.not_not]
+  have dz (k : Fin n) (ki : k ≠ i) (kj : k ≠ j) : x k = y k := by
+    cases e : r k with
+    | none =>
+      have fq : q k = none := by simpa [r,Facet,ki] using e
+      have fR : (Relax r j) k = none := by simp [Relax,kj,e]
+      have aux := new_add_free_bits_equal nx qx.1 hx fq hi
+      have auy := new_add_free_bits_equal ny hj fy fR (by simp [Relax] : (Relax r j) j = none)
+      exact aux.trans (xy.trans auy.symm)
+    | some c =>
+      have a := hx k c (by simpa [r,Facet,ki] using e)
+      have fe : (Relax r j) k = some c := by
+        unfold Relax
+        rw [if_neg kj]
+        exact e
+      have b := fy k c fe
+      exact a.trans b.symm
+  have yr : y = Twist x i j := by
+    funext k
+    by_cases ki : k = i
+    · subst k
+      rw [twist_left _ ij,yi,xj,same]
+    · by_cases kj : k = j
+      · subst k
+        rw [twist_right,xy]
+      · rw [twist_else _ ki kj]
+        exact (dz k ki kj).symm
+  have diffi : x i ≠ y i := by rw [yi]; cases x i <;> decide
+  have diffj : x j ≠ y j := by rw [xj,yj]; cases b <;> decide
+  refine ⟨j,ij,?_,xy,hj,?_,?_⟩
+  · simpa [yj] using qj
+  · intro k
+    constructor
+    · intro hne
+      by_cases ki : k = i
+      · exact Or.inl ki
+      · by_cases kj : k = j
+        · exact Or.inr kj
+        · exact False.elim (hne (dz k ki kj))
+    · rintro (rfl | rfl)
+      · exact diffi
+      · exact diffj
+  · rw [yr,twist_rank _ ij]
+
+#print axioms overlap_for_single_survivor
+
+end PrimeFlip
+
+namespace PrimeFlip
+
+theorem width_sole_free {n : Nat} {q : Face n} {i : Fin n} (hf : q i = none)
+    (only : ∀ j, q j = none → j = i) : Hi q = Lo q+1 := by
+  have eq : HiV q = Put (LoV q) i true := by
+    funext j
+    by_cases jI : j = i
+    · subst j
+      simp [HiV,Put,hf]
+    · cases e : q j with
+      | none => exact False.elim (jI (only j e))
+      | some b => cases b <;> simp [HiV,LoV,Put,e,jI]
+  have h := rank_put (LoV q) i true
+  rw [← eq] at h
+  simpa [Hi,Lo,LoV,hf,Bit] using h
+
+theorem sole_free_overlap_impossible {n : Nat} {u : Nat → Prop} {x y : Vertex n} {q : Face n}
+    (opt : SymOptimal (AllFaces n) u) (nx : ¬u (Rank x))
+    (h : Prime (AddTwo (Sym u) x y) q) (hx : Fits q x) (hy : ¬Fits q y)
+    {i j : Fin n} (hi : q i = none) (only : ∀ z, q z = none → z = i)
+    (ij : i ≠ j) (qj : q j = some (!y j)) (xy : x i = y j)
+    (hj : Imp (Add (Sym u) y) (Relax (Facet q i (!x i)) j)) : False := by
+  let r := Facet q i (!x i)
+  have eqi : Relax r i = q := relax_facet_free _ hi
+  have ri : r i = some (!x i) := by simp [r,Facet]
+  have qx := single_of_double_prime_avoids h hy
+  have oldr := new_add_old_facet nx qx hx i hi
+  have xj : x j = !(x i) := by rw [xy]; exact hx j _ qj
+  have narrow := width_sole_free hi only
+  have low_after (xi : x i = false) : u (Rank (Put x j (x i))) := by
+    have xlow : x = LoV q :=
+      free_value_lo hx (fun z hz => by rw [only z hz, xi])
+    have low : Rank x = Lo q := congrArg Rank xlow
+    have rl := lo_facet q i (!x i) hi
+    have rh := hi_facet q i (!x i) hi
+    simp [xi,Bit] at rl rh
+    have jtrue : x j = true := by simp [xj,xi]
+    have rp := rank_put x j (x i)
+    simp [xi,jtrue,Bit] at rp
+    have e : Rank (Put x j (x i)) = Rank x-1 := by rw [xi]; omega
+    rw [e]
+    refine singleton_upper_requires_lower u opt r oldr (Rank x) (by omega) ?_ ?_
+    · change Lo (Facet q i (!x i)) = Rank x + 1
+      rw [xi,Bool.not_false]
+      omega
+    · change Hi (Facet q i (!x i)) = Rank x + 1
+      rw [xi,Bool.not_false]
+      omega
+  have high_after (xi : x i = true) : u (Rank (Put x j (x i))) := by
+    have xhi : x = HiV q :=
+      free_value_hi hx (fun z hz => by rw [only z hz, xi])
+    have high : Rank x = Hi q := congrArg Rank xhi
+    have rl := lo_facet q i (!x i) hi
+    have rh := hi_facet q i (!x i) hi
+    simp [xi,Bit] at rl rh
+    have jfalse : x j = false := by simp [xj,xi]
+    have rp := rank_put x j (x i)
+    simp [xi,jfalse,Bit] at rp
+    have rn := rank_le_n (Put x j true)
+    have e : Rank (Put x j (x i)) = Rank x+1 := by rw [xi]; omega
+    rw [e]
+    refine singleton_lower_requires_upper u opt r oldr (Rank x) (by omega) (by omega) ?_ ?_
+    · change Lo (Facet q i (!x i)) = Rank x - 1
+      rw [xi,Bool.not_true]
+      omega
+    · change Hi (Facet q i (!x i)) = Rank x - 1
+      rw [xi,Bool.not_true]
+      omega
+  apply h.2 j (!y j) qj
+  intro w hw
+  by_cases wj : w j = !y j
+  · rcases qx.1 w (fits_restore_bit qj hw wj) with a | b
+    · exact Or.inl a
+    · exact Or.inr (Or.inr b)
+  · have eqr : Relax q j = Relax (Relax r j) i := by rw [← eqi,relax_comm]
+    have rwf : Fits (Relax (Relax r j) i) w := eqr ▸ hw
+    by_cases wi : w i = !x i
+    · have rif : (Relax r j) i = some (!x i) := by
+        unfold Relax
+        rw [if_neg ij]
+        exact ri
+      rcases hj w (fits_restore_bit rif rwf wi) with a | b
+      · exact Or.inr (Or.inl a)
+      · exact Or.inr (Or.inr b)
+    · have ewj := bool_not_of_ne wj
+      have ewi := bool_not_of_ne wi
+      rw [Bool.not_not,← xy] at ewj
+      rw [Bool.not_not] at ewi
+      have ew : w = Put x j (x i) := by
+        funext k
+        by_cases kj : k = j
+        · subst k
+          simpa [Put] using ewj
+        · by_cases ki : k = i
+          · subst k
+            simpa [Put,kj] using ewi
+          · cases e : q k with
+            | none => exact False.elim (ki (only k e))
+            | some b =>
+              have b0 := hw k b (by simp [Relax,kj,e])
+              have b1 := hx k b e
+              simpa [Put,kj] using b0.trans b1.symm
+      apply Or.inr
+      apply Or.inr
+      rw [ew]
+      change u (Rank (Put x j (x i)))
+      cases xi : x i
+      · simpa [xi] using low_after xi
+      · simpa [xi] using high_after xi
+
+/-- A surviving one-insertion face always has an old opposite facet that
+is not simultaneously unlocked by the other insertion. -/
+theorem private_charge_coord {n : Nat} {u : Nat → Prop} {x y : Vertex n} {q : Face n}
+    (opt : SymOptimal (AllFaces n) u) (nx : ¬u (Rank x)) (ny : ¬u (Rank y))
+    (h : Prime (AddTwo (Sym u) x y) q) (hx : Fits q x) (hy : ¬Fits q y) :
+    ∃ i : Fin n, q i = none ∧ ¬ Unlocked u y (Facet q i (!x i)) := by
+  classical
+  have free : ∃ i : Fin n, q i = none := by
+    apply Classical.byContradiction
+    intro hh
+    have t := optimal_neighbor (AllFaces n) (all_faces_nodup n) all_faces_complete u opt x nx
+    exact singleton_new_add_not_prime (single_of_double_prime_avoids h hy) hx
+      (fun i hi => hh ⟨i,hi⟩) t
+  apply Classical.byContradiction
+  intro no
+  have shared (i : Fin n) (hi : q i = none) : Unlocked u y (Facet q i (!x i)) := by
+    apply Classical.byContradiction
+    intro hn
+    exact no ⟨i,hi,hn⟩
+  obtain ⟨i,hi⟩ := free
+  obtain ⟨j,ij,qj,xy,hj,zip,_⟩ := overlap_for_single_survivor nx ny h hx hy hi (shared i hi)
+  have only (k : Fin n) (fk : q k = none) : k = i := by
+    obtain ⟨a,_,_,_,_,like,_⟩ := overlap_for_single_survivor nx ny h hx hy fk (shared k fk)
+    rcases (zip k).mp ((like k).mpr (Or.inl rfl)) with eq | eq
+    · exact eq
+    · rw [eq,qj] at fk
+      contradiction
+  exact sole_free_overlap_impossible opt nx h hx hy hi only ij qj xy hj
+
+#print axioms width_sole_free
+#print axioms sole_free_overlap_impossible
+#print axioms private_charge_coord
+
+end PrimeFlip
+
+namespace PrimeFlip
+
+def FaceIn {n : Nat} (r p : Face n) : Prop := ∀ i b, p i = some b → r i = some b
+
+theorem face_in_fits {n : Nat} {r p : Face n} {z : Vertex n}
+    (h : FaceIn r p) (hz : Fits r z) : Fits p z := by
+  exact fun i b e => hz i b (h i b e)
+
+theorem extend_prime {n : Nat} (f : Vertex n → Prop) (q : Face n) (hq : Imp f q) :
+    ∃ p, FaceIn q p ∧ Prime f p := by
+  let P : Nat → Prop := fun k => ∃ p : Face n, FaceIn q p ∧ Imp f p ∧ Hi p-Lo p = k
+  have cap (k : Nat) (h : P k) : k ≤ n := by
+    obtain ⟨p,_,_,e⟩ := h
+    have b := hi_le_n p
+    omega
+  have has : ∃ k, P k := ⟨Hi q - Lo q,q,fun _ _ e=>e,hq,rfl⟩
+  obtain ⟨k,⟨p,hp,pi,eq⟩,max⟩ := attained_max P n cap has
+  refine ⟨p,hp,⟨pi,?_⟩⟩
+  intro i b hi alt
+  have c : FaceIn q (Relax p i) := by
+    intro j d hd
+    by_cases hj : j = i
+    · subst j
+      simp [Relax] at hd
+    · exact hp j d (by simpa [Relax,hj] using hd)
+  have e1 := lo_relax p i
+  have e2 := hi_relax p i
+  have w := lo_le_hi p
+  have bound := max (Hi (Relax p i) - Lo (Relax p i)) ⟨Relax p i,c,alt,rfl⟩
+  cases b <;> simp [hi] at e1 e2 <;> omega
+
+theorem facet_faceIn {n : Nat} (p : Face n) {i : Fin n} (hf : p i = none) (b : Bool) :
+    FaceIn (Facet p i b) p := by
+  intro j d e
+  have ne : j ≠ i := by intro h; subst j; simp [hf] at e
+  simp [Facet,ne,e]
+
+theorem faceIn_free {n : Nat} {r p : Face n} (h : FaceIn r p) {i : Fin n} (hf : r i = none) :
+    p i = none := by
+  cases e : p i with
+  | none => rfl
+  | some b => have t := h i b e; simp [hf] at t
+
+theorem facet_comm_other {n : Nat} (p : Face n) {i j : Fin n} (hne : i ≠ j) (b c : Bool) :
+    Facet (Facet p i b) j c = Facet (Facet p j c) i b := by
+  funext k
+  by_cases ki : k = i
+  · subst k
+    simp [Facet,hne]
+  · by_cases kj : k = j
+    · subst k
+      simp [Facet,ki]
+    · simp [Facet,ki,kj]
+
+theorem twist_twice {n : Nat} (w : Vertex n) {i j : Fin n} (ij : i ≠ j) :
+    Twist (Twist w i j) i j = w := by
+  funext k
+  by_cases ki : k = i
+  · subst k
+    rw [twist_left _ ij,twist_right]
+  · by_cases kj : k = j
+    · subst k
+      rw [twist_right,twist_left _ ij]
+    · rw [twist_else _ ki kj,twist_else _ ki kj]
+
+theorem twist_relax_to_other {n : Nat} {r : Face n} {w : Vertex n} {i j : Fin n} {b : Bool}
+    (ij : i ≠ j) (hi : r i = some b) (hj : r j = some b) (h : Fits (Relax r j) w) :
+    Fits (Relax r i) (Twist w i j) := by
+  intro k c hk
+  by_cases ki : k = i
+  · subst k
+    simp [Relax] at hk
+  · by_cases kj : k = j
+    · subst k
+      have e : r j = some c := by simpa [Relax,ki] using hk
+      have ec := Option.some.inj (hj.symm.trans e)
+      rw [twist_right,← ec]
+      exact h i b (by simp [Relax,ij,hi])
+    · rw [twist_else _ ki kj]
+      exact h k c (by simpa [Relax,ki,kj] using hk)
+
+theorem unlocked_lost_from_double {n : Nat} {u : Nat → Prop} {x y : Vertex n} {r : Face n}
+    (h : Unlocked u x r) : ¬Prime (AddTwo (Sym u) x y) r := by
+  obtain ⟨i,b,hb,hi⟩ := h
+  intro hr
+  apply hr.2 i b hb
+  intro z hz
+  rcases hi z hz with ex | e
+  · exact Or.inl ex
+  · exact Or.inr (Or.inr e)
+
+theorem same_rank_joint_reserve {n : Nat} {u : Nat → Prop} {x y : Vertex n} {q : Face n}
+    (nx : ¬u (Rank x)) (ne : x ≠ y) (rk : Rank x = Rank y)
+    (hx : Fits q x) (hy : Fits q y) (hq : Imp (AddTwo (Sym u) x y) q) :
+    ∃ r, Prime (Sym u) r ∧ Unlocked u x r ∧ Unlocked u y r := by
+  obtain ⟨i,j,ij,hi,hj,op,tw,_⟩ := joint_add_same_rank_square nx ne rk hx hy hq
+  let s := Facet q j (x j)
+  have xs : Fits s x := (fits_facet_iff hj).mpr ⟨hx,rfl⟩
+  have noY : ¬Fits s y := by
+    intro h
+    have bad := ((fits_facet_iff hj).mp h).2
+    rw [tw,twist_right] at bad
+    exact op bad
+  have sI : s i = none := by simp [s,Facet,ij,hi]
+  have addS : Imp (Add (Sym u) x) s := by
+    intro z hz
+    rcases hq z (fits_of_facet hj hz) with ex | ey | et
+    · exact Or.inl ex
+    · exact False.elim (noY (ey ▸ hz))
+    · exact Or.inr et
+  obtain ⟨p,inc,pp⟩ := extend_prime _ _ addS
+  have px := face_in_fits inc xs
+  have pi := faceIn_free inc sI
+  have pj : p j = some (x j) := by
+    cases e : p j with
+    | none => exact False.elim (op (new_add_free_bits_equal nx pp.1 px pi e))
+    | some b => rw [px j b e]
+  have eb := bool_not_of_ne (Ne.symm op)
+  let r := Facet p i (!x i)
+  have ir : r i = some (!x i) := by simp [r,Facet]
+  have jr : r j = some (!x i) := by simp [r,Facet,Ne.symm ij,pj,eb]
+  have eq : Relax r i = p := relax_facet_free _ pi
+  refine ⟨r,new_add_old_facet nx pp px i pi,add_facet_unlocked pp.1 pi,?_⟩
+  refine ⟨j,!x i,jr,?_⟩
+  intro w hw
+  have twist := twist_relax_to_other ij ir jr hw
+  rw [eq] at twist
+  rcases pp.1 _ twist with e | e
+  · exact Or.inl (by rw [tw,← e,twist_twice _ ij])
+  · exact Or.inr (by simpa [Sym,twist_rank w ij] using e)
+
+theorem wide_joint_reserve {n : Nat} {u : Nat → Prop} {x y : Vertex n} {q : Face n}
+    (nx : ¬u (Rank x)) (ny : ¬u (Rank y)) (rk : Rank x + 2 ≤ Rank y)
+    (hx : Fits q x) (hy : Fits q y) (hq : Imp (AddTwo (Sym u) x y) q) :
+    ∃ r, Prime (Sym u) r ∧ Unlocked u x r ∧ Unlocked u y r := by
+  classical
+  obtain ⟨lx,hy'⟩ := joint_add_distinct_ranks nx ny (by omega : Rank x < Rank y) hx hy hq
+  have lr : Lo q = Rank x := congrArg Rank lx
+  have hr : Hi q = Rank y := congrArg Rank hy'
+  have ne : x ≠ y := by intro e; rw [e] at rk; omega
+  obtain ⟨i,hi,_⟩ := different_fit_needs_free hx hy ne
+  have ex : ∃ j : Fin n, j ≠ i ∧ q j = none := by
+    apply Classical.byContradiction
+    intro no
+    have h := width_sole_free hi (fun j hj => Classical.byContradiction fun nn => no ⟨j,nn,hj⟩)
+    omega
+  obtain ⟨j,ji,hj⟩ := ex
+  have ij := Ne.symm ji
+  let s := Facet q i true
+  let t := Facet q j false
+  let r := Facet s j false
+  have sj : s j = none := by simp [s,Facet,ji,hj]
+  have ti : t i = none := by simp [t,Facet,ij,hi]
+  have rE : r = Facet t i true := facet_comm_other q ij _ _
+  have ir : r i = some true := by rw [rE]; simp [Facet]
+  have jr : r j = some false := by simp [r,Facet]
+  have lx0 : x i = false := by simp [← lx,LoV,hi]
+  have hy1 : y j = true := by simp [← hy',HiV,hj]
+  have oldTrue : Imp (Sym u) r := by
+    intro w hw
+    have wh := face_in_fits (facet_faceIn q hi true)
+      (face_in_fits (facet_faceIn s sj false) hw)
+    rcases hq w wh with ex | ey | e
+    · subst w
+      exact False.elim (Bool.noConfusion (lx0.symm.trans (hw i true ir)))
+    · subst w
+      exact False.elim (Bool.noConfusion (hy1.symm.trans (hw j false jr)))
+    · exact e
+  have lr' : Lo r = Rank x+1 := by
+    have a := lo_facet q i true hi
+    have b := lo_facet s j false sj
+    simp [Bit] at a b
+    change Lo (Facet s j false) = Rank x + 1
+    change Lo s = Lo q + 1 at a
+    omega
+  have hr' : Hi r = Rank y-1 := by
+    have a := hi_facet q i true hi
+    have b := hi_facet s j false sj
+    simp at a b
+    change Hi (Facet s j false) = Rank y-1
+    change Hi s = Hi q at a
+    omega
+  have ar : Prime (Sym u) r := by
+    apply prime_sym_iff.mpr
+    refine ⟨imp_sym_iff.mp oldTrue,?_ ,?_⟩
+    · intro _ h
+      have e : Lo r-1=Rank x := by omega
+      exact nx (e ▸ h)
+    · intro _ h
+      have e : Hi r+1=Rank y := by omega
+      exact ny (e ▸ h)
+  refine ⟨r,ar,⟨i,true,ir,?_⟩,⟨j,false,jr,?_⟩⟩
+  · rw [rE,relax_facet_free _ ti]
+    intro w hw
+    rcases hq w (fits_of_facet hj hw) with e | e | e
+    · exact Or.inl e
+    · subst w
+      exact False.elim (Bool.noConfusion (hy1.symm.trans (hw j false (by simp [t,Facet]))))
+    · exact Or.inr e
+  · change Imp (Add (Sym u) y) (Relax (Facet s j false) j)
+    rw [relax_facet_free _ sj]
+    intro w hw
+    rcases hq w (fits_of_facet hi hw) with e | e | e
+    · subst w
+      exact False.elim (Bool.noConfusion (lx0.symm.trans (hw i true (by simp [s,Facet]))))
+    · exact Or.inl e
+    · exact Or.inr e
+
+#print axioms extend_prime
+#print axioms same_rank_joint_reserve
+#print axioms wide_joint_reserve
+
+end PrimeFlip
+
+namespace PrimeFlip
+
+def PrivateFacet {n : Nat} (u : Nat → Prop) (x y : Vertex n)
+    (keep : Face n → Prop) (q : Face n) : Prop :=
+  ∃ i, q i = none ∧ ¬Unlocked u y (Facet q i (!x i)) ∧ keep (Facet q i (!x i))
+
+theorem adjacent_outward_prime {n : Nat} {u : Nat → Prop} {x y : Vertex n}
+    (opt : SymOptimal (AllFaces n) u) (nx : ¬u (Rank x)) (ny : ¬u (Rank y))
+    (rk : Rank y = Rank x+1) :
+    ∃ p : Face n, ∃ i j : Fin n, i ≠ j ∧ p i = none ∧ p j = none ∧
+      Prime (Add (Sym u) x) p ∧ Fits p x ∧ Hi p = Rank x := by
+  classical
+  have near := optimal_neighbor (AllFaces n) (all_faces_nodup n) all_faces_complete u opt x nx
+  have left : 0 < Rank x ∧ u (Rank x-1) := by
+    rcases near with h | h
+    · exact h
+    · rw [← rk] at h
+      exact False.elim (ny h.2)
+  obtain ⟨i,xi⟩ := something_of_rank_pos x left.1
+  let s := Relax (fun j => some (x j)) i
+  have si : s i = none := by simp [s,Relax]
+  have sx : Fits s x := fits_relax i (fun _ _ h => Option.some.inj h)
+  have sole (j : Fin n) (h : s j = none) : j = i := by
+    apply Classical.byContradiction
+    intro ne
+    simp [s,Relax,ne] at h
+  have narrow := width_sole_free si sole
+  have src : Imp (Add (Sym u) x) s := by
+    intro z hz
+    by_cases eq : z = x
+    · exact Or.inl eq
+    · right
+      have mod := fits_agree_outside_sole_free si (by omega : Hi s ≤ Lo s+1) sx hz (Ne.symm eq)
+      have ze : z = Put x i false := by
+        funext j
+        by_cases e : j = i
+        · subst j
+          have w := mod i (!x i) (by simp [Facet])
+          simpa [Put,xi] using w
+        · have w : z j = x j := hz j (x j) (by simp [s,Relax,e])
+          simpa [Put,e] using w
+      have rt := rank_put x i false
+      simp [xi,Bit] at rt
+      have eq' : Rank (Put x i false) = Rank x-1 := by omega
+      simpa [Sym,ze,eq'] using left.2
+  obtain ⟨p,inc,hp⟩ := extend_prime _ _ src
+  have pi := faceIn_free inc si
+  have hx := face_in_fits inc sx
+  have hh : Hi p = Rank x := by
+    have e : x = HiV p := free_value_hi hx (fun j h =>
+      (new_add_free_bits_equal nx hp.1 hx h pi).trans xi)
+    exact (congrArg Rank e).symm
+  have more : ∃ j, j ≠ i ∧ p j = none := by
+    apply Classical.byContradiction
+    intro no
+    have width := width_sole_free pi
+      (fun j h => Classical.byContradiction (fun ne => no ⟨j,ne,h⟩))
+    let r := Facet p i (!x i)
+    have rPrime := new_add_old_facet nx hp hx i pi
+    have l : Lo r = Rank x-1 := by
+      have eq := lo_facet p i (!x i) pi
+      simp [xi,Bit] at eq
+      change Lo (Facet p i (!x i)) = Rank x-1
+      rw [xi,Bool.not_true]
+      omega
+    have h : Hi r = Rank x-1 := by
+      have eq := hi_facet p i (!x i) pi
+      simp [xi] at eq
+      change Hi (Facet p i (!x i)) = Rank x-1
+      rw [xi,Bool.not_true]
+      omega
+    have hn := rank_le_n y
+    have gain := singleton_lower_requires_upper u opt r rPrime (Rank x) left.1 (by omega) l h
+    exact ny (rk.symm ▸ gain)
+  obtain ⟨j,ji,hj⟩ := more
+  exact ⟨p,i,j,Ne.symm ji,pi,hj,hp,hx,hh⟩
+
+theorem outward_facet_not_unlocked_above {n : Nat} {u : Nat → Prop} {x y : Vertex n} {p : Face n}
+    (nx : ¬u (Rank x)) (rk : Rank y = Rank x+1)
+    (pp : Prime (Add (Sym u) x) p) (hx : Fits p x) (hh : Hi p = Rank x)
+    {i : Fin n} (pi : p i = none) : ¬Unlocked u y (Facet p i (!x i)) := by
+  let r := Facet p i (!x i)
+  have xr : x i = true := by rw [rank_at_high hx hh.symm]; simp [HiV,pi]
+  have hr := new_add_old_facet nx pp hx i pi
+  have rr : Hi r+1 = Hi p := by
+    have e := hi_facet p i (!x i) pi
+    simpa [r,xr] using e
+  rintro ⟨j,b,jr,hj⟩
+  have fy := unlocked_parent_fits hr jr hj
+  have bound := (rank_fits fy).2
+  have upper : Hi (Relax r j) ≤ Hi r+1 := by
+    have relax := hi_relax r j
+    split at relax <;> omega
+  have impossible : Rank y ≤ Hi p := Nat.le_trans bound (Nat.le_trans upper (Nat.le_of_eq rr))
+  omega
+
+theorem add_facet_parent_inj {n : Nat} {u : Nat → Prop} {x : Vertex n} {p q : Face n} {i j : Fin n}
+    (nx : ¬u (Rank x)) (hf : p i = none) (hg : q j = none) (hp : Fits p x) (hq : Fits q x)
+    (hr : Imp (Sym u) (Facet p i (!x i)))
+    (e : Facet p i (!x i) = Facet q j (!x j)) : p = q := by
+  have eqp : Relax (Facet p i (!x i)) i = p := relax_facet_free _ hf
+  have eqq : Relax (Facet p i (!x i)) j = q := by rw [e,relax_facet_free _ hg]
+  have eqi : i = j := unique_parent_containing_vertex (fun h => nx (hr x h))
+    (eqp.symm ▸ hp) (eqq.symm ▸ hq)
+  subst j
+  exact eqp.symm.trans eqq
+
+theorem adjacent_joint_reserve {n : Nat} {u : Nat → Prop} {x y : Vertex n}
+    (opt : SymOptimal (AllFaces n) u) (nx : ¬u (Rank x)) (ny : ¬u (Rank y))
+    (rk : Rank y = Rank x+1) :
+    ∃ r, Prime (Sym u) r ∧ ¬Prime (AddTwo (Sym u) x y) r ∧
+      (∀ q, Prime (AddTwo (Sym u) x y) q → Fits q x → ¬Fits q y →
+        PrivateFacet u x y (fun t => t ≠ r) q) ∧
+      (∀ q, Prime (AddTwo (Sym u) y x) q → Fits q y → ¬Fits q x →
+        PrivateFacet u y x (fun t => t ≠ r) q) := by
+  classical
+  obtain ⟨p,i,j,ij,pi,pj,pp,px,hh⟩ := adjacent_outward_prime opt nx ny rk
+  let r := Facet p i (!x i)
+  have oldR := new_add_old_facet nx pp px i pi
+  have rSafe := outward_facet_not_unlocked_above nx rk pp px hh pi
+  refine ⟨r,oldR,unlocked_lost_from_double (add_facet_unlocked pp.1 pi),?_,?_⟩
+  · intro q hqx hfx hfy
+    obtain ⟨k,qk,un⟩ := private_charge_coord opt nx ny hqx hfx hfy
+    by_cases e : Facet q k (!x k) = r
+    · have eq := add_facet_parent_inj nx pi qk px hfx oldR.1 e.symm
+      subst q
+      refine ⟨j,pj,outward_facet_not_unlocked_above nx rk pp px hh pj,?_⟩
+      intro same
+      have t := congrArg (fun w : Face n => w i) same
+      simp [Facet,r,pi,ij] at t
+    · exact ⟨k,qk,un,e⟩
+  · intro q hqy hfy hfx
+    obtain ⟨k,qk,un⟩ := private_charge_coord opt ny nx hqy hfy hfx
+    refine ⟨k,qk,un,?_⟩
+    intro e
+    have uf := add_facet_unlocked (single_of_double_prime_avoids hqy hfx).1 qk
+    rw [e] at uf
+    exact rSafe uf
+
+#print axioms adjacent_outward_prime
+#print axioms outward_facet_not_unlocked_above
+#print axioms adjacent_joint_reserve
+
+end PrimeFlip
+
+namespace PrimeFlip
+
+inductive TwoAddCharge {n : Nat} (u : Nat → Prop) (x y : Vertex n)
+    (keep : Face n → Prop) (q r : Face n) : Prop
+  | onlyX (i : Fin n) (hi : q i = none) (hx : Fits q x) (hy : ¬Fits q y)
+      (h : r = Facet q i (!x i)) (un : ¬Unlocked u y r) (ok : keep r)
+  | onlyY (i : Fin n) (hi : q i = none) (hy : Fits q y) (hx : ¬Fits q x)
+      (h : r = Facet q i (!y i)) (un : ¬Unlocked u x r) (ok : keep r)
+  | joint (hx : Fits q x) (hy : Fits q y) (reserved : ¬keep r)
+
+theorem joint_unique {n : Nat} {u : Nat → Prop} {x y : Vertex n} {q p : Face n}
+    (nx : ¬u (Rank x)) (ny : ¬u (Rank y)) (nne : x ≠ y)
+    (xq : Fits q x) (yq : Fits q y) (qp : Imp (AddTwo (Sym u) x y) q)
+    (xp : Fits p x) (yp : Fits p y) (pp : Imp (AddTwo (Sym u) x y) p) : q = p := by
+  rcases Nat.lt_trichotomy (Rank x) (Rank y) with l | e | g
+  · exact joint_add_distinct_ranks_unique nx ny l xq yq qp xp yp pp
+  · exact joint_add_same_rank_unique nx nne e xq yq qp xp yp pp
+  · rw [addTwo_comm] at qp pp
+    exact joint_add_distinct_ranks_unique ny nx g yq xq qp yp xp pp
+
+theorem both_sides_charge_unique {n : Nat} {u : Nat → Prop} {x y : Vertex n} {q p r : Face n}
+    {keep : Face n → Prop} (nx : ¬u (Rank x)) (ny : ¬u (Rank y)) (ne : x ≠ y)
+    (hr : Prime (Sym u) r)
+    (hq : Prime (AddTwo (Sym u) x y) q) (hp : Prime (AddTwo (Sym u) x y) p)
+    (c : TwoAddCharge u x y keep q r) (d : TwoAddCharge u x y keep p r) : q = p := by
+  cases c with
+  | onlyX i hi hx hy he un ok =>
+    cases d with
+    | onlyX j hj hxp hyp ep unp okp =>
+      rw [he] at hr
+      exact add_facet_parent_inj nx hi hj hx hxp hr.1 (he.symm.trans ep)
+    | onlyY j hj hyp hxp ep unp okp =>
+      rw [addTwo_comm] at hp
+      have t := add_facet_unlocked (single_of_double_prime_avoids hp hxp).1 hj
+      exact False.elim (un (ep.symm ▸ t))
+    | joint hxp hyp forb =>
+      exact False.elim (forb ok)
+  | onlyY i hi hy hx he un ok =>
+    cases d with
+    | onlyX j hj hxp hyp ep unp okp =>
+      have t := add_facet_unlocked (single_of_double_prime_avoids hp hyp).1 hj
+      exact False.elim (un (ep.symm ▸ t))
+    | onlyY j hj hyp hxp ep unp okp =>
+      rw [he] at hr
+      exact add_facet_parent_inj ny hi hj hy hyp hr.1 (he.symm.trans ep)
+    | joint hxp hyp forb =>
+      exact False.elim (forb ok)
+  | joint hx hy forb =>
+    cases d with
+    | onlyX j hj hxp hyp ep unp okp =>
+      exact False.elim (forb okp)
+    | onlyY j hj hyp hxp ep unp okp =>
+      exact False.elim (forb okp)
+    | joint hxp hyp forbp =>
+      exact joint_unique nx ny ne hx hy hq.1 hxp hyp hp.1
+
+theorem two_add_of_charge_choices {n : Nat} {u : Nat → Prop} {x y : Vertex n}
+    (nx : ¬u (Rank x)) (ny : ¬u (Rank y)) (ne : x ≠ y) (keep : Face n → Prop)
+    (left : ∀ q, Prime (AddTwo (Sym u) x y) q → Fits q x → ¬Fits q y →
+      PrivateFacet u x y keep q)
+    (right : ∀ q, Prime (AddTwo (Sym u) y x) q → Fits q y → ¬Fits q x →
+      PrivateFacet u y x keep q)
+    (joint : ∀ q, Prime (AddTwo (Sym u) x y) q → Fits q x → Fits q y →
+      ∃ r, Prime (Sym u) r ∧ ¬ Prime (AddTwo (Sym u) x y) r ∧ ¬keep r) :
+    PrimeCount (AddTwo (Sym u) x y) ≤ PrimeCount (n := n) (Sym u) := by
+  classical
+  let a := AddTwo (Sym u) x y
+  let b := Sym (n := n) u
+  have ex (q : Face n) (hc : Prime a q ∧ ¬ Prime b q) :
+      ∃ r, Prime b r ∧ ¬ Prime a r ∧ TwoAddCharge u x y keep q r := by
+    obtain ⟨hq,hn⟩ := hc
+    by_cases xq : Fits q x <;> by_cases yq : Fits q y
+    · obtain ⟨r,hr,forb,nok⟩ := joint q hq xq yq
+      exact ⟨r,hr,forb,TwoAddCharge.joint xq yq nok⟩
+    · obtain ⟨i,hi,nun,ok⟩ := left q hq xq yq
+      have pf := single_of_double_prime_avoids hq yq
+      exact ⟨Facet q i (!x i),new_add_old_facet nx pf xq i hi,
+        unlocked_lost_from_double (add_facet_unlocked pf.1 hi),
+        TwoAddCharge.onlyX i hi xq yq rfl nun ok⟩
+    · have hq' : Prime (AddTwo (Sym u) y x) q := by rw [addTwo_comm]; exact hq
+      obtain ⟨i,hi,nun,ok⟩ := right q hq' yq xq
+      have pf := single_of_double_prime_avoids hq' xq
+      refine ⟨Facet q i (!y i),new_add_old_facet ny pf yq i hi,?_ ,
+        TwoAddCharge.onlyY i hi yq xq rfl nun ok⟩
+      rw [show a = AddTwo (Sym u) y x from addTwo_comm _ _ _]
+      exact unlocked_lost_from_double (add_facet_unlocked pf.1 hi)
+    · exfalso
+      apply hn
+      constructor
+      · intro z hz
+        rcases hq.1 z hz with (e | e | e)
+        · exact False.elim (xq (e ▸ hz))
+        · exact False.elim (yq (e ▸ hz))
+        · exact e
+      · intro i b hb ho
+        exact hq.2 i b hb (fun z hz => Or.inr (Or.inr (ho z hz)))
+  let g (q : Face n) : Face n := if h : Prime a q ∧ ¬ Prime b q then Classical.choose (ex q h) else q
+  have mapped (q : Face n) (ha : Prime a q) (hb : ¬ Prime b q) :
+      Prime b (g q) ∧ ¬ Prime a (g q) ∧ TwoAddCharge u x y keep q (g q) := by
+    have h : Prime a q ∧ ¬ Prime b q := ⟨ha,hb⟩
+    simpa [g,h] using Classical.choose_spec (ex q h)
+  have map (q : Face n) (ha : Prime a q) (hb : ¬ Prime b q) :
+      Prime b (g q) ∧ ¬ Prime a (g q) :=
+    ⟨(mapped q ha hb).1,(mapped q ha hb).2.1⟩
+  have inject (q : Face n) (ha : Prime a q) (hb : ¬ Prime b q)
+      (r : Face n) (ha' : Prime a r) (hb' : ¬ Prime b r) (he : g q = g r) : q = r := by
+    have h := (mapped r ha' hb').2.2
+    rw [← he] at h
+    exact both_sides_charge_unique nx ny ne (map q ha hb).1 ha ha' (mapped q ha hb).2.2 h
+  exact score_by_map_le (AllFaces n) (all_faces_nodup n) all_faces_complete (Blend b g)
+    (blend_map g map) (blend_inj g map inject)
+
+theorem two_add_of_shared_reserve {n : Nat} {u : Nat → Prop} {x y : Vertex n}
+    (opt : SymOptimal (AllFaces n) u) (nx : ¬u (Rank x)) (ny : ¬u (Rank y)) (ne : x ≠ y)
+    (r : Face n) (hr : Prime (Sym u) r) (hx : Unlocked u x r) (hy : Unlocked u y r) :
+    PrimeCount (AddTwo (Sym u) x y) ≤ PrimeCount (n := n) (Sym u) := by
+  apply two_add_of_charge_choices nx ny ne (fun q => q ≠ r)
+  · intro q hq xq yq
+    obtain ⟨i,hi,un⟩ := private_charge_coord opt nx ny hq xq yq
+    exact ⟨i,hi,un,fun e => un (e.symm ▸ hy)⟩
+  · intro q hq yq xq
+    obtain ⟨i,hi,un⟩ := private_charge_coord opt ny nx hq yq xq
+    exact ⟨i,hi,un,fun e => un (e.symm ▸ hx)⟩
+  · exact fun _ _ _ _ => ⟨r,hr,unlocked_lost_from_double hx,fun bad => bad rfl⟩
+
+theorem ordered_two_add_noninc {n : Nat} {u : Nat → Prop} {x y : Vertex n}
+    (opt : SymOptimal (AllFaces n) u) (nx : ¬u (Rank x)) (ny : ¬u (Rank y)) (ne : x ≠ y)
+    (rank : Rank x ≤ Rank y) :
+    PrimeCount (AddTwo (Sym u) x y) ≤ PrimeCount (n := n) (Sym u) := by
+  classical
+  by_cases joint : ∃ q, Prime (AddTwo (Sym u) x y) q ∧ Fits q x ∧ Fits q y
+  · obtain ⟨q,hq,xq,yq⟩ := joint
+    by_cases rk : Rank x = Rank y
+    · obtain ⟨r,hr,ux,uy⟩ := same_rank_joint_reserve nx ne rk xq yq hq.1
+      exact two_add_of_shared_reserve opt nx ny ne r hr ux uy
+    · by_cases adj : Rank y = Rank x+1
+      · obtain ⟨r,old,lost,xKeep,yKeep⟩ := adjacent_joint_reserve opt nx ny adj
+        apply two_add_of_charge_choices nx ny ne (fun p => p ≠ r) xKeep yKeep
+        exact fun _ _ _ _ => ⟨r,old,lost,fun nope => nope rfl⟩
+      · have wide : Rank x + 2 ≤ Rank y := by omega
+        obtain ⟨r,hr,ux,uy⟩ := wide_joint_reserve nx ny wide xq yq hq.1
+        exact two_add_of_shared_reserve opt nx ny ne r hr ux uy
+  · apply two_add_of_charge_choices nx ny ne (fun _ => True)
+    · intro q hq xq yq
+      obtain ⟨i,hi,un⟩ := private_charge_coord opt nx ny hq xq yq
+      exact ⟨i,hi,un,True.intro⟩
+    · intro q hq yq xq
+      obtain ⟨i,hi,un⟩ := private_charge_coord opt ny nx hq yq xq
+      exact ⟨i,hi,un,True.intro⟩
+    · exact fun q hq xq yq => False.elim (joint ⟨q,hq,xq,yq⟩)
+
+/-- Full comparison for any two insertions into a maximizing symmetric profile. -/
+theorem symmetric_optimum_two_add {n : Nat} (u : Nat → Prop)
+    (opt : SymOptimal (AllFaces n) u) (x y : Vertex n) (nx : ¬u (Rank x)) (ny : ¬u (Rank y)) :
+    PrimeCount (AddTwo (Sym u) x y) ≤ PrimeCount (n := n) (Sym u) := by
+  classical
+  by_cases ne : x = y
+  · subst y
+    have e : AddTwo (Sym u) x x = Add (Sym u) x := by
+      funext z
+      simp [AddTwo,Add]
+    rw [e]
+    exact add_noninc (AllFaces n) (all_faces_nodup n) all_faces_complete u x nx
+      (optimal_neighbor (AllFaces n) (all_faces_nodup n) all_faces_complete u opt x nx)
+  · rcases Nat.le_total (Rank x) (Rank y) with le | ge
+    · exact ordered_two_add_noninc opt nx ny ne le
+    · rw [addTwo_comm]
+      exact ordered_two_add_noninc opt ny nx (Ne.symm ne) ge
+
+#print axioms two_add_of_charge_choices
+#print axioms both_sides_charge_unique
+#print axioms symmetric_optimum_two_add
+
+end PrimeFlip
+
+namespace PrimeFlip
+
+theorem flip_as_drop_of_true {n : Nat} {f : Vertex n → Prop} {x : Vertex n} (h : f x) :
+    Flip f x = Drop f x := by
+  funext z
+  simp [Flip,Drop,h]
+
+theorem flip_as_add_of_false {n : Nat} {f : Vertex n → Prop} {x : Vertex n} (h : ¬f x) :
+    Flip f x = Add f x := by
+  funext z
+  by_cases e : z = x
+  · subst z
+    simp [Flip,Add,h]
+  · simp [Flip,Add,e]
+
+theorem flip_twice_same {n : Nat} (f : Vertex n → Prop) (x : Vertex n) :
+    Flip (Flip f x) x = f := by
+  classical
+  funext z
+  by_cases e : z = x
+  · subst z
+    simp [Flip]
+  · simp [Flip,e]
+
+theorem double_drop_as_dropTwo {n : Nat} (f : Vertex n → Prop) (x y : Vertex n) :
+    Drop (Drop f x) y = DropTwo f x y := by
+  funext z
+  apply propext
+  change (z ≠ y ∧ z ≠ x ∧ f z) ↔ (z ≠ x ∧ z ≠ y ∧ f z)
+  exact ⟨fun ⟨a,b,c⟩ => ⟨b,a,c⟩,fun ⟨b,a,c⟩ => ⟨a,b,c⟩⟩
+
+theorem double_add_as_addTwo {n : Nat} (f : Vertex n → Prop) (x y : Vertex n) :
+    Add (Add f x) y = AddTwo f x y := by
+  funext z
+  apply propext
+  change (z = y ∨ z = x ∨ f z) ↔ (z = x ∨ z = y ∨ f z)
+  constructor <;> rintro (a | b | c)
+  · exact Or.inr (Or.inl a)
+  · exact Or.inl b
+  · exact Or.inr (Or.inr c)
+  · exact Or.inr (Or.inl a)
+  · exact Or.inl b
+  · exact Or.inr (Or.inr c)
+
+theorem drop_add_commute {n : Nat} (f : Vertex n → Prop) {x y : Vertex n} (hne : x ≠ y) :
+    Add (Drop f x) y = Drop (Add f y) x := by
+  funext z
+  apply propext
+  change (z = y ∨ (z ≠ x ∧ f z)) ↔ (z ≠ x ∧ (z = y ∨ f z))
+  constructor
+  · rintro (h | ⟨h,k⟩)
+    · exact ⟨fun e => hne (e.symm.trans h),Or.inl h⟩
+    · exact ⟨h,Or.inr k⟩
+  · rintro ⟨h,k | k⟩
+    · exact Or.inl k
+    · exact Or.inr ⟨h,k⟩
+
+/-- Complete radius-two stability: in dimension at least five, every
+symmetric maximizer of prime subcubes is a local maximizer against toggling
+any two arbitrary truth-table entries, with no symmetry/binate assumption
+on the perturbed Boolean function. -/
+theorem symmetric_optimum_two_flip {n : Nat} (hn : 5 ≤ n) (u : Nat → Prop)
+    (opt : SymOptimal (AllFaces n) u) (x y : Vertex n) :
+    PrimeCount (Flip (Flip (Sym u) x) y) ≤ PrimeCount (n := n) (Sym u) := by
+  classical
+  by_cases xy : x = y
+  · subst y
+    rw [flip_twice_same]
+    exact Nat.le_refl _
+  · by_cases hx : Sym u x <;> by_cases hy : Sym u y
+    · have h : Drop (Sym u) x y := ⟨Ne.symm xy,hy⟩
+      rw [flip_as_drop_of_true hx, flip_as_drop_of_true h, double_drop_as_dropTwo]
+      exact symmetric_optimum_two_drop hn u opt x y
+    · have h : ¬Drop (Sym u) x y := fun a => hy a.2
+      rw [flip_as_drop_of_true hx, flip_as_add_of_false h, drop_add_commute _ xy]
+      exact symmetric_optimum_mixed_edit u opt y x hy
+    · have h : Add (Sym u) x y := Or.inr hy
+      rw [flip_as_add_of_false hx, flip_as_drop_of_true h]
+      exact symmetric_optimum_mixed_edit u opt x y hx
+    · have h : ¬Add (Sym u) x y := by
+        rintro (e | e)
+        · exact xy e.symm
+        · exact hy e
+      rw [flip_as_add_of_false hx, flip_as_add_of_false h, double_add_as_addTwo]
+      exact symmetric_optimum_two_add u opt x y hx hy
+
+#print axioms symmetric_optimum_two_flip
+
+end PrimeFlip
