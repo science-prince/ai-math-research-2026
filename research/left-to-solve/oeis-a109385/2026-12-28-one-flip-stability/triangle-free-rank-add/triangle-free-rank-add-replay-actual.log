@@ -1,0 +1,12 @@
+{"n":1,"best":1,"exact":8,"one":4,"two":0,"zero":4,"triangleRejected":0,"optimumCases":4,"centered":0}
+{"n":2,"best":2,"exact":32,"one":16,"two":4,"zero":12,"triangleRejected":0,"optimumCases":12,"centered":0}
+{"n":3,"best":6,"exact":156,"one":80,"two":28,"zero":48,"triangleRejected":4,"optimumCases":4,"centered":0}
+{"n":4,"best":13,"exact":1453,"one":800,"two":237,"zero":416,"triangleRejected":148,"optimumCases":26,"centered":1}
+{"n":5,"best":32,"exact":54800,"one":33856,"two":3984,"zero":16960,"triangleRejected":12912,"optimumCases":32,"centered":0}
+{"n":6,"best":92,"exact":49,"one":10,"two":31,"zero":8,"triangleRejected":4,"optimumCases":28,"centered":1}
+{"n":7,"best":218,"exact":152,"one":43,"two":103,"zero":6,"triangleRejected":28,"optimumCases":133,"centered":0}
+{"n":8,"best":576,"exact":161,"one":71,"two":82,"zero":8,"triangleRejected":52,"optimumCases":143,"centered":1}
+{"n":9,"best":1698,"exact":172,"one":73,"two":94,"zero":5,"triangleRejected":40,"optimumCases":156,"centered":0}
+{"n":10,"best":4300,"exact":206,"one":105,"two":94,"zero":7,"triangleRejected":39,"optimumCases":187,"centered":1}
+TRIANGLE_FREE_RANK_ADDITION_EXACT_REPLAY_PASS
+EXIT 0
