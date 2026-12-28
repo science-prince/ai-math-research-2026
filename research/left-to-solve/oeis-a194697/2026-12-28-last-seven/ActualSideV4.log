@@ -1,0 +1,5 @@
+'Wider70SideStock.catalogue_snapshots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70SideStock.actual_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70SideStock.actual_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70SideStock.railEdgePresent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70SideStock.stock_side_snapshot' depends on axioms: [propext, Classical.choice, Quot.sound]

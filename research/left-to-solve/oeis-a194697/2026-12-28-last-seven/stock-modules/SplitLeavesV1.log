@@ -1,0 +1,2 @@
+'NarrowLastSeven.terminal_outside_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NarrowLastSeven.terminal_inside_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

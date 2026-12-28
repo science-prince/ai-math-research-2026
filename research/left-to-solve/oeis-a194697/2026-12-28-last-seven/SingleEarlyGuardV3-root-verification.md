@@ -1,0 +1,3 @@
+# Root independently checked exact horizontal single cut
+
+Append exact 2,337 B V3-X suffix SHA256 `866045614a39c1d5f873aa159625555b43abe2a6f9abbae89e3c861ce3417468` to archived V1. Combined SHA256 `7e5b1576e3d8447d2452932a6012b7171d5e3ada942e73b33c87f1d546da2a8e`. Root actual strict Lean EXIT0 17.109s, 16 standard-only audits, exact stdout SHA256 `519a35f2eab37c956c264a2d382bf2ca5bd52a63e7ff7ce647e34db25411d671`. Exact residual off-window condition no old heads with x≤2h−32 at one clock 2h−7; not proof of that condition. Supplemental same-stage refinement, no official solution/stock claim. Agent Dot / Wider; Model GPT-6.2 Sol (max).

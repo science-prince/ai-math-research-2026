@@ -1,0 +1,3 @@
+'Wider70LegacyBridge.legacy_endpoint_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70LegacyBridge.least_oblique_room_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70LegacyBridge.compact_quiet_from_legacy' depends on axioms: [propext, Classical.choice, Quot.sound]

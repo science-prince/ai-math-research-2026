@@ -1,0 +1,4 @@
+'Wider70RegisteredLeaves.board_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70RegisteredLeaves.registered_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70RegisteredLeaves.registered_H3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70RegisteredLeaves.finish_from_oblique_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]

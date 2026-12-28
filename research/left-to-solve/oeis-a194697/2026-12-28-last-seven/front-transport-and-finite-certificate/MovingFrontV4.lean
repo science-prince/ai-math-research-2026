@@ -1,0 +1,770 @@
+import QuietTailV14
+
+namespace Wider70MovingFront
+open NarrowRoomSimulation NarrowRoomWall Wider70QuietTail Wider70HalfRoom
+open Wider70FoldedExact Wider70CappedRail Wider70MovingLine
+
+def ridge (n : Nat) : Int := 3*((n/2:Nat):Int) + 2*((n%2:Nat):Int)
+def psum (p : P) : Int := p.1+p.2
+def dx (n : Nat) (p : P) : Int := n-p.1
+def ds (n : Nat) (p : P) : Int := ridge n-psum p
+
+def pointWindow (K L : Int) (n : Nat) (p : P) : Prop :=
+  dx n p ≤ K ∧ ds n p ≤ L
+
+def edgeWindow (K L : Int) (n : Nat) (p q : P) : Prop :=
+  dx n p+dx n q ≤ 2*K+1 ∧ ds n p+ds n q ≤ 2*L+2
+
+theorem ridge_clock (n : Nat) :
+    ridge (n+1)-ridge n = if n%2=0 then 2 else 1 := by
+  unfold ridge
+  split <;> omega
+
+theorem ridge_inc (n : Nat) : 1 ≤ ridge (n+1)-ridge n := by
+  rw [ridge_clock]
+  split <;> omega
+
+theorem edge_rewind {K L : Int} {n : Nat} {p q : P}
+    (inNew : edgeWindow K L (n+1) p q) : edgeWindow K L n p q := by
+  have mat := ridge_inc n
+  simp only [edgeWindow,dx,ds] at *
+  omega
+
+theorem edge_window_flip {K L : Int} {n : Nat} {p q : P}
+    (inside : edgeWindow K L n p q) : edgeWindow K L n q p := by
+  unfold edgeWindow at *
+  omega
+
+theorem edge_window_cross {K L : Int} {n : Nat} {p q : P}
+    (inside : edgeWindow K L n p q) : edgeWindow K L n (crossA p q) (crossB p q) := by
+  simp only [edgeWindow,dx,ds,psum,crossA,crossB] at *
+  omega
+
+theorem window_source {K L : Int} {n : Nat} {p q : P}
+    (unit : UnitMove p q) (speed : psum q-psum p ≤ ridge (n+1)-ridge n)
+    (newEdge : edgeWindow K L (n+1) p q) : pointWindow K L n p := by
+  have growth := ridge_inc n
+  simp only [edgeWindow,pointWindow,dx,ds,UnitMove,psum] at *
+  omega
+
+theorem window_incident {K L : Int} {n : Nat} {p q : P}
+    (P : pointWindow K L n p) (unit : UnitMove p q) : edgeWindow K L n p q := by
+  simp only [pointWindow,edgeWindow,dx,ds,UnitMove,psum] at *
+  omega
+
+def bandOld (K L : Int) (G : History) : History :=
+  fun n p q => edgeWindow K L n p q ∧ G n p q
+
+def bandRaw (K L : Int) (I : P→Prop) (G : History) (J : Jets) (n : Nat) (p q : P) : Prop :=
+  (pointWindow K L n p ∧ ∃ u, freshHead I G n p u ∧ turn u p q) ∨ J n p q
+
+def bandCandidate (K L : Int) (I : P→Prop) (G : History) (J : Jets)
+    (n : Nat) (p q : P) : Prop :=
+  bandRaw K L I G J n p q ∧ ¬bandOld K L G n p q ∧
+    ¬(diag p q ∧ bandOld K L G n (crossA p q) (crossB p q))
+
+def bandAdded (K L : Int) (I : P→Prop) (G : History) (J : Jets)
+    (n : Nat) (p q : P) : Prop :=
+  bandCandidate K L I G J n p q ∧
+    ¬(diag p q ∧ (bandCandidate K L I G J n (crossA p q) (crossB p q) ∨
+      bandCandidate K L I G J n (crossB p q) (crossA p q)))
+
+def OfferSpeed (I : P→Prop) (G : History) (n : Nat) : Prop :=
+  ∀ p u q, freshHead I G n p u → turn u p q →
+    UnitMove p q ∧ psum q-psum p ≤ ridge (n+1)-ridge n
+
+theorem band_raw_exact {K L : Int} {I : P→Prop} {G : History} {J : Jets} {n : Nat}
+    (speed : OfferSpeed I G n) (p q : P) (win : edgeWindow K L (n+1) p q) :
+    raw I G J n p q ↔ bandRaw K L I G J n p q := by
+  constructor
+  · rintro (⟨u,H,T⟩|jet)
+    · have V := speed p u q H T
+      exact .inl ⟨window_source V.1 V.2 win,u,H,T⟩
+    · exact .inr jet
+  · rintro (⟨_,u,H,T⟩|jet)
+    · exact .inl ⟨u,H,T⟩
+    · exact .inr jet
+
+theorem band_candidate_exact {K L : Int} {I : P→Prop} {G : History} {J : Jets} {n : Nat}
+    (speed : OfferSpeed I G n) (p q : P) (win : edgeWindow K L (n+1) p q) :
+    candidate I G J n p q ↔ bandCandidate K L I G J n p q := by
+  simp only [candidate,bandCandidate,band_raw_exact speed p q win,bandOld,
+    edge_rewind win,edge_window_cross (edge_rewind win),true_and]
+
+theorem band_added_exact {K L : Int} {I : P→Prop} {G : History} {J : Jets} {n : Nat}
+    (speed : OfferSpeed I G n) (p q : P) (win : edgeWindow K L (n+1) p q) :
+    modelAdded I G J n p q ↔ bandAdded K L I G J n p q := by
+  simp only [modelAdded,meetsCross,bandAdded,band_candidate_exact speed p q win,
+    band_candidate_exact speed _ _ (edge_window_cross win),
+    band_candidate_exact speed _ _ (edge_window_flip (edge_window_cross win))]
+
+theorem normal_unit {h n : Nat} {C : History} (W : Shape h C) (N : n≤2*h)
+    {p q : P} (E : normalRoom h C n p q) : UnitMove p q := by
+  have ori := shape_unit W N (up h p) (up h q) E.1
+  simp only [UnitMove,up] at *
+  omega
+
+theorem actual_offer_speed {h n : Nat} {C : History} (W : Shape h C) (N : n≤2*h) :
+    OfferSpeed (core h) (normalRoom h C) n := by
+  intro p u q head T
+  have inc : normalRoom h C n p u := (head.2.2.2 u).mpr rfl
+  have incoming := unit_flip (normal_unit W N inc)
+  have U := turn_unit incoming T
+  have F := (fresh_translate h (projected C) n p u).mp head
+  have old := (exact_fresh_projected W N (up h p) (up h u) F.1).mpr F
+  have prev := (old.2.2.2 _).mpr rfl
+  have ne : up h u ≠ up h p := by
+    intro eq
+    rw [eq] at prev
+    exact shape_no_loop W n N (up h p) prev
+  have K := (live_clock_phase W N (up h p) (up h u) old).1
+  have M := turn_switches_direction ne ((turn_up h u p q).mpr T)
+  refine ⟨U,?_⟩
+  rw [ridge_clock]
+  split
+  · simp only [psum,UnitMove] at *
+    omega
+  · rename_i mod
+    have odd : n%2=1 := by omega
+    have axis : ¬diag p q := by
+      intro dg
+      exact (M.mp ((diag_up h p q).mpr dg)) (K.mpr odd)
+    simp only [psum,UnitMove,diag] at *
+    omega
+
+theorem band_incidence_exact {K L : Int} {G : History} {n : Nat} {p : P}
+    (win : pointWindow K L n p)
+    (unit : ∀ q, G n p q → UnitMove p q) (q : P) :
+    bandOld K L G n p q ↔ G n p q :=
+  ⟨And.right, fun e => ⟨window_incident win (unit q e),e⟩⟩
+
+theorem band_head_exact {K L : Int} {I : P→Prop} {G : History} {n : Nat} {p u : P}
+    (win : pointWindow K L n p) (unit : ∀ q, G n p q → UnitMove p q)
+    (prev : ∀ q, G (n-1) p q → UnitMove p q) :
+    freshHead I (bandOld K L G) n p u ↔ freshHead I G n p u := by
+  have before : pointWindow K L (n-1) p := by
+    by_cases zero : n=0
+    · simpa [zero] using win
+    · have grow := ridge_inc (n-1)
+      have st : n-1+1=n := by omega
+      rw [st] at grow
+      simp only [pointWindow,dx,ds] at *
+      omega
+  simp only [freshHead,meets,single,band_incidence_exact win unit,band_incidence_exact before prev]
+
+theorem normalized_band_step {K L : Int} {h n : Nat} {C : History}
+    (W : Shape h C) (N : n<2*h) (p q : P) (win : edgeWindow K L (n+1) p q) :
+    bandOld K L (normalRoom h C) (n+1) p q ↔
+    cap h p ∧ cap h q ∧ (bandOld K L (normalRoom h C) n p q ∨
+      bandAdded K L (core h) (normalRoom h C) flatJets n p q ∨
+      bandAdded K L (core h) (normalRoom h C) flatJets n q p) := by
+  have step := (normalized_autonomous_room W).step n N p q
+  simpa only [bandOld,win,edge_rewind win,true_and,
+    band_added_exact (actual_offer_speed W (Nat.le_of_lt N)) p q win,
+    band_added_exact (actual_offer_speed W (Nat.le_of_lt N)) q p (edge_window_flip win)] using step
+
+theorem actual_band_fresh {K L : Int} {h n : Nat} {C : History} {p u : P}
+    (W : Shape h C) (N : n≤2*h) (win : pointWindow K L n p) :
+    freshHead (core h) (bandOld K L (normalRoom h C)) n p u ↔
+    freshHead (core h) (normalRoom h C) n p u :=
+  band_head_exact win (fun _=>normal_unit W N) (fun _=>normal_unit W (by omega))
+
+#print axioms Wider70MovingFront.ridge_clock
+#print axioms Wider70MovingFront.window_source
+#print axioms Wider70MovingFront.edge_window_cross
+#print axioms Wider70MovingFront.band_added_exact
+#print axioms Wider70MovingFront.actual_offer_speed
+#print axioms Wider70MovingFront.band_head_exact
+#print axioms Wider70MovingFront.normalized_band_step
+#print axioms Wider70MovingFront.actual_band_fresh
+end Wider70MovingFront
+
+namespace Wider70MovingFront
+open NarrowRoomSimulation NarrowRoomWall Wider70QuietTail Wider70HalfRoom
+open Wider70FoldedExact Wider70CappedRail Wider70MovingLine
+
+def envelope (n : Nat) (p : P) : Prop := p.1 ≤ (n:Int) ∧ psum p ≤ ridge n
+
+theorem guard_head_birth {h n : Nat} {C : History} (W : Shape h C) (N : n<2*h)
+    {p u : P} (H : freshHead (core h) (normalRoom h C) (n+1) p u) :
+    modelAdded (core h) (normalRoom h C) flatJets n u p := by
+  have E := (H.2.2.2 u).mpr rfl
+  have gu := ((normalized_autonomous_room W).step n N p u).mp E
+  have lo := (fresh_translate h (projected C) (n+1) p u).mp H
+  have F := (exact_fresh_projected W (by omega) _ _ lo.1).mpr lo
+  have born := head_birth_from_reverse W N F
+  apply (normal_added_iff W (Nat.le_of_lt N) u p gu.2.1 gu.1).mpr
+  exact (added_projected_exact W (Nat.le_of_lt N) (up h u) (up h p) gu.2.1 gu.1).mp born
+
+theorem jet_envelope {n : Nat} {p q : P} (J : flatJets n p q) :
+    envelope (n+1) p ∧ envelope (n+1) q := by
+  rcases J with ⟨m,_,time,rfl,rfl⟩
+  simp only [envelope,psum,ridge]
+  omega
+
+theorem envelope_preserved {n : Nat} {p q : P}
+    (E : envelope n p) (U : UnitMove p q)
+    (speed : psum q-psum p ≤ ridge (n+1)-ridge n) :
+    envelope (n+1) p ∧ envelope (n+1) q := by
+  have inc := ridge_inc n
+  simp only [envelope,UnitMove] at *
+  omega
+
+theorem actual_head_envelope {h n : Nat} {C : History} (W : Shape h C) (N : n≤2*h)
+    {p u : P} (F : freshHead (core h) (normalRoom h C) n p u) : envelope n p := by
+  induction n generalizing p u with
+  | zero => exact (Nat.lt_irrefl 0 F.2.1).elim
+  | succ n IH =>
+    have bound : n<2*h := by omega
+    have R := (guard_head_birth W bound F).1.1
+    rcases R with ⟨v,H,T⟩|jet
+    · have M := actual_offer_speed W (Nat.le_of_lt bound) u v p H T
+      exact (envelope_preserved (IH (Nat.le_of_lt bound) H) M.1 M.2).2
+    · exact (jet_envelope jet).2
+
+theorem actual_raw_envelope {h n : Nat} {C : History} (W : Shape h C) (N : n≤2*h)
+    {p q : P} (R : raw (core h) (normalRoom h C) flatJets n p q) :
+    envelope (n+1) p ∧ envelope (n+1) q := by
+  rcases R with ⟨u,H,T⟩|J
+  · have M := actual_offer_speed W N p u q H T
+    exact envelope_preserved (actual_head_envelope W N H) M.1 M.2
+  · exact jet_envelope J
+
+theorem actual_dynamic_envelope {h n : Nat} {C : History} (W : Shape h C) (N : n≤2*h)
+    {p q : P} (E : normalRoom h C n p q) (new : ¬normalRoom h C 0 p q) :
+    envelope n p ∧ envelope n q := by
+  induction n with
+  | zero => exact (new E).elim
+  | succ n IH =>
+    have bound : n<2*h := by omega
+    rcases ((normalized_autonomous_room W).step n bound p q).mp E with ⟨_,_,old|add|add⟩
+    · have oldB := IH (Nat.le_of_lt bound) old
+      have inc := ridge_inc n
+      simp only [envelope] at *
+      omega
+    · exact actual_raw_envelope W (Nat.le_of_lt bound) add.1.1
+    · exact And.symm (actual_raw_envelope W (Nat.le_of_lt bound) add.1.1)
+
+theorem edge_depth_bound {K L : Int} {n : Nat} {p q : P}
+    (win : edgeWindow K L n p q) (unit : UnitMove p q)
+    (P : p.1≤(n:Int)) (Q : q.1≤(n:Int)) :
+    p.1-p.2≤((n/2:Nat):Int)+L+2 ∧ q.1-q.2≤((n/2:Nat):Int)+L+2 := by
+  simp only [edgeWindow,ds,psum,ridge,dx,UnitMove] at *
+  omega
+
+theorem band_cap_inactive {K L : Int} {h n : Nat} {p q : P}
+    (win : edgeWindow K L n p q) (unit : UnitMove p q)
+    (P : p.1≤(n:Int)) (Q : q.1≤(n:Int)) (slack : ((n/2:Nat):Int)+L+2<(h:Int)) :
+    core h p ∧ core h q := by
+  have B := edge_depth_bound win unit P Q
+  unfold core
+  omega
+
+theorem band_x_range {K L : Int} {n : Nat} {p q : P}
+    (win : edgeWindow K L n p q) (unit : UnitMove p q) :
+    (n:Int)-K-1≤p.1 ∧ (n:Int)-K-1≤q.1 := by
+  simp only [edgeWindow,dx,UnitMove] at *
+  omega
+
+def infiniteLedge (p q : P) : Prop :=
+  q.1=p.1+1 ∧ p.2=(p.1+1)/2 ∧ q.2=(q.1+1)/2
+
+theorem ledge_iff {p q : P} (nonneg : 0≤p.1) :
+    infiniteLedge p q ↔ ∃ i:Nat, p=flatRoof i ∧ q=flatRoof (i+1) := by
+  constructor
+  · rintro ⟨x,y,z⟩
+    refine ⟨p.1.toNat,Prod.ext ?_ ?_,Prod.ext ?_ ?_⟩
+    all_goals simp only [flatRoof,Int.toNat_of_nonneg nonneg]
+    all_goals omega
+  · rintro ⟨i,rfl,rfl⟩
+    simp only [infiniteLedge,flatRoof]
+    exact ⟨by omega,trivial,trivial⟩
+
+theorem rear_sum {p q : P} (R : ∃ i:Nat,p=flatRear i ∧ (q=flatRight i ∨ q=flatUp i)) :
+    psum p+psum q=(-1:Int) := by
+  rcases R with ⟨i,rfl,rfl|rfl⟩ <;> simp only [psum,flatRear,flatRight,flatUp] <;> omega
+
+theorem band_walls_are_ledge {K L : Int} {n : Nat} {p q : P}
+    (win : edgeWindow K L n p q) (unit : UnitMove p q)
+    (farX : K+1≤(n:Int)) (farS : L+2≤ridge n) :
+    flatWalls p q ↔ infiniteLedge p q ∨ infiniteLedge q p := by
+  have X := band_x_range win unit
+  have Lp : 0≤p.1 := by omega
+  have Lq : 0≤q.1 := by omega
+  have F (r s : P) (Z : psum r+psum s=psum p+psum q)
+      (nn : 0≤r.1) : flatDirect r s ↔ infiniteLedge r s := by
+    unfold flatDirect
+    rw [←ledge_iff nn]
+    constructor
+    · rintro (yes|rear)
+      · exact yes
+      · have S := rear_sum rear
+        have a := win.2
+        unfold ds at a
+        exfalso
+        omega
+    · exact Or.inl
+  unfold flatWalls
+  rw [F p q rfl Lp, F q p (by omega) Lq]
+
+def shiftTwo (p : P) : P := (p.1+2,p.2+1)
+
+theorem ledge_shift (p q : P) : infiniteLedge (shiftTwo p) (shiftTwo q) ↔ infiniteLedge p q := by
+  simp only [infiniteLedge,shiftTwo]
+  omega
+
+theorem band_clock_shift {K L : Int} {n : Nat} {p q : P} :
+    edgeWindow K L (n+2) (shiftTwo p) (shiftTwo q) ↔ edgeWindow K L n p q := by
+  simp only [edgeWindow,shiftTwo,dx,ds,ridge,psum]
+  omega
+
+#print axioms Wider70MovingFront.guard_head_birth
+#print axioms Wider70MovingFront.actual_head_envelope
+#print axioms Wider70MovingFront.actual_dynamic_envelope
+#print axioms Wider70MovingFront.band_cap_inactive
+#print axioms Wider70MovingFront.band_walls_are_ledge
+#print axioms Wider70MovingFront.ledge_shift
+#print axioms Wider70MovingFront.band_clock_shift
+end Wider70MovingFront
+
+namespace Wider70MovingFront
+open NarrowRoomSimulation NarrowRoomWall Wider70QuietTail Wider70HalfRoom
+open Wider70FoldedExact Wider70CappedRail Wider70MovingLine
+
+def backTwo (p : P) : P := (p.1-2,p.2-1)
+
+theorem shift_back (p : P) : shiftTwo (backTwo p)=p := by
+  exact Prod.ext (by change p.1-2+2=p.1; omega) (by change p.2-1+1=p.2; omega)
+
+theorem back_shift (p : P) : backTwo (shiftTwo p)=p := by
+  exact Prod.ext (by change p.1+2-2=p.1; omega) (by change p.2+1-1=p.2; omega)
+
+theorem shift_injective {p q : P} (e : shiftTwo p=shiftTwo q) : p=q := by
+  simpa only [back_shift] using congrArg backTwo e
+
+theorem shift_turn (u p q : P) : turn (shiftTwo u) (shiftTwo p) (shiftTwo q) ↔ turn u p q := by
+  have D (a b : P) : dxdy (shiftTwo a) (shiftTwo b)=dxdy a b :=
+    Prod.ext (by simp only [shiftTwo,dxdy]; omega) (by simp only [shiftTwo,dxdy]; omega)
+  simp only [turn,D]
+
+theorem shift_diag (p q : P) : diag (shiftTwo p) (shiftTwo q) ↔ diag p q := by
+  simp only [diag,shiftTwo]
+  omega
+
+theorem shift_crossA (p q : P) : crossA (shiftTwo p) (shiftTwo q)=shiftTwo (crossA p q) := rfl
+theorem shift_crossB (p q : P) : crossB (shiftTwo p) (shiftTwo q)=shiftTwo (crossB p q) := rfl
+
+theorem shift_point {K L : Int} {n : Nat} {p : P} :
+    pointWindow K L (n+2) (shiftTwo p) ↔ pointWindow K L n p := by
+  simp only [pointWindow,shiftTwo,dx,ds,ridge,psum]
+  omega
+
+theorem shift_cap (h : Nat) (p : P) : cap (h+1) (shiftTwo p) ↔ cap h p := by
+  simp only [cap,shiftTwo]
+  omega
+
+theorem shift_core (h : Nat) (p : P) : core (h+1) (shiftTwo p) ↔ core h p := by
+  simp only [core,shiftTwo]
+  omega
+
+theorem shift_rim (h : Nat) (p : P) : rim (h+1) (shiftTwo p) ↔ rim h p := by
+  simp only [rim,shiftTwo]
+  omega
+
+theorem shift_unit (p q : P) : UnitMove (shiftTwo p) (shiftTwo q) ↔ UnitMove p q := by
+  simp only [UnitMove,shiftTwo]
+  omega
+
+theorem shift_jets {n : Nat} (N : 2≤n) (p q : P) :
+    flatJets (n+2) (shiftTwo p) (shiftTwo q) ↔ flatJets n p q := by
+  constructor
+  · rintro ⟨m,_,clock,P,Q⟩
+    refine ⟨m-1,by omega,by omega,?_ ,?_⟩
+    · have P1 := congrArg Prod.fst P
+      have P2 := congrArg Prod.snd P
+      simp only [shiftTwo] at P1 P2
+      exact Prod.ext (by change p.1=2*((m-1:Nat):Int); omega)
+        (by change p.2=((m-1:Nat):Int); omega)
+    · have Q1 := congrArg Prod.fst Q
+      have Q2 := congrArg Prod.snd Q
+      simp only [shiftTwo] at Q1 Q2
+      exact Prod.ext (by change q.1=2*((m-1:Nat):Int)+1; omega)
+        (by change q.2=((m-1:Nat):Int)-1; omega)
+  · rintro ⟨m,M,clock,rfl,rfl⟩
+    refine ⟨m+1,by omega,by omega,?_ ,?_⟩
+    all_goals apply Prod.ext <;> simp only [shiftTwo] <;> omega
+
+def ShiftEdges (K L : Int) (A B : History) (n : Nat) : Prop :=
+  ∀ p q, edgeWindow K L n p q → (A n p q ↔ B (n+2) (shiftTwo p) (shiftTwo q))
+
+def ShiftHeads (K L : Int) (I J : P→Prop) (A B : History) (n : Nat) : Prop :=
+  ∀ p u, pointWindow K L n p →
+    (freshHead I A n p u ↔ freshHead J B (n+2) (shiftTwo p) (shiftTwo u))
+
+theorem shift_bandRaw {K L : Int} {h n : Nat} {A B : History} (H : 2≤n)
+    (heads : ShiftHeads K L (core h) (core (h+1)) A B n) (p q : P) :
+    bandRaw K L (core h) A flatJets n p q ↔
+    bandRaw K L (core (h+1)) B flatJets (n+2) (shiftTwo p) (shiftTwo q) := by
+  constructor
+  · rintro (⟨P,u,F,T⟩|J)
+    · exact Or.inl ⟨shift_point.mpr P,shiftTwo u,(heads p u P).mp F,(shift_turn u p q).mpr T⟩
+    · exact Or.inr ((shift_jets H p q).mpr J)
+  · rintro (⟨PS,v,F,T⟩|J)
+    · have P : pointWindow K L n p := shift_point.mp PS
+      refine Or.inl ⟨P,backTwo v,?_ ,?_⟩
+      · exact (heads p (backTwo v) P).mpr (by simpa only [shift_back] using F)
+      · exact (shift_turn (backTwo v) p q).mp (by simpa only [shift_back] using T)
+    · exact Or.inr ((shift_jets H p q).mp J)
+
+theorem shift_bandOld {K L : Int} {n : Nat} {A B : History} (old : ShiftEdges K L A B n)
+    (p q : P) :
+    bandOld K L A n p q ↔ bandOld K L B (n+2) (shiftTwo p) (shiftTwo q) := by
+  unfold bandOld
+  rw [band_clock_shift]
+  constructor
+  · exact fun ⟨W,E⟩=>⟨W,(old p q W).mp E⟩
+  · exact fun ⟨W,E⟩=>⟨W,(old p q W).mpr E⟩
+
+theorem shift_bandCandidates {K L : Int} {h n : Nat} {A B : History} (H : 2≤n)
+    (old : ShiftEdges K L A B n) (heads : ShiftHeads K L (core h) (core (h+1)) A B n) (p q : P) :
+    bandCandidate K L (core h) A flatJets n p q ↔
+    bandCandidate K L (core (h+1)) B flatJets (n+2) (shiftTwo p) (shiftTwo q) := by
+  simp only [bandCandidate,shift_diag,shift_crossA,shift_crossB,
+    ←shift_bandRaw H heads,←shift_bandOld old]
+
+theorem shift_bandOffers {K L : Int} {h n : Nat} {A B : History} (H : 2≤n)
+    (old : ShiftEdges K L A B n) (heads : ShiftHeads K L (core h) (core (h+1)) A B n) (p q : P) :
+    bandAdded K L (core h) A flatJets n p q ↔
+    bandAdded K L (core (h+1)) B flatJets (n+2) (shiftTwo p) (shiftTwo q) := by
+  simp only [bandAdded,shift_diag,shift_crossA,shift_crossB,←shift_bandCandidates H old heads]
+
+theorem shift_edges_step {K L : Int} {h n : Nat} {C D : History}
+    (A : Shape h C) (B : Shape (h+1) D) (N : n<2*h) (H : 2≤n)
+    (old : ShiftEdges K L (normalRoom h C) (normalRoom (h+1) D) n)
+    (heads : ShiftHeads K L (core h) (core (h+1)) (normalRoom h C) (normalRoom (h+1) D) n) :
+    ShiftEdges K L (normalRoom h C) (normalRoom (h+1) D) (n+1) := by
+  intro p q win
+  have x : edgeWindow K L ((n+1)+2) (shiftTwo p) (shiftTwo q) := band_clock_shift.mpr win
+  have y : edgeWindow K L ((n+2)+1) (shiftTwo p) (shiftTwo q) := by
+    have eq : n+2+1=n+1+2 := by omega
+    simpa only [eq] using x
+  have A0 := normalized_band_step A N p q win
+  have B0 := normalized_band_step B (show n+2<2*(h+1) by omega) (shiftTwo p) (shiftTwo q) y
+  have eq : n+2+1=n+1+2 := by omega
+  rw [eq] at B0
+  rw [←shift_cap h p,←shift_cap h q,shift_bandOld old p q,shift_bandOffers H old heads p q,
+    shift_bandOffers H old heads q p] at A0
+  have both := A0.trans B0.symm
+  simpa only [bandOld,win,x,true_and] using both
+
+theorem shift_head_at {K L : Int} {h n : Nat} {A B : History} (N : 0<n)
+    (old : ShiftEdges K L A B (n-1)) (curr : ShiftEdges K L A B n)
+    (unitA : ∀ i p q, A i p q → UnitMove p q) (unitB : ∀ i p q, B i p q → UnitMove p q) :
+    ShiftHeads K L (core h) (core (h+1)) A B n := by
+  intro p u win
+  have Before : pointWindow K L (n-1) p := by
+    have grow := ridge_inc (n-1)
+    have eq : n-1+1=n := by omega
+    rw [eq] at grow
+    simp only [pointWindow,dx,ds] at *
+    omega
+  have rel (i : Nat) (E : ShiftEdges K L A B i) (Pw : pointWindow K L i p) (q : P) :
+      A i p q ↔ B (i+2) (shiftTwo p) (shiftTwo q) := by
+    constructor
+    · intro Lh
+      exact (E p q (window_incident Pw (unitA i p q Lh))).mp Lh
+    · intro Rh
+      exact (E p q (window_incident Pw ((shift_unit p q).mp (unitB _ _ _ Rh)))).mpr Rh
+  have time : n-1+2=n+2-1 := by omega
+  have prev (q : P) := rel (n-1) old Before q
+  simp only [time] at prev
+  have touched : meets A (n-1) p ↔ meets B (n+2-1) (shiftTwo p) := by
+    constructor
+    · rintro ⟨v,hh⟩
+      exact ⟨shiftTwo v,(prev v).mp hh⟩
+    · rintro ⟨v,hh⟩
+      refine ⟨backTwo v,(prev (backTwo v)).mpr ?_⟩
+      simpa only [shift_back] using hh
+  have singleShift : single A n p u ↔ single B (n+2) (shiftTwo p) (shiftTwo u) := by
+    constructor
+    · intro R v
+      constructor
+      · intro F
+        have r := congrArg shiftTwo ((R (backTwo v)).mp ((rel n curr win (backTwo v)).mpr (by simpa only [shift_back] using F)))
+        simpa only [shift_back] using r
+      · rintro rfl
+        exact (rel n curr win u).mp ((R u).mpr rfl)
+    · intro R v
+      constructor
+      · intro F
+        exact shift_injective ((R (shiftTwo v)).mp ((rel n curr win v).mp F))
+      · intro same
+        exact (rel n curr win v).mpr ((R (shiftTwo v)).mpr (congrArg shiftTwo same))
+  simp only [freshHead,shift_core,touched,singleShift]
+  have np : 0<n+2 := by omega
+  simp [N,np]
+
+#print axioms Wider70MovingFront.shift_jets
+#print axioms Wider70MovingFront.shift_bandOffers
+#print axioms Wider70MovingFront.shift_edges_step
+#print axioms Wider70MovingFront.shift_head_at
+end Wider70MovingFront
+
+namespace Wider70MovingFront
+open NarrowRoomSimulation NarrowRoomWall Wider70QuietTail Wider70HalfRoom
+open Wider70FoldedExact Wider70CappedRail Wider70MovingLine
+
+variable (k : Nat)
+
+def shiftSpan (p : P) : P := (p.1+2*(k:Int),p.2+(k:Int))
+def backSpan (p : P) : P := (p.1-2*(k:Int),p.2-(k:Int))
+
+theorem span_back (p : P) : shiftSpan k (backSpan k p)=p := by
+  exact Prod.ext (by change p.1-2*(k:Int)+2*(k:Int)=p.1; omega) (by change p.2-(k:Int)+(k:Int)=p.2; omega)
+
+theorem back_span (p : P) : backSpan k (shiftSpan k p)=p := by
+  exact Prod.ext (by change p.1+2*(k:Int)-2*(k:Int)=p.1; omega) (by change p.2+(k:Int)-(k:Int)=p.2; omega)
+
+theorem span_injective {p q : P} (e : shiftSpan k p=shiftSpan k q) : p=q := by
+  simpa only [back_span] using congrArg (backSpan k) e
+
+theorem span_turn (u p q : P) : turn (shiftSpan k u) (shiftSpan k p) (shiftSpan k q) ↔ turn u p q := by
+  have D (a b : P) : dxdy (shiftSpan k a) (shiftSpan k b)=dxdy a b :=
+    Prod.ext (by simp only [shiftSpan,dxdy]; omega) (by simp only [shiftSpan,dxdy]; omega)
+  simp only [turn,D]
+
+theorem span_diag (p q : P) : diag (shiftSpan k p) (shiftSpan k q) ↔ diag p q := by
+  simp only [diag,shiftSpan]
+  omega
+
+theorem span_crossA (p q : P) : crossA (shiftSpan k p) (shiftSpan k q)=shiftSpan k (crossA p q) := rfl
+theorem span_crossB (p q : P) : crossB (shiftSpan k p) (shiftSpan k q)=shiftSpan k (crossB p q) := rfl
+
+theorem span_point {K L : Int} {n : Nat} {p : P} :
+    pointWindow K L (n+2*k) (shiftSpan k p) ↔ pointWindow K L n p := by
+  simp only [pointWindow,shiftSpan,dx,ds,ridge,psum]
+  omega
+
+theorem span_edge_window {K L : Int} {n : Nat} {p q : P} :
+    edgeWindow K L (n+2*k) (shiftSpan k p) (shiftSpan k q) ↔ edgeWindow K L n p q := by
+  simp only [edgeWindow,shiftSpan,dx,ds,ridge,psum]
+  omega
+
+theorem span_cap (h : Nat) (p : P) : cap (h+k) (shiftSpan k p) ↔ cap h p := by
+  simp only [cap,shiftSpan]
+  omega
+
+theorem span_core (h : Nat) (p : P) : core (h+k) (shiftSpan k p) ↔ core h p := by
+  simp only [core,shiftSpan]
+  omega
+
+theorem span_rim (h : Nat) (p : P) : rim (h+k) (shiftSpan k p) ↔ rim h p := by
+  simp only [rim,shiftSpan]
+  omega
+
+theorem span_unit (p q : P) : UnitMove (shiftSpan k p) (shiftSpan k q) ↔ UnitMove p q := by
+  simp only [UnitMove,shiftSpan]
+  omega
+
+theorem span_jets {n : Nat} (N : 2≤n) (p q : P) :
+    flatJets (n+2*k) (shiftSpan k p) (shiftSpan k q) ↔ flatJets n p q := by
+  constructor
+  · rintro ⟨m,_,clock,P,Q⟩
+    refine ⟨m-k,by omega,by omega,?_ ,?_⟩
+    · have P1 := congrArg Prod.fst P
+      have P2 := congrArg Prod.snd P
+      simp only [shiftSpan] at P1 P2
+      exact Prod.ext (by change p.1=2*((m-k:Nat):Int); omega)
+        (by change p.2=((m-k:Nat):Int); omega)
+    · have Q1 := congrArg Prod.fst Q
+      have Q2 := congrArg Prod.snd Q
+      simp only [shiftSpan] at Q1 Q2
+      exact Prod.ext (by change q.1=2*((m-k:Nat):Int)+1; omega)
+        (by change q.2=((m-k:Nat):Int)-1; omega)
+  · rintro ⟨m,M,clock,rfl,rfl⟩
+    refine ⟨m+k,by omega,by omega,?_ ,?_⟩
+    all_goals apply Prod.ext <;> simp only [shiftSpan] <;> omega
+
+def ShiftSpanEdges (K L : Int) (A B : History) (n : Nat) : Prop :=
+  ∀ p q, edgeWindow K L n p q → (A n p q ↔ B (n+2*k) (shiftSpan k p) (shiftSpan k q))
+
+def ShiftSpanHeads (K L : Int) (I J : P→Prop) (A B : History) (n : Nat) : Prop :=
+  ∀ p u, pointWindow K L n p →
+    (freshHead I A n p u ↔ freshHead J B (n+2*k) (shiftSpan k p) (shiftSpan k u))
+
+theorem span_bandRaw {K L : Int} {h n : Nat} {A B : History} (H : 2≤n)
+    (heads : ShiftSpanHeads k K L (core h) (core (h+k)) A B n) (p q : P) :
+    bandRaw K L (core h) A flatJets n p q ↔
+    bandRaw K L (core (h+k)) B flatJets (n+2*k) (shiftSpan k p) (shiftSpan k q) := by
+  constructor
+  · rintro (⟨P,u,F,T⟩|J)
+    · exact Or.inl ⟨(span_point k).mpr P,shiftSpan k u,(heads p u P).mp F,(span_turn k u p q).mpr T⟩
+    · exact Or.inr ((span_jets k H p q).mpr J)
+  · rintro (⟨PS,v,F,T⟩|J)
+    · have P : pointWindow K L n p := (span_point k).mp PS
+      refine Or.inl ⟨P,backSpan k v,?_ ,?_⟩
+      · exact (heads p (backSpan k v) P).mpr (by simpa only [span_back] using F)
+      · exact (span_turn k (backSpan k v) p q).mp (by simpa only [span_back] using T)
+    · exact Or.inr ((span_jets k H p q).mp J)
+
+theorem span_bandOld {K L : Int} {n : Nat} {A B : History} (old : ShiftSpanEdges k K L A B n)
+    (p q : P) :
+    bandOld K L A n p q ↔ bandOld K L B (n+2*k) (shiftSpan k p) (shiftSpan k q) := by
+  unfold bandOld
+  rw [span_edge_window]
+  constructor
+  · exact fun ⟨W,E⟩=>⟨W,(old p q W).mp E⟩
+  · exact fun ⟨W,E⟩=>⟨W,(old p q W).mpr E⟩
+
+theorem span_bandCandidates {K L : Int} {h n : Nat} {A B : History} (H : 2≤n)
+    (old : ShiftSpanEdges k K L A B n) (heads : ShiftSpanHeads k K L (core h) (core (h+k)) A B n) (p q : P) :
+    bandCandidate K L (core h) A flatJets n p q ↔
+    bandCandidate K L (core (h+k)) B flatJets (n+2*k) (shiftSpan k p) (shiftSpan k q) := by
+  simp only [bandCandidate,span_diag,span_crossA,span_crossB,
+    ←span_bandRaw k H heads,←span_bandOld k old]
+
+theorem span_bandOffers {K L : Int} {h n : Nat} {A B : History} (H : 2≤n)
+    (old : ShiftSpanEdges k K L A B n) (heads : ShiftSpanHeads k K L (core h) (core (h+k)) A B n) (p q : P) :
+    bandAdded K L (core h) A flatJets n p q ↔
+    bandAdded K L (core (h+k)) B flatJets (n+2*k) (shiftSpan k p) (shiftSpan k q) := by
+  simp only [bandAdded,span_diag,span_crossA,span_crossB,←span_bandCandidates k H old heads]
+
+theorem span_edges_step {K L : Int} {h n : Nat} {C D : History}
+    (A : Shape h C) (B : Shape (h+k) D) (N : n<2*h) (H : 2≤n)
+    (old : ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) n)
+    (heads : ShiftSpanHeads k K L (core h) (core (h+k)) (normalRoom h C) (normalRoom (h+k) D) n) :
+    ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) (n+1) := by
+  intro p q win
+  have x : edgeWindow K L ((n+1)+2*k) (shiftSpan k p) (shiftSpan k q) := (span_edge_window k).mpr win
+  have y : edgeWindow K L ((n+2*k)+1) (shiftSpan k p) (shiftSpan k q) := by
+    have eq : n+2*k+1=n+1+2*k := by omega
+    simpa only [eq] using x
+  have A0 := normalized_band_step A N p q win
+  have B0 := normalized_band_step B (show n+2*k<2*(h+k) by omega) (shiftSpan k p) (shiftSpan k q) y
+  have eq : n+2*k+1=n+1+2*k := by omega
+  rw [eq] at B0
+  rw [←span_cap k h p,←span_cap k h q,span_bandOld k old p q,span_bandOffers k H old heads p q,
+    span_bandOffers k H old heads q p] at A0
+  have both := A0.trans B0.symm
+  simpa only [bandOld,win,x,true_and] using both
+
+theorem span_head_at {K L : Int} {h n : Nat} {A B : History} (N : 0<n)
+    (old : ShiftSpanEdges k K L A B (n-1)) (curr : ShiftSpanEdges k K L A B n)
+    (unitA : ∀ i≤n, ∀ p q, A i p q → UnitMove p q)
+    (unitB : ∀ i≤n+2*k, ∀ p q, B i p q → UnitMove p q) :
+    ShiftSpanHeads k K L (core h) (core (h+k)) A B n := by
+  intro p u win
+  have Before : pointWindow K L (n-1) p := by
+    have grow := ridge_inc (n-1)
+    have eq : n-1+1=n := by omega
+    rw [eq] at grow
+    simp only [pointWindow,dx,ds] at *
+    omega
+  have rel (i : Nat) (small : i≤n) (E : ShiftSpanEdges k K L A B i) (Pw : pointWindow K L i p) (q : P) :
+      A i p q ↔ B (i+2*k) (shiftSpan k p) (shiftSpan k q) := by
+    constructor
+    · intro Lh
+      exact (E p q (window_incident Pw (unitA i small p q Lh))).mp Lh
+    · intro Rh
+      exact (E p q (window_incident Pw ((span_unit k p q).mp (unitB _ (by omega) _ _ Rh)))).mpr Rh
+  have time : n-1+2*k=n+2*k-1 := by omega
+  have prev (q : P) := rel (n-1) (by omega) old Before q
+  simp only [time] at prev
+  have touched : meets A (n-1) p ↔ meets B (n+2*k-1) (shiftSpan k p) := by
+    constructor
+    · rintro ⟨v,hh⟩
+      exact ⟨shiftSpan k v,(prev v).mp hh⟩
+    · rintro ⟨v,hh⟩
+      refine ⟨backSpan k v,(prev (backSpan k v)).mpr ?_⟩
+      simpa only [span_back] using hh
+  have singleShift : single A n p u ↔ single B (n+2*k) (shiftSpan k p) (shiftSpan k u) := by
+    constructor
+    · intro R v
+      constructor
+      · intro F
+        have r := congrArg (shiftSpan k) ((R (backSpan k v)).mp ((rel n (by omega) curr win (backSpan k v)).mpr (by simpa only [span_back] using F)))
+        simpa only [span_back] using r
+      · rintro rfl
+        exact (rel n (by omega) curr win u).mp ((R u).mpr rfl)
+    · intro R v
+      constructor
+      · intro F
+        exact span_injective k ((R (shiftSpan k v)).mp ((rel n (by omega) curr win v).mp F))
+      · intro same
+        exact (rel n (by omega) curr win v).mpr ((R (shiftSpan k v)).mpr (congrArg (shiftSpan k) same))
+  simp only [freshHead,span_core,touched,singleShift]
+  have np : 0<n+2*k := by omega
+  simp [N,np]
+
+theorem span_actual_step {K L : Int} {h n : Nat} {C D : History}
+    (A : Shape h C) (B : Shape (h+k) D) (N : n<2*h) (H : 2≤n)
+    (prev : ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) (n-1))
+    (old : ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) n) :
+    ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) (n+1) ∧
+    ShiftSpanHeads k K L (core h) (core (h+k)) (normalRoom h C) (normalRoom (h+k) D) (n+1) := by
+  have heads := span_head_at k (h:=h) (show 0<n by omega) prev old
+    (fun i t p q=>normal_unit A (by omega : i≤2*h) (p:=p) (q:=q))
+    (fun i t p q=>normal_unit B (by omega : i≤2*(h+k)) (p:=p) (q:=q))
+  have next := span_edges_step k A B N H old heads
+  have eq : n+1-1=n := by omega
+  have last : ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) (n+1-1) := by
+    simpa only [eq] using old
+  exact ⟨next,span_head_at k (h:=h) (show 0<n+1 by omega) last next
+    (fun i t p q=>normal_unit A (by omega : i≤2*h) (p:=p) (q:=q))
+    (fun i t p q=>normal_unit B (by omega : i≤2*(h+k)) (p:=p) (q:=q))⟩
+
+theorem span_actual_travel {K L : Int} {h n : Nat} {C D : History}
+    (A : Shape h C) (B : Shape (h+k) D) (H : 2≤n)
+    (prev : ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) (n-1))
+    (old : ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) n) :
+    ∀ j, n+j≤2*h →
+      ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) (n+j) ∧
+      ShiftSpanHeads k K L (core h) (core (h+k)) (normalRoom h C) (normalRoom (h+k) D) (n+j) := by
+  have both : ∀ j, n+j≤2*h →
+      ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) (n+j-1) ∧
+      ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) (n+j) := by
+    intro j
+    induction j with
+    | zero => intro _; simpa only [Nat.add_zero] using And.intro prev old
+    | succ j ih =>
+      intro limit
+      obtain ⟨pl,now⟩ := ih (by omega)
+      have next := span_actual_step k A B (show n+j<2*h by omega) (show 2≤n+j by omega) pl now
+      have res1 : n+j.succ-1=n+j := by omega
+      have res2 : n+j.succ=n+j+1 := by omega
+      rw [res1,res2]
+      exact ⟨now,next.1⟩
+  intro j limit
+  obtain ⟨previous,current⟩ := both j limit
+  refine ⟨current,span_head_at k (h:=h) (show 0<n+j by omega) previous current ?_ ?_⟩
+  · exact fun i t p q=>normal_unit A (by omega : i≤2*h) (p:=p) (q:=q)
+  · exact fun i t p q=>normal_unit B (by omega : i≤2*(h+k)) (p:=p) (q:=q)
+
+theorem span_actual_travel_of_heads {K L : Int} {h n : Nat} {C D : History}
+    (A : Shape h C) (B : Shape (h+k) D) (H : 2≤n)
+    (old : ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) n)
+    (heads : ShiftSpanHeads k K L (core h) (core (h+k)) (normalRoom h C) (normalRoom (h+k) D) n) :
+    ∀ j, n+j≤2*h →
+      ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) (n+j) ∧
+      ShiftSpanHeads k K L (core h) (core (h+k)) (normalRoom h C) (normalRoom (h+k) D) (n+j) := by
+  intro j limit
+  cases j with
+  | zero => simpa only [Nat.add_zero] using And.intro old heads
+  | succ j =>
+    have next := span_edges_step k A B (show n<2*h by omega) H old heads
+    have eq1 : n+1-1=n := by omega
+    have eq2 : n+1+j=n+j.succ := by omega
+    have last : ShiftSpanEdges k K L (normalRoom h C) (normalRoom (h+k) D) (n+1-1) := by
+      simpa only [eq1] using old
+    have passed := span_actual_travel k A B (show 2≤n+1 by omega) last next j (by omega)
+    rw [eq2] at passed
+    exact passed
+
+#print axioms Wider70MovingFront.span_actual_travel_of_heads
+
+#print axioms Wider70MovingFront.span_actual_travel
+
+#print axioms Wider70MovingFront.span_actual_step
+#print axioms Wider70MovingFront.span_jets
+#print axioms Wider70MovingFront.span_head_at
+end Wider70MovingFront

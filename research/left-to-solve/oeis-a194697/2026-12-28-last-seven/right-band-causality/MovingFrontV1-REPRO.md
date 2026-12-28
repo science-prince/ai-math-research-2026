@@ -1,0 +1,7 @@
+# A194697 right-band causality, V1
+
+Actual pinned Lean 4.33.1 strict audit EXIT0, eight exported results with only standard axioms. Imports the byte-checked QuietTailV14, which in turn imports ConcreteRoomV1. Run exact source with lean --stdin -DwarningAsError=true --trust=0 and the original directory on LEAN_PATH.
+
+The moving horizon is S(n) = 3 floor(n/2) + 2(n mod 2). Retain heads with n−x ≤ K and S(n)−x−v ≤ L; retain edges when sums of the deficits at their endpoints are at most 2K+1 and 2L+2 respectively. Actual height phases guarantee new axis motion at odd n and diagonal motion at even n, so the advance in x+v is never greater than S(n+1)−S(n). An offered edge retained at clock n+1 must therefore originate at a retained head at n. (Injected jets are included independently.) Either orientation of a crossing has the exact same edge midpoint and is retained under the exact same inequalities. Earlier edges cannot re-enter these monotone edge windows. At a retained head all incident unit edges, including old occupancy and concurrent incoming candidates, are retained. The final two theorems instantiate these facts on the actual normalized A194697 half-room: an exact autonomous right-band recurrence, not just a finite experiment. One need not store the entire room to get the right-band output.
+
+What is not proved: eventual period 32 for all widths is currently suggested by finite replay, and other heads can fall behind the band. This does not imply that every moving-line boundary turn is inside the right band or that the whole room is empty.

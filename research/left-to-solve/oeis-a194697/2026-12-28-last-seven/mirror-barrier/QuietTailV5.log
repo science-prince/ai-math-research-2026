@@ -1,0 +1,8 @@
+'Wider70QuietTail.shape_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70QuietTail.actual_nominal_last_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70QuietTail.no_fresh_of_raw_traps' depends on axioms: [propext]
+'Wider70QuietTail.quiet_from_last_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70QuietTail.nominal_last_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70MirrorBarrier.no_diagonal_line_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70MirrorBarrier.no_diagonal_fresh_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70MirrorBarrier.fresh_has_distinct_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]

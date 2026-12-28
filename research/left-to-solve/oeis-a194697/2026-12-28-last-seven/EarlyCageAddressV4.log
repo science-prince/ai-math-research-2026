@@ -1,0 +1,7 @@
+'Wider70EarlyCages.active_tip_passes_mirror_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70EarlyCages.full_cap_inactive_for_interior' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyCages.last_two_rightmost_caps' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyCages.close_address_is_on_axis' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyCages.age_before_end_or_last_two' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyCages.early_divisibility_survivor' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyCages.canonical_early_pocket_cases' depends on axioms: [propext, Quot.sound]

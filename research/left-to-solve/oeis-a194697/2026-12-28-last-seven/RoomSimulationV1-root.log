@@ -1,0 +1,5 @@
+'NarrowRoomSimulation.heads_match_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NarrowRoomSimulation.candidates_match_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NarrowRoomSimulation.compare_rooms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NarrowRoomSimulation.compare_live_rosters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NarrowRoomSimulation.empty_room_terminal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

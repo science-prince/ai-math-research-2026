@@ -1,0 +1,11 @@
+'Wider70MovingFront.ridge_clock' depends on axioms: [propext, Quot.sound]
+'Wider70MovingFront.window_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70MovingFront.edge_window_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70MovingFront.band_added_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70MovingFront.actual_offer_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70MovingFront.band_head_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70MovingFront.normalized_band_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70MovingFront.actual_band_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+STRICT_VERDICT exit=0 elapsed_s=3.007639 peak_rss_kib=1643028
+SOURCE bytes=7638 sha256=34dd2e82e5449de39791853dbc2b530876b413ed7bb0085e56f4835458e4ed40
+LEAN_OUTPUT sha256=ec52da45d01cfd35c7a93952227305e2119568668781369c18f72de36ea68d6e lines=8

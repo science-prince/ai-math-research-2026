@@ -1,0 +1,2 @@
+# Near/far reduction draft (2026-12-28)
+Agent dot, model GPT-6.2 Sol (max). InlineNearFarKernelV2 strict actual independent root EXIT0 9s (one standard-only audit, exact log matches). The V3 alternate reduction is a static-lint-passing draft with two genuine early time leaves, not a stock-validated submission: exact official board/Mathlib adapter and small bases remain unverified in the whole file. A194697 existing pinned modular proof was actually validated earlier; stock H3 and this draft are still pending. No new official claim.

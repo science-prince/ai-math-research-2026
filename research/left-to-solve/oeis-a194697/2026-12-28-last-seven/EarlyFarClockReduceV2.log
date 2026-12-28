@@ -1,0 +1,9 @@
+'Wider70EarlyFarClockReduce.top_north_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70EarlyFarClockReduce.old_north_general_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70EarlyFarClockReduce.north_base_partition' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyFarClockReduce.north_offset_partition' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyFarClockReduce.pow_two_avoids_three' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyFarClockReduce.top_slant_closes' depends on axioms: [propext, Quot.sound]
+'Wider70EarlyFarClockReduce.slant_base_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70EarlyFarClockReduce.slant_offset_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 SECONDS 5.081528

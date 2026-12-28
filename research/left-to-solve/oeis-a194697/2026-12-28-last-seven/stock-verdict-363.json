@@ -1,0 +1,23 @@
+{
+  "file": "reductions/oeis-a194697.R1.H1.R1.lean",
+  "type": "reduction",
+  "problem": "oeis-a194697.R1.H1.R1",
+  "hypotheses": [
+    "let C (h:ℕ) :=\n   let L(i:ℕ):Point := (i,(h:ℤ)+((i:ℤ)+1)/2)\n   let pair(p q:Point):Finset Edge := {mkEdge p q,mkEdge p.swap q.swap}\n   let roof := (Finset.range (2*h)).biUnion fun i=>pair (L i) (L (i+1))\n   let back := (Finset.range h).biUnion fun i=>\n    let p:Point := (i,(h:ℤ)-1-i)\n    {mkEdge p (p+(1,0)),mkEdge p (p+(0,1))}\n   let V(S:Finset Edge):=S.biUnion fun e=>{e.1,e.2}\n   let ok(S:Finset Edge)e:=isDiag e=false ∨ oppDiag e∉S\n   Nat.rec (motive:=fun _=>Finset Edge×Finset Edge) (back∪roof,∅) (fun n z=>\n    let p:=L n\n    let jets:=if 2≤n∧n<2*h∧n%2=0 then pair p (p+(1,-1)) else ∅\n    let raw:=z.2.biUnion (fun e=>(branchDirs (e.1-e.2)).toFinset.image fun d=>mkEdge e.1 (e.1+d))∪jets.image (fun e=>mkEdge e.1 e.2)\n    let f:=raw.filter fun e=>e∉z.1∧ok z.1 e\n    let s:=f.filter (ok f)\n    let P:=(V s\\V z.1).filter fun p=>(neighbors s p).card=1\n    (z.1∪s,P.biUnion fun p=>(neighbors s p).image fun u=>(p,u)))\n  ∀ k:ℕ,let h:ℕ:=2^k;(C h (2*h)).2=∅",
+    "let C (h:ℕ) :=\n   let L(i:ℕ):Point := (i,(h:ℤ)+((i:ℤ)+1)/2)\n   let pair(p q:Point):Finset Edge := {mkEdge p q,mkEdge p.swap q.swap}\n   let roof := (Finset.range (2*h)).biUnion fun i=>pair (L i) (L (i+1))\n   let back := (Finset.range h).biUnion fun i=>\n    let p:Point := (i,(h:ℤ)-1-i)\n    {mkEdge p (p+(1,0)),mkEdge p (p+(0,1))}\n   let V(S:Finset Edge):=S.biUnion fun e=>{e.1,e.2}\n   let ok(S:Finset Edge)e:=isDiag e=false ∨ oppDiag e∉S\n   Nat.rec (motive:=fun _=>Finset Edge×Finset Edge) (back∪roof,∅) (fun n z=>\n    let p:=L n\n    let jets:=if 2≤n∧n<2*h∧n%2=0 then pair p (p+(1,-1)) else ∅\n    let raw:=z.2.biUnion (fun e=>(branchDirs (e.1-e.2)).toFinset.image fun d=>mkEdge e.1 (e.1+d))∪jets.image (fun e=>mkEdge e.1 e.2)\n    let f:=raw.filter fun e=>e∉z.1∧ok z.1 e\n    let s:=f.filter (ok f)\n    let P:=(V s\\V z.1).filter fun p=>(neighbors s p).card=1\n    (z.1∪s,P.biUnion fun p=>(neighbors s p).image fun u=>(p,u)))\n  let S(n:ℕ):Finset Edge:=(step narrowActive)^[n-1] narrowSeed\n  let f(G:Finset Edge)(p q:Point):Prop:=\n   narrowActive p=true ∧ ∃u,neighbors G p={u} ∧\n    (q.1-p.1,q.2-p.2)∈branchDirs (p.1-u.1,p.2-u.2) ∧\n    mkEdge p q∉G ∧ ¬(isDiag (mkEdge p q)=true ∧ oppDiag (mkEdge p q)∈G)\n  ∀ k:ℕ,let h:ℕ:=2^k;let b:ℤ:=h\n   (∀ p q,f (S (2*h)) p q→p=(b,2*b)∨p=(2*b,b))→\n   ∀ p q:Point, f (S (4*h)) p q→3*b<p.1+p.2→2*p.2-p.1<3*b→2*p.1-p.2<3*b→\n   ∃ u:Point, ((p.1-b,p.2-b),u)∈(C h (2*h)).2",
+    "let S(n:ℕ):Finset Edge:=(step narrowActive)^[n-1] narrowSeed\n  let f(G:Finset Edge)(p q:Point):Prop:=\n   narrowActive p=true ∧ ∃u,neighbors G p={u} ∧\n    (q.1-p.1,q.2-p.2)∈branchDirs (p.1-u.1,p.2-u.2) ∧\n    mkEdge p q∉G ∧ ¬(isDiag (mkEdge p q)=true ∧ oppDiag (mkEdge p q)∈G)\n  ∀ k:ℕ,let h:ℕ:=2^k;let b:ℤ:=h\n   (∀ p q,f (S (2*h)) p q→p=(b,2*b)∨p=(2*b,b))→\n   ∀ p q,f (S (4*h)) p q→\n   ¬(3*b<p.1+p.2∧2*p.2-p.1<3*b∧2*p.1-p.2<3*b)→\n   p=(2*b,4*b)∨p=(4*b,2*b)"
+  ],
+  "module": "OMAReductions.R_oeis_a194697_R1_H1_R1",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_oeis_a194697_R1_H1_R1.main",
+  "imports": "OMAReductions.R_oeis_a194697_R1",
+  "errors": [],
+  "target": "OMA.R_oeis_a194697_R1.H1",
+  "prerequisite": "reductions/oeis-a194697.R1.lean",
+  "needsReduction": "oeis-a194697.R1",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "OMA guard: ok\nOMA_AUDIT_747efe0aed0478dc997601e6f5063a87\n'OMA.R_oeis_a194697_R1_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
