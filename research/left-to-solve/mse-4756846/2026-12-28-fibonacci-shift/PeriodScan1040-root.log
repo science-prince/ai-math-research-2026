@@ -1,0 +1,14 @@
+SETUP 53 period-primes 7 period-hits 140 extra-primes 213004 digits at ends 8697 11294
+THROUGH 820 {53: [11, 7, 2, 0]} {53: 6.479} wall 12.237 prp {}
+THROUGH 840 {53: [24, 11, 5, 0]} {53: 18.43} wall 24.329 prp {}
+THROUGH 860 {53: [33, 16, 11, 0]} {53: 41.418} wall 47.561 prp {}
+THROUGH 880 {53: [44, 23, 13, 0]} {53: 49.679} wall 55.999 prp {}
+THROUGH 900 {53: [54, 30, 16, 0]} {53: 76.472} wall 83.389 prp {}
+THROUGH 920 {53: [66, 31, 23, 0]} {53: 145.329} wall 152.602 prp {}
+THROUGH 940 {53: [76, 36, 28, 0]} {53: 188.337} wall 195.939 prp {}
+THROUGH 960 {53: [92, 38, 30, 0]} {53: 205.971} wall 213.771 prp {}
+THROUGH 980 {53: [106, 40, 34, 0]} {53: 240.333} wall 248.361 prp {}
+THROUGH 1000 {53: [117, 44, 39, 0]} {53: 287.731} wall 296.007 prp {}
+THROUGH 1020 {53: [129, 48, 43, 0]} {53: 320.273} wall 328.766 prp {}
+THROUGH 1040 {53: [140, 51, 49, 0]} {53: 355.633} wall 364.313 prp {}
+FINAL range 801 1040 trial_limit 200000000 counts {53: [140, 51, 49, 0]} hits {} digest {53: '43633eaf2282345085798e39da20b34d88abf96749b67d548219933426cb54a8'} seconds 364.313
