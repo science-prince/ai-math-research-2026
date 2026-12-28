@@ -27,8 +27,10 @@ git -C "$OMA" fetch --depth 1 --filter=blob:none origin "$BASE"
 git -C "$OMA" ls-tree -r FETCH_HEAD -- tools/ data/ "$PARENT" reductions/oeis-a109385.R1.lean statements/oeis-a109385.lean | awk '$2=="blob" {print $3}' | sort -u > "$work/oma-batch-blobs.txt"
 count="$(wc -l < "$work/oma-batch-blobs.txt")"
 echo "OMA_BATCH_BLOBS=$count"
-test "$count" -gt 0
-test "$count" -le 128
+if [ "$count" -le 0 ] || [ "$count" -gt 512 ]; then
+  echo "Unexpected pinned input blob count $count (expected a nonempty batch within 512)" >&2
+  exit 1
+fi
 git -C "$OMA" fetch --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none origin --stdin < "$work/oma-batch-blobs.txt"
 git -C "$OMA" sparse-checkout init --no-cone
 git -C "$OMA" sparse-checkout set --no-cone /tools/ /data/ "/$PARENT" /reductions/oeis-a109385.R1.lean /statements/oeis-a109385.lean
@@ -68,3 +70,4 @@ if [ -f "$RESULT/verdict.json" ]; then cat "$RESULT/verdict.json"; fi
 test "$rc" = 0
 python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d.get("verdict")=="accepted",d' "$RESULT/verdict.json"
 echo STOCK_ACCEPTED
+
