@@ -1,0 +1,29 @@
+Canonical Git blob (unchanged CRLF source): 6adcf97181d0cc04ff74c57a44e34b16ed5f59f5
+Native 22019
+Native fa6f80b3f9ddae723987d66178e975cd088c98b6cf55466619b5b0d1c4e2b735  -
+ReductionDraft 5254
+ReductionDraft 7acf0cc0938088cefb1a1da47b01e4fd57aac9ddd95032902c6315c17d8c1795  -
+H2Draft 3131
+H2Draft d620140f5f8bedf42d8e0bf4190a2533c0c56327de8db5ee247d14b6d4f0f9fe  -
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Strict command: lean --stdin --trust=0 -j1 -DwarningAsError=true
+'A271082.twoAdic_pow_dvd' depends on axioms: [propext]
+'A271082.product_step' depends on axioms: [propext]
+'A271082.odd_step' depends on axioms: [propext, Quot.sound]
+'A271082.tailCoeffs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271082.official_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271082.canonical_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271082.halving_block' depends on axioms: [propext, Quot.sound]
+'A271082.expand_odd_step' depends on axioms: [propext, Quot.sound]
+'A271082.trail_expands' depends on axioms: [propext, Quot.sound]
+'A271082.hit_has_trail' depends on axioms: [propext, Quot.sound]
+'A271082.exact_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A271082.oeis_row1' depends on axioms: [propext]
+'A271082.oeis_row17' depends on axioms: [propext]
+'OMA.R_oeis_a271082_R1.main' depends on axioms: [propext, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strict EXIT0 8207ms
+{"ok": true, "checked": ["/dev/fd/3"], "errors": []}
+Reduction draft code lint EXIT0
+{"ok": true, "checked": ["/dev/fd/3"], "errors": []}
+H2 draft code lint EXIT0
