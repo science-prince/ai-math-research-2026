@@ -1,0 +1,18 @@
+trial-limit 2000000 list-lens {53: 2822, 73: 2045, 107: 1401, 113: 1318} maxn 800 start {53: 451, 73: 801, 107: 801, 113: 801} elapsed 2.222
+through 50 counts {53: [0, 0, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 2.22 candidate {}
+through 100 counts {53: [0, 0, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 2.22 candidate {}
+through 150 counts {53: [0, 0, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 2.22 candidate {}
+through 200 counts {53: [0, 0, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 2.22 candidate {}
+through 250 counts {53: [0, 0, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 2.22 candidate {}
+through 300 counts {53: [0, 0, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 2.22 candidate {}
+through 350 counts {53: [0, 0, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 2.22 candidate {}
+through 400 counts {53: [0, 0, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 2.22 candidate {}
+through 450 counts {53: [0, 0, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 2.22 candidate {}
+through 500 counts {53: [32, 18, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 23.53 candidate {}
+through 550 counts {53: [69, 31, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 48.13 candidate {}
+through 600 counts {53: [107, 43, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 69.99 candidate {}
+through 650 counts {53: [144, 56, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 99.3 candidate {}
+through 700 counts {53: [182, 68, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 135.37 candidate {}
+through 750 counts {53: [219, 81, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 182.66 candidate {}
+through 800 counts {53: [259, 91, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} elapsed 226.45 candidate {}
+final 800 {53: [259, 91, 0], 73: [0, 0, 0], 107: [0, 0, 0], 113: [0, 0, 0]} {} {53: '82f6cd0ab3939c5df09a72d2ea892543341dd456c2a0a76ed5b9a16254750471', 73: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 107: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 113: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} elapsed 226.454
