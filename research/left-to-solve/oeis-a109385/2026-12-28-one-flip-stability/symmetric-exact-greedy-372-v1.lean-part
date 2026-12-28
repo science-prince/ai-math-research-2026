@@ -1,0 +1,678 @@
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+theorem replace_window_inside_exact {u target : Nat→Prop} {a b : Nat}
+    (contains : ∀ k, target k→a≤k ∧ k≤b) :
+    InsideRankBand (ReplaceRankWindow u a b target) a b=target := by
+  funext k
+  apply propext
+  unfold InsideRankBand ReplaceRankWindow FullRankBand
+  by_cases h : a≤k ∧ k≤b
+  · rw [if_pos h]
+    exact ⟨fun H=>H.1,fun H=>⟨H,h⟩⟩
+  · rw [if_neg h]
+    exact ⟨fun H=>(h H.2).elim,fun H=>(h (contains k H)).elim⟩
+
+theorem replaced_window_optimal {n : Nat} {u target : Nat→Prop} {a b : Nat}
+    (ab : a≤b) (contains : ∀ k, target k→a≤k ∧ k≤b)
+    (lo : 0<a→¬u (a-1)) (hi : b<n→¬u (b+1))
+    (opt : SymOptimal (AllFaces n) u) :
+    PrimeCount (n := n) (Sym target)≤PrimeCount (n := n) (Sym (InsideRankBand u a b)) := by
+  rw [←replace_window_inside_exact (u := u) contains]
+  apply local_window_optimal_count ab lo hi _ _ (replace_window_outside_same _ _ _ _) opt
+  · intro aa
+    unfold ReplaceRankWindow
+    rw [if_neg (by omega)]
+    exact lo aa
+  · intro bb
+    unfold ReplaceRankWindow
+    rw [if_neg (by omega)]
+    exact hi bb
+
+theorem prime_beginning_width_two_excluded {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) {p : Face n} (hp : Prime (Sym u) p)
+    (lo : Lo p=1) (hi : Hi p=3) : False := by
+  obtain ⟨body,left,right⟩ := prime_sym_iff.mp hp
+  have pn := hi_le_n p
+  rw [lo,hi] at body
+  rw [lo] at left
+  rw [hi] at right pn
+  have off : ¬u 0 := left (by decide)
+  have inside : InsideRankBand u 0 3=FullRankBand 1 3 := by
+    funext k
+    apply propext
+    constructor
+    · rintro ⟨uk,_,h⟩
+      have h0 : k≠0 := fun e=>off (e ▸ uk)
+      exact ⟨by omega,h⟩
+    · rintro ⟨l,r⟩
+      exact ⟨body k l r,Nat.zero_le _,r⟩
+  have h := replaced_window_optimal (target := fun k=>FullRankBand 0 0 k ∨ FullRankBand 2 3 k)
+    (by decide : 0≤3) (by intro k hk; rcases hk with ⟨_,hi⟩|⟨_,hi⟩ <;> omega)
+    (by omega) right opt
+  rw [inside,sym_two_separated_bands_count (by decide : 0≤0) (by decide : 0+1<2)
+    (by decide : 2≤3) pn,sym_single_band_count (by decide : 1≤3) pn] at h
+  have pos := shape_mass_positive (n := n) (a := 0) (b := 0) (by decide) (by omega)
+  have ratio := shape_mass_up_bottom_ratio (n := n) (a := 1) (b := 3) (by decide)
+  change ShapeMass n 1 3*2=ShapeMass n 2 3*2 at ratio
+  omega
+
+theorem preceding_bridge_uses_original_right_run {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) {p : Face n} (hp : Prime (Sym u) p)
+    (old : 2≤Lo p) :
+    ∃ a, BridgeProfile n u a (Lo p-1) (Hi p) := by
+  obtain ⟨body,lo,hi⟩ := prime_sym_iff.mp hp
+  have lh := lo_le_hi p
+  have pn := hi_le_n p
+  have lt : Lo p-1≤n := by omega
+  have off := lo (by omega)
+  have on : u (Lo p-2) := by
+    by_cases h : u (Lo p-2)
+    · exact h
+    · have no : ¬u (Lo p-2+1) := by rwa [show Lo p-2+1=Lo p-1 by omega]
+      exact (symmetric_optimal_no_consecutive_false_ranks opt (by omega) h no).elim
+  have notleft : 0<Lo p-1 ∧ u (Lo p-1-1) := ⟨by omega,by rwa [show Lo p-1-1=Lo p-2 by omega]⟩
+  obtain ⟨a,h,bd,of⟩ := left_run_profile_exists lt notleft
+  exact ⟨a,h,by omega,pn,off,bd,(fun k l r=>body k (by omega) r),of,hi⟩
+
+theorem symmetric_positive_run_strict_left_cap {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) {p : Face n} (hp : Prime (Sym u) p)
+    (h : 2≤Hi p-Lo p) : Hi p-Lo p≤Lo p := by
+  have cap := optimal_lower_run_cap u opt p hp
+  have lh := lo_le_hi p
+  have pn := hi_le_n p
+  by_cases yes : Hi p-Lo p≤Lo p
+  · exact yes
+  have he : Hi p-Lo p=Lo p+1 := by omega
+  by_cases lone : Lo p=1
+  · exact (prime_beginning_width_two_excluded opt hp lone (by omega)).elim
+  have alt : 2≤Lo p := by omega
+  obtain ⟨a,pr⟩ := preceding_bridge_uses_original_right_run opt hp alt
+  have L := pr.al
+  have ht := symmetric_optimal_wider_width_exact pr (by omega) opt (by omega)
+  omega
+
+theorem symmetric_positive_run_strict_right_cap {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) {p : Face n} (hp : Prime (Sym u) p)
+    (h : 2≤Hi p-Lo p) : Hi p-Lo p≤n-Hi p := by
+  have hn := hi_le_n p
+  have lh := lo_le_hi p
+  have hpn : Prime (Sym (fun k=>u (n-k))) (NegFace p) := by
+    rw [←refl_sym]
+    exact prime_reflect.mpr hp
+  have w := symmetric_positive_run_strict_left_cap (score_reflect_optimal_profile opt) hpn
+    (by rwa [hi_neg_face,lo_neg_face,show n-Lo p-(n-Hi p)=Hi p-Lo p by omega])
+  rw [hi_neg_face,lo_neg_face] at w
+  omega
+
+theorem symmetric_widest_positive_run_width_floor {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) {p : Face n} (hp : Prime (Sym u) p)
+    (hn : 3≤n) (pos : Lo p<Hi p)
+    (maximal : ∀ q : Face n, Prime (Sym u) q→Hi q-Lo q≤Hi p-Lo p) :
+    Hi p-Lo p=n/3 ∧ Hi p-Lo p≤Lo p ∧ Hi p-Lo p≤n-Hi p := by
+  let w := Hi p-Lo p
+  let a := Lo p
+  let c := n-Hi p
+  have pn := hi_le_n p
+  have lh := lo_le_hi p
+  have sum : a+w+c=n := by dsimp [a,w,c]; omega
+  have wh : 0<w := by dsimp [w]; omega
+  obtain ⟨wL,Lw,wR,Rw,LR,RL⟩ := symmetric_widest_positive_run_is_balanced opt hp pos maximal
+  change w≤a+1 at wL
+  change a≤w+1 at Lw
+  change w≤c+1 at wR
+  change c≤w+1 at Rw
+  change a≤c+1 at LR
+  change c≤a+1 at RL
+  have ⟨wl,wr⟩ : w≤a ∧ w≤c := by
+    by_cases big : 2≤w
+    · exact ⟨symmetric_positive_run_strict_left_cap opt hp big,symmetric_positive_run_strict_right_cap opt hp big⟩
+    · omega
+  change w=n/3 ∧ w≤a ∧ w≤c
+  exact ⟨by omega,wl,wr⟩
+
+#print axioms replace_window_inside_exact
+#print axioms replaced_window_optimal
+#print axioms prime_beginning_width_two_excluded
+#print axioms preceding_bridge_uses_original_right_run
+#print axioms symmetric_positive_run_strict_left_cap
+#print axioms symmetric_positive_run_strict_right_cap
+#print axioms symmetric_widest_positive_run_width_floor
+
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+theorem shape_mass_width_two_singletons {n t : Nat} (t0 : 0<t) (tn : t+1≤n) :
+    ShapeMass n (t-1) (t+1)*2 = ShapeMass n (t-1) (t-1)*((n-t)*(n-t+1)) ∧
+    ShapeMass n (t-1) (t+1)*2 = ShapeMass n (t+1) (t+1)*(t*(t+1)) := by
+  have l1 := shape_mass_down_top_ratio (n := n) (a := t-1) (b := t) (by omega) (by omega)
+  have l2 := shape_mass_down_top_ratio (n := n) (a := t-1) (b := t+1) (by omega) tn
+  have r1 := shape_mass_up_bottom_ratio (n := n) (a := t) (b := t+1) (by omega)
+  have r2 := shape_mass_up_bottom_ratio (n := n) (a := t-1) (b := t+1) (by omega)
+  have e1 : t-(t-1)=1 := by omega
+  have e2 : t+1-(t-1)=2 := by omega
+  have e3 : t+1-1=t := by omega
+  have e4 : n-(t+1)+1=n-t := by omega
+  have e5 : (t-1)+1=t := by omega
+  have e6 : t+1-t=1 := by omega
+  rw [e1,Nat.mul_one] at l1
+  rw [e2,e3,e4,l1,Nat.mul_assoc] at l2
+  rw [e6,Nat.mul_one] at r1
+  rw [e2,e5,r1,Nat.mul_assoc] at r2
+  exact ⟨by simpa [Nat.mul_comm] using l2, by simpa [Nat.mul_comm] using r2⟩
+
+theorem singleton_bridge_interior_excluded {n t : Nat} {u : Nat→Prop}
+    (pr : BridgeProfile n u (t-1) t (t+1)) (opt : SymOptimal (AllFaces n) u)
+    (lt : 2≤t) (rt : t+2≤n) : False := by
+  have old := bridge_local_old_score pr
+  have ⟨bl,br⟩ := shape_mass_width_two_singletons (n := n) (t := t) (by omega) (by omega)
+  have ml : 6≤(n-t)*(n-t+1) := Nat.mul_le_mul (by omega : 2≤n-t) (by omega : 3≤n-t+1)
+  have mr : 6≤t*(t+1) := Nat.mul_le_mul lt (by omega : 3≤t+1)
+  have L := Nat.mul_le_mul_left (ShapeMass n (t-1) (t-1)) ml
+  have R := Nat.mul_le_mul_left (ShapeMass n (t+1) (t+1)) mr
+  rw [←bl] at L
+  rw [←br] at R
+  have p := shape_mass_positive (n := n) (a := t-1) (b := t-1) (by omega) (by omega)
+  have h := fill_inside_rank_band_optimal (n := n) (u := u) (a := t-1) (t := t) (b := t+1)
+    (by omega) (by omega) pr.aOff pr.bOff opt
+  have foo : (fun k=>(FullRankBand (t-1) (t-1) k ∨ FullRankBand (t+1) (t+1) k) ∨ k=t)=FullRankBand (t-1) (t+1) := by
+    funext k
+    apply propext
+    unfold FullRankBand
+    omega
+  rw [fill_inside_rank_band_eq (by omega : t-1≤t) (by omega : t≤t+1),inside_bridge_eq_two_bands pr,
+    foo,sym_single_band_count (by omega : t-1≤t+1) (by omega : t+1≤n),
+    sym_two_separated_bands_count (by omega : t-1≤t-1) (by omega : (t-1)+1<t+1)
+      (by omega : t+1≤t+1) (by omega : t+1≤n)] at h
+  omega
+
+theorem singleton_bridge_left_edge_excluded {n : Nat} {u : Nat→Prop}
+    (pr : BridgeProfile n u 0 1 2) (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) : False := by
+  have ⟨bl,br⟩ := shape_mass_width_two_singletons (n := n) (t := 1) (by decide) (by omega)
+  change ShapeMass n 0 2*2=ShapeMass n 2 2*2 at br
+  have ml : 6≤(n-1)*(n-1+1) := Nat.mul_le_mul (by omega : 2≤n-1) (by omega : 3≤n-1+1)
+  have L := Nat.mul_le_mul_left (ShapeMass n 0 0) ml
+  change ShapeMass n 0 0*6≤ShapeMass n 0 0*((n-1)*(n-1+1)) at L
+  change ShapeMass n 0 2*2=ShapeMass n 0 0*((n-1)*(n-1+1)) at bl
+  rw [←bl] at L
+  have p := shape_mass_positive (n := n) (a := 0) (b := 0) (by decide) (by omega)
+  have y := shape_mass_up_bottom_ratio (n := n) (a := 1) (b := 2) (by decide)
+  change ShapeMass n 1 2*1=ShapeMass n 2 2*2 at y
+  have h := replaced_window_optimal (n := n) (a := 0) (b := 2) (target := FullRankBand 1 2)
+    (by decide) (by intro k hk; exact ⟨Nat.zero_le _,hk.2⟩) pr.aOff pr.bOff opt
+  rw [bridge_local_old_score pr,sym_single_band_count (by decide : 1≤2) (by omega : 2≤n)] at h
+  change ShapeMass n 1 2≤ShapeMass n 0 0+ShapeMass n 2 2 at h
+  omega
+
+theorem symmetric_optimal_no_singleton_bridge {n t : Nat} {u : Nat→Prop}
+    (pr : BridgeProfile n u (t-1) t (t+1)) (opt : SymOptimal (AllFaces n) u)
+    (hn : 3≤n) : False := by
+  have th := pr.al
+  have bh := pr.bn
+  by_cases l : t=1
+  · subst t
+    exact singleton_bridge_left_edge_excluded pr opt hn
+  by_cases r : t+1=n
+  · have rev := reflect_bridge_profile pr
+    rw [show n-(t+1)=0 by omega,show n-t=1 by omega,show n-(t-1)=2 by omega] at rev
+    exact singleton_bridge_left_edge_excluded rev (score_reflect_optimal_profile opt) hn
+  · exact singleton_bridge_interior_excluded pr opt (by omega) (by omega)
+
+theorem symmetric_optimal_adjacent_true_exists {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) :
+    ∃ k, k+1≤n ∧ u k ∧ u (k+1) := by
+  apply Classical.byContradiction
+  intro no
+  have skip (k : Nat) (kn : k+1≤n) (uk : u k) : ¬u (k+1) := by
+    intro h
+    exact no ⟨k,kn,uk,h⟩
+  have alt (k : Nat) (kn : k+1≤n) (uk : ¬u k) : u (k+1) := by
+    by_cases h : u (k+1)
+    · exact h
+    · exact (symmetric_optimal_no_consecutive_false_ranks opt kn uk h).elim
+  by_cases h0 : u 0
+  · have n1 : ¬u 1 := skip 0 (by omega) h0
+    have h2 : u 2 := alt 1 (by omega) n1
+    have n3 : ¬u 3 := skip 2 (by omega) h2
+    have pr : BridgeProfile n u 0 1 2 := by
+      refine ⟨by decide,by decide,by omega,n1,?_,?_,by omega,fun _=>n3⟩
+      · intro k lo hi
+        simpa only [show k=0 by omega] using h0
+      · intro k lo hi
+        simpa only [show k=2 by omega] using h2
+    exact symmetric_optimal_no_singleton_bridge (t := 1) pr opt hn
+  · have h1 : u 1 := alt 0 (by omega) h0
+    have n2 : ¬u 2 := skip 1 (by omega) h1
+    have h3 : u 3 := alt 2 (by omega) n2
+    have pr : BridgeProfile n u 1 2 3 := by
+      refine ⟨by decide,by decide,by omega,n2,?_,?_,fun _=>h0,?_⟩
+      · intro k lo hi
+        simpa only [show k=1 by omega] using h1
+      · intro k lo hi
+        simpa only [show k=3 by omega] using h3
+      · intro hh
+        exact skip 3 (by omega) h3
+    exact symmetric_optimal_no_singleton_bridge (t := 2) pr opt hn
+
+theorem prime_run_containing_adjacent_true {n : Nat} {u : Nat→Prop} {k : Nat}
+    (kn : k+1≤n) (ul : u k) (ur : u (k+1)) :
+    ∃ p : Face n, Prime (Sym u) p ∧ Lo p≤k ∧ k+1≤Hi p := by
+  obtain ⟨a,alt,L,aoff⟩ := left_run_profile_exists kn
+    (u := u) ⟨by omega,by simpa using ul⟩
+  obtain ⟨b,br,bn,R,boff⟩ := forward_true_run_end n u (k+1) kn ur
+  obtain ⟨p,lp,hp⟩ := bridge_shape_exists (n := n) (a := a) (b := b) (by omega) bn
+  refine ⟨p,?_,by omega,by omega⟩
+  apply prime_sym_iff.mpr
+  rw [lp,hp]
+  refine ⟨?_,aoff,boff⟩
+  intro t lo hi
+  by_cases e : t<k+1
+  · exact L t lo e
+  · exact R t (by omega) hi
+
+theorem list_nat_score_attains_max {α : Type} (xs : List α) (value : α→Nat)
+    (nonempty : ∃ x, x∈xs) : ∃ x∈xs, ∀ y∈xs, value y≤value x := by
+  induction xs with
+  | nil =>
+    obtain ⟨x,hx⟩ := nonempty
+    cases hx
+  | cons x xs ih =>
+    by_cases h : ∃ y, y∈xs
+    · obtain ⟨z,hz,largest⟩ := ih h
+      by_cases c : value x≤value z
+      · refine ⟨z,List.mem_cons_of_mem _ hz,?_⟩
+        intro y hy
+        rcases List.mem_cons.mp hy with e|w
+        · simpa only [e] using c
+        · exact largest _ w
+      · refine ⟨x,List.mem_cons_self,?_⟩
+        intro y hy
+        rcases List.mem_cons.mp hy with e|w
+        · exact e.symm ▸ Nat.le_refl _
+        · have b := largest _ w
+          omega
+    · refine ⟨x,List.mem_cons_self,?_⟩
+      intro y hy
+      rcases List.mem_cons.mp hy with e|w
+      · exact e.symm ▸ Nat.le_refl _
+      · exact (h ⟨y,w⟩).elim
+
+theorem symmetric_optimal_peak_exists {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) :
+    ∃ p : Face n, Prime (Sym u) p ∧ Lo p<Hi p ∧
+      (∀ q : Face n, Prime (Sym u) q→Hi q-Lo q≤Hi p-Lo p) := by
+  obtain ⟨k,kn,ul,ur⟩ := symmetric_optimal_adjacent_true_exists opt hn
+  obtain ⟨s,hs,lo,hi⟩ := prime_run_containing_adjacent_true kn ul ur
+  have smem := mem_plist.mpr ⟨all_faces_complete s,hs⟩
+  obtain ⟨p,pmem,maxim⟩ := list_nat_score_attains_max
+    (PList (AllFaces n) (Sym u)) (fun q=>Hi q-Lo q) ⟨s,smem⟩
+  have ph := (mem_plist.mp pmem).2
+  have h : Hi s-Lo s≤Hi p-Lo p := maxim _ smem
+  refine ⟨p,ph,by omega,?_⟩
+  intro q hq
+  exact maxim _ (mem_plist.mpr ⟨all_faces_complete q,hq⟩)
+
+theorem symmetric_optimal_exact_peak_shape {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) :
+    ∃ p : Face n, Prime (Sym u) p ∧ Hi p-Lo p=n/3 ∧
+      ((Lo p=(n+1)/3 ∧ n-Hi p=(n+2)/3) ∨ (Lo p=(n+2)/3 ∧ n-Hi p=(n+1)/3)) ∧
+      (∀ q : Face n, Prime (Sym u) q→Hi q-Lo q≤Hi p-Lo p) := by
+  obtain ⟨p,hp,pos,wide⟩ := symmetric_optimal_peak_exists opt hn
+  obtain ⟨w,wl,wr⟩ := symmetric_widest_positive_run_width_floor opt hp hn pos wide
+  obtain ⟨_,lf,_,rf,_,_⟩ := symmetric_widest_positive_run_is_balanced opt hp pos wide
+  have l := lo_le_hi p
+  have r := hi_le_n p
+  refine ⟨p,hp,w,?_,wide⟩
+  omega
+
+#print axioms shape_mass_width_two_singletons
+#print axioms singleton_bridge_interior_excluded
+#print axioms singleton_bridge_left_edge_excluded
+#print axioms symmetric_optimal_no_singleton_bridge
+#print axioms symmetric_optimal_adjacent_true_exists
+#print axioms prime_run_containing_adjacent_true
+#print axioms list_nat_score_attains_max
+#print axioms symmetric_optimal_peak_exists
+#print axioms symmetric_optimal_exact_peak_shape
+
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+theorem symmetric_bridge_left_half_grows {n a t b : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) (pr : BridgeProfile n u a t b)
+    (half : 2*t≤n) : (t-1)-a<b-(t+1) := by
+  have L := pr.al
+  have R := pr.br
+  have N := pr.bn
+  by_cases good : (t-1)-a<b-(t+1)
+  · exact good
+  by_cases lzero : (t-1)-a=0
+  · have a0 : a=t-1 := by omega
+    have b0 : b=t+1 := by omega
+    rw [a0,b0] at pr
+    exact (symmetric_optimal_no_singleton_bridge pr opt hn).elim
+  · have rev := reflect_bridge_profile pr
+    have left : (n-t-1)-(n-b)=b-(t+1) := by omega
+    have right : (n-a)-(n-t+1)=(t-1)-a := by omega
+    have revw := symmetric_optimal_wide_bridge_side rev (by omega) (score_reflect_optimal_profile opt)
+      (by rw [left,right]; omega)
+    rw [right] at revw
+    omega
+
+theorem symmetric_left_half_run_central_start {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) {p : Face n} (hp : Prime (Sym u) p)
+    (h : 2*Hi p≤n) (hi0 : 2≤Hi p) : Lo p=(Hi p+1)/2 := by
+  have pn := hi_le_n p
+  have lh := lo_le_hi p
+  by_cases ha : 2≤Lo p
+  · obtain ⟨c,pr⟩ := preceding_bridge_uses_original_right_run opt hp ha
+    have L := pr.al
+    have ord := symmetric_bridge_left_half_grows opt hn pr (by omega)
+    have rr := symmetric_optimal_wider_width_exact pr (by omega) opt (by omega)
+    omega
+  · have hs : ¬2≤Hi p-Lo p := by
+      intro bad
+      have v := symmetric_positive_run_strict_left_cap opt hp bad
+      omega
+    omega
+
+def RankPrefix (u : Nat→Prop) (m k : Nat) : Prop := u k ∧ k<m
+
+theorem sym_prefix_zero_count {n : Nat} (u : Nat→Prop) :
+    PrimeCount (n := n) (Sym (RankPrefix u 0))=0 := by
+  change (PList (AllFaces n) (Sym (RankPrefix u 0))).length=0
+  apply List.eq_nil_iff_length_eq_zero.mp
+  apply List.eq_nil_iff_forall_not_mem.mpr
+  intro q h
+  have P := (mem_plist.mp h).2
+  have t := (prime_sym_iff.mp P).1 (Lo q) (Nat.le_refl _) (lo_le_hi q)
+  exact (Nat.not_lt_zero _) t.2
+
+theorem sym_prefix_split_at_last_run_inside {u : Nat→Prop} {a b : Nat}
+    (body : ∀ k, a≤k→k≤b→u k) :
+    InsideRankBand (RankPrefix u (b+1)) a b = FullRankBand a b := by
+  funext k
+  apply propext
+  constructor
+  · exact fun H=>H.2
+  · rintro ⟨lo,hi⟩
+    exact ⟨⟨body k lo hi,by omega⟩,lo,hi⟩
+
+theorem sym_prefix_split_at_last_run_outside {u : Nat→Prop} {a b : Nat}
+    (ab : a≤b) (off : 0<a→¬u (a-1)) :
+    OutsideRankBand (RankPrefix u (b+1)) a b=RankPrefix u (a-1) := by
+  funext k
+  apply propext
+  unfold OutsideRankBand RankPrefix
+  constructor
+  · rintro ⟨⟨uk,kb⟩,out⟩
+    refine ⟨uk,?_⟩
+    by_cases e : k=a-1
+    · have gt : 0<a := by omega
+      exact (off gt (e ▸ uk)).elim
+    · omega
+  · rintro ⟨uk,ka⟩
+    exact ⟨⟨uk,by omega⟩,Or.inl (by omega)⟩
+
+theorem sym_prefix_split_at_last_run {n : Nat} {u : Nat→Prop} {a b : Nat}
+    (ab : a≤b) (bn : b≤n) (off : 0<a→¬u (a-1)) (body : ∀ k, a≤k→k≤b→u k) :
+    PrimeCount (n := n) (Sym (RankPrefix u (b+1))) =
+      ShapeMass n a b+PrimeCount (n := n) (Sym (RankPrefix u (a-1))) := by
+  have l : 0<a→¬RankPrefix u (b+1) (a-1) := fun h hh=>off h hh.1
+  have r : b<n→¬RankPrefix u (b+1) (b+1) := fun _ h=>Nat.lt_irrefl _ h.2
+  rw [sym_prime_count_split_window ab l r,
+    sym_prefix_split_at_last_run_inside body,
+    sym_prefix_split_at_last_run_outside ab off,sym_single_band_count ab bn]
+
+def GreedyTailMass (n : Nat) : Nat→Nat
+  | 0 => 0
+  | k+1 => ShapeMass n ((k+1)/2) k + GreedyTailMass n (((k+1)/2)-1)
+termination_by m => m
+decreasing_by omega
+
+theorem symmetric_optimal_half_prefix_greedy {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) (m : Nat)
+    (last : ∀ k, m=k+1→2*k≤n ∧ u k ∧ (k<n→¬u (k+1))) :
+    PrimeCount (n := n) (Sym (RankPrefix u m))=GreedyTailMass n m := by
+  induction m using Nat.strongRecOn with
+  | ind m ih =>
+    cases m with
+    | zero =>
+      simpa [GreedyTailMass] using (sym_prefix_zero_count (n := n) u)
+    | succ k =>
+      obtain ⟨kh,uk,off⟩ := last k rfl
+      have kn : k+1≤n := by omega
+      obtain ⟨a,al,B,No⟩ := left_run_profile_exists kn (u := u) ⟨by omega,by simpa using uk⟩
+      have ak : a≤k := by omega
+      have body (t : Nat) (lo : a≤t) (hi : t≤k) : u t := B t lo (by omega)
+      obtain ⟨p,lp,hp⟩ := bridge_shape_exists (n := n) ak (by omega : k≤n)
+      have hprime : Prime (Sym u) p := by
+        apply prime_sym_iff.mpr
+        rw [lp,hp]
+        exact ⟨body,No,off⟩
+      have align : 2≤k→a=(k+1)/2 := by
+        intro h
+        have e := symmetric_left_half_run_central_start opt hn hprime (by rwa [hp]) (by rwa [hp])
+        rwa [lp,hp] at e
+      have ce : a-1=(k+1)/2-1 := by
+        by_cases h : 2≤k
+        · rw [align h]
+        · omega
+      have sc : ShapeMass n a k=ShapeMass n ((k+1)/2) k := by
+        by_cases E : a=(k+1)/2
+        · rw [←E]
+        · have a0 : a=0 := by by_cases tt : 2≤k <;> simp_all <;> omega
+          have k1 : k=1 := by by_cases tt : 2≤k <;> simp_all <;> omega
+          rw [a0,k1]
+          have w := shape_mass_up_bottom_ratio (n := n) (a := 0) (b := 1) (by decide)
+          simpa using w
+      have next (i : Nat) (e : a-1=i+1) : 2*i≤n ∧ u i ∧ (i<n→¬u (i+1)) := by
+        have e' : i+1=a-1 := e.symm
+        have g1 := No (by omega)
+        have g2 : u i := by
+          by_cases h : u i
+          · exact h
+          · rw [←e'] at g1
+            exact (symmetric_optimal_no_consecutive_false_ranks opt (by omega) h g1).elim
+        exact ⟨by omega,g2,fun _=>by rwa [e']⟩
+      have h0 := ih (a-1) (by omega) next
+      rw [sym_prefix_split_at_last_run (n := n) ak (by omega) No body,h0,sc,ce,GreedyTailMass]
+
+#print axioms symmetric_bridge_left_half_grows
+#print axioms symmetric_left_half_run_central_start
+#print axioms sym_prefix_zero_count
+#print axioms sym_prefix_split_at_last_run_inside
+#print axioms sym_prefix_split_at_last_run_outside
+#print axioms sym_prefix_split_at_last_run
+#print axioms GreedyTailMass
+#print axioms symmetric_optimal_half_prefix_greedy
+
+end PrimeFlipRankAdd
+
+namespace PrimeFlipRankAdd
+open PrimeFlip PrimeFlipRankCap PrimeFlipChains PrimeFlipLubell
+
+def RankSuffix (u : Nat→Prop) (b k : Nat) : Prop := u k ∧ b<k
+
+theorem sym_prime_count_reflected_profile {n : Nat} (u : Nat→Prop) :
+    PrimeCount (n := n) (Sym (fun k=>u (n-k)))=PrimeCount (n := n) (Sym u) := by
+  rw [←refl_sym,PrimeCount,PrimeCount,refl_score _ (all_faces_nodup n) all_faces_complete]
+
+theorem sym_suffix_eq_reflected_prefix_count {n b : Nat} {u : Nat→Prop}
+    (bn : b≤n) (off : b<n→¬u (b+1)) :
+    PrimeCount (n := n) (Sym (RankSuffix u b)) =
+      PrimeCount (n := n) (Sym (RankPrefix (fun k=>u (n-k)) (n-b-1))) := by
+  have e : Sym (n := n) (fun k=>RankSuffix u b (n-k)) =
+      Sym (RankPrefix (fun k=>u (n-k)) (n-b-1)) := by
+    funext x
+    apply propext
+    unfold Sym RankSuffix RankPrefix
+    have h := rank_le_n x
+    constructor
+    · rintro ⟨ut,high⟩
+      refine ⟨ut,?_⟩
+      by_cases atb : n-Rank x=b+1
+      · exact (off (by omega) (atb ▸ ut)).elim
+      · omega
+    · rintro ⟨ut,lt⟩
+      exact ⟨ut,by omega⟩
+  rw [←e,sym_prime_count_reflected_profile]
+
+theorem inside_sym_actual_run_is_full {u : Nat→Prop} {a b : Nat}
+    (body : ∀ k,a≤k→k≤b→u k) : InsideRankBand u a b=FullRankBand a b := by
+  funext k
+  apply propext
+  exact ⟨fun H=>H.2,fun H=>⟨body k H.1 H.2,H⟩⟩
+
+theorem inside_outer_bands_is_left_prefix {u : Nat→Prop} {a b : Nat}
+    (ab : a≤b) (off : 0<a→¬u (a-1)) :
+    InsideRankBand (OutsideRankBand u a b) 0 a=RankPrefix u (a-1) := by
+  funext k
+  apply propext
+  unfold InsideRankBand OutsideRankBand FullRankBand RankPrefix
+  constructor
+  · rintro ⟨⟨uk,zone⟩,_,ka⟩
+    refine ⟨uk,?_⟩
+    by_cases at0 : k=a-1
+    · exact (off (by omega) (at0 ▸ uk)).elim
+    · omega
+  · rintro ⟨uk,lt⟩
+    exact ⟨⟨uk,Or.inl (by omega)⟩,Nat.zero_le _,by omega⟩
+
+theorem outside_outer_bands_is_right_suffix {u : Nat→Prop} {a b : Nat}
+    (ab : a≤b) :
+    OutsideRankBand (OutsideRankBand u a b) 0 a=RankSuffix u b := by
+  funext k
+  apply propext
+  unfold OutsideRankBand RankSuffix
+  constructor
+  · rintro ⟨⟨uk,zone⟩,out⟩
+    exact ⟨uk,by omega⟩
+  · rintro ⟨uk,bk⟩
+    exact ⟨⟨uk,Or.inr bk⟩,Or.inr (by omega)⟩
+
+theorem outside_positive_run_count_split {n : Nat} {u : Nat→Prop} {a b : Nat}
+    (ab : a<b) (lo : 0<a→¬u (a-1)) :
+    PrimeCount (n := n) (Sym (OutsideRankBand u a b)) =
+      PrimeCount (n := n) (Sym (RankPrefix u (a-1))) +
+      PrimeCount (n := n) (Sym (RankSuffix u b)) := by
+  have lo0 : 0<0→¬OutsideRankBand u a b (0-1) := by omega
+  have hi0 : a<n→¬OutsideRankBand u a b (a+1) := by
+    intro _ hu
+    obtain ⟨_,h⟩ := hu
+    omega
+  rw [sym_prime_count_split_window (Nat.zero_le a) lo0 hi0,
+    inside_outer_bands_is_left_prefix (by omega) lo,outside_outer_bands_is_right_suffix (by omega)]
+
+theorem symmetric_positive_run_count_split {n : Nat} {u : Nat→Prop}
+    {p : Face n} (hp : Prime (Sym u) p) (ab : Lo p<Hi p) :
+    PrimeCount (n := n) (Sym u)=
+      ShapeMass n (Lo p) (Hi p) +
+      (PrimeCount (n := n) (Sym (RankPrefix u (Lo p-1))) +
+       PrimeCount (n := n) (Sym (RankPrefix (fun k=>u (n-k)) (n-Hi p-1)))) := by
+  obtain ⟨body,lo,hi⟩ := prime_sym_iff.mp hp
+  rw [sym_prime_count_split_window (lo_le_hi p) lo hi,inside_sym_actual_run_is_full body,
+    sym_single_band_count (lo_le_hi p) (hi_le_n p),outside_positive_run_count_split ab lo,
+    sym_suffix_eq_reflected_prefix_count (hi_le_n p) hi]
+
+theorem symmetric_optimal_left_flank_greedy {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) {p : Face n} (hp : Prime (Sym u) p)
+    (ha : 2*(Lo p-2)≤n) :
+    PrimeCount (n := n) (Sym (RankPrefix u (Lo p-1)))=GreedyTailMass n (Lo p-1) := by
+  apply symmetric_optimal_half_prefix_greedy opt hn
+  intro k e
+  have le := lo_le_hi p
+  have nn := hi_le_n p
+  have off := (prime_sym_iff.mp hp).2.1 (by omega)
+  have er : Lo p-1=k+1 := e
+  have off' : ¬u (k+1) := by rwa [←er]
+  have on : u k := by
+    by_cases h : u k
+    · exact h
+    · exact (symmetric_optimal_no_consecutive_false_ranks opt (by omega) h off').elim
+  exact ⟨by omega,on,fun _=>off'⟩
+
+theorem shape_mass_from_top_binomial {n a b : Nat} (ab : a≤b) (bn : b≤n) :
+    ShapeMass n a b=chooseNat n b*chooseNat b a := by
+  let A : Vertex n→Prop := fun x=>Rank x=b
+  have m : SelectionMass A=chooseNat n b := by
+    unfold SelectionMass A
+    rw [indicator_total_eq_filter_length]
+    have same : ((allVertices n).filter (fun x=>@decide (Rank x=b) (Classical.propDecidable _))) =
+        rankVertices n b := by
+      unfold rankVertices
+      apply List.filter_congr
+      intro x _
+      by_cases h : Rank x=b <;> simp [h]
+    rw [same,rankVertices_card]
+  rw [←shape_count_exact ab]
+  calc
+    _ = total (AllFaces n) (fun q=>Ind (Lo q=a ∧ Hi q=b ∧ A (HiV q))) := by
+      apply total_pointwise_eq
+      intro q _
+      apply ind_congr
+      exact ⟨fun ⟨x,y⟩=>⟨x,y,y⟩,fun H=>⟨H.1,H.2.1⟩⟩
+    _ = SelectionMass A*chooseNat b (b-a) := high_selected_shape_count A ab bn (fun _ h=>h)
+    _ = _ := by rw [m,←choose_reflect_exact b a ab]
+
+theorem greedy_tail_binomial_succ {n k : Nat} (kn : k≤n) :
+    GreedyTailMass n (k+1)=
+      chooseNat n k*chooseNat k (k/2)+GreedyTailMass n (((k+1)/2)-1) := by
+  rw [GreedyTailMass,shape_mass_from_top_binomial (by omega : (k+1)/2≤k) kn]
+  have h := choose_reflect_exact k (k/2) (by omega)
+  rw [show k-k/2=(k+1)/2 by omega] at h
+  rw [h]
+
+def SymmetricBalancedMaximum (n : Nat) : Nat :=
+  ShapeMass n ((n+1)/3) ((n+1)/3+n/3) +
+    (GreedyTailMass n (((n+1)/3)-1)+GreedyTailMass n (((n+2)/3)-1))
+
+theorem symmetric_optimum_exact_greedy_formula {n : Nat} {u : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) :
+    PrimeCount (n := n) (Sym u)=SymmetricBalancedMaximum n := by
+  obtain ⟨p,hp,w,dim,wide⟩ := symmetric_optimal_exact_peak_shape opt hn
+  have lp := lo_le_hi p
+  have hn0 := hi_le_n p
+  have pos : Lo p<Hi p := by omega
+  have pn : Prime (Sym (fun k=>u (n-k))) (NegFace p) := by
+    rw [←refl_sym]
+    exact prime_reflect.mpr hp
+  have left := symmetric_optimal_left_flank_greedy opt hn hp (by rcases dim with ⟨X,Y⟩|⟨X,Y⟩ <;> omega)
+  have right := symmetric_optimal_left_flank_greedy (score_reflect_optimal_profile opt) hn pn
+    (by rw [lo_neg_face]; rcases dim with ⟨X,Y⟩|⟨X,Y⟩ <;> omega)
+  rw [lo_neg_face] at right
+  rw [symmetric_positive_run_count_split hp pos,left,right]
+  unfold SymmetricBalancedMaximum
+  rcases dim with ⟨A,C⟩|⟨C,A⟩
+  · have B : Hi p=(n+1)/3+n/3 := by omega
+    rw [C,A,B]
+  · have B : n-Lo p=(n+1)/3+n/3 := by omega
+    rw [shape_mass_reflection lp hn0,A,B,C]
+    omega
+
+theorem symmetric_profile_upper_greedy_formula {n : Nat} {u v : Nat→Prop}
+    (opt : SymOptimal (AllFaces n) u) (hn : 3≤n) :
+    PrimeCount (n := n) (Sym v)≤SymmetricBalancedMaximum n := by
+  rw [←symmetric_optimum_exact_greedy_formula opt hn]
+  exact opt v
+
+#print axioms sym_prime_count_reflected_profile
+#print axioms sym_suffix_eq_reflected_prefix_count
+#print axioms inside_sym_actual_run_is_full
+#print axioms inside_outer_bands_is_left_prefix
+#print axioms outside_outer_bands_is_right_suffix
+#print axioms outside_positive_run_count_split
+#print axioms symmetric_positive_run_count_split
+#print axioms symmetric_optimal_left_flank_greedy
+#print axioms shape_mass_from_top_binomial
+#print axioms greedy_tail_binomial_succ
+#print axioms SymmetricBalancedMaximum
+#print axioms symmetric_optimum_exact_greedy_formula
+#print axioms symmetric_profile_upper_greedy_formula
+
+end PrimeFlipRankAdd
