@@ -27,6 +27,6 @@ workflows:
       - stock-check:
           filters:
             branches:
-              only: ci/20261228-a194697-compact-r1-stock
+              only: ci/20261228-a109385-registered-h1-stock
             tags:
               ignore: /.*/
