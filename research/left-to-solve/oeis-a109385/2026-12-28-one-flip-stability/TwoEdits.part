@@ -1,0 +1,343 @@
+namespace PrimeFlip
+
+def DropTwo {n : Nat} (f : Vertex n → Prop) (x y : Vertex n) : Vertex n → Prop :=
+  fun z => z ≠ x ∧ z ≠ y ∧ f z
+
+theorem drop_two_fits_none {n : Nat} {f : Vertex n → Prop} {x y : Vertex n} {q : Face n}
+    (h : Imp (DropTwo f x y) q) : ¬ Fits q x ∧ ¬ Fits q y ∧ Imp f q := by
+  exact ⟨fun hx => (h x hx).1 rfl,fun hy => (h y hy).2.1 rfl,fun z hz => (h z hz).2.2⟩
+
+theorem drop_two_old_parent_lost {n : Nat} {f : Vertex n → Prop} {x y : Vertex n} {q : Face n}
+    (h : Prime (DropTwo f x y) q) {i : Fin n} {b : Bool} (hb : q i = some b)
+    (hi : Imp f (Relax q i)) : Fits (Relax q i) x ∨ Fits (Relax q i) y := by
+  apply Classical.byContradiction
+  intro no
+  apply h.2 i b hb
+  intro z hz
+  exact ⟨fun e => no (Or.inl (e ▸ hz)),fun e => no (Or.inr (e ▸ hz)),hi z hz⟩
+
+theorem two_lost_parents_opposite {n : Nat} {f : Vertex n → Prop} {x y : Vertex n} {q : Face n}
+    (h : Prime (DropTwo f x y) q) {i j : Fin n} {b c : Bool} (hij : i ≠ j)
+    (hb : q i = some b) (hc : q j = some c)
+    (hi : Imp f (Relax q i)) (hj : Imp f (Relax q j)) :
+    (Fits (Relax q i) x ∧ Fits (Relax q j) y) ∨ (Fits (Relax q i) y ∧ Fits (Relax q j) x) := by
+  obtain ⟨hx,hy,_⟩ := drop_two_fits_none h.1
+  rcases drop_two_old_parent_lost h hb hi with ha | ha
+  · rcases drop_two_old_parent_lost h hc hj with hh | hh
+    · exact False.elim (hij (unique_parent_containing_vertex hx ha hh))
+    · exact Or.inl ⟨ha,hh⟩
+  · rcases drop_two_old_parent_lost h hc hj with hh | hh
+    · exact Or.inr ⟨ha,hh⟩
+    · exact False.elim (hij (unique_parent_containing_vertex hy ha hh))
+
+theorem drop_two_no_three_parents {n : Nat} {f : Vertex n → Prop} {x y : Vertex n} {q : Face n}
+    (h : Prime (DropTwo f x y) q) {i j k : Fin n} {a b c : Bool}
+    (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (ha : q i = some a) (hb : q j = some b) (hc : q k = some c)
+    (hi : Imp f (Relax q i)) (hj : Imp f (Relax q j)) (hk : Imp f (Relax q k)) : False := by
+  obtain ⟨hx,hy,_⟩ := drop_two_fits_none h.1
+  rcases two_lost_parents_opposite h hij ha hb hi hj with ⟨hix,hjy⟩ | ⟨hiy,hjx⟩
+  · rcases drop_two_old_parent_lost h hc hk with h1 | h2
+    · exact hik (unique_parent_containing_vertex hx hix h1)
+    · exact hjk (unique_parent_containing_vertex hy hjy h2)
+  · rcases drop_two_old_parent_lost h hc hk with h1 | h2
+    · exact hjk (unique_parent_containing_vertex hx hjx h1)
+    · exact hik (unique_parent_containing_vertex hy hiy h2)
+
+/-- Recover a jointly generated face from one selected parent if the
+released positive coordinate is forced by a singleton difference of the
+two deleted vertices. The other side is recovered by the parent itself. -/
+theorem singleton_release_injection {n : Nat} {x y : Vertex n} {q r : Face n}
+    {i j : Fin n}
+    (hids : ∀ a b, x a = true → y a = false → x b = true → y b = false → a = b)
+    (hix : x i = true) (hiy : y i = false) (hjx : x j = true) (hjy : y j = false)
+    (hq : q i = some true) (hr : r j = some true)
+    (h : Relax q i = Relax r j) : q = r := by
+  have e := hids i j hix hiy hjx hjy
+  subst j
+  calc
+    q = Facet (Relax q i) i true := (refix hq).symm
+    _ = Facet (Relax r i) i true := congrArg (fun f => Facet f i true) h
+    _ = r := refix hr
+
+#print axioms two_lost_parents_opposite
+#print axioms drop_two_no_three_parents
+#print axioms singleton_release_injection
+
+end PrimeFlip
+
+namespace PrimeFlipTwoArithmetic
+
+def Loss (d c : Nat) : Nat := c * (d-1)
+
+/-- On the equal-rank pair of insertions, the bound from (at most) one
+joint square and duplicated losses is covered by the two single-loss
+margins, accounting for any canceled single-edit edges. -/
+theorem equal_rank_payback (l u a b da db : Nat)
+    (hactive : 0 < l+u) (hnosingle : l+u ≠ 1)
+    (ha : 0 < l → 1 ≤ a) (hb : 0 < u → 1 ≤ b)
+    (hla : da ≤ a) (hub : db ≤ b)
+    (hzl : l = 0 → da = 0) (hzu : u = 0 → db = 0)
+    (h1l : l = 1 → da = 1) (h1u : u = 1 → db = 1) :
+    da + db + (if 0 < l ∧ 0 < u then 1 else 0) ≤
+      2*(Loss l a + Loss u b) +
+      (if l = 1 ∧ 0 < u then 2 else 0) + (if u = 1 ∧ 0 < l then 2 else 0) := by
+  have mono (d c : Nat) (hd : 2 ≤ d) : c ≤ Loss d c := by
+    simpa [Loss] using Nat.mul_le_mul_left c (show 1 ≤ d-1 by omega)
+  by_cases hlz : l = 0
+  · subst l
+    have hu2 : 2 ≤ u := by omega
+    have huz : u ≠ 0 := by omega
+    have h1 : u ≠ 1 := by omega
+    have hm := mono u b hu2
+    simp [Loss, hzl rfl, h1] at hm ⊢
+    omega
+  · by_cases huz : u = 0
+    · subst u
+      have hl2 : 2 ≤ l := by omega
+      have h1 : l ≠ 1 := by omega
+      have hm := mono l a hl2
+      simp [Loss, hzu rfl, h1] at hm ⊢
+      omega
+    · have hl : 0 < l := by omega
+      have hu : 0 < u := by omega
+      have hda := ha hl
+      have hdb := hb hu
+      by_cases he : l = 1 <;> by_cases hf : u = 1
+      · simp [he,hf,h1l he,h1u hf,Loss]
+      · have hm := mono u b (by omega)
+        simp [he,hf,h1l he,Loss,hu] at hm ⊢
+        omega
+      · have hm := mono l a (by omega)
+        simp [he,hf,h1u hf,Loss,hl] at hm ⊢
+        omega
+      · have hm := mono l a (by omega)
+        have hn := mono u b (by omega)
+        simp [he,hf,hl,hu]
+        omega
+
+/-- The unique internally unlocked D-face for two nested distinct-rank
+insertions adds one cube and duplicates D(D-1) losses. Subsumed directional
+primes and the two inward single losses pay for it. -/
+theorem distinct_rank_payback (d a b : Nat) (h : 2 ≤ d) (ha : d ≤ a) (hb : d ≤ b) :
+    1 + d*(d-1) ≤ 2*d + a*(d-2) + b*(d-2) := by
+  have h1 := Nat.mul_le_mul_right (d-2) ha
+  have h2 := Nat.mul_le_mul_right (d-2) hb
+  have h3 := Nat.mul_le_mul_left d (show 1 ≤ d-1 by omega)
+  have e : d*(d-1) = d*(d-2) + d := by
+    calc
+      d*(d-1) = d*((d-2)+1) := congrArg (fun x => d*x) (by omega)
+      _ = d*(d-2)+d := by simp [Nat.mul_add]
+  simp only [Nat.mul_one] at h3
+  omega
+
+theorem sparse_lower_pair_charges (i j m : Nat) (h : i+j ≤ m) (m3 : m ≤ 3) : i*j ≤ m := by
+  by_cases h0 : i = 0
+  · simp [h0]
+  · by_cases h1 : i = 1
+    · simpa [h1] using (show j ≤ m by omega)
+    · have j1 : j ≤ 1 := by omega
+      have hh := Nat.mul_le_mul_left i j1
+      simp only [Nat.mul_one] at hh
+      omega
+
+theorem mixed_payback (d m c gain : Nat) (hm : m ≤ c) (hg : gain ≤ m*(d-1)) :
+    gain ≤ c*(d-1) := Nat.le_trans hg (Nat.mul_le_mul_right _ hm)
+
+#print axioms equal_rank_payback
+#print axioms distinct_rank_payback
+#print axioms sparse_lower_pair_charges
+#print axioms mixed_payback
+
+end PrimeFlipTwoArithmetic
+namespace PrimeFlip
+
+def AddTwo {n : Nat} (f : Vertex n → Prop) (x y : Vertex n) : Vertex n → Prop :=
+  fun z => z = x ∨ z = y ∨ f z
+
+def Twist {n : Nat} (x : Vertex n) (i j : Fin n) : Vertex n :=
+  Put (Put x i (x j)) j (x i)
+
+theorem twist_left {n : Nat} (x : Vertex n) {i j : Fin n} (h : i ≠ j) :
+    Twist x i j i = x j := by simp [Twist,Put,h]
+
+theorem twist_right {n : Nat} (x : Vertex n) (i j : Fin n) :
+    Twist x i j j = x i := by simp [Twist,Put]
+
+theorem twist_else {n : Nat} (x : Vertex n) {i j k : Fin n} (hi : k ≠ i) (hj : k ≠ j) :
+    Twist x i j k = x k := by simp [Twist,Put,hi,hj]
+
+theorem twist_rank {n : Nat} (x : Vertex n) {i j : Fin n} (hne : i ≠ j) :
+    Rank (Twist x i j) = Rank x := by
+  have h1 := rank_put x i (x j)
+  have h2 := rank_put (Put x i (x j)) j (x i)
+  have hj : Put x i (x j) j = x j := by simp [Put,Ne.symm hne]
+  rw [hj] at h2
+  unfold Twist
+  omega
+
+theorem twist_fits {n : Nat} {p : Face n} {x : Vertex n} {i j : Fin n}
+    (hi : p i = none) (hj : p j = none) (h : Fits p x) : Fits p (Twist x i j) :=
+  put_fits_free j (x i) hj (put_fits_free i (x j) hi h)
+
+theorem twist_ne {n : Nat} {x : Vertex n} {i j : Fin n} (h : x i ≠ x j) :
+    Twist x i j ≠ x := by
+  intro he
+  have hij : i ≠ j := fun e => h (congrArg x e)
+  exact h ((congrArg (fun v => v i) he).symm.trans (twist_left x hij))
+
+theorem different_fit_needs_free {n : Nat} {p : Face n} {x y : Vertex n}
+    (hx : Fits p x) (hy : Fits p y) (hne : x ≠ y) : ∃ i, p i = none ∧ x i ≠ y i := by
+  classical
+  apply Classical.byContradiction
+  intro hh
+  apply hne
+  funext i
+  cases h : p i with
+  | none =>
+    apply Classical.byContradiction
+    exact fun he => hh ⟨i,h,he⟩
+  | some b =>
+    exact (hx i b h).trans (hy i b h).symm
+
+theorem determined_by_endpoints {n : Nat} {p q : Face n} (hL : LoV p = LoV q) (hH : HiV p = HiV q) :
+    p = q := by
+  funext i
+  have hl := congrArg (fun f : Vertex n => f i) hL
+  have hh := congrArg (fun f : Vertex n => f i) hH
+  cases hp : p i with
+  | none =>
+    cases hq : q i with
+    | none => rfl
+    | some b => cases b <;> simp [LoV,HiV,hp,hq] at hl hh ⊢
+  | some b =>
+    cases hq : q i with
+    | none => cases b <;> simp [LoV,HiV,hp,hq] at hl hh ⊢
+    | some c => cases b <;> cases c <;> simp [LoV,HiV,hp,hq] at hl hh ⊢
+
+theorem joint_add_distinct_ranks {n : Nat} {u : Nat → Prop} {p : Face n} {x y : Vertex n}
+    (nx : ¬ u (Rank x)) (ny : ¬ u (Rank y)) (rxy : Rank x < Rank y)
+    (hx : Fits p x) (hy : Fits p y) (hp : Imp (AddTwo (Sym u) x y) p) :
+    LoV p = x ∧ HiV p = y := by
+  have freeX (i j : Fin n) (hi : p i = none) (hj : p j = none) : x i = x j := by
+    apply Classical.byContradiction
+    intro he
+    have hn : i ≠ j := fun hh => he (congrArg x hh)
+    have hR := twist_rank x hn
+    rcases hp _ (twist_fits hi hj hx) with h | h | h
+    · exact twist_ne he h
+    · rw [h] at hR; omega
+    · apply nx; simpa [Sym,hR] using h
+  have freeY (i j : Fin n) (hi : p i = none) (hj : p j = none) : y i = y j := by
+    apply Classical.byContradiction
+    intro he
+    have hn : i ≠ j := fun hh => he (congrArg y hh)
+    have hR := twist_rank y hn
+    rcases hp _ (twist_fits hi hj hy) with h | h | h
+    · rw [h] at hR; omega
+    · exact twist_ne he h
+    · apply ny; simpa [Sym,hR] using h
+  have neq : x ≠ y := by intro e; rw [e] at rxy; omega
+  obtain ⟨i,hi,hd⟩ := different_fit_needs_free hx hy neq
+  cases ex : x i <;> cases ey : y i
+  · exact False.elim (hd (ex.trans ey.symm))
+  · exact ⟨(free_value_lo hx (fun j hj => (freeX j i hj hi).trans ex)).symm,
+           (free_value_hi hy (fun j hj => (freeY j i hj hi).trans ey)).symm⟩
+  · have hrx : Rank x = Hi p := congrArg Rank (free_value_hi hx (fun j hj => (freeX j i hj hi).trans ex))
+    have hry : Rank y = Lo p := congrArg Rank (free_value_lo hy (fun j hj => (freeY j i hj hi).trans ey))
+    have h := lo_le_hi p
+    omega
+  · exact False.elim (hd (ex.trans ey.symm))
+
+theorem joint_add_distinct_ranks_unique {n : Nat} {u : Nat → Prop} {p q : Face n} {x y : Vertex n}
+    (nx : ¬ u (Rank x)) (ny : ¬ u (Rank y)) (rxy : Rank x < Rank y)
+    (hx : Fits p x) (hy : Fits p y) (hp : Imp (AddTwo (Sym u) x y) p)
+    (hx' : Fits q x) (hy' : Fits q y) (hq : Imp (AddTwo (Sym u) x y) q) : p = q := by
+  obtain ⟨hpl,hph⟩ := joint_add_distinct_ranks nx ny rxy hx hy hp
+  obtain ⟨hql,hqh⟩ := joint_add_distinct_ranks nx ny rxy hx' hy' hq
+  exact determined_by_endpoints (hpl.trans hql.symm) (hph.trans hqh.symm)
+
+theorem joint_add_same_rank_square {n : Nat} {u : Nat → Prop} {p : Face n} {x y : Vertex n}
+    (nx : ¬ u (Rank x)) (rne : x ≠ y) (rxy : Rank x = Rank y)
+    (hx : Fits p x) (hy : Fits p y) (hp : Imp (AddTwo (Sym u) x y) p) :
+    ∃ i j, i ≠ j ∧ p i = none ∧ p j = none ∧ x i ≠ x j ∧ y = Twist x i j ∧
+      ∀ k, p k = none → k = i ∨ k = j := by
+  obtain ⟨i,hi,_⟩ := different_fit_needs_free hx hy rne
+  have opp : ∃ j : Fin n, p j = none ∧ x i ≠ x j := by
+    apply Classical.byContradiction
+    intro no
+    have hall (j : Fin n) (hj : p j = none) : x j = x i := by
+      apply Classical.byContradiction
+      intro hh
+      exact no ⟨j,hj,Ne.symm hh⟩
+    cases e : x i
+    · have ex : x = LoV p := free_value_lo hx (fun j hj => (hall j hj).trans e)
+      have ey : y = LoV p := rank_at_low hy (rxy.symm.trans (congrArg Rank ex))
+      exact rne (ex.trans ey.symm)
+    · have ex : x = HiV p := free_value_hi hx (fun j hj => (hall j hj).trans e)
+      have ey : y = HiV p := rank_at_high hy (rxy.symm.trans (congrArg Rank ex))
+      exact rne (ex.trans ey.symm)
+  obtain ⟨j,hj,ho⟩ := opp
+  have paired (a b : Fin n) (ha : p a = none) (hb : p b = none) (he : x a ≠ x b) :
+      Twist x a b = y := by
+    have hn : a ≠ b := fun nh => he (congrArg x nh)
+    rcases hp _ (twist_fits ha hb hx) with h | h | h
+    · exact False.elim (twist_ne he h)
+    · exact h
+    · exact False.elim (nx (by simpa [Sym,twist_rank x hn] using h))
+  have eq := paired i j hi hj ho
+  have hne : i ≠ j := fun e => ho (congrArg x e)
+  refine ⟨i,j,hne,hi,hj,ho,eq.symm,?_⟩
+  intro k hk
+  by_cases ei : k = i
+  · exact Or.inl ei
+  · by_cases ej : k = j
+    · exact Or.inr ej
+    · by_cases ef : x k = x i
+      · have hkj : x k ≠ x j := fun ee => ho (ef.symm.trans ee)
+        have h2 := paired k j hk hj hkj
+        have hR := congrArg (fun v : Vertex n => v i) (h2.trans eq.symm)
+        rw [twist_else x (Ne.symm ei) hne,twist_left x hne] at hR
+        exact False.elim (ho hR)
+      · have h2 := paired i k hi hk (Ne.symm ef)
+        have hR := congrArg (fun v : Vertex n => v j) (h2.trans eq.symm)
+        rw [twist_else x (Ne.symm hne) (Ne.symm ej),twist_right x i j] at hR
+        exact False.elim (ho hR.symm)
+
+theorem joint_add_same_rank_free_iff {n : Nat} {u : Nat → Prop} {p : Face n} {x y : Vertex n}
+    (nx : ¬u (Rank x)) (rne : x ≠ y) (rxy : Rank x = Rank y)
+    (hx : Fits p x) (hy : Fits p y) (hp : Imp (AddTwo (Sym u) x y) p) (i : Fin n) :
+    p i = none ↔ x i ≠ y i := by
+  constructor
+  · intro he
+    obtain ⟨a,b,hn,_,_,hnx,hyx,hs⟩ := joint_add_same_rank_square nx rne rxy hx hy hp
+    rcases hs i he with rfl | rfl
+    · simpa [hyx,twist_left x hn] using hnx
+    · simpa [hyx,twist_right] using Ne.symm hnx
+  · intro he
+    cases hh : p i with
+    | none => rfl
+    | some b => exact False.elim (he ((hx i b hh).trans (hy i b hh).symm))
+
+theorem joint_add_same_rank_unique {n : Nat} {u : Nat → Prop} {p q : Face n} {x y : Vertex n}
+    (nx : ¬u (Rank x)) (rne : x ≠ y) (rxy : Rank x = Rank y)
+    (hx : Fits p x) (hy : Fits p y) (hp : Imp (AddTwo (Sym u) x y) p)
+    (hx' : Fits q x) (hy' : Fits q y) (hq : Imp (AddTwo (Sym u) x y) q) : p = q := by
+  funext i
+  have f1 := joint_add_same_rank_free_iff nx rne rxy hx hy hp i
+  have f2 := joint_add_same_rank_free_iff nx rne rxy hx' hy' hq i
+  cases e1 : p i with
+  | none => exact (f2.mpr (f1.mp e1)).symm
+  | some b =>
+    cases e2 : q i with
+    | none =>
+      have hc : p i = none := f1.mpr (f2.mp e2)
+      simp [e1] at hc
+    | some c => exact congrArg some ((hx i b e1).symm.trans (hx' i c e2))
+
+#print axioms twist_rank
+#print axioms joint_add_distinct_ranks_unique
+#print axioms joint_add_same_rank_square
+#print axioms joint_add_same_rank_unique
+
+end PrimeFlip
