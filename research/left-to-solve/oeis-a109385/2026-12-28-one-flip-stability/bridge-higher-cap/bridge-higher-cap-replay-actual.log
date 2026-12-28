@@ -1,0 +1,13 @@
+BOUND 2 1/2
+BOUND 3 7/4
+BOUND 4 283/60
+BOUND 5 3237/280
+BOUND 6 11377/420
+BOUND 8 1118885/8008
+BOUND 10 304094371/437580
+BOUND 40 16366920490961272560413273953323879031/1061463579898762248608400
+{"n":6,"k":2,"ell":1,"rr":2,"catalog":55,"base":"66","total":"57","delta":"-9","size":"9","edges":"18","triangleCount":"6","cross":"24","crossPrime":"6"}
+{"n":9,"k":3,"ell":1,"rr":2,"catalog":220,"base":"1341","total":"1125","delta":"-216","size":"27","edges":"81","triangleCount":"27","cross":"108","crossPrime":"27"}
+{"n":18,"k":5,"ell":2,"rr":6,"catalog":20020,"base":"17189858","total":"15810995","delta":"-1378863","size":"243","edges":"1215","triangleCount":"405","cross":"1620","crossPrime":"405"}
+HIGHER_JOHNSON_DEGREE_BRIDGE_REPLAY_PASS
+EXIT 0
