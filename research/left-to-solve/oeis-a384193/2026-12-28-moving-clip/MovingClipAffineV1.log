@@ -1,0 +1,18 @@
+'Wider86AffineTrace.val_after' does not depend on any axioms
+'Wider86AffineTrace.val_ruleAff' depends on axioms: [propext]
+'Wider86AffineTrace.exactlyOne_gate' does not depend on any axioms
+'Wider86AffineTrace.block_add' depends on axioms: [propext, Quot.sound]
+'Wider86AffineTrace.doubling_block' depends on axioms: [propext, Quot.sound]
+'Wider86AffineTrace.padded_block_orbit' depends on axioms: [propext, Quot.sound]
+'Wider86AffineTrace.doubled_trace' depends on axioms: [propext, Quot.sound]
+'Wider86AffineTrace.deterministic_cycle' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.even_exact' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.odd_exact' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.A_negative' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.A_formula_affine' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.clip_next' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.clip_cycle' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.diagonal_even' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.moving_doubling' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.moving_suffix_even' depends on axioms: [propext, Quot.sound]
+EXIT=0

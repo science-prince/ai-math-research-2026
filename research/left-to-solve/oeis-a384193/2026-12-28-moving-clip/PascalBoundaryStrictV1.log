@@ -1,0 +1,39 @@
+Lean 4.33.1; exact PascalBoundaryStrictV1.lean from stdin.
+Command: lean --stdin --trust=0 -j1 -M2000 -DwarningAsError=true
+31 named axiom reports (17 exact moving clip + 14 boundary), all subsets of {propext, Classical.choice, Quot.sound}.
+'Wider86AffineTrace.val_after' does not depend on any axioms
+'Wider86AffineTrace.val_ruleAff' depends on axioms: [propext]
+'Wider86AffineTrace.exactlyOne_gate' does not depend on any axioms
+'Wider86AffineTrace.block_add' depends on axioms: [propext, Quot.sound]
+'Wider86AffineTrace.doubling_block' depends on axioms: [propext, Quot.sound]
+'Wider86AffineTrace.padded_block_orbit' depends on axioms: [propext, Quot.sound]
+'Wider86AffineTrace.doubled_trace' depends on axioms: [propext, Quot.sound]
+'Wider86AffineTrace.deterministic_cycle' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.even_exact' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.odd_exact' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.A_negative' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.A_formula_affine' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.clip_next' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.clip_cycle' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.diagonal_even' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.moving_doubling' depends on axioms: [propext, Quot.sound]
+'Wider86CanonicalCore.moving_suffix_even' depends on axioms: [propext, Quot.sound]
+'Wider86PascalBarrier.odd_high_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider86PascalBarrier.mask_split' depends on axioms: [propext, Quot.sound]
+'Wider86PascalBarrier.mask_odd_shape' depends on axioms: [propext, Quot.sound]
+'Wider86PascalBarrier.dyadic_split_nat' depends on axioms: [propext, Quot.sound]
+'Wider86PascalBarrier.mask_primitive_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider86PascalOnBoundary.left_pascal' depends on axioms: [propext, Quot.sound]
+'Wider86PascalOnBoundary.boundaries_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider86PascalOnBoundary.boundary_even_halving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider86PascalOnBoundary.boundary_odd_halving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider86PascalOnBoundary.boundary_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider86PascalOnBoundary.left_boundary_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider86PascalOnBoundary.left_boundary_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider86PascalOnBoundary.right_boundary_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider86PascalOnBoundary.dyadic_not_multiple_12288' depends on axioms: [propext, Quot.sound]
+
+real	0m8.516s
+user	0m7.516s
+sys	0m1.030s
+EXIT=0
