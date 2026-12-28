@@ -1,0 +1,65 @@
+A109385_CANONICAL_START Ancestor0 SECONDS_CAP 420
+A109385_CANONICAL_SAMPLE Ancestor0 0.0 RSS_MIB 0 AVAIL_MIB 11935 CPU_S 0.0
+A109385_CANONICAL_SAMPLE Ancestor0 30.0 RSS_MIB 4701 AVAIL_MIB 11606 CPU_S 7.8
+A109385_CANONICAL_SAMPLE Ancestor0 60.0 RSS_MIB 3956 AVAIL_MIB 11570 CPU_S 10.72
+A109385_CANONICAL_SAMPLE Ancestor0 90.0 RSS_MIB 4474 AVAIL_MIB 11512 CPU_S 13.45
+A109385_CANONICAL_SAMPLE Ancestor0 120.1 RSS_MIB 5012 AVAIL_MIB 11525 CPU_S 15.59
+A109385_CANONICAL_SAMPLE Ancestor0 150.1 RSS_MIB 5363 AVAIL_MIB 11511 CPU_S 18.33
+A109385_CANONICAL_PHASE_RESULT Ancestor0 0 GUARD None SECONDS 177.074
+A109385_CANONICAL_START OfflineAncestor1 SECONDS_CAP 420
+A109385_CANONICAL_SAMPLE OfflineAncestor1 0.0 RSS_MIB 0 AVAIL_MIB 11952 CPU_S 0.0
+A109385_CANONICAL_SAMPLE OfflineAncestor1 30.0 RSS_MIB 1088 AVAIL_MIB 11788 CPU_S 6.04
+A109385_CANONICAL_SAMPLE OfflineAncestor1 90.0 RSS_MIB 5874 AVAIL_MIB 11335 CPU_S 19.32
+A109385_CANONICAL_PHASE_RESULT OfflineAncestor1 0 GUARD None SECONDS 105.039
+A109385_CANONICAL_START OfflineAncestor2 SECONDS_CAP 420
+A109385_CANONICAL_SAMPLE OfflineAncestor2 0.0 RSS_MIB 1 AVAIL_MIB 11952 CPU_S 0.0
+A109385_CANONICAL_PHASE_RESULT OfflineAncestor2 0 GUARD None SECONDS 12.009
+A109385_R1_V2_BYTES 2231 b8748e97d48bca452aaa139d2c48c6fe98c944497092cc9177b2f6c3585a65c9
+A109385_CANONICAL_START ExactR1V2 SECONDS_CAP 420
+A109385_CANONICAL_SAMPLE ExactR1V2 0.0 RSS_MIB 2 AVAIL_MIB 11930 CPU_S 0.0
+A109385_CANONICAL_PHASE_RESULT ExactR1V2 0 GUARD None SECONDS 12.021
+A109385_CANONICAL_START ExactR1V2Audit SECONDS_CAP 360
+A109385_CANONICAL_SAMPLE ExactR1V2Audit 0.0 RSS_MIB 1 AVAIL_MIB 11938 CPU_S 0.0
+'OMA.R_oeis_a109385_R1_H2_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+A109385_CANONICAL_PHASE_RESULT ExactR1V2Audit 0 GUARD None SECONDS 9.01
+A109385_EXACT_CANONICAL_R1_V2_KERNEL_PASS_NOT_STOCK
+A109385_V3_AMBIGUOUS_LINE   simp [Truth,Sym,FromProfile,card_asSet]
+A109385_V4_FIXTURE_BYTES 71703 5a55393de74d074c06aca07410198cf6159246b77b5209807e4838eb43fbd212
+A109385_CANONICAL_START CanonicalFixtureV4 SECONDS_CAP 420
+A109385_CANONICAL_SAMPLE CanonicalFixtureV4 0.0 RSS_MIB 0 AVAIL_MIB 11934 CPU_S 0.0
+'PrimeFlip.unique_parent_containing_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.add_new_prime_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.new_prime_on_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.old_prime_on_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.rank_put' depends on axioms: [propext, Quot.sound]
+'PrimeFlip.rank_achieved' depends on axioms: [propext, Quot.sound]
+'PrimeFlip.prime_sym_iff' depends on axioms: [propext, Quot.sound]
+'PrimeFlip.score_by_map_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.score_by_map_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.blend_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.width_free_pair' depends on axioms: [propext, Quot.sound]
+'PrimeFlip.lower_or_upper_of_new_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.drop_noninc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.new_add_free_bits_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.new_add_old_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.add_noninc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.optimal_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.optimal_initial_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.rank_neg' depends on axioms: [propext, Quot.sound]
+'PrimeFlip.prime_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.optimal_final_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.symmetric_optimum_one_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.all_faces_complete' depends on axioms: [propext, Quot.sound]
+'PrimeFlip.all_faces_nodup' depends on axioms: [propext, Quot.sound]
+'PrimeFlip.all_faces_card' depends on axioms: [propext, Quot.sound]
+'PrimeFlip.symmetric_maximum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlip.primeCount_symmetric_optimum_one_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipOMA.prime_face_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipOMA.official_count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipOMA.official_bound_one_edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFlipOMA.provisional_exact_h1_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+A109385_CANONICAL_PHASE_RESULT CanonicalFixtureV4 0 GUARD None SECONDS 24.016
+A109385_CANONICAL_ADAPTER_PRE_REGISTER_V4_PASS
+A109385_STOCK_LOCAL_ONLY /content/lts-sparse-checker/project ROOT False CHECK False CATALOG False
+A109385_STOCK_LOCAL_ONLY /content/lts-20261225-h1-v6d-014a7932/v6e-official-stock-isolate/oma ROOT False CHECK False CATALOG False
+A109385_STOCK_LOCAL_ONLY /content/lts-a109385-20261228/modules ROOT True CHECK False CATALOG False

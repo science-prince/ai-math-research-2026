@@ -1,0 +1,294 @@
+namespace PrimeFlip
+
+def ShapeFaces (n a b : Nat) : List (Face n) :=
+  (AllFaces n).filter (fun q => decide (Lo q = a ∧ Hi q = b))
+
+theorem mem_shape {n a b : Nat} {q : Face n} :
+    q ∈ ShapeFaces n a b ↔ Lo q = a ∧ Hi q = b := by
+  simp [ShapeFaces, all_faces_complete]
+
+theorem shape_nodup (n a b : Nat) : (ShapeFaces n a b).Nodup :=
+  List.Pairwise.filter _ (all_faces_nodup n)
+
+def Indices {n : Nat} (q : Face n) (b : Option Bool) : List (Fin n) :=
+  (List.finRange n).filter fun i => q i == b
+
+def FreeV {n : Nat} (q : Face n) : Vertex n := fun i => q i == none
+
+theorem rank_count_finRange {n : Nat} (v : Vertex n) :
+    Rank v = ((List.finRange n).filter v).length := by
+  have e : List.ofFn v = (List.finRange n).map v := by
+    simp [List.finRange,List.map_ofFn,Function.comp_def]
+  unfold Rank
+  rw [e,List.countP_map]
+  change (List.finRange n).countP v = _
+  rw [List.countP_eq_length_filter]
+
+theorem free_rank_plus_lo {n : Nat} (q : Face n) : Rank (FreeV q) + Lo q = Hi q := by
+  induction n with
+  | zero => simp [Rank,Lo,Hi,List.ofFn_zero]
+  | succ n ih =>
+    rw [rank_succ,lo_succ,hi_succ]
+    have e : Tail (FreeV q) = FreeV (Tail q) := rfl
+    rw [e]
+    have h := ih (Tail q)
+    cases he : q 0 with
+    | none => simp [FreeV,he,Bit]; omega
+    | some x => cases x <;> simp [FreeV,he,Bit] <;> omega
+
+theorem indices_true_len {n : Nat} (q : Face n) : (Indices q (some true)).length = Lo q := by
+  exact (rank_count_finRange (LoV q)).symm
+
+theorem indices_free_len {n : Nat} (q : Face n) : (Indices q none).length = Hi q-Lo q := by
+  have e : (Indices q none).length = Rank (FreeV q) := (rank_count_finRange _).symm
+  have h := free_rank_plus_lo q
+  omega
+
+def MarkedFaces {n : Nat} (qs : List (Face n)) (b : Option Bool) : List (Face n × Fin n) :=
+  qs.flatMap (fun q => (Indices q b).map (fun i => (q,i)))
+
+theorem mem_marked {n : Nat} {qs : List (Face n)} {b : Option Bool} {q : Face n} {i : Fin n} :
+    (q,i) ∈ MarkedFaces qs b ↔ q ∈ qs ∧ q i = b := by
+  simp [MarkedFaces,Indices,List.mem_flatMap,List.mem_map,List.mem_filter,List.mem_finRange]
+
+theorem marked_nodup {n : Nat} (qs : List (Face n)) (b : Option Bool) (hh : qs.Nodup) :
+    (MarkedFaces qs b).Nodup := by
+  induction qs with
+  | nil => simp [MarkedFaces]
+  | cons q qs ih =>
+    have h := List.nodup_cons.mp hh
+    simp only [MarkedFaces, List.flatMap_cons]
+    apply List.nodup_append.mpr
+    refine ⟨?_, ih h.2, ?_⟩
+    · exact List.Pairwise.map (fun i : Fin n => (q,i))
+        (fun a b (h : a ≠ b) eq => h (congrArg Prod.snd eq))
+        (List.Pairwise.filter _ (List.nodup_finRange n))
+    · intro a ha c hc he
+      obtain ⟨i,hi,rfl⟩ := List.mem_map.mp ha
+      subst c
+      exact h.1 (mem_marked.mp hc).1
+
+theorem marked_length {n : Nat} (qs : List (Face n)) (b : Option Bool) (c : Nat)
+    (h : ∀ q ∈ qs, (Indices q b).length = c) :
+    (MarkedFaces qs b).length = qs.length * c := by
+  induction qs with
+  | nil => simp [MarkedFaces]
+  | cons q qs ih =>
+    simp only [MarkedFaces,List.flatMap_cons,List.length_append,List.length_map,List.length_cons]
+    have e := h q List.mem_cons_self
+    have ee := ih (fun q hp => h q (List.mem_cons_of_mem _ hp))
+    change (Indices q b).length + (MarkedFaces qs b).length = (qs.length+1)*c
+    rw [e,ee,Nat.add_mul,Nat.one_mul,Nat.add_comm]
+
+/-- Each old face is marked at one free coordinate and each shifted face at
+one fixed positive coordinate. Fixing/freeing that marker is a bijection. -/
+theorem shift_shape_count (n a b : Nat) :
+    (ShapeFaces n a b).length * (b-a) = (ShapeFaces n (a+1) b).length * (a+1) := by
+  classical
+  let xs := ShapeFaces n a b
+  let ys := ShapeFaces n (a+1) b
+  let l := MarkedFaces xs none
+  let r := MarkedFaces ys (some true)
+  have lx : l.length = xs.length * (b-a) := by
+    apply marked_length
+    intro p hp
+    obtain ⟨hl,hh⟩ := mem_shape.mp hp
+    simp [indices_free_len,hl,hh]
+  have ry : r.length = ys.length * (a+1) := by
+    apply marked_length
+    intro p hp
+    obtain ⟨hl,_⟩ := mem_shape.mp hp
+    rw [indices_true_len,hl]
+  let to : Face n × Fin n → Face n × Fin n := fun z => (Facet z.1 z.2 true,z.2)
+  let back : Face n × Fin n → Face n × Fin n := fun z => (Relax z.1 z.2,z.2)
+  have into (z : Face n × Fin n) (hz : z ∈ l) : to z ∈ r := by
+    rcases z with ⟨p,i⟩
+    obtain ⟨h1,h2⟩ := mem_marked.mp hz
+    obtain ⟨hl,hh⟩ := mem_shape.mp h1
+    apply mem_marked.mpr
+    refine ⟨mem_shape.mpr ⟨?_,?_⟩, by simp [Facet]⟩
+    · simpa [hl,Bit] using lo_facet p i true h2
+    · simpa [hh] using hi_facet p i true h2
+  have onto (z : Face n × Fin n) (hz : z ∈ r) : back z ∈ l := by
+    rcases z with ⟨p,i⟩
+    obtain ⟨h1,h2⟩ := mem_marked.mp hz
+    obtain ⟨hl,hh⟩ := mem_shape.mp h1
+    apply mem_marked.mpr
+    refine ⟨mem_shape.mpr ⟨?_,?_⟩, by simp [Relax]⟩
+    · have e := lo_relax p i
+      simp [h2,hl] at e
+      omega
+    · simpa [h2,hh] using hi_relax p i
+  have rt (z : Face n × Fin n) (hz : z ∈ l) : back (to z) = z := by
+    rcases z with ⟨p,i⟩
+    exact Prod.ext (relax_facet_free true (mem_marked.mp hz).2) rfl
+  have tr (z : Face n × Fin n) (hz : z ∈ r) : to (back z) = z := by
+    rcases z with ⟨p,i⟩
+    exact Prod.ext (refix (mem_marked.mp hz).2) rfl
+  have h1 : l.length ≤ r.length :=
+    length_le_by_map_on l r (marked_nodup _ _ (shape_nodup _ _ _)) to into
+      (fun x hx y hy e => (rt x hx).symm.trans ((congrArg back e).trans (rt y hy)))
+  have h2 : r.length ≤ l.length :=
+    length_le_by_map_on r l (marked_nodup _ _ (shape_nodup _ _ _)) back onto
+      (fun x hx y hy e => (tr x hx).symm.trans ((congrArg to e).trans (tr y hy)))
+  exact lx.symm.trans ((Nat.le_antisymm h1 h2).trans ry)
+
+theorem prime_same_run_on_overlap {n : Nat} {u : Nat → Prop} {p q : Face n} {k : Nat}
+    (hp : Prime (Sym u) p) (hq : Prime (Sym u) q)
+    (pl : Lo p ≤ k) (ph : k ≤ Hi p) (ql : Lo q ≤ k) (qh : k ≤ Hi q) :
+    Lo p = Lo q ∧ Hi p = Hi q := by
+  obtain ⟨pv,prev,next⟩ := prime_sym_iff.mp hp
+  obtain ⟨qv,qprev,qnext⟩ := prime_sym_iff.mp hq
+  have pn := hi_le_n p; have qn := hi_le_n q
+  constructor
+  · by_cases e : Lo p < Lo q
+    · exact False.elim (qprev (by omega) (pv (Lo q-1) (by omega) (by omega)))
+    · by_cases e' : Lo q < Lo p
+      · exact False.elim (prev (by omega) (qv (Lo p-1) (by omega) (by omega)))
+      · omega
+  · by_cases e : Hi p < Hi q
+    · exact False.elim (next (by omega) (qv (Hi p+1) (by omega) (by omega)))
+    · by_cases e' : Hi q < Hi p
+      · exact False.elim (qnext (by omega) (pv (Hi q+1) (by omega) (by omega)))
+      · omega
+
+theorem filter_length_partition {α : Type} (s : List α) (h : α → Bool) :
+    (s.filter h).length + (s.filter (fun a => !h a)).length = s.length := by
+  induction s with
+  | nil => simp
+  | cons a s ih =>
+    cases ha : h a <;> simp [ha] <;> omega
+
+#print axioms shift_shape_count
+#print axioms prime_same_run_on_overlap
+
+end PrimeFlip
+
+namespace PrimeFlip
+
+/-- Shortening the bottom end of an oversized symmetric run preserves every
+other run and strictly increases the multiplicity of the shortened interval. -/
+theorem optimal_lower_run_cap {n : Nat} (u : Nat → Prop)
+    (opt : SymOptimal (AllFaces n) u) (p : Face n) (hp : Prime (Sym u) p) :
+    Hi p ≤ 2 * Lo p + 1 := by
+  classical
+  apply Classical.byContradiction
+  intro contra
+  have no := Nat.lt_of_not_ge contra
+  let a := Lo p
+  let b := Hi p
+  have width : a+1 < b-a := by change 2*a+1 < b at no; omega
+  let v : Nat → Prop := fun k => u k ∧ k ≠ a
+  obtain ⟨active,prev,next⟩ := prime_sym_iff.mp hp
+  change ∀ k, a ≤ k → k ≤ b → u k at active
+  change 0 < a → ¬u (a-1) at prev
+  change b < n → ¬u (b+1) at next
+  let old := PList (AllFaces n) (Sym u)
+  let g : Face n → Bool := fun q => decide (Lo q = a ∧ Hi q = b)
+  let base := old.filter (fun q => !g q)
+  let xs := ShapeFaces n a b
+  let ys := ShapeFaces n (a+1) b
+  have same (q : Face n) (h : Lo q = a ∧ Hi q = b) : Prime (Sym u) q := by
+    apply prime_sym_iff.mpr
+    rw [h.1,h.2]
+    exact ⟨active,prev,next⟩
+  have eold : old.filter g = xs := by
+    change (PList (AllFaces n) (Sym u)).filter g = ShapeFaces n a b
+    unfold PList ShapeFaces
+    rw [List.filter_filter]
+    apply List.filter_congr
+    intro q _
+    by_cases h : Lo q = a ∧ Hi q = b
+    · simp [g,h,same q h]
+    · simp [g,h]
+  have sumold : xs.length + base.length = old.length := by
+    rw [← eold]
+    exact filter_length_partition old g
+  have stays (q : Face n) (h : q ∈ base) : Prime (Sym v) q := by
+    have hh := List.mem_filter.mp h
+    have oldp := (mem_plist.mp hh.1).2
+    have neq : ¬(Lo q = a ∧ Hi q = b) := by
+      intro ee
+      have bfalse := hh.2
+      simp [g,ee] at bfalse
+    have avoid : ¬(Lo q ≤ a ∧ a ≤ Hi q) := by
+      rintro ⟨h1,h2⟩
+      exact neq (prime_same_run_on_overlap oldp hp h1 h2 (Nat.le_refl _) (lo_le_hi p))
+    obtain ⟨body,left,right⟩ := prime_sym_iff.mp oldp
+    apply prime_sym_iff.mpr
+    refine ⟨?_,?_,?_⟩
+    · intro k kl kh
+      exact ⟨body k kl kh,fun ek => avoid ⟨ek ▸ kl, ek ▸ kh⟩⟩
+    · exact fun k hk => left k hk.1
+    · exact fun k hk => right k hk.1
+  have fresh (q : Face n) (h : q ∈ ys) : Prime (Sym v) q := by
+    obtain ⟨l,r⟩ := mem_shape.mp h
+    apply prime_sym_iff.mpr
+    rw [l,r]
+    refine ⟨?_,?_,?_⟩
+    · intro k kl kh
+      exact ⟨active k (by omega) kh,by omega⟩
+    · intro _ bad
+      exact bad.2 (by omega)
+    · exact fun k hk => next k hk.1
+  have ndBase : base.Nodup :=
+    List.Pairwise.filter _ (List.Pairwise.filter _ (all_faces_nodup n))
+  have nd : (base ++ ys).Nodup := by
+    apply List.nodup_append.mpr
+    refine ⟨ndBase,shape_nodup n (a+1) b,?_⟩
+    intro q h r k he
+    subst r
+    have hq := (mem_plist.mp (List.mem_filter.mp h).1).2
+    obtain ⟨l,r⟩ := mem_shape.mp k
+    have eq := prime_same_run_on_overlap hq hp (k := a+1) (by omega) (by omega)
+      (by change a ≤ a+1; omega) (by change a+1 ≤ b; omega)
+    change Lo q = a ∧ Hi q = b at eq
+    omega
+  have incl : base ++ ys ⊆ PList (AllFaces n) (Sym v) := by
+    intro q h
+    apply mem_plist.mpr
+    refine ⟨all_faces_complete q,?_⟩
+    rcases List.mem_append.mp h with h | h
+    · exact stays q h
+    · exact fresh q h
+  have news : (base ++ ys).length ≤ Score (AllFaces n) (Sym v) :=
+    List.Nodup.length_le_of_subset nd incl
+  have pos : 0 < xs.length := List.length_pos_of_mem (mem_shape.mpr ⟨rfl,rfl⟩ : p ∈ xs)
+  have ratio : xs.length * (b-a) = ys.length * (a+1) := shift_shape_count n a b
+  have gain : xs.length < ys.length := by
+    apply Nat.lt_of_mul_lt_mul_right (a := a+1)
+    rw [← ratio]
+    exact Nat.mul_lt_mul_of_pos_left width pos
+  have e : old.length = Score (AllFaces n) (Sym u) := rfl
+  have contradiction := opt v
+  rw [List.length_append] at news
+  omega
+
+theorem optimal_upper_run_cap {n : Nat} (u : Nat → Prop)
+    (opt : SymOptimal (AllFaces n) u) (p : Face n) (hp : Prime (Sym u) p) :
+    n - Lo p ≤ 2 * (n - Hi p) + 1 := by
+  have refOpt : SymOptimal (AllFaces n) (fun k => u (n-k)) := by
+    intro v
+    rw [← refl_sym, refl_score _ (all_faces_nodup n) all_faces_complete]
+    exact opt v
+  have rp : Prime (Sym (fun k => u (n-k))) (NegFace p) := by
+    rw [← refl_sym]
+    exact prime_reflect.mpr hp
+  simpa only [hi_neg_face,lo_neg_face] using optimal_lower_run_cap _ refOpt _ rp
+
+theorem symOptimal_runCap {n : Nat} {u : Nat → Prop} (opt : SymOptimal (AllFaces n) u) : RunCap (n := n) u := by
+  intro p hp
+  exact ⟨optimal_lower_run_cap u opt p hp,optimal_upper_run_cap u opt p hp⟩
+
+/-- Every symmetric optimum is stable under two arbitrary deletions. -/
+theorem symmetric_optimum_two_drop {n : Nat} (hn : 5 ≤ n) (u : Nat → Prop)
+    (opt : SymOptimal (AllFaces n) u) (x y : Vertex n) :
+    PrimeCount (DropTwo (Sym u) x y) ≤ PrimeCount (n := n) (Sym u) :=
+  two_drop_noninc_of_cap hn u (symOptimal_runCap opt) x y
+
+#print axioms symmetric_optimum_two_drop
+#print axioms symOptimal_runCap
+#print axioms optimal_lower_run_cap
+#print axioms optimal_upper_run_cap
+
+end PrimeFlip
