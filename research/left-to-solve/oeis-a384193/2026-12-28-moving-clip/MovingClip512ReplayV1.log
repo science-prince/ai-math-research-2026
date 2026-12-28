@@ -1,0 +1,9 @@
+temporal pass {256: 7937, 512: 7681, 1024: 7169, 2048: 5218, 4096: 4097} diagonal {256: 7937, 512: 7681, 1024: 2241, 2048: 2241, 4096: 2241} cells 263169 elapsed 9.66214455998852
+spatial pass onset 5218 leastP 2048 mismatch at half (2, 464, 1, 0) previous state diff (52, 512, 1, 0) elapsed 4.668061812000815
+state 5217 513 little-endian rows x 65 bytes SHA256 e7224cbb3b84bcbf80c7c3088c76ad440b92c5eddb0596ae039aeaebfbf0a598
+state 5218 513 little-endian rows x 65 bytes SHA256 1c3f28b6fbfc333f081e4bb33e79922873b9272914960036a2887ba3c851d3f8
+state 6242 513 little-endian rows x 65 bytes SHA256 04efd40abdfaa8f87f52cff313e2a1720710e50c5831e914f7bf9aae0ce61542
+state 7265 513 little-endian rows x 65 bytes SHA256 8e151641429f0cae5d28ecda7752fe2dc9269652bfce0ae81a8d7ae213086a2d
+state 7266 513 little-endian rows x 65 bytes SHA256 1c3f28b6fbfc333f081e4bb33e79922873b9272914960036a2887ba3c851d3f8
+literal_pascal_rows 513 candidate_pairs 22500864 nonzero_squares 433251 nonpow2_candidate_lengths 255045 primitive 97909 largest_primitive_length 512
+EXIT=0
