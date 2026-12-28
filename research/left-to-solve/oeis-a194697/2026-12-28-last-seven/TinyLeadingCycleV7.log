@@ -1,0 +1,7 @@
+'Wider70TinyLeadingCycle.actual_tiny_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70TinyLeadingCycle.tiny_next_dynamic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70TinyLeadingCycle.stamp_is_unique_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70TinyLeadingCycle.tiny_exact_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70TinyLeadingCycle.terminal_leading_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider70TinyLeadingCycle.dyadic_terminal_leading_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 SECONDS 9.775011
