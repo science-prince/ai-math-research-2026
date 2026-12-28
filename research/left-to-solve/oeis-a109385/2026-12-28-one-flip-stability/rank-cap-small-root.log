@@ -1,0 +1,5 @@
+{"b":1,"lim":4,"thresh":0,"bad":[],"firstTestedGood":1}
+{"b":2,"lim":16,"thresh":0,"bad":[],"firstTestedGood":2}
+{"b":3,"lim":256,"thresh":1,"bad":[[3,{"f":61,"hist":[0,2,2,0],"sum":"4","scale":"1","deficit":3}],[4,{"f":189,"hist":[0,2,2,2],"sum":"10","scale":"6","deficit":1}]],"firstTestedGood":5}
+{"b":4,"lim":65536,"thresh":1,"bad":[[4,{"f":382,"hist":[0,1,6,0,0],"sum":"7","scale":"1","deficit":6}],[5,{"f":40679,"hist":[0,2,5,4,2],"sum":"100","scale":"24","deficit":4}]],"firstTestedGood":6}
+SHA256 transcript df27f111d65f51c23d62eb1ac5533c98d507e55bd7c39f301b9013deef0e8944
