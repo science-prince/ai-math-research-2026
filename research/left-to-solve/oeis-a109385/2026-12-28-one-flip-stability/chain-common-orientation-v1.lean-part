@@ -1,0 +1,127 @@
+
+namespace PrimeFlipChains
+open PrimeFlip
+
+def Tone (m b : Bool) : Bool := if m then !b else b
+
+@[simp] theorem tone_twice (m b : Bool) : Tone m (Tone m b) = b := by
+  cases m <;> cases b <;> rfl
+
+def TurnVertex {n : Nat} (m x : Vertex n) : Vertex n := fun i => Tone (m i) (x i)
+
+def TurnFace {n : Nat} (m : Vertex n) (q : Face n) : Face n :=
+  fun i => (q i).map (Tone (m i))
+
+def TurnTruth {n : Nat} (m : Vertex n) (f : Vertex n → Prop) : Vertex n → Prop :=
+  fun x => f (TurnVertex m x)
+
+@[simp] theorem turnVertex_twice {n : Nat} (m x : Vertex n) :
+    TurnVertex m (TurnVertex m x) = x := by
+  funext i; simp [TurnVertex]
+
+@[simp] theorem turnFace_twice {n : Nat} (m : Vertex n) (q : Face n) :
+    TurnFace m (TurnFace m q) = q := by
+  funext i
+  cases e : q i <;> simp [TurnFace,e]
+
+@[simp] theorem turnTruth_twice {n : Nat} (m : Vertex n) (f : Vertex n→Prop) :
+    TurnTruth m (TurnTruth m f)=f := by
+  funext x; simp [TurnTruth]
+
+theorem turnFace_injective {n : Nat} (m : Vertex n) :
+    ∀ p q : Face n, TurnFace m p=TurnFace m q → p=q := by
+  intro p q h
+  have e := congrArg (TurnFace m) h
+  simpa using e
+
+theorem turn_fits {n : Nat} (m : Vertex n) {q : Face n} {x : Vertex n} :
+    Fits (TurnFace m q) (TurnVertex m x) ↔ Fits q x := by
+  constructor
+  · intro h i b hb
+    have hh : TurnFace m q i = some (Tone (m i) b) := by simp [TurnFace,hb]
+    have hv := h i _ hh
+    change Tone (m i) (x i) = Tone (m i) b at hv
+    simpa using congrArg (Tone (m i)) hv
+  · intro h i b hb
+    cases hv : q i with
+    | none => simp [TurnFace,hv] at hb
+    | some v =>
+      have he : Tone (m i) v = b := by simpa [TurnFace,hv] using hb
+      change Tone (m i) (x i) = b
+      rw [h i v hv,he]
+
+theorem turn_relax {n : Nat} (m : Vertex n) (q : Face n) (i : Fin n) :
+    Relax (TurnFace m q) i = TurnFace m (Relax q i) := by
+  funext k
+  by_cases e : k = i <;> simp [Relax,TurnFace,e]
+
+theorem turn_imp {n : Nat} (m : Vertex n) {f : Vertex n → Prop} {q : Face n} :
+    Imp (TurnTruth m f) (TurnFace m q) ↔ Imp f q := by
+  constructor
+  · intro h x hx
+    have h' := h (TurnVertex m x) ((turn_fits m).mpr hx)
+    simpa [TurnTruth] using h'
+  · intro h y hy
+    have hy' : Fits q (TurnVertex m y) := by
+      apply (turn_fits m).mp
+      simpa only [turnVertex_twice] using hy
+    exact h (TurnVertex m y) hy'
+
+theorem turn_prime {n : Nat} (m : Vertex n) {f : Vertex n → Prop} {q : Face n} :
+    Prime (TurnTruth m f) (TurnFace m q) ↔ Prime f q := by
+  constructor
+  · intro p
+    refine ⟨(turn_imp m).mp p.1,?_⟩
+    intro i b hb hbig
+    apply p.2 i (Tone (m i) b)
+    · simp [TurnFace,hb]
+    · rw [turn_relax]
+      exact (turn_imp m).mpr hbig
+  · intro p
+    refine ⟨(turn_imp m).mpr p.1,?_⟩
+    intro i b hb hbig
+    rw [turn_relax] at hbig
+    cases v : q i with
+    | none => simp [TurnFace,v] at hb
+    | some c => exact p.2 i c v ((turn_imp m).mp hbig)
+
+theorem turn_count_ge {n : Nat} (m : Vertex n) (f : Vertex n→Prop) :
+    PrimeCount f ≤ PrimeCount (TurnTruth m f) := by
+  classical
+  let A := PList (AllFaces n) f
+  let B := PList (AllFaces n) (TurnTruth m f)
+  change A.length ≤ B.length
+  apply length_le_by_map A B ((all_faces_nodup n).filter _) (TurnFace m)
+  · intro q hq
+    apply mem_plist.mpr
+    exact ⟨all_faces_complete _,(turn_prime m).mpr (mem_plist.mp hq).2⟩
+  · exact turnFace_injective m
+
+theorem turn_count_invariant {n : Nat} (m : Vertex n) (f : Vertex n→Prop) :
+    PrimeCount (TurnTruth m f) = PrimeCount f := by
+  apply Nat.le_antisymm
+  · simpa only [turnTruth_twice] using turn_count_ge m (TurnTruth m f)
+  · exact turn_count_ge m f
+
+theorem exact_symmetric_bound_of_oriented_convex_components {n : Nat}
+    (m : Vertex n) (f : Vertex n → Prop)
+    (h : ConvexComponents (TurnTruth m f)) (u : Nat → Prop)
+    (optimal : SymOptimal (AllFaces n) u) :
+    PrimeCount f ≤ PrimeCount (n := n) (Sym u) := by
+  rw [←turn_count_invariant m f]
+  exact exact_symmetric_bound_of_convex_components _ h u optimal
+
+theorem exact_symmetric_bound_of_oriented_square_complete {n : Nat}
+    (m : Vertex n) (f : Vertex n → Prop)
+    (h : SquareComplete (TurnTruth m f)) (u : Nat → Prop)
+    (optimal : SymOptimal (AllFaces n) u) :
+    PrimeCount f ≤ PrimeCount (n := n) (Sym u) := by
+  rw [←turn_count_invariant m f]
+  exact exact_symmetric_bound_of_square_complete _ h u optimal
+
+#print axioms turn_fits
+#print axioms turn_prime
+#print axioms turn_count_invariant
+#print axioms exact_symmetric_bound_of_oriented_convex_components
+#print axioms exact_symmetric_bound_of_oriented_square_complete
+end PrimeFlipChains

@@ -1,0 +1,446 @@
+
+namespace PrimeFlipChains
+open PrimeFlip
+open PrimeFlipRankCap
+
+def InsertVertex {n : Nat} (c : MaxChain n) (r : Nat) (k : Nat) : Vertex (n+1) :=
+  if k ≤ r then PreVertex false (c.vertex k) else PreVertex true (c.vertex (k-1))
+
+theorem preVertex_below_preVertex {n : Nat} {a b : Bool} {x y : Vertex n}
+    (h₀ : a = true → b = true) (h : Below x y) :
+    Below (PreVertex a x) (PreVertex b y) := by
+  exact (below_preVertex (PreVertex a x) b y).mpr ⟨h₀,h⟩
+
+theorem preAdjacent {n : Nat} (b : Bool) {x y : Vertex n} (h : Adjacent x y) :
+    Adjacent (PreVertex b x) (PreVertex b y) := by
+  obtain ⟨i,hd,hs⟩ := h
+  refine ⟨i.succ,hd,?_⟩
+  intro j hne
+  induction j using Fin.cases with
+  | zero => rfl
+  | succ k =>
+    exact hs k (fun e => hne (congrArg Fin.succ e))
+
+theorem newPreAdjacent {n : Nat} (x : Vertex n) :
+    Adjacent (PreVertex false x) (PreVertex true x) := by
+  refine ⟨0,by change false ≠ true; decide,?_⟩
+  intro j hne
+  induction j using Fin.cases with
+  | zero => exact False.elim (hne rfl)
+  | succ k => rfl
+
+def InsertChain {n : Nat} (c : MaxChain n) (r : Fin (n+1)) : MaxChain (n+1) where
+  vertex := InsertVertex c r.val
+  rank_eq := by
+    intro k hk
+    by_cases hr : k ≤ r.val
+    · rw [InsertVertex,if_pos hr,rank_preVertex,c.rank_eq _ (by omega)]
+      rfl
+    · rw [InsertVertex,if_neg hr,rank_preVertex,c.rank_eq _ (by omega)]
+      have h : 0 < k := by omega
+      simp [Bit]
+      omega
+  ordered := by
+    intro a b hab hbn
+    by_cases aR : a ≤ r.val <;> by_cases bR : b ≤ r.val
+    · rw [InsertVertex,if_pos aR,InsertVertex,if_pos bR]
+      exact preVertex_below_preVertex (fun h => h) (c.ordered _ _ hab (by omega))
+    · rw [InsertVertex,if_pos aR,InsertVertex,if_neg bR]
+      exact preVertex_below_preVertex (fun _ => rfl) (c.ordered _ _ (by omega) (by omega))
+    · omega
+    · rw [InsertVertex,if_neg aR,InsertVertex,if_neg bR]
+      exact preVertex_below_preVertex (fun h => h) (c.ordered _ _ (by omega) (by omega))
+  next := by
+    intro k hk
+    by_cases eq : k = r.val
+    · rw [InsertVertex,if_pos (by omega),InsertVertex,if_neg (by omega)]
+      have e : k+1-1=k := by omega
+      rw [e]
+      exact newPreAdjacent _
+    · by_cases hr : k < r.val
+      · rw [InsertVertex,if_pos (by omega),InsertVertex,if_pos (by omega)]
+        exact preAdjacent false (c.next _ (by omega))
+      · rw [InsertVertex,if_neg (by omega),InsertVertex,if_neg (by omega)]
+        have e : k+1-1=(k-1)+1 := by omega
+        rw [e]
+        exact preAdjacent true (c.next _ (by omega))
+
+def ZeroChain : MaxChain 0 where
+  vertex := fun _ i => Fin.elim0 i
+  rank_eq := by
+    intro k hk
+    have e : k=0 := by omega
+    simp [Rank,List.ofFn_zero,e]
+  ordered := fun _ _ _ _ i => Fin.elim0 i
+  next := fun k hk => False.elim (Nat.not_lt_zero k hk)
+
+def chainCatalog : (n : Nat) → List (MaxChain n)
+  | 0 => [ZeroChain]
+  | n+1 => (chainCatalog n).flatMap (fun c => (List.finRange (n+1)).map (InsertChain c))
+
+theorem total_flatMap {α β : Type} (l : List α) (f : α → List β) (w : β → Nat) :
+    total (l.flatMap f) w = total l (fun a => total (f a) w) := by
+  induction l with
+  | nil => simp
+  | cons a l ih => rw [List.flatMap_cons,total_append,total_cons,ih]
+
+theorem catalog_nonempty (n : Nat) : 0 < (chainCatalog n).length := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    cases he : chainCatalog n with
+    | nil => simp [he] at ih
+    | cons c l =>
+      simp [chainCatalog,he,List.length_finRange]
+      omega
+
+theorem vertex_eq_parts {n : Nat} (x y : Vertex (n+1)) :
+    x = y ↔ x 0 = y 0 ∧ Tail x=Tail y := by
+  constructor
+  · rintro rfl
+    exact ⟨rfl,rfl⟩
+  · rintro ⟨hz,ht⟩
+    funext i
+    induction i using Fin.cases with
+    | zero => exact hz
+    | succ j => exact congrFun ht j
+
+@[simp] theorem preVertex_zero {n : Nat} (b : Bool) (x : Vertex n) : PreVertex b x 0 = b := rfl
+
+@[simp] theorem preVertex_tail {n : Nat} (b : Bool) (x : Vertex n) : Tail (PreVertex b x)=x := rfl
+
+@[simp] theorem loV_tail {n : Nat} (q : Face (n+1)) : Tail (LoV q)=LoV (Tail q) := rfl
+
+@[simp] theorem hiV_tail {n : Nat} (q : Face (n+1)) : Tail (HiV q)=HiV (Tail q) := rfl
+
+def SlotBound {n : Nat} (q : Face (n+1)) (r : Nat) : Prop :=
+  match q 0 with
+  | some true => r < Lo q
+  | some false => Hi q ≤ r
+  | none => Lo q ≤ r ∧ r < Hi q
+
+theorem visible_insertion {n : Nat} (q : Face (n+1)) (c : MaxChain n) (r : Fin (n+1)) :
+    Visible (InsertChain c r) q ↔ Visible c (Tail q) ∧ SlotBound q r.val := by
+  let a:=Lo q
+  let b:=Hi q
+  have hab : a≤b := lo_le_hi q
+  have hL := lo_succ q
+  have hH := hi_succ q
+  unfold Visible
+  change (LoV q = InsertVertex c r.val a ∧ HiV q = InsertVertex c r.val b) ↔ _
+  rw [vertex_eq_parts,vertex_eq_parts]
+  by_cases ra : a ≤ r.val <;> by_cases rb : b ≤ r.val
+  · unfold InsertVertex
+    rw [if_pos ra,if_pos rb]
+    cases hq : q 0 with
+    | none => simp [SlotBound,hq,LoV,HiV,←show b=Hi q from rfl,rb]
+    | some v =>
+      cases v
+      · simp [hq] at hL hH
+        have a' : Lo (Tail q)=a := hL.symm
+        have b' : Hi (Tail q)=b := by omega
+        simp [SlotBound,LoV,HiV,hq,a',b',show Hi q ≤ r.val from rb]
+      · simp [SlotBound,LoV,HiV,hq,←show a=Lo q from rfl, Nat.not_lt_of_ge ra]
+  · unfold InsertVertex
+    rw [if_pos ra,if_neg rb]
+    cases hq : q 0 with
+    | none =>
+      simp [hq] at hL hH
+      have ha' : Lo (Tail q)=a := hL.symm
+      have hb' : Hi (Tail q)=b-1 := by omega
+      simp [SlotBound,LoV,HiV,hq,ha',hb',show Lo q ≤ r.val from ra,show r.val < Hi q from Nat.lt_of_not_ge rb]
+    | some v =>
+      cases v
+      · simp [SlotBound,LoV,HiV,hq,←show b=Hi q from rfl,rb]
+      · simp [SlotBound,LoV,HiV,hq,←show a=Lo q from rfl,Nat.not_lt_of_ge ra]
+  · omega
+  · unfold InsertVertex
+    rw [if_neg ra,if_neg rb]
+    cases hq : q 0 with
+    | none => simp [SlotBound,LoV,HiV,hq,←show a=Lo q from rfl,ra]
+    | some v =>
+      cases v
+      · simp [SlotBound,LoV,HiV,hq,←show b=Hi q from rfl,rb]
+      · simp [hq] at hL hH
+        have ha' : Lo (Tail q)=a-1 := by omega
+        have hb' : Hi (Tail q)=b-1 := by omega
+        simp [SlotBound,LoV,HiV,hq,ha',hb',show r.val < Lo q from Nat.lt_of_not_ge ra]
+
+noncomputable def intCount (n a b : Nat) : Nat :=
+  total (List.finRange n) (fun r => @ite Nat (a ≤ r.val ∧ r.val < b) (Classical.propDecidable _) 1 0)
+
+theorem int_count_length {n a b : Nat} (hab : a≤b) (hbn : b≤n) : intCount n a b = b-a := by
+  classical
+  induction n generalizing a b with
+  | zero =>
+    have ea : a=0 := by omega
+    have eb : b=0 := by omega
+    simp [ea,eb,intCount]
+  | succ n ih =>
+    cases b with
+    | zero =>
+      have ea : a=0 := by omega
+      simp [ea,intCount,total_const]
+    | succ b =>
+      have hb : b≤n := by omega
+      unfold intCount
+      rw [List.finRange_succ,total_cons,total_map]
+      cases a with
+      | zero =>
+        have head : (if 0 ≤ (0 : Fin (n+1)).val ∧ (0 : Fin (n+1)).val < b+1 then 1 else 0) = (1 : Nat) := by
+          simp
+        have tail : (total (List.finRange n) (fun r =>
+            @ite Nat (0 ≤ r.succ.val ∧ r.succ.val < b+1) (Classical.propDecidable _) 1 0)) =
+            intCount n 0 b := by
+          apply total_pointwise_eq
+          intro r hr
+          have e : (0 ≤ r.succ.val ∧ r.succ.val < b+1) = (0 ≤ r.val ∧ r.val < b) := by
+            apply propext; simp only [Fin.val_succ]; omega
+          simp
+        rw [tail,ih (by omega) hb]
+        simp [Nat.add_comm]
+      | succ a =>
+        have hab' : a≤b := by omega
+        have tail : (total (List.finRange n) (fun r =>
+            @ite Nat (a+1 ≤ r.succ.val ∧ r.succ.val < b+1) (Classical.propDecidable _) 1 0)) =
+            intCount n a b := by
+          apply total_pointwise_eq
+          intro r hr
+          have e : (a+1 ≤ r.succ.val ∧ r.succ.val < b+1) = (a ≤ r.val ∧ r.val < b) := by
+            apply propext; simp only [Fin.val_succ]; omega
+          simp
+        rw [tail,ih hab' hb]
+        simp
+
+end PrimeFlipChains
+
+namespace PrimeFlipChains
+open PrimeFlip
+open PrimeFlipRankCap
+
+def SlotSize {n : Nat} (q : Face (n+1)) : Nat :=
+  match q 0 with
+  | some true => Lo q
+  | some false => n+1 - Hi q
+  | none => Hi q - Lo q
+
+theorem slots_count {n : Nat} (q : Face (n+1)) :
+    total (List.finRange (n+1)) (fun r =>
+      @ite Nat (SlotBound q r.val) (Classical.propDecidable _) 1 0) = SlotSize q := by
+  classical
+  have hm := lo_le_hi q
+  have hH := hi_le_n q
+  cases he : q 0 with
+  | none =>
+    rw [SlotSize,he]
+    calc
+      _ = intCount (n+1) (Lo q) (Hi q) := total_pointwise_eq _ _ _ (by
+        intro r hr; simp [SlotBound,he])
+      _ = _ := int_count_length hm hH
+  | some b =>
+    cases b
+    · rw [SlotSize,he]
+      calc
+        _ = intCount (n+1) (Hi q) (n+1) := total_pointwise_eq _ _ _ (by
+          intro r hr
+          have hh : r.val < n+1 := r.isLt
+          simp [SlotBound,he,hh])
+        _ = _ := int_count_length hH (by omega)
+    · rw [SlotSize,he]
+      calc
+        _ = intCount (n+1) 0 (Lo q) := total_pointwise_eq _ _ _ (by
+          intro r hr; simp [SlotBound,he])
+        _ = _ := by simpa using int_count_length (n := n+1) (a := 0) (b := Lo q) (by omega) (by omega)
+
+noncomputable def VisibleIndicator {n : Nat} (q : Face n) (c : MaxChain n) : Nat :=
+  @ite Nat (Visible c q) (Classical.propDecidable _) 1 0
+
+noncomputable def VisCount {n : Nat} (q : Face n) : Nat :=
+  total (chainCatalog n) (VisibleIndicator q)
+
+theorem total_mul_constant {α : Type} (s : List α) (w : α→Nat) (k : Nat) :
+    total s (fun x => w x*k)=total s w*k := by
+  induction s with
+  | nil => simp
+  | cons a s ih => rw [total_cons,total_cons,Nat.add_mul,ih]
+
+theorem visible_count_succ {n : Nat} (q : Face (n+1)) :
+    VisCount q = VisCount (Tail q)*SlotSize q := by
+  classical
+  unfold VisCount
+  rw [chainCatalog,total_flatMap]
+  rw [←total_mul_constant]
+  apply total_pointwise_eq
+  intro c hc
+  rw [total_map]
+  by_cases h : Visible c (Tail q)
+  · rw [VisibleIndicator, if_pos h, Nat.one_mul]
+    rw [←slots_count]
+    apply total_pointwise_eq
+    intro r hr
+    simp [VisibleIndicator,visible_insertion,h]
+  · rw [VisibleIndicator, if_neg h, Nat.zero_mul]
+    calc
+      _ = total (List.finRange (n+1)) (fun _ => 0) := total_pointwise_eq _ _ _ (by
+        intro r hr; simp [VisibleIndicator,visible_insertion,h])
+      _ = 0 := by simp [total_const]
+
+def Fct : Nat → Nat
+  | 0 => 1
+  | k+1 => Fct k*(k+1)
+
+theorem vis_count_factorials {n : Nat} (q : Face n) :
+    VisCount q = Fct (Lo q)*Fct (Hi q-Lo q)*Fct (n-Hi q) := by
+  induction n with
+  | zero =>
+    have hlo : Lo q=0 := by have h := lo_le_hi q; have hh := hi_le_n q; omega
+    have hhi : Hi q=0 := by have hh := hi_le_n q; omega
+    have vis : Visible ZeroChain q := by
+      constructor <;> funext i <;> exact Fin.elim0 i
+    simp [VisCount,chainCatalog,VisibleIndicator,vis,hlo,hhi,Fct]
+  | succ n ih =>
+    rw [visible_count_succ,ih]
+    have hl := lo_succ q
+    have hh := hi_succ q
+    have ht := lo_le_hi (Tail q)
+    have huv := hi_le_n (Tail q)
+    cases he : q 0 with
+    | none =>
+      simp [he] at hl hh
+      have mid : Hi q-Lo q = (Hi (Tail q)-Lo (Tail q))+1 := by omega
+      have tail : n+1-Hi q = n-Hi (Tail q) := by omega
+      rw [SlotSize,he,mid,tail,hl,Fct]
+      ac_rfl
+    | some b =>
+      cases b
+      · simp [he] at hl hh
+        have tail : n+1-Hi q = (n-Hi (Tail q))+1 := by omega
+        rw [SlotSize,he,tail,hl,hh,Fct]
+        ac_rfl
+      · simp [he] at hl hh
+        have mid : Hi q-Lo q = Hi (Tail q)-Lo (Tail q) := by omega
+        have tail : n+1-Hi q = n-Hi (Tail q) := by omega
+        rw [SlotSize,he,tail,mid,hl,Fct]
+        ac_rfl
+
+theorem vis_count_same_ranks {n : Nat} {p q : Face n} (h : SameRanks p q) :
+    VisCount p = VisCount q := by
+  rw [vis_count_factorials,vis_count_factorials,h.1,h.2]
+
+def Span {n : Nat} (x y : Vertex n) : Face n :=
+  fun i => if x i then some true else if y i then none else some false
+
+theorem span_endpoints {n : Nat} {x y : Vertex n} (h : Below x y) :
+    LoV (Span x y)=x ∧ HiV (Span x y)=y := by
+  constructor
+  · funext i
+    cases hx : x i <;> cases hy : y i <;> simp [LoV,Span,hx,hy]
+  · funext i
+    have hh := h i
+    cases hx : x i <;> cases hy : y i <;> simp [HiV,Span,hx,hy] at hh ⊢
+
+theorem indicator_ge_one {α : Type} (s : List α) (pred : α→Prop)
+    (x : α) (hm : x∈s) (hp : pred x) :
+    1 ≤ total s (fun y => @ite Nat (pred y) (Classical.propDecidable _) 1 0) := by
+  classical
+  induction s with
+  | nil => simp at hm
+  | cons a s ih =>
+    rcases List.mem_cons.mp hm with h | h
+    · subst a; simp [hp]
+    · have hh := ih h
+      have hsum :
+        total s (fun y => @ite Nat (pred y) (Classical.propDecidable _) 1 0) ≤
+        total (a::s) (fun y => @ite Nat (pred y) (Classical.propDecidable _) 1 0) := by
+        simp
+      exact Nat.le_trans hh hsum
+
+theorem shape_visibility_partition {n : Nat} (q : Face n) (c : MaxChain n) :
+    total (AllFaces n) (fun p =>
+      @ite Nat (SameRanks q p ∧ Visible c p) (Classical.propDecidable _) 1 0) = 1 := by
+  classical
+  let T : Face n → Prop := fun p => SameRanks q p ∧ Visible c p
+  let p := Span (c.vertex (Lo q)) (c.vertex (Hi q))
+  have he := span_endpoints (c.ordered _ _ (lo_le_hi q) (hi_le_n q))
+  have pll : Lo p = Lo q := by
+    change Rank (LoV (Span (c.vertex (Lo q)) (c.vertex (Hi q)))) = Lo q
+    rw [he.1,c.rank_eq]
+    exact Nat.le_trans (lo_le_hi q) (hi_le_n q)
+  have phh : Hi p = Hi q := by
+    change Rank (HiV (Span (c.vertex (Lo q)) (c.vertex (Hi q)))) = Hi q
+    rw [he.2,c.rank_eq]
+    exact hi_le_n q
+  have witness : T p := by
+    refine ⟨⟨pll.symm,phh.symm⟩,?_⟩
+    unfold Visible
+    rw [pll,phh]
+    exact he
+  have only : ∀ x y, T x → T y → x=y := by
+    rintro x y ⟨xr,xv⟩ ⟨yr,yv⟩
+    exact visible_unique c xv yv ⟨xr.1.symm.trans yr.1,xr.2.symm.trans yr.2⟩
+  exact Nat.le_antisymm (count_indicator_atMostOne _ T (all_faces_nodup n) only)
+    (indicator_ge_one _ T p (all_faces_complete p) witness)
+
+theorem exact_catalog_incidence {n : Nat} (q : Face n) :
+    total (chainCatalog n) (fun c => Charged q c) = (chainCatalog n).length := by
+  classical
+  let J : Face n → MaxChain n → Nat := fun p c =>
+    @ite Nat (SameRanks q p ∧ Visible c p) (Classical.propDecidable _) 1 0
+  calc
+    total (chainCatalog n) (fun c => Charged q c) =
+        VisCount q*Weight q := by
+      unfold VisCount
+      rw [←total_mul_constant]
+      apply total_pointwise_eq
+      intro c hc
+      by_cases hv : Visible c q <;> simp [Charged,VisibleIndicator,hv]
+    _ = total (AllFaces n) (fun p => total (chainCatalog n) (J p)) := by
+      unfold Weight
+      rw [Nat.mul_comm]
+      rw [←total_mul_constant]
+      apply total_pointwise_eq
+      intro p hp
+      by_cases hr : SameRanks q p
+      · rw [if_pos hr,Nat.one_mul,vis_count_same_ranks hr]
+        apply total_pointwise_eq
+        intro c hc
+        simp [J,VisibleIndicator,hr]
+      · rw [if_neg hr,Nat.zero_mul]
+        symm
+        calc
+          _ = total (chainCatalog n) (fun _ => 0) := total_pointwise_eq _ _ _ (by
+            intro c hc; simp [J,hr])
+          _ = 0 := by simp [total_const]
+    _ = total (chainCatalog n) (fun c => total (AllFaces n) (fun p => J p c)) :=
+      total_exchange (AllFaces n) (chainCatalog n) J
+    _ = total (chainCatalog n) (fun _ => 1) := total_pointwise_eq _ _ _ (fun c _ =>
+      shape_visibility_partition q c)
+    _ = (chainCatalog n).length := by simp [total_const]
+
+theorem exact_symmetric_bound_of_chain_saturation {n : Nat} (f : Vertex n → Prop)
+    (sat : ∀ c : MaxChain n, RunSaturated f c)
+    (u : Nat → Prop) (optimal : SymOptimal (AllFaces n) u) :
+    PrimeCount f ≤ PrimeCount (n := n) (Sym u) :=
+  symmetric_bound_of_chain_saturation f (chainCatalog n) (catalog_nonempty n)
+    (fun c _ => sat c) (fun q _ => exact_catalog_incidence q) u optimal
+
+theorem exact_symmetric_bound_of_convex_components {n : Nat} (f : Vertex n → Prop)
+    (h : ConvexComponents f) (u : Nat → Prop) (optimal : SymOptimal (AllFaces n) u) :
+    PrimeCount f ≤ PrimeCount (n := n) (Sym u) :=
+  exact_symmetric_bound_of_chain_saturation f (fun c => convex_components_chain_saturated h c) u optimal
+
+theorem exact_symmetric_bound_of_square_complete {n : Nat} (f : Vertex n → Prop)
+    (h : SquareComplete f) (u : Nat → Prop) (optimal : SymOptimal (AllFaces n) u) :
+    PrimeCount f ≤ PrimeCount (n := n) (Sym u) :=
+  exact_symmetric_bound_of_chain_saturation f (fun c => square_complete_chain_saturated h c) u optimal
+
+#print axioms visible_insertion
+#print axioms int_count_length
+#print axioms slots_count
+#print axioms vis_count_factorials
+#print axioms shape_visibility_partition
+#print axioms exact_catalog_incidence
+#print axioms exact_symmetric_bound_of_chain_saturation
+#print axioms exact_symmetric_bound_of_convex_components
+#print axioms exact_symmetric_bound_of_square_complete
+end PrimeFlipChains
