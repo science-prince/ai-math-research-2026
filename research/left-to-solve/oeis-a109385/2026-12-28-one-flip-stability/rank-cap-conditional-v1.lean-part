@@ -1,0 +1,363 @@
+
+namespace PrimeFlipRankCap
+open PrimeFlip
+
+def total {α : Type} (xs : List α) (w : α → Nat) : Nat := (xs.map w).sum
+
+@[simp] theorem total_nil {α : Type} (w : α → Nat) : total [] w = 0 := rfl
+
+@[simp] theorem total_cons {α : Type} (a : α) (xs : List α) (w : α → Nat) :
+    total (a::xs) w = w a + total xs w := rfl
+
+theorem total_const {α : Type} (s : List α) (c : Nat) :
+    total s (fun _ => c) = s.length*c := by
+  induction s with
+  | nil => simp
+  | cons a s ih => simp [ih,Nat.add_mul,Nat.add_comm]
+
+theorem total_pointwise_le {α : Type} (s : List α) (x y : α → Nat)
+    (h : ∀ a ∈ s, x a ≤ y a) : total s x ≤ total s y := by
+  induction s with
+  | nil => simp
+  | cons a s ih =>
+    exact Nat.add_le_add (h a List.mem_cons_self)
+      (ih (fun b hb => h b (List.mem_cons_of_mem _ hb)))
+
+theorem total_pointwise_eq {α : Type} (s : List α) (x y : α → Nat)
+    (h : ∀ a ∈ s, x a = y a) : total s x = total s y :=
+  Nat.le_antisymm (total_pointwise_le s x y (fun a aS => Nat.le_of_eq (h a aS)))
+    (total_pointwise_le s y x (fun a aS => Nat.le_of_eq (h a aS).symm))
+
+theorem total_add {α : Type} (s : List α) (x y : α → Nat) :
+    total s (fun a => x a+y a) = total s x + total s y := by
+  induction s with
+  | nil => simp
+  | cons a s ih => simp +arith [ih]
+
+theorem total_exchange {α β : Type} (s : List α) (t : List β) (z : α → β → Nat) :
+    total s (fun a => total t (z a)) = total t (fun b => total s (fun a => z a b)) := by
+  induction s with
+  | nil => simp [total_const]
+  | cons a s ih =>
+    simp only [total_cons]
+    rw [total_add,ih]
+
+theorem total_filter {α : Type} (s : List α) (p : α → Bool) (w : α → Nat) :
+    total (s.filter p) w = total s (fun a => if p a then w a else 0) := by
+  induction s with
+  | nil => simp
+  | cons a s ih =>
+    cases h : p a <;> simp [h,ih]
+
+theorem integer_weight_cover {α β : Type} (s : List α) (t : List β)
+    (z : α → β → Nat) (k B : Nat) (hk : 0 < k)
+    (row : ∀ a ∈ s, total t (z a) = k)
+    (col : ∀ b ∈ t, total s (fun a => z a b) ≤ k*B) :
+    s.length ≤ t.length*B := by
+  have h : s.length*k ≤ t.length*(k*B) := calc
+    s.length*k = total s (fun _ => k) := (total_const s k).symm
+    _ = total s (fun a => total t (z a)) := total_pointwise_eq _ _ _ (fun a ha => (row a ha).symm)
+    _ = total t (fun b => total s (fun a => z a b)) := total_exchange s t z
+    _ ≤ total t (fun _ => k*B) := total_pointwise_le _ _ _ col
+    _ = t.length*(k*B) := total_const t _
+  apply Nat.le_of_mul_le_mul_left _ hk
+  simpa [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using h
+
+def Below {n : Nat} (x y : Vertex n) : Prop :=
+  ∀ i, x i = true → y i = true
+
+def Restriction {n : Nat} (f : Vertex n → Prop) (y : Vertex n) : Vertex n → Prop :=
+  fun x => f x ∧ Below x y
+
+def Trim {n : Nat} (f : Vertex n → Prop) (a : Nat) : Vertex n → Prop :=
+  fun x => f x ∧ Rank x < a
+
+theorem fits_below_hiVertex {n : Nat} {q : Face n} {x : Vertex n}
+    (h : Fits q x) : Below x (HiV q) := by
+  intro i xi
+  unfold HiV
+  cases e : q i with
+  | none => rfl
+  | some b =>
+    cases b
+    · exact False.elim (Bool.noConfusion (xi.symm.trans (h i false e)))
+    · rfl
+
+theorem prime_restrict_below {n : Nat} {f : Vertex n → Prop} {q : Face n} {y : Vertex n}
+    (h : Prime f q) (stays : Below (HiV q) y) : Prime (Restriction f y) q := by
+  refine ⟨?_,?_⟩
+  · intro x fit
+    exact ⟨h.1 x fit, fun i xi => stays i (fits_below_hiVertex fit i xi)⟩
+  · intro i b eq imp
+    exact h.2 i b eq (fun z fit => (imp z fit).1)
+
+theorem prime_trim_low {n : Nat} {f : Vertex n → Prop} {q : Face n} {a : Nat}
+    (h : Prime f q) (stays : Hi q < a) : Prime (Trim f a) q := by
+  refine ⟨?_,?_⟩
+  · intro x fit
+    exact ⟨h.1 x fit,Nat.lt_of_le_of_lt (rank_fits fit).2 stays⟩
+  · intro i b eq imp
+    exact h.2 i b eq (fun z fit => (imp z fit).1)
+
+noncomputable def localMass {n : Nat} (f : Vertex n → Prop) (a : Nat)
+    (w : Face n → Nat) (y : Vertex n) : Nat :=
+  total (AllFaces n) (fun q =>
+    @ite Nat (Prime (Restriction f y) q ∧ a ≤ Hi q)
+      (Classical.propDecidable _) (w q) 0)
+
+/-- Rank-ceiling weighted comparison. The incidence multiplicities and the
+local integer inequality are supplied separately; the theorem transports
+full primes to restrictions and isolates all leftover low ranks in Trim. -/
+theorem prime_count_rank_cap_reduction {n : Nat} (f : Vertex n → Prop)
+    (a : Nat) (ys : List (Vertex n)) (w : Face n → Nat) (k B : Nat) (hk : 0 < k)
+    (multiplicity : ∀ q, Prime f q → a ≤ Hi q →
+      (ys.filter (fun y => @decide (Below (HiV q) y) (Classical.propDecidable _))).length*w q=k)
+    (clocal : ∀ y ∈ ys, localMass f a w y ≤ k*B) :
+    PrimeCount f ≤ ys.length*B + PrimeCount (Trim f a) := by
+  classical
+  let all := AllFaces n
+  let old := PList all f
+  let test : Face n → Bool := fun q => decide (a ≤ Hi q)
+  let high := old.filter test
+  let low := old.filter (fun q => !test q)
+  let z : Face n → Vertex n → Nat := fun q y => if Below (HiV q) y then w q else 0
+  have split : high.length+low.length = old.length := filter_length_partition old test
+  have highDef : high = all.filter (fun q => decide (Prime f q ∧ a ≤ Hi q)) := by
+    change (PList all f).filter test = _
+    unfold PList
+    rw [List.filter_filter]
+    apply List.filter_congr
+    intro q _
+    by_cases h : Prime f q <;> by_cases g : a ≤ Hi q <;> simp [test,h,g]
+  have row (q : Face n) (h : q ∈ high) : total ys (z q) = k := by
+    have h0 := List.mem_filter.mp h
+    have h1 := (mem_plist.mp h0.1).2
+    have h2 : a ≤ Hi q := by simpa [test] using h0.2
+    have eq := total_filter ys
+      (fun y => @decide (Below (HiV q) y) (Classical.propDecidable _)) (fun _ => w q)
+    have e : total ys (z q) =
+        (ys.filter (fun y => @decide (Below (HiV q) y) (Classical.propDecidable _))).length*w q := by
+      rw [← total_const]
+      simpa [z] using eq.symm
+    exact e.trans (multiplicity q h1 h2)
+  have col (y : Vertex n) (h : y ∈ ys) : total high (fun q => z q y) ≤ k*B := by
+    apply Nat.le_trans _ (clocal y h)
+    unfold localMass
+    rw [highDef,total_filter]
+    apply total_pointwise_le
+    intro q _
+    by_cases qa : Prime f q ∧ a ≤ Hi q
+    · by_cases qy : Below (HiV q) y
+      · have rp := prime_restrict_below qa.1 qy
+        simp [qa,qy,z,rp]
+      · simp [qy,z]
+    · simp [qa]
+  have hH := integer_weight_cover high ys z k B hk row col
+  have ld : low.Nodup := List.Pairwise.filter _ (List.Pairwise.filter _ (all_faces_nodup n))
+  have incl : low ⊆ PList all (Trim f a) := by
+    intro q h
+    have ee := List.mem_filter.mp h
+    obtain ⟨qall,qp⟩ := mem_plist.mp ee.1
+    have lt : Hi q < a := by
+      have nle : ¬a ≤ Hi q := by simpa [test] using ee.2
+      omega
+    exact mem_plist.mpr ⟨qall,prime_trim_low qp lt⟩
+  have hL : low.length ≤ PrimeCount (Trim f a) :=
+    List.Nodup.length_le_of_subset ld incl
+  have h0 : old.length = PrimeCount f := rfl
+  omega
+
+def chooseNat : Nat → Nat → Nat
+  | 0,0 => 1
+  | 0,_+1 => 0
+  | _+1,0 => 1
+  | n+1,k+1 => chooseNat n (k+1) + chooseNat n k
+
+def choices {α : Type} : List α → Nat → List (List α)
+  | [],0 => [[]]
+  | [],_+1 => []
+  | _::_,0 => [[]]
+  | a::s,k+1 => choices s (k+1) ++ (choices s k).map (a::·)
+
+theorem choices_count {α : Type} (s : List α) (k : Nat) :
+    (choices s k).length = chooseNat s.length k := by
+  induction s generalizing k with
+  | nil => cases k <;> rfl
+  | cons a s ih => cases k <;> simp [choices,chooseNat,ih]
+
+#print axioms integer_weight_cover
+#print axioms prime_count_rank_cap_reduction
+#print axioms choices_count
+
+end PrimeFlipRankCap
+
+namespace PrimeFlipRankCap
+open PrimeFlip
+
+def PreVertex {n : Nat} (b : Bool) (x : Vertex n) : Vertex (n+1) := Fin.cases b x
+
+def allVertices : (n : Nat) → List (Vertex n)
+  | 0 => [fun i => Fin.elim0 i]
+  | n+1 => (allVertices n).map (PreVertex false) ++ (allVertices n).map (PreVertex true)
+
+theorem below_preVertex {n : Nat} (x : Vertex (n+1)) (b : Bool) (y : Vertex n) :
+    Below x (PreVertex b y) ↔ (x 0=true → b=true) ∧ Below (Tail x) y := by
+  constructor
+  · intro h
+    exact ⟨fun h0 => h 0 h0,fun i hi => h i.succ hi⟩
+  · rintro ⟨h0,h⟩ i hi
+    induction i using Fin.cases with
+    | zero => exact h0 hi
+    | succ i => exact h i hi
+
+theorem rank_preVertex {n : Nat} (b : Bool) (y : Vertex n) :
+    Rank (PreVertex b y) = Rank y + Bit b := by
+  rw [rank_succ]
+  rfl
+
+theorem total_append {α : Type} (l r : List α) (w : α → Nat) :
+    total (l++r) w = total l w + total r w := by
+  simp [total,List.sum_append]
+
+theorem total_map {α β : Type} (l : List α) (g : α → β) (w : β → Nat) :
+    total (l.map g) w = total l (fun x => w (g x)) := by
+  simp [total,List.map_map,Function.comp_def]
+
+noncomputable def supersetsCount {n : Nat} (x : Vertex n) (b : Nat) : Nat :=
+  total (allVertices n) (fun y =>
+    @ite Nat (Below x y ∧ Rank y=b) (Classical.propDecidable _) 1 0)
+
+theorem same_integer_indicator (p : Prop) (d1 d2 : Decidable p) :
+    @ite Nat p d1 1 0 = @ite Nat p d2 1 0 :=
+  congrArg (fun d => @ite Nat p d 1 0) (Subsingleton.elim _ _)
+
+theorem supersetsCount_zero {n : Nat} (x : Vertex (n+1)) :
+    supersetsCount x 0 = if x 0 then 0 else supersetsCount (Tail x) 0 := by
+  classical
+  unfold supersetsCount
+  rw [allVertices,total_append,total_map,total_map]
+  cases e : x 0 <;> simp [below_preVertex,rank_preVertex,e,Bit,total_const]
+  exact total_pointwise_eq _ _ _ (fun _ _ => same_integer_indicator _ _ _)
+
+theorem supersetsCount_succ {n : Nat} (x : Vertex (n+1)) (b : Nat) :
+    supersetsCount x (b+1) =
+      (if x 0 then 0 else supersetsCount (Tail x) (b+1)) + supersetsCount (Tail x) b := by
+  classical
+  unfold supersetsCount
+  rw [allVertices,total_append,total_map,total_map]
+  cases e : x 0 <;> simp [below_preVertex,rank_preVertex,e,Bit,total_const]
+  · congr 1 <;> exact total_pointwise_eq _ _ _ (fun _ _ => same_integer_indicator _ _ _)
+  · exact total_pointwise_eq _ _ _ (fun _ _ => same_integer_indicator _ _ _)
+
+theorem chooseNat_zero (n : Nat) : chooseNat n 0 = 1 := by cases n <;> rfl
+
+theorem supersetsCount_formula {n : Nat} (x : Vertex n) (b : Nat) :
+    supersetsCount x b = if Rank x ≤ b then chooseNat (n-Rank x) (b-Rank x) else 0 := by
+  classical
+  induction n generalizing b with
+  | zero =>
+    cases b
+    · have rz : Rank x = 0 := by have t := rank_le_n x; omega
+      have h (y : Vertex 0) : Below x y := fun i => Fin.elim0 i
+      have hy (y : Vertex 0) : Rank y = 0 := by have t := rank_le_n y; omega
+      simp [supersetsCount,allVertices,rz,h,hy,chooseNat]
+    · have rz : Rank x = 0 := by have t := rank_le_n x; omega
+      have hy (y : Vertex 0) : Rank y = 0 := by have t := rank_le_n y; omega
+      simp [supersetsCount,allVertices,rz,hy,chooseNat]
+  | succ n ih =>
+    let r := Rank (Tail x)
+    have rn : r ≤ n := rank_le_n _
+    cases b with
+    | zero =>
+      rw [supersetsCount_zero,rank_succ]
+      cases e : x 0
+      · simp [Bit,ih,chooseNat_zero]
+      · simp [Bit]
+    | succ b =>
+      rw [supersetsCount_succ,rank_succ]
+      cases e : x 0
+      · simp only [Bool.false_eq_true,↓reduceIte,Bit,Nat.add_zero]
+        rw [ih (Tail x) (b+1),ih (Tail x) b]
+        change (if r≤b+1 then chooseNat (n-r) (b+1-r) else 0) +
+          (if r≤b then chooseNat (n-r) (b-r) else 0) =
+          if r≤b+1 then chooseNat (n+1-r) (b+1-r) else 0
+        by_cases er : r ≤ b
+        · have er' : r ≤ b+1 := by omega
+          simp only [er,er',if_true]
+          have e1 : n+1-r = (n-r)+1 := by omega
+          have e2 : b+1-r = (b-r)+1 := by omega
+          rw [e1,e2,chooseNat]
+        · by_cases f : r ≤ b+1
+          · have e0 : b+1-r=0 := by omega
+            simp [er,f,e0,chooseNat_zero]
+          · simp [er,f]
+      · simp only [↓reduceIte,Bit,Nat.zero_add]
+        rw [ih (Tail x) b]
+        have e1 : n+1-(r+1) = n-r := by omega
+        have e2 : b+1-(r+1) = b-r := by omega
+        have e3 : r+1≤b+1 ↔ r≤b := by omega
+        change (if r≤b then chooseNat (n-r) (b-r) else 0) =
+          if r+1≤b+1 then chooseNat (n+1-(r+1)) (b+1-(r+1)) else 0
+        simp [e1,e2,e3]
+
+noncomputable def rankVertices (n b : Nat) : List (Vertex n) :=
+  (allVertices n).filter fun y => decide (Rank y = b)
+
+theorem rankVertices_superset_card {n : Nat} (x : Vertex n) (b : Nat) :
+    ((rankVertices n b).filter (fun y =>
+      @decide (Below x y) (Classical.propDecidable _))).length =
+      if Rank x ≤ b then chooseNat (n-Rank x) (b-Rank x) else 0 := by
+  classical
+  rw [← supersetsCount_formula x b]
+  unfold rankVertices supersetsCount
+  rw [List.filter_filter]
+  have e : (allVertices n).filter (fun y =>
+      decide (Below x y) && decide (Rank y = b)) =
+      (allVertices n).filter (fun y => decide (Below x y ∧ Rank y=b)) := by
+    apply List.filter_congr
+    intro y _
+    by_cases l : Below x y <;> by_cases r : Rank y=b <;> simp [l,r]
+  rw [e,← Nat.mul_one ((allVertices n).filter (fun y => decide (Below x y ∧ Rank y=b))).length]
+  rw [← total_const,total_filter]
+  apply total_pointwise_eq
+  intro y _
+  by_cases h : Below x y ∧ Rank y = b <;> simp [h]
+
+theorem rankVertices_card (n b : Nat) : (rankVertices n b).length = chooseNat n b := by
+  classical
+  have e := rankVertices_superset_card (fun _ : Fin n => false) b
+  have h (y : Vertex n) : Below (fun _ => false) y := fun _ h => Bool.noConfusion h
+  have ft : ((rankVertices n b).filter (fun y =>
+      @decide (Below (fun _ => false) y) (Classical.propDecidable _))) = rankVertices n b :=
+    List.filter_eq_self.mpr (fun y _ => by simp [h])
+  rw [ft] at e
+  simpa [rank_all_zero] using e
+
+def RankCapped {n : Nat} (f : Vertex n → Prop) (b : Nat) : Prop :=
+  ∀ x, f x → Rank x ≤ b
+
+/-- Full ambient weighted counting reduction with exact binomial incidence.
+Only the per-b-support local inequality is an external premise. -/
+theorem rank_cap_exact_incidence {n : Nat} (f : Vertex n → Prop)
+    (a b : Nat) (hcap : RankCapped f b) (w : Nat → Nat) (k B : Nat) (hk : 0 < k)
+    (weights : ∀ r, a ≤ r → r ≤ b → chooseNat (n-r) (b-r)*w r=k)
+    (clocal : ∀ y, Rank y=b → localMass f a (fun q => w (Hi q)) y ≤ k*B) :
+    PrimeCount f ≤ chooseNat n b * B + PrimeCount (Trim f a) := by
+  rw [← rankVertices_card n b]
+  apply prime_count_rank_cap_reduction f a (rankVertices n b) (fun q => w (Hi q)) k B hk
+  · intro q pq hq
+    have hb : Hi q≤b := hcap _ (pq.1 _ (hiV_fits q))
+    rw [rankVertices_superset_card (HiV q) b]
+    change (if Hi q≤b then chooseNat (n-Hi q) (b-Hi q) else 0)*w (Hi q) = k
+    rw [if_pos hb]
+    exact weights _ hq hb
+  · intro y hy
+    apply clocal
+    simpa [rankVertices] using (List.mem_filter.mp hy).2
+
+#print axioms supersetsCount_formula
+#print axioms rankVertices_superset_card
+#print axioms rankVertices_card
+#print axioms rank_cap_exact_incidence
+
+end PrimeFlipRankCap
