@@ -1,0 +1,13 @@
+N 2 EXHAUSTIVE CHECKED 16 SYMMETRIC 2 TIED_NON_SIGNED_SYMMETRIC 0
+ALL [{"count":16,"max":2,"winners":6,"example":"6","graph":"0"},{"count":0,"max":-1,"winners":0,"example":null,"graph":null},{"count":0,"max":-1,"winners":0,"example":null,"graph":null}]
+REG_H2 [{"count":0,"max":-1,"winners":0,"example":null,"graph":null},{"count":0,"max":-1,"winners":0,"example":null,"graph":null},{"count":0,"max":-1,"winners":0,"example":null,"graph":null}]
+N 3 EXHAUSTIVE CHECKED 256 SYMMETRIC 6 TIED_NON_SIGNED_SYMMETRIC 0
+ALL [{"count":244,"max":6,"winners":4,"example":"7e","graph":"15"},{"count":12,"max":3,"winners":12,"example":"6f","graph":"3c"},{"count":0,"max":-1,"winners":0,"example":null,"graph":null},{"count":0,"max":-1,"winners":0,"example":null,"graph":null}]
+REG_H2 [{"count":42,"max":6,"winners":3,"example":"bd","graph":"1a"},{"count":0,"max":-1,"winners":0,"example":null,"graph":null},{"count":0,"max":-1,"winners":0,"example":null,"graph":null},{"count":0,"max":-1,"winners":0,"example":null,"graph":null}]
+N 4 EXHAUSTIVE CHECKED 65536 SYMMETRIC 13 TIED_NON_SIGNED_SYMMETRIC 0
+ALL [{"count":36164,"max":13,"winners":16,"example":"6bbd","graph":"56a"},{"count":24056,"max":10,"winners":160,"example":"3cdb","graph":"fb6"},{"count":5316,"max":10,"winners":312,"example":"3dda","graph":"7fe"},{"count":0,"max":-1,"winners":0,"example":null,"graph":null},{"count":0,"max":-1,"winners":0,"example":null,"graph":null}]
+REG_H2 [{"count":18636,"max":13,"winners":14,"example":"6bbd","graph":"56a"},{"count":11472,"max":10,"winners":152,"example":"3cdb","graph":"fb6"},{"count":4068,"max":10,"winners":312,"example":"3dda","graph":"7fe"},{"count":0,"max":-1,"winners":0,"example":null,"graph":null},{"count":0,"max":-1,"winners":0,"example":null,"graph":null}]
+N 5 SAMPLE_XORSHIFT32 CHECKED 100000 SYMMETRIC 32 TIED_NON_SIGNED_SYMMETRIC 0
+ALL [{"count":6668,"max":24,"winners":1,"example":"76a8177e","graph":"a6595"},{"count":22066,"max":23,"winners":1,"example":"92bf6bfd","graph":"dddba"},{"count":46342,"max":24,"winners":2,"example":"761be97e","graph":"d9de7"},{"count":24453,"max":22,"winners":8,"example":"dbb676cb","graph":"ffff7"},{"count":471,"max":22,"winners":2,"example":"df7eb6fd","graph":"fffff"},{"count":0,"max":-1,"winners":0,"example":null,"graph":null}]
+REG_H2 [{"count":6061,"max":24,"winners":1,"example":"76a8177e","graph":"a6595"},{"count":19747,"max":23,"winners":1,"example":"92bf6bfd","graph":"dddba"},{"count":42222,"max":24,"winners":2,"example":"761be97e","graph":"d9de7"},{"count":22925,"max":22,"winners":8,"example":"dbb676cb","graph":"ffff7"},{"count":464,"max":22,"winners":2,"example":"df7eb6fd","graph":"fffff"},{"count":0,"max":-1,"winners":0,"example":null,"graph":null}]
+EXIT 0
