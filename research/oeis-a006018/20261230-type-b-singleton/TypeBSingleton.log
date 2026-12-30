@@ -1,0 +1,23 @@
+source SHA: cb63a61deeee3b8c8b07abc7b7b1eab79162e2a5210b5c33934a56d17c8849e4
+{"k":1,"commonP":120,"activeFour":1,"NfourOrbitStart":-7,"checkedTransportSteps":20,"winding":1,"count":[[8,2],[2,8]],"witness":[[-7,4],[4,15]],"short":[[15,16],[28,29]]}
+{"k":2,"commonP":720,"activeFour":1,"NfourOrbitStart":-14,"checkedTransportSteps":72,"winding":1,"count":[[4,32],[32,4]],"witness":[[-14,5],[107,126]],"short":[[26,27],[5,6]]}
+{"k":3,"commonP":2184,"activeFour":1,"NfourOrbitStart":-25,"checkedTransportSteps":156,"winding":1,"count":[[36,42],[42,36]],"witness":[[-25,2],[38,65]],"short":[[3,4],[2,3]]}
+{"k":4,"commonP":4896,"activeFour":1,"NfourOrbitStart":-20,"checkedTransportSteps":272,"winding":1,"count":[[72,64],[64,72]],"witness":[[-20,15],[15,50]],"short":[[260,261],[401,402]]}
+{"k":5,"commonP":9240,"activeFour":1,"NfourOrbitStart":-7,"checkedTransportSteps":420,"winding":1,"count":[[120,90],[90,120]],"witness":[[-7,36],[36,79]],"short":[[165,166],[166,167]]}
+{"k":7,"commonP":43848,"activeFour":1,"NfourOrbitStart":-39,"checkedTransportSteps":2918,"winding":2,"count":[[728,731],[728,731]],"witness":[[-39,20],[80,139]],"short":[[139,140],[20,21]]}
+{"k":8,"commonP":35904,"activeFour":1,"NfourOrbitStart":-46,"checkedTransportSteps":1056,"winding":1,"count":[[288,240],[240,288]],"witness":[[-46,21],[21,88]],"short":[[88,89],[1029,1030]]}
+{"k":11,"commonP":174240,"activeFour":1,"NfourOrbitStart":-15,"checkedTransportSteps":7570,"winding":2,"count":[[1891,1894],[1891,1894]],"witness":[[-15,76],[356,447]],"short":[[169,170],[76,77]]}
+{"k":12,"commonP":4704,"activeFour":1,"NfourOrbitStart":-66,"checkedTransportSteps":94,"winding":1,"count":[[23,24],[24,23]],"witness":[[-66,32],[32,131]],"short":[[430,432],[428,430]]}
+{"k":13,"commonP":281112,"activeFour":1,"NfourOrbitStart":-71,"checkedTransportSteps":5200,"winding":1,"count":[[1292,1308],[1305,1295]],"witness":[[-71,36],[38,145]],"short":[[37,38],[36,37]]}
+{"k":14,"commonP":185136,"activeFour":1,"NfourOrbitStart":-45,"checkedTransportSteps":3192,"winding":1,"count":[[588,1008],[1008,588]],"witness":[[-45,70],[424,539]],"short":[[71,72],[70,71]]}
+{"k":18,"commonP":767376,"activeFour":1,"NfourOrbitStart":-139,"checkedTransportSteps":20734,"winding":2,"count":[[5182,5185],[5182,5185]],"witness":[[-139,8],[8,155]],"short":[[7507,7508],[2654,2655]]}
+{"k":20,"commonP":492480,"activeFour":1,"NfourOrbitStart":-153,"checkedTransportSteps":6002,"winding":1,"count":[[1503,1498],[1496,1505]],"witness":[[-153,10],[10,173]],"short":[[1315,1316],[1314,1315]]}
+{"k":21,"commonP":614040,"activeFour":1,"NfourOrbitStart":-64,"checkedTransportSteps":7140,"winding":1,"count":[[1806,1764],[1764,1806]],"witness":[[-64,107],[107,278]],"short":[[278,279],[279,280]]}
+{"k":23,"commonP":1522968,"activeFour":1,"NfourOrbitStart":-157,"checkedTransportSteps":16190,"winding":1,"count":[[4046,4049],[4043,4052]],"witness":[[-157,30],[30,217]],"short":[[9943,9944],[404,405]]}
+{"k":24,"commonP":912576,"activeFour":1,"NfourOrbitStart":-20,"checkedTransportSteps":9312,"winding":1,"count":[[2208,2448],[2448,2208]],"witness":[[-20,175],[175,370]],"short":[[9930,9931],[3295,3296]]}
+
+real	0m15.964s
+user	0m15.779s
+sys	0m0.606s
+
+EXIT 0
