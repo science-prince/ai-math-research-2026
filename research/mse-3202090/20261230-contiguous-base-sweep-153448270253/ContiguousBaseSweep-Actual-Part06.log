@@ -1,0 +1,6 @@
+{"kind":"halt","reason":"wall-time","elapsed_s":1168.114}
+{"kind":"engine","i":13,"engine":"BFS","lo":153448270254,"hi":158448270254,"exit":-15,"wall_s":87.867,"elapsed_s":1168.147,"stdout_gz":"H4sIAAAAAAACAwMAAAAAAAAAAAA=","stderr_gz":"H4sIAAAAAAACAwMAAAAAAAAAAAA="}
+{"kind":"engine","i":14,"engine":"DFS","lo":158448270254,"hi":163448270254,"exit":-15,"wall_s":86.363,"elapsed_s":1168.148,"stdout_gz":"H4sIAAAAAAACAwMAAAAAAAAAAAA=","stderr_gz":"H4sIAAAAAAACAwMAAAAAAAAAAAA="}
+{"kind":"engine","i":13,"engine":"DFS","lo":153448270254,"hi":158448270254,"exit":-15,"wall_s":87.869,"elapsed_s":1168.148,"stdout_gz":"H4sIAAAAAAACAwMAAAAAAAAAAAA=","stderr_gz":"H4sIAAAAAAACAwMAAAAAAAAAAAA="}
+{"kind":"engine","i":14,"engine":"BFS","lo":158448270254,"hi":163448270254,"exit":-15,"wall_s":86.372,"elapsed_s":1168.158,"stdout_gz":"H4sIAAAAAAACAwMAAAAAAAAAAAA=","stderr_gz":"H4sIAAAAAAACAwMAAAAAAAAAAAA="}
+{"kind":"end","reason":"wall-time","matched":[0,1,2,3,4,5,6,7,8,9,10,11,12],"prefix_end_exclusive":153448270254,"launched":15,"planned":18,"elapsed_s":1168.158}
