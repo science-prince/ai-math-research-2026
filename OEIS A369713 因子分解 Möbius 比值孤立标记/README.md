@@ -36,3 +36,6 @@ Reproduce diagnostics with `python3 RatioIsolated.py` and `node RatioIsolated.js
 
 ### Additional exact lemma in this same stage
 [EqualFactorsVanishing.md](EqualFactorsVanishing.md) proves the prime-power bottom vanishing assertion in Conjecture 8 of the cited paper (and all equal composite-factor intervals), using a unique minimal proper coarsening. It does not prove the prime-power total bound, the general sign assertion, or the remaining fully-colliding class.
+
+### Second substantive stage: two-marker Fibonacci formula
+[Paper proof and general gap formula](DoubleMarkerFibonacci.md) derives the exact bottom-to-top Möbius value for p^a q² for all distinct primes p,q and all a≥0, as well as signed aggregate cancellation and two-marker singleton formulas for every initial gap. This uses separated/merged upper ideals, an exact capacity inclusion-exclusion recursion, and formal power series, with independent numerical-poset diagnostics in the companion Python/JS files and log. It does not prove the unrestricted total absolute-sum bound. The results remain one research problem, not two completed questions.
