@@ -1,0 +1,13 @@
+Command: node - < PastPendingLyapunov.js
+Source SHA256: aeb144e53daa10bef19ecbbb89890c0dc1561cd924e8c8b278c931ee1d9caf7a  -
+{"exhaustive":[{"m":1,"r":1,"w":4,"K":256,"eq":193,"desc":63,"zero":2},{"m":2,"r":1,"w":5,"K":1024,"eq":772,"desc":252,"zero":4},{"m":1,"r":2,"w":4,"K":65536,"eq":47596,"desc":17940,"zero":24},{"m":2,"r":2,"w":4,"K":65536,"eq":51616,"desc":13920,"zero":144},{"m":3,"r":2,"w":4,"K":65536,"eq":65536,"desc":0,"zero":864}],"random":{"runs":20000,"steps":1200000,"birthChecks":21510992,"oldChecks":173362,"maxE":60}}
+{"k":1,"m":4,"J":29,"internalAtJ":0,"firstZero":134,"maturityChecks":234,"Es":[[29,12],[32,8],[34,6],[35,4],[36,2],[134,0]],"digest":"8c56f40ce4fccfa1842c168d9c0041f97b449fa9b41c3f13fcff853d49b0341c"}
+{"k":2,"m":8,"J":147,"internalAtJ":0,"firstZero":222,"maturityChecks":204,"Es":[[147,4],[202,2],[222,0]],"digest":"98ea60f053dc707326c368dbe40e802d5d1a366d231237c3a536b12ad2988736"}
+{"k":3,"m":12,"J":243,"internalAtJ":0,"firstZero":6268,"maturityChecks":6154,"Es":[[243,4],[262,2],[6268,0]],"digest":"f3c76c603a00fa286d9ef171487e6c1732c90c30e2df9de3050bd6228325ffb2"}
+{"k":4,"m":16,"J":6297,"internalAtJ":0,"firstZero":9618,"maturityChecks":3450,"Es":[[6297,2],[9618,0]],"digest":"8c004cff3567586311dc10deb2ba28a4b762f8e27abcdd0a51b2e5d283f8f475"}
+{"k":5,"m":20,"J":9655,"internalAtJ":0,"firstZero":9655,"maturityChecks":129,"Es":[[9655,0]],"digest":"b768c70fdc0d0eeb06f986e065be764fdfb6f56f238e4a2cd2e0624dda94c162"}
+{"k":6,"m":24,"J":7077,"internalAtJ":0,"firstZero":8638,"maturityChecks":1690,"Es":[[7077,2],[8638,0]],"digest":"b2cf2a34de7032d077a57191ff606b3052a170afce9047c0fd8cf2cb941fb43e"}
+{"k":7,"m":28,"J":8691,"internalAtJ":0,"firstZero":34827,"maturityChecks":26265,"Es":[[8691,4],[27013,2],[34827,0]],"digest":"be47c7fd49fc50e5c7707e28bcb96ae6e5cee851121f95853a6ee958697eaca9"}
+{"k":8,"m":32,"J":34888,"internalAtJ":0,"firstZero":null,"maturityChecks":115112,"Es":[[34888,6],[94258,4],[121981,2]],"digest":"0eaa959e66a16a0c58755cb97f9c319aa34199d5aff7af4433aad7e097d83107"}
+
+EXIT 0
