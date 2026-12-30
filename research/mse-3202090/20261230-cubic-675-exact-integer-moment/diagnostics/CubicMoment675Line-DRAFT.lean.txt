@@ -1,0 +1,70 @@
+import Init
+set_option maxHeartbeats 900000
+namespace CubicMoment675
+
+def center (n i : Nat) : Int := 2*(i:Int)+1-(n:Int)
+def line (n : Nat) : List Int := (List.range n).map (center n)
+def sqSum (xs : List Int) : Int := (xs.map (fun z=>z*z)).sum
+
+private theorem sum_translate (xs : List Int) (c : Int) :
+    (xs.map (fun z=>c+z)).sum=(xs.length:Int)*c+xs.sum := by
+  induction xs with
+  | nil => simp
+  | cons a as ih =>
+      simp only [List.map_cons,List.sum_cons,List.length_cons,Int.natCast_succ,ih]
+      grind only
+
+private theorem squares_translate (xs : List Int) (c : Int) :
+    sqSum (xs.map (fun z=>c+z))=(xs.length:Int)*c*c+2*c*xs.sum+sqSum xs := by
+  induction xs with
+  | nil => simp [sqSum]
+  | cons a as ih =>
+      change (c+a)*(c+a)+sqSum (as.map (fun z=>c+z))=_
+      rw [ih]
+      simp only [List.sum_cons,List.length_cons,Int.natCast_succ,sqSum,List.map_cons]
+      grind only
+
+private theorem shift_last (n : Nat) : center (n+1) n=(n:Int) := by
+  simp only [center,Int.natCast_succ]
+  grind only
+
+private theorem shift_old (n j : Nat) : center (n+1) j=(-1)+center n j := by
+  simp only [center,Int.natCast_succ]
+  grind only
+
+theorem line_succ (n : Nat) :
+    line (n+1)=(line n).map (fun z=>(-1)+z) ++ [n] := by
+  unfold line
+  rw [List.range_succ,List.map_append,List.map_map]
+  simp only [Function.comp_def,List.map_cons,List.map_nil,shift_old,shift_last]
+
+theorem length_line (n : Nat) : (line n).length=n := by
+  simp [line]
+
+theorem centered_line_sum (n : Nat) : (line n).sum=0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      rw [line_succ,List.sum_append,sum_translate,length_line,ih]
+      simp only [List.sum_cons,List.sum_nil]
+      grind only
+
+private theorem sq_append (xs ys : List Int) : sqSum (xs++ys)=sqSum xs+sqSum ys := by
+  simp only [sqSum,List.map_append,List.sum_append]
+
+theorem centered_line_square_sum (n : Nat) :
+    3*sqSum (line n)=(n:Int)*((n:Int)*(n:Int)-1) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      rw [line_succ,sq_append,squares_translate,length_line,centered_line_sum]
+      simp only [sqSum,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Int.natCast_succ]
+      change 3*((n:Int)*(-1)*(-1)+2*(-1)*0+sqSum (line n)+((n:Int)*(n:Int)+0))=_
+      grind only
+
+#print axioms sum_translate
+#print axioms squares_translate
+#print axioms line_succ
+#print axioms centered_line_sum
+#print axioms centered_line_square_sum
+end CubicMoment675

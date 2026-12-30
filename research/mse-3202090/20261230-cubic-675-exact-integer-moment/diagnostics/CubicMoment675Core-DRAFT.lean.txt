@@ -1,0 +1,153 @@
+import Init
+set_option maxHeartbeats 900000
+namespace CubicMoment675
+
+def center (n i : Nat) : Int := 2*(i:Int)+1-(n:Int)
+def line (n : Nat) : List Int := (List.range n).map (center n)
+def sqSum (xs : List Int) : Int := (xs.map (fun z=>z*z)).sum
+
+private theorem sum_translate (xs : List Int) (c : Int) :
+    (xs.map (fun z=>c+z)).sum=(xs.length:Int)*c+xs.sum := by
+  induction xs with
+  | nil => simp
+  | cons a as ih =>
+      simp only [List.map_cons,List.sum_cons,List.length_cons,Int.natCast_succ,ih]
+      grind only
+
+private theorem squares_translate (xs : List Int) (c : Int) :
+    sqSum (xs.map (fun z=>c+z))=(xs.length:Int)*c*c+2*c*xs.sum+sqSum xs := by
+  induction xs with
+  | nil => simp [sqSum]
+  | cons a as ih =>
+      change (c+a)*(c+a)+sqSum (as.map (fun z=>c+z))=_
+      rw [ih]
+      simp only [List.sum_cons,List.length_cons,Int.natCast_succ,sqSum,List.map_cons]
+      grind only
+
+private theorem shift_last (n : Nat) : center (n+1) n=(n:Int) := by
+  simp only [center,Int.natCast_succ]
+  grind only
+
+private theorem shift_old (n j : Nat) : center (n+1) j=(-1)+center n j := by
+  simp only [center,Int.natCast_succ]
+  grind only
+
+theorem line_succ (n : Nat) :
+    line (n+1)=(line n).map (fun z=>(-1)+z) ++ [n] := by
+  unfold line
+  rw [List.range_succ,List.map_append,List.map_map]
+  simp only [Function.comp_def,List.map_cons,List.map_nil,shift_old,shift_last]
+
+theorem length_line (n : Nat) : (line n).length=n := by
+  simp [line]
+
+theorem centered_line_sum (n : Nat) : (line n).sum=0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      rw [line_succ,List.sum_append,sum_translate,length_line,ih]
+      simp only [List.sum_cons,List.sum_nil]
+      grind only
+
+private theorem sq_append (xs ys : List Int) : sqSum (xs++ys)=sqSum xs+sqSum ys := by
+  simp only [sqSum,List.map_append,List.sum_append]
+
+theorem centered_line_square_sum (n : Nat) :
+    3*sqSum (line n)=(n:Int)*((n:Int)*(n:Int)-1) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      rw [line_succ,sq_append,squares_translate,length_line,centered_line_sum]
+      simp only [sqSum,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Int.natCast_succ]
+      change 3*((n:Int)*(-1)*(-1)+2*(-1)*0+sqSum (line n)+((n:Int)*(n:Int)+0))=_
+      grind only
+
+private theorem sum_scale_square (xs : List Int) (A B : Int) :
+    ((xs.map (fun z=>A*(z*z)+B)).sum)=A*sqSum xs+(xs.length:Int)*B := by
+  induction xs with
+  | nil => simp [sqSum]
+  | cons a as ih =>
+      simp only [List.map_cons,List.sum_cons,List.length_cons,Int.natCast_succ,ih,sqSum]
+      grind only
+
+private theorem sum_centered_squares (n : Nat) :
+    ((List.range n).map (fun j => center n j*center n j)).sum=sqSum (line n) := by
+  simp only [sqSum,line,List.map_map,Function.comp_def]
+
+def rectMoment (R S m : Nat) : Int :=
+    ((List.range R).map (fun r=>((List.range S).map
+      (fun w=>((m:Int)*center R r+center S w)*((m:Int)*center R r+center S w))).sum)).sum
+
+private theorem inner_rect_sum (S : Nat) (A : Int) :
+    ((List.range S).map (fun w => (A+center S w)*(A+center S w))).sum=
+      (S:Int)*A*A+sqSum (line S) := by
+  have h := squares_translate (line S) A
+  simp only [length_line,centered_line_sum,Int.mul_zero,Int.add_zero] at h
+  simpa only [sqSum,line,List.map_map,Function.comp_def] using h
+
+theorem exact_rect_moment_times_three (R S m : Nat) :
+    3*rectMoment R S m =
+      (S:Int)*((m:Int)*(m:Int))*(R:Int)*((R:Int)*(R:Int)-1)+
+      (R:Int)*(S:Int)*((S:Int)*(S:Int)-1) := by
+  unfold rectMoment
+  simp only [inner_rect_sum]
+  have e : (fun r : Nat=>(S:Int)*((m:Int)*center R r)*((m:Int)*center R r)+sqSum (line S)) =
+      (fun r : Nat=>(S:Int)*((m:Int)*(m:Int))*(center R r*center R r)+sqSum (line S)) := by
+    funext r
+    grind only
+  rw [e]
+  have f := sum_scale_square (line R) ((S:Int)*((m:Int)*(m:Int))) (sqSum (line S))
+  simp only [length_line] at f
+  rw [show ((List.range R).map (fun r => (S:Int)*((m:Int)*(m:Int))*(center R r*center R r)+sqSum (line S))).sum=
+      ((line R).map (fun z => (S:Int)*((m:Int)*(m:Int))*(z*z)+sqSum (line S))).sum by
+        simp only [line,List.map_map,Function.comp_def],f]
+  have r := centered_line_square_sum R
+  have s := centered_line_square_sum S
+  grind only
+
+private theorem sum_filter_le_of_nonneg {A : Type} (xs : List A) (p : A→Bool)
+    (f : A→Int) (nonneg : ∀ a,0≤f a) :
+    ((xs.filter p).map f).sum≤(xs.map f).sum := by
+  induction xs with
+  | nil => simp
+  | cons a as ih =>
+      have z := nonneg a
+      cases h : p a <;> simp only [List.filter_cons,h,Bool.false_eq_true,if_false,if_true,List.map_cons,List.sum_cons] <;> omega
+
+private theorem sum_map_le_pointwise {A : Type} (xs : List A) (f g : A→Int)
+    (h : ∀ a,f a≤g a) : (xs.map f).sum≤(xs.map g).sum := by
+  induction xs with
+  | nil => simp
+  | cons a as ih =>
+    have e := h a
+    simp only [List.map_cons,List.sum_cons]
+    omega
+
+def selectedRectMoment (R S m : Nat) (choose : Nat→Nat→Bool) : Int :=
+    ((List.range R).map (fun r=>(((List.range S).filter (choose r)).map
+      (fun w=>((m:Int)*center R r+center S w)*((m:Int)*center R r+center S w))).sum)).sum
+
+theorem selected_rect_moment_le (R S m : Nat) (choose : Nat→Nat→Bool) :
+    selectedRectMoment R S m choose≤rectMoment R S m := by
+  unfold selectedRectMoment rectMoment
+  apply sum_map_le_pointwise
+  intro r
+  apply sum_filter_le_of_nonneg
+  intro w
+  exact Int.mul_self_nonneg _
+
+theorem actual_simple_rect : rectMoment 5 4 7=7940 := by decide +kernel
+theorem actual_simple_selected : selectedRectMoment 5 4 7 (fun r w=>decide ((r+w)%3=1))≤7940 := by
+  rw [←actual_simple_rect]
+  exact selected_rect_moment_le 5 4 7 _
+
+#print axioms sum_translate
+#print axioms squares_translate
+#print axioms line_succ
+#print axioms centered_line_sum
+#print axioms centered_line_square_sum
+#print axioms exact_rect_moment_times_three
+#print axioms selected_rect_moment_le
+#print axioms actual_simple_rect
+#print axioms actual_simple_selected
+end CubicMoment675
