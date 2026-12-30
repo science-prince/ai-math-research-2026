@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Isolated verification only. No submission, no credentials, no paid resource.
+set -euo pipefail
+ROOT=$(pwd)
+DIR="$ROOT/ci/wider-short-20261230"
+mkdir -p "$DIR/verdicts"
+cd "$DIR"
+sha256sum -c SHA256SUMS
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+export GIT_HTTP_LOW_SPEED_LIMIT=1 GIT_HTTP_LOW_SPEED_TIME=90
+if ! command -v zstd >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y zstd; fi
+curl -fsSL --max-time 360 -o "$WORK/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$WORK/lean.tar.zst" | sha256sum -c
+tar --zstd -xf "$WORK/lean.tar.zst" -C "$WORK"
+rm "$WORK/lean.tar.zst"
+export PATH="$WORK/lean-4.33.1-linux/bin:$PATH"
+lean --version
+OMA="$WORK/oma"
+git init -q "$OMA"
+git -C "$OMA" remote add origin https://github.com/lefttosolve2/open-math-agents.git
+git -C "$OMA" config remote.origin.promisor true
+git -C "$OMA" config remote.origin.partialclonefilter blob:none
+git -C "$OMA" config core.sparseCheckout true
+git -C "$OMA" config core.sparseCheckoutCone false
+printf '/tools/\n/data/catalog.json\n/reductions/\n/statements/\n' > "$OMA/.git/info/sparse-checkout"
+git -C "$OMA" fetch --depth 1 --filter=blob:none origin e6fe8c84e9b3ed369b87b0af465130b40db90468
+git -C "$OMA" checkout -q --detach FETCH_HEAD
+test "$(git -C "$OMA" rev-parse HEAD)" = "e6fe8c84e9b3ed369b87b0af465130b40db90468"
+echo "OMA_SNAPSHOT=$(git -C "$OMA" rev-parse HEAD)"
+test "$(git -C "$OMA" hash-object tools/check.sh)" = d399e72ec239fd59ca92b7bc720d42580d471c12
+printf "CHECKER_BLOB=d399e72ec239fd59ca92b7bc720d42580d471c12\n"
+FC_PIN=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["meta"]["upstreamCommit"])' "$OMA/data/catalog.json")
+test "$FC_PIN" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+FC="$WORK/formal-conjectures"
+git init -q "$FC"
+git -C "$FC" remote add origin https://github.com/google-deepmind/formal-conjectures.git
+git -C "$FC" fetch --depth 1 origin "$FC_PIN"
+git -C "$FC" checkout -q --detach FETCH_HEAD
+test "$(git -C "$FC" rev-parse HEAD)" = "$FC_PIN"
+echo "FC_PIN=$FC_PIN TOOLCHAIN=$(cat "$FC/lean-toolchain")"
+git -C "$FC" diff --quiet HEAD -- '*.lean'
+(cd "$FC" && timeout 20m lake exe cache get)
+mkdir -p "$OMA/proofs"
+rc=0
+for f in "$DIR/proofs/"*.lean; do
+  name=$(basename "$f")
+  echo "===== $name ====="
+  # Baseline taken verbatim at same official snapshot, before replacement.
+  git -C "$OMA" show "HEAD:proofs/$name" > "$WORK/old.lean"
+  BASELINE=$(git -C "$OMA" hash-object "$WORK/old.lean")
+  echo "BASELINE_BLOB=$BASELINE"
+  case "$name" in
+    Arxiv.2605.12342.conjecture_1.variants.rank_3_3.lean) test "$BASELINE" = e477d136ab36e154d813f77a0028b8d2ab97a96d ;;
+    Erdos1186.erdos_1186.variants.van_der_waerden.lean) test "$BASELINE" = 6c0993510afee4f94894037ef44951ac0426f459 ;;
+    Arxiv.2607.27197.maxwell_conjecture.variants.two_charges.lean) test "$BASELINE" = dadac66e9d22d3e0a39bdcaa67523a3c47db1301 ;;
+    *) exit 2 ;;
+  esac
+  python3 "$OMA/tools/prooflen.py" "$WORK/old.lean" "$f" | tee "$DIR/verdicts/$name.length.txt"
+  grep -q '^shorter ' "$DIR/verdicts/$name.length.txt"
+  python3 "$OMA/tools/prooflen.py" --check-headers "$WORK/old.lean" "$f"
+  cp "$f" "$OMA/proofs/$name"
+  result="$DIR/verdicts/$name.json"
+  # Actual upstream checker, unmodified. Its own exit/guard/axiom verdict is recorded.
+  echo "CHECK_SHA=$(sha256sum "$OMA/proofs/$name" | cut -d' ' -f1)"
+  set +e
+  (cd "$OMA" && OMA_FC="$FC" timeout 52m bash tools/check.sh "proofs/$name" "$result")
+  status=$?
+  set -e
+  echo "STOCK_CHECK_EXIT=$status"
+  if [ -f "$result" ]; then cat "$result"; else echo "NO_VERDICT"; fi
+  if [ "$status" -ne 0 ]; then rc=1; fi
+done
+exit "$rc"

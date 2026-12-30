@@ -1,0 +1,22 @@
+version: 2.1
+jobs:
+  verify-stock:
+    docker:
+      - image: cimg/base:stable
+    resource_class: large
+    steps:
+      - checkout
+      - run:
+          name: Replay three candidate proofs using unmodified upstream checker
+          no_output_timeout: 25m
+          command: bash ci/wider-short-20261230/verify.sh
+      - store_artifacts:
+          path: ci/wider-short-20261230/verdicts
+          destination: exact-stock-verdicts
+workflows:
+  wider-short-free-verification:
+    jobs:
+      - verify-stock:
+          filters:
+            branches:
+              only: ci/wider-short-20261230
