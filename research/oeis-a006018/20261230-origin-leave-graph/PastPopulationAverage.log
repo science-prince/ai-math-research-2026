@@ -1,0 +1,20 @@
+Command: node - < PastPopulationAverage.js
+Source SHA256: dfc0cffefadc9c02ec0370f8c38e0c45d0f18bdebee7d10d143516e2586a7e6b  -
+{"label":"sharp-odd-k1","m":4,"r":4,"P":16,"F":22,"E":2,"sumA":364,"sumK":64,"sumJ":10,"varK":4,"excess2":24,"digest":"05a799c6ad1a99291080d31192ac30cd9ff02fd1332d4bf7dbe3d5afe634aed6"}
+{"label":"sharp-odd-k3","m":12,"r":4,"P":96,"F":54,"E":4,"sumA":5256,"sumK":384,"sumJ":60,"varK":24,"excess2":144,"digest":"75369133f1da45cf587aaba836d37933b9757d560ba33295afe119204adaea13"}
+{"label":"sharp-odd-k5","m":20,"r":4,"P":240,"F":86,"E":6,"sumA":20820,"sumK":960,"sumJ":150,"varK":60,"excess2":360,"digest":"c17e1bcfeea158d13b38d138d132b4b47b81f7e6296d991caa4cd2ea84f4caba"}
+{"label":"sharp-odd-k7","m":28,"r":4,"P":448,"F":118,"E":8,"sumA":53200,"sumK":1792,"sumJ":280,"varK":112,"excess2":672,"digest":"fa8ad11b4b40c3253926393f8f7a340ce490e91e35b481fb1d82bfa7abaa6f7b"}
+{"label":"sharp-odd-k9","m":36,"r":4,"P":720,"F":150,"E":10,"sumA":108540,"sumK":2880,"sumJ":450,"varK":180,"excess2":1080,"digest":"fbcad23ac2c4fbfe50f06de86e6e95f909acb4b81ae1e80de1bb6fe3b0530daf"}
+{"label":"sharp-odd-k15","m":60,"r":4,"P":1920,"F":246,"E":16,"sumA":473760,"sumK":7680,"sumJ":1200,"varK":480,"excess2":2880,"digest":"8e6c232ec18c115f19e122645ad65ad9b0847986ff3c4e3d554f7d4b3faa5edc"}
+{"label":"sharp-odd-k25","m":100,"r":4,"P":5200,"F":406,"E":26,"sumA":2115100,"sumK":20800,"sumJ":3250,"varK":1300,"excess2":7800,"digest":"47ac0594c982c93e4e7ed135f87d76839e1e3025be75a8a68a700db4165d4ebc"}
+{"label":"constant-birth-r2-m1","m":1,"r":2,"P":4,"F":3,"E":1,"sumA":16,"sumK":8,"sumJ":4,"varK":0,"excess2":8,"digest":"405d8e5336325d6b676107784fe0bdd3afca38c8e5b4e92be0f4fb73e91618a3"}
+{"label":"constant-birth-r2-m5","m":5,"r":2,"P":12,"F":11,"E":1,"sumA":144,"sumK":24,"sumJ":12,"varK":0,"excess2":24,"digest":"41359b9af03fd3906ad180dccba406db5bf619bbd46ab86b10cea20e898af8a6"}
+{"label":"constant-birth-r2-m9","m":9,"r":2,"P":20,"F":19,"E":1,"sumA":400,"sumK":40,"sumJ":20,"varK":0,"excess2":40,"digest":"2e8dffdde6e8a14739a74478ad061785e25efe0bd3989be19506e4272935daf9"}
+{"label":"constant-birth-r2-m13","m":13,"r":2,"P":28,"F":27,"E":1,"sumA":784,"sumK":56,"sumJ":28,"varK":0,"excess2":56,"digest":"f61255639f4006023b9682901c0cc50e3327daa8ab706aad08ae06f793e36abb"}
+{"label":"constant-birth-r2-m25","m":25,"r":2,"P":52,"F":51,"E":1,"sumA":2704,"sumK":104,"sumJ":52,"varK":0,"excess2":104,"digest":"ccf16f696d680ada5667d65eb44b4d74081cd5bc0bd59a47afb5ab087c35458b"}
+{"label":"genuine-prefix-k1","m":1,"r":7,"P":840,"F":28,"E":0,"sumA":23520,"sumK":5880,"sumJ":0,"varK":0,"excess2":0,"digest":"0efe816329f698761c7b5ebb2372cb43d82674d18b2a6b8c8747c7ac98e4b195"}
+{"label":"genuine-block-k1","m":4,"r":4,"P":840,"F":22,"E":0,"sumA":18480,"sumK":3360,"sumJ":0,"varK":0,"excess2":0,"digest":"812e007ad8699a46c1281685d88ea2e383e102312aac28f12fb262e261e7ddd5"}
+{"label":"genuine-prefix-k2","m":1,"r":11,"P":50400,"F":66,"E":0,"sumA":3326400,"sumK":554400,"sumJ":0,"varK":0,"excess2":0,"digest":"b92f3d0ef3c76e84dd0caf7bd503b9873db49b3481c27c98a079404517c36550"}
+{"label":"genuine-block-k2","m":8,"r":4,"P":50400,"F":38,"E":0,"sumA":1915200,"sumK":201600,"sumJ":0,"varK":0,"excess2":0,"digest":"15331b69c3d431757bc1bc0addf12e1b96e6875567477ef381c249cac1d13f63"}
+
+EXIT 0

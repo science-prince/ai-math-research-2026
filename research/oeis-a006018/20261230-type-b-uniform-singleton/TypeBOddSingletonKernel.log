@@ -1,0 +1,14 @@
+e073082f55c39611041b580a32f15d5d893dabaa8d5187eef4ab85d5a2dabab4  -
+'WiderOddSingleton.orbit_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderOddSingleton.all_visit_even' does not depend on any axioms
+'WiderOddSingleton.units_unbounded' depends on axioms: [propext, Quot.sound]
+'WiderOddSingleton.units_exact' depends on axioms: [propext, Quot.sound]
+'WiderOddSingleton.distance_formula' depends on axioms: [propext, Quot.sound]
+'WiderOddSingleton.mixed_gap_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0
+
+real	3m12.479s
+user	0m7.069s
+sys	0m51.389s
+
+EXIT 0

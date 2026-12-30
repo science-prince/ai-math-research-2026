@@ -1,0 +1,20 @@
+Source SHA256 0eeded1371ca9a2d1c0592e5023d2d22dec2bb03c1084224e3ec056a1860f204
+'WiderLastLane.scalar_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderLastLane.replay_seen' depends on axioms: [propext]
+'WiderLastLane.duplicate_irrelevant' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.no_future_clears' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.replay_parity' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.complete_even_dead' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.lane_inverse' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.event_order' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.gap_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderLastLane.both_or_clear' does not depend on any axioms
+'WiderLastLane.represent_inv' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.represent_optional' does not depend on any axioms
+'WiderLastLane.represented_long' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.represent_no_bypass' depends on axioms: [propext, Quot.sound]
+
+real	1m10.208s
+user	0m4.061s
+sys	0m18.035s
+LEAN_EXIT=0

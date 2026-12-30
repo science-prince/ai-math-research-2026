@@ -1,0 +1,17 @@
+'WiderTripodBand.firstZero_spec' depends on axioms: [propext, Quot.sound]
+'WiderTripodBand.advance_concat' depends on axioms: [propext, Quot.sound]
+'WiderTripodBand.stepRows_state_independent' depends on axioms: [propext, Quot.sound]
+'WiderTripodBand.Cycle.exact_cycle' depends on axioms: [propext]
+'WiderTripodBand.Cycle.synchronized_84' depends on axioms: [propext]
+'WiderTripodBand.Cycle.infinitely_often_outside' depends on axioms: [propext]
+
+real	0m30.795s
+user	0m29.074s
+sys	0m1.657s
+abstract [8, 8, 2, 12, 12, 84, 84, 336] defects 84 first (1, (4, 0, 5, 6, 0, 0, 7, 8)) sha aa97869dc9c34b1753ada60d1bef6a9d4d442673e7a695176a9fd616560492db
+shift witnesses [(64, 0)]
+actual first-row births 16 127 anchor 3988138 transient 0 least 128 tailsha 67e6d2411dcb19b6888d48061d301b399ee03fd936cf308704b22c124caf24f2
+shift witnesses [(68, 0), (8, 5)]
+actual first-row births 17 135 anchor 3988339 transient 0 least 136 tailsha d4f5fb6424503708eda0c1e93109d0e0011eafc015538a5a9f0f2b299029b476
+shift witnesses [(72, 0), (48, 0)]
+actual first-row births 18 143 anchor 3988552 transient 0 least 144 tailsha c2710bf1d8fe36c1f970fa0ffafef014cb2733ae4a37f000bf27a1ad48cefcf9

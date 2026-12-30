@@ -1,0 +1,5 @@
+c22eb08e1bb849544a8b374b12c8ad2866d7404e677aaff1260adc753e3dd6b3  -
+{"m":4,"S":6,"even":128,"odd":128,"lossAtOneBlock":95,"exception":1,"lowOnly":63,"allOddHigh":2,"maxBlocks":6,"digest":"6f4a36a7827d650354feaf70d8eb2afaa574b63a2f6cd973cdda6839ae41cc6b"}
+{"m":8,"S":10,"even":2048,"odd":2048,"lossAtOneBlock":1535,"exception":1,"lowOnly":1023,"allOddHigh":2,"maxBlocks":10,"digest":"c30f20cae3afdbb6c8bacdd43722451d612f5bf6368b4ad7663095e3a76db092"}
+{"m":12,"S":14,"even":32768,"odd":32768,"lossAtOneBlock":24575,"exception":1,"lowOnly":16383,"allOddHigh":2,"maxBlocks":14,"digest":"7de78f9a4c805b9a342fb0625a96981649603579c17560ddb94c90e4f612877b"}
+JS_EXIT=0

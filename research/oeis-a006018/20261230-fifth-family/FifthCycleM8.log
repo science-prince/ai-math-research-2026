@@ -1,0 +1,11 @@
+source SHA: c9633027157a2fcf0d5ad3ace162cd0516fbfe85694cf0bf8f3abe3d241e1536  -
+'WiderFiveFamily.holes_spec' depends on axioms: [propext, Quot.sound]
+'WiderFiveFamily.cycle' depends on axioms: [propext]
+'WiderFiveFamily.checked_phases' depends on axioms: [propext]
+'WiderFiveFamily.zero_excess' depends on axioms: [propext]
+'WiderFiveFamily.indefinite_fifth_overflow' depends on axioms: [propext]
+LEAN_EXIT=0
+
+real	0m50.654s
+user	0m7.858s
+sys	0m10.507s

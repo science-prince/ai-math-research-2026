@@ -1,0 +1,12 @@
+source SHA: f051478525abb9fcd5aff56ae6a9e1ca5350ea1245e2d88c569938b3f7d56293  -
+'WiderOddRun.visit_each_parity' depends on axioms: [propext, Quot.sound]
+'WiderOddRun.end_of_positive_run' depends on axioms: [propext, Quot.sound]
+'WiderOddRun.pairs_clear' depends on axioms: [propext, Quot.sound]
+'WiderOddRun.even_run_forbids_tiles' depends on axioms: [propext, Quot.sound]
+
+real	9m9.325s
+user	0m8.905s
+sys	2m31.436s
+LEAN_EXIT=0
+
+EXIT 0

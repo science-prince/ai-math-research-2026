@@ -1,0 +1,9 @@
+4cf5251da648b7bea2b326617b13b15bb1a5aa57588760d6f4bc088725b0be15  -
+{"m":1,"r":1,"W":4,"total":256,"eq":208,"drop":48,"stable":2,"digest":"b275bc1729defe62e2789ae06d03d39eb8f7d1fe5f04dda5acf1288aa8fe1ddf"}
+{"m":2,"r":1,"W":5,"total":1024,"eq":832,"drop":192,"stable":4,"digest":"6c48ee28bd69fa803c162e9f8ca32929f3c574d14438bcebcf9efc3841285120"}
+{"m":1,"r":2,"W":4,"total":65536,"eq":46672,"drop":18864,"stable":24,"digest":"1ab47a239bef3c6517869461053d5cfbb6d5780a32a2096adcc3292abe245398"}
+{"m":2,"r":2,"W":4,"total":65536,"eq":46672,"drop":18864,"stable":144,"digest":"d9b247a59bf85407582614df661fc15dd68b7aed253ff8440264777a6d08f300"}
+{"m":4,"r":4,"W":14,"total":10000,"eq":9156,"drop":844,"stable":0,"digest":"6d224b3ff680758dfca3946bcbab627e3c21422d22c57d72897b5c9bdc5e7d00"}
+{"m":8,"r":4,"W":18,"total":10000,"eq":9164,"drop":836,"stable":0,"digest":"bfa613bb701fea39f4c1fee66f12073217510a6b656d92a75280b8119dcae22b"}
+{"m":20,"r":4,"W":30,"total":10000,"eq":9153,"drop":847,"stable":0,"digest":"5775f8b93f9b7b4c66a6ad067864f4f12314ae40d05198a3bde27ce5d2aed34f"}
+JS_EXIT=0

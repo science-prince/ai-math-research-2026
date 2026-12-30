@@ -1,0 +1,8 @@
+exit_code=0
+'WiderD2Energy.step_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderD2Energy.one_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderD2Energy.eventual_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m3.792s
+user	0m3.005s
+sys	0m0.782s

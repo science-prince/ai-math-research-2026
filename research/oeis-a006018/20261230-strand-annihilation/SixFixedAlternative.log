@@ -1,0 +1,7 @@
+source SHA: 76dd5b58ae5d1a20e1c7d6d4ef59150948cc66fd9a94b110183ee479e6155706  -
+{"actual":[69,186,234,279,1016,37,1754,261],"alternative":[69,186,234,279,1016,37,138,4053],"earlier6Period":3600,"overlap":6,"earlier6BlockPeriod":900,"overflowCount":590,"firstAbsolute":261,"missing":[[10,11]],"seedHamming":6,"birthDigest":"6c9c23afbf29c800e17ca31b6377bdf6d513d0c4d7041251a335d40b52c3a71e"}
+{"lastFixed":261,"altSeventh":{"138":[1877,0,2],"648":[1367,0,2],"1367":[137,590,2],"1877":[138,0,2]},"onlySeventhSeedChanged":[69,186,234,279,1016,37,1367,261],"steady":[69,186,234,279,1016,37,1367,137],"first":246,"firstSteady":3852,"leastSteadyLastBirthPeriod":1800,"steadyDigest":"52631d0b24d799fd4e12b0c66bac762fe7cc23dac2536ad17bcbd37c8d577770"}
+
+real	0m0.199s
+user	0m0.163s
+sys	0m0.036s

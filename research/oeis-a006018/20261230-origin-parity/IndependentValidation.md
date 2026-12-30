@@ -1,0 +1,3 @@
+# Evidence scopes
+
+A separate exact BigInt implementation replayed all 25 entered groups, with direct first-free forward-offset search. It matched the 18 pure-odd cases, their signed balances, lengths of returning cycles, least birth periods, and opening parities. The original worker also made six independent literal-origin row counts. The archived Lean kernel passed strict checking by the original worker; no independent native replay or upstream stock acceptance is claimed here. The parity/divisibility theorem is conditional on a pure odd-distance tail and does not settle the genuine all-k problem.

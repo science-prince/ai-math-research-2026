@@ -1,0 +1,32 @@
+Source checksum: 23129a30a35e8b4881de6536f4eee7b448d30d214c89f28eb3e5e090eaae3cc6  -
+{"k":1,"m":4,"J":127,"burn":0,"jointReturn":8,"minWindow":1,"graphEdges":10,"live":[],"densityNumerator":0,"densityDenominator":5,"leastSecondBirth":8,"exactRelativeMultiplier":1}
+{"k":2,"m":8,"J":243,"burn":0,"jointReturn":16,"minWindow":3,"graphEdges":18,"live":[],"densityNumerator":0,"densityDenominator":9,"leastSecondBirth":16,"exactRelativeMultiplier":1}
+{"k":3,"m":12,"J":6297,"burn":0,"jointReturn":24,"minWindow":2,"graphEdges":65,"live":[],"densityNumerator":0,"densityDenominator":13,"leastSecondBirth":24,"exactRelativeMultiplier":1}
+{"k":4,"m":16,"J":9655,"burn":0,"jointReturn":32,"minWindow":5,"graphEdges":68,"live":[],"densityNumerator":0,"densityDenominator":17,"leastSecondBirth":32,"exactRelativeMultiplier":1}
+{"k":5,"m":20,"J":9655,"burn":0,"jointReturn":40,"minWindow":5,"graphEdges":126,"live":[],"densityNumerator":0,"densityDenominator":21,"leastSecondBirth":40,"exactRelativeMultiplier":1}
+{"k":6,"m":24,"J":8691,"burn":0,"jointReturn":48,"minWindow":3,"graphEdges":250,"live":[],"densityNumerator":0,"densityDenominator":25,"leastSecondBirth":48,"exactRelativeMultiplier":1}
+{"k":7,"m":28,"J":34888,"burn":0,"jointReturn":1624,"minWindow":7,"graphEdges":232,"live":[4,5,6,7],"densityNumerator":4,"densityDenominator":29,"leastSecondBirth":1624,"exactRelativeMultiplier":29}
+{"k":8,"m":32,"J":580200,"burn":0,"jointReturn":64,"minWindow":9,"graphEdges":264,"live":[],"densityNumerator":0,"densityDenominator":33,"leastSecondBirth":64,"exactRelativeMultiplier":1}
+{"k":9,"m":36,"J":580200,"burn":0,"jointReturn":72,"minWindow":8,"graphEdges":407,"live":[],"densityNumerator":0,"densityDenominator":37,"leastSecondBirth":72,"exactRelativeMultiplier":1}
+{"k":10,"m":40,"J":76363,"burn":0,"jointReturn":80,"minWindow":11,"graphEdges":410,"live":[],"densityNumerator":0,"densityDenominator":41,"leastSecondBirth":80,"exactRelativeMultiplier":1}
+{"k":11,"m":44,"J":196728,"burn":0,"jointReturn":3960,"minWindow":11,"graphEdges":540,"live":[0,2],"densityNumerator":2,"densityDenominator":45,"leastSecondBirth":3960,"exactRelativeMultiplier":45}
+{"k":12,"m":48,"J":196728,"burn":0,"jointReturn":4704,"minWindow":11,"graphEdges":686,"live":[34,41],"densityNumerator":2,"densityDenominator":49,"leastSecondBirth":4704,"exactRelativeMultiplier":49}
+{"k":13,"m":52,"J":385201,"burn":0,"jointReturn":5512,"minWindow":18,"graphEdges":477,"live":[11,13,15,16,21,25],"densityNumerator":6,"densityDenominator":53,"leastSecondBirth":5512,"exactRelativeMultiplier":53}
+{"k":14,"m":56,"J":868704,"burn":0,"jointReturn":112,"minWindow":13,"graphEdges":912,"live":[],"densityNumerator":0,"densityDenominator":57,"leastSecondBirth":112,"exactRelativeMultiplier":1}
+{"k":15,"m":60,"J":868704,"burn":0,"jointReturn":120,"minWindow":14,"graphEdges":1037,"live":[],"densityNumerator":0,"densityDenominator":61,"leastSecondBirth":120,"exactRelativeMultiplier":1}
+{"k":16,"m":64,"J":3988138,"burn":0,"jointReturn":128,"minWindow":12,"graphEdges":1365,"live":[],"densityNumerator":0,"densityDenominator":65,"leastSecondBirth":128,"exactRelativeMultiplier":1}
+{"k":17,"m":68,"J":3988339,"burn":0,"jointReturn":136,"minWindow":15,"graphEdges":1380,"live":[],"densityNumerator":0,"densityDenominator":69,"leastSecondBirth":136,"exactRelativeMultiplier":1}
+{"k":18,"m":72,"J":353912,"burn":0,"jointReturn":10512,"minWindow":28,"graphEdges":657,"live":[42,55],"densityNumerator":2,"densityDenominator":73,"leastSecondBirth":10512,"exactRelativeMultiplier":73}
+{"k":19,"m":76,"J":5926235,"burn":0,"jointReturn":152,"minWindow":25,"graphEdges":1078,"live":[],"densityNumerator":0,"densityDenominator":77,"leastSecondBirth":152,"exactRelativeMultiplier":1}
+{"k":20,"m":80,"J":464861,"burn":0,"jointReturn":12960,"minWindow":20,"graphEdges":1701,"live":[57,60],"densityNumerator":2,"densityDenominator":81,"leastSecondBirth":12960,"exactRelativeMultiplier":81}
+{"k":21,"m":84,"J":2276015,"burn":0,"jointReturn":168,"minWindow":15,"graphEdges":2380,"live":[],"densityNumerator":0,"densityDenominator":85,"leastSecondBirth":168,"exactRelativeMultiplier":1}
+{"k":22,"m":88,"J":4097683,"burn":0,"jointReturn":176,"minWindow":21,"graphEdges":2136,"live":[],"densityNumerator":0,"densityDenominator":89,"leastSecondBirth":176,"exactRelativeMultiplier":1}
+{"k":23,"m":92,"J":892502,"burn":0,"jointReturn":17112,"minWindow":19,"graphEdges":2604,"live":[47,53,56,64],"densityNumerator":4,"densityDenominator":93,"leastSecondBirth":17112,"exactRelativeMultiplier":93}
+{"k":24,"m":96,"J":5605184,"burn":0,"jointReturn":192,"minWindow":26,"graphEdges":2231,"live":[],"densityNumerator":0,"densityDenominator":97,"leastSecondBirth":192,"exactRelativeMultiplier":1}
+{"k":25,"m":100,"J":5605481,"burn":0,"jointReturn":200,"minWindow":18,"graphEdges":3333,"live":[],"densityNumerator":0,"densityDenominator":101,"leastSecondBirth":200,"exactRelativeMultiplier":1}
+constructed [{"m":8,"minWindow":1,"graphEdges":36,"live":[],"seed":[255,0],"density":[0,9],"leastSecondBirth":16},{"m":8,"minWindow":4,"graphEdges":9,"live":[0,1],"seed":[85,490],"density":[2,9],"leastSecondBirth":144},{"m":9,"minWindow":1,"graphEdges":45,"live":[0],"seed":[511,512],"density":[1,10],"leastSecondBirth":180}]
+record SHA256 a76893a275ec2dd071cadef5e09a1e9ecafb6c73edb27ff3ae7f44e210982c6f
+
+real	0m1.905s
+user	0m1.849s
+sys	0m0.054s

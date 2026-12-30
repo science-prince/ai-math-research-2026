@@ -1,0 +1,14 @@
+0b82989387a8facacd70016644d97294bef02959aaad301054dd0127321fb8d4  -
+'WiderTransportGap.off_must_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTransportGap.some_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTransportGap.escape' depends on axioms: [propext, Quot.sound]
+'WiderTransportGap.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTransportGap.block_forces_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTransportGap.forbidden_gap_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m50.189s
+user	0m5.643s
+sys	0m28.534s
+LEAN_EXIT=0
+
+EXIT 0

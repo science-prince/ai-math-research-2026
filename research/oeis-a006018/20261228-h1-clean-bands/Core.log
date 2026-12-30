@@ -1,0 +1,22 @@
+'WiderTripodBand.firstZero_spec' depends on axioms: [propext, Quot.sound]
+'WiderTripodBand.advance_concat' depends on axioms: [propext, Quot.sound]
+'WiderTripodBand.stepRows_state_independent' depends on axioms: [propext, Quot.sound]
+'TripodCleanStrip.no_birth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripodCleanStrip.clean_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripodCleanStrip.swap_two_invol' depends on axioms: [propext]
+'TripodCleanStrip.swap_two_le_of_positive' depends on axioms: [propext, Quot.sound]
+'TripodCleanStrip.center_two_choice' depends on axioms: [propext, Quot.sound]
+'TripodCleanStrip.center_two_clean_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTripodBand.stepRows_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTripodBand.finite_from_genesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTripodBand.k4_clean_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTripodBand.clean_then_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTripodBand.band_then_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTripodBand.period_from_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTripodBand.literal_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTripodBand.finite_period_from_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderTripodBand.k4_period_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m15.916s
+user	0m14.146s
+sys	0m1.763s
