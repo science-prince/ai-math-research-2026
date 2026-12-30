@@ -1,0 +1,24 @@
+source SHA: f1118fe02b1a6151c859c27d48996e3c1408f966044b16b75bc193925e0343cb  -
+{"k":1,"d":5,"leastSignPeriod":10,"residualPositiveRuns":3,"evenRunCount":0,"firstEvenRun":null}
+{"k":2,"d":9,"leastSignPeriod":18,"residualPositiveRuns":7,"evenRunCount":0,"firstEvenRun":null}
+{"k":3,"d":13,"leastSignPeriod":26,"residualPositiveRuns":5,"evenRunCount":2,"firstEvenRun":[6298,2]}
+{"k":4,"d":17,"leastSignPeriod":34,"residualPositiveRuns":3,"evenRunCount":2,"firstEvenRun":[9659,4]}
+{"k":5,"d":21,"leastSignPeriod":42,"residualPositiveRuns":7,"evenRunCount":4,"firstEvenRun":[9656,2]}
+{"k":6,"d":25,"leastSignPeriod":50,"residualPositiveRuns":5,"evenRunCount":4,"firstEvenRun":[8694,2]}
+{"k":8,"d":33,"leastSignPeriod":66,"residualPositiveRuns":13,"evenRunCount":4,"firstEvenRun":[580200,4]}
+{"k":9,"d":37,"leastSignPeriod":74,"residualPositiveRuns":11,"evenRunCount":6,"firstEvenRun":[580221,2]}
+{"k":10,"d":41,"leastSignPeriod":82,"residualPositiveRuns":15,"evenRunCount":4,"firstEvenRun":[76380,2]}
+{"k":14,"d":57,"leastSignPeriod":114,"residualPositiveRuns":21,"evenRunCount":6,"firstEvenRun":[868709,2]}
+{"k":15,"d":61,"leastSignPeriod":122,"residualPositiveRuns":25,"evenRunCount":8,"firstEvenRun":[868723,2]}
+{"k":16,"d":65,"leastSignPeriod":130,"residualPositiveRuns":9,"evenRunCount":2,"firstEvenRun":[3988227,2]}
+{"k":17,"d":69,"leastSignPeriod":138,"residualPositiveRuns":9,"evenRunCount":4,"firstEvenRun":[3988404,2]}
+{"k":19,"d":77,"leastSignPeriod":154,"residualPositiveRuns":23,"evenRunCount":8,"firstEvenRun":[5926256,2]}
+{"k":21,"d":85,"leastSignPeriod":170,"residualPositiveRuns":25,"evenRunCount":12,"firstEvenRun":[2276022,2]}
+{"k":22,"d":89,"leastSignPeriod":178,"residualPositiveRuns":29,"evenRunCount":8,"firstEvenRun":[4097751,26]}
+{"k":24,"d":97,"leastSignPeriod":194,"residualPositiveRuns":29,"evenRunCount":10,"firstEvenRun":[5605228,2]}
+{"k":25,"d":101,"leastSignPeriod":202,"residualPositiveRuns":31,"evenRunCount":6,"firstEvenRun":[5605511,46]}
+record SHA256 aa233ecd5d9e168e91cd1d19361372497a0764760522766281d9dccfdb7ae9ed
+
+real	0m0.478s
+user	0m0.437s
+sys	0m0.040s

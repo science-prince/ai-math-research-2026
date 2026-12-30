@@ -1,0 +1,13 @@
+source SHA: 9aeff1e3fca84c8726ecfb002a34af900e36cb257cfa3f60d9e55d84d05b831d
+{"count":{"d":3,"patterns":8,"fourth":32,"notExcluded":8,"badWords":2,"badNonAlternate":0,"badEven":0,"nonFull":8,"nonFullNonAlternate":0},"bad":[]}
+{"count":{"d":5,"patterns":32,"fourth":208,"notExcluded":28,"badWords":2,"badNonAlternate":0,"badEven":0,"nonFull":28,"nonFullNonAlternate":0},"bad":[]}
+{"count":{"d":7,"patterns":128,"fourth":1536,"notExcluded":80,"badWords":2,"badNonAlternate":0,"badEven":0,"nonFull":80,"nonFullNonAlternate":0},"bad":[]}
+{"count":{"d":9,"patterns":512,"fourth":12184,"notExcluded":244,"badWords":2,"badNonAlternate":0,"badEven":0,"nonFull":604,"nonFullNonAlternate":360},"bad":[]}
+{"count":{"d":11,"patterns":2048,"fourth":98672,"notExcluded":728,"badWords":2,"badNonAlternate":0,"badEven":0,"nonFull":2576,"nonFullNonAlternate":1848},"bad":[]}
+{"count":{"d":13,"patterns":8192,"fourth":782968,"notExcluded":2188,"badWords":2,"badNonAlternate":0,"badEven":0,"nonFull":14200,"nonFullNonAlternate":12012},"bad":[]}
+
+real	1m54.089s
+user	1m55.066s
+sys	0m1.000s
+
+EXIT 0
