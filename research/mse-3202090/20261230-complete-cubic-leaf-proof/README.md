@@ -4,7 +4,9 @@
 
 ## Recommended minimal replay
 
-The [bivariate 750-radius argument](../20261230-bivariate750-cubic-closure/Bivariate750CubicClosure.md) gives the strict analytic bound **q < 421,875,000**. It combines the same nonzero minor and exact norm with distinct-pair bivariate coefficient vanishing and an improved polynomial estimate from the actual selected columns. See its [exact arithmetic replays](../20261230-bivariate750-cubic-closure/README.md).
+The [joint transport 675-radius argument](../20261230-joint-transport-675/JointTransport675.md) gives the current strict analytic bound **q < 307,546,875**. It uses the same selected determinant columns and replaces independent polynomial and exponential peaks by a joint bound. Its [two exact arithmetic replays](../20261230-joint-transport-675/README.md) are archived. The [integral-free discrete row bound and capacity simplification](../20261230-cubic-675-integral-free-potential/README.md) is an alternative for the same 675-radius argument, not a new cutoff or a complete Lean proof.
+
+As an independently replayable alternative, the [bivariate 750-radius argument](../20261230-bivariate750-cubic-closure/Bivariate750CubicClosure.md) gives the strict analytic bound **q < 421,875,000**. It combines the same nonzero minor and exact norm with distinct-pair bivariate coefficient vanishing and an improved polynomial estimate from the actual selected columns. See its [exact arithmetic replays](../20261230-bivariate750-cubic-closure/README.md).
 
 The archived [portable low-base dual replay through one billion](../20261230-low-base-dual-portability/README.md) covers that entire interval without any obligation to rerun the larger historical sweeps: 42 matched blocks, 6,354,932 relevant prime bases, zero surviving exponent classes, and 23.553 seconds in the recorded two-worker run. No new finite sweep was performed for the smaller bound.
 
@@ -37,7 +39,7 @@ For each auxiliary prime ell and base q, the necessary test is q^m-q mod ell in 
 
 The implementations start with classes 2,4 modulo 6, and lift to all classes at each divisible larger period. If lcm stage P is a multiple of the preceding period D, classes e are lifted to e+jD for every 0<=j<P/D. Each auxiliary prime is used only once its period ell-1 divides the current period; the last lift goes through 6983776800. Exhaustive DFS and independent BFS agree on an empty surviving set for every listed prime base. The finite residue classes therefore exclude all positive even m with those congruences, not merely m below the final period or any finite bound. Every prime on the q=1 mod 24 grid is retained by the segmented primality markings. There is no eligible prime below 25.
 
-For the broader 6000-radius route, the following half-open intervals are contiguous; only the first row is required by the recommended 750-radius route (or the independent 1000-radius variant). All counts below are exactly prime q with q=1 mod 24, not all odd primes.
+For the broader 6000-radius route, the following half-open intervals are contiguous; only the first row is required by the recommended 675-radius route (or the alternate 750- and 1000-radius variants). All counts below are exactly prime q with q=1 mod 24, not all odd primes.
 
 | Half-open interval | Relevant primes checked | Survivors | Matched manifest SHA-256 | Replay entry |
 |---|---:|---:|---|---|
@@ -52,6 +54,6 @@ This is a disjoint total of 1,184,923,203 relevant primes and zero unresolved ca
 
 ## 4. End-to-end conclusion and limitations
 
-A contradiction to H1 yields the exact equation by the existing registered equivalence. The known odd branch handles odd m. An even m is in classes 2,4 modulo 6 and forces q=1 modulo 24; the direct determinant places q below 216000000000, and the full grid certificate covers every such q. More simply, the recommended bivariate bound places q strictly below 421,875,000, already covered by the portable first interval. Hence no permitted counterexample remains.
+A contradiction to H1 yields the exact equation by the existing registered equivalence. The known odd branch handles odd m. An even m is in classes 2,4 modulo 6 and forces q=1 modulo 24; the direct determinant places q below 216000000000, and the full grid certificate covers every such q. More simply, the recommended joint transport bound places q strictly below 307,546,875, already covered by the portable first interval. Hence no permitted counterexample remains.
 
 The formal theorem and the new number-field/Taylor argument are not kernel checked together, and the large base computations were not executed in Lean. No official submission or acceptance is claimed. This archive distinguishes the mathematical proof from formal proof status and from the unresolved higher-exponent target.
