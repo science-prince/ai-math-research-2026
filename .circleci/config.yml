@@ -1,22 +1,22 @@
 version: 2.1
 jobs:
-  verify-stock:
+  verify-review:
     docker:
       - image: cimg/python:3.12
     resource_class: large
     steps:
       - checkout
       - run:
-          name: Replay next shorter proofs using unmodified upstream checker
-          no_output_timeout: 20m
-          command: bash ci/wider-short-20261230/verify.sh
+          name: Strict Lean review evidence for exact A369713.R2.H1
+          no_output_timeout: 31m
+          command: timeout --kill-after=30s 35m bash ci/wider-sign-review-20261230/verify-review.sh
       - store_artifacts:
-          path: ci/wider-short-20261230/verdicts
-          destination: exact-stock-verdicts
+          path: ci/wider-sign-review-20261230/verdicts
+          destination: exact-review-evidence
 workflows:
-  wider-short-free-verification:
+  wider-free-review-verification:
     jobs:
-      - verify-stock:
+      - verify-review:
           filters:
             branches:
               only: ci/wider-short-20261230
