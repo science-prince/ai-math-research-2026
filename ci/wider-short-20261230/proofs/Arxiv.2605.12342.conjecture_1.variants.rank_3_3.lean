@@ -31,8 +31,11 @@ theorem OMA.solution : type_of% @Arxiv.«2605.12342».conjecture_1.variants.rank
   have K (r a : G) (hr : O r) (ha : E a) (hu : u.val ∈ t r a) (hv : v.val ∈ t r a) : False := by
     obtain ⟨hi,hm,b,hb,hn⟩ := c r a hr ha
     simp only [List.all_eq_true,decide_eq_true_eq] at hi hm
-    exact P {carrier := {x | x ∈ t r a}, one_mem' := by simp [t],
-      mul_mem' := fun {_ _} hx hy => hm _ hx _ hy, inv_mem' := fun {_} hx => hi _ hx} hu hv b (hb.1.trans hb.2.symm) hn
+    exact P {
+      carrier := {x | x ∈ t r a}
+      one_mem' := by simp [t]
+      mul_mem' := fun {_ _} hx hy => hm _ hx _ hy
+      inv_mem' := fun {_} hx => hi _ hx } hu hv b (hb.1.trans hb.2.symm) hn
   rcases s u with hu|hu <;> rcases s v with hv|hv
   · obtain ⟨b,hb⟩ := (by decide : ∃ r : G, O r)
     refine P ((sign.comp (MonoidHom.fst _ _)).ker ⊓ (sign.comp (MonoidHom.snd _ _)).ker)

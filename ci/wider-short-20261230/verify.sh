@@ -55,11 +55,9 @@ for rel in "${manifest_paths[@]}"; do
   BASELINE=$(git -C "$OMA" hash-object "$WORK/old.lean")
   echo "BASELINE_BLOB=$BASELINE"
   case "$name" in
+    Erdos210.erdos_210.variants.seven.lean) test "$BASELINE" = d19841b5e0eeeff38eeea674a336fecdb111da4b ;;
+    AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga.lean) test "$BASELINE" = 5bca1d6f2a1f0aeea0799ca3648356d1a9e3c155 ;;
     Arxiv.2605.12342.conjecture_1.variants.rank_3_3.lean) test "$BASELINE" = e477d136ab36e154d813f77a0028b8d2ab97a96d ;;
-    Erdos1186.erdos_1186.variants.van_der_waerden.lean) test "$BASELINE" = 6c0993510afee4f94894037ef44951ac0426f459 ;;
-    Arxiv.2607.27197.maxwell_conjecture.variants.two_charges.lean) test "$BASELINE" = dadac66e9d22d3e0a39bdcaa67523a3c47db1301 ;;
-    Erdos131.erdos_131.variants.elrss.lean) test "$BASELINE" = e19dc282b7691d0505ec45e38644619360827f65 ;;
-    Green42.green_42.variants.dimension_one.lean) test "$BASELINE" = 0420952408402b3ac15c1c19c48dd00185742173 ;;
     *) exit 2 ;;
   esac
   python3 "$OMA/tools/prooflen.py" "$WORK/old.lean" "$f" | tee "$DIR/verdicts/$name.length.txt"
@@ -69,11 +67,12 @@ for rel in "${manifest_paths[@]}"; do
   result="$DIR/verdicts/$name.json"
   # Actual upstream checker, unmodified. Its own exit/guard/axiom verdict is recorded.
   echo "CHECK_SHA=$(sha256sum "$OMA/proofs/$name" | cut -d' ' -f1)"
+  # tee preserves the real checker stdout/stderr as an independent artifact.
   set +e
-  (cd "$OMA" && OMA_FC="$FC" timeout --kill-after=15s 15m bash tools/check.sh "proofs/$name" "$result")
-  status=$?
+  (cd "$OMA" && OMA_FC="$FC" timeout --kill-after=15s 15m bash tools/check.sh "proofs/$name" "$result") 2>&1 | tee "$DIR/verdicts/$name.console.log"
+  status=${PIPESTATUS[0]}
   set -e
-  echo "STOCK_CHECK_EXIT=$status"
+  printf 'BASELINE_BLOB=%s\nCHECK_SHA=%s\nSTOCK_CHECK_EXIT=%s\n' "$BASELINE" "$(sha256sum "$OMA/proofs/$name" | cut -d' ' -f1)" "$status" | tee "$DIR/verdicts/$name.status.txt"
   if [ -f "$result" ]; then cat "$result"; else echo "NO_VERDICT"; fi
   if [ "$status" -ne 0 ]; then rc=1; fi
 done
