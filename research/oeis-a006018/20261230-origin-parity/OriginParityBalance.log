@@ -1,0 +1,31 @@
+source SHA: c1250602cc79dd62ff7fd7f0147f315c24b92aba7ce696397e1fd74a0dc69ab6  -
+{"k":1,"m":4,"mate":5,"J":127,"cycle":40,"originParityBalance":1,"rawHistoricalSameParityPairs":[5,4],"compatibleBadAlternationWouldRequire":-1,"openingParitySet":[0,1],"leastBirthPeriod":10,"dividingPeriodLowerBound":10}
+{"k":2,"m":8,"mate":9,"J":243,"cycle":144,"originParityBalance":2,"rawHistoricalSameParityPairs":[13,11],"compatibleBadAlternationWouldRequire":-2,"openingParitySet":[0,1],"leastBirthPeriod":18,"dividingPeriodLowerBound":18}
+{"k":3,"m":12,"mate":13,"J":6297,"cycle":312,"originParityBalance":0,"rawHistoricalSameParityPairs":[24,24],"compatibleBadAlternationWouldRequire":-3,"openingParitySet":[0,1],"leastBirthPeriod":26,"dividingPeriodLowerBound":26}
+{"k":4,"m":16,"mate":17,"J":9655,"cycle":544,"originParityBalance":0,"rawHistoricalSameParityPairs":[100,100],"compatibleBadAlternationWouldRequire":-4,"openingParitySet":[0,1],"leastBirthPeriod":34,"dividingPeriodLowerBound":34}
+{"k":5,"m":20,"mate":21,"J":9655,"cycle":840,"originParityBalance":1,"rawHistoricalSameParityPairs":[311,310],"compatibleBadAlternationWouldRequire":-5,"openingParitySet":[0,1],"leastBirthPeriod":42,"dividingPeriodLowerBound":14}
+{"k":6,"m":24,"mate":25,"J":8691,"cycle":1200,"originParityBalance":0,"rawHistoricalSameParityPairs":[126,126],"compatibleBadAlternationWouldRequire":-6,"openingParitySet":[0,1],"leastBirthPeriod":50,"dividingPeriodLowerBound":50}
+{"k":7,"m":28,"branch":"second uses m+1"}
+{"k":8,"m":32,"mate":33,"J":580200,"cycle":2112,"originParityBalance":1,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-8,"openingParitySet":[0,1],"leastBirthPeriod":66,"dividingPeriodLowerBound":22}
+{"k":9,"m":36,"mate":37,"J":580200,"cycle":2664,"originParityBalance":1,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-9,"openingParitySet":[0,1],"leastBirthPeriod":74,"dividingPeriodLowerBound":74}
+{"k":10,"m":40,"mate":41,"J":76363,"cycle":3280,"originParityBalance":2,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-10,"openingParitySet":[0,1],"leastBirthPeriod":82,"dividingPeriodLowerBound":82}
+{"k":11,"m":44,"branch":"second uses m+1"}
+{"k":12,"m":48,"branch":"second uses m+1"}
+{"k":13,"m":52,"branch":"second uses m+1"}
+{"k":14,"m":56,"mate":57,"J":868704,"cycle":6384,"originParityBalance":4,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-14,"openingParitySet":[0,1],"leastBirthPeriod":114,"dividingPeriodLowerBound":38}
+{"k":15,"m":60,"mate":61,"J":868704,"cycle":7320,"originParityBalance":0,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-15,"openingParitySet":[0,1],"leastBirthPeriod":122,"dividingPeriodLowerBound":122}
+{"k":16,"m":64,"mate":65,"J":3988138,"cycle":8320,"originParityBalance":1,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-16,"openingParitySet":[0,1],"leastBirthPeriod":130,"dividingPeriodLowerBound":130}
+{"k":17,"m":68,"mate":69,"J":3988339,"cycle":9384,"originParityBalance":0,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-17,"openingParitySet":[0,1],"leastBirthPeriod":138,"dividingPeriodLowerBound":138}
+{"k":18,"m":72,"branch":"second uses m+1"}
+{"k":19,"m":76,"mate":77,"J":5926235,"cycle":11704,"originParityBalance":-1,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-19,"openingParitySet":[0,1],"leastBirthPeriod":154,"dividingPeriodLowerBound":154}
+{"k":20,"m":80,"branch":"second uses m+1"}
+{"k":21,"m":84,"mate":85,"J":2276015,"cycle":14280,"originParityBalance":0,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-21,"openingParitySet":[0,1],"leastBirthPeriod":170,"dividingPeriodLowerBound":170}
+{"k":22,"m":88,"mate":89,"J":4097683,"cycle":15664,"originParityBalance":0,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-22,"openingParitySet":[0,1],"leastBirthPeriod":178,"dividingPeriodLowerBound":178}
+{"k":23,"m":92,"branch":"second uses m+1"}
+{"k":24,"m":96,"mate":97,"J":5605184,"cycle":18624,"originParityBalance":-1,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-24,"openingParitySet":[0,1],"leastBirthPeriod":194,"dividingPeriodLowerBound":194}
+{"k":25,"m":100,"mate":101,"J":5605481,"cycle":20200,"originParityBalance":-3,"rawHistoricalSameParityPairs":null,"compatibleBadAlternationWouldRequire":-25,"openingParitySet":[0,1],"leastBirthPeriod":202,"dividingPeriodLowerBound":202}
+record SHA256 6c9b59256850a2ef082c3b3abcccbcf0b683316903ae18418956e9c3a668b0f0
+
+real	0m1.951s
+user	0m1.875s
+sys	0m0.072s

@@ -1,0 +1,11 @@
+source SHA: 900255f1704b42d6cea3030b5de5ec00a399a49b20c11a0138aa08eec4a6d4f6  -
+'WiderOriginParity.even_cut_balance' depends on axioms: [propext, Quot.sound]
+'WiderOriginParity.cut_balance' depends on axioms: [propext, Quot.sound]
+'WiderOriginParity.odd_block_formula' depends on axioms: [propext, Quot.sound]
+'WiderOriginParity.odd_period_cofactor' depends on axioms: [propext, Quot.sound]
+'WiderOriginParity.bad_alternating_requires' depends on axioms: [propext, Quot.sound]
+LEAN_EXIT=0
+
+real	1m56.803s
+user	0m6.104s
+sys	0m32.764s
