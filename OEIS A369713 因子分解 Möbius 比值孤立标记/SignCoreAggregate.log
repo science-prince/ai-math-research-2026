@@ -1,0 +1,4 @@
+Actual strict portable Lean 4.33.1 single-process run of the complete source SignCoreAggregate.lean (96666 bytes, SHA256 17c8e61edb559849d3ed3be78bcab14d32b07942bc8163c186d50daaba67a364, git blob 07002017f8e83f1c9a584188c79291c63b6578a3). Executed as exact source bytes via read-only memfd using standalone Lean kernel; normal direct reproduction is `lean SignCoreAggregate.lean`.
+'rowCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 seconds 152.95685482025146
+The theorem universally covers every i<643, using sequential local proofs of all 41 chunk decisions. This improves over the earlier separate-process numeric audit and the earlier failed one-file top-level parallel-style checks (exit -9; not represented as passing). Exact full mathematical certificate-to-registered-FollowsMoebius bridge remains separately under strict Mathlib review compilation. No official step-disproof stock gate acceptance.
