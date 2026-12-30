@@ -33,3 +33,6 @@ A factor w is not ratio-isolated iff there exist two disjoint nonempty submultis
 Two independent exact computational engines were run: Python recursively merges pairs and computes every distinct upper coarsening's μ by the recurrence; JavaScript instead assigns the input occurrences sequentially to existing/new blocks, deduplicating each numerical block multiset at every step, and independently recurses on distinct proper coarsenings. Both check the formula for every available marker, earlier isolated-prime class inclusion, and the sum bound. Their outputs match exactly on every aggregate statistic for n=2..1000 and each explicit larger test below. The numeric tests support but do not replace the general proof.
 
 Reproduce diagnostics with `python3 RatioIsolated.py` and `node RatioIsolated.js`; exact output in `RatioIsolated.log`.
+
+### Additional exact lemma in this same stage
+[EqualFactorsVanishing.md](EqualFactorsVanishing.md) proves the prime-power bottom vanishing assertion in Conjecture 8 of the cited paper (and all equal composite-factor intervals), using a unique minimal proper coarsening. It does not prove the prime-power total bound, the general sign assertion, or the remaining fully-colliding class.
