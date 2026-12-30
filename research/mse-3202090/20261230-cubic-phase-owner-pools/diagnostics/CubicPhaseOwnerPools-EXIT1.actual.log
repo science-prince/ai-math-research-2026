@@ -1,0 +1,14 @@
+<stdin>:58:19: error: Type mismatch: After simplification, term
+  he
+ has type
+  @Membership.mem Nat (List Nat) List.instMembership (oneOwners bs es).owners e
+but is expected to have type
+  @Membership.mem Nat (List Nat) List.instMembership es e
+'CubicPhaseOwnerPools.dictionary_present' depends on axioms: [propext, Quot.sound]
+'CubicPhaseOwnerPools.pools_present' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicPhaseOwnerPools.orFold_bit' depends on axioms: [propext, Quot.sound]
+'CubicPhaseOwnerPools.committed_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseOwnerPools.rowWord_bit' depends on axioms: [propext, Quot.sound]
+'CubicPhaseOwnerPools.exact_pooled_word' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicPhaseOwnerPools.concrete_duplicate_case' depends on axioms: [propext]
+ACTUAL_EXIT=1 NANOSEC=3350041442 USERSEC=1.288392 SYSTEMSEC=0.7691199999999999 RSS_KIB=521420
