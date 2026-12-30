@@ -1,0 +1,57 @@
+{
+  "accepted": true,
+  "audits": {
+    "WiderSquareGridDeficiency.allowed_guards": [],
+    "WiderSquareGridDeficiency.at_least_22_example": [],
+    "WiderSquareGridDeficiency.counts_overlap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderSquareGridDeficiency.extra_cells_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderSquareGridDeficiency.extra_of_ne": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderSquareGridDeficiency.filter_le_of_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderSquareGridDeficiency.from_three_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderSquareGridDeficiency.late_has_at_most_four": [],
+    "WiderSquareGridDeficiency.no_box_over_22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderSquareGridDeficiency.tally_cap": [
+      "propext"
+    ],
+    "WiderSquareGridDeficiency.tally_full": [
+      "propext"
+    ],
+    "WiderSquareGridDeficiency.triple_table": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "diskFreeAtStart": 12695879680,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "19c01c744405f64a8ced2adfd6010b70a9bc7332d343432f65be75b3d597cf00",
+  "memoryAvailableAtStart": 7388434432,
+  "observations": 1088,
+  "oleanSha256": "ec5414029a2466b4d886ce379260f084499c8d0c557dc751e28e9d4f12dcdc51",
+  "peakRssBytes": 2060206080,
+  "sourceSha256": "fa7ca31cfae7d926fedcbe419ef54a4ff0c796fc0cc4d97320be395e8c4caec8",
+  "wallSeconds": 55.85343588999967
+}

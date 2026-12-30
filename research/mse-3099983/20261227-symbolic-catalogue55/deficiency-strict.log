@@ -1,0 +1,12 @@
+'WiderSquareGridDeficiency.tally_cap' depends on axioms: [propext]
+'WiderSquareGridDeficiency.tally_full' depends on axioms: [propext]
+'WiderSquareGridDeficiency.extra_of_ne' depends on axioms: [propext, Quot.sound]
+'WiderSquareGridDeficiency.from_three_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderSquareGridDeficiency.no_box_over_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderSquareGridDeficiency.late_has_at_most_four' does not depend on any axioms
+'WiderSquareGridDeficiency.triple_table' depends on axioms: [propext, Quot.sound]
+'WiderSquareGridDeficiency.allowed_guards' does not depend on any axioms
+'WiderSquareGridDeficiency.filter_le_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderSquareGridDeficiency.counts_overlap' depends on axioms: [propext, Quot.sound]
+'WiderSquareGridDeficiency.extra_cells_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderSquareGridDeficiency.at_least_22_example' does not depend on any axioms

@@ -1,0 +1,36 @@
+{
+  "accepted": true,
+  "audits": {
+    "WiderSquareGridNear305Siblings.both_siblings_have_24": [],
+    "WiderSquareGridNear305Siblings.certified_cell": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderSquareGridNear305Siblings.core_all_square": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderSquareGridNear305Siblings.core_data_has_all_24": [],
+    "WiderSquareGridNear305Siblings.dimensions": [],
+    "WiderSquareGridNear305Siblings.each_sibling_missing_cell_is_nonsquare": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderSquareGridNear305Siblings.first_nonsquare_value": [],
+    "WiderSquareGridNear305Siblings.labels_match_all_certificates": [],
+    "WiderSquareGridNear305Siblings.ordered_cols": [],
+    "WiderSquareGridNear305Siblings.ordered_rows": [],
+    "WiderSquareGridNear305Siblings.second_nonsquare_value": []
+  },
+  "diskFreeAtStart": 12696215552,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "c200a560d5c8b5b65ea548c59430b2105b282c55b70701d6fcae0b889fe0a591",
+  "memoryAvailableAtStart": 7813238784,
+  "observations": 129,
+  "oleanSha256": "939c78766271601cf0c01ebd19b520d93480c3c83ec5dd0b5b968f2b7e8f184c",
+  "peakRssBytes": 1633910784,
+  "sourceSha256": "1e5bab72db05a081325cae85198f9bb6734b024d1885bf79aa432ed8f61a4e14",
+  "wallSeconds": 6.630589639997197
+}

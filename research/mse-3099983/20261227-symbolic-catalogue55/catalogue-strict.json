@@ -1,0 +1,46 @@
+{
+  "accepted": true,
+  "audits": {
+    "WiderSquareGridLagrange55.additive_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderSquareGridLagrange55.dimensions": [],
+    "WiderSquareGridLagrange55.known_count": [],
+    "WiderSquareGridLagrange55.negative_edge_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderSquareGridLagrange55.positive_edge_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderSquareGridLagrange55.reject_mod11": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WiderSquareGridLagrange55.square_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WiderSquareGridLagrange55.table_check": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "diskFreeAtStart": 12693020672,
+  "exitCode": 0,
+  "guard": null,
+  "leanSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "logSha256": "5c89692a775635612441f6bacd192bc309349e64ad58fdf605697d03e8d03119",
+  "memoryAvailableAtStart": 7340331008,
+  "observations": 1661,
+  "oleanSha256": "634d71d5e51675e740dfcb34ae7749a3770329772e05647db6f2796c9865c37f",
+  "peakRssBytes": 1830170624,
+  "sourceSha256": "03fe9404a9226416ab15aefd45765cea7ac0019ff2d3403f863b31a0323f7a8a",
+  "wallSeconds": 85.18008944400208
+}
