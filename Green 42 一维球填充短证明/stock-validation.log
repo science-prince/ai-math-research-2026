@@ -1,0 +1,15 @@
+CircleCI pipeline 598 / job41, commit fb763a7eaf1695db6bd541138367dc8947ff2862, workflow a497a7f7-3d4e-4a9f-beec-ff0a18215e4d. Docker Large, job 08:51:04–09:02:38 UTC; reported 11m33s. Outer job exit1 due unrelated rank file. Actual individual JSON from artifact listing: accepted.
+Stable artifact URL: https://output.circle-artifacts.com/output/job/ba5bec00-b756-417a-8029-0ea08b064b1b/artifacts/0/exact-stock-verdicts/Green42.green_42.variants.dimension_one.lean.json
+Baseline blob 0420952408402b3ac15c1c19c48dd00185742173, canonical 2425 → 2293 (independent actual upstream Python scanner; headers preserved). Exact CI source blob 2db01641e653a74b4bae1eecff40852bce038015, SHA256 deabdc5eb57418022c1d58242bf6c10ac721e7695686c6aac0c77b6b5e2f1447; source read back from exact CI commit and equals source on independent official fork branch. Original checker is pinned in CI script (no modifications).
+Raw individual checker log (JSON log field):
+OMASubmission_6385.lean:3:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_6385.lean:58:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMA guard: ok
+OMA_AUDIT_11fa64375229e724a80dd714cd9d3cf9
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Latest preflight official exact title open search 0, personal exact PR search 0, personal main README no exact duplicate. Same-session desk unavailable (HTTP503 for preceding exact target); no separate request during outage. No single-file console timing or explicit exit code reconstructed.
