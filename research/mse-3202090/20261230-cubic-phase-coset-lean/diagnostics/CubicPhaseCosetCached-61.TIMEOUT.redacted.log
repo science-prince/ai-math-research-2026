@@ -1,0 +1,5 @@
+Observed 26s Python driver timeout. This is a redacted excerpt: Python
+runtime absolute paths and traceback frames are omitted. That runner
+printed no Lean stdout before its uncaught timeout was reported.
+
+subprocess.TimeoutExpired: Command '['./lts-research-recovery/toolchain/lean-4.33.1-linux/bin/lean', '--stdin']' timed out after 26 seconds
