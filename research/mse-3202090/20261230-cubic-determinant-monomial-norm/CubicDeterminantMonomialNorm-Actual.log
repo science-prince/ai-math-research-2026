@@ -1,0 +1,10 @@
+'CubicOrderCore.evalInt_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.evalInt_scalar' depends on axioms: [propext]
+'CubicOrderCore.evalInt_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.clearTerm_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.clearTermList_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.clearTermList_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.termValue_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.termValue_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.determinant_monomial_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean_elapsed=24.190 seconds
