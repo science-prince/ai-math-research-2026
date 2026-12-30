@@ -1,0 +1,25 @@
+Source checksum: e43ed378f5040e608d21b6808d2b1d6029d9dfa02f1cc320def6630fc2c2b5ea  -
+'WiderLastLane.scalar_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderLastLane.replay_seen' depends on axioms: [propext]
+'WiderLastLane.duplicate_irrelevant' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.no_future_clears' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.replay_parity' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.complete_even_dead' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.lane_inverse' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.event_order' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.gap_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderLastLane.both_or_clear' does not depend on any axioms
+'WiderLastLane.represent_inv' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.represent_optional' does not depend on any axioms
+'WiderLastLane.represented_long' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.represent_no_bypass' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.remaining_inverse' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.remaining_two_forward' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.alternate_inv' depends on axioms: [propext]
+'WiderLastLane.alternate_greedy' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.long_to_predecessor' depends on axioms: [propext, Quot.sound]
+LEAN_EXIT=0
+
+real	0m47.861s
+user	0m5.029s
+sys	0m11.155s
