@@ -1,6 +1,6 @@
-# OEIS A182510 — exact boundary inverse and bit-parallel sieve
+# OEIS A182510 — exact boundary inverse, bit-parallel sieve, and polynomial parity folding
 
-**Two research stages, partial only.** Exact signed-integer reductions of the three open R3.H2.R1 phase hypotheses. Does not exclude every actual boundary, prove exactly eight zeros, or claim a Mathlib/official stock verdict. dot + GPT-6.2 Sol (max), Wider, 2026-12-30.
+**Three research stages, partial only.** Exact signed-integer reductions of the three open R3.H2.R1 phase hypotheses. Does not exclude every actual boundary, prove exactly eight zeros, or claim a Mathlib/official stock verdict. dot + GPT-6.2 Sol (max), Wider, 2026-12-30.
 
 ## What was proved
 
@@ -40,4 +40,23 @@ Original sequence [A182510](https://oeis.org/A182510), Alex Ratushnyak. Original
 - [GlobalSieve.py](GlobalSieve.py), [GlobalSieve.js](GlobalSieve.js): exact complete period at mod 2^26, 201,326,592 residues checked; 166 zero classes, identical SHA `ac3ecb1740e5eece84978b16b3bc07f1966c6a5ffec18f56de08a4bcb28ff093`. Intersecting existing three R3 phase lists gives 22/10/24 residue classes; applies to any index by modular periodicity, but does NOT exclude every candidate. This is an application of the algorithm, not an additional separately counted finite-sieve result.
 - [BitParallel.log](BitParallel.log): complete raw commands, stdout, and actual EXIT0 for every reported run.
 
-No Lean kernel or official checker has been run for these two mathematical scopes. The universal exact original statement remains unresolved.
+No Lean kernel or official checker has been run for these mathematical scopes. The universal exact original statement remains unresolved.
+
+## Third stage: polynomial parity-folding and 109 infinite valuation strata
+
+[ParityFold.md](ParityFold.md) gives the exact linear half-period borrow-difference identity, the weighted adjoint folding recurrence with all initial/terminal corrections, and a polynomial-complexity improvement in §§8–9. The official half-shift/periodicity theorem is used with attribution. The new invariant is Δ^(d+1)w=0 after d folds, where Δ=1+σ³; hence all folded weights have period O(d+1), permitting exact half-word compression. The algorithm stops before a non-periodic wrap could occur (2Q>P); the complete direct carry word then has length O(k+1). This is a proved polynomial algorithm in k, not a claimed proof of the global zero conjecture.
+
+- [ParityFold.py](ParityFold.py), [ParityFold.js](ParityFold.js), [ParityFold.log](ParityFold.log): initial half-scale variant; genuine EXIT0 in both implementations and identical 49 triples through k48 (SHA256 650a32dadd05aadd01755ce92e4cbb29b17802f3f24fc0e4d64c48d3ab696af9). Direct literal BigInt cross-check through k24.
+- [ParityPoly.py](ParityPoly.py), [ParityPoly.js](ParityPoly.js), [ParityPoly.log](ParityPoly.log): final exact compressed variant, independent reversal/forward-backward adjoints. Both actual EXIT0, complete 513 triples through k512 identical (SHA256 `950f267690d4a55a05e2191587689432cfc5e3f65c518aed2f5eaabf3b410b65`), first 49 triples agree with earlier version. Actual max direct base level 10 (3072 bits), max stored compressed weight period 1536; Python 4.685s, JavaScript 16.552s including direct literal audit through k24. No gigantic array of length 3·2^512 is created.
+- [ParityPolyUnsafe.js](ParityPolyUnsafe.js), [ParityPolyUnsafe.log](ParityPolyUnsafe.log): the discarded initial Number implementation and its actual diagnostic disagreement above 2^53. It is not a valid computation and does not support the verified result. The corrected implementation uses exact BigInt quotient/remainder parity and giant interval endpoints.
+- Independent Root audit: third exact BigInt compressed implementation through k128, all 129 triples matched; max direct floor 8 and compressed word 384. Root also checked all 513 recorded triples in the two successful logs, the first 49 from the half-scale variant, and the high histogram.
+
+For B=3·2^k u, u odd and positive, k≥21, the actual boundary parity triple determines which of the three registered residual phase groups cannot contain a zero. At every permissible valuation at least one phase group is excluded. Among k21..512 the four possible bitmask triples have exact frequencies 131 (phase 0 only), 138 (phase 1 only), 114 (phase 2 only), 109 (all three). **The 109 all-one triples exclude all five residual offsets for EVERY positive odd u**, an infinite union of infinite valuation strata. The remaining valuation strata are not all excluded, and no universal proof, Lean validation, or official acceptance is claimed. This third stage includes the weaker folded algorithm and its polynomial refinement as one contribution.
+
+Reproduce:
+```sh
+python ParityFold.py 48
+node -e "$(cat ParityFold.js)" 48
+python ParityPoly.py 512
+node -e "$(cat ParityPoly.js)" 512
+```

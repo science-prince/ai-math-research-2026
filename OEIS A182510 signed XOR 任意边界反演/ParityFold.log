@@ -1,0 +1,99 @@
+$ python ParityFold.py 48
+K 0 s (1, 1, 1) directFloor 0 0 carryCache 1 elapsed 0.0
+K 1 s (0, 0, 1) directFloor 0 0 carryCache 1 elapsed 0.0
+K 2 s (0, 1, 0) directFloor 1 1 carryCache 2 elapsed 0.0
+K 3 s (1, 0, 0) directFloor 1 1 carryCache 3 elapsed 0.0
+K 4 s (0, 0, 1) directFloor 2 2 carryCache 4 elapsed 0.0
+K 5 s (1, 0, 0) directFloor 2 2 carryCache 5 elapsed 0.001
+K 6 s (1, 1, 1) directFloor 3 3 carryCache 6 elapsed 0.001
+K 7 s (1, 1, 1) directFloor 3 3 carryCache 7 elapsed 0.001
+K 8 s (0, 1, 0) directFloor 4 4 carryCache 8 elapsed 0.001
+K 9 s (1, 1, 1) directFloor 4 4 carryCache 9 elapsed 0.001
+K 10 s (1, 0, 0) directFloor 5 5 carryCache 10 elapsed 0.002
+K 11 s (1, 1, 1) directFloor 5 5 carryCache 11 elapsed 0.002
+K 12 s (1, 0, 0) directFloor 6 6 carryCache 12 elapsed 0.002
+K 13 s (1, 1, 1) directFloor 6 6 carryCache 13 elapsed 0.003
+K 14 s (1, 0, 0) directFloor 7 7 carryCache 14 elapsed 0.003
+K 15 s (1, 0, 0) directFloor 7 7 carryCache 15 elapsed 0.004
+K 16 s (0, 0, 1) directFloor 8 8 carryCache 16 elapsed 0.005
+K 17 s (0, 0, 1) directFloor 8 8 carryCache 17 elapsed 0.006
+K 18 s (0, 0, 1) directFloor 9 9 carryCache 18 elapsed 0.01
+K 19 s (1, 0, 0) directFloor 9 9 carryCache 19 elapsed 0.016
+K 20 s (1, 0, 0) directFloor 10 10 carryCache 20 elapsed 0.031
+K 21 s (1, 0, 0) directFloor 10 10 carryCache 21 elapsed 0.064
+K 22 s (0, 1, 0) directFloor 11 11 carryCache 21 elapsed 0.065
+K 23 s (0, 1, 0) directFloor 11 11 carryCache 21 elapsed 0.065
+K 24 s (1, 1, 1) directFloor 12 12 carryCache 21 elapsed 0.066
+K 25 s (1, 0, 0) directFloor 12 12 carryCache 21 elapsed 0.066
+K 26 s (1, 0, 0) directFloor 13 13 carryCache 21 elapsed 0.067
+K 27 s (1, 1, 1) directFloor 13 13 carryCache 21 elapsed 0.068
+K 28 s (0, 1, 0) directFloor 14 14 carryCache 21 elapsed 0.069
+K 29 s (0, 0, 1) directFloor 14 14 carryCache 21 elapsed 0.07
+K 30 s (0, 1, 0) directFloor 15 15 carryCache 21 elapsed 0.072
+K 31 s (0, 0, 1) directFloor 15 15 carryCache 21 elapsed 0.074
+K 32 s (0, 0, 1) directFloor 16 16 carryCache 21 elapsed 0.076
+K 33 s (1, 1, 1) directFloor 16 16 carryCache 21 elapsed 0.08
+K 34 s (1, 1, 1) directFloor 17 17 carryCache 21 elapsed 0.086
+K 35 s (0, 1, 0) directFloor 17 17 carryCache 21 elapsed 0.093
+K 36 s (1, 0, 0) directFloor 18 18 carryCache 21 elapsed 0.104
+K 37 s (1, 0, 0) directFloor 18 18 carryCache 21 elapsed 0.118
+K 38 s (0, 0, 1) directFloor 19 19 carryCache 21 elapsed 0.136
+K 39 s (0, 1, 0) directFloor 19 19 carryCache 21 elapsed 0.172
+K 40 s (0, 1, 0) directFloor 20 20 carryCache 21 elapsed 0.218
+K 41 s (0, 0, 1) directFloor 20 20 carryCache 21 elapsed 0.29
+K 42 s (0, 0, 1) directFloor 21 21 carryCache 22 elapsed 0.428
+K 43 s (0, 1, 0) directFloor 21 21 carryCache 22 elapsed 0.568
+K 44 s (0, 1, 0) directFloor 22 22 carryCache 23 elapsed 0.872
+K 45 s (0, 0, 1) directFloor 22 22 carryCache 23 elapsed 1.166
+K 46 s (0, 0, 1) directFloor 23 23 carryCache 24 elapsed 1.907
+K 47 s (0, 1, 0) directFloor 23 23 carryCache 24 elapsed 2.566
+K 48 s (0, 1, 0) directFloor 24 24 carryCache 25 elapsed 4.009
+SUMMARY 48 maxDirectFloor 24 sha 650a32dadd05aadd01755ce92e4cbb29b17802f3f24fc0e4d64c48d3ab696af9 EXIT_OK 4.009657293994678
+EXIT=0
+
+$ node -e "$(cat ParityFold.js)" 48
+K 0 s [1,1,1] directFloor 0 0 carryCache 1 elapsedMs 2
+K 1 s [0,0,1] directFloor 0 0 carryCache 1 elapsedMs 3
+K 2 s [0,1,0] directFloor 1 1 carryCache 2 elapsedMs 4
+K 3 s [1,0,0] directFloor 1 1 carryCache 2 elapsedMs 5
+K 4 s [0,0,1] directFloor 2 2 carryCache 3 elapsedMs 5
+K 5 s [1,0,0] directFloor 2 2 carryCache 3 elapsedMs 5
+K 6 s [1,1,1] directFloor 3 3 carryCache 4 elapsedMs 6
+K 7 s [1,1,1] directFloor 3 3 carryCache 4 elapsedMs 6
+K 8 s [0,1,0] directFloor 4 4 carryCache 5 elapsedMs 8
+K 9 s [1,1,1] directFloor 4 4 carryCache 5 elapsedMs 9
+K 10 s [1,0,0] directFloor 5 5 carryCache 6 elapsedMs 9
+K 11 s [1,1,1] directFloor 5 5 carryCache 6 elapsedMs 10
+K 12 s [1,0,0] directFloor 6 6 carryCache 7 elapsedMs 12
+K 13 s [1,1,1] directFloor 6 6 carryCache 7 elapsedMs 12
+K 14 s [1,0,0] directFloor 7 7 carryCache 8 elapsedMs 15
+K 15 s [1,0,0] directFloor 7 7 carryCache 8 elapsedMs 17
+K 16 s [0,0,1] directFloor 8 8 carryCache 9 elapsedMs 18
+K 17 s [0,0,1] directFloor 8 8 carryCache 9 elapsedMs 19
+K 18 s [0,0,1] directFloor 9 9 carryCache 10 elapsedMs 24
+K 19 s [1,0,0] directFloor 9 9 carryCache 10 elapsedMs 28
+K 20 s [1,0,0] directFloor 10 10 carryCache 11 elapsedMs 28
+K 21 s [1,0,0] directFloor 10 10 carryCache 11 elapsedMs 30
+K 22 s [0,1,0] directFloor 11 11 carryCache 12 elapsedMs 33
+K 23 s [0,1,0] directFloor 11 11 carryCache 12 elapsedMs 35
+K 24 s [1,1,1] directFloor 12 12 carryCache 13 elapsedMs 39
+K 25 s [1,0,0] directFloor 12 12 carryCache 13 elapsedMs 44
+K 26 s [1,0,0] directFloor 13 13 carryCache 14 elapsedMs 50
+K 27 s [1,1,1] directFloor 13 13 carryCache 14 elapsedMs 62
+K 28 s [0,1,0] directFloor 14 14 carryCache 15 elapsedMs 77
+K 29 s [0,0,1] directFloor 14 14 carryCache 15 elapsedMs 98
+K 30 s [0,1,0] directFloor 15 15 carryCache 16 elapsedMs 125
+K 31 s [0,0,1] directFloor 15 15 carryCache 16 elapsedMs 158
+K 32 s [0,0,1] directFloor 16 16 carryCache 17 elapsedMs 211
+K 33 s [1,1,1] directFloor 16 16 carryCache 17 elapsedMs 288
+K 34 s [1,1,1] directFloor 17 17 carryCache 18 elapsedMs 375
+K 35 s [0,1,0] directFloor 17 17 carryCache 18 elapsedMs 501
+K 36 s [1,0,0] directFloor 18 18 carryCache 19 elapsedMs 725
+K 44 s [0,1,0] directFloor 22 22 carryCache 23 elapsedMs 10082
+K 45 s [0,0,1] directFloor 22 22 carryCache 23 elapsedMs 14042
+K 46 s [0,0,1] directFloor 23 23 carryCache 24 elapsedMs 19231
+K 47 s [0,1,0] directFloor 23 23 carryCache 24 elapsedMs 25853
+K 48 s [0,1,0] directFloor 24 24 carryCache 25 elapsedMs 35389
+SUMMARY 48 maxDirectFloor 24 sha 650a32dadd05aadd01755ce92e4cbb29b17802f3f24fc0e4d64c48d3ab696af9 EXIT_OK 35404
+LITERAL_BOUNDARIES 25 through k 24 EXIT_OK 37515
+EXIT=0

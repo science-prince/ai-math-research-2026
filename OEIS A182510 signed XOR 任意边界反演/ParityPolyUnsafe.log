@@ -1,0 +1,72 @@
+EXPERIMENTAL FAILED NUMERICAL CROSS-CHECK, NOT ACCEPTED EVIDENCE.
+$ node -e "$(cat ParityPolyUnsafe.js)" 512
+K 0 s [1,1,1] directFloor 0 0 maxq 0 carryCache 1 elapsedMs 1
+K 1 s [0,0,1] directFloor 1 1 maxq 0 carryCache 2 elapsedMs 3
+K 2 s [0,1,0] directFloor 1 1 maxq 1 carryCache 2 elapsedMs 4
+K 3 s [1,0,0] directFloor 2 2 maxq 1 carryCache 3 elapsedMs 4
+K 4 s [0,0,1] directFloor 2 2 maxq 2 carryCache 3 elapsedMs 4
+K 5 s [1,0,0] directFloor 3 3 maxq 2 carryCache 4 elapsedMs 5
+K 6 s [1,1,1] directFloor 3 3 maxq 2 carryCache 4 elapsedMs 5
+K 7 s [1,1,1] directFloor 3 3 maxq 3 carryCache 4 elapsedMs 6
+K 8 s [0,1,0] directFloor 4 4 maxq 3 carryCache 5 elapsedMs 7
+K 9 s [1,1,1] directFloor 4 4 maxq 3 carryCache 5 elapsedMs 8
+K 10 s [1,0,0] directFloor 4 4 maxq 3 carryCache 5 elapsedMs 9
+K 11 s [1,1,1] directFloor 4 4 maxq 3 carryCache 5 elapsedMs 10
+K 12 s [1,0,0] directFloor 4 4 maxq 4 carryCache 5 elapsedMs 11
+K 13 s [1,1,1] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 12
+K 14 s [1,0,0] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 13
+K 15 s [1,0,0] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 14
+K 16 s [0,0,1] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 17
+K 17 s [0,0,1] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 17
+K 18 s [0,0,1] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 18
+K 19 s [1,0,0] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 19
+K 20 s [1,0,0] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 20
+K 21 s [1,0,0] directFloor 5 5 maxq 5 carryCache 6 elapsedMs 21
+K 22 s [0,1,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 22
+K 23 s [0,1,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 25
+K 24 s [1,1,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 26
+K 25 s [1,0,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 26
+K 26 s [1,0,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 26
+K 27 s [1,1,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 27
+K 28 s [0,1,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 27
+K 29 s [0,0,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 30
+K 30 s [0,1,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 32
+K 31 s [0,0,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 32
+K 32 s [0,0,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 33
+K 33 s [1,1,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 35
+K 34 s [1,1,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 36
+K 35 s [0,1,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 36
+K 36 s [1,0,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 40
+K 37 s [1,0,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 41
+K 38 s [0,0,1] directFloor 6 6 maxq 6 carryCache 7 elapsedMs 47
+K 39 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 49
+K 40 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 49
+K 41 s [0,0,1] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 50
+K 42 s [0,0,1] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 51
+K 43 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 52
+K 44 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 53
+K 45 s [0,0,1] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 54
+K 46 s [0,0,1] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 55
+K 47 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 57
+K 48 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 58
+K 64 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 81
+K 96 s [1,0,0] directFloor 8 8 maxq 7 carryCache 9 elapsedMs 177
+K 128 s [0,1,0] directFloor 8 8 maxq 7 carryCache 9 elapsedMs 356
+K 160 s [1,0,0] directFloor 9 9 maxq 8 carryCache 10 elapsedMs 613
+K 192 s [0,1,0] directFloor 9 9 maxq 8 carryCache 10 elapsedMs 974
+K 224 s [1,1,1] directFloor 9 9 maxq 8 carryCache 10 elapsedMs 1483
+K 256 s [1,1,1] directFloor 9 9 maxq 8 carryCache 10 elapsedMs 2122
+K 288 s [1,1,1] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 2872
+K 320 s [0,1,0] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 3936
+K 352 s [0,0,1] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 5245
+K 384 s [1,1,1] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 6772
+K 416 s [1,0,0] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 8621
+K 448 s [1,1,1] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 10694
+K 480 s [1,0,0] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 12909
+K 512 s [1,1,1] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 15375
+SUMMARY 512 maxDirectFloor 10 maxq 9 sha ddcdee941608fbb1274e9412eb9c269c505494e04b6dfdcd27be3ec87aef19f4 EXIT_OK 15378
+ALLONE_HIGH 117 [24,27,33,34,56,57,59,63,69,70,74,91,92,93,100,102,115,132,134,136,137,139,151,156,161,164,166,168,171,180,182,189,193,196,198,220,224,227,233,236,255,256,261,265,268,270,274,277,280,283,284,286,287,288,289,292,294,295,297,301,303,308,311,317,327,329,333,341,342,345,347,348,349,353,360,361,371,379,381,384,385,386,388,389,395,396,413,414,415,418,420,426,427,435,437,439,440,448,452,460,464,470,472,475,476,481,482,483,491,493,495,496,497,501,502,504,512]
+TRIPLES 742141772717171144411122711724244772114224422442211142417727224724141772417114222422224422177741124272712144112221172211441422422124747277474221112441171124721117117171724722442442717241411742272474742242211214121212141174417227122217227421411421444421124772124711272271721171171174477477772172774712272711217117442447242422124747211712212217744747774147212212771112424117412124171741777477211127712244441412412117771272714224771211421727277222412472247221442471427114417274477442177722212217272777112771721222147
+LITERAL_BOUNDARIES 25 through k 24 EXIT_OK 17226
+EXIT=0
+The source used Number for giant P/M and floor(n/Q), quotient parity and periodic remainder. Above 2^53 those operations cannot safely preserve exact integer parity. The resulting 117 all-one count and different trace were inconsistent with the arbitrary-integer Python computation. Fixed version ParityPoly.js uses BigInt at those operations; only the matching corrected run is accepted.

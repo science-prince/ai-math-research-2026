@@ -1,0 +1,140 @@
+$ python ParityPoly.py 512
+K 0 s (1, 1, 1) directFloor 0 0 maxq 0 carryCache 1 elapsed 0.0
+K 1 s (0, 0, 1) directFloor 1 1 maxq 0 carryCache 2 elapsed 0.0
+K 2 s (0, 1, 0) directFloor 1 1 maxq 1 carryCache 2 elapsed 0.001
+K 3 s (1, 0, 0) directFloor 2 2 maxq 1 carryCache 3 elapsed 0.001
+K 4 s (0, 0, 1) directFloor 2 2 maxq 2 carryCache 4 elapsed 0.001
+K 5 s (1, 0, 0) directFloor 3 3 maxq 2 carryCache 5 elapsed 0.001
+K 6 s (1, 1, 1) directFloor 3 3 maxq 2 carryCache 6 elapsed 0.001
+K 7 s (1, 1, 1) directFloor 3 3 maxq 3 carryCache 7 elapsed 0.001
+K 8 s (0, 1, 0) directFloor 4 4 maxq 3 carryCache 8 elapsed 0.001
+K 9 s (1, 1, 1) directFloor 4 4 maxq 3 carryCache 9 elapsed 0.002
+K 10 s (1, 0, 0) directFloor 4 4 maxq 3 carryCache 10 elapsed 0.002
+K 11 s (1, 1, 1) directFloor 4 4 maxq 3 carryCache 11 elapsed 0.002
+K 12 s (1, 0, 0) directFloor 4 4 maxq 4 carryCache 12 elapsed 0.002
+K 13 s (1, 1, 1) directFloor 5 5 maxq 4 carryCache 13 elapsed 0.003
+K 14 s (1, 0, 0) directFloor 5 5 maxq 4 carryCache 14 elapsed 0.003
+K 15 s (1, 0, 0) directFloor 5 5 maxq 4 carryCache 15 elapsed 0.003
+K 16 s (0, 0, 1) directFloor 5 5 maxq 4 carryCache 16 elapsed 0.005
+K 17 s (0, 0, 1) directFloor 5 5 maxq 4 carryCache 17 elapsed 0.007
+K 18 s (0, 0, 1) directFloor 5 5 maxq 4 carryCache 18 elapsed 0.01
+K 19 s (1, 0, 0) directFloor 5 5 maxq 4 carryCache 19 elapsed 0.017
+K 20 s (1, 0, 0) directFloor 5 5 maxq 4 carryCache 20 elapsed 0.04
+K 21 s (1, 0, 0) directFloor 5 5 maxq 5 carryCache 21 elapsed 0.07
+K 22 s (0, 1, 0) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.071
+K 23 s (0, 1, 0) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.071
+K 24 s (1, 1, 1) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.072
+K 25 s (1, 0, 0) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.072
+K 26 s (1, 0, 0) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.073
+K 27 s (1, 1, 1) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.074
+K 28 s (0, 1, 0) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.074
+K 29 s (0, 0, 1) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.075
+K 30 s (0, 1, 0) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.075
+K 31 s (0, 0, 1) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.076
+K 32 s (0, 0, 1) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.076
+K 33 s (1, 1, 1) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.077
+K 34 s (1, 1, 1) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.078
+K 35 s (0, 1, 0) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.078
+K 36 s (1, 0, 0) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.079
+K 37 s (1, 0, 0) directFloor 6 6 maxq 5 carryCache 21 elapsed 0.08
+K 38 s (0, 0, 1) directFloor 6 6 maxq 6 carryCache 21 elapsed 0.081
+K 39 s (0, 1, 0) directFloor 7 7 maxq 6 carryCache 21 elapsed 0.081
+K 40 s (0, 1, 0) directFloor 7 7 maxq 6 carryCache 21 elapsed 0.082
+K 41 s (0, 0, 1) directFloor 7 7 maxq 6 carryCache 21 elapsed 0.083
+K 42 s (0, 0, 1) directFloor 7 7 maxq 6 carryCache 21 elapsed 0.084
+K 43 s (0, 1, 0) directFloor 7 7 maxq 6 carryCache 21 elapsed 0.084
+K 44 s (0, 1, 0) directFloor 7 7 maxq 6 carryCache 21 elapsed 0.085
+K 45 s (0, 0, 1) directFloor 7 7 maxq 6 carryCache 21 elapsed 0.087
+K 46 s (0, 0, 1) directFloor 7 7 maxq 6 carryCache 21 elapsed 0.088
+K 47 s (0, 1, 0) directFloor 7 7 maxq 6 carryCache 21 elapsed 0.089
+K 48 s (0, 1, 0) directFloor 7 7 maxq 6 carryCache 21 elapsed 0.09
+K 64 s (0, 1, 0) directFloor 7 7 maxq 6 carryCache 21 elapsed 0.121
+K 96 s (1, 0, 0) directFloor 8 8 maxq 7 carryCache 21 elapsed 0.2
+K 128 s (0, 1, 0) directFloor 8 8 maxq 7 carryCache 21 elapsed 0.303
+K 160 s (1, 0, 0) directFloor 9 9 maxq 8 carryCache 21 elapsed 0.435
+K 192 s (0, 1, 0) directFloor 9 9 maxq 8 carryCache 21 elapsed 0.618
+K 224 s (1, 0, 0) directFloor 9 9 maxq 8 carryCache 21 elapsed 0.872
+K 256 s (0, 1, 0) directFloor 9 9 maxq 8 carryCache 21 elapsed 1.105
+K 288 s (1, 1, 1) directFloor 10 10 maxq 9 carryCache 21 elapsed 1.385
+K 320 s (1, 0, 0) directFloor 10 10 maxq 9 carryCache 21 elapsed 1.763
+K 352 s (1, 1, 1) directFloor 10 10 maxq 9 carryCache 21 elapsed 2.155
+K 384 s (0, 1, 0) directFloor 10 10 maxq 9 carryCache 21 elapsed 2.565
+K 416 s (0, 0, 1) directFloor 10 10 maxq 9 carryCache 21 elapsed 3.036
+K 448 s (1, 0, 0) directFloor 10 10 maxq 9 carryCache 21 elapsed 3.541
+K 480 s (1, 0, 0) directFloor 10 10 maxq 9 carryCache 21 elapsed 4.102
+K 512 s (0, 0, 1) directFloor 10 10 maxq 9 carryCache 21 elapsed 4.685
+SUMMARY 512 maxDirectFloor 10 maxq 9 sha 950f267690d4a55a05e2191587689432cfc5e3f65c518aed2f5eaabf3b410b65 EXIT_OK 4.685421078000218
+ALLONE_HIGH 109 [24,27,33,34,57,66,70,71,72,77,79,82,89,91,97,102,105,109,113,115,120,131,133,135,143,144,148,159,166,170,179,197,199,201,202,204,206,207,209,212,216,225,228,238,252,253,257,267,270,271,273,283,288,289,294,296,299,301,311,312,322,324,325,329,333,339,340,343,350,351,352,353,354,357,360,364,368,375,378,379,386,388,390,391,394,395,409,411,412,414,415,441,445,446,447,452,453,454,455,460,472,475,484,485,490,492,503,509,511]
+TRIPLES 742141772717171144411122711724244772114224422442211142412741111421742477711117272272221247472114171244724722471427474244721441112217174711241417722172441121424712414472127124222247142141111141241447472774727717227122712422141712712112112472221212442222774427111422442711771722421221272421771121747447474224212447714242421171774127442714412772471121217777712714711272217141221721771114227474774177442212241422171772774122122424114444242121212741177714147777414272142424122274274224111477414174722221141147122147174
+EXIT=0
+
+$ node -e "$(cat ParityPoly.js)" 512
+K 0 s [1,1,1] directFloor 0 0 maxq 0 carryCache 1 elapsedMs 1
+K 1 s [0,0,1] directFloor 1 1 maxq 0 carryCache 2 elapsedMs 2
+K 2 s [0,1,0] directFloor 1 1 maxq 1 carryCache 2 elapsedMs 2
+K 3 s [1,0,0] directFloor 2 2 maxq 1 carryCache 3 elapsedMs 3
+K 4 s [0,0,1] directFloor 2 2 maxq 2 carryCache 3 elapsedMs 3
+K 5 s [1,0,0] directFloor 3 3 maxq 2 carryCache 4 elapsedMs 3
+K 6 s [1,1,1] directFloor 3 3 maxq 2 carryCache 4 elapsedMs 3
+K 7 s [1,1,1] directFloor 3 3 maxq 3 carryCache 4 elapsedMs 4
+K 8 s [0,1,0] directFloor 4 4 maxq 3 carryCache 5 elapsedMs 6
+K 9 s [1,1,1] directFloor 4 4 maxq 3 carryCache 5 elapsedMs 6
+K 10 s [1,0,0] directFloor 4 4 maxq 3 carryCache 5 elapsedMs 7
+K 11 s [1,1,1] directFloor 4 4 maxq 3 carryCache 5 elapsedMs 7
+K 12 s [1,0,0] directFloor 4 4 maxq 4 carryCache 5 elapsedMs 8
+K 13 s [1,1,1] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 9
+K 14 s [1,0,0] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 9
+K 15 s [1,0,0] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 11
+K 16 s [0,0,1] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 11
+K 17 s [0,0,1] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 11
+K 18 s [0,0,1] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 12
+K 19 s [1,0,0] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 14
+K 20 s [1,0,0] directFloor 5 5 maxq 4 carryCache 6 elapsedMs 17
+K 21 s [1,0,0] directFloor 5 5 maxq 5 carryCache 6 elapsedMs 18
+K 22 s [0,1,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 22
+K 23 s [0,1,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 23
+K 24 s [1,1,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 26
+K 25 s [1,0,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 26
+K 26 s [1,0,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 27
+K 27 s [1,1,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 27
+K 28 s [0,1,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 28
+K 29 s [0,0,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 29
+K 30 s [0,1,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 29
+K 31 s [0,0,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 30
+K 32 s [0,0,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 30
+K 33 s [1,1,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 30
+K 34 s [1,1,1] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 31
+K 35 s [0,1,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 33
+K 36 s [1,0,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 34
+K 37 s [1,0,0] directFloor 6 6 maxq 5 carryCache 7 elapsedMs 35
+K 38 s [0,0,1] directFloor 6 6 maxq 6 carryCache 7 elapsedMs 35
+K 39 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 36
+K 40 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 38
+K 41 s [0,0,1] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 39
+K 42 s [0,0,1] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 40
+K 43 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 41
+K 44 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 41
+K 45 s [0,0,1] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 44
+K 46 s [0,0,1] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 45
+K 47 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 46
+K 48 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 47
+K 64 s [0,1,0] directFloor 7 7 maxq 6 carryCache 8 elapsedMs 75
+K 96 s [1,0,0] directFloor 8 8 maxq 7 carryCache 9 elapsedMs 174
+K 128 s [0,1,0] directFloor 8 8 maxq 7 carryCache 9 elapsedMs 354
+K 160 s [1,0,0] directFloor 9 9 maxq 8 carryCache 10 elapsedMs 607
+K 192 s [0,1,0] directFloor 9 9 maxq 8 carryCache 10 elapsedMs 1009
+K 224 s [1,0,0] directFloor 9 9 maxq 8 carryCache 10 elapsedMs 1533
+K 256 s [0,1,0] directFloor 9 9 maxq 8 carryCache 10 elapsedMs 2211
+K 288 s [1,1,1] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 3020
+K 320 s [1,0,0] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 4112
+K 352 s [1,1,1] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 5321
+K 384 s [0,1,0] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 6774
+K 416 s [0,0,1] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 8513
+K 448 s [1,0,0] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 10406
+K 480 s [1,0,0] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 12513
+K 512 s [0,0,1] directFloor 10 10 maxq 9 carryCache 11 elapsedMs 14863
+SUMMARY 512 maxDirectFloor 10 maxq 9 sha 950f267690d4a55a05e2191587689432cfc5e3f65c518aed2f5eaabf3b410b65 EXIT_OK 14867
+ALLONE_HIGH 109 [24,27,33,34,57,66,70,71,72,77,79,82,89,91,97,102,105,109,113,115,120,131,133,135,143,144,148,159,166,170,179,197,199,201,202,204,206,207,209,212,216,225,228,238,252,253,257,267,270,271,273,283,288,289,294,296,299,301,311,312,322,324,325,329,333,339,340,343,350,351,352,353,354,357,360,364,368,375,378,379,386,388,390,391,394,395,409,411,412,414,415,441,445,446,447,452,453,454,455,460,472,475,484,485,490,492,503,509,511]
+TRIPLES 742141772717171144411122711724244772114224422442211142412741111421742477711117272272221247472114171244724722471427474244721441112217174711241417722172441121424712414472127124222247142141111141241447472774727717227122712422141712712112112472221212442222774427111422442711771722421221272421771121747447474224212447714242421171774127442714412772471121217777712714711272217141221721771114227474774177442212241422171772774122122424114444242121212741177714147777414272142424122274274224111477414174722221141147122147174
+LITERAL_BOUNDARIES 25 through k 24 EXIT_OK 16552
+EXIT=0
