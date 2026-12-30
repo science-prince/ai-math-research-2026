@@ -1,5 +1,5 @@
-# Isolated verification, owner ≥10% threshold
+# Isolated verification, stricter owner ≥10% gate
 
-Exactly the three pending qualifying proposals: N187 rank_(3,3) V15 1784→1089 (38.96%), uniform ten-word carrier, N188 Green42 dimension_one V11 2425→2177 (10.23%), N175 ELRSS V13 16626→14912 (10.31%). Prior accepted proofs are not rerun. This branch performs verification only, no credentials or official submission.
+Only newly repaired N188 dimension_one V12 (2425→2180), N175 ELRSS V14c (16626→14953), and N187 rank_(3,3) V16 (1784→1343). Earlier accepted proofs never rerun; actual #627 V15 timed out and produced no verdict, V11/V13 had compiler errors. The new versions address the actual local errors and N187 uses a smaller right-generator certificate. No official or personal success claim without a genuine stock verdict.
 
-Each cached baseline is the original bytes obtained already, and must hash identically to the pinned upstream proof tree entry and preflight blob. This is cache reuse to eliminate redundant downloads, not acquisition of new remote content. The pinned official checker and prooflen are unchanged. Each item has a 15-minute limit, 18-minute no-output; exact logs, status and verdict artifacts are preserved.
+Original pinned tools/check.sh and prooflen.py unchanged; cached exact baselines independently hash to the pinned upstream tree entries. N188/N175 item timeouts 15m, N187 18m, no-output 20m; preserve exact console, status and JSON. This free standard runner is for verification only, no credentials or submission.

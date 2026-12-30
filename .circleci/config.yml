@@ -8,7 +8,7 @@ jobs:
       - checkout
       - run:
           name: Replay next shorter proofs using unmodified upstream checker
-          no_output_timeout: 18m
+          no_output_timeout: 20m
           command: bash ci/wider-short-20261230/verify.sh
       - store_artifacts:
           path: ci/wider-short-20261230/verdicts

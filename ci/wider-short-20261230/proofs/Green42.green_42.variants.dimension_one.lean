@@ -23,19 +23,19 @@ theorem OMA.solution : type_of% @Green42.green_42.variants.dimension_one := by
       integral_indicator measurableSet_Icc, setIntegral_const, volume_real_Icc, real_smul, mul_one]
     congr 1
     grind [abs_eq_max_neg]
-  have hbF (t : ℝ) : 𝓕 b t = ((2 * sinc (-2 * π * t) : ℝ) : ℂ) := by
+  have hbF (t : ℝ) : 𝓕 b t = ↑(2 * sinc (-2 * π * t)) := by
     simp_rw [fourier_real_eq_integral_exp_smul, b, ← Set.indicator_smul,
       integral_indicator measurableSet_Icc, integral_Icc_eq_integral_Ioc,
       ← intervalIntegral.integral_of_le (by norm_num : (-1 : ℝ) ≤ 1),
       smul_eq_mul, mul_one]
-    simpa [Real.inner_apply,mul_right_comm] using
+    simpa [Real.inner_apply,mul_assoc,mul_left_comm,mul_comm] using
       (integral_charFun_Icc (μ := Measure.dirac (-2 * π * t)) (by norm_num : (0 : ℝ) < 1))
-  have hgf (t : ℝ^1) : Green42.fHat (g ∘ e) t = (2 * sinc (-2 * π * e t)) ^ 2 := by
+  have hgf (t) : Green42.fHat (g ∘ e) t = (2 * sinc (-2 * π * e t)) ^ 2 := by
     change (𝓕 ((fun x => (g x : ℂ)) ∘ e) t).re = _
     rw [fourier_comp_linearIsometry e, hconv, fourier_mul_convolution_eq hb hb,
       hbF, ← ofReal_mul, ofReal_re, sq]
-  have hn (x : ℝ^1) : |e x| = ‖x‖ := e.norm_map x
-  refine ⟨g ∘ e, ⟨⟨(by fun_prop : Continuous g).comp e.continuous, 16, by norm_num, 1,
+  have hn (x) : |e x| = ‖x‖ := e.norm_map x
+  refine ⟨g ∘ e, ⟨⟨Continuous.comp (by fun_prop) e.continuous, 16, by norm_num, 1,
     by norm_num, fun x => ?_, fun t => ?_⟩, fun x y h => by simp [g, hn, h],
     fun x hx => by simp [g,hn,sub_nonpos.mpr hx], fun t => by rw [hgf]; positivity,
     by simp [hgf], by simp [g]⟩,

@@ -14,7 +14,7 @@ private def t (u v : G) : List G :=
 set_option maxRecDepth 4096 in
 private theorem c : ∀ u v : G, M u → M v →
     (t u v).all (fun x => decide (x⁻¹ ∈ t u v)) = true ∧
-    (t u v).all (fun x => (t u v).all (fun y => decide (x*y ∈ t u v))) = true ∧
+    (t u v).all (fun x => decide (x*u ∈ t u v ∧ x*v ∈ t u v)) = true ∧
     ∃ b : G, M b ∧ b ∉ t u v := by decide +kernel
 
 private lemma m {x : G} : x ∈ gammaSubgroup 3 3 ↔ M x := by
@@ -24,10 +24,18 @@ theorem OMA.solution : type_of% @Arxiv.«2605.12342».conjecture_1.variants.rank
   intro u v h
   obtain ⟨hi,hm,b,hb,hn⟩ := c u.val v.val (m.mp u.property) (m.mp v.property)
   simp only [List.all_eq_true,decide_eq_true_eq] at hi hm
+  have hU {x} (hx : x ∈ t u.val v.val) := (hm x hx).1
+  have hV {x} (hx : x ∈ t u.val v.val) := (hm x hx).2
   let L : Subgroup G := {
     carrier := {x | x ∈ t u.val v.val}
     one_mem' := by simp [t]
-    mul_mem' := fun {_ _} hx hy => hm _ hx _ hy
+    mul_mem' := by
+      intro x y hx hy
+      change y ∈ t u.val v.val at hy
+      simp only [t,List.mem_cons,List.mem_singleton] at hy
+      rcases hy with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
+        simp only [mul_one,←mul_assoc] <;>
+        repeat first | exact hx | apply hU | apply hV
     inv_mem' := fun {_} hx => hi _ hx }
   have hu : u.val ∈ L := by change _ ∈ t u.val v.val; simp [t]
   have hv : v.val ∈ L := by change _ ∈ t u.val v.val; simp [t]

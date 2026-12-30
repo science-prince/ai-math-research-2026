@@ -34,13 +34,13 @@ lemma packing_contradiction {G : Type*} [AddCommGroup G] (H C : Finset G) (d : G
     (hinter : ∀ t : ℕ, (∃ g ∈ H, t < d g) → ∃ u ∈ H, t < d u ∧ d u ≤ t + a)
     (hsum : ∑ j ∈ range k, (level H d j).card = k ^ 2) : False := by
   have hmono {s t : ℕ} (hst : s ≤ t) : level H d s ⊆ level H d t := fun _ h => mem_filter.2 ⟨(mem_filter.1 h).1, (mem_filter.1 h).2.trans hst⟩
-  have all_low (t : ℕ) (h : ¬ ∃ g ∈ H, t < d g) : level H d t = H := filter_true_of_mem fun g hg => le_of_not_gt fun hgt => h ⟨g, hg, hgt⟩
+  have all_low (t) (h : ¬ ∃ g ∈ H, t < d g) : level H d t = H := filter_true_of_mem fun g hg => le_of_not_gt fun hgt => h ⟨g, hg, hgt⟩
   by_cases haz : a = 0
   · subst a
     have h0 : ¬ ∃ g ∈ H, 0 < d g := fun hi => by obtain ⟨_, _, hu, hb⟩ := hinter 0 hi; omega
-    have hfa (t : ℕ) : level H d t = H := all_low t fun ⟨v, hv, _⟩ => h0 ⟨v, hv, by omega⟩
+    have hfa (t) : level H d t = H := all_low t fun ⟨v, hv, _⟩ => h0 ⟨v, hv, by omega⟩
     simp only [hfa, sum_const, card_range, nsmul_eq_mul] at hsum; nlinarith [Nat.mul_le_mul_left k hsize]
-  have hpack (t : ℕ) (hgap : ∀ v ≤ t, ∃ u ∈ H, v < d u ∧ d u ≤ v + a) : ∀ j, (3 * j + 1) * a ≤ t → (j + 1) * C.card ≤ (level H d ((3 * j + 1) * a)).card := by
+  have hpack (t) (hgap : ∀ v ≤ t, ∃ u ∈ H, v < d u ∧ d u ≤ v + a) : ∀ j, (3 * j + 1) * a ≤ t → (j + 1) * C.card ≤ (level H d ((3 * j + 1) * a)).card := by
     intro j; induction j with
     | zero => intro _; simpa using card_le_card fun g hg => mem_filter.2 ⟨hCH hg, hC g hg⟩
     | succ j ih =>
@@ -56,7 +56,7 @@ lemma packing_contradiction {G : Type*} [AddCommGroup G] (H C : Finset G) (d : G
         have hrev := htri (u + z) (-z); rw [add_neg_cancel_right, hneg] at hrev; omega
       have htot := card_le_card (union_subset (hmono (Nat.le_add_right _ _)) hsub)
       rw [card_union_of_disjoint hd, card_image_of_injective _ (add_right_injective _)] at htot; nlinarith
-  have hlevel (t : ℕ) (hat : a ≤ t) (htk : t < k) : 2 * t + 1 ≤ (level H d t).card := by
+  have hlevel (t) (hat : a ≤ t) (htk : t < k) : 2 * t + 1 ≤ (level H d t).card := by
     by_cases hhigh : ∃ g ∈ H, t < d g
     · let j := (t - a) / (3 * a)
       have hdiv := Nat.div_add_mod (t - a) (3 * a); have hrem := Nat.mod_lt (t - a) (by omega : 0 < 3 * a)
@@ -71,8 +71,9 @@ lemma packing_contradiction {G : Type*} [AddCommGroup G] (H C : Finset G) (d : G
     have h2 := sum_le_sum (s := range a) (f := fun _ => 8 * a) (g := fun i => (level H d (a + i)).card) fun i _ =>
       (by omega : 8 * a ≤ C.card).trans (card_le_card fun g hg => mem_filter.2 ⟨hCH hg, (hC g hg).trans (by omega)⟩)
     simp only [sum_const, card_range, nsmul_eq_mul] at h2
-    nlinarith [Nat.mul_pos ha0 ha0]
-  have hstrong (n : ℕ) (hn : 2 * a ≤ n) (hnk : n ≤ k) : n ^ 2 < ∑ j ∈ range n, (level H d j).card := by
+    have : (a+a)^2 < a*(8*a) := by nlinarith [Nat.mul_pos ha0 ha0]
+    omega
+  have hstrong (n) (hn : 2 * a ≤ n) (hnk : n ≤ k) : n ^ 2 < ∑ j ∈ range n, (level H d j).card := by
     induction n, hn using Nat.le_induction with
     | base => exact hfirst
     | succ n hn ih => rw [sum_range_succ]; have := ih (by omega); have := hlevel n (by omega) (by omega); nlinarith
@@ -87,7 +88,7 @@ lemma cyclic_boundary (m : ℕ) (hm : 0 < m) (B R : Finset (ZMod m)) (hr : R.Non
   have hK {z : ZMod m} : z ∈ K ↔ z ∈ H := Set.mem_toFinset
   let a := R.sup (delta B)
   have hBK : B ⊆ K := fun _ h => hK.2 (hb h)
-  have hR (r : ZMod m) (h : r ∈ R) : r ∈ H := AddSubgroup.subset_closure h
+  have hR (r) (h : r ∈ R) : r ∈ H := AddSubgroup.subset_closure h
   obtain ⟨r, hr', heq⟩ := exists_mem_eq_sup R hr (delta B)
   refine ⟨r, hr', ?_⟩
   rw [union_comm B, ← card_sdiff_add_card]
@@ -130,7 +131,7 @@ lemma cyclic_boundary (m : ℕ) (hm : 0 < m) (B R : Finset (ZMod m)) (hr : R.Non
     have hc := card_union_add_card_inter R (R.image Neg.neg)
     rw [card_image_of_injective _ neg_injective] at hc
     dsimp [C]; omega
-  have hD (y : ZMod m) (hy : y ∈ R) : delta X y ≤ a := (hXB y (hR y hy)).le.trans (le_sup hy)
+  have hD (y) (hy : y ∈ R) : delta X y ≤ a := (hXB y (hR y hy)).le.trans (le_sup hy)
   have hC : ∀ z ∈ C, delta X z ≤ a ∧ z ∈ K := by
     intro z hz
     simp only [C,mem_union,mem_image] at hz
@@ -143,19 +144,19 @@ lemma cyclic_boundary (m : ℕ) (hm : 0 < m) (B R : Finset (ZMod m)) (hr : R.Non
   · rintro t ⟨g, hg, hgt⟩; by_contra! hgap
     have hlow : ∀ v ∈ H, delta X v ≤ t := fun v hv => by
       induction hv using AddSubgroup.closure_induction_left with
-      | zero => simp [delta,shift]
+      | zero => simp [delta,shift,sdiff_self]
       | add_left x hx y hy ih =>
         have := hgap (x + y) (hK.2 (H.add_mem (hR x hx) hy)); have := hD x hx; have := delta_add X x y; omega
       | neg_add_cancel x hx y hy ih =>
         have := hgap (-x + y) (hK.2 (H.add_mem (H.neg_mem (hR x hx)) hy)); have := hD x hx
         have htr := delta_add X (-x) y; rw [delta_neg] at htr; omega
     exact (hlow g (hK.1 hg)).not_gt hgt
-  · have hsize (g : ZMod m) : X.card - delta X g = (X.filter fun y => y - g ∈ X).card := by
+  · have hsize (g) : X.card - delta X g = (X.filter fun y => y - g ∈ X).card := by
       have hd := card_sdiff_add_card_inter (shift g X) X
-      rw [shift_card,inter_comm,show X∩shift g X = X.filter (fun y => y-g∈X) from by ext; simp [shift_mem]] at hd
+      rw [shift_card,inter_comm,show X∩shift g X = X.filter (fun y => y-g∈X) from by ext; simp only [mem_inter,mem_filter,shift_mem]] at hd
       unfold delta
       omega
-    have hswap (y : ZMod m) (hy : y ∈ X) : (K.filter fun g => y - g ∈ X).card = X.card := by
+    have hswap (y) (hy : y ∈ X) : (K.filter fun g => y - g ∈ X).card = X.card := by
       have he : K.filter (fun g => y - g ∈ X) = X.image (y - ·) := by
         ext g; refine ⟨fun hg => mem_image.2 ⟨y - g, (mem_filter.1 hg).2, by abel⟩, fun hg => ?_⟩
         obtain ⟨z, hz, rfl⟩ := mem_image.1 hg
@@ -190,10 +191,10 @@ lemma numerical (s p : ℕ) (hp : p < s) : s ^ 2 ≤ 9 * b s p + 2 * (s - p - 1)
     let j := s / 20
     have hjs : j ≤ s := by dsimp [j]; omega
     have hj : 10 ≤ j := by dsimp [j]; omega
-    have early (i : ℕ) (hi : 10 ≤ i) (hij : i ≤ j) : 10 * (i+1) ≤ b s i := by
+    have early (i) (hi : 10 ≤ i) (hij : i ≤ j) : 10 * (i+1) ≤ b s i := by
       induction i, hi using Nat.le_induction with
       | base =>
-        have H (i : ℕ) : b 400 i ≤ b s i := by
+        have H (i) : b 400 i ≤ b s i := by
           induction i with
           | zero => rfl
           | succ i ih => simp only [b]; omega
@@ -328,4 +329,4 @@ theorem OMA.solution : type_of% @Erdos131.erdos_131.variants.elrss := fun N => b
     have hs : (R.card : ℝ) ^ 2 < 9 * N := by exact_mod_cast (show R.card^2 < 9*N by omega)
     rw [←hA,←hRcard]; push_cast
     nlinarith [Real.sq_sqrt (Nat.cast_nonneg N), Real.sqrt_nonneg (N : ℝ)]
-  · simp only [not_nonempty_iff_eq_empty.1 hne,card_empty] at hA; rw [←hA]; positivity
+  · simp only [not_nonempty_iff_eq_empty.1 hne,card_empty] at hA; rw [←hA,Nat.cast_zero]; positivity

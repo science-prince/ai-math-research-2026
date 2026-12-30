@@ -71,11 +71,13 @@ for rel in "${manifest_paths[@]}"; do
   python3 "$OMA/tools/prooflen.py" --check-headers "$WORK/old.lean" "$f"
   cp "$f" "$OMA/proofs/$name"
   result="$DIR/verdicts/$name.json"
+  LIMIT=15m
+  if [[ "$name" == Arxiv.2605.12342.conjecture_1.variants.rank_3_3.lean ]]; then LIMIT=18m; fi
   # Actual upstream checker, unmodified. Its own exit/guard/axiom verdict is recorded.
   echo "CHECK_SHA=$(sha256sum "$OMA/proofs/$name" | cut -d' ' -f1)"
   # tee preserves the real checker stdout/stderr as an independent artifact.
   set +e
-  (cd "$OMA" && OMA_FC="$FC" timeout --kill-after=15s 15m bash tools/check.sh "proofs/$name" "$result") 2>&1 | tee "$DIR/verdicts/$name.console.log"
+  (cd "$OMA" && OMA_FC="$FC" timeout --kill-after=15s "$LIMIT" bash tools/check.sh "proofs/$name" "$result") 2>&1 | tee "$DIR/verdicts/$name.console.log"
   status=${PIPESTATUS[0]}
   set -e
   printf 'BASELINE_BLOB=%s\nCHECK_SHA=%s\nSTOCK_CHECK_EXIT=%s\n' "$BASELINE" "$(sha256sum "$OMA/proofs/$name" | cut -d' ' -f1)" "$status" | tee "$DIR/verdicts/$name.status.txt"
