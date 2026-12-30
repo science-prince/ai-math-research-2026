@@ -32,12 +32,14 @@ theorem OMA.solution : type_of% @Arxiv.«2605.12342».conjecture_1.variants.rank
     mul_mem' := by
       intro x y hx hy
       change y ∈ t u.val v.val at hy
-      simp only [t,List.mem_cons,List.mem_singleton] at hy
+      simp only [t,List.mem_cons,List.not_mem_nil,or_false] at hy
       rcases hy with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
         simp only [mul_one,←mul_assoc] <;>
         repeat first | exact hx | apply hU | apply hV
     inv_mem' := fun {_} hx => hi _ hx }
   have hu : u.val ∈ L := by change _ ∈ t u.val v.val; simp [t]
   have hv : v.val ∈ L := by change _ ∈ t u.val v.val; simp [t]
+  let b' : gammaSubgroup 3 3 := ⟨b,m.mpr hb⟩
+  have hb' : b' ∈ Subgroup.closure {u,v} := by rw [h]; exact Subgroup.mem_top _
   exact hn ((Subgroup.closure_le (K := L.comap (gammaSubgroup 3 3).subtype)).2
-    (by rintro x (rfl|rfl) <;> assumption) (h ▸ Subgroup.mem_top ⟨b,m.mpr hb⟩))
+    (by rintro x (rfl|rfl) <;> assumption) hb')

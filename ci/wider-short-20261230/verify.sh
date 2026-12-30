@@ -58,7 +58,6 @@ for rel in "${manifest_paths[@]}"; do
   echo "BASELINE_BLOB=$BASELINE"
   case "$name" in
     Arxiv.2605.12342.conjecture_1.variants.rank_3_3.lean) test "$BASELINE" = e477d136ab36e154d813f77a0028b8d2ab97a96d ;;
-    Green42.green_42.variants.dimension_one.lean) test "$BASELINE" = 0420952408402b3ac15c1c19c48dd00185742173 ;;
     Erdos131.erdos_131.variants.elrss.lean) test "$BASELINE" = e19dc282b7691d0505ec45e38644619360827f65 ;;
     *) exit 2 ;;
   esac

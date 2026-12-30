@@ -61,8 +61,9 @@ lemma packing_contradiction {G : Type*} [AddCommGroup G] (H C : Finset G) (d : G
     · let j := (t - a) / (3 * a)
       have hdiv := Nat.div_add_mod (t - a) (3 * a); have hrem := Nat.mod_lt (t - a) (by omega : 0 < 3 * a)
       have hjn : (3 * j + 1) * a ≤ t ∧ t < (3 * j + 1) * a + 3 * a := by dsimp [j]; ring_nf at *; omega
-      have hgap : ∀ v ≤ t, ∃ u ∈ H, v < d u ∧ d u ≤ v + a := fun v hv => by obtain ⟨g, hg, hgt⟩ := hhigh; exact hinter v ⟨g, hg, by omega⟩
-      have := hpack t hgap j hjn.1; have := card_le_card (hmono hjn.1); have := Nat.mul_le_mul_left (j + 1) hbig.le
+      obtain ⟨g, hg, hgt⟩ := hhigh
+      have hgap : ∀ v ≤ t, ∃ u ∈ H, v < d u ∧ d u ≤ v + a := fun v hv => hinter v ⟨g, hg, hv.trans_lt hgt⟩
+      have := (hpack t hgap j hjn.1).trans (card_le_card (hmono hjn.1)); have := Nat.mul_le_mul_left (j + 1) hbig.le
       nlinarith [Nat.zero_le (j * a)]
     · rw [all_low t hhigh]; omega
   have ha0 : 0 < a := by omega
@@ -72,11 +73,11 @@ lemma packing_contradiction {G : Type*} [AddCommGroup G] (H C : Finset G) (d : G
       (by omega : 8 * a ≤ C.card).trans (card_le_card fun g hg => mem_filter.2 ⟨hCH hg, (hC g hg).trans (by omega)⟩)
     simp only [sum_const, card_range, nsmul_eq_mul] at h2
     have : (a+a)^2 < a*(8*a) := by nlinarith [Nat.mul_pos ha0 ha0]
-    omega
+    exact this.trans_le (h2.trans (Nat.le_add_left ..))
   have hstrong (n) (hn : 2 * a ≤ n) (hnk : n ≤ k) : n ^ 2 < ∑ j ∈ range n, (level H d j).card := by
     induction n, hn using Nat.le_induction with
     | base => exact hfirst
-    | succ n hn ih => rw [sum_range_succ]; have := ih (by omega); have := hlevel n (by omega) (by omega); nlinarith
+    | succ n hn ih => rw [sum_range_succ]; nlinarith [ih (by omega), hlevel n (by omega) (by omega)]
   exact (hstrong k ha le_rfl).ne hsum.symm
 
 lemma cyclic_boundary (m : ℕ) (hm : 0 < m) (B R : Finset (ZMod m)) (hr : R.Nonempty) (hz : 0 ∈ B)
@@ -108,7 +109,7 @@ lemma cyclic_boundary (m : ℕ) (hm : 0 < m) (B R : Finset (ZMod m)) (hr : R.Non
         exact ⟨fun h => by simpa using H.add_mem h hx, fun h => H.sub_mem h hx⟩
       have hsets : (K \ shift x B) \ (K \ B) = B \ shift x B := by
         ext g
-        have h : g ∈ B → g ∈ K := fun hg => hBK hg
+        have h : g ∈ B → g ∈ K := hBK
         simp only [mem_sdiff]
         tauto
       have hsh : shift x (K \ B) = shift x K \ shift x B := by convert image_sdiff K B (add_right_injective x)
@@ -144,7 +145,7 @@ lemma cyclic_boundary (m : ℕ) (hm : 0 < m) (B R : Finset (ZMod m)) (hr : R.Non
   · rintro t ⟨g, hg, hgt⟩; by_contra! hgap
     have hlow : ∀ v ∈ H, delta X v ≤ t := fun v hv => by
       induction hv using AddSubgroup.closure_induction_left with
-      | zero => simp [delta,shift,sdiff_self]
+      | zero => simp [delta,shift,Finset.sdiff_self]
       | add_left x hx y hy ih =>
         have := hgap (x + y) (hK.2 (H.add_mem (hR x hx) hy)); have := hD x hx; have := delta_add X x y; omega
       | neg_add_cancel x hx y hy ih =>
@@ -154,8 +155,7 @@ lemma cyclic_boundary (m : ℕ) (hm : 0 < m) (B R : Finset (ZMod m)) (hr : R.Non
   · have hsize (g) : X.card - delta X g = (X.filter fun y => y - g ∈ X).card := by
       have hd := card_sdiff_add_card_inter (shift g X) X
       rw [shift_card,inter_comm,show X∩shift g X = X.filter (fun y => y-g∈X) from by ext; simp only [mem_inter,mem_filter,shift_mem]] at hd
-      unfold delta
-      omega
+      exact Nat.sub_eq_of_eq_add' hd.symm
     have hswap (y) (hy : y ∈ X) : (K.filter fun g => y - g ∈ X).card = X.card := by
       have he : K.filter (fun g => y - g ∈ X) = X.image (y - ·) := by
         ext g; refine ⟨fun hg => mem_image.2 ⟨y - g, (mem_filter.1 hg).2, by abel⟩, fun hg => ?_⟩
@@ -189,7 +189,6 @@ lemma numerical (s p : ℕ) (hp : p < s) : s ^ 2 ≤ 9 * b s p + 2 * (s - p - 1)
   by_cases hs : 400 ≤ s
   · have b_mono : Monotone (b s) := monotone_nat_of_le_succ fun i => by rw [b]; omega
     let j := s / 20
-    have hjs : j ≤ s := by dsimp [j]; omega
     have hj : 10 ≤ j := by dsimp [j]; omega
     have early (i) (hi : 10 ≤ i) (hij : i ≤ j) : 10 * (i+1) ≤ b s i := by
       induction i, hi using Nat.le_induction with
@@ -203,7 +202,7 @@ lemma numerical (s p : ℕ) (hp : p < s) : s ^ 2 ≤ 9 * b s p + 2 * (s - p - 1)
         have := ih (by omega); have := b_step s i
         have : 40 ≤ min (2 * (b s i + 1)) (s - i) := le_min (by omega) (by dsimp [j] at *; omega)
         omega
-    have hstart : s ≤ 2 * b s j := by have := early j hj le_rfl; dsimp [j] at *; omega
+    have hjb := early j hj le_rfl
     let r := s - p - 1; change s ^ 2 ≤ 9 * b s p + 2 * r ^ 2
     by_cases hjp : j ≤ p
     · have hafter : (s - j) ^ 2 ≤ 8 * b s p + (s - p) ^ 2 := by
@@ -211,11 +210,11 @@ lemma numerical (s p : ℕ) (hp : p < s) : s ^ 2 ≤ 9 * b s p + 2 * (s - p - 1)
         | base => omega
         | succ q hq ih =>
           specialize ih (by omega); have hm := b_mono hq; have hstep := b_step s q
-          rw [min_eq_right (by omega)] at hstep
+          rw [min_eq_right (by dsimp [j] at hjb hm; omega)] at hstep
           have he : s - q = (s - (q + 1)) + 1 := by omega
           rw [he] at ih hstep; nlinarith
       rw [show s - p = r + 1 by dsimp [r]; omega] at hafter
-      have := Nat.sub_add_cancel hjs
+      have := Nat.sub_add_cancel (show j ≤ s by dsimp [j]; omega)
       have := Nat.mul_self_le_mul_self (by dsimp [j]; omega : 19 * s ≤ 20 * (s - j))
       nlinarith [sq_nonneg ((r : ℤ) - 2), Nat.mul_self_le_mul_self hs]
     · nlinarith [Nat.mul_self_le_mul_self (by dsimp [j, r]; omega : 3 * s ≤ 4 * r)]
@@ -255,7 +254,7 @@ lemma olson {m : ℕ} (hm : 0 < m) (S : Finset (ZMod m)) (hzero : ∀ T ⊆ S, T
         let V := R.erase x; have hV : V ⊂ R := erase_ssubset hx; have hxP : x ∉ P := fun h => disjoint_left.1 hd h hx
         have hins : insert x V = R := insert_erase hx
         have hsum : P.card + R.card = S.card := by rw [← hpart, card_union_of_disjoint hd]
-        have hVcard : V.card + 1 = R.card := card_erase_add_one hx
+        have hVcard := card_erase_add_one hx
         by_cases hdrop : x ∈ AddSubgroup.closure (V : Set (ZMod m))
         · have hgenV : AddSubgroup.closure (R : Set (ZMod m)) ≤ AddSubgroup.closure (V : Set (ZMod m)) := by
             rw [←hins, AddSubgroup.closure_le, coe_insert, Set.insert_subset_iff]
