@@ -2,21 +2,20 @@
 
 - 正式题目：`Green42.green_42.variants.dimension_one`
 - 类型：已有结果的完整 Lean 短证明改进；不宣称首次解答原题。
-- 研究：2026-12-30，北京时间，dot+GPT6.2sol（Wider）。
-- 官方 PR：**不提交此版本**。2026-12-30 17:29 北京时间起，Albert 要求 Shorten 类规范计数至少缩短 10% 才正式投稿；本版本虽原样 stock accepted 并满足上游 5% 门槛（2425 → 2293），但未达新 10% 门槛，仅作为个人阶段成果。原准备的 fork branch [8620f5c7](https://github.com/science-prince/open-math-agents/tree/8620f5c7ba0ac608f8f52422abd1c0db1ccdc3a0) 不再用于正式提交。
-- 署名：归功保留 @Typelin（官方 #181085）、@unbowedgod（#121995）、@Genbox（#50）与 Cohn–Elkies 方法；源文件保留现行原始 Credit/Source。
+- 研究：2026-12-30，北京时间，dot+GPT6.2Sol(max)（Wider）。
+- **V12 达到 Albert 10% 门槛，真实 stock accepted。** 原 V5 2293/2425 的阶段版本在17:29 北京时间新门槛后未投稿；本次已改成经重新实测的精确 V12，2180/2425。官方 PR 正在依当前规则提交，另核链接后更新这里。
+- 署名：保留 @Typelin（官方 #181085）、@unbowedgod（#121995）、@Genbox（#50）和 Cohn–Elkies 方法。源文件保留历史归功。
 
 ## 数学改进
 
-保留原证明的 tent function 与指标函数卷积构造。利用通用 `Set.indicator_smul` 在 Fourier 积分内重写，统一实数标量参数，并直接结合实数范数的定义与等距线性映射的 norm map。原 Cohn–Elkies 一维最优界证书的注册命题保持不变。 不加公理，不弱化命题。
+立足 incumbent 的 tent function 与指标函数卷积证书，以 Dirac 特征函数的积分直接推导特例，统一实数内积/复数乘法交换次序并消除多余中间恒等式。保留全部数学条件和注册命题。没有额外公理、sorry 或 native_decide。
 
 ## 核验
 
-实际官方 `tools/prooflen.py` 规范计数 **2425 → 2293**（减少 132 字符、约 5.44%），满足至少 5% 与 20 字符门槛，无缺失 Credit/Source 行。当前原证明 blob `0420952408402b3ac15c1c19c48dd00185742173`。
+实际原样官方 `tools/prooflen.py` 规范计数 **2425 → 2180**（减少 245 字符、约 10.103%），满足用户≥10%及官方≥20字符，无缺失 Credit/Source 行。投稿前再次核 current main proof blob `0420952408402b3ac15c1c19c48dd00185742173` 不变；正式 exact open PR title search 0，个人仅此 existing #462。
 
-用户授权的免费 CircleCI pipeline 598 / job41 原样官方 checker 的独立 verdict JSON 为 **accepted**，`OMA guard: ok`，只依赖 `propext, Classical.choice, Quot.sound`。同批 rank 文件未编译导致总 job 失败，不影响本文件的独立 accepted verdict。单项时间字段暂未读取，不声称其耗时。
-
-- 测试源码 SHA-256 `deabdc5eb57418022c1d58242bf6c10ac721e7695686c6aac0c77b6b5e2f1447`，git blob `2db01641e653a74b4bae1eecff40852bce038015`。
-- CI commit `fb763a7eaf1695db6bd541138367dc8947ff2862`，OMA snapshot `e6fe8c84e9b3ed369b87b0af465130b40db90468`，原样 checker blob `d399e72ec239fd59ca92b7bc720d42580d471c12`，FC pin `9097e2f90e66d2f6244209cb1c07f7120d17ec53`，Lean 4.33.1。
-- [原始 stock verdict artifact](https://output.circle-artifacts.com/output/job/ba5bec00-b756-417a-8029-0ea08b064b1b/artifacts/0/exact-stock-verdicts/Green42.green_42.variants.dimension_one.lean.json)；JSON 与其中 checker log 同目录保留。
-- 复验：在上述 OMA 与 FC pin（已取 Mathlib cache）把 exact Lean 源复制至 `proofs/Green42.green_42.variants.dimension_one.lean`，执行 `OMA_FC=/path/to/formal-conjectures bash tools/check.sh proofs/Green42.green_42.variants.dimension_one.lean verdict.json`。
+- 真实 CircleCI pipeline 637 / job45 单项 `STOCK_CHECK_EXIT=0`, verdict **accepted**, `OMA guard: ok`, 仅允许 `propext, Classical.choice, Quot.sound`。同 job 另外两题拒绝不影响此单项已实际通过。总计 292.12s（lint 0.28, prepare 0.63, build 255.79, Lean 35.13, audit 0.29）。
+- 测试源码 SHA-256 `675707a3d0c2c2c1c348d3a5bee30ddd1d0bd9f318bf0af7ddfd5ad19ca1cf78`，git blob `89e7a2e088ba3a6de197535961b29e409a71cdad`。
+- CI commit `4e6ba7488edefcb187d8be8958127335540a34bf`，OMA snapshot `e6fe8c84e9b3ed369b87b0af465130b40db90468`，原样 checker blob `d399e72ec239fd59ca92b7bc720d42580d471c12`，FC pin `9097e2f90e66d2f6244209cb1c07f7120d17ec53`，Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`，Lean 4.33.1。
+- [实际 CircleCI job](https://app.circleci.com/workflow/b79ea478-3264-4e3b-a53c-a1e3f587a202/job/daeaa5a2-acd7-4d2a-a1d9-cf613fa4a74d)，下载 primary step完整日志 78286 bytes SHA-256 `f877e54661eec67e2eab96b963414ce0d29b0b39fe38f85274d8ce07bdf1d927`。本题原始 stock JSON 行与实际本题日志原样保留同目录。
+- 复验：在上述 OMA 与 FC pin（已取 Mathlib cache）把 exact Lean 源复制至 `proofs/Green42.green_42.variants.dimension_one.lean`，执行 `OMA_FC=/path/to/formal-conjectures bash tools/check.sh proofs/Green42.green_42.variants.dimension_one.lean verdict.json`。不要为普通 linter warning 修改已获核验的源码。
