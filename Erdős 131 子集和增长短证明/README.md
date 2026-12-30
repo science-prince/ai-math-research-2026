@@ -3,7 +3,7 @@
 - 正式题目：`Erdos131.erdos_131.variants.elrss`
 - 类型：已有结果的完整 Lean 短证明改进；不宣称首次解答原题。
 - 研究：2026-12-30，北京时间，dot+GPT6.2sol（Wider）。
-- 官方 PR：已完成 exact stock 验证并准备独立单文件 branch [efb1b1c6](https://github.com/science-prince/open-math-agents/tree/efb1b1c6e6a7d7a462a0549684057b877d1012d1)；截至归档时浏览器 renderer 故障，真实官方 PR 尚待创建或确认，暂不声称已正式投稿。
+- 官方 PR：**不提交此版本**。2026-12-30 17:29 北京时间起，Albert 要求 Shorten 类规范计数至少缩短 10% 才正式投稿；本版本虽原样 stock accepted 并满足上游 5% 门槛（16626 → 15717），但未达新 10% 门槛，仅作为个人阶段成果。原准备的 fork branch [efb1b1c6](https://github.com/science-prince/open-math-agents/tree/efb1b1c6e6a7d7a462a0549684057b877d1012d1) 不再用于正式提交。
 - 署名：原 Lean 证明贡献归 @JaviSoto（官方 PR #2793）；原数学分解依 J. E. Olson, “Sums of sets of group elements” (Acta Arithmetica 28, 1975)。原稿所有现存署名与来源保持不变。
 
 ## 数学改进
