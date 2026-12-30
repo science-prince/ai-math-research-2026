@@ -1,24 +1,24 @@
 version: 2.1
 jobs:
-  cubic_concrete_adapters:
+  cubic_actual_joint_minor:
     docker:
       - image: cimg/python:3.12
     resource_class: large
     steps:
       - checkout
       - run:
-          name: Pinned Lean concrete cubic adapters (not stock)
+          name: Pinned concrete shared minor assembly and adapter (not stock)
           no_output_timeout: 6m
           command: |
-            mkdir -p ci/deeper-mathlib-20261230/verdicts
+            mkdir -p ci/deeper-concrete-minor-20261230/verdicts
             set -o pipefail
-            timeout --signal=TERM --kill-after=10s 11m bash ci/deeper-mathlib-20261230/run.sh 2>&1 | tee ci/deeper-mathlib-20261230/verdicts/whole.console.log
+            timeout --signal=TERM --kill-after=10s 11m bash ci/deeper-concrete-minor-20261230/run.sh 2>&1 | tee ci/deeper-concrete-minor-20261230/verdicts/whole.console.log
       - store_artifacts:
-          path: ci/deeper-mathlib-20261230/verdicts
+          path: ci/deeper-concrete-minor-20261230/verdicts
 workflows:
-  concrete-adapter-oneoff:
+  concrete-shared-minor-oneoff:
     jobs:
-      - cubic_concrete_adapters:
+      - cubic_actual_joint_minor:
           filters:
             branches:
               only: ci/deeper-mathlib-20261230
