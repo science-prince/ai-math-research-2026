@@ -1,0 +1,17 @@
+ec18a6ce5294d5ddc13c998ec122b136d7814e2050b811a7b5b814fd83da3d12  -
+'WiderPureGap.slide' depends on axioms: [propext, Quot.sound]
+'WiderPureGap.half_complement' depends on axioms: [propext, Quot.sound]
+'WiderPureGap.step' depends on axioms: [propext, Quot.sound]
+'WiderPureGap.first_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderPureGap.contact_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderPureGap.negative_run_bound' depends on axioms: [propext, Quot.sound]
+'WiderPureGap.label_representative' depends on axioms: [propext, Quot.sound]
+'WiderPureGap.label_move_one' depends on axioms: [propext, Quot.sound]
+'WiderPureGap.label_move_two' depends on axioms: [propext, Quot.sound]
+
+real	1m46.843s
+user	0m5.557s
+sys	0m27.121s
+LEAN_EXIT=0
+
+EXIT 0
