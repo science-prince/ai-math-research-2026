@@ -1,0 +1,15 @@
+CircleCI pipeline 598 / job41, commit fb763a7eaf1695db6bd541138367dc8947ff2862, workflow a497a7f7-3d4e-4a9f-beec-ff0a18215e4d. Docker Large, job 08:51:04–09:02:38 UTC; reported 11m33s. Outer job exit1 due unrelated rank file. Actual individual JSON from artifact listing: accepted.
+Stable artifact URL: https://output.circle-artifacts.com/output/job/ba5bec00-b756-417a-8029-0ea08b064b1b/artifacts/0/exact-stock-verdicts/Arxiv.2607.27197.maxwell_conjecture.variants.two_charges.lean.json
+Baseline blob dadac66e9d22d3e0a39bdcaa67523a3c47db1301, canonical 2555→2418 (independent actual upstream Python scanner; headers preserved). Exact CI source blob 6ed4bb6b883347e798489dabd1ddb6accab9c4c6, SHA256 52b5daecf9c25ac268ff655090dcf66d6474e5f04ce1c8ca4b472efd4dc1dd8a; source read back from exact CI commit and equals source on official PR branch. Original checker is pinned in CI script (no modifications).
+Raw individual checker log (JSON log field):
+OMASubmission_922.lean:47:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_922.lean:47:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMA guard: ok
+OMA_AUDIT_833d6a6dc9a3029cd515151b325f13a8
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Exact desk response HTTP503, error code 1102; official protocol permits checked PR. Official current #181 open (3414 canonical chars) does not qualify as shortening. Personal main README and exact PR search no duplicate. No single-file console timing or explicit exit code reconstructed.
