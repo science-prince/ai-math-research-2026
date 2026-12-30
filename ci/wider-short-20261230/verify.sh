@@ -50,16 +50,20 @@ for rel in "${manifest_paths[@]}"; do
   f="$DIR/$rel"
   name=$(basename "$f")
   echo "===== $name ====="
-  # Baseline taken verbatim at same official snapshot, before replacement.
-  git -C "$OMA" show "HEAD:proofs/$name" > "$WORK/old.lean"
-  BASELINE=$(git -C "$OMA" hash-object "$WORK/old.lean")
+  # Reuse exact baseline content already fetched before the rate-limit cooldown.
+  # Hash the cached bytes and compare with the actual pinned upstream tree entry.
+  # This does not fetch any new upstream content or change the original checker.
+  BASELINE_SRC="$DIR/baselines/$name"
+  BASELINE=$(git -C "$OMA" rev-parse "HEAD:proofs/$name")
   echo "BASELINE_BLOB=$BASELINE"
   case "$name" in
-    Erdos210.erdos_210.variants.seven.lean) test "$BASELINE" = d19841b5e0eeeff38eeea674a336fecdb111da4b ;;
-    AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga.lean) test "$BASELINE" = 5bca1d6f2a1f0aeea0799ca3648356d1a9e3c155 ;;
     Arxiv.2605.12342.conjecture_1.variants.rank_3_3.lean) test "$BASELINE" = e477d136ab36e154d813f77a0028b8d2ab97a96d ;;
+    Green42.green_42.variants.dimension_one.lean) test "$BASELINE" = 0420952408402b3ac15c1c19c48dd00185742173 ;;
+    Erdos131.erdos_131.variants.elrss.lean) test "$BASELINE" = e19dc282b7691d0505ec45e38644619360827f65 ;;
     *) exit 2 ;;
   esac
+  test "$(git -C "$OMA" hash-object "$BASELINE_SRC")" = "$BASELINE"
+  cp "$BASELINE_SRC" "$WORK/old.lean"
   python3 "$OMA/tools/prooflen.py" "$WORK/old.lean" "$f" | tee "$DIR/verdicts/$name.length.txt"
   grep -q '^shorter ' "$DIR/verdicts/$name.length.txt"
   # Owner's 10% canonical shortening requirement is stricter than upstream's 5%.
