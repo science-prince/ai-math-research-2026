@@ -1,0 +1,12 @@
+FIRST ORIGINAL JS ACTUAL EXIT137, after four cases
+CASE 4 [0,1] W [2,2,8,8,26,32] d [[2,4],[8,4],[26,2],[32,2]] num/marked 88 92 ambiguous 4 mu -30
+CASE 4 [1,2] W [2,8,8,26,32,32] d [[2,2],[8,4],[26,2],[32,4]] num/marked 88 92 ambiguous 4 mu -30
+CASE 5 [0,1,2] W [2,2,8,8,32,32,128,154] d [[2,6],[8,6],[32,6],[128,3],[154,3]] num/marked 1059 1075 ambiguous 16 mu -630
+CASE 6 [0,1,2,3] W [2,2,8,8,32,32,128,128,512,666] d [[2,8],[8,8],[32,8],[128,8],[512,4],[666,4]] num/marked 16533 16601 ambiguous 68 mu -22680
+
+SECOND JS CACHE-MITIGATION ACTUAL EXIT137, after three cases
+CASE 4 [0,1] W [2,2,8,8,26,32] d [[2,4],[8,4],[26,2],[32,2]] num/marked 88 92 ambiguous 4 mu -30
+CASE 4 [1,2] W [2,8,8,26,32,32] d [[2,2],[8,4],[26,2],[32,4]] num/marked 88 92 ambiguous 4 mu -30
+CASE 5 [0,1,2] W [2,2,8,8,32,32,128,154] d [[2,6],[8,6],[32,6],[128,3],[154,3]] num/marked 1059 1075 ambiguous 16 mu -630
+
+Final revision with ordered recurrence and per-fiber cache removal actually completed EXIT0, separate success log.

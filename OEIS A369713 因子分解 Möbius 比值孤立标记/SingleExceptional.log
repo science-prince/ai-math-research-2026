@@ -1,0 +1,9 @@
+Actual replay (Python 3 and Node.js 24.24.0) of SingleExceptional.py and SingleExceptional.js, executed in memory because workspace read-only. Python ran with python3 -u -c followed by exact source text; Node ran with node -e followed by source without its shebang. Both exit 0. The initial node -e attempt including the shebang failed at parser before execution; the corrected invocation below is the actual successful check.
+
+PYTHON EXIT 0
+cases=2066 collision=264 digest=01844829991452d062e3028893b3a8e44675ed8e1f2356f6a94f34939127df74
+n<=100000 distinct_n=37 new_families=99 max_at_n=(65536, 11)
+
+JAVASCRIPT EXIT 0
+cases=2066 collision=264 digest=01844829991452d062e3028893b3a8e44675ed8e1f2356f6a94f34939127df74
+n<=100000 distinct_n=37 new_families=99 max_at_n=(65536, 11)
