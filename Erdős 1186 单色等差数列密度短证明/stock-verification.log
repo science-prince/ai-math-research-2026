@@ -1,0 +1,20 @@
+CircleCI pipeline #585, job39, workflow b6f5cd49-0c25-49aa-bbd9-a4a50edca231.
+Runner: standard large Docker cimg/python:3.12; Python 3.12.16. Job duration 12m12s (all four proofs), command 12m6s. Mixed outcome overall exit1 due other 3 unrelated candidates; this exact file's stock checker exit0.
+Artifact page: https://app.circleci.com/pipelines/gh/science-prince/ai-math-research-2026/585/workflows/b6f5cd49-0c25-49aa-bbd9-a4a50edca231/jobs/39/artifacts
+Stable artifact URL: https://output.circle-artifacts.com/output/job/09e9bc95-5c57-4165-be36-8c59ddbbb9bd/artifacts/0/exact-stock-verdicts/Erdos1186.erdos_1186.variants.van_der_waerden.lean.json
+Exact job source commit: 6cffdb32ebbdb2ded3f87ea5c22daee8ff93ba0c
+OMA_SNAPSHOT=e6fe8c84e9b3ed369b87b0af465130b40db90468
+CHECKER_BLOB=d399e72ec239fd59ca92b7bc720d42580d471c12
+FC_PIN=9097e2f90e66d2f6244209cb1c07f7120d17ec53 TOOLCHAIN=leanprover/lean4:v4.33.1
+Mathlib cache downloaded and decompressed complete 8690/8690.
+Exact console block (transcribed from live log):
+===== Erdos1186.erdos_1186.variants.van_der_waerden.lean =====
+BASELINE_BLOB=6c0993510afee4f94894037ef44951ac0426f459
+shorter 3324 3670
+CHECK_SHA=4330e099a94973bc52a8f0314937e6db6946f3acbcc79753bbf8c36f6d9853cc
+check times: lint=0.27 prepare=0.64 build=13.49 lean=14.11 audit=0.32 total=28.84
+STOCK_CHECK_EXIT=0
+{"file": "proofs/Erdos1186.erdos_1186.variants.van_der_waerden.lean", "type": "proof", "problem": "Erdos1186.erdos_1186.variants.van_der_waerden", "ok": true, "kind": "known", "polarity": "proof", "theorem": "OMA.solution", "imports": "FormalConjectures.ErdosProblems.«1186»", "errors": [], "target": "type_of% @Erdos1186.erdos_1186.variants.van_der_waerden", "decl": "Erdos1186.erdos_1186.variants.van_der_waerden", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "log": "OMA guard: ok\nOMA_AUDIT_c8050e6d18776087ae74265220ec9f95\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"}
+
+Raw artifact reread in browser from explicit job39 artifact listing and parsed exact accepted JSON; no credentials or expiring signed links retained.
+Latest official preflight 08:08 UTC: upstream main=6e81b3de8f05b93b3292d7d91942d002f413d424, baseline proof blob unchanged; checker/lint/prooflen/catalog blob unchanged. Actual canonical length 3670→3324 True; missing credit/source headers []; candidate SHA exact. Official exact title search 0; prior open long attempts root checked do not qualify. Personal README and exact PR query no duplicate. Exact shorter=1 lease request on desk got HTTP503 error code 1102. Official protocol allows valid checked PR despite 503; Lease: none.
