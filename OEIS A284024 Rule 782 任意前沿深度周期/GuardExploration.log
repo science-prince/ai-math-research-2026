@@ -1,0 +1,33 @@
+Actual N=7000 quadrant engine: $ python GuardQuadrant.py 7000
+0 guard {} switch {} bad [] clock [] elapsed 0.0
+1000 guard {(0, 0, 0, 0): 244, (1, 0, 0, 0): 243} switch {(1, 1): 487} bad [] clock [] elapsed 0.67
+2000 guard {(0, 0, 0, 0): 494, (1, 0, 0, 0): 493} switch {(1, 1): 987} bad [] clock [] elapsed 2.87
+3000 guard {(0, 0, 0, 0): 744, (1, 0, 0, 0): 743} switch {(1, 1): 1487} bad [] clock [] elapsed 7.17
+4000 guard {(0, 0, 0, 0): 994, (1, 0, 0, 0): 993} switch {(1, 1): 1987} bad [] clock [] elapsed 14.25
+5000 guard {(0, 0, 0, 0): 1244, (1, 0, 0, 0): 1243} switch {(1, 1): 2487} bad [] clock [] elapsed 25.49
+6000 guard {(0, 0, 0, 0): 1494, (1, 0, 0, 0): 1493} switch {(1, 1): 2987} bad [] clock [] elapsed 42.42
+7000 guard {(0, 0, 0, 0): 1744, (1, 0, 0, 0): 1743} switch {(1, 1): 3487} bad [] clock [] elapsed 63.91
+EXIT=0
+
+Actual N=1800 independent packed engine: $ node -e "$(cat GuardPacked.js)" 1800
+{"N":1800,"guards":{"1000":443,"0000":444},"switches":{"11":887},"fail":[],"clockfail":[],"elapsedMs":49537}
+EXIT=0
+
+Synthetic free-boundary patch: $ python GuardFreeBoundary.py 18 150 120000 2 48
+BMC 18 150 120000 2 48 172 1269746
+VERDICT 1 elapsed 0.7819396179984324
+BOUNDARY_WORDS [0, 348500, 131106, 345364, 164480, 83268, 131240, 65872, 131208, 21572, 2208, 70724, 128, 70992, 141992, 5444, 166536, 1024, 131618, 65616, 131200, 70992, 172072, 21524, 2216, 344080, 34952, 266324, 10920, 17428, 172704, 65812, 32778, 16388, 33408, 17744, 139784, 1028, 133760, 5120, 133792, 66836, 174634, 16384, 133120, 86036, 2720, 1348] BAD [(186, 'guard', (1, 1, 1, 0)), (193, 'clock', 0), (194, 'clock', 0), (195, 'clock', 1), (196, 'clock', 1), (197, 'clock', 0), (198, 'clock', 0)] MODEL_SHA 6911bb3c1876d1167fab70de59eab16020664bd9a785e2d2361ee006ab696af0
+EXIT=0
+This is not a genuine CA orbit. Only the mature axis+checkerboard pairing and symmetric fixed patch are imposed; arbitrary exterior words supplied after t=150. No proof/official/Lean verdict; the native libz3 SAT solution was independently replayed in the script as a literal scalar update.
+
+Horn spacer R18 timeout canceled, no verdict:
+HORN 18 150 90000 2 172 82255
+Error: canceled
+EXIT=1
+
+Synthetic free boundary additionally enforces the official R1 eight-bit allowed core code at every time: $ python GuardFreeBoundaryAllPrior.py 18 150 120000 2 48
+BMC 18 150 120000 2 48 172 1359955
+VERDICT 1 elapsed 1.0517980660079047
+BOUNDARY_WORDS [0, 66900, 546, 20484, 33288, 1092, 40960, 65616, 131752, 17684, 133632, 345424, 174594, 344340, 133632, 282884, 33280, 65536, 139434, 345424, 139274, 87376, 166560, 5380, 8736, 348436, 512, 349200, 172032, 336, 166432, 276, 174592, 21508, 174600, 4180, 172032, 1364, 166560, 1348, 163968, 83012, 131616, 349268, 163976, 70656, 2048, 17408] BAD [(186, 'guard', (1, 1, 1, 0)), (193, 'clock', 0), (194, 'clock', 0), (195, 'clock', 1), (196, 'clock', 1), (197, 'clock', 0), (198, 'clock', 0)] MODEL_SHA f43ee5e4e86d4dadad09f9d89a66c5a124fd271b0f37fb0992a35e055c9a0a5e
+EXIT=0
+The explicit boundary model and scalar replay also checked the exact allowed core code on every step. Still not the actual trajectory or a refutation of the original CA.
