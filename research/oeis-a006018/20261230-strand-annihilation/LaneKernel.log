@@ -1,0 +1,17 @@
+Lean version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Source SHA256 c8079a42417a9f3ce7db83584fe5b5cccd3b94a7709f014a908637ae6fda8142
+'WiderLastLane.scalar_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderLastLane.replay_seen' depends on axioms: [propext]
+'WiderLastLane.duplicate_irrelevant' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.no_future_clears' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.replay_parity' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.complete_even_dead' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.lane_inverse' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.event_order' depends on axioms: [propext, Quot.sound]
+'WiderLastLane.gap_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WiderLastLane.both_or_clear' does not depend on any axioms
+LEAN_EXIT=0
+
+real	0m44.464s
+user	0m3.876s
+sys	0m10.308s

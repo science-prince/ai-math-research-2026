@@ -1,0 +1,7 @@
+{"earlier6P":3600,"total":2048,"len":272}
+{"census":{"0":{"orbits":268,"states":2036},"1":{"orbits":4,"states":12}},"digest":"c0218d6c92627961acc7e3afb91ca3861754983f682c6625374aa9f940e554f1","genuine":{"ref":518,"orbits":[518,1754],"pop":10,"ancestor":518,"r":7200,"bad":false,"got":66,"missing":0,"genuine":true},"exceptions":[{"ref":138,"orbits":[138],"pop":2,"ancestor":138,"r":3600,"bad":false,"got":65,"missing":1,"genuine":false},{"ref":648,"orbits":[648],"pop":4,"ancestor":648,"r":3600,"bad":false,"got":65,"missing":1,"genuine":false},{"ref":1367,"orbits":[1367],"pop":3,"ancestor":1335,"r":3600,"bad":false,"got":65,"missing":1,"genuine":false},{"ref":1877,"orbits":[1877],"pop":3,"ancestor":1845,"r":3600,"bad":false,"got":65,"missing":1,"genuine":false}]}
+{"alternatives":[[138,1,4,3,138],[648,1,4,3,648],[2698,1,4,5,648],[1367,1,6,7,1367],[1877,1,6,7,1877],[2187,1,6,5,138],[2697,1,6,5,648],[2700,1,6,5,648],[1335,1,8,7,1367],[1383,1,8,7,1367],[1845,1,8,7,1877],[1893,1,8,7,1877]],"originalPop":7}
+
+real	0m0.316s
+user	0m0.296s
+sys	0m0.097s
