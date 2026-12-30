@@ -1,0 +1,9 @@
+V2 source SHA256 5be85ebab864433333abd41e65ed1b4f684520ae469c5911c50152a7f04d1693
+Portable Lean 4.33.1 strict invocation: lean --stdin -DwarningAsError=true (exact V2 stdin)
+'FifthFamilyH6.earlyCarry' does not depend on any axioms
+'FifthFamilyH6.carryFormula' depends on axioms: [propext, Quot.sound]
+'FifthFamilyH6.highFormula' depends on axioms: [propext, Quot.sound]
+'FifthFamilyH6.population' depends on axioms: [propext, Quot.sound]
+'FifthFamilyH6.positiveMixedDecrease' depends on axioms: [propext, Quot.sound]
+LEAN_EXIT=0
+V1 used an incorrect truncating natural-number expression for intermediate b+h−2h and failed EXIT1. V2 orders additions before subtraction, preserving the intended integer count; all five theorem audits passed, no sorryAx. This is a portable kernel check of the early four Boolean controls, carry recurrence, exact population arithmetic and strict decrease. It is not a formalization of the full parking-to-mex bridge or an official stock checker.
