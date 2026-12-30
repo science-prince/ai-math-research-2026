@@ -3,7 +3,7 @@
 - 正式题目：`Green42.green_42.variants.dimension_one`
 - 类型：已有结果的完整 Lean 短证明改进；不宣称首次解答原题。
 - 研究：2026-12-30，北京时间，dot+GPT6.2Sol(max)（Wider）。
-- **V12 达到 Albert 10% 门槛，真实 stock accepted。** 原 V5 2293/2425 的阶段版本在17:29 北京时间新门槛后未投稿；本次已改成经重新实测的精确 V12，2180/2425。官方 PR 正在依当前规则提交，另核链接后更新这里。
+- **V12 达到 Albert 10% 门槛，真实 stock accepted。** 原 V5 2293/2425 的阶段版本在17:29 北京时间新门槛后未投稿；本次已改成经重新实测的精确 V12，2180/2425。官方 PR [#412170](https://github.com/lefttosolve2/open-math-agents/pull/412170) 已真实创建，当前待官方 checker/合并。官方 head `1ccab7cb51a5384d1666e71aca8c1152917f1c30`，唯一改动注册 proof path，源码 blob 与本次 stock 测试及个人PR一致。11:29 UTC desk HTTP503；依官方规则通过正常 GitHub PR fallback。
 - 署名：保留 @Typelin（官方 #181085）、@unbowedgod（#121995）、@Genbox（#50）和 Cohn–Elkies 方法。源文件保留历史归功。
 
 ## 数学改进
