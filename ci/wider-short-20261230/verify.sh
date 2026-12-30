@@ -62,6 +62,8 @@ for rel in "${manifest_paths[@]}"; do
   esac
   python3 "$OMA/tools/prooflen.py" "$WORK/old.lean" "$f" | tee "$DIR/verdicts/$name.length.txt"
   grep -q '^shorter ' "$DIR/verdicts/$name.length.txt"
+  # Owner's 10% canonical shortening requirement is stricter than upstream's 5%.
+  awk '{ exit !($2 * 10 <= $3 * 9) }' "$DIR/verdicts/$name.length.txt"
   python3 "$OMA/tools/prooflen.py" --check-headers "$WORK/old.lean" "$f"
   cp "$f" "$OMA/proofs/$name"
   result="$DIR/verdicts/$name.json"

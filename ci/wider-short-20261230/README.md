@@ -1,3 +1,3 @@
-# Isolated stock verification, fourth batch
+# Isolated verification, owner ≥10% threshold
 
-This branch verifies exact shorter proofs N181 (seven), N186 (strong Giuga), N187 (rank 3,3 V8), in that order. No previous accepted candidate is rerun. Official pinned checker is not modified; each item has a 15-minute outer timeout. Both actual checker stdout/stderr and exit status are retained as artifacts. No credentials or deployment.
+Only N187 rank_(3,3) V12 (1784→1599 canonical chars, 10.37%) is verified. Previous candidates are not rerun. Original pinned checker unchanged; 15-minute item limit, 18-minute no-output. Actual stdout/stderr and exact status artifacts preserved. This branch performs verification only, no credentials or submission.
