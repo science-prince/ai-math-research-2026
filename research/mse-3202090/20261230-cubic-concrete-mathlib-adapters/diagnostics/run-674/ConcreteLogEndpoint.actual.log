@@ -1,0 +1,17 @@
+/home/circleci/project/ci/deeper-mathlib-20261230/ConcreteLogEndpoint.lean:27:4: error: Type mismatch: After simplification, term
+  Real.exp_bound' hz0 hz1
+    (have this := of_decide_eq_true (id (Eq.refl true));
+    this)
+ has type
+  Real.exp z ≤ ∑ m ∈ range 14, z ^ m / ↑m.factorial + z ^ 14 * (↑14 + 1) / (↑(Nat.factorial 14) * ↑14)
+but is expected to have type
+  Real.exp z ≤ ∑ j ∈ range 14, z ^ j / ↑j.factorial + z ^ 14 * 15 / (↑(Nat.factorial 14) * 14)
+/home/circleci/project/ci/deeper-mathlib-20261230/ConcreteLogEndpoint.lean:31:36: error: No goals to be solved
+'CubicConcreteLogEndpoint.exp_split_upper14' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicConcreteLogEndpoint.real_log_lt_of_exp_neg_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogEndpoint.tangent_first_decimal_endpoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CubicConcreteLogEndpoint.sample_q_log_lower750' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ConcreteLogEndpoint ACTUAL_EXIT=1 NANOSEC=4347975847

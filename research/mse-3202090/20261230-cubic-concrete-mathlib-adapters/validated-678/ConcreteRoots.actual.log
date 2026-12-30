@@ -1,0 +1,19 @@
+/home/circleci/project/ci/deeper-mathlib-20261230/ConcreteRoots.lean:12:0: warning: Definition `realEmbedding` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/home/circleci/project/ci/deeper-mathlib-20261230/ConcreteRoots.lean:22:0: warning: Definition `complexMagnitude` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/home/circleci/project/ci/deeper-mathlib-20261230/ConcreteRoots.lean:31:0: warning: Definition `actualComplexOps` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/home/circleci/project/ci/deeper-mathlib-20261230/ConcreteRoots.lean:52:0: warning: Definition `realRadicals` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'CubicConcreteRoots.realEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteRoots.complexMagnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteRoots.actualComplexOps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteRoots.ordinary_positive_cuberoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteRoots.realRadicals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteRoots.concrete_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConcreteRoots ACTUAL_EXIT=0 NANOSEC=8579518526
