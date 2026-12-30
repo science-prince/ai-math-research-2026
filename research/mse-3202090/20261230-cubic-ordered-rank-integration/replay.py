@@ -5,7 +5,7 @@ import hashlib
 import sys
 
 if len(sys.argv)!=5:
-    raise SystemExit("usage: replay.py CubicOrderedAlgebra.lean CubicLaurentBinomialRank.lean CubicLaurentPermutationWindow.lean CubicOrderedRankAdapter.lean")
+    raise SystemExit("usage: replay.py CubicOrderedAlgebra.lean CubicLaurentBinomialRankLean.lean CubicLaurentPermutationWindow.lean CubicOrderedRankAdapter.lean")
 
 def strip_import(s):
     prefix=b"\nimport Init\n"
