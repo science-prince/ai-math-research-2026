@@ -1,0 +1,16 @@
+Source checksum: 21b51ed6080e7b0ad12bd8190659557c52342ab5ea5603d48923ab88ba23ee5a  -
+'WiderD2.flags_period' depends on axioms: [propext, Quot.sound]
+'WiderD2.iter_blocks' depends on axioms: [propext, Quot.sound]
+'WiderD2.ulong_past' depends on axioms: [propext, Quot.sound]
+'WiderD2.invariant_pred' depends on axioms: [propext, Quot.sound]
+'WiderD2.longFlag_period' depends on axioms: [propext, Quot.sound]
+'WiderD2.slide_increase' depends on axioms: [propext, Quot.sound]
+'WiderD2.visit_between' depends on axioms: [propext, Quot.sound]
+'WiderD2.window_range' depends on axioms: [propext, Quot.sound]
+'WiderD2.lane_translate' depends on axioms: [propext, Quot.sound]
+'WiderD2.label_contact_jump' depends on axioms: [propext, Quot.sound]
+LEAN_EXIT=0
+
+real	1m13.909s
+user	0m5.433s
+sys	0m18.480s
