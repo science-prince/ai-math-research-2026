@@ -2,6 +2,15 @@
 
 **Scope:** mse-3202090.R1.H2.R3.H1, not the sibling H2 or the original all-exponent question. This is a paper argument plus independently replayed exact finite computations, not a stock Lean proof or official acceptance. The original full problem remains outside this proof.
 
+## Recommended minimal replay
+
+The [sharpened 1000-radius argument](OneBillionCubicClosure.md) gives **q < 1,000,000,000**. It uses the same direct determinant with a sharper row-error inequality and one independently audited exact parameter set. Therefore the [portable low-base dual replay](../20261230-low-base-dual-portability/README.md) is the **only** large-data computation needed to recheck the complete mathematical leaf: 42 matched blocks, 6,354,932 relevant prime bases, zero surviving exponent classes, and 23.553 seconds in the recorded two-worker run. The other base intervals are historical optional evidence and the broader earlier route.
+
+    python OneBillionCubicClosure.py
+    node OneBillionCubicClosure.js
+
+These two short exact margin replays are independent; their raw actual logs are included. Replaying the base run itself is documented in the linked low-base directory.
+
 ## 1. Exact registered statement and odd branch
 
 The [official parent source](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/mse-3202090.R1.H2.R3.lean), observed Git blob `f95665cffb41a1df7339fb7e8b39c790b3473124`, defines H1 and proves `local_test`. In H1, p is floor cube-root(q^m)+1, p and q are distinct odd primes, m>=14, gcd(3,m)=1 and m is not 1 modulo 6. Consequently q^m<p^3 and p,q are coprime. The latter facts, the given divisibility and size hypotheses, and failure of the desired noncongruence give the exact cubic equation
@@ -29,7 +38,7 @@ For each auxiliary prime ell and base q, the necessary test is q^m-q mod ell in 
 
 The implementations start with classes 2,4 modulo 6, and lift to all classes at each divisible larger period. If lcm stage P is a multiple of the preceding period D, classes e are lifted to e+jD for every 0<=j<P/D. Each auxiliary prime is used only once its period ell-1 divides the current period; the last lift goes through 6983776800. Exhaustive DFS and independent BFS agree on an empty surviving set for every listed prime base. The finite residue classes therefore exclude all positive even m with those congruences, not merely m below the final period or any finite bound. Every prime on the q=1 mod 24 grid is retained by the segmented primality markings. There is no eligible prime below 25.
 
-The following half-open intervals are contiguous. All counts below are exactly prime q with q=1 mod 24, not all odd primes.
+For the broader 6000-radius route, the following half-open intervals are contiguous; only the first row is required by the recommended 1000-radius route. All counts below are exactly prime q with q=1 mod 24, not all odd primes.
 
 | Half-open interval | Relevant primes checked | Survivors | Matched manifest SHA-256 | Replay entry |
 |---|---:|---:|---|---|
@@ -44,6 +53,6 @@ This is a disjoint total of 1,184,923,203 relevant primes and zero unresolved ca
 
 ## 4. End-to-end conclusion and limitations
 
-A contradiction to H1 yields the exact equation by the existing registered equivalence. The known odd branch handles odd m. An even m is in classes 2,4 modulo 6 and forces q=1 modulo 24; the direct determinant places q below 216000000000, and the full grid certificate covers every such q. Hence no permitted counterexample remains.
+A contradiction to H1 yields the exact equation by the existing registered equivalence. The known odd branch handles odd m. An even m is in classes 2,4 modulo 6 and forces q=1 modulo 24; the direct determinant places q below 216000000000, and the full grid certificate covers every such q. More simply, the recommended sharp row places q below 10^9, so the portable first interval covers every such q. Hence no permitted counterexample remains.
 
 The formal theorem and the new number-field/Taylor argument are not kernel checked together, and the large base computations were not executed in Lean. No official submission or acceptance is claimed. This archive distinguishes the mathematical proof from formal proof status and from the unresolved higher-exponent target.
