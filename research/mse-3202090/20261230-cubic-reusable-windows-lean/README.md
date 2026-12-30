@@ -21,8 +21,8 @@ can be reused safely for a new window. It has 56 audited declarations and
 ran successfully in 2.297819 s. The other files are engineering replays:
 
 * The first matched benchmark uses only **e=16** and two distinct 64-lane
-  windows. The shared table (26 phase rows, 120 witnesses, 129 factor
-  seeds) is checked in both sources. The setup took 5.786081 s at
+  windows. The shared table (26 phase rows, 120 witnesses) and 47 proper-factor
+  seeds are checked in both sources. The setup took 5.786081 s at
   751,284 KB maximum RSS; the checked two-window file took 5.826620 s at
   762,376 KB. These prove rejection only for their indicated phase,
   premises and lanes, already within the paper sweep.
@@ -31,7 +31,8 @@ ran successfully in 2.297819 s. The other files are engineering replays:
   extend beyond it. No assertion of an entire window being excluded is
   made, nor does this supply an input for the 392-window theorem.
 * The second matched benchmark shares the same validated phase table and
-  composite factor seeds across eight 64-lane checks in one process, again
+  a larger table of 129 proper-factor seeds across eight 64-lane checks in
+  one process, again
   **e=16 only**; three residual e packets were all verified. The shared
   prep file took 5.388873 s (760,156 KB); with the eight checks the same
   toolchain took 5.904748 s (794,560 KB). The measured differential of
