@@ -45,7 +45,9 @@ git -C "$FC" diff --quiet HEAD -- '*.lean'
 (cd "$FC" && timeout 20m lake exe cache get)
 mkdir -p "$OMA/proofs"
 rc=0
-for f in "$DIR/proofs/"*.lean; do
+mapfile -t manifest_paths < <(awk '{print $2}' "$DIR/SHA256SUMS")
+for rel in "${manifest_paths[@]}"; do
+  f="$DIR/$rel"
   name=$(basename "$f")
   echo "===== $name ====="
   # Baseline taken verbatim at same official snapshot, before replacement.

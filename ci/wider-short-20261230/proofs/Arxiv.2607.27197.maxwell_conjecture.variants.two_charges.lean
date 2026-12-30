@@ -51,7 +51,7 @@ theorem OMA.solution : type_of% @Arxiv.«2607.27197».maxwell_conjecture.variant
   have hxv : x - a 1 = k • (x - a 0) := (rel hx).2
   have hyv : y - a 1 = k • (y - a 0) := by simpa [k, hr] using (rel hy).2
   have e : x-y=k•(x-y) := by
-    simpa only [← smul_sub,sub_sub_sub_cancel_right] using congrArg₂ Sub.sub hxv hyv
+    simpa only [← smul_sub,sub_sub_sub_cancel_right] using congrArg₂ (· - ·) hxv hyv
   have hz : (1-k) • (x-y) = 0 := by rw [sub_smul,one_smul,← e,sub_self]
   exact sub_eq_zero.mp ((smul_eq_zero.mp hz).resolve_left <| sub_ne_zero.mpr fun h =>
     ha.ne (by decide : (0 : Fin 2) ≠ 1) (by simpa [← h] using hxv : a 1 = a 0).symm)

@@ -7,7 +7,7 @@ jobs:
     steps:
       - checkout
       - run:
-          name: Replay four candidate proofs using unmodified upstream checker
+          name: Replay three repaired candidate proofs using unmodified upstream checker
           no_output_timeout: 25m
           command: bash ci/wider-short-20261230/verify.sh
       - store_artifacts:

@@ -112,7 +112,7 @@ lemma cyclic_boundary (m : ℕ) (hm : 0 < m) (B R : Finset (ZMod m)) (hr : R.Non
         exact ⟨fun h => by simpa using H.add_mem h hx, fun h => H.sub_mem h hx⟩
       have hsets : (K \ shift x B) \ (K \ B) = B \ shift x B := by
         ext g
-        have h : g ∈ B → g ∈ K := hBK
+        have h : g ∈ B → g ∈ K := fun hg => hBK hg
         simp only [mem_sdiff]
         tauto
       have hsh : shift x (K \ B) = shift x K \ shift x B := by convert image_sdiff K B (add_right_injective x)
