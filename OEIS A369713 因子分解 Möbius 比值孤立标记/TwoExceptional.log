@@ -1,0 +1,10 @@
+Actual independent exact replays.
+Python: python3 -u -c <exact contents of TwoExceptional.py>. EXIT 0.
+JavaScript: node -e <contents of TwoExceptional.js without its shebang>. EXIT 0.
+Both independently used numerical multiset recursive coarsening sums, not the candidate formula for μ construction.
+PYTHON
+cases=2972 same=1452 different=1520 digest=dd8422af425294014aea87845859827d598b11899fbcbd7d8c4b6931605762ec
+threshold_cases=715 digest=f4bad88e127a9b005ad09560fa0f48dcbed2100305f26d26cbc3b6df5586f890
+JAVASCRIPT
+cases=2972 same=1452 different=1520 digest=dd8422af425294014aea87845859827d598b11899fbcbd7d8c4b6931605762ec
+threshold_cases=715 digest=f4bad88e127a9b005ad09560fa0f48dcbed2100305f26d26cbc3b6df5586f890
