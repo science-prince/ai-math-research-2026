@@ -2,12 +2,12 @@ version: 2.1
 jobs:
   verify-stock:
     docker:
-      - image: cimg/base:stable
+      - image: cimg/python:3.12
     resource_class: large
     steps:
       - checkout
       - run:
-          name: Replay three candidate proofs using unmodified upstream checker
+          name: Replay four candidate proofs using unmodified upstream checker
           no_output_timeout: 25m
           command: bash ci/wider-short-20261230/verify.sh
       - store_artifacts:

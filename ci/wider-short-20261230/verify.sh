@@ -5,6 +5,8 @@ ROOT=$(pwd)
 DIR="$ROOT/ci/wider-short-20261230"
 mkdir -p "$DIR/verdicts"
 cd "$DIR"
+python3 --version
+python3 -c 'import sys; assert sys.version_info >= (3, 10)'
 sha256sum -c SHA256SUMS
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
@@ -54,6 +56,7 @@ for f in "$DIR/proofs/"*.lean; do
     Arxiv.2605.12342.conjecture_1.variants.rank_3_3.lean) test "$BASELINE" = e477d136ab36e154d813f77a0028b8d2ab97a96d ;;
     Erdos1186.erdos_1186.variants.van_der_waerden.lean) test "$BASELINE" = 6c0993510afee4f94894037ef44951ac0426f459 ;;
     Arxiv.2607.27197.maxwell_conjecture.variants.two_charges.lean) test "$BASELINE" = dadac66e9d22d3e0a39bdcaa67523a3c47db1301 ;;
+    Erdos131.erdos_131.variants.elrss.lean) test "$BASELINE" = e19dc282b7691d0505ec45e38644619360827f65 ;;
     *) exit 2 ;;
   esac
   python3 "$OMA/tools/prooflen.py" "$WORK/old.lean" "$f" | tee "$DIR/verdicts/$name.length.txt"
