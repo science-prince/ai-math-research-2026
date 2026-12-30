@@ -1,0 +1,9 @@
+CircleCI pipeline 598 / job41, commit fb763a7eaf1695db6bd541138367dc8947ff2862, workflow a497a7f7-3d4e-4a9f-beec-ff0a18215e4d. Docker Large, job 08:51:04–09:02:38 UTC; reported 11m33s. Outer job exit1 due unrelated rank file. Actual individual JSON from artifact listing: accepted.
+Stable artifact URL: https://output.circle-artifacts.com/output/job/ba5bec00-b756-417a-8029-0ea08b064b1b/artifacts/0/exact-stock-verdicts/Erdos131.erdos_131.variants.elrss.lean.json
+Baseline blob e19dc282b7691d0505ec45e38644619360827f65, canonical 16626 → 15717 (independent actual upstream Python scanner; headers preserved). Exact CI source blob bd80148e727a7c9f5212974d05a6702b8f35a963, SHA256 053795717143c2d664bfa8af24577656a5476092da79de979d092daf808e6b64; source read back from exact CI commit and equals source on independent official fork branch. Original checker is pinned in CI script (no modifications).
+Raw individual checker log (JSON log field):
+OMA guard: ok
+OMA_AUDIT_0f81da132e6b51286b08e3751816a2a9
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Latest preflight official exact title open search 0, personal exact PR search 0, personal main README no exact duplicate. Same-session desk unavailable (HTTP503 for preceding exact target); no separate request during outage. No single-file console timing or explicit exit code reconstructed.
