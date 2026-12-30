@@ -1,0 +1,39 @@
+exp x0 strict
+exp log2 strict
+exp rho-lower strict
+exp a-upper strict
+exp b-arg strict
+exp log-K0 strict
+exp log-N0 strict
+exp log-m0 strict
+exp log-x0 strict
+exp log-20 strict
+row 1 points 11 trap+end-over-K0 -11670051921/10370000000
+row 2 points 11 trap+end-over-K0 5070927667/20740000000
+row 3 points 11 trap+end-over-K0 11739188593/5185000000
+rational root-log strict
+rational lambda-floor strict
+rational norm-2 strict
+rational q-forces-gamma16 strict
+rational m-floor strict
+rational K-floor strict
+rational R-floor strict
+rational rank strict
+rational geometry strict
+rational small-N strict
+rational small-R strict
+rational small-S strict
+rational scale-G strict
+rational scale-gap strict
+rational scale-m strict
+rational scale-x strict
+rational scale-error strict
+rational transport-A strict
+rational transport-row strict
+rational transport-col strict
+rational factorials strict
+rational tiny-terms strict
+rational denominator strict
+rational terminal strict
+qcut 307546875 lanes 12814453 last 307546873 rowfloor6 461066 colfloor6 2001462 A-floor6 3017132
+lhs 439223561/40000000 rhs 27323/2500 margin 2055561/40000000
