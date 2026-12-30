@@ -1,0 +1,11 @@
+Both generators actual EXIT0 (python3 -u -c exact source; node -e source minus shebang).
+PYTHON
+n=22 rows=691 value=148 card=12 signed=-148 rank_sums=[1, -11, 70, -330, 1202, -3444, 7764, -13150, 14996, -9683, 2437, 148] data_sha256=1529365d2ac99c04ad2dc75b844a5839e64a782da139c479ec4e266621978edf
+n=23 rows=1006 value=-32 card=15 signed=-32 rank_sums=[1, -11, 77, -385, 1471, -4435, 10692, -20575, 30296, -30373, 15165, 3177, -7966, 2898, -32] data_sha256=c876cc0b15553da2bad2e27322476a2c17b7f4ca9b25ca0bffdc969582c9b9f2
+n=24 rows=643 value=2 card=12 signed=-2 rank_sums=[1, -12, 84, -440, 1652, -4158, 6875, -7394, 5027, -1990, 353, 2] data_sha256=4ef27c3b5ad7738fd277ddcffabb1243271449b2d1d615faff636ab619a80dcb
+JAVASCRIPT
+n=22 rows=691 value=148 card=12 signed=-148 rank_sums=[1, -11, 70, -330, 1202, -3444, 7764, -13150, 14996, -9683, 2437, 148] data_sha256=1529365d2ac99c04ad2dc75b844a5839e64a782da139c479ec4e266621978edf
+n=23 rows=1006 value=-32 card=15 signed=-32 rank_sums=[1, -11, 77, -385, 1471, -4435, 10692, -20575, 30296, -30373, 15165, 3177, -7966, 2898, -32] data_sha256=c876cc0b15553da2bad2e27322476a2c17b7f4ca9b25ca0bffdc969582c9b9f2
+n=24 rows=643 value=2 card=12 signed=-2 rank_sums=[1, -12, 84, -440, 1652, -4158, 6875, -7394, 5027, -1990, 353, 2] data_sha256=4ef27c3b5ad7738fd277ddcffabb1243271449b2d1d615faff636ab619a80dcb
+Root separately reproduced selected exact numerical coarsening certificates and N22 whole-partition scan. No Lean/stock result.
+Compact N24 certificate decoded and raw hash independently matched: 643 214540 4ef27c3b5ad7738fd277ddcffabb1243271449b2d1d615faff636ab619a80dcb b81ba956d66a161e080a2c55e162e97b67ede64261fa918ba6183b2016befe03
