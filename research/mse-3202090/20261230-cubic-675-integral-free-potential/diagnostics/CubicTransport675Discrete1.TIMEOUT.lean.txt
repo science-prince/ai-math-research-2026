@@ -1,0 +1,173 @@
+import Init
+set_option maxHeartbeats 450000
+namespace CubicTransport675Discrete
+
+def rawNodes : Nat → List Int
+  | 0 => [102020,-240872,-523069,-771151,-994908,-1199637,-1388693,-1564399,-1728464,-1882205,-2026662]
+  | 1 => [918178,747604,593741,453411,324515,205553,95392,-6855,-101905,-190351,-272687]
+  | _ => [2550494,2475981,2408506,2347417,2292180,2242352,2197554,2157464,2121799,2090311,2062782]
+
+def shiftedMidpoints : Nat → List Nat
+  | 0 => [4404040,4061148,3718256,3436059,3153862,2905780,2657698,2433941,2210184,2005455,1800726,1611670,1422614,1246908,1071202,907137,743072,589331,435590,291133]
+  | 1 => [6036356,5865782,5695208,5541345,5387482,5247152,5106822,4977926,4849030,4730068,4611106,4500945,4390784,4288537,4186290,4091240,3996190,3907744,3819298,3736962]
+  | _ => [9300988,9226475,9151962,9084487,9017012,8955923,8894834,8839597,8784360,8734532,8684704,8639906,8595108,8555018,8514928,8479263,8443598,8412110,8380622,8353093]
+
+def node (a j : Nat) : Int := (rawNodes a)[j]?.getD 0
+
+def weight (a j : Nat) : Nat := (shiftedMidpoints a)[j]?.getD 0
+
+theorem midpoint_table_exact : ∀ (a : Fin 3) (j : Fin 20),
+    (weight a j:Int)=4200000+
+      if j.val%2=0 then 2*node a (j.val/2)
+      else node a (j.val/2)+node a (j.val/2+1) := by
+  decide +kernel
+
+theorem rowsum_calc :
+    ((List.range 20).map (weight 0)).sum=41105806 ∧
+    ((List.range 20).map (weight 1)).sum=94966267 ∧
+    ((List.range 20).map (weight 2)).sum=175048520 := by
+  decide +kernel
+
+def band (K k : Nat) : Nat := 20*k/K
+
+def bin (K j : Nat) : List Nat := (List.range K).filter (fun k=>band K k==j)
+
+theorem band_in_range {K k : Nat} (hk : k<K) : band K k<20 := by
+  apply (Nat.div_lt_iff_lt_mul (by omega)).mpr
+  omega
+
+private theorem band_translation (K j k : Nat) (hK : 0<K)
+    (hj : band K k=j) :
+    let a := (j*K+19)/20
+    a≤k ∧ k-a<K/20+1 := by
+  have lo : j*K≤20*k := (Nat.le_div_iff_mul_le hK).mp (Nat.le_of_eq hj.symm)
+  have h := (Nat.div_lt_iff_lt_mul hK).mp
+    (show band K k<j+1 from by omega)
+  rw [Nat.add_mul,Nat.one_mul] at h
+  dsimp only []
+  omega
+
+theorem bin_card_bound (K j : Nat) (hK : 0<K) :
+    (bin K j).length≤K/20+1 := by
+  let a := (j*K+19)/20
+  let xs := bin K j
+  have spec (k : Nat) (h : k∈xs) : a≤k ∧ k-a<K/20+1 := by
+    have m := List.mem_filter.mp h
+    exact band_translation K j k hK (beq_iff_eq.mp m.2)
+  have hn : xs.Nodup := (List.filter_sublist _).nodup List.nodup_range
+  have mapped : (xs.map (fun k=>k-a)).Nodup := by
+    unfold List.Nodup at hn ⊢
+    rw [List.pairwise_map]
+    apply List.Pairwise.imp_of_mem _ hn
+    intro b c hb hc bc h
+    have ab := (spec b hb).1
+    have ac := (spec c hc).1
+    apply bc
+    omega
+  have subset : xs.map (fun k=>k-a) ⊆ List.range (K/20+1) := by
+    intro x hx
+    obtain ⟨k,hk,rfl⟩ := List.mem_map.mp hx
+    exact List.mem_range.mpr (spec k hk).2
+  have l := mapped.length_le_of_subset subset
+  simpa only [List.length_map,List.length_range] using l
+
+private theorem all_bins_nodup (K : Nat) (js : List Nat) (hn : js.Nodup) :
+    (js.flatMap (bin K)).Nodup := by
+  induction js with
+  | nil => simp
+  | cons j js ih =>
+    obtain ⟨hj,hjs⟩ := List.nodup_cons.mp hn
+    rw [List.flatMap_cons]
+    refine List.nodup_append.mpr ⟨(List.filter_sublist _).nodup List.nodup_range,ih hjs,?_⟩
+    intro x hx y hy e
+    subst y
+    obtain ⟨i,hi,hh⟩ := List.mem_flatMap.mp hy
+    have ex := beq_iff_eq.mp (List.mem_filter.mp hx).2
+    have ey := beq_iff_eq.mp (List.mem_filter.mp hh).2
+    exact hj (ex.symm.trans ey ▸ hi)
+
+theorem band_partition (K : Nat) :
+    (List.range K).Perm ((List.range 20).flatMap (bin K)) := by
+  apply (List.perm_ext_iff_of_nodup List.nodup_range
+    (all_bins_nodup K _ List.nodup_range)).mpr
+  intro x
+  constructor
+  · intro hx
+    exact List.mem_flatMap.mpr ⟨band K x,List.mem_range.mpr (band_in_range (List.mem_range.mp hx)),
+       List.mem_filter.mpr ⟨hx,beq_self_eq_true _⟩⟩
+  · intro hx
+    obtain ⟨i,_,hh⟩ := List.mem_flatMap.mp hx
+    exact (List.mem_filter.mp hh).1
+
+private theorem sum_perm {xs ys : List Nat} (h : xs.Perm ys) : xs.sum=ys.sum := by
+  induction h with
+  | nil => rfl
+  | cons _ _ ih => simp only [List.sum_cons,ih]
+  | swap _ _ _ => simp only [List.sum_cons]; omega
+  | trans _ _ one two => exact one.trans two
+
+private theorem sum_constant {A : Type} (xs : List A) (n : Nat) :
+    (xs.map (fun _ => n)).sum=xs.length*n := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp [ih,Nat.add_mul,Nat.add_comm]
+
+private theorem sum_bin (K j : Nat) (f : Nat→Nat) :
+    ((bin K j).map (fun k=>f (band K k))).sum=(bin K j).length*f j := by
+  rw [List.map_congr_left (show ∀ k∈bin K j, f (band K k)=f j from by
+    intro k h
+    exact congrArg f (beq_iff_eq.mp (List.mem_filter.mp h).2))]
+  exact sum_constant (bin K j) (f j)
+
+theorem sum_grid_by_bins (K : Nat) (f : Nat→Nat) :
+    ((List.range K).map (fun k=>f (band K k))).sum =
+      ((List.range 20).map (fun j=>(bin K j).length*f j)).sum := by
+  rw [sum_perm ((band_partition K).map (fun k=>f (band K k)))]
+  generalize (List.range 20)=js
+  induction js with
+  | nil => rfl
+  | cons j js ih =>
+    simp only [List.flatMap_cons,List.map_append,List.sum_append,sum_bin,List.map_cons,List.sum_cons,ih]
+
+private theorem sum_le_mul (xs : List Nat) (g b : Nat→Nat) (h : Nat) (hb : ∀ x,b x≤h) :
+    (xs.map (fun x=>b x*g x)).sum≤h*(xs.map g).sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have hh := Nat.mul_le_mul_right (g x) (hb x)
+    simp only [List.map_cons,List.sum_cons,Nat.mul_add]
+    omega
+
+theorem a_grid_weight_bound (K : Nat) (f : Nat→Nat) (hK : 0<K) :
+    ((List.range K).map (fun k=>f (band K k))).sum ≤
+      (K/20+1)*((List.range 20).map f).sum := by
+  rw [sum_grid_by_bins]
+  exact sum_le_mul (List.range 20) f (fun j=>(bin K j).length) (K/20+1)
+    (fun j=>bin_card_bound K j hK)
+
+def sumShift (K a : Nat) : Nat := ((List.range K).map (fun k=>weight a (band K k))).sum
+
+/-- The sum of all three shifted row penalties over the same K degrees is
+    strictly below 2*10^6*3K*(2.1+.498). No real-integral API is needed. -/
+theorem strict_shifted_row_bound (K : Nat) (hK : 10370<K) :
+    sumShift K 0+sumShift K 1+sumShift K 2 < 15588000*K := by
+  obtain ⟨r0,r1,r2⟩ := rowsum_calc
+  have x := a_grid_weight_bound K (weight 0) (by omega)
+  have y := a_grid_weight_bound K (weight 1) (by omega)
+  have z := a_grid_weight_bound K (weight 2) (by omega)
+  rw [r0] at x
+  rw [r1] at y
+  rw [r2] at z
+  unfold sumShift
+  omega
+
+#print axioms midpoint_table_exact
+#print axioms rowsum_calc
+#print axioms band_in_range
+#print axioms band_translation
+#print axioms bin_card_bound
+#print axioms band_partition
+#print axioms sum_grid_by_bins
+#print axioms a_grid_weight_bound
+#print axioms strict_shifted_row_bound
+end CubicTransport675Discrete
