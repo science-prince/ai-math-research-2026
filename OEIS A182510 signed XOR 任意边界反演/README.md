@@ -1,6 +1,6 @@
-# OEIS A182510 — exact boundary inverse for three remaining R3 phases
+# OEIS A182510 — exact boundary inverse and bit-parallel sieve
 
-**Research stage only.** Exact signed-integer reductions of the three open R3.H2.R1 phase hypotheses. Does not exclude every actual boundary, prove exactly eight zeros, or claim a Mathlib/official stock verdict. dot + GPT-6.2 Sol (max), Wider, 2026-12-30.
+**Two research stages, partial only.** Exact signed-integer reductions of the three open R3.H2.R1 phase hypotheses. Does not exclude every actual boundary, prove exactly eight zeros, or claim a Mathlib/official stock verdict. dot + GPT-6.2 Sol (max), Wider, 2026-12-30.
 
 ## What was proved
 
@@ -30,3 +30,14 @@ node -e "$(cat BoundaryBridge.js)"
 ## Credits
 
 Original sequence [A182510](https://oeis.org/A182510), Alex Ratushnyak. Original statement [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f/FormalConjectures/OEIS/182510.lean). Existing official R1 @marcusbuffett, R2 @MrSeizy, R2.H1.R1 @parton69, R2.H2.R1 @a458312, R3 @Interne52105110, R3.H2.R1 @billylubanski with credited earlier contributions. [Exact parent reduction](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/OeisA182510.conjecture1.R3.H2.R1.lean). Independent derivation of the current narrowed scope; no absolute priority or official completion asserted.
+
+## Second stage: exact period-aware bit-parallel algorithm
+
+[BitParallel.md](BitParallel.md) proves the signed binary subtractor/borrow recurrence, packed XOR-prefix inversion and period-aware doubling, finite-width safety, and exact optional early stopping after the known zeros are isolated. This provides a precise computational certificate; not a solution of the universal zero conjecture. Prior official period and gain work remains attributed.
+
+- [BitParallel.py](BitParallel.py), [BitParallel.js](BitParallel.js): two exact independent implementations, both audited every bit/borrow/zero column through n=10000 (16 planes), identical trace SHA 2e54734b…; Root independently audited 20 planes through 20000, every comparison matched.
+- [BitParallelRaw.py](BitParallelRaw.py), [LiteralLarge.js](LiteralLarge.js): full-width and literal signed BigInt cross-checks. Actual full range **0 through 268,435,456 (2^28)** shows exactly the eight known zeros (finite statement). Raw full-width 56-bit certificate 137.51s, period-aware exact early stop 34 bits 27.86s, independent literal signed direct iteration 14.187s. At 2M inputs Python packed is faster than Python literal, but JS literal is faster than JS packed; no universal speedup claim.
+- [GlobalSieve.py](GlobalSieve.py), [GlobalSieve.js](GlobalSieve.js): exact complete period at mod 2^26, 201,326,592 residues checked; 166 zero classes, identical SHA `ac3ecb1740e5eece84978b16b3bc07f1966c6a5ffec18f56de08a4bcb28ff093`. Intersecting existing three R3 phase lists gives 22/10/24 residue classes; applies to any index by modular periodicity, but does NOT exclude every candidate. This is an application of the algorithm, not an additional separately counted finite-sieve result.
+- [BitParallel.log](BitParallel.log): complete raw commands, stdout, and actual EXIT0 for every reported run.
+
+No Lean kernel or official checker has been run for these two mathematical scopes. The universal exact original statement remains unresolved.
