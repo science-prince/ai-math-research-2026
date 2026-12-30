@@ -1,22 +1,24 @@
 version: 2.1
 jobs:
-  verify-stock:
+  cubic_concrete_adapters:
     docker:
       - image: cimg/python:3.12
     resource_class: large
     steps:
       - checkout
       - run:
-          name: Replay two repaired threshold-qualified proofs using unmodified upstream checker
-          no_output_timeout: 20m
-          command: bash ci/wider-short-20261230/verify.sh
+          name: Pinned Lean concrete cubic adapters (not stock)
+          no_output_timeout: 6m
+          command: |
+            mkdir -p ci/deeper-mathlib-20261230/verdicts
+            set -o pipefail
+            timeout --signal=TERM --kill-after=10s 11m bash ci/deeper-mathlib-20261230/run.sh 2>&1 | tee ci/deeper-mathlib-20261230/verdicts/whole.console.log
       - store_artifacts:
-          path: ci/wider-short-20261230/verdicts
-          destination: exact-stock-verdicts
+          path: ci/deeper-mathlib-20261230/verdicts
 workflows:
-  wider-short-free-verification:
+  concrete-adapter-oneoff:
     jobs:
-      - verify-stock:
+      - cubic_concrete_adapters:
           filters:
             branches:
-              only: ci/wider-short-20261230
+              only: ci/deeper-mathlib-20261230
