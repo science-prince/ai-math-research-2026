@@ -1,7 +1,10 @@
 # Narrow concrete cubic scalar verification experiment
 
-One CircleCI free run, in an isolated CI branch. Sources in this directory
-are tests; retain each actual status/log, including any failure. Neither
+This is the single reviewed correction to CircleCI run #674, on the same
+isolated branch. The original attempt remains at 4e229aea6b367c214d29fe692dc6db2c5bf16f4e
+and in run #674's original diagnostics. Neither file names nor theorem
+statements changed. The three changes address the exact reported errors;
+keep genuine per-file logs regardless of the outcome. Neither
 this driver nor a successful run is the official Left to Solve stock check.
 
 * CubicVerifiedRoots.lean: byte-exact previously checked Init module.

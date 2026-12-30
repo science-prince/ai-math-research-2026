@@ -30,7 +30,7 @@ theorem log_disc_bound_for_kernel {z : ℂ} (hz : ‖z‖<1) :
   have h0 : 0≤r := norm_nonneg z
   have mid : r^2*(1-r)⁻¹/2+r≤r/(1-r) := by
     have e : r^2*(1-r)⁻¹/2+r=(r^2/2+r*(1-r))/(1-r) := by
-      field_simp [hr.ne']; ring
+      field_simp [hr.ne']
     rw [e]
     exact div_le_div_of_nonneg_right (by nlinarith [sq_nonneg r]) hr.le
   exact h.trans mid

@@ -6,7 +6,8 @@ noncomputable section
 namespace CubicConcreteLogEndpoint
 open Finset
 def partial14 (x : ℝ) : ℝ := ∑ j ∈ Finset.range 14, x^j/(j.factorial:ℝ)
-def upper14 (x : ℝ) : ℝ := partial14 x + x^14*15/(((14:ℕ).factorial:ℝ)*14)
+def upper14 (x : ℝ) : ℝ :=
+  partial14 x + x^14 * (((14:ℕ):ℝ) + 1) / (((14:ℕ).factorial:ℝ)*((14:ℕ):ℝ))
 
 theorem positive_exp_nat_power (z : ℝ) (n : ℕ) :
     (Real.exp z)^n = Real.exp ((n:ℝ)*z) := by
@@ -28,7 +29,7 @@ theorem exp_split_upper14 (x : ℝ) (b : ℕ) (hb : 0<b) (hx : 0≤x) (hs : x≤
   have hz : (b:ℝ)*z=x := by dsimp [z]; field_simp [hbR.ne']
   calc
     _ = (Real.exp z)^b := by rw [positive_exp_nat_power,hz]
-    _ ≤ (upper14 z)^b := by gcongr; exact (Real.exp_pos _).le
+    _ ≤ (upper14 z)^b := by gcongr
 
 theorem real_log_lt_of_exp_neg_lt (y L : ℝ) (hy : 0<y) (h : Real.exp (-L)<y⁻¹) :
     Real.log y<L := by

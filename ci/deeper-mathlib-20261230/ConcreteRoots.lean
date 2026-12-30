@@ -25,7 +25,7 @@ def complexMagnitude : CubicFiniteMagnitude.Magnitude (fun z : ℂ => ‖z‖) w
   nonnegative := norm_nonneg
   sum_le := norm_add_le
   multiply := Complex.norm_mul
-  inverse := Complex.norm_inv
+  inverse := fun z => norm_inv z
   naturals := Complex.norm_natCast
 
 def actualComplexOps :
