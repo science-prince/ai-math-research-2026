@@ -45,7 +45,6 @@ assert "namespace CubicOrderCore\n" not in s, "unexpected order namespace in arc
 # evaluation and monomial-denominator namespace tail does not redefine
 # anything from the full order file (verified by declaration comparison).
 order = file("20261230-cubic-order-lean-core", "CubicOrderCore.lean")
-order = re.sub(r"\A\s*import Init\s*", "", order, count=1)
 mon = file("20261230-cubic-determinant-monomial-norm", "CubicDeterminantMonomialNorm.lean")
 s += "\n" + order + "\nnamespace CubicOrderCore\n" + mon[mon.index("section ConjugateBridge\n"):]
 
@@ -79,4 +78,11 @@ s += """
 #check CubicClosedNormLink.same_centered_minor_norm_lower
 #check CubicCanonicalArchMajorant.canonical_centered_arch_bound
 """
-sys.stdout.buffer.write(s.encode())
+# Preserve every original Lean import; only move/de-duplicate the commands.
+# The known full order replay uses Lean.Elab.Tactic.Grind, not Init.
+imports = re.compile(r"(?m)^import [A-Za-z][A-Za-z0-9_.]*(?:[ \t]*)\n")
+hdr = list(dict.fromkeys(imports.findall(s)))
+assert "import Lean.Elab.Tactic.Grind\n" in hdr
+body = imports.sub("", s)
+assert not re.search(r"(?m)^\s*(?:(?:public|meta)\s+)?import\s", body)
+sys.stdout.buffer.write(("".join(hdr) + body).encode())

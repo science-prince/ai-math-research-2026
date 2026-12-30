@@ -29,7 +29,7 @@ tar --extract --gzip --file "$WORK/research.tar.gz" --directory "$WORK/research-
 rm "$WORK/research.tar.gz"
 cd "$WORK"
 python3 "$DIR/compose_shared.py" "$WORK/research-src" "$PREV/CubicVerifiedRoots.lean" > CubicVerifiedRoots.lean
-printf '%s  %s\n' 5fc1276c73c5686782923b279206a984f9ce796e3dde74e8943c508d68dc957d "$WORK/CubicVerifiedRoots.lean" | sha256sum -c | tee -a "$V/dependencies.log"
+printf '%s  %s\n' 484473f0f0da3a9516fcea751a4da4c9a477c2f879b1e6b1550fc3716cf3188d "$WORK/CubicVerifiedRoots.lean" | sha256sum -c | tee -a "$V/dependencies.log"
 printf 'AGGREGATE_BYTES=%s AGGREGATE_LINES=%s\n' "$(wc -c < CubicVerifiedRoots.lean)" "$(wc -l < CubicVerifiedRoots.lean)" | tee -a "$V/dependencies.log"
 test "$(wc -c < CubicVerifiedRoots.lean)" = 398542
 check() {
