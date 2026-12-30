@@ -1,0 +1,103 @@
+import took 210ms
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicInitFactorWindows.factor_row_not_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitFactorWindows.composite_hit_not_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitFactorWindows.sound_composite_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitFactorWindows.prefix_from_windows' depends on axioms: [propext, Quot.sound]
+'CubicInitFactorWindows.q_below_675_cube_lattice' depends on axioms: [propext, Quot.sound]
+'CubicInitFactorWindows.bulk_675_geometry' does not depend on any axioms
+'CubicInitFactorWindows.bulk_previous_short' does not depend on any axioms
+'CubicInitFactorWindows.finite_675_from_complete_windows' depends on axioms: [propext, Quot.sound]
+'CubicInitFactorWindows.smallFactorsReady' does not depend on any axioms
+'CubicInitFactorWindows.sampleCompositeHit' depends on axioms: [propext]
+'CubicInitFactorWindows.sampleCompositeSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.dpow_eq' depends on axioms: [propext]
+'CubicInitSharedPhase.passes_equation' depends on axioms: [propext, Quot.sound]
+'CubicInitSharedPhase.power_period' depends on axioms: [propext]
+'CubicInitSharedPhase.pass_period' depends on axioms: [propext]
+'CubicInitSharedPhase.lift_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.witness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.low_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.high_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.modulus_equals_base_rejected' depends on axioms: [propext]
+'CubicInitSharedPhase.missing_witness_rejected' depends on axioms: [propext]
+'CubicInitCertificateTree.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitCertificateTree.split_low_fixture' depends on axioms: [propext]
+'CubicInitCertificateTree.split_high_fixture' depends on axioms: [propext]
+'CubicInitCertificateTree.empty_split_invalid' depends on axioms: [propext]
+'CubicInitCertificateTree.unfuelled_split_invalid' depends on axioms: [propext]
+'CubicInitCertificateTree.wrong_branch_count_invalid' depends on axioms: [propext]
+'CubicInitPhaseRows.dpow_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.pass_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.witness_q_congr' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.bits_spec' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.sample_valid' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_bit' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSparseLanes.mem_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSparseLanes.sample_sparse' depends on axioms: [propext]
+'CubicInitSparseLanes.sample_clipped' depends on axioms: [propext]
+'CubicInitReusableWindows.checkSeq_mem' depends on axioms: [propext]
+'CubicInitReusableWindows.live_of_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitReusableWindows.one_phase_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitReusableWindows.finite_675_from_frozen_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPreparedWindows.readRow_eq' depends on axioms: [propext]
+'CubicInitPreparedWindows.readPhase_eq' depends on axioms: [propext]
+'CubicInitPreparedWindows.preparedAlive_eq' depends on axioms: [propext]
+'CubicInitPreparedWindows.checkPrepared_eq' depends on axioms: [propext]
+'CubicInitPreparedWindows.prepared_phase_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPreparedWindows.tableGood_append' depends on axioms: [propext]
+'CubicInitPreparedWindows.factorGood_append' depends on axioms: [propext]
+type checking took 1.6s
+'CubicInitEightReuseBench.phaseReady' depends on axioms: [propext]
+'CubicInitEightReuseBench.factorReady' does not depend on any axioms
+'CubicInitEightReuseBench.shared_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitEightReuseBench.compositeWord0' depends on axioms: [propext]
+'CubicInitEightReuseBench.checkedW0' depends on axioms: [propext]
+'CubicInitEightReuseBench.compositeWord1' depends on axioms: [propext]
+'CubicInitEightReuseBench.checkedW1' depends on axioms: [propext]
+'CubicInitEightReuseBench.compositeWord2' depends on axioms: [propext]
+'CubicInitEightReuseBench.checkedW2' depends on axioms: [propext]
+type checking took 648ms
+'CubicInitEightReuseBench.compositeWord3' depends on axioms: [propext]
+'CubicInitEightReuseBench.checkedW3' depends on axioms: [propext]
+'CubicInitEightReuseBench.compositeWord4' depends on axioms: [propext]
+'CubicInitEightReuseBench.checkedW4' depends on axioms: [propext]
+'CubicInitEightReuseBench.compositeWord5' depends on axioms: [propext]
+'CubicInitEightReuseBench.checkedW5' depends on axioms: [propext]
+'CubicInitEightReuseBench.compositeWord6' depends on axioms: [propext]
+'CubicInitEightReuseBench.checkedW6' depends on axioms: [propext]
+'CubicInitEightReuseBench.compositeWord7' depends on axioms: [propext]
+'CubicInitEightReuseBench.checkedW7' depends on axioms: [propext]
+cumulative profiling times:
+	attribute application 1.5ms
+	blocked (unaccounted) 7.69s
+	compilation (IR) 6.19ms
+	compilation (LCNF base) 71.4ms
+	compilation (LCNF impure) 34.5ms
+	compilation (LCNF mono) 50.8ms
+	congr simp thm 6.64ms
+	elaboration 771ms
+	fix level params 2.31ms
+	import 210ms
+	initialization 51.6ms
+	instantiate metavars 9.45ms
+	interpretation 3.63ms
+	let-to-have transformation 6.1ms
+	linting 109ms
+	module linting 0.00128ms
+	parsing 61.6ms
+	process pre-definitions 61.8ms
+	share common exprs 15.7ms
+	simp 81.6ms
+	tactic execution 585ms
+	type checking 3.01s
+	typeclass inference 372ms
+ACTUAL_EXIT=0 WALL=5.904748 USER=5.392936 SYSTEM=0.549740 MAXRSS_KB=794560
