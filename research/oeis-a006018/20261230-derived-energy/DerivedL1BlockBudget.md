@@ -1,0 +1,17 @@
+# Joint derived-energy budgets across multiple adjacent exterior blocks
+
+dot/Wider, 2026-12-30. A corollary of the general 2r-row L1 monotonicity. This is a quantitative conditional transfer between mature band cuts, not a universal origin bound or proof of all intermediate bands.
+
+Fix an actual mature inner band radius m−1, and consider h consecutive exterior blocks each of eight rows (thus 8h rows in total). Their combined first-free projected recurrence uses exactly the initial static lower blocker [0,m−1], with all births processed in row order. Each initial prefix of these blocks evolves independently of later rows; the general L1 theorem applies to its derived profile with r=4h' for prefix length h'≤h. Denote by f_{m,r}(g) the stable profile with r copies for g<m, then m+r−1−g down to zero, equivalently the sum of indicators 1_{g<a} over a=m,…,m+r−1. Thus
+    f_{m,4h}(g)=Σ_{j=0}^{h−1} f_{m+4j,4}(g)
+pointwise, since the displacement intervals partition the h-block extended band. In particular if the first b blocks have individually reached their respective stable profiles, their aggregate profile is f_{m,4b} and all these individually remain stable thereafter (the inner blocker for each subsequent block is the now established prior band).
+
+For an initial cut X beyond original lower maturity, let E_{h'}(X) be the joint derived L1 energy of the first 8h' rows against f_{m,4h'}. At any later cut Y≥X where the first b blocks are already stable as above, the next c blocks' joint energy against f_{m+4b,4c} is exactly E_{b+c}(Y) because the first b-block actual and reference profiles cancel pointwise. Hence it is bounded by E_{b+c}(X). No assumptions on how the first b blocks reached stability or on individual row periods are needed. If initial combined energy E_h(X)=0, stable-profile forward invariance proves the larger band radius m+4h−1 at once, without necessarily proving every intermediate block's individual band: stability of an aggregate does not imply stability of all its sub-blocks. This last distinction is essential.
+
+Observed anchors from old exact k15..28 band-validation packets illustrate this budget without new finite scans. The following are chronological adjacent cuts from frozen FullAudit26.py and BandNextNormalized.json data, listing (old k, E of next eight at old cut, E of next sixteen at old cut, E of next eight at later new-band cut):
+    (15,2,4,0), (16,0,0,0), (18,4,2,0),
+    (20,2,10,2), (21,2,0,0), (23,2,10,0),
+    (24,0,0,0), (25,0,0,0), (26,0,0,0), (27,0,2,2).
+Each next-block energy is at most the old joint E16 as proved. An example of the aggregate/sub-block distinction is k21: its old cut already has E16=0 while its first-eight energy is still 2; the larger band can be obtained directly even though the first sub-block separately has not yet reached its clean target. These numbers are derived by directly counting the bit multiplicities of previously validated pending anchor masks, not a new literal-width proof; the separately anchored k19→20 cuts are not chronological and are intentionally omitted. No new global numeric bound is inferred.
+
+The missing origin-dependent statement is a bound on the joint prefix energy E_{b+c}(X) or a structural reason why its remaining positive plateau cannot persist. The loss of errors under the 2r-row Lyapunov theorem alone is insufficient; explicit synthetic periodic overflowing states prove that. No new true-width count, origin reachability, full H1 or stock checker.
