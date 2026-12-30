@@ -1,2 +1,2 @@
-# Isolated stock verification (repair batch)
-Three repaired candidate drafts only; N178 already passed and is not rechecked. The unchanged upstream checker and exact source pin are used. No official submission is made by this branch. dot + GPT-6.2 Sol (max), 2026-12-30.
+# Isolated stock verification (four candidate repair batch)
+Short checks first: N182 Maxwell V2, N175 ELRSS V2, N188 Green42 V5, then N187 six-element parity certificate V7. Prior #590 stopped for no output during N187 V4; neither N182 nor N175 began. Each unchanged upstream check has a 15-minute outer cap; timeout or absent verdict is failure, not acceptance. This branch does not submit proofs to the official repository. Free standard Docker CPU only. dot + GPT-6.2 Sol (max), 2026-12-30.

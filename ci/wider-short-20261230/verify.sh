@@ -59,6 +59,7 @@ for rel in "${manifest_paths[@]}"; do
     Erdos1186.erdos_1186.variants.van_der_waerden.lean) test "$BASELINE" = 6c0993510afee4f94894037ef44951ac0426f459 ;;
     Arxiv.2607.27197.maxwell_conjecture.variants.two_charges.lean) test "$BASELINE" = dadac66e9d22d3e0a39bdcaa67523a3c47db1301 ;;
     Erdos131.erdos_131.variants.elrss.lean) test "$BASELINE" = e19dc282b7691d0505ec45e38644619360827f65 ;;
+    Green42.green_42.variants.dimension_one.lean) test "$BASELINE" = 0420952408402b3ac15c1c19c48dd00185742173 ;;
     *) exit 2 ;;
   esac
   python3 "$OMA/tools/prooflen.py" "$WORK/old.lean" "$f" | tee "$DIR/verdicts/$name.length.txt"
@@ -69,7 +70,7 @@ for rel in "${manifest_paths[@]}"; do
   # Actual upstream checker, unmodified. Its own exit/guard/axiom verdict is recorded.
   echo "CHECK_SHA=$(sha256sum "$OMA/proofs/$name" | cut -d' ' -f1)"
   set +e
-  (cd "$OMA" && OMA_FC="$FC" timeout 52m bash tools/check.sh "proofs/$name" "$result")
+  (cd "$OMA" && OMA_FC="$FC" timeout --kill-after=15s 15m bash tools/check.sh "proofs/$name" "$result")
   status=$?
   set -e
   echo "STOCK_CHECK_EXIT=$status"
