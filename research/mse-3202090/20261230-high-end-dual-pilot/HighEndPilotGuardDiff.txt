@@ -1,0 +1,26 @@
+LargeDualSweepDFS.js 3b5535dabe6971e95b2656c8ac9a1cef4b0f8141d66af02e080a6f71468dea40 a3fb38f98bf08d5bf5a6232bbde669be6219047ec13932a011475105190e4f6e
+--- archived/LargeDualSweepDFS.js
++++ pilot/LargeDualSweepDFS.js
+@@ -64,8 +64,8 @@
+ }
+ function assert(c,s){if(!c)throw new Error(s);}
+ const lo=Number(process.argv[2]), hi=Number(process.argv[3]);
+-assert(Number.isSafeInteger(lo) && Number.isSafeInteger(hi) && 25<=lo && lo<hi && hi<=100000000001,
+-       "expected exact half-open interval 25 <= lo < hi <= 10^11+1");
++assert(Number.isSafeInteger(lo) && Number.isSafeInteger(hi) && 25<=lo && lo<hi && hi<=1378935720698,
++       "expected exact half-open interval 25 <= lo < hi <= 1378935720698");
+ const first=lo+(25-lo%24)%24;
+ const n=Math.max(0,Math.ceil((hi-first)/24));
+ const sieveBases=primeList(Math.ceil(Math.sqrt(hi))).filter(p=>p>=5).map(p=>{
+LargeDualSweepBFS.js 63eb5a02e14050526545c1e552843fb3410bc3969710e3503f006d178cfcde93 23f15b4cf66aa69bd2d01888803922f839baf1cefde2eca3f5cf0fcc2df62e6a
+--- archived/LargeDualSweepBFS.js
++++ pilot/LargeDualSweepBFS.js
+@@ -51,7 +51,7 @@
+   return true;
+ }
+ const lo=Number(process.argv[2]),hi=Number(process.argv[3]);
+-if(!Number.isSafeInteger(lo)||!Number.isSafeInteger(hi)||lo<25||lo>=hi||hi>100000000001)
++if(!Number.isSafeInteger(lo)||!Number.isSafeInteger(hi)||lo<25||lo>=hi||hi>1378935720698)
+   throw Error("bad interval");
+ const start=lo+(25-lo%24)%24,N=Math.max(0,Math.ceil((hi-start)/24));
+ const ps=primes(Math.floor(Math.sqrt(hi-1))).slice(2), B=1000000, rows=[];
