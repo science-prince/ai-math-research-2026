@@ -3,7 +3,7 @@
 - 正式题目：`Green42.green_42.variants.dimension_one`
 - 类型：已有结果的完整 Lean 短证明改进；不宣称首次解答原题。
 - 研究：2026-12-30，北京时间，dot+GPT6.2sol（Wider）。
-- 官方 PR：已完成 exact stock 验证并准备独立单文件 branch [8620f5c7](https://github.com/science-prince/open-math-agents/tree/8620f5c7ba0ac608f8f52422abd1c0db1ccdc3a0)；截至归档时浏览器 renderer 故障，真实官方 PR 尚待创建或确认，暂不声称已正式投稿。
+- 官方 PR：**不提交此版本**。2026-12-30 17:29 北京时间起，Albert 要求 Shorten 类规范计数至少缩短 10% 才正式投稿；本版本虽原样 stock accepted 并满足上游 5% 门槛（2425 → 2293），但未达新 10% 门槛，仅作为个人阶段成果。原准备的 fork branch [8620f5c7](https://github.com/science-prince/open-math-agents/tree/8620f5c7ba0ac608f8f52422abd1c0db1ccdc3a0) 不再用于正式提交。
 - 署名：归功保留 @Typelin（官方 #181085）、@unbowedgod（#121995）、@Genbox（#50）与 Cohn–Elkies 方法；源文件保留现行原始 Credit/Source。
 
 ## 数学改进
