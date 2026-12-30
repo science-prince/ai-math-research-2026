@@ -1,0 +1,4 @@
+2bbb1242e8a83323dfb99b3526662c2600e528382f4a4c44d761bac60fc1547a  -
+{"k":1,"J":134,"Q":840,"M":54,"oldEnd":61,"start":86,"checks":249,"pre":48,"nonzero":41,"half":7,"deficit":40,"lastDef":125,"stable":208,"energyCounts":{"0":208,"2":41},"examples":[{"X":86,"arcs":[[4,1,73],[3,1,75]],"halfNow":0,"D":[1,3,1,0,-1,0,-1,-3]},{"X":87,"arcs":[[4,1,73],[3,1,75]],"halfNow":0,"D":[1,3,1,0,-1,0,-1,-3]},{"X":88,"arcs":[[4,1,73],[3,1,75]],"halfNow":0,"D":[1,3,1,0,-1,0,-1,-3]}]}
+{"k":2,"J":222,"Q":50400,"M":169,"oldEnd":179,"start":217,"checks":206,"pre":5,"nonzero":0,"half":5,"deficit":0,"lastDef":-1,"stable":206,"energyCounts":{"0":206},"examples":[]}
+JS_EXIT=0
