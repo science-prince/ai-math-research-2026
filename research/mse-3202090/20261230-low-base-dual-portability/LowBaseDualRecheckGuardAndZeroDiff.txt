@@ -1,0 +1,42 @@
+LargeDualSweepDFS.js 3b5535dabe6971e95b2656c8ac9a1cef4b0f8141d66af02e080a6f71468dea40 bec76e0f7ef78fa8a5870375a84020a7345563f40e8feba0d383a99416accee1
+--- archived/LargeDualSweepDFS.js
++++ low/LargeDualSweepDFS.js
+@@ -50,6 +50,7 @@
+     let ok=true;
+     for(const {l,image,a} of tests[k]){
+       const r=q%l,u=(e-1)%(l-1);
++      if(r===0) continue; // q=ell: q^m-q is zero for every positive m.
+       if(!(a ? a[r*(l-1)+u] : image[(powmod(r,u+1,l)+l-r)%l])){
+         ok=false;
+         break;
+@@ -64,8 +65,8 @@
+ }
+ function assert(c,s){if(!c)throw new Error(s);}
+ const lo=Number(process.argv[2]), hi=Number(process.argv[3]);
+-assert(Number.isSafeInteger(lo) && Number.isSafeInteger(hi) && 25<=lo && lo<hi && hi<=100000000001,
+-       "expected exact half-open interval 25 <= lo < hi <= 10^11+1");
++assert(Number.isSafeInteger(lo) && Number.isSafeInteger(hi) && 25<=lo && lo<hi && hi<=1000000001,
++       "expected exact half-open interval 25 <= lo < hi <= 10^9+1");
+ const first=lo+(25-lo%24)%24;
+ const n=Math.max(0,Math.ceil((hi-first)/24));
+ const sieveBases=primeList(Math.ceil(Math.sqrt(hi))).filter(p=>p>=5).map(p=>{
+LargeDualSweepBFS.js 63eb5a02e14050526545c1e552843fb3410bc3969710e3503f006d178cfcde93 7d16d2964d22574912afb0260bc47f89a067d1aa687a37df1d0b423c48e9f52f
+--- archived/LargeDualSweepBFS.js
++++ low/LargeDualSweepBFS.js
+@@ -38,6 +38,7 @@
+       let ok=true;
+       for(let h=0;h<stage.length;h++){
+         const {p,f,limb,bits}=stage[h], a=q%p, ex=e%f;
++        if(a===0) continue; // q=ell: avoid an exponent-zero residue lift for base zero.
+         if(!(bits?bits[a*f+ex]:limb[(powBySquares(a,ex,p)+p-a)%p])){
+           ok=false;break;
+         }
+@@ -51,7 +52,7 @@
+   return true;
+ }
+ const lo=Number(process.argv[2]),hi=Number(process.argv[3]);
+-if(!Number.isSafeInteger(lo)||!Number.isSafeInteger(hi)||lo<25||lo>=hi||hi>100000000001)
++if(!Number.isSafeInteger(lo)||!Number.isSafeInteger(hi)||lo<25||lo>=hi||hi>1000000001)
+   throw Error("bad interval");
+ const start=lo+(25-lo%24)%24,N=Math.max(0,Math.ceil((hi-start)/24));
+ const ps=primes(Math.floor(Math.sqrt(hi-1))).slice(2), B=1000000, rows=[];
