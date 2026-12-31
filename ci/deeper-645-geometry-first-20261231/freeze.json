@@ -2,7 +2,7 @@
   "scope": "Inert candidate. Rebuild only GeometryBudget's true closure before the first still-unproved exact target, then subsequent causal prerequisites in one worker.",
   "repo": "science-prince/ai-math-research-2026",
   "branch": "ci/deeper-mathlib-20261230",
-  "parent": "23c93cf8923ae57061be78d23cab76571e2d61d1",
+  "parent": "c6ef7b38ae132fc2504df6e5c8d53fbdce4eca36",
   "job": "cubic_645_geometry_first",
   "tier": "Free",
   "resource_class": "large",
@@ -598,10 +598,10 @@
         "Cubic645GeometryAlgebra",
         "Mathlib.Tactic"
       ],
-      "sha256": "0036f76a6eb9ebd5afb83fcd89149085c6f028cafc3054f1174a1cf2f9b7916e",
+      "sha256": "b627e5326513aa4ac78b0e4332591c40494f7de445adf6075b51f4ee3f72eed1",
       "source": {
-        "ref": "e26be145115d0403acd50a331d01a68986ed9dd0",
-        "path": "research/mse-3202090/20261231-cubic-645-geometry-symbolic-repair/Cubic645GeometryBudget.V3.UNRUN.lean.txt"
+        "ref": "f890824cf8efe003d404791352e3d8cbd54634ea",
+        "path": "research/mse-3202090/20261231-cubic-645-geometry-v4-concrete-repair/Cubic645GeometryBudget.V4.UNRUN.lean.txt"
       },
       "count": 5,
       "expected_names": [
@@ -611,9 +611,9 @@
         "Cubic645GeometryBudget.error_secondG",
         "Cubic645GeometryBudget.denominator_debt"
       ],
-      "previous_evidence": "confirmed_geometry_failure_symbolic_repair_unrun",
+      "previous_evidence": "confirmed_geometry_V3_failure_concrete_V4_unrun",
       "max_s": 38,
-      "baseline_sha256": "d1432e7e53466550cbcdfc485bdb970466b455588c302f5d03d318ae6ecdb729"
+      "baseline_sha256": "0036f76a6eb9ebd5afb83fcd89149085c6f028cafc3054f1174a1cf2f9b7916e"
     },
     {
       "module": "Cubic645GrowthAlgebra",
@@ -852,10 +852,10 @@
   "patches": [
     {
       "module": "Cubic645GeometryBudget",
-      "baseline": "d1432e7e53466550cbcdfc485bdb970466b455588c302f5d03d318ae6ecdb729",
-      "revision": "0036f76a6eb9ebd5afb83fcd89149085c6f028cafc3054f1174a1cf2f9b7916e",
+      "baseline": "0036f76a6eb9ebd5afb83fcd89149085c6f028cafc3054f1174a1cf2f9b7916e",
+      "revision": "b627e5326513aa4ac78b0e4332591c40494f7de445adf6075b51f4ee3f72eed1",
       "proof_statements_changed": false
     }
   ],
-  "baseline_actual_archive": "9d49e74a63fd744da350f48b3e38eb8a7173803d"
+  "baseline_actual_archive": "a875674a90c528def81110df36a48a59c42e3ea0"
 }

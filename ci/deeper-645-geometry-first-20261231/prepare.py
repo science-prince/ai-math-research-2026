@@ -30,7 +30,7 @@ def ishex(x,n):
 def validate_plan(p):
     assert p["repo"] == REPO
     assert p["branch"] == "ci/deeper-mathlib-20261230"
-    assert p["parent"] == "23c93cf8923ae57061be78d23cab76571e2d61d1"
+    assert p["parent"] == "c6ef7b38ae132fc2504df6e5c8d53fbdce4eca36"
     assert p["job"] == "cubic_645_geometry_first"
     assert (p["tier"],p["resource_class"],p["credits_per_minute"]) == ("Free","large",20)
     assert (p["max_job_wall_s"],p["max_credits"],p["outer_runner_s"],p["kill_grace_s"],p["cancel_at_s"]) == (480,160,443,2,460)
@@ -48,8 +48,8 @@ def validate_plan(p):
     assert sum("staged" in m["source"] for m in p["modules"]) == 1
     assert sum(m["previous_evidence"]=="prior_independent_acceptance_exact_same_worker_rebuild_required" for m in p["modules"])==36
     allowed_changes={
-      "Cubic645GeometryBudget":("d1432e7e53466550cbcdfc485bdb970466b455588c302f5d03d318ae6ecdb729",
-                               "0036f76a6eb9ebd5afb83fcd89149085c6f028cafc3054f1174a1cf2f9b7916e")
+      "Cubic645GeometryBudget":("0036f76a6eb9ebd5afb83fcd89149085c6f028cafc3054f1174a1cf2f9b7916e",
+                               "b627e5326513aa4ac78b0e4332591c40494f7de445adf6075b51f4ee3f72eed1")
     }
     assert [(r["module"],r["baseline"],r["revision"],r["proof_statements_changed"]) for r in p["patches"]] == [
       (n,h0,h1,False) for n,(h0,h1) in allowed_changes.items()]
@@ -63,7 +63,7 @@ def validate_plan(p):
         assert 0 < m["max_s"] <= (135 if n=="CubicVerifiedRoots" else 38)
         if n in allowed_changes:
             assert (m["baseline_sha256"],m["sha256"]) == allowed_changes[n]
-            assert src["ref"] == "e26be145115d0403acd50a331d01a68986ed9dd0"
+            assert src["ref"] == "f890824cf8efe003d404791352e3d8cbd54634ea"
         else:
             assert "baseline_sha256" not in m
         if "staged" in src:
