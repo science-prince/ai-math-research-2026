@@ -1,0 +1,12 @@
+Executed independently in the hosted JavaScript runtime. The same source is runnable with Node (node audit-supplement.mjs). All assertions passed.
+pose counts {"p":3,"countVectors":120,"zeroMatrix":8,"specialCases":128,"nonisoCases":0,"isoCases":0,"characterCosets":16}
+pose counts {"p":5,"countVectors":792,"zeroMatrix":8,"specialCases":384,"nonisoCases":0,"isoCases":192,"characterCosets":24}
+pose counts {"p":7,"countVectors":3432,"zeroMatrix":8,"specialCases":768,"nonisoCases":192,"isoCases":0,"characterCosets":32}
+pose counts {"p":11,"countVectors":31824,"zeroMatrix":8,"specialCases":1920,"nonisoCases":640,"isoCases":0,"characterCosets":48}
+pose counts {"p":13,"countVectors":77520,"zeroMatrix":8,"specialCases":2688,"nonisoCases":768,"isoCases":1344,"characterCosets":56}
+translation and moments {"poses":120,"radialMoments":72,"boardMoments":80}
+diameter p-2 {"p":5,"counts":72,"hChecks":36,"sameOdd":36,"generic":20,"iso":20}
+diameter p-2 {"p":7,"counts":384,"hChecks":252,"sameOdd":220,"generic":148,"iso":0}
+diameter p-2 {"p":11,"counts":9216,"hChecks":7164,"sameOdd":6520,"generic":5216,"iso":0}
+diameter p-2 {"p":13,"counts":43008,"hChecks":34812,"sameOdd":32132,"generic":26772,"iso":5352}
+elapsed_ms=1247
