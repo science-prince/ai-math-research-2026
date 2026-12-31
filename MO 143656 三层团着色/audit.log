@@ -1,0 +1,10 @@
+Executed in the hosted JavaScript runtime. Source also runs with Node (node audit.mjs). All assertions passed.
+slots {"constant":3,"full":50,"hole":28}
+frozen local {"n":31,"D":[0,1,5,25],"vertices":124,"defining":93,"intercalates":0,"exteriorChecks":11160,"boundary":24,"violation":{"a":3,"s":0,"m":[1,0,0,1],"component":[27,26,57,56,60,38,61,111,36,68,65,34,35,101,7,73],"hole":0,"singleton":[2,3,51]}}
+reduced Latin {"n":2,"all":1,"saturated":1,"max":1}
+reduced Latin {"n":3,"all":1,"saturated":0,"max":0}
+reduced Latin {"n":4,"all":4,"saturated":1,"max":12}
+reduced Latin {"n":5,"all":56,"saturated":0,"max":4}
+reduced Latin {"n":6,"all":9408,"saturated":0,"max":27}
+saturated four-coloring {"defining":12,"intercalates":12,"exteriorChecks":288,"color":"0231132020133102"}
+elapsed_ms=264

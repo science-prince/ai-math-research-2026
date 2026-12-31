@@ -1,0 +1,13 @@
+Executed in the hosted JavaScript runtime. Source also runs with Node (node audit-near.mjs). All assertions passed.
+general shadow counts {"maxDegree":56,"rows":6686,"tests":13383062,"survivors":6686}
+degree4 crossing {"legalCells":110,"budgetPassed":2,"rejected":108}
+relative permutations {"n":2,"de":1,"mx":1,"inv":1,"ex":0,"refused":0}
+relative permutations {"n":3,"de":2,"mx":0,"inv":0,"ex":0,"refused":0}
+relative permutations {"n":4,"de":9,"mx":2,"inv":3,"ex":6,"refused":0}
+relative permutations {"n":5,"de":44,"mx":1,"inv":0,"ex":0,"refused":0}
+relative permutations {"n":6,"de":265,"mx":3,"inv":15,"ex":90,"refused":160}
+relative permutations {"n":7,"de":1854,"mx":2,"inv":0,"ex":0,"refused":0}
+relative permutations {"n":8,"de":14833,"mx":4,"inv":105,"ex":1260,"refused":13468}
+relative permutations {"n":9,"de":133496,"mx":3,"inv":0,"ex":0,"refused":0}
+sign-class counts {"tests":4221,"allowed":64}
+elapsed_ms=2432
