@@ -1,0 +1,12 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+67eaea9bf22f824f037953870a185349c63e4adc79e028e65d9297c9f32bf0e1  -
+'Cubic590Numeric.exact_exp_node_upper' depends on axioms: [propext]
+'Cubic590Numeric.exact_all_tangent_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Numeric.exact_nodes_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Numeric.exact_root_shape_and_log_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Numeric.exact_log_lower_certs' does not depend on any axioms
+'Cubic590Numeric.exact_log_upper_certs' does not depend on any axioms
+'Cubic590Numeric.exact_log_w_upper_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Numeric.exact_terminal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED_SEC=3
+EXIT=0
