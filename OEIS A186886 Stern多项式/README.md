@@ -61,3 +61,14 @@ For every candidate still eligible, reduce \(F\) and \(B_{P_n}\) mod primes \(2,
 The two pairs before the final test are \(n=327,736\) with \(F(X)=2X+1\). Their values \(B_{P_n}(6)\bmod13\) are respectively 10 and 5, and independent exact rational evaluation confirms both are nonzero. At \(n=768\) the last prime is 5857. The conclusion is **no irreducible factor of degree at most 3** throughout the tested range, which for these polynomials **does not establish irreducibility**. The narrower source table of full irreducibility through 187 remains credited separately.
 
 `SternDegreeAudit.py` and `SternIndependent.py` contain the two exact replays. `QuadraticCore.lean` is a separate actual local Init-only replay of the six-element quadratic candidate list (pinned Lean 4.33.1, EXIT0, 1.761s, no axioms). In a prior attempted file with the cubic count appended, the full Lean process timed out at 95s; the cubic arithmetic and the all-index scan here are Python, not Lean. No Mathlib statement, full proof, stock checker, or official eligibility is claimed.
+
+## Additional scope checks
+
+The seven linear/quadratic types are all actually realized at squarefree indices prime to 6. The low-index recursion gives \(B_5=1+2X\), \(B_7=1+X+X^2\), \(B_{11}=1+3X+X^2\), \(B_{13}=1+2X+2X^2\), and \(B_{19}=1+3X+3X^2\). The two remaining types occur through the exact products
+\[
+ B_{85}=(1+2X)(1+4X+2X^2),\qquad
+ B_{341}=(1+3X+X^2)(1+5X+5X^2).
+\]
+In particular the six-quadratic list cannot be shortened universally for squarefree odd indices prime to 6. This does not imply those factors occur at the shifted primorials.
+
+Also, \(B_{P_n}(2)=P_n\) makes the reduction vanish at 2 for every prime dividing \(P_n\). For \(n\ge5\), none of those primes can supply a **degree-preserving** irreducible-reduction certificate for the whole polynomial; if the degree drops the usual certificate is unavailable anyway. This is consistent with using those same primes as tools to *exclude proposed small factors* rather than to certify full irreducibility.
