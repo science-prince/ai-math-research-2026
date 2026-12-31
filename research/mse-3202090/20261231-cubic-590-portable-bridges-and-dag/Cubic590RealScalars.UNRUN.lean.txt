@@ -1,0 +1,106 @@
+import Cubic590Numeric
+import Cubic645RealScalars
+import Mathlib.Tactic
+
+noncomputable section
+
+namespace Cubic590RealScalars
+
+open Cubic590Numeric Cubic645RealScalars Cubic645TangentNumerics Cubic645EndpointNumerics
+
+private theorem exp_den_pos : (0:ℝ)<(expDen:ℝ) := by
+  norm_num [expDen,tDen,fact]
+
+theorem real_log_node_upper (r : Fin 3) (j : Fin 21) :
+    Real.log ((seed r j:ℝ)/100000) ≤ -(negLog r j:ℝ)/1000000000 := by
+  obtain ⟨sp,_,ar,cap⟩ := exact_exp_node_upper r j
+  have vp : (0:ℝ)<(seed r j:ℝ) := by exact_mod_cast sp
+  have raw : (seed r j:ℝ)*(expNum (negLog r j):ℝ)^8≤100000*(expDen:ℝ)^8 := by
+    exact_mod_cast cap
+  have letp : ((expNum (negLog r j):ℝ)/(expDen:ℝ))^8≤100000/(seed r j:ℝ) := by
+    rw [div_pow]
+    exact (div_le_div_iff₀ (pow_pos exp_den_pos _) vp).mpr
+      (by simpa only [mul_comm] using raw)
+  have comp := (exp_upper_num (negLog r j) ar).trans letp
+  have ca : Real.exp ((negLog r j:ℝ)/1000000000)*(seed r j:ℝ)≤100000 :=
+    (le_div_iff₀ vp).mp comp
+  apply (Real.log_le_iff_le_exp (by positivity : 0<(seed r j:ℝ)/100000)).mpr
+  rw [neg_div,Real.exp_neg,←one_div]
+  exact (div_le_div_iff₀ (by norm_num : (0:ℝ)<100000) (Real.exp_pos _)).mpr
+    (by simpa only [one_mul,mul_comm] using ca)
+
+theorem log_ratio_lower_from_exp_num (a u v : Nat)
+    (ap : a≤tDen) (up : 0<u) (vp : 0<v)
+    (cap : v*expNum a^8<u*expDen^8) :
+    (a:ℝ)/1000000000<Real.log ((u:ℝ)/(v:ℝ)) := by
+  have uR : (0:ℝ)<(u:ℝ) := by exact_mod_cast up
+  have vR : (0:ℝ)<(v:ℝ) := by exact_mod_cast vp
+  have raw : (v:ℝ)*(expNum a:ℝ)^8<(u:ℝ)*(expDen:ℝ)^8 := by exact_mod_cast cap
+  have e : ((expNum a:ℝ)/(expDen:ℝ))^8<(u:ℝ)/(v:ℝ) := by
+    rw [div_pow]
+    exact (div_lt_div_iff₀ (pow_pos exp_den_pos _) vR).mpr
+      (by simpa only [mul_comm] using raw)
+  exact (Real.lt_log_iff_exp_lt (div_pos uR vR)).mpr ((exp_upper_num a ap).trans_lt e)
+
+theorem real_log_threshold_lower : (159503/25000:ℝ)<Real.log 590 := by
+  have h := log_ratio_lower_from_exp_num 6380120000 590 1 (by decide) (by decide) (by decide)
+    (by simpa only [Nat.one_mul] using exact_log_lower_certs.1)
+  norm_num at h ⊢
+  exact h
+
+theorem real_log_rho_lower : (263547/100000:ℝ)<Real.log (279/20) := by
+  have h := log_ratio_lower_from_exp_num 2635470000 279 20 (by decide) (by decide) (by decide)
+    exact_log_lower_certs.2
+  norm_num at h ⊢
+  exact h
+
+theorem real_log_rho_upper : Real.log (279/20:ℝ)<263549/100000 := by
+  exact log_lt_from_lower 263549 100000 279 20 (by decide) (by decide) (by decide)
+    exact_log_upper_certs.1
+
+theorem real_log_k0_upper : Real.log (9546:ℝ)<1833/200 := by
+  have h := log_lt_from_lower 9165 1000 9546 1 (by decide) (by decide) (by decide)
+    (by simpa only [Nat.one_mul] using exact_log_upper_certs.2.1)
+  norm_num at h ⊢
+  exact h
+
+theorem real_log_rows_upper : Real.log (47730:ℝ)<431/40 := by
+  have h := log_lt_from_lower 10775 1000 47730 1 (by decide) (by decide) (by decide)
+    (by simpa only [Nat.one_mul] using exact_log_upper_certs.2.2.1)
+  norm_num at h ⊢
+  exact h
+
+theorem real_log_m0_upper : Real.log (10856:ℝ)<4647/500 := by
+  have h := log_lt_from_lower 4647 500 10856 1 (by decide) (by decide) (by decide)
+    (by simpa only [Nat.one_mul] using exact_log_upper_certs.2.2.2.1)
+  norm_num at h ⊢
+  exact h
+
+theorem real_log_four_upper : Real.log (4:ℝ)<2 := by
+  have h := log_lt_from_lower 2 1 4 1 (by decide) (by decide) (by decide)
+    (by simpa only [Nat.one_mul] using exact_log_upper_certs.2.2.2.2.1)
+  simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using h
+
+theorem real_log_thirteen_upper : Real.log (13:ℝ)<3 := by
+  have h := log_lt_from_lower 3 1 13 1 (by decide) (by decide) (by decide)
+    (by simpa only [Nat.one_mul] using exact_log_upper_certs.2.2.2.2.2)
+  simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using h
+
+theorem real_log_w_half_upper :
+    Real.log ((wNum:ℝ)/(wDen:ℝ))<14829/5000 := by
+  exact log_lt_from_lower 14829 5000 wNum wDen (by decide) (by decide) (by decide)
+    exact_log_w_upper_cert.2
+
+#print axioms real_log_node_upper
+#print axioms log_ratio_lower_from_exp_num
+#print axioms real_log_threshold_lower
+#print axioms real_log_rho_lower
+#print axioms real_log_rho_upper
+#print axioms real_log_k0_upper
+#print axioms real_log_rows_upper
+#print axioms real_log_m0_upper
+#print axioms real_log_four_upper
+#print axioms real_log_thirteen_upper
+#print axioms real_log_w_half_upper
+
+end Cubic590RealScalars

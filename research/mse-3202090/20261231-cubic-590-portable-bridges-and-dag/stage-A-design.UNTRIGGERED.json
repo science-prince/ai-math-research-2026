@@ -1,0 +1,122 @@
+{
+  "state": "DESIGN ONLY; NOT A FROZEN RUNNER",
+  "target": "Cubic590RealScalars",
+  "newNumericSource": "d3750432b4df6977c6ad7c8caa272993a56e3fd9",
+  "oldModules": [
+    {
+      "name": "Cubic645EndpointNumerics",
+      "time": 3.622632854,
+      "exactSource": {
+        "ref": "734e008afeb62d8367c6533b5a32441ddfc33390",
+        "path": "research/mse-3202090/20261231-cubic-645-threshold-roots-and-scalars-init/Cubic645EndpointNumerics.replay.lean"
+      },
+      "sha256": "56e310f1eca401c5566ac4f6bccdae9dce135c0e5599a971c59c8a21c31a1656",
+      "imports": [
+        "Init"
+      ],
+      "oldAudits": 25
+    },
+    {
+      "name": "Cubic645SymbolicTaylor",
+      "time": 1.066515908,
+      "exactSource": {
+        "ref": "8da7bb8ff66369f2b7c6b835668a8bc93453acfc",
+        "path": "research/mse-3202090/20261231-cubic-645-real-scalars-circleci-738/Cubic645SymbolicTaylor.lean"
+      },
+      "sha256": "d7f917f539d274f50531946f7726e50132243cb60e02c75ab9ac44fb2bac560a",
+      "imports": [
+        "Cubic645EndpointNumerics"
+      ],
+      "oldAudits": 2
+    },
+    {
+      "name": "ConcreteLogEndpoint",
+      "time": 3.873645144,
+      "exactSource": {
+        "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+        "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteLogEndpoint.lean"
+      },
+      "sha256": "efbf55cd55e87cb381e372a4dc0b6ab9899833e86fe17dd407b105d322338f6f",
+      "imports": [
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic"
+      ],
+      "oldAudits": 4
+    },
+    {
+      "name": "ConcreteTaylor",
+      "time": 3.873561447,
+      "exactSource": {
+        "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+        "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteTaylor.lean"
+      },
+      "sha256": "cf85c1da04a8f41d35e35ca763958bd21a4f6ff5a8b23bad136d90ba8eb5d368",
+      "imports": [
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+        "Mathlib.Tactic"
+      ],
+      "oldAudits": 7
+    },
+    {
+      "name": "Cubic645RealScalars",
+      "time": 4.875836916,
+      "exactSource": {
+        "ref": "28fe5937c572282e3ace6413d33fb41f05b52fb3",
+        "path": "research/mse-3202090/20261231-cubic-645-scalar-tangent-circleci-742/validated/Cubic645RealScalars.lean"
+      },
+      "sha256": "5b1c23df9f130ae225a98fe33a879cce5656351fb730c0be932648c52f2132bb",
+      "imports": [
+        "Cubic645SymbolicTaylor",
+        "ConcreteLogEndpoint",
+        "ConcreteTaylor",
+        "Mathlib.Tactic"
+      ],
+      "oldAudits": 14
+    }
+  ],
+  "newModules": [
+    {
+      "module": "Cubic590Numeric",
+      "imports": [
+        "Cubic645SymbolicTaylor"
+      ],
+      "count": 8
+    },
+    {
+      "module": "Cubic590RealScalars",
+      "imports": [
+        "Cubic590Numeric",
+        "Cubic645RealScalars",
+        "Mathlib.Tactic"
+      ],
+      "count": 11
+    }
+  ],
+  "oldModuleLeanSeconds": 17.312192269,
+  "focusedEstimateSeconds": [
+    70,
+    145
+  ],
+  "proposedHardSeconds": 180,
+  "proposedHardCredits": 60,
+  "rate": 20,
+  "cacheImports": [
+    "Mathlib.Analysis.Complex.Exponential",
+    "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Tactic"
+  ],
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "leanVersion": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "safety": [
+    "read live head and free balance only if separately authorized workflow preparation",
+    "separate nonforce fast-forward approval; no trigger from this archive",
+    "audit actual each module once, standard-only, stop first error",
+    "no extra credits beyond free authorized cap; no persistent custom cache",
+    "no aggregate or downstream 590 modules on first check; no finite sweep/official"
+  ]
+}

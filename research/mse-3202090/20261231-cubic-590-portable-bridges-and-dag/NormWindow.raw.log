@@ -1,0 +1,9 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0bb8fc171ed43c5ec4466cac3adeefe9ad64ee4a74c12d85870e13c26e15ec18  -
+'Cubic590NormWindow.actual_first_407' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormWindow.actual_second_407' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormWindow.second_phase_centering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormWindow.norm_exponent_span_407' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormWindow.norm_span_same_selected_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED_SEC=11
+EXIT=0

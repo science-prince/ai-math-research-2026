@@ -1,0 +1,36 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+9ea35ee88ff5b1da792ac335d6ec771b10ebc4101c9ef5468915844989b126fe  -
+<stdin>:560:5: error: unknown tactic
+<stdin>:560:2: error: unsolved goals
+case left
+r s k w : Int
+sp : 0 < s
+h : 1000 * (s * w) < 407 * (5 * k) * r * s ∧ -(1000 * (s * w)) < 407 * (5 * k) * r * s
+⊢ 1000 * w < 407 * (5 * k) * r
+<stdin>:558:50: error: unsolved goals
+case right
+r s k w : Int
+sp : 0 < s
+h : 1000 * (s * w) < 407 * (5 * k) * r * s ∧ -(1000 * (s * w)) < 407 * (5 * k) * r * s
+⊢ -(1000 * w) < 407 * (5 * k) * r
+<stdin>:629:44: warning: This simp argument is unused:
+  Int.add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.sum_cons, Int.add_left_comm, Int.add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:629:76: warning: This simp argument is unused:
+  Int.add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.sum_cons, Int.add_assoc, Int.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Cubic590NormWindow.actual_first_407' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590NormWindow.actual_second_407' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590NormWindow.second_phase_centering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormWindow.norm_exponent_span_407' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590NormWindow.norm_span_same_selected_minor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ELAPSED_SEC=7
+EXIT=1
