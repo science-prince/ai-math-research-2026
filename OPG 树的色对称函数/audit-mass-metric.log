@@ -1,0 +1,97 @@
+Actual local Python 3 standard library EXIT0. Supplement imported the unchanged base inventory routines. Full supported witnesses:
+visible anchor n= 37 core [2, 2, 2, 4, 4, 4, 6, 6, 7] [(0, 1), (1, 2), (2, 3), (2, 8), (3, 4), (4, 5), (5, 6), (6, 7)] root 8 subset and forest counts (16, 181, 181)
+visible anchor n= 71 core [3, 3, 3, 4, 4, 4, 5, 5, 40] [(0, 1), (1, 2), (2, 3), (2, 8), (3, 4), (4, 5), (5, 6), (6, 7)] root 8 subset and forest counts (28, 222, 222)
+metric modular with only three labels and seven repeated internal sites n= 68 weights [2, 2, 2, 2, 2, 2, 2, 9, 18, 27] core edges [(0, 1), (0, 3), (0, 5), (1, 2), (2, 7), (3, 4), (4, 8), (5, 6), (6, 9)] (41, 3, 9, 8)
+metric full weighted one-two propagation with two repeated classes n= 129 weights [10, 11, 10, 11, 12, 13, 14, 15, 16, 17] core edges [(0, 1), (0, 4), (0, 5), (1, 2), (1, 6), (2, 3), (2, 7), (3, 8), (3, 9)] (128, 6, 9, 7)
+metric with two suppressed unlabeled degree-two sites of known common weight n= 149 weights [10, 11, 10, 11, 12, 13, 14, 15, 16, 17, 10, 10] core edges [(0, 1), (0, 4), (0, 5), (1, 6), (1, 10), (2, 3), (2, 7), (2, 11), (3, 8), (3, 9), (10, 11)] (162, 6, 11, 9)
+PASS
+
+Independent direct V8 four-point check of the 149-vertex literal core (compressedEdges stores [endpoint,endpoint,suppressed-count,twice-length]):
+{
+  "W": [
+    10,
+    11,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    10,
+    10
+  ],
+  "tagged": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "suppressed": [
+    10,
+    11
+  ],
+  "compressedEdges": [
+    [
+      0,
+      1,
+      0,
+      21
+    ],
+    [
+      0,
+      4,
+      0,
+      22
+    ],
+    [
+      0,
+      5,
+      0,
+      23
+    ],
+    [
+      1,
+      2,
+      2,
+      61
+    ],
+    [
+      1,
+      6,
+      0,
+      25
+    ],
+    [
+      2,
+      3,
+      0,
+      21
+    ],
+    [
+      2,
+      7,
+      0,
+      25
+    ],
+    [
+      3,
+      8,
+      0,
+      27
+    ],
+    [
+      3,
+      9,
+      0,
+      28
+    ]
+  ],
+  "coreOrder": 12,
+  "ordinaryOrder": 149,
+  "minimumCoreWeight": 10,
+  "maximumCoreWeight": 17
+}
