@@ -1,0 +1,16 @@
+$ python3 Band42Generate.py > Band42Certificates.json
+EXIT 0; 6 exact certificate sets.
+$ python3 Band42Audit.py Band42Certificates.json
+{"period":8192,"rows":[[42,694,2148],[298,667,2280],[554,391,1780],[4138,696,2148],[4394,681,2280],[4650,424,1780]],"coefficients":37266,"certificate_sha256":"ce3b7fdb88b25f51b97a1dac5146afa83b6390cdd4892dfe143fbb189eaa304d"}
+EXIT 0
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ lean --threads=1 --stdin < Band42Core.lean
+'MonskyBand42.check_42' depends on axioms: [propext]
+'MonskyBand42.check_298' depends on axioms: [propext]
+'MonskyBand42.check_554' depends on axioms: [propext]
+'MonskyBand42.check_4138' depends on axioms: [propext]
+'MonskyBand42.check_4394' depends on axioms: [propext]
+'MonskyBand42.check_4650' depends on axioms: [propext]
+elapsed=39.827 s
+EXIT 0
