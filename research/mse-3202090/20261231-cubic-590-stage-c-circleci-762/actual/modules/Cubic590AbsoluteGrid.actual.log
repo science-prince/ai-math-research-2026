@@ -1,0 +1,7 @@
+'Cubic590AbsoluteGrid.absSum_step' depends on axioms: [propext, Quot.sound]
+'Cubic590AbsoluteGrid.absSum_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.absSum_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.exact_absolute_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.absolute_moment_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.rectangular_absolute_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.mean_bound_numeric' depends on axioms: [propext, Quot.sound]

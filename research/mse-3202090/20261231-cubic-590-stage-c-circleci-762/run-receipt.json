@@ -1,0 +1,49 @@
+{
+  "state": "Failed",
+  "at": "Cubic590NormalizedBudget",
+  "project": "gh/science-prince/ai-math-research-2026",
+  "branch": "ci/deeper-mathlib-20261230",
+  "ci_head": "95a25a61ce6d02955780c4426798b9ae2e7aaf60",
+  "ci_parent": "1f8696149f72ed48906bca39e4535cd346ee57f2",
+  "freeze_archive": "9268ecd34d9fac15b0fc79a8b8f27acc5d39e322",
+  "job": 69,
+  "pipeline": 762,
+  "job_url": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/762/workflows/a58febf5-82f1-4f9a-a690-989875b5c083/jobs/69",
+  "trigger_time_utc": "2026-12-31T13:59:01.550Z",
+  "credit_budget": {
+    "hard_job_seconds": 480,
+    "hard_credit_cap": 160,
+    "cancel_if_active_after": 460,
+    "canceled": false
+  },
+  "job_display_time_seconds": 163,
+  "main_step_display_time_seconds": 147,
+  "credits": {
+    "plan": "Free",
+    "balance_before": 24047,
+    "balance_after": 23996,
+    "used_before": 5953,
+    "used_after": 6004,
+    "actual_cloud_account_increase": 51
+  },
+  "actual": {
+    "attempted": 16,
+    "accepted_oleans": 15,
+    "standard_audits_for_accepted_modules": 125,
+    "failed_module_seven_audits_with_sorryAx": true,
+    "aggregate_started": false,
+    "later_modules_started": 0,
+    "official_submission": false,
+    "finite_sweep": false,
+    "no_retrigger": true
+  },
+  "whole_terminal_download": {
+    "bytes": 27918,
+    "sha256": "37008317e8de193ba8ed21d4934de390e5fce6d9297eeb4211e7381582780fdf"
+  },
+  "proof_scope": {
+    "existing_closed_bound": 268336125,
+    "proposed_open_bound": 205379000,
+    "existing_formal_finite_grid_slots": 576
+  }
+}
