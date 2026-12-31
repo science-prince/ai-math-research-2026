@@ -1,0 +1,5 @@
+Cubic645Growth.lean:196:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Cubic645Growth.polynomial_normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Growth.log_factorial_small' depends on axioms: [propext, Classical.choice, Quot.sound]

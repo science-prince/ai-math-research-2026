@@ -1,0 +1,12 @@
+Cubic645GeometryBudget.lean:59:63: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Cubic645GeometryBudget.lean:61:42: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Cubic645GeometryBudget.lean:126:32: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+'Cubic645GeometryBudget.width_div_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudget.width_over_K_exp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645GeometryBudget.first_radius_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudget.error_secondG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudget.denominator_debt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
