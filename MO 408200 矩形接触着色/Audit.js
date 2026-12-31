@@ -113,4 +113,4 @@ function audit(W){
  return {status:"all exact checks passed",width,height,area,rectangles:n,contacts:allEdges.length,fourCliques:Q.length,independentGeometricMethods:2,dsaturFourColorNodes:d.tries,exactCoverOptions:e.options.map(a=>a.length),disjointPairUnions:[e.pairs.length,e.other.length],exactCoverSolutions:e.numJoined,unitProofNodes:nodes,unitProofLeaves:leaves,explicitFiveColoring:true,explicitFourColoringsAfterDeletingOne:deletions.length};
 }
 
-console.log(JSON.stringify(audit(require('./Witness.json')),null,2));
+console.log(JSON.stringify(audit(require(process.argv[2] || './Witness.json')),null,2));

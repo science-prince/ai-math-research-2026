@@ -1,0 +1,26 @@
+{
+  "status": "all exact checks passed",
+  "width": 4,
+  "height": 6,
+  "area": 24,
+  "rectangles": 13,
+  "contacts": 32,
+  "fourCliques": 3,
+  "independentGeometricMethods": 2,
+  "dsaturFourColorNodes": 31,
+  "exactCoverOptions": [
+    8,
+    12,
+    4,
+    8
+  ],
+  "disjointPairUnions": [
+    29,
+    13
+  ],
+  "exactCoverSolutions": 0,
+  "unitProofNodes": 15,
+  "unitProofLeaves": 8,
+  "explicitFiveColoring": true,
+  "explicitFourColoringsAfterDeletingOne": 13
+}
