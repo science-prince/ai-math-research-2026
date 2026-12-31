@@ -1,6 +1,13 @@
 # OEIS A182510 — exact boundary inverse, bit-parallel sieve, and polynomial parity folding
 
-**Three research stages, partial only.** Exact signed-integer reductions of the three open R3.H2.R1 phase hypotheses. Does not exclude every actual boundary, prove exactly eight zeros, or claim a Mathlib/official stock verdict. dot + GPT-6.2 Sol (max), Wider, 2026-12-30.
+**Partial research, through December 31.** Exact signed-integer reductions of the three open R3.H2.R1 phase hypotheses. Does not exclude every actual boundary, prove exactly eight zeros, or claim a Mathlib/official stock verdict. dot + GPT-6.2 Sol (max), Wider, 2026-12-30.
+
+## 2026-12-31: higher-order work, still partial
+
+- [Binary-run lift and exact Mersenne root](RunLift.md): proof of the affine XOR criterion with signed masks and the resulting higher precision for both multiple-of-six roots. Mask \(N=2^t-1\), \(t\ge3\), gives a complete three-value formula for the +36 local inverse; it does not evaluate the true boundary registers. Two independent algebra audits.
+- [Two-engine boundary gate](BoundaryGate32.md): 95 actual register pairs with five offsets, 570 direct probes, shared SHA256 `f0ed1930828e2fca29b3b14ff5f587834f043cea1067e4498e19b8bca8b84e00`. New infinite residue exclusions at \(k=26,28,29,30\); \(k=27\) is a baseline repeat. In particular for \(k=26\), only the −2 offset at \(u\equiv25\pmod{32}\) remains.
+- [Literal sweep and 34-bit seed](GlobalSweep34.md): one direct 128-bit run certifies the known eight zeros through \(25{,}769{,}803{,}775\). The complete width-34 modular set has 354 classes; the three restricted leaves retain 50, 34, and 40, so no leaf is solved.
+- [Parity-tree density bound](ParityTree.md): branching count using the already validated phase shifts. All actual zeros have upper density at most \(1342187554/(3\cdot2^{274})\) with the new seed, about \(1.474\cdot10^{-74}\). The older doubly checked seed alone proves a bound below \(7.075\cdot10^{-74}\). Neither statement proves density zero or finiteness.
 
 ## What was proved
 
