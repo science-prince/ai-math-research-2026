@@ -1,0 +1,10 @@
+Command: python3 audit.py (equivalent source via stdin), Dot Cloud Python 3
+Exit: 0
+
+Eratosthenes == linear least-prime sieve through 1,000,000: 78498 primes
+class -> (count, max, sum of ceilings at 10^12): {1: (19564, 999961, 398480955688), 11: (19654, 999983, 470219153095)}
+rational BT interval, scaled by 10^9: (316603967, 316603968)
+rational theta tail intervals, scaled by 10^9: {20: (187431711, 187431712), 26: (253285141, 253285142)}
+positive/negative signed mass bounds: 986/1000, 980/1000
+prime-list digest SHA256 28101cf8d77d7d6a2c4ef527c749bd882acb96b4d87a7551ce847d1bd5d906d1
+PASS: finite constants only; cited prime bounds and Chebyshev reduction are separate.
