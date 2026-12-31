@@ -1,0 +1,42 @@
+
+theorem reusedSmallWord : readPhase J 64 16 master=smallPhaseWord := by decide +kernel
+
+theorem reusedSmallChecked : checkPreparedPhase 1 J 6 16 smallFactorsWord master smallTail=true := by
+  change checkSeq 1 J 16
+    (offsets 6 (widthMask 64 ^^^
+      (readPhase J 64 16 master ||| smallFactorsWord))) smallTail=true
+  simpa only [reusedSmallWord] using tailSmallChecked
+
+theorem completeReuseSmall (p m j : Nat) (hj : j<64) (hp : NoFactors (atQ (J+j))) (hm : m%120=16) :
+    p^3+atQ (J+j)≠(atQ (J+j))^m+p := by
+  have mr : master.map PreparedRow.row=(slots true).getD (m%120) [] := by simpa only [hm] using master_rows
+  have tr : tableGood 120 ((slots true).getD (m%120) [])=true := by simpa only [hm] using tableBigReady
+  have ht : checkPreparedPhase 1 J 6 (m%120) smallFactorsWord master smallTail=true := by
+    simpa only [hm] using reusedSmallChecked
+  exact prepared_phase_sound 1 p m 1024 J 6 j smallFactorsWord master (slots true) (factors false) smallTail
+    mr factSmallWord.symm (by decide) hj tr factSmallReady hp ht
+
+#print axioms reusedSmallWord
+#print axioms reusedSmallChecked
+#print axioms completeReuseSmall
+
+theorem reusedBigWord : readPhase J 512 16 master=bigPhaseWord := by decide +kernel
+
+theorem reusedBigChecked : checkPreparedPhase 1 J 9 16 bigFactorsWord master bigTail=true := by
+  change checkSeq 1 J 16
+    (offsets 9 (widthMask 512 ^^^
+      (readPhase J 512 16 master ||| bigFactorsWord))) bigTail=true
+  simpa only [reusedBigWord] using tailBigChecked
+
+theorem completeReuseBig (p m j : Nat) (hj : j<512) (hp : NoFactors (atQ (J+j))) (hm : m%120=16) :
+    p^3+atQ (J+j)≠(atQ (J+j))^m+p := by
+  have mr : master.map PreparedRow.row=(slots true).getD (m%120) [] := by simpa only [hm] using master_rows
+  have tr : tableGood 120 ((slots true).getD (m%120) [])=true := by simpa only [hm] using tableBigReady
+  have ht : checkPreparedPhase 1 J 9 (m%120) bigFactorsWord master bigTail=true := by
+    simpa only [hm] using reusedBigChecked
+  exact prepared_phase_sound 1 p m 1024 J 9 j bigFactorsWord master (slots true) (factors true) bigTail
+    mr factBigWord.symm (by decide) hj tr factBigReady hp ht
+
+#print axioms reusedBigWord
+#print axioms reusedBigChecked
+#print axioms completeReuseBig
