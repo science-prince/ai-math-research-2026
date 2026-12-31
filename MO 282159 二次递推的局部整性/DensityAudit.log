@@ -1,0 +1,20 @@
+Exact hosted JavaScript run of DensityAudit.js, 2026-12-31 UTC.
+Both atom multiplicity/escape length algorithms agreed exactly at every prime. Exact integer inequality checked.
+
+{
+  "cap": 10000,
+  "oddPrimes": 1228,
+  "positiveExclusion": 1066,
+  "strictPowerBound": 316,
+  "numeratorDigits": 2364,
+  "denominatorDigits": 2680,
+  "runtimeMilliseconds": 61429
+}
+
+Independent separate product verification, 2026-12-31 UTC:
+{
+  "verifiedPrimes": 1228,
+  "strictPowerBound": 316,
+  "numeratorDigits": 2364,
+  "denominatorDigits": 2680
+}

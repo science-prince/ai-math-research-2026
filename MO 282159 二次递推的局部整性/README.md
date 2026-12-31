@@ -65,3 +65,5 @@ The [full field audit](BlockMapAudit.js) independently generates all odd primes 
 Finally, the official H1 uses an ordinary natural-valued floor recurrence plus divisibility by **all** odd prime powers. The argument here is for the exact rational-form recurrence at one prime, or independently for its components over the profinite product; a floor correction from another prime is not asserted to vanish. No H1 witness or counterexample, no Lean/stock, and no official PR are claimed.
 
 **Ordinary integer continuation:** [OrdinaryDescent.md](OrdinaryDescent.md) supplies infinite explicit families with an exact first odd-prime failure, including two equal-valuation families at 7. With a compatible dyadic seed condition, it rigorously excludes infinitely many actual H1 floor-recurrence candidates. This is not a nonexistence proof for H1.
+
+[Zero-offset density bound](ZeroOffsetDensity.md): over all positive integer seeds at (d=0), the upper natural density of H1 candidates is strictly below (10^{-316}), by a finite-prime CRT product with exact double-audited rational probabilities. This does not prove density zero or rule out all starts.
