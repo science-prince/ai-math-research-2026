@@ -1,0 +1,305 @@
+'CubicMoment675Recurrence.progress_sq_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.progress_sq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.translated_centered_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:86:8: error: `grind` failed
+case grind.1.2.2.2.2.1.1.2.2.2.2.2
+B : Int
+n : Nat
+ih : ∀ (A : Int), 15 * fourthRec n A B = ↑n * (15 * fourth A + 30 * A * A * B * B * quadratic n + fourth B * quartic n)
+A : Int
+h :
+  ¬↑n *
+            (15 * ((A + B) * (A + B) * (A + B) * (A + B)) + 30 * (A + B) * (A + B) * B * B * (↑n * ↑n - 1) +
+              B * B * B * B * (quadratic n * (3 * ↑n * ↑n - 7))) +
+          -1 *
+            ((↑n + 1) *
+              (15 * (A * A * A * A) + 30 * A * A * B * B * ((↑n + 1) * (↑n + 1) - 1) +
+                B * B * B * B * (quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)))) +
+        15 * ((A - B * ↑n) * (A - B * ↑n) * (A - B * ↑n) * (A - B * ↑n)) =
+      0
+h_1 : 3 * ↑n * ↑n - 7 = 3 * (↑n + 1) * (↑n + 1) - 7
+h_2 : ¬↑n ^ 3 = ↑n ^ 4
+h_3 : ¬↑n ^ 2 = 3 * (↑n + 1) * (↑n + 1) - 7
+h_4 : ¬↑n ^ 2 = ↑n ^ 4
+h_5 : ¬↑n ^ 2 = ↑n ^ 3
+h_6 : B ^ 4 = A ^ 2
+h_7 : B ^ 3 = 3 * (↑n + 1) * (↑n + 1) - 7
+h_8 : ¬B ^ 2 = 3 * (↑n + 1) * (↑n + 1) - 7
+h_9 : ¬B ^ 2 = ↑n ^ 4
+h_10 : ¬B ^ 2 = ↑n ^ 3
+h_11 : ¬B ^ 2 = ↑n ^ 2
+h_12 : ¬A ^ 2 * B ^ 2 = B ^ 4
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∀ (A : Int),
+          15 * fourthRec n A B + -1 * (↑n * (15 * fourth A + 30 * A * A * B * B * quadratic n + fourth B * quartic n)) =
+            0
+    [prop] ¬↑n *
+                  (15 * ((A + B) * (A + B) * (A + B) * (A + B)) + 30 * (A + B) * (A + B) * B * B * (↑n * ↑n - 1) +
+                    B * B * B * B * (quadratic n * (3 * ↑n * ↑n - 7))) +
+                -1 *
+                  ((↑n + 1) *
+                    (15 * (A * A * A * A) + 30 * A * A * B * B * ((↑n + 1) * (↑n + 1) - 1) +
+                      B * B * B * B * (quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)))) +
+              15 * ((A - B * ↑n) * (A - B * ↑n) * (A - B * ↑n) * (A - B * ↑n)) =
+            0
+    [prop] 3 * ↑n * ↑n - 7 = 3 * (↑n + 1) * (↑n + 1) - 7
+    [prop] ¬↑n ^ 3 = ↑n ^ 4
+    [prop] ¬↑n ^ 2 = 3 * (↑n + 1) * (↑n + 1) - 7
+    [prop] ¬↑n ^ 2 = ↑n ^ 4
+    [prop] ¬↑n ^ 2 = ↑n ^ 3
+    [prop] B ^ 4 = A ^ 2
+    [prop] B ^ 3 = 3 * (↑n + 1) * (↑n + 1) - 7
+    [prop] ¬B ^ 2 = 3 * (↑n + 1) * (↑n + 1) - 7
+    [prop] ¬B ^ 2 = ↑n ^ 4
+    [prop] ¬B ^ 2 = ↑n ^ 3
+    [prop] ¬B ^ 2 = ↑n ^ 2
+    [prop] ¬A ^ 2 * B ^ 2 = B ^ 4
+  [eqc] True propositions
+    [prop] B ^ 3 = 3 * ↑n * ↑n - 7
+    [prop] B ^ 3 = 3 * (↑n + 1) * (↑n + 1) - 7
+    [prop] B ^ 4 = A ^ 2
+    [prop] ↑n * ↑n - 1 = (↑n + 1) * (↑n + 1) - 1
+    [prop] 3 * ↑n * ↑n - 7 = 3 * (↑n + 1) * (↑n + 1) - 7
+    [prop] ∀ (A : Int),
+          15 * fourthRec n A B + -1 * (↑n * (15 * fourth A + 30 * A * A * B * B * quadratic n + fourth B * quartic n)) =
+            0
+  [eqc] False propositions
+    [prop] ↑n *
+                (15 * ((A + B) * (A + B) * (A + B) * (A + B)) + 30 * (A + B) * (A + B) * B * B * (↑n * ↑n - 1) +
+                  B * B * B * B * (quadratic n * (3 * ↑n * ↑n - 7))) +
+              -1 *
+                ((↑n + 1) *
+                  (15 * (A * A * A * A) + 30 * A * A * B * B * ((↑n + 1) * (↑n + 1) - 1) +
+                    B * B * B * B * (quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)))) +
+            15 * ((A - B * ↑n) * (A - B * ↑n) * (A - B * ↑n) * (A - B * ↑n)) =
+          0
+    [prop] A ^ 2 * B ^ 2 = B ^ 4
+    [prop] A ^ 2 * B ^ 2 = A ^ 2
+    [prop] B ^ 2 = B ^ 3
+    [prop] B ^ 2 = ↑n ^ 2
+    [prop] B ^ 2 = ↑n ^ 3
+    [prop] B ^ 2 = ↑n ^ 4
+    [prop] B ^ 2 = 3 * ↑n * ↑n - 7
+    [prop] B ^ 2 = 3 * (↑n + 1) * (↑n + 1) - 7
+    [prop] B ^ 3 = ↑n ^ 2
+    [prop] ↑n ^ 2 = ↑n ^ 3
+    [prop] ↑n ^ 2 = ↑n ^ 4
+    [prop] ↑n ^ 2 = 3 * ↑n * ↑n - 7
+    [prop] ↑n ^ 2 = 3 * (↑n + 1) * (↑n + 1) - 7
+    [prop] ↑n ^ 3 = ↑n ^ 4
+  [eqc] Equivalence classes
+    [eqc] {B = B ^ 3, B = 3 * ↑n * ↑n - 7, B = 3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {B = B ^ 4, B = A ^ 2}
+    [eqc] {B = ↑n * ↑n - 1, B = (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {A = B ^ 3, A = 3 * ↑n * ↑n - 7, A = 3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {A = B ^ 4, A = A ^ 2}
+    [eqc] {A = ↑n * ↑n - 1, A = (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {quadratic n = B ^ 3, quadratic n = 3 * ↑n * ↑n - 7, quadratic n = 3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {quadratic n = B ^ 4, quadratic n = A ^ 2}
+    [eqc] {quadratic n = ↑n * ↑n - 1, quadratic n = (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {quadratic (n + 1) = B ^ 3,
+        quadratic (n + 1) = 3 * ↑n * ↑n - 7,
+        quadratic (n + 1) = 3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {quadratic (n + 1) = B ^ 4, quadratic (n + 1) = A ^ 2}
+    [eqc] {quadratic (n + 1) = ↑n * ↑n - 1, quadratic (n + 1) = (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {↑n = B ^ 3, ↑n = 3 * ↑n * ↑n - 7, ↑n = 3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {↑n = B ^ 4, ↑n = A ^ 2}
+    [eqc] {↑n = ↑n * ↑n - 1, ↑n = (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {A + B = B ^ 3, A + B = 3 * ↑n * ↑n - 7, A + B = 3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {A + B = B ^ 4, A + B = A ^ 2}
+    [eqc] {A + B = ↑n * ↑n - 1, A + B = (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {15 * (A * A * A * A) + 30 * A * A * B * B * ((↑n + 1) * (↑n + 1) - 1) +
+            B * B * B * B * (quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)) =
+          B ^ 3,
+        15 * (A * A * A * A) + 30 * A * A * B * B * ((↑n + 1) * (↑n + 1) - 1) +
+            B * B * B * B * (quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)) =
+          3 * ↑n * ↑n - 7,
+        15 * (A * A * A * A) + 30 * A * A * B * B * ((↑n + 1) * (↑n + 1) - 1) +
+            B * B * B * B * (quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)) =
+          3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {15 * (A * A * A * A) + 30 * A * A * B * B * ((↑n + 1) * (↑n + 1) - 1) +
+            B * B * B * B * (quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)) =
+          ↑n * ↑n - 1,
+        15 * (A * A * A * A) + 30 * A * A * B * B * ((↑n + 1) * (↑n + 1) - 1) +
+            B * B * B * B * (quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)) =
+          (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {15 * ((A + B) * (A + B) * (A + B) * (A + B)) + 30 * (A + B) * (A + B) * B * B * (↑n * ↑n - 1) +
+            B * B * B * B * (quadratic n * (3 * ↑n * ↑n - 7)) =
+          B ^ 3,
+        15 * ((A + B) * (A + B) * (A + B) * (A + B)) + 30 * (A + B) * (A + B) * B * B * (↑n * ↑n - 1) +
+            B * B * B * B * (quadratic n * (3 * ↑n * ↑n - 7)) =
+          3 * ↑n * ↑n - 7,
+        15 * ((A + B) * (A + B) * (A + B) * (A + B)) + 30 * (A + B) * (A + B) * B * B * (↑n * ↑n - 1) +
+            B * B * B * B * (quadratic n * (3 * ↑n * ↑n - 7)) =
+          3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {15 * ((A + B) * (A + B) * (A + B) * (A + B)) + 30 * (A + B) * (A + B) * B * B * (↑n * ↑n - 1) +
+            B * B * B * B * (quadratic n * (3 * ↑n * ↑n - 7)) =
+          ↑n * ↑n - 1,
+        15 * ((A + B) * (A + B) * (A + B) * (A + B)) + 30 * (A + B) * (A + B) * B * B * (↑n * ↑n - 1) +
+            B * B * B * B * (quadratic n * (3 * ↑n * ↑n - 7)) =
+          (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {B ^ 4 * ↑n = B ^ 4, B ^ 4 * ↑n = A ^ 2}
+    [eqc] {B ^ 4 * ↑n ^ 2 = B ^ 4, B ^ 4 * ↑n ^ 2 = A ^ 2}
+    [eqc] {B ^ 4 * ↑n ^ 3 = B ^ 4, B ^ 4 * ↑n ^ 3 = A ^ 2}
+    [eqc] {B ^ 2 = ↑n * ↑n - 1, B ^ 2 = (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {B ^ 3 = ↑n ^ 3, ↑n ^ 3 = 3 * ↑n * ↑n - 7, ↑n ^ 3 = 3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {B ^ 3 = ↑n ^ 4, ↑n ^ 4 = 3 * ↑n * ↑n - 7, ↑n ^ 4 = 3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {B ^ 3 = A - B * ↑n, A - B * ↑n = 3 * ↑n * ↑n - 7, A - B * ↑n = 3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {B ^ 3 = ↑n * ↑n - 1,
+        B ^ 3 = (↑n + 1) * (↑n + 1) - 1,
+        ↑n * ↑n - 1 = 3 * ↑n * ↑n - 7,
+        ↑n * ↑n - 1 = 3 * (↑n + 1) * (↑n + 1) - 7,
+        (↑n + 1) * (↑n + 1) - 1 = 3 * ↑n * ↑n - 7,
+        (↑n + 1) * (↑n + 1) - 1 = 3 * (↑n + 1) * (↑n + 1) - 7}
+    [eqc] {B ^ 4 = A ^ 3, A ^ 2 = A ^ 3}
+    [eqc] {B ^ 4 = A - B * ↑n, A ^ 2 = A - B * ↑n}
+    [eqc] {↑n ^ 2 = ↑n * ↑n - 1, ↑n ^ 2 = (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {↑n ^ 3 = ↑n * ↑n - 1, ↑n ^ 3 = (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {↑n ^ 4 = ↑n * ↑n - 1, ↑n ^ 4 = (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {A - B * ↑n = ↑n * ↑n - 1, A - B * ↑n = (↑n + 1) * (↑n + 1) - 1}
+    [eqc] {3 * (B ^ 4 * ↑n ^ 2 * quadratic n) + 30 * (A ^ 2 * B ^ 2 * ↑n ^ 2) + 60 * (A * B ^ 3 * ↑n ^ 2) +
+                    30 * (B ^ 4 * ↑n ^ 2) +
+                  -7 * (B ^ 4 * quadratic n) +
+                15 * A ^ 4 +
+              60 * (A ^ 3 * B) +
+            60 * (A ^ 2 * B ^ 2) +
+          -15 * B ^ 4,
+        15 * ((A + B) * (A + B) * (A + B) * (A + B)) + 30 * (A + B) * (A + B) * B * B * (↑n * ↑n - 1) +
+          B * B * B * B * (quadratic n * (3 * ↑n * ↑n - 7))}
+    [eqc] {15 * (B ^ 4 * ↑n ^ 4) + 3 * (B ^ 4 * ↑n ^ 3 * quadratic n) + -3 * (B ^ 4 * ↑n ^ 3 * quadratic (n + 1)) +
+                    30 * (B ^ 4 * ↑n ^ 3) +
+                  -9 * (B ^ 4 * ↑n ^ 2 * quadratic (n + 1)) +
+                -7 * (B ^ 4 * ↑n * quadratic n) +
+              -2 * (B ^ 4 * ↑n * quadratic (n + 1)) +
+            -15 * (B ^ 4 * ↑n) +
+          4 * (B ^ 4 * quadratic (n + 1)),
+        ↑n *
+              (15 * ((A + B) * (A + B) * (A + B) * (A + B)) + 30 * (A + B) * (A + B) * B * B * (↑n * ↑n - 1) +
+                B * B * B * B * (quadratic n * (3 * ↑n * ↑n - 7))) +
+            -1 *
+              ((↑n + 1) *
+                (15 * (A * A * A * A) + 30 * A * A * B * B * ((↑n + 1) * (↑n + 1) - 1) +
+                  B * B * B * B * (quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)))) +
+          15 * ((A - B * ↑n) * (A - B * ↑n) * (A - B * ↑n) * (A - B * ↑n))}
+    [eqc] {3 * (B ^ 4 * ↑n ^ 2 * quadratic (n + 1)) + 30 * (A ^ 2 * B ^ 2 * ↑n ^ 2) +
+                6 * (B ^ 4 * ↑n * quadratic (n + 1)) +
+              60 * (A ^ 2 * B ^ 2 * ↑n) +
+            -4 * (B ^ 4 * quadratic (n + 1)) +
+          15 * A ^ 4,
+        15 * (A * A * A * A) + 30 * A * A * B * B * ((↑n + 1) * (↑n + 1) - 1) +
+          B * B * B * B * (quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7))}
+    [eqc] {B ^ 4, A ^ 2}
+    [eqc] others
+      [eqc] {B ^ 3, 3 * ↑n * ↑n - 7, 3 * (↑n + 1) * (↑n + 1) - 7}
+      [eqc] {↑n * ↑n - 1, (↑n + 1) * (↑n + 1) - 1}
+  [cases] Case analyses
+    [cases] [1/2]: 3 * ↑n * ↑n - 7 = 3 * (↑n + 1) * (↑n + 1) - 7
+      [cases] source: Model-based theory combination at argument #5 of
+            quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)
+          and
+            quadratic n * (3 * ↑n * ↑n - 7)
+    [cases] [2/2]: ↑n ^ 3 = ↑n ^ 4
+      [cases] source: Model-based theory combination at argument #5 of
+            B ^ 4 * ↑n ^ 3
+          and
+            B ^ 4 * ↑n ^ 4
+    [cases] [2/2]: ↑n ^ 2 = 3 * (↑n + 1) * (↑n + 1) - 7
+      [cases] source: Model-based theory combination at argument #5 of
+            quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)
+          and
+            B ^ 4 * ↑n ^ 2
+    [cases] [2/2]: ↑n ^ 2 = ↑n ^ 4
+      [cases] source: Model-based theory combination at argument #5 of
+            B ^ 4 * ↑n ^ 4
+          and
+            B ^ 4 * ↑n ^ 2
+    [cases] [2/2]: ↑n ^ 2 = ↑n ^ 3
+      [cases] source: Model-based theory combination at argument #5 of
+            B ^ 4 * ↑n ^ 3
+          and
+            B ^ 4 * ↑n ^ 2
+    [cases] [1/2]: B ^ 4 = A ^ 2
+      [cases] source: Model-based theory combination at argument #4 of
+            A ^ 2 * B ^ 2
+          and
+            B ^ 4 * ↑n ^ 2
+    [cases] [1/2]: B ^ 3 = 3 * (↑n + 1) * (↑n + 1) - 7
+      [cases] source: Model-based theory combination at argument #5 of
+            quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)
+          and
+            A * B ^ 3
+    [cases] [2/2]: B ^ 2 = 3 * (↑n + 1) * (↑n + 1) - 7
+      [cases] source: Model-based theory combination at argument #5 of
+            quadratic (n + 1) * (3 * (↑n + 1) * (↑n + 1) - 7)
+          and
+            A ^ 2 * B ^ 2
+    [cases] [2/2]: B ^ 2 = ↑n ^ 4
+      [cases] source: Model-based theory combination at argument #5 of
+            B ^ 4 * ↑n ^ 4
+          and
+            A ^ 2 * B ^ 2
+    [cases] [2/2]: B ^ 2 = ↑n ^ 3
+      [cases] source: Model-based theory combination at argument #5 of
+            B ^ 4 * ↑n ^ 3
+          and
+            A ^ 2 * B ^ 2
+    [cases] [2/2]: B ^ 2 = ↑n ^ 2
+      [cases] source: Model-based theory combination at argument #5 of
+            A ^ 2 * B ^ 2
+          and
+            B ^ 4 * ↑n ^ 2
+    [cases] [2/2]: A ^ 2 * B ^ 2 = B ^ 4
+      [cases] source: Model-based theory combination at argument #4 of
+            A ^ 2 * B ^ 2 * ↑n ^ 2
+          and
+            B ^ 4 * ↑n ^ 2
+  [ematch] E-matching patterns
+    [thm] ih: [fourthRec `[n] #0 `[B]]
+    [thm] ih: [fourth #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] B := 0
+    [assign] n := 0
+    [assign] A := 0
+    [assign] quadratic n := 0
+    [assign] quadratic (n + 1) := 0
+    [assign] 「B ^ 2」 := 2
+    [assign] 「B ^ 3」 := 0
+    [assign] 「B ^ 4」 := 0
+    [assign] 「A ^ 2」 := 0
+    [assign] 「A ^ 3」 := 0
+    [assign] 「A ^ 4」 := 0
+    [assign] 「↑n ^ 2」 := 1
+    [assign] 「↑n ^ 3」 := 3
+    [assign] 「↑n ^ 4」 := 0
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] 4 * B ^ 3 + 25 = 0
+      [_] 4 * A ^ 2 + 25 * B = 0
+      [_] 2 * ↑n + 1 = 0
+    [diseqs] Disequalities
+      [_] ¬-1250 * (B * quadratic n) + -1250 * (B * quadratic (n + 1)) + -1875 * B = 0
+      [_] ¬4 * B ^ 2 + 25 = 0
+      [_] ¬4 * B ^ 2 + 25 = 0
+      [_] ¬4 * B ^ 2 + 25 = 0
+      [_] ¬16 * B ^ 2 + -1 = 0
+      [_] ¬8 * B ^ 2 + 1 = 0
+      [_] ¬4 * B ^ 2 + -1 = 0
+      [_] ¬100 * B + 625 = 0
+      [_] ¬100 * B + 625 = 0
+  [limits] Thresholds reached
+    [limit] maximum number of case-splits has been reached, threshold: `(splits := 9)`
+<stdin>:136:13: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_zero, Int.zero_add] at h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicFourthMoment.fourth_rec_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.fourth_rec_closed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicFourthMoment.scaled_centered_fourth' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicFourthMoment.exact_rect_fourth' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicFourthMoment.translated_numeric_check' does not depend on any axioms
+'CubicFourthMoment.rectangle_numeric_check' does not depend on any axioms
