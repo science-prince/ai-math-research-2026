@@ -1,0 +1,11 @@
+Command: python3 audit.py (equivalent source via stdin), Dot Cloud Python 3
+Exit: 0 (complete finite audit; no root-range sweep)
+
+prime bank=66, common period=25200, odd width classes=12600
+A odd-mask counts and modular survivors: {1: 0, 3: 1, 5: 6, 7: 21, 9: 93, 11: 462, 13: 2157} {'11101100110011': (1575, 4725, 7875, 11025, 14175, 17325, 20475, 23625), '11001110110011': (1575, 4725, 7875, 11025, 14175, 17325, 20475, 23625), '11001100111011': (1575, 4725, 7875, 11025, 14175, 17325, 20475, 23625)}
+B independent exponent-power/bitset + Euler replay agrees
+complete finite seeds after even-leading cutoff: (20958, 92, {3: 7, 4: 7, 5: 16, 6: 10, 7: 29, 8: 17, 9: 46, 10: 26, 11: 67, 12: 37, 13: 92})
+independent rational Taylor denominator/first-term probes: 2504
+remaining degree-13 odd-width classes after factor test: {'11001110110011': (1575, 4725, 7875, 11025, 14175, 17325, 20475, 23625), '11001100111011': (1575, 4725, 7875, 11025, 14175, 17325, 20475, 23625)}
+summary SHA256 70ed6432399cb698a07490a1e7a9c13a96a8fe3d0b6e4b240beddc16925016ed
+PASS. This does not test arbitrary decimal 0/1 squares to a larger cutoff.
