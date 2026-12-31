@@ -1,0 +1,13 @@
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicInitSparseLanes.mem_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSparseLanes.sample_sparse' depends on axioms: [propext]
+'CubicInitSparseLanes.sample_clipped' depends on axioms: [propext]
+'CubicReuseTransportBench.kernelNarrowReference' depends on axioms: [propext]
+'CubicReuseTransportBench.kernelWideReference' depends on axioms: [propext]
+PREP_NS=61663292 UNIQUE_KEYS=626 PHASES=8
+J=12813429 WIDTH=1024 FACTOR_NS=546376 BASE_NS=[13503126, 11403143, 8866438, 10642740, 8202372, 7077542, 10994502, 5778705, 11787645] REUSE_NS=[9814580, 4726911, 7145453, 3949651, 3018929, 4444369, 5281466, 4794309, 3469197] RESIDUAL_ENUM_NS=[366615, 396354, 228578, 221087, 280464, 211557, 253348, 584912, 211730] COUNTS=[0, 4, 2, 1, 3, 3, 2, 2]
+J=12817698 WIDTH=32768 FACTOR_NS=1299975 BASE_NS=[26952729, 21495163, 33325857, 32758864, 38191293, 24346775, 43203709, 32738149, 33736518] REUSE_NS=[6391383, 7995211, 8152856, 11240907, 9097331, 8528891, 8139802, 7823850, 7939609] RESIDUAL_ENUM_NS=[10367903, 12515001, 19808709, 15658570, 10963610, 18252839, 11252904, 14830034, 11736327] COUNTS=[34, 133, 33, 75, 110, 49, 106, 74]
