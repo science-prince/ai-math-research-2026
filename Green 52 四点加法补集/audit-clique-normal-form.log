@@ -1,0 +1,17 @@
+Independent direct V8 checks of GL2(2) permutations and the literal example (Z=z bits 2–4, W=w low two bits, A even identity for z&1=0 and cycle 1→2→3→1 for z&1=1, b=(z*z+2*z) & 3; enumerated every x,h in 0..31). Printed exact output:
+{
+  "freq": {
+    "equal": {
+      "1": 6
+    },
+    "opposite_sign": {
+      "2": 18
+    },
+    "same_sign_distinct": {
+      "4": 12
+    }
+  },
+  "fullyFilledAffineDirectionSlices": 16,
+  "totalGraphSumsetPoints": 92,
+  "explicitSubfamilyExampleInputDimension": 5
+}
