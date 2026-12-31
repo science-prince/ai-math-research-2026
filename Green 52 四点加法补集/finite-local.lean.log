@@ -1,0 +1,6 @@
+Local unmodified Lean 4.33.1, lean --stdin --threads=1, EXIT0. Only the five local declarations.
+'Green52FourAudit.coverTest' depends on axioms: [propext]
+'Green52FourAudit.iffForBoundedMask' depends on axioms: [propext, Quot.sound]
+'Green52FourAudit.noPairMasks' depends on axioms: [propext]
+'Green52FourAudit.centralEven' depends on axioms: [propext, Quot.sound]
+'Green52FourAudit.centralOdd' depends on axioms: [propext, Quot.sound]
