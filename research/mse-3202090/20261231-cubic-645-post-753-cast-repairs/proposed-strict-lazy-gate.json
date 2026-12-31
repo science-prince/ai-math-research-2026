@@ -1,0 +1,156 @@
+{
+  "groups": [
+    {
+      "target": "Cubic645RealJoint",
+      "order": [
+        "Cubic645EndpointNumerics",
+        "Cubic645ActualRowBudget",
+        "Cubic645SymbolicTaylor",
+        "ConcreteLogEndpoint",
+        "ConcreteTaylor",
+        "Cubic645RealScalars",
+        "Cubic645SymbolicTangent",
+        "Cubic645Barycentric",
+        "Cubic645PortablePotential",
+        "Cubic645TangentPotential",
+        "Cubic645MomentBase",
+        "Cubic645ColumnMoment",
+        "Cubic645NormalizationAlgebra",
+        "CubicVerifiedRoots",
+        "ConcreteRoots",
+        "ConcreteMinorSandwich",
+        "Cubic645NormalizedBudget",
+        "Cubic645JointAlgebra",
+        "Cubic645RealJoint"
+      ],
+      "priorCount": 18,
+      "knownAcceptedPrereqSeconds": 109.52402625899998,
+      "auditCount": 593,
+      "firstPureOrder": [
+        "Cubic645EndpointNumerics",
+        "Cubic645ActualRowBudget",
+        "Cubic645SymbolicTaylor",
+        "Cubic645SymbolicTangent",
+        "Cubic645Barycentric",
+        "Cubic645PortablePotential",
+        "Cubic645MomentBase",
+        "Cubic645ColumnMoment",
+        "Cubic645NormalizationAlgebra",
+        "CubicVerifiedRoots",
+        "Cubic645JointAlgebra"
+      ],
+      "postCacheOrder": [
+        "ConcreteLogEndpoint",
+        "ConcreteTaylor",
+        "Cubic645RealScalars",
+        "Cubic645TangentPotential",
+        "ConcreteRoots",
+        "ConcreteMinorSandwich",
+        "Cubic645NormalizedBudget",
+        "Cubic645RealJoint"
+      ]
+    },
+    {
+      "target": "Cubic645Growth",
+      "order": [
+        "Cubic645GrowthAlgebra",
+        "CubicPlain840RealLog",
+        "Cubic645Growth"
+      ],
+      "priorCount": 2,
+      "knownAcceptedPrereqSeconds": 6.646499601,
+      "auditCount": 14
+    },
+    {
+      "target": "Cubic645WeightedUpper",
+      "order": [
+        "Cubic645GeometryAlgebra",
+        "Cubic645NormInterface",
+        "Cubic645QuantileLaurentNorm",
+        "Cubic645JointArch",
+        "Cubic645CenteredNorm",
+        "Cubic645WeightedUpper"
+      ],
+      "priorCount": 5,
+      "knownAcceptedPrereqSeconds": 10.844299817000001,
+      "auditCount": 46
+    },
+    {
+      "target": "Cubic645GeometryBudget",
+      "order": [
+        "Cubic645Geometry",
+        "Cubic645GeometryBudget"
+      ],
+      "priorCount": 1,
+      "knownAcceptedPrereqSeconds": 6.034704057,
+      "auditCount": 6
+    },
+    {
+      "target": "Cubic645Terminal",
+      "order": [
+        "Cubic645TerminalAlgebra",
+        "Cubic645Terminal"
+      ],
+      "priorCount": 1,
+      "knownAcceptedPrereqSeconds": 1.36691809,
+      "auditCount": 4
+    },
+    {
+      "target": "Cubic645RootScales",
+      "order": [
+        "CubicThresholdConjugates",
+        "CubicPlain840LogBounds",
+        "Cubic645RootScales"
+      ],
+      "priorCount": 2,
+      "knownAcceptedPrereqSeconds": 8.748943869,
+      "auditCount": 15
+    },
+    {
+      "target": "Cubic645Gamma",
+      "order": [
+        "CubicVerifiedGammaFromRoots",
+        "Cubic645GammaNorm",
+        "Cubic645Gamma"
+      ],
+      "priorCount": 2,
+      "knownAcceptedPrereqSeconds": 9.650686164,
+      "auditCount": 20
+    },
+    {
+      "target": "Cubic645FullAnalytic",
+      "order": [
+        "Cubic645TailScalingAlgebra",
+        "Cubic645ErrorScale",
+        "Cubic645FullAnalytic"
+      ],
+      "priorCount": 2,
+      "knownAcceptedPrereqSeconds": 6.893845224,
+      "auditCount": 9
+    }
+  ],
+  "firstGateModules": 19,
+  "verifiedReplaysBeforeFirst": 18,
+  "knownOldModuleSeconds": 159.70992308100003,
+  "knownOldBeforeFirstGate": 109.52402625899998,
+  "knownDeferredBeforeFirstGateSeconds": 50.185896822000046,
+  "knownSetupWithCacheSeconds": 90.18942984899999,
+  "fullModules": 41,
+  "fullAuditCount": 707,
+  "research_only": true,
+  "run_authority": "none",
+  "inputs": "Exact #753 parent recipes and audit-covered bytes except the two explicit unpublished repairs recorded here.",
+  "fresh_check_required": [
+    "verified live Free balance",
+    "public repository",
+    "exact active parent after #753",
+    "all new runner/source hashes"
+  ],
+  "cap": {
+    "whole_seconds": 480,
+    "credits": 160,
+    "runner_seconds": 443,
+    "grace_seconds": 2,
+    "manual_cancel_at_seconds": 460
+  }
+}
