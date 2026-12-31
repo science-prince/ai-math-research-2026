@@ -1,0 +1,49 @@
+Exact hosted JavaScript run of PoleSupportAudit.js, 2026-12-31 UTC.
+Successful completion; all assertions passed. Runtime is environment-specific.
+
+{
+  "incidence": {
+    "4": {
+      "no triples (even parity)": 1
+    },
+    "5": {
+      "one triple; K3,2": 10
+    },
+    "6": {
+      "no triples (even parity)": 70,
+      "two intersecting triples; five-cycle and leaf": 360,
+      "two disjoint triples; K3,3 minus matching": 60,
+      "four triples (dual even parity)": 30
+    }
+  },
+  "fields": [
+    {
+      "q": 16,
+      "modulus": 19,
+      "pairs": 0,
+      "discriminatingTriples": 0,
+      "normalizedTriples": 60,
+      "rootSums": 3840,
+      "coefficientCases": 2880
+    },
+    {
+      "q": 64,
+      "modulus": 67,
+      "pairs": 36,
+      "discriminatingTriples": 24,
+      "normalizedTriples": 1260,
+      "rootSums": 258048,
+      "coefficientCases": 241920
+    },
+    {
+      "q": 256,
+      "modulus": 283,
+      "pairs": 108,
+      "discriminatingTriples": 72,
+      "normalizedTriples": 21420,
+      "rootSums": 16711680,
+      "coefficientCases": 16450560
+    }
+  ],
+  "milliseconds": 63542
+}
