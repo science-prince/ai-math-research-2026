@@ -1,0 +1,289 @@
+{
+  "job": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/753/workflows/6cd6c486-fb3f-460f-b832-0a32093c3906/jobs/60",
+  "retrospective_not_new_run": true,
+  "method": "For each original provider artifact, read rendered plain text from its authorized artifact document, decode bytes as UTF-8, compute SHA-256 and exact byte size, independently parse qualified named audit order, standard axiom set and errors, and compare against that same job's actual module-status.json. Cross-check exit/count order against the separately downloaded and archived CircleCI step transcript.",
+  "verified": 34,
+  "accepted": 33,
+  "standard_audits_accepted": 687,
+  "first_failure": {
+    "module": "Cubic645RealJoint",
+    "exit": 1,
+    "extra_axioms": [
+      "sorryAx"
+    ]
+  },
+  "rows": [
+    {
+      "module": "Cubic645EndpointNumerics",
+      "exit": 0,
+      "qualified_audits": 25,
+      "raw_sha256": "7f5f6328bcc7c8d7270b672b0335e7d2b61a707adb2ef3bb362a1e8a358e6243",
+      "raw_bytes": 2104,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645SymbolicTaylor",
+      "exit": 0,
+      "qualified_audits": 2,
+      "raw_sha256": "80b3dfb1dc1929e2429b242a03a5c6d4fe8b62148a52119e76262605a7536ae0",
+      "raw_bytes": 1838,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645SymbolicTangent",
+      "exit": 0,
+      "qualified_audits": 1,
+      "raw_sha256": "d6f4233f028cbb56c27bdacd039fa9223c0700ae9b52b7a78e0c899fba1401b3",
+      "raw_bytes": 651,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645Barycentric",
+      "exit": 0,
+      "qualified_audits": 5,
+      "raw_sha256": "4db49e757d2ddd16dcdf34b5f0ea028fb33449a8de0a5b1c994493ebe24c8b0c",
+      "raw_bytes": 497,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645PortablePotential",
+      "exit": 0,
+      "qualified_audits": 3,
+      "raw_sha256": "9b07e89309586ea2a7c76925f1db66d5766ad7771048de0d0a83de6cc34bd0a6",
+      "raw_bytes": 857,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645TailScalingAlgebra",
+      "exit": 0,
+      "qualified_audits": 4,
+      "raw_sha256": "735df8634eb3e971ea19333d31110a6357d97a09caf722b4cd28dc6b35e7c7d5",
+      "raw_bytes": 419,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "CubicVerifiedRoots",
+      "exit": 0,
+      "qualified_audits": 479,
+      "raw_sha256": "6fb526b7d217cce1d1f905cde89d0c80add31b96fb05ad245815d897a57a23f4",
+      "raw_bytes": 54167,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645NormInterface",
+      "exit": 0,
+      "qualified_audits": 31,
+      "raw_sha256": "45ea8f985920dd29fa8c8ac2debe3700cf2cfcab8617a5aa3967510515331d9e",
+      "raw_bytes": 3874,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645QuantileLaurentNorm",
+      "exit": 0,
+      "qualified_audits": 3,
+      "raw_sha256": "05355c3620c70a24cb183306f28fc2f927e6dfd1174099716b8f836f023d8442",
+      "raw_bytes": 296,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645CenteredNorm",
+      "exit": 0,
+      "qualified_audits": 3,
+      "raw_sha256": "7c8901060c642d0de2f338844bbeb79074578a5d90c6a907dc303cbc338dbf81",
+      "raw_bytes": 337,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645JointArch",
+      "exit": 0,
+      "qualified_audits": 4,
+      "raw_sha256": "452c01de889d4e42b3365ada78e070f65cd98043d08c53dc9fc8cea945726a51",
+      "raw_bytes": 395,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "CubicVerifiedGammaFromRoots",
+      "exit": 0,
+      "qualified_audits": 16,
+      "raw_sha256": "d7ce4eddf710345f0143de4a461ab79ee39f5a07b7e7b13d1404236d92c40942",
+      "raw_bytes": 1578,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645GammaNorm",
+      "exit": 0,
+      "qualified_audits": 3,
+      "raw_sha256": "2fb67ace225ee800c393bfd2c1f971b86213d12ac2fdbfa9ea4649356b5c7d7d",
+      "raw_bytes": 324,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "CubicThresholdConjugates",
+      "exit": 0,
+      "qualified_audits": 3,
+      "raw_sha256": "4fd8182e597bada490177194d2d703adcb2a01fc1c23a1cf1348574aff0d0add",
+      "raw_bytes": 315,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645ActualRowBudget",
+      "exit": 0,
+      "qualified_audits": 3,
+      "raw_sha256": "0b1b98e0363b3a38f589abedac2aa0dbe5b3c785a5e402a1e88865afcd755782",
+      "raw_bytes": 279,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645MomentBase",
+      "exit": 0,
+      "qualified_audits": 16,
+      "raw_sha256": "30011aaf2f61c612f43ae32078db047d11e863d3ad1948ecf0f31e39cb5ae65c",
+      "raw_bytes": 2077,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645ColumnMoment",
+      "exit": 0,
+      "qualified_audits": 5,
+      "raw_sha256": "971e87638b799397f7fdb2681be4e94facee34881dcd0b5cbdbd0ca33af8eb57",
+      "raw_bytes": 545,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645NormalizationAlgebra",
+      "exit": 0,
+      "qualified_audits": 2,
+      "raw_sha256": "9307d9208556c03a64ba2a5886c3d1aa25af331e475e2ed6000abfb953fb84f9",
+      "raw_bytes": 1331,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645JointAlgebra",
+      "exit": 0,
+      "qualified_audits": 2,
+      "raw_sha256": "e19792ce2e69755d6c70b0122f7ad7469c599e2bbdc67acb79eacbb9307411a0",
+      "raw_bytes": 2270,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645GrowthAlgebra",
+      "exit": 0,
+      "qualified_audits": 3,
+      "raw_sha256": "ba511231e241735a37c0511d69c2551c4c010d7b155f6021d23f72a1a62c4628",
+      "raw_bytes": 323,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645GeometryAlgebra",
+      "exit": 0,
+      "qualified_audits": 3,
+      "raw_sha256": "971ace8cd4c6cd6b456e9bb8403d08a1fa2f47bcf53fb0af3dc820f381dcb3e3",
+      "raw_bytes": 318,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645TerminalAlgebra",
+      "exit": 0,
+      "qualified_audits": 3,
+      "raw_sha256": "3066284d0011cad274c96052eac28290223a76da1443af964ed42cd8c5941729",
+      "raw_bytes": 318,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "ConcreteLogEndpoint",
+      "exit": 0,
+      "qualified_audits": 4,
+      "raw_sha256": "2d73cc69a76aa9baf5913373cbb7e48b1b1b13613b000de5743d3a7b2300b824",
+      "raw_bytes": 441,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "ConcreteTaylor",
+      "exit": 0,
+      "qualified_audits": 7,
+      "raw_sha256": "a8babe6aa997558618c628a3a0de2ce6af373cabc76a8c803c620e5b72c449c6",
+      "raw_bytes": 715,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645RealScalars",
+      "exit": 0,
+      "qualified_audits": 14,
+      "raw_sha256": "ffd99db651de194be3ca09826029e7ad6abc22e730958c49ecad71ac641bdb48",
+      "raw_bytes": 1343,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645TangentPotential",
+      "exit": 0,
+      "qualified_audits": 3,
+      "raw_sha256": "903a2429843665eb1643282cc4ef25161624b86c35065f2e3e02e5206b35f57e",
+      "raw_bytes": 975,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645ErrorScale",
+      "exit": 0,
+      "qualified_audits": 4,
+      "raw_sha256": "1243d064a9c51bf58c3b649c9baf3cd12f2dbc75df6df69d405f9053abc69c0b",
+      "raw_bytes": 1234,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645Geometry",
+      "exit": 0,
+      "qualified_audits": 1,
+      "raw_sha256": "785b8daeef319e13f29a58e8c8fc7561275278dcdb92df0a3e80ed454db4e4c0",
+      "raw_bytes": 103,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "ConcreteRoots",
+      "exit": 0,
+      "qualified_audits": 6,
+      "raw_sha256": "a9d0892142989b3c0fa859027b841109c7b1d374855876badca8d58583124063",
+      "raw_bytes": 1324,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "ConcreteMinorSandwich",
+      "exit": 0,
+      "qualified_audits": 10,
+      "raw_sha256": "087d2f211405eff99d31b3fa6e835a035e5d3be530f0ced733ded82a67bb8b48",
+      "raw_bytes": 1848,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "CubicPlain840RealLog",
+      "exit": 0,
+      "qualified_audits": 9,
+      "raw_sha256": "399a95956637f5d90d74bf418515144a5990d8d4c8fead3e2087339a18730be5",
+      "raw_bytes": 896,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "CubicPlain840LogBounds",
+      "exit": 0,
+      "qualified_audits": 7,
+      "raw_sha256": "04487a4a5a01c2e53edd1f11fe0838cc00b76c15eabc8b012771ccfda53bf872",
+      "raw_bytes": 908,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645NormalizedBudget",
+      "exit": 0,
+      "qualified_audits": 3,
+      "raw_sha256": "b152fd610ae6933b1d80af2455e7af9cec11fe9994a7842b012b607695ca04d6",
+      "raw_bytes": 977,
+      "raw_and_named_audits_match_original": true
+    },
+    {
+      "module": "Cubic645RealJoint",
+      "exit": 1,
+      "qualified_audits": 3,
+      "raw_sha256": "90f2b5e887ca882c1ac8763a73975a4e879cc65e32b83e4c420282771bff6ae7",
+      "raw_bytes": 865,
+      "raw_and_named_audits_match_original": true
+    }
+  ]
+}
