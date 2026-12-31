@@ -1,0 +1,19 @@
+2026-12-31 UTC, actual isolated local runs
+
+$ timeout 25s python audit_graphs.py
+EXIT=0
+all 15 leaf pairs: exact expanded-path enumeration versus independent arc multiplicities 110979
+shared→disjoint→projected strict certificate: 3 rows, surplus 36→18, ranks 1→16
+distinct private tips at a repeated endpoint project to a legal singleton
+without anchor saturation: strict core surplus 1, original cannot dominate (each row <=2 edges)
+long tails repair naked subdivision: weighted 4, unpadded 5, renewed maximum 18
+all exact graph audit assertions passed
+
+Lean 4.33.1, x86_64-unknown-linux-gnu, upstream commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+$ lean --stdin --threads=1 < LeafCapacity.lean
+EXIT=0
+'LeafCapacity.sum_upper' depends on axioms: [propext, Quot.sound]
+'LeafCapacity.sum_lower' depends on axioms: [propext, Quot.sound]
+'LeafCapacity.upper_rigid' depends on axioms: [propext, Quot.sound]
+'LeafCapacity.lower_rigid' depends on axioms: [propext, Quot.sound]
+'LeafCapacity.six_leaf_capacity' depends on axioms: [propext, Quot.sound]
