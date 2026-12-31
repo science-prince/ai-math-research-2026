@@ -1,0 +1,1105 @@
+{
+  "status": "Exact frozen source dependency plan, not an executable runner or approval.",
+  "target": "Cubic645FullAnalytic.q_upper_even_645",
+  "lean": {
+    "version": "4.33.1",
+    "sha": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "dependencies": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "total_modules": 41,
+  "module_status_histogram": {
+    "accepted_unchanged_840_base": 8,
+    "accepted_portable_replay_or_verified_fragment": 5,
+    "accepted_Mathlib_V2_at_circleci_742": 1,
+    "unrun_Mathlib_candidate": 12,
+    "existing_joint_source_checked_modular_import_pending": 3,
+    "unrun_pure_candidate": 2,
+    "accepted_Init_and_modular_at_circleci_742": 3,
+    "accepted_standalone_ordered_field": 7
+  },
+  "still_unrun_Mathlib": [
+    "Cubic645TangentPotential",
+    "Cubic645ErrorScale",
+    "Cubic645Geometry",
+    "Cubic645NormalizedBudget",
+    "Cubic645RealJoint",
+    "Cubic645Growth",
+    "Cubic645WeightedUpper",
+    "Cubic645GeometryBudget",
+    "Cubic645Terminal",
+    "Cubic645RootScales",
+    "Cubic645Gamma",
+    "Cubic645FullAnalytic"
+  ],
+  "unrun_pure": [
+    "Cubic645CenteredNorm",
+    "Cubic645JointArch"
+  ],
+  "modular_layout_only_pending": [
+    "Cubic645QuantileLaurentNorm",
+    "Cubic645GammaNorm",
+    "CubicThresholdConjugates"
+  ],
+  "mathlib_cache_closure_roots": [
+    "Mathlib.Analysis.Complex.Exponential",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Tactic",
+    "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+    "Mathlib.Algebra.Order.Floor.Semiring",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "cold_topological_order": [
+    "Cubic645EndpointNumerics",
+    "Cubic645SymbolicTaylor",
+    "ConcreteLogEndpoint",
+    "ConcreteTaylor",
+    "Cubic645RealScalars",
+    "Cubic645SymbolicTangent",
+    "Cubic645Barycentric",
+    "Cubic645PortablePotential",
+    "Cubic645TangentPotential",
+    "Cubic645TailScalingAlgebra",
+    "Cubic645ErrorScale",
+    "Cubic645Geometry",
+    "CubicVerifiedRoots",
+    "Cubic645NormInterface",
+    "Cubic645QuantileLaurentNorm",
+    "Cubic645CenteredNorm",
+    "Cubic645JointArch",
+    "CubicVerifiedGammaFromRoots",
+    "Cubic645GammaNorm",
+    "CubicThresholdConjugates",
+    "ConcreteRoots",
+    "ConcreteMinorSandwich",
+    "CubicPlain840RealLog",
+    "CubicPlain840LogBounds",
+    "Cubic645ActualRowBudget",
+    "Cubic645MomentBase",
+    "Cubic645ColumnMoment",
+    "Cubic645NormalizationAlgebra",
+    "Cubic645NormalizedBudget",
+    "Cubic645JointAlgebra",
+    "Cubic645RealJoint",
+    "Cubic645GrowthAlgebra",
+    "Cubic645Growth",
+    "Cubic645GeometryAlgebra",
+    "Cubic645WeightedUpper",
+    "Cubic645GeometryBudget",
+    "Cubic645TerminalAlgebra",
+    "Cubic645Terminal",
+    "Cubic645RootScales",
+    "Cubic645Gamma",
+    "Cubic645FullAnalytic"
+  ],
+  "groups": [
+    {
+      "name": "A: cheap connected scalar and early geometry",
+      "roots": [
+        "Cubic645TangentPotential",
+        "Cubic645ErrorScale",
+        "Cubic645Geometry"
+      ],
+      "closure_order_if_standalone": [
+        "Cubic645EndpointNumerics",
+        "Cubic645SymbolicTaylor",
+        "ConcreteLogEndpoint",
+        "ConcreteTaylor",
+        "Cubic645RealScalars",
+        "Cubic645SymbolicTangent",
+        "Cubic645Barycentric",
+        "Cubic645PortablePotential",
+        "Cubic645TangentPotential",
+        "Cubic645TailScalingAlgebra",
+        "Cubic645ErrorScale",
+        "Cubic645Geometry"
+      ],
+      "incremental_order_after_prior_verified_groups": [
+        "Cubic645EndpointNumerics",
+        "Cubic645SymbolicTaylor",
+        "ConcreteLogEndpoint",
+        "ConcreteTaylor",
+        "Cubic645RealScalars",
+        "Cubic645SymbolicTangent",
+        "Cubic645Barycentric",
+        "Cubic645PortablePotential",
+        "Cubic645TangentPotential",
+        "Cubic645TailScalingAlgebra",
+        "Cubic645ErrorScale",
+        "Cubic645Geometry"
+      ]
+    },
+    {
+      "name": "B: exact 840 shared foundations and actual selected-minor pure transfer",
+      "roots": [
+        "Cubic645CenteredNorm",
+        "Cubic645JointArch",
+        "Cubic645GammaNorm",
+        "CubicThresholdConjugates",
+        "ConcreteMinorSandwich",
+        "CubicPlain840RealLog",
+        "CubicPlain840LogBounds"
+      ],
+      "closure_order_if_standalone": [
+        "CubicVerifiedRoots",
+        "Cubic645NormInterface",
+        "Cubic645QuantileLaurentNorm",
+        "Cubic645CenteredNorm",
+        "Cubic645JointArch",
+        "CubicVerifiedGammaFromRoots",
+        "Cubic645GammaNorm",
+        "CubicThresholdConjugates",
+        "ConcreteRoots",
+        "ConcreteTaylor",
+        "ConcreteMinorSandwich",
+        "ConcreteLogEndpoint",
+        "CubicPlain840RealLog",
+        "CubicPlain840LogBounds"
+      ],
+      "incremental_order_after_prior_verified_groups": [
+        "CubicVerifiedRoots",
+        "Cubic645NormInterface",
+        "Cubic645QuantileLaurentNorm",
+        "Cubic645CenteredNorm",
+        "Cubic645JointArch",
+        "CubicVerifiedGammaFromRoots",
+        "Cubic645GammaNorm",
+        "CubicThresholdConjugates",
+        "ConcreteRoots",
+        "ConcreteMinorSandwich",
+        "CubicPlain840RealLog",
+        "CubicPlain840LogBounds"
+      ]
+    },
+    {
+      "name": "C: first real selected-column chain and terminal budget",
+      "roots": [
+        "Cubic645Terminal",
+        "Cubic645GeometryBudget"
+      ],
+      "closure_order_if_standalone": [
+        "Cubic645EndpointNumerics",
+        "Cubic645ActualRowBudget",
+        "Cubic645SymbolicTaylor",
+        "ConcreteLogEndpoint",
+        "ConcreteTaylor",
+        "Cubic645RealScalars",
+        "Cubic645SymbolicTangent",
+        "Cubic645Barycentric",
+        "Cubic645PortablePotential",
+        "Cubic645TangentPotential",
+        "Cubic645MomentBase",
+        "Cubic645ColumnMoment",
+        "Cubic645NormalizationAlgebra",
+        "CubicVerifiedRoots",
+        "ConcreteRoots",
+        "ConcreteMinorSandwich",
+        "Cubic645NormalizedBudget",
+        "Cubic645JointAlgebra",
+        "Cubic645RealJoint",
+        "Cubic645GrowthAlgebra",
+        "CubicPlain840RealLog",
+        "Cubic645Growth",
+        "Cubic645Geometry",
+        "Cubic645GeometryAlgebra",
+        "Cubic645NormInterface",
+        "Cubic645QuantileLaurentNorm",
+        "Cubic645JointArch",
+        "Cubic645CenteredNorm",
+        "Cubic645WeightedUpper",
+        "Cubic645GeometryBudget",
+        "Cubic645TerminalAlgebra",
+        "Cubic645Terminal"
+      ],
+      "incremental_order_after_prior_verified_groups": [
+        "Cubic645ActualRowBudget",
+        "Cubic645MomentBase",
+        "Cubic645ColumnMoment",
+        "Cubic645NormalizationAlgebra",
+        "Cubic645NormalizedBudget",
+        "Cubic645JointAlgebra",
+        "Cubic645RealJoint",
+        "Cubic645GrowthAlgebra",
+        "Cubic645Growth",
+        "Cubic645GeometryAlgebra",
+        "Cubic645WeightedUpper",
+        "Cubic645GeometryBudget",
+        "Cubic645TerminalAlgebra",
+        "Cubic645Terminal"
+      ]
+    },
+    {
+      "name": "D: exact roots/units and closed final 645 upper bound",
+      "roots": [
+        "Cubic645RootScales",
+        "Cubic645Gamma",
+        "Cubic645FullAnalytic"
+      ],
+      "closure_order_if_standalone": [
+        "CubicVerifiedRoots",
+        "CubicThresholdConjugates",
+        "Cubic645EndpointNumerics",
+        "Cubic645SymbolicTaylor",
+        "ConcreteLogEndpoint",
+        "ConcreteTaylor",
+        "Cubic645RealScalars",
+        "ConcreteRoots",
+        "ConcreteMinorSandwich",
+        "CubicPlain840LogBounds",
+        "CubicPlain840RealLog",
+        "Cubic645RootScales",
+        "CubicVerifiedGammaFromRoots",
+        "Cubic645GammaNorm",
+        "Cubic645GrowthAlgebra",
+        "Cubic645Gamma",
+        "Cubic645Geometry",
+        "Cubic645ActualRowBudget",
+        "Cubic645SymbolicTangent",
+        "Cubic645Barycentric",
+        "Cubic645PortablePotential",
+        "Cubic645TangentPotential",
+        "Cubic645MomentBase",
+        "Cubic645ColumnMoment",
+        "Cubic645NormalizationAlgebra",
+        "Cubic645NormalizedBudget",
+        "Cubic645JointAlgebra",
+        "Cubic645RealJoint",
+        "Cubic645GeometryAlgebra",
+        "Cubic645NormInterface",
+        "Cubic645QuantileLaurentNorm",
+        "Cubic645JointArch",
+        "Cubic645CenteredNorm",
+        "Cubic645WeightedUpper",
+        "Cubic645GeometryBudget",
+        "Cubic645TailScalingAlgebra",
+        "Cubic645ErrorScale",
+        "Cubic645Growth",
+        "Cubic645TerminalAlgebra",
+        "Cubic645Terminal",
+        "Cubic645FullAnalytic"
+      ],
+      "incremental_order_after_prior_verified_groups": [
+        "Cubic645RootScales",
+        "Cubic645Gamma",
+        "Cubic645FullAnalytic"
+      ]
+    }
+  ],
+  "modules": {
+    "Cubic645EndpointNumerics": {
+      "module": "Cubic645EndpointNumerics",
+      "imports": [
+        "Init"
+      ],
+      "sha256": "56e310f1eca401c5566ac4f6bccdae9dce135c0e5599a971c59c8a21c31a1656",
+      "expected_audits_min": 25,
+      "ref": "734e008afeb62d8367c6533b5a32441ddfc33390",
+      "path": "research/mse-3202090/20261231-cubic-645-threshold-roots-and-scalars-init/Cubic645EndpointNumerics.replay.lean",
+      "verdict": "accepted_portable_replay_or_verified_fragment",
+      "blob": "d4232927eddb891b9342c2a245942ec308407ce0",
+      "exact_source_bytes": 17423,
+      "exact_audit_command_count": 25
+    },
+    "Cubic645SymbolicTaylor": {
+      "module": "Cubic645SymbolicTaylor",
+      "imports": [
+        "Cubic645EndpointNumerics"
+      ],
+      "expected_audits_min": 2,
+      "exact_audit_commands": [
+        "Cubic645SymbolicTaylor.upper14_exact_denominator",
+        "Cubic645SymbolicTaylor.lower25_exact_denominator"
+      ],
+      "sha256": "d7f917f539d274f50531946f7726e50132243cb60e02c75ab9ac44fb2bac560a",
+      "ref": "8da7bb8ff66369f2b7c6b835668a8bc93453acfc",
+      "path": "research/mse-3202090/20261231-cubic-645-real-scalars-circleci-738/Cubic645SymbolicTaylor.lean",
+      "verdict": "accepted_Init_and_modular_at_circleci_742",
+      "blob": "0958e6ceebca206b610e9935096388d1287a1e36",
+      "exact_source_bytes": 5718,
+      "exact_audit_command_count": 2
+    },
+    "ConcreteLogEndpoint": {
+      "module": "ConcreteLogEndpoint",
+      "imports": [
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic"
+      ],
+      "sha256": "efbf55cd55e87cb381e372a4dc0b6ab9899833e86fe17dd407b105d322338f6f",
+      "expected_audits_min": 4,
+      "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+      "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteLogEndpoint.lean",
+      "verdict": "accepted_unchanged_840_base",
+      "blob": "69dd896555feb1c9ca800b9eb0aee9c5aa619f6f",
+      "exact_source_bytes": 2254,
+      "exact_audit_command_count": 4
+    },
+    "ConcreteTaylor": {
+      "module": "ConcreteTaylor",
+      "imports": [
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+        "Mathlib.Tactic"
+      ],
+      "sha256": "cf85c1da04a8f41d35e35ca763958bd21a4f6ff5a8b23bad136d90ba8eb5d368",
+      "expected_audits_min": 7,
+      "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+      "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteTaylor.lean",
+      "verdict": "accepted_unchanged_840_base",
+      "blob": "faea95d6ab18177da1ef33adc96ee11dfcb11cb9",
+      "exact_source_bytes": 2204,
+      "exact_audit_command_count": 7
+    },
+    "Cubic645RealScalars": {
+      "module": "Cubic645RealScalars",
+      "imports": [
+        "Cubic645SymbolicTaylor",
+        "ConcreteLogEndpoint",
+        "ConcreteTaylor",
+        "Mathlib.Tactic"
+      ],
+      "expected_audits_min": 14,
+      "exact_audit_commands": [
+        "Cubic645RealScalars.upper14_clear",
+        "Cubic645RealScalars.exp_upper_num",
+        "Cubic645RealScalars.log_node_upper",
+        "Cubic645RealScalars.exp_lower_num",
+        "Cubic645RealScalars.log_645_lower",
+        "Cubic645RealScalars.log_rho_lower",
+        "Cubic645RealScalars.log_lt_from_lower",
+        "Cubic645RealScalars.log_two_upper",
+        "Cubic645RealScalars.log_10370_upper",
+        "Cubic645RealScalars.log_62220_upper",
+        "Cubic645RealScalars.log_12045_upper",
+        "Cubic645RealScalars.log_x0_upper",
+        "Cubic645RealScalars.log_twenty_upper",
+        "Cubic645RealScalars.log_rho_upper"
+      ],
+      "sha256": "5b1c23df9f130ae225a98fe33a879cce5656351fb730c0be932648c52f2132bb",
+      "ref": "28fe5937c572282e3ace6413d33fb41f05b52fb3",
+      "path": "research/mse-3202090/20261231-cubic-645-scalar-tangent-circleci-742/validated/Cubic645RealScalars.lean",
+      "verdict": "accepted_Mathlib_V2_at_circleci_742",
+      "blob": "4f4a6ea844fff403c14dc7f39b360f6c33a494d2",
+      "exact_source_bytes": 7941,
+      "exact_audit_command_count": 14
+    },
+    "Cubic645SymbolicTangent": {
+      "module": "Cubic645SymbolicTangent",
+      "imports": [
+        "Cubic645EndpointNumerics"
+      ],
+      "expected_audits_min": 1,
+      "exact_audit_commands": [
+        "Cubic645SymbolicTangent.tangent_height_certified"
+      ],
+      "sha256": "1383c8002163a8f04248a87e303b5509948719dc7e22a9d6b5cc3b49e00c5470",
+      "ref": "c0c41924d468003cc35543ee740c980c502b1812",
+      "path": "research/mse-3202090/20261231-cubic-645-symbolic-tangent-and-interpolation/Cubic645SymbolicTangent.lean",
+      "verdict": "accepted_Init_and_modular_at_circleci_742",
+      "blob": "3a3c33cd958cca4cb5af93accf0036f65d75cc0d",
+      "exact_source_bytes": 3218,
+      "exact_audit_command_count": 1
+    },
+    "Cubic645Barycentric": {
+      "module": "Cubic645Barycentric",
+      "imports": [
+        "Init"
+      ],
+      "expected_audits_min": 5,
+      "exact_audit_commands": [
+        "Cubic645Barycentric.canonical_interp_indices",
+        "Cubic645Barycentric.canonical_interp_weight",
+        "Cubic645Barycentric.grade_is_barycentric",
+        "Cubic645Barycentric.scaled_lerp_barycentric",
+        "Cubic645Barycentric.affine_monotone"
+      ],
+      "sha256": "fe1952626190af1e43ee6ff81b91079f699e26c1234c60676f5842cefc7c59d8",
+      "ref": "c0c41924d468003cc35543ee740c980c502b1812",
+      "path": "research/mse-3202090/20261231-cubic-645-symbolic-tangent-and-interpolation/Cubic645Barycentric.lean",
+      "verdict": "accepted_Init_and_modular_at_circleci_742",
+      "blob": "85b02b039c2b5616bb08189106b52df3a6080beb",
+      "exact_source_bytes": 5085,
+      "exact_audit_command_count": 5
+    },
+    "Cubic645PortablePotential": {
+      "module": "Cubic645PortablePotential",
+      "imports": [
+        "Cubic645SymbolicTangent",
+        "Cubic645Barycentric"
+      ],
+      "expected_audits_min": 3,
+      "exact_audit_commands": [
+        "log_tangent",
+        "quadratic_vertex",
+        "potential_at_node"
+      ],
+      "ref": "d9fcbbdb48392b7056f32aeef60235edf200b3ea",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-anchor-and-tangent-v4/Cubic645PortablePotential.lean",
+      "sha256": "02c8362a9638de7815b93ac87f4d7fc60eaf642d692eb6a80584c09713773ba5",
+      "verdict": "accepted_standalone_ordered_field",
+      "blob": "105980df64492ff67ed32e3f22b31a0947f4f605",
+      "exact_source_bytes": 7038,
+      "exact_audit_command_count": 3
+    },
+    "Cubic645TangentPotential": {
+      "module": "Cubic645TangentPotential",
+      "imports": [
+        "Cubic645RealScalars",
+        "Cubic645SymbolicTangent",
+        "Cubic645Barycentric",
+        "Cubic645PortablePotential",
+        "Mathlib.Tactic"
+      ],
+      "expected_audits_min": 3,
+      "exact_audit_commands": [
+        "potential_at_node",
+        "potential_at_index_pos",
+        "potential_at_index"
+      ],
+      "ref": "d9fcbbdb48392b7056f32aeef60235edf200b3ea",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-anchor-and-tangent-v4/Cubic645TangentPotential.V4.UNRUN.lean.txt",
+      "sha256": "6a1ace9873bd75fed2cf0983f5fe7d37e673bd41bc62421252858af88315665d",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "12bb3a51fc16c8a171b97325f00116013f81ffd3",
+      "exact_source_bytes": 5484,
+      "exact_audit_command_count": 3
+    },
+    "Cubic645TailScalingAlgebra": {
+      "module": "Cubic645TailScalingAlgebra",
+      "imports": [
+        "Init"
+      ],
+      "expected_audits_min": 4,
+      "exact_audit_commands": [
+        "anchor_linear",
+        "two_from_anchor",
+        "scaled_log_sum_negative",
+        "tail_exp_cap"
+      ],
+      "ref": "1fd1ee8f7684418a529feaabfe7fbcc684404e90",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-geometry-and-tail/Cubic645TailScalingAlgebra.lean",
+      "sha256": "a5362d5a3f761840bfcb7d0b928674a09b3a2313cd553fc099c2d636db970965",
+      "verdict": "accepted_standalone_ordered_field",
+      "blob": "27b37d3d2bcd130bc88c54def07e980b06fbdbd7",
+      "exact_source_bytes": 2078,
+      "exact_audit_command_count": 4
+    },
+    "Cubic645ErrorScale": {
+      "module": "Cubic645ErrorScale",
+      "imports": [
+        "Cubic645RealScalars",
+        "Cubic645TailScalingAlgebra",
+        "Mathlib.Tactic"
+      ],
+      "expected_audits_min": 4,
+      "exact_audit_commands": [
+        "log_m_majorized",
+        "two_log_lt",
+        "scaled_log_error_negative",
+        "uniform_error_term"
+      ],
+      "ref": "1fd1ee8f7684418a529feaabfe7fbcc684404e90",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-geometry-and-tail/Cubic645ErrorScale.V2.UNRUN.lean.txt",
+      "sha256": "6bdf3e7ef371c947c2451c89187e6ff7e0097610d2103dfa452330f51e618e1d",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "ff13518620f4d582094d7bbe54114609b45907e1",
+      "exact_source_bytes": 4722,
+      "exact_audit_command_count": 4
+    },
+    "Cubic645Geometry": {
+      "module": "Cubic645Geometry",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Algebra.Order.Floor.Semiring",
+        "Mathlib.Tactic"
+      ],
+      "sha256": "6a76474f058d57d841141f16ac918e7d1509bbdf812f81dede36754166aabd5c",
+      "expected_audits_min": 1,
+      "ref": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+      "path": "research/mse-3202090/20261231-cubic-645-modular-analytic-draft/drafts/Cubic645Geometry.DRAFT.lean.txt",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "92e59431cba8e3aefab00404900bdff7416249e5",
+      "exact_source_bytes": 6268,
+      "exact_audit_command_count": 1
+    },
+    "CubicVerifiedRoots": {
+      "module": "CubicVerifiedRoots",
+      "imports": [
+        "Init",
+        "Init.Data.List.Sort.Lemmas",
+        "Init.Data.Rat.Lemmas",
+        "Lean.Elab.Tactic.Grind"
+      ],
+      "sha256": "1d99b86bf6301ec54966de1c09c4b15c691f72a422d457cdb27e3bb37a379778",
+      "expected_audits_min": 479,
+      "assemble": {
+        "original": {
+          "name": "OriginalRoot",
+          "ref": "3644e2e7805a0674a79c671bf085ed435f473ae1",
+          "path": "ci/deeper-mathlib-20261230/CubicVerifiedRoots.lean",
+          "sha256": "142914e92ba5489f8b13722c1d5c26579b8ed862adc16c2fbcf5ac9f5b2150d6"
+        },
+        "composer": {
+          "name": "Composer",
+          "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+          "path": "research/mse-3202090/20261231-cubic-verified-roots-v4/compose_shared.py",
+          "sha256": "1853ead130a8977f9d2ad3315db692732043b7a2eeda3403615a26d323713543"
+        },
+        "archive_checkout": "1e4ab3e79a0850527b90daeceb2facf61c34e003",
+        "expected_aggregate_sha256": "1d99b86bf6301ec54966de1c09c4b15c691f72a422d457cdb27e3bb37a379778"
+      },
+      "verdict": "accepted_unchanged_840_base"
+    },
+    "Cubic645NormInterface": {
+      "module": "Cubic645NormInterface",
+      "imports": [
+        "Init"
+      ],
+      "sha256": "53b37bc5ded1cded1581a50451cbd9a0233d26c4beab8fcab8eca736eb6d3f09",
+      "expected_audits_min": 31,
+      "ref": "55c7677a7e0bed21344da7bd62626b3c1d5eb9fb",
+      "path": "research/mse-3202090/20261231-cubic-645-494-same-minor-interface-init/Cubic645NormInterface.lean",
+      "verdict": "accepted_portable_replay_or_verified_fragment",
+      "blob": "21135e9376bd5a2fbd44c68ee244040c11635c0c",
+      "exact_source_bytes": 27364,
+      "exact_audit_command_count": 31
+    },
+    "Cubic645QuantileLaurentNorm": {
+      "module": "Cubic645QuantileLaurentNorm",
+      "imports": [
+        "CubicVerifiedRoots",
+        "Cubic645NormInterface"
+      ],
+      "sha256": "0831db132e1fd53deb31a6d1b5271c6518dc7fc854a93485d1189bc74e0d536f",
+      "expected_audits_min": 3,
+      "ref": "acdbda4f5f41094926f6d46314f0418031b89873",
+      "path": "research/mse-3202090/20261231-cubic-645-norm-column-gamma-init/Cubic645QuantileLaurentNorm.lean",
+      "verdict": "existing_joint_source_checked_modular_import_pending",
+      "blob": "a42546e90ce0feee6ccd349d8eadbf501475abac",
+      "exact_source_bytes": 7936,
+      "exact_audit_command_count": 3
+    },
+    "Cubic645CenteredNorm": {
+      "module": "Cubic645CenteredNorm",
+      "imports": [
+        "Cubic645QuantileLaurentNorm"
+      ],
+      "sha256": "acf8d8bef186fa3eba1425becbfd112c5ecdf92c406be98b35ec15f60946452f",
+      "expected_audits_min": 3,
+      "ref": "acdbda4f5f41094926f6d46314f0418031b89873",
+      "path": "research/mse-3202090/20261231-cubic-645-norm-column-gamma-init/drafts/Cubic645CenteredNorm.DRAFT.lean.txt",
+      "verdict": "unrun_pure_candidate",
+      "blob": "c4b6aa5b842d0ce5f86338bff3cd051f2c4d64f8",
+      "exact_source_bytes": 7206,
+      "exact_audit_command_count": 3
+    },
+    "Cubic645JointArch": {
+      "module": "Cubic645JointArch",
+      "imports": [
+        "Cubic645QuantileLaurentNorm"
+      ],
+      "sha256": "71ade0b9e1bec39cf86498562d4547dfa7f1ec6b7c3378808c3a370f6ca3ab66",
+      "expected_audits_min": 4,
+      "ref": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+      "path": "research/mse-3202090/20261231-cubic-645-modular-analytic-draft/drafts/Cubic645JointArch.DRAFT.lean.txt",
+      "verdict": "unrun_pure_candidate",
+      "blob": "979e8587f900f5e606dc51751ddc0e62cef88e87",
+      "exact_source_bytes": 6601,
+      "exact_audit_command_count": 4
+    },
+    "CubicVerifiedGammaFromRoots": {
+      "module": "CubicVerifiedGammaFromRoots",
+      "imports": [
+        "CubicVerifiedRoots"
+      ],
+      "sha256": "e8df01365e6ffcf4be993219d572a48020d0ceab9a07d31cf038db292a994a41",
+      "expected_audits_min": 16,
+      "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+      "path": "research/mse-3202090/20261231-cubic-plain840-adapters-first/CubicVerifiedGammaFromRoots.lean",
+      "verdict": "accepted_unchanged_840_base",
+      "blob": "b427a748922aa4e7a64930201fc04de837a90576",
+      "exact_source_bytes": 22977,
+      "exact_audit_command_count": 16
+    },
+    "Cubic645GammaNorm": {
+      "module": "Cubic645GammaNorm",
+      "imports": [
+        "CubicVerifiedGammaFromRoots"
+      ],
+      "sha256": "a4c406ae71b62270522c3f0ea6f1ba101268d656ea6cc20b99efe9e0a92aa133",
+      "expected_audits_min": 3,
+      "ref": "acdbda4f5f41094926f6d46314f0418031b89873",
+      "path": "research/mse-3202090/20261231-cubic-645-norm-column-gamma-init/Cubic645GammaNorm.lean",
+      "verdict": "existing_joint_source_checked_modular_import_pending",
+      "blob": "4f4a93b052b815987e1bfebbdf9ceeac134f99f7",
+      "exact_source_bytes": 6180,
+      "exact_audit_command_count": 3
+    },
+    "CubicThresholdConjugates": {
+      "module": "CubicThresholdConjugates",
+      "imports": [
+        "CubicVerifiedRoots"
+      ],
+      "sha256": "eab12cf748fb332c5b37f49c1a546ee3e69a0c2847a3c6453fd492d0b7ba6007",
+      "expected_audits_min": 3,
+      "ref": "acdbda4f5f41094926f6d46314f0418031b89873",
+      "path": "research/mse-3202090/20261231-cubic-645-norm-column-gamma-init/CubicThresholdConjugates.lean",
+      "verdict": "existing_joint_source_checked_modular_import_pending",
+      "blob": "f0ade9cc79ff0fc2b9e85c4fa8320823ca0292f1",
+      "exact_source_bytes": 5114,
+      "exact_audit_command_count": 3
+    },
+    "ConcreteRoots": {
+      "module": "ConcreteRoots",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Tactic",
+        "CubicVerifiedRoots"
+      ],
+      "sha256": "1ddd6ce1d789cb11aeacc4f2146ec736e80efcfcb7c988ede053f742b2b07403",
+      "expected_audits_min": 6,
+      "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+      "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteRoots.lean",
+      "verdict": "accepted_unchanged_840_base",
+      "blob": "5312f7acb9a93c87b2353c5dadafc692de01ca9b",
+      "exact_source_bytes": 2475,
+      "exact_audit_command_count": 6
+    },
+    "ConcreteMinorSandwich": {
+      "module": "ConcreteMinorSandwich",
+      "imports": [
+        "ConcreteRoots",
+        "ConcreteTaylor",
+        "Mathlib.Tactic"
+      ],
+      "sha256": "6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9",
+      "expected_audits_min": 10,
+      "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+      "path": "research/mse-3202090/20261231-cubic-concrete-joint-v3/ConcreteMinorSandwich.lean",
+      "verdict": "accepted_unchanged_840_base",
+      "blob": "b38fead628a5f0d04165ff8b444e8f199371305b",
+      "exact_source_bytes": 18258,
+      "exact_audit_command_count": 10
+    },
+    "CubicPlain840RealLog": {
+      "module": "CubicPlain840RealLog",
+      "imports": [
+        "CubicVerifiedRoots",
+        "ConcreteTaylor",
+        "ConcreteLogEndpoint",
+        "Mathlib.Tactic"
+      ],
+      "sha256": "ab23c6edb07367c343fd853552bcacae1771db6eeb097519f0b5059fb3760ba5",
+      "expected_audits_min": 9,
+      "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+      "path": "research/mse-3202090/20261231-cubic-plain840-adapters-second/CubicPlain840RealLog.lean",
+      "verdict": "accepted_unchanged_840_base",
+      "blob": "b387781a735a3f5b57e76f28cde1b5e79680bb65",
+      "exact_source_bytes": 4018,
+      "exact_audit_command_count": 9
+    },
+    "CubicPlain840LogBounds": {
+      "module": "CubicPlain840LogBounds",
+      "imports": [
+        "ConcreteMinorSandwich",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+        "Mathlib.Tactic"
+      ],
+      "sha256": "065cc6094a66312f3b1991967ae8dc7569482dff5bca39d9d8e033b8983e3a84",
+      "expected_audits_min": 7,
+      "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+      "path": "research/mse-3202090/20261231-cubic-plain840-terminal-third/CubicPlain840LogBounds.lean",
+      "verdict": "accepted_unchanged_840_base",
+      "blob": "6c44c2868b9b3822be3f60f4295b078bf0ec3ebb",
+      "exact_source_bytes": 6592,
+      "exact_audit_command_count": 7
+    },
+    "Cubic645ActualRowBudget": {
+      "module": "Cubic645ActualRowBudget",
+      "imports": [
+        "Cubic645EndpointNumerics"
+      ],
+      "sha256": "2993e67c4f015d80711427c2bcda21838e71d427a3360b3202ab41264efdcb9f",
+      "expected_audits_min": 3,
+      "ref": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+      "path": "research/mse-3202090/20261231-cubic-645-modular-analytic-draft/verified/Cubic645ActualRowBudget.lean",
+      "verdict": "accepted_portable_replay_or_verified_fragment",
+      "blob": "7c4face0eeda126723bfb10d3728af056a63c566",
+      "exact_source_bytes": 2938,
+      "exact_audit_command_count": 3
+    },
+    "Cubic645MomentBase": {
+      "module": "Cubic645MomentBase",
+      "imports": [
+        "Init"
+      ],
+      "sha256": "440b958ebddf7de38929390a603ba0a280dc160d0340f0a78b280a030b074236",
+      "expected_audits_min": 16,
+      "ref": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+      "path": "research/mse-3202090/20261231-cubic-645-modular-analytic-draft/verified/Cubic645MomentBase.lean",
+      "verdict": "accepted_portable_replay_or_verified_fragment",
+      "blob": "cbec88b81de32ea6cca86c81d6d846bb32a7d14f",
+      "exact_source_bytes": 12762,
+      "exact_audit_command_count": 16
+    },
+    "Cubic645ColumnMoment": {
+      "module": "Cubic645ColumnMoment",
+      "imports": [
+        "Cubic645MomentBase"
+      ],
+      "sha256": "ed0f4db201b9aef7b8fe92eb4722787ea542d7be9e6f3b754af4756862eb1ae6",
+      "expected_audits_min": 5,
+      "ref": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+      "path": "research/mse-3202090/20261231-cubic-645-modular-analytic-draft/verified/Cubic645ColumnMoment.lean",
+      "verdict": "accepted_portable_replay_or_verified_fragment",
+      "blob": "6c7f5b60809aa0529fc83b31edc1def4aad61edf",
+      "exact_source_bytes": 6510,
+      "exact_audit_command_count": 5
+    },
+    "Cubic645NormalizationAlgebra": {
+      "module": "Cubic645NormalizationAlgebra",
+      "imports": [
+        "Init"
+      ],
+      "expected_audits_min": 2,
+      "exact_audit_commands": [
+        "rows_from_integer",
+        "columns_from_integer"
+      ],
+      "ref": "bddd201a4160f5bb42ab8b1b8142d5208217e9d3",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-normalization-and-joint/Cubic645NormalizationAlgebra.lean",
+      "sha256": "b94da4c04aca2a53534bf25a0c1dcb4cb6a620c9538bbea94e47aa615961a5a8",
+      "verdict": "accepted_standalone_ordered_field",
+      "blob": "0440e53278153dc15244d71d3cecf8eb988db2f8",
+      "exact_source_bytes": 4268,
+      "exact_audit_command_count": 2
+    },
+    "Cubic645NormalizedBudget": {
+      "module": "Cubic645NormalizedBudget",
+      "imports": [
+        "Cubic645ActualRowBudget",
+        "Cubic645TangentPotential",
+        "Cubic645ColumnMoment",
+        "Cubic645NormalizationAlgebra",
+        "ConcreteMinorSandwich",
+        "Mathlib.Tactic"
+      ],
+      "expected_audits_min": 3,
+      "exact_audit_commands": [
+        "actual_interp_sum",
+        "literal_centered_col_eq",
+        "ordered_column_penalty"
+      ],
+      "ref": "bddd201a4160f5bb42ab8b1b8142d5208217e9d3",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-normalization-and-joint/Cubic645NormalizedBudget.V2.UNRUN.lean.txt",
+      "sha256": "eaec7a408a0866a4e6c80099d53e0a0013a9db516e32a64ca012a09561211292",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "7ca778470d31eb5bb7fe0e9423bab7fe558c3a42",
+      "exact_source_bytes": 5311,
+      "exact_audit_command_count": 3
+    },
+    "Cubic645JointAlgebra": {
+      "module": "Cubic645JointAlgebra",
+      "imports": [
+        "Init"
+      ],
+      "expected_audits_min": 2,
+      "exact_audit_commands": [
+        "point_joint_factor",
+        "joint_of_products"
+      ],
+      "ref": "bddd201a4160f5bb42ab8b1b8142d5208217e9d3",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-normalization-and-joint/Cubic645JointAlgebra.lean",
+      "sha256": "650d2bab6e6d231afbc684ae8a2ef850ac972166d33e99800fc1131bca3da065",
+      "verdict": "accepted_standalone_ordered_field",
+      "blob": "164a5168e52eb0f33575e3cec94a865398fc9bf0",
+      "exact_source_bytes": 6640,
+      "exact_audit_command_count": 2
+    },
+    "Cubic645RealJoint": {
+      "module": "Cubic645RealJoint",
+      "imports": [
+        "Cubic645NormalizedBudget",
+        "Cubic645JointAlgebra",
+        "ConcreteMinorSandwich",
+        "Mathlib.Tactic"
+      ],
+      "expected_audits_min": 3,
+      "exact_audit_commands": [
+        "tau_norm",
+        "point_joint_factor",
+        "actual_joint_product"
+      ],
+      "ref": "bddd201a4160f5bb42ab8b1b8142d5208217e9d3",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-normalization-and-joint/Cubic645RealJoint.V2.UNRUN.lean.txt",
+      "sha256": "c688605b46960110c58ad510b4f05af72ab2be95bc213f1c9f9cf996aa05b366",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "f18086de2eae06e48a757bd177d406a6a080a7e4",
+      "exact_source_bytes": 8079,
+      "exact_audit_command_count": 3
+    },
+    "Cubic645GrowthAlgebra": {
+      "module": "Cubic645GrowthAlgebra",
+      "imports": [
+        "Init"
+      ],
+      "expected_audits_min": 3,
+      "exact_audit_commands": [
+        "polynomial_log_budget",
+        "crude_factorial_log_budget",
+        "gamma_anchor_discrepancy"
+      ],
+      "ref": "5ae6e07db7da73cbad65ad5daf2520011dc08e55",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-growth-and-terminal/Cubic645GrowthAlgebra.lean",
+      "sha256": "be6704acb01664ecc4e229f898fe1a12f2e1039ff309a007c73df634acb22086",
+      "verdict": "accepted_standalone_ordered_field",
+      "blob": "02982c543f69dc77970055237abf837d5ae58344",
+      "exact_source_bytes": 4357,
+      "exact_audit_command_count": 3
+    },
+    "Cubic645Growth": {
+      "module": "Cubic645Growth",
+      "imports": [
+        "Cubic645RealJoint",
+        "Cubic645GrowthAlgebra",
+        "Cubic645RealScalars",
+        "CubicPlain840RealLog",
+        "Mathlib.Tactic"
+      ],
+      "expected_audits_min": 2,
+      "exact_audit_commands": [
+        "polynomial_normalized_bound",
+        "log_factorial_small"
+      ],
+      "ref": "5ae6e07db7da73cbad65ad5daf2520011dc08e55",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-growth-and-terminal/Cubic645Growth.V2.UNRUN.lean.txt",
+      "sha256": "c2181d426e54cb1b6ca6715d800841f37f7a9ade591a6a3e5507eb3f061bd3d7",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "fbfd3c04c2f999d04f3484d08865103021e045fd",
+      "exact_source_bytes": 9339,
+      "exact_audit_command_count": 2
+    },
+    "Cubic645GeometryAlgebra": {
+      "module": "Cubic645GeometryAlgebra",
+      "imports": [
+        "Init"
+      ],
+      "expected_audits_min": 3,
+      "exact_audit_commands": [
+        "second_from_product",
+        "denominator_from_debt",
+        "triple_norm_sandwich"
+      ],
+      "ref": "1fd1ee8f7684418a529feaabfe7fbcc684404e90",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-geometry-and-tail/Cubic645GeometryAlgebra.lean",
+      "sha256": "0229aad71ddfa5cce44b0c7cb6edb64844304061146cdbf835d0b83aaa7e842a",
+      "verdict": "accepted_standalone_ordered_field",
+      "blob": "d98ca16f5b9aee35248d628c5c236e8be627c0f9",
+      "exact_source_bytes": 3244,
+      "exact_audit_command_count": 3
+    },
+    "Cubic645WeightedUpper": {
+      "module": "Cubic645WeightedUpper",
+      "imports": [
+        "Cubic645RealJoint",
+        "Cubic645GeometryAlgebra",
+        "Cubic645JointArch",
+        "Cubic645CenteredNorm",
+        "CubicPlain840RealLog",
+        "Mathlib.Tactic"
+      ],
+      "expected_audits_min": 2,
+      "exact_audit_commands": [
+        "concrete_weighted_upper",
+        "concrete_joint_sandwich"
+      ],
+      "ref": "1fd1ee8f7684418a529feaabfe7fbcc684404e90",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-geometry-and-tail/Cubic645WeightedUpper.V2.UNRUN.lean.txt",
+      "sha256": "8fc51b0911b899e2daf168a29a374f2b0e45659c05038680235d39d6ff564943",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "41fa8f43478901a231d7fe1982b1817f86e2b673",
+      "exact_source_bytes": 6454,
+      "exact_audit_command_count": 2
+    },
+    "Cubic645GeometryBudget": {
+      "module": "Cubic645GeometryBudget",
+      "imports": [
+        "Cubic645Geometry",
+        "Cubic645WeightedUpper",
+        "Cubic645RealScalars",
+        "Cubic645GeometryAlgebra",
+        "Mathlib.Tactic"
+      ],
+      "expected_audits_min": 5,
+      "exact_audit_commands": [
+        "width_div_K",
+        "width_over_K_exp",
+        "first_radius_scale",
+        "error_secondG",
+        "denominator_debt"
+      ],
+      "ref": "1fd1ee8f7684418a529feaabfe7fbcc684404e90",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-geometry-and-tail/Cubic645GeometryBudget.V2.UNRUN.lean.txt",
+      "sha256": "d1432e7e53466550cbcdfc485bdb970466b455588c302f5d03d318ae6ecdb729",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "7ed518ed9168804c1222946eb089062ac5a51f9d",
+      "exact_source_bytes": 7177,
+      "exact_audit_command_count": 5
+    },
+    "Cubic645TerminalAlgebra": {
+      "module": "Cubic645TerminalAlgebra",
+      "imports": [
+        "Init"
+      ],
+      "expected_audits_min": 3,
+      "exact_audit_commands": [
+        "legacy_gap_bridge",
+        "log_factor_scaled",
+        "terminal_from_exact_budget"
+      ],
+      "ref": "5ae6e07db7da73cbad65ad5daf2520011dc08e55",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-growth-and-terminal/Cubic645TerminalAlgebra.lean",
+      "sha256": "4d3a8d920b93e499ba0976addcad71391588ce9582e4e4b81f5f8dbedcf889d3",
+      "verdict": "accepted_standalone_ordered_field",
+      "blob": "e9fa5e78c326eeca3a528eb62cd3e111414bd4f1",
+      "exact_source_bytes": 2867,
+      "exact_audit_command_count": 3
+    },
+    "Cubic645Terminal": {
+      "module": "Cubic645Terminal",
+      "imports": [
+        "Cubic645Growth",
+        "Cubic645GeometryBudget",
+        "Cubic645TerminalAlgebra",
+        "Mathlib.Tactic"
+      ],
+      "expected_audits_min": 1,
+      "exact_audit_commands": [
+        "terminal_contradiction"
+      ],
+      "ref": "5ae6e07db7da73cbad65ad5daf2520011dc08e55",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-growth-and-terminal/Cubic645Terminal.V2.UNRUN.lean.txt",
+      "sha256": "98345b034a21bf1ce6c7666e918c98366ce4971ea7ff999170d572c6db2b314a",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "115da949c884c60b63e3fec52697a43b2039a95c",
+      "exact_source_bytes": 4070,
+      "exact_audit_command_count": 1
+    },
+    "Cubic645RootScales": {
+      "module": "Cubic645RootScales",
+      "imports": [
+        "CubicThresholdConjugates",
+        "Cubic645RealScalars",
+        "CubicPlain840LogBounds",
+        "CubicPlain840RealLog",
+        "Mathlib.Tactic"
+      ],
+      "sha256": "5a6f5ac232b42d17ca04a2eb7e7aab658de73cb6e9c3c0f92c58494878391902",
+      "expected_audits_min": 5,
+      "ref": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+      "path": "research/mse-3202090/20261231-cubic-645-modular-analytic-draft/drafts/Cubic645RootScales.DRAFT.lean.txt",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "ef06168c1d0ea85f15d70e368f4139c3ea1e205d",
+      "exact_source_bytes": 8340,
+      "exact_audit_command_count": 5,
+      "known_static_blocker": "In original exact V1 L117, 645*750≤t*t is false at t=645; the proposed existing proof produces 645*645≤t*t.",
+      "required_before_D": {
+        "status": "UNRUN minimal one-line repair",
+        "filename_in_this_archival_bundle": "Cubic645RootScales.V2.REPAIRED.UNRUN.lean.txt",
+        "sha256": "5e604d367ff927d03b1902bc1fef40def590eafcc4940a61d9450b5e13800498",
+        "imports": [
+          "CubicThresholdConjugates",
+          "Cubic645RealScalars",
+          "CubicPlain840LogBounds",
+          "CubicPlain840RealLog",
+          "Mathlib.Tactic"
+        ],
+        "expected_audits_min": 5,
+        "basis": "3*645^2=1248075>1000000, so the downstream margin remains strict."
+      }
+    },
+    "Cubic645Gamma": {
+      "module": "Cubic645Gamma",
+      "imports": [
+        "Cubic645RootScales",
+        "Cubic645GammaNorm",
+        "Cubic645GrowthAlgebra",
+        "CubicVerifiedGammaFromRoots",
+        "Mathlib.Tactic"
+      ],
+      "expected_audits_min": 1,
+      "exact_audit_commands": [
+        "actual_m_threshold"
+      ],
+      "ref": "5ae6e07db7da73cbad65ad5daf2520011dc08e55",
+      "path": "research/mse-3202090/20261231-cubic-645-portable-growth-and-terminal/Cubic645Gamma.V2.UNRUN.lean.txt",
+      "sha256": "584acf5404217bc8e2e12cc43e75705c4013d081317963ef7dce530b02c72bcb",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "78b59bfc73100f741c9e9e48b5b785cfda866ce5",
+      "exact_source_bytes": 7335,
+      "exact_audit_command_count": 1
+    },
+    "Cubic645FullAnalytic": {
+      "module": "Cubic645FullAnalytic",
+      "imports": [
+        "Cubic645Gamma",
+        "Cubic645GeometryBudget",
+        "Cubic645ErrorScale",
+        "Cubic645Terminal",
+        "Mathlib.Tactic"
+      ],
+      "sha256": "a54df28db08224e58970c74e5c1d383a94fa545e6aad57afd643c9c99a608623",
+      "expected_audits_min": 1,
+      "ref": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+      "path": "research/mse-3202090/20261231-cubic-645-modular-analytic-draft/drafts/Cubic645FullAnalytic.DRAFT.lean.txt",
+      "verdict": "unrun_Mathlib_candidate",
+      "blob": "f48a6f092fa3f55ff8710ced644e3ef66da81b5e",
+      "exact_source_bytes": 9635,
+      "exact_audit_command_count": 1
+    }
+  },
+  "base_31_source_order": [
+    "ConcreteTaylor",
+    "ConcreteLogEndpoint",
+    "Cubic645EndpointNumerics",
+    "Cubic645RealScalars",
+    "Cubic645TangentPotential",
+    "Cubic645ActualRowBudget",
+    "CubicVerifiedRoots",
+    "ConcreteRoots",
+    "ConcreteMinorSandwich",
+    "Cubic645MomentBase",
+    "Cubic645ColumnMoment",
+    "Cubic645NormalizedBudget",
+    "Cubic645RealJoint",
+    "Cubic645NormInterface",
+    "Cubic645QuantileLaurentNorm",
+    "Cubic645CenteredNorm",
+    "Cubic645JointArch",
+    "CubicPlain840RealLog",
+    "Cubic645WeightedUpper",
+    "Cubic645Geometry",
+    "Cubic645GeometryBudget",
+    "Cubic645Growth",
+    "Cubic645ErrorScale",
+    "Cubic645Terminal",
+    "CubicThresholdConjugates",
+    "CubicPlain840LogBounds",
+    "CubicVerifiedGammaFromRoots",
+    "Cubic645GammaNorm",
+    "Cubic645RootScales",
+    "Cubic645Gamma",
+    "Cubic645FullAnalytic"
+  ],
+  "verified_immutable_source_inputs": 42,
+  "verify_data": "read-back.json checks SHA256, exact imports and number of audit commands for 40 real module source files plus two source assembly inputs. Aggregate itself is not regenerated here."
+}
