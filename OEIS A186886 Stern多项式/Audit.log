@@ -1,0 +1,18 @@
+$ python3 SternDegreeAudit.py
+{"bounds_by_degree":[1,6,324],"prime_moduli":[2,3,5,7,11,13,17,19,23,31,53,101,257,1009],"screen_counts":[248259,86004,10443,538,28,2,0,0,0,0,0,0,0,0,0],"survivors":[],"factors":[],"range":[5,768],"end_prime":5857,"candidate_list_sha256":"6a30f629e0cb3f2b3064da7949140f473410167050a196a290bff82b9d89783a"}
+EXIT 0
+$ python3 SternIndependent.py
+{"independent_stage_counts":[248259,86004,10443,538,28,2,0],"before_p13":[[327,[1,2]],[736,[1,2]]],"final_survivors":[]}
+EXIT 0
+
+Independent exact rational replay of the two p=11 survivors:
+327 prefix last prime 2207 bits 3083 F13 value 10 num sign -1 num SHA256 25dc273865d8ec7a2e2e1b69dd53231469281e037bd707f0863075575c881717
+736 prefix last prime 5591 bits 7938 F13 value 5 num sign 1 num SHA256 8ea317427494e95569071726443eb4a1f6518542ad0f3fd0424fcb13f35ce010
+
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ lean --threads=1 --stdin < QuadraticCore.lean
+'SternSmallFactor.quadratic_list' does not depend on any axioms
+elapsed=1.761 s
+EXIT 0
+The separate combined Lean trial including the proposed cubic enumeration timed out after 95.108 s (EXIT 124). No Lean claim for cubics or the modular scan.
