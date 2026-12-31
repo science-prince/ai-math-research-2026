@@ -1,0 +1,4 @@
+theorem real_log_w_half_upper :
+    Real.log ((wNum:ℝ)/(wDen:ℝ))<14829/5000 := by
+  exact log_lt_from_lower 14829 5000 wNum wDen (by decide) (by decide) (by decide)
+    exact_log_w_upper_cert.2
