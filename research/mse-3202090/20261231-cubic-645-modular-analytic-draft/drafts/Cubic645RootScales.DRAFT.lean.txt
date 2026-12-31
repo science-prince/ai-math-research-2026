@@ -1,0 +1,181 @@
+import CubicThresholdConjugates
+import Cubic645RealScalars
+import CubicPlain840LogBounds
+import CubicPlain840RealLog
+import Mathlib.Tactic
+
+/- 645 packet and small logarithm bounds. Unrun Mathlib splice. -/
+noncomputable section
+namespace Cubic645RootScales
+
+open scoped ComplexConjugate
+
+open CubicConcreteMinorSandwich
+open CubicPlain840LogBounds (complex_log1p_at_scale exact_small_lambda_bound)
+
+abbrev Roots (q : Nat) :=
+  CubicThresholdConjugates.ThresholdRoots (645:ℝ) q Complex.ofReal (fun z : ℂ=>‖z‖)
+
+theorem actual_roots_645 (q : Nat) (hq : (645:ℝ)^3≤(q:ℝ)) : Nonempty (Roots q) :=
+  CubicThresholdConjugates.packet_645 CubicConcreteRoots.realRadicals q hq
+    Complex.ofReal CubicConcreteRoots.realEmbedding conj
+    (fun z : ℂ=>‖z‖) CubicConcreteRoots.complexMagnitude Complex.I CubicConcreteRoots.actualComplexOps
+
+theorem actual_root_parameter {q : Nat} (roots : Roots q) :
+    (6469/1000:ℝ)<Real.log (q:ℝ)/3 ∧ Real.log (q:ℝ)=3*Real.log roots.t := by
+  have e : Real.log (q:ℝ)=3*Real.log roots.t := by
+    rw [←roots.tCube,Real.log_pow]
+    norm_num
+  have x := Cubic645RealScalars.log_645_lower.trans_le
+    (Real.log_le_log (by norm_num : 0<(645:ℝ)) roots.tmin)
+  exact ⟨by rw [e]; linarith only [x],e⟩
+
+theorem root_inverse_scale (t : ℝ) (w : ℂ) (ht : 645≤t) (hw : t-t⁻¹<‖w‖) :
+    ‖w⁻¹‖<(1000003/1000000:ℝ)/t := by
+  have tp : 0<t := by linarith only [ht]
+  have t1 : 1<t := by linarith only [ht]
+  have ten : t⁻¹<1 := by
+    rw [inv_eq_one_div,div_lt_iff₀ tp]
+    simpa only [one_mul] using t1
+  have tw : 0<‖w‖ := by linarith only [hw,t1,ten]
+  have t2 := mul_le_mul ht ht (by norm_num : (0:ℝ)≤645) tp.le
+  have scale : t<(1000003/1000000:ℝ)*(t-t⁻¹) := by
+    apply (mul_lt_mul_iff_of_pos_right tp).mp
+    have tInv : t⁻¹*t=1 := inv_mul_cancel₀ tp.ne'
+    calc
+      _ < ((1000003/1000000:ℝ)*(t*t-1)) := by nlinarith only [t2]
+      _ = _ := by
+        rw [mul_assoc,sub_mul,tInv]
+  have tw' := scale.trans (mul_lt_mul_of_pos_left hw (by norm_num))
+  rw [norm_inv,inv_eq_one_div]
+  apply (div_lt_div_iff₀ tw tp).mpr
+  simpa only [one_mul] using tw'
+
+theorem exact_small_ell_bound (s : ℤ) (t : ℝ) (w : ℂ)
+    (sgn : s=1∨s= -1) (ht : 645≤t) (hinv : ‖w⁻¹‖<(1000003/1000000:ℝ)/t) :
+    ‖ellAt s w‖<(601/200:ℝ)/t := by
+  let A : ℝ := (1000003/1000000:ℝ)/t
+  have tp : 0<t := by linarith only [ht]
+  have A0 : 0≤A := by dsimp only [A]; positivity
+  have A7 : A<1/644 := by
+    apply (div_lt_iff₀ tp).mpr
+    linarith only [ht]
+  have A1 : A<1 := by linarith only [A7]
+  have hS : ‖((s:ℤ):ℂ)‖=(1:ℝ) := by rcases sgn with h | h <;> rw [h] <;> norm_num
+  have hi : ‖(s:ℂ)*w⁻¹‖≤A := by simpa only [norm_mul,hS,one_mul] using hinv.le
+  have hneg : ‖Complex.log (1-(s:ℂ)*w⁻¹)‖≤A*(1-A)⁻¹ := by
+    simpa only [sub_eq_add_neg] using complex_log1p_at_scale
+      (show ‖-((s:ℂ)*w⁻¹)‖≤A by simpa using hi) A1
+  have hpos : ‖Complex.log (1+(s:ℂ)*w⁻¹)‖≤A*(1-A)⁻¹ := complex_log1p_at_scale hi A1
+  have iv : (1-A)⁻¹≤(644/643:ℝ) := by
+    have h := (inv_le_inv₀ (show 0<1-A by linarith) (by norm_num : 0<(643/644:ℝ))).mpr
+      (show (643/644:ℝ)≤1-A by linarith only [A7])
+    norm_num at h
+    exact h
+  have e : A*(1-A)⁻¹≤A*(644/643:ℝ) := mul_le_mul_of_nonneg_left iv A0
+  have h2 : ‖(2:ℂ)‖=(2:ℝ) := by norm_num
+  unfold ellAt CubicConcreteLogAlgebra.smallEll
+  calc
+    _ ≤ ‖(2:ℂ)*Complex.log (1-(s:ℂ)*w⁻¹)‖ + ‖Complex.log (1+(s:ℂ)*w⁻¹)‖ := norm_sub_le _ _
+    _ = 2*‖Complex.log (1-(s:ℂ)*w⁻¹)‖ + ‖Complex.log (1+(s:ℂ)*w⁻¹)‖ := by rw [norm_mul,h2]
+    _ ≤ 3*(A*(644/643:ℝ)) := by linarith only [hneg,hpos,e]
+    _ < (601/200:ℝ)/t := by
+      have nm : (3:ℝ)*(1000003/1000000)*(644/643)<601/200 := by norm_num
+      calc
+        _ = ((3:ℝ)*(1000003/1000000)*(644/643))/t := by dsimp only [A]; ring
+        _ < _ := div_lt_div_of_pos_right nm tp
+
+theorem exact_root_upper_logs {q : Nat} (roots : Roots q)
+    (p s : Int) (m : Nat) (qp : (q:Int)<p) (hs : s=1∨s= -1)
+    (hm : 14≤m) (he : p*p*p-p+(q:Int)=(q:Int)^m)
+    (w : ℂ) (hw : w=roots.x∨w=roots.y∨w=roots.z) :
+    ‖ellAt s w‖<(601/200:ℝ)/roots.t ∧
+    ‖lambdaAt p (q:Int) m w‖<5*roots.t/(roots.t^m) ∧
+    ‖lambdaAt p (q:Int) m w‖<(1/1000:ℝ) := by
+  let t := roots.t
+  let u := roots.u
+  have ht : (645:ℝ)≤t := roots.tmin
+  have tpos : 0<t := by linarith only [ht]
+  have t1 : 1<t := by linarith only [ht]
+  have htu : t<u := roots.tl
+  have upos : 0<u := tpos.trans htu
+  have qube : t^3=(q:ℝ) := roots.tCube
+  have q1 : (1:ℝ)<(q:ℝ) := by
+    rw [←qube]
+    exact one_lt_pow₀ t1 (by decide)
+  have q0 : (0:ℝ)<(q:ℝ) := lt_trans zero_lt_one q1
+  have pq : (q:ℝ)<(p:ℝ) := by exact_mod_cast qp
+  have pp : (0:ℝ)<(p:ℝ) := q0.trans pq
+  have eqC := congrArg (fun n : Int => (n:ℝ)) he
+  push_cast at eqC
+  have eqR : (p:ℝ)^3-p=(q:ℝ)^m-q := by nlinarith only [eqC]
+  obtain ⟨pLo,pHi⟩ := CubicRootAndPowerBounds.cubic_p_window
+    (p:ℝ) (q:ℝ) t m tpos q1 pq qube.symm eqR
+  have ueq : u^3-u=t^3 := by nlinarith only [roots.uCubic,qube]
+  have uLoHi := CubicRootAndPowerBounds.cubic_u_window t u tpos upos ueq
+  have ub : u<(1000001/1000000:ℝ)*t := by
+    have sq : (645:ℝ)*750≤t*t := mul_le_mul ht ht (by norm_num) tpos.le
+    have du : (3*t)⁻¹<(1/1000000:ℝ)*t := by
+      rw [inv_eq_one_div]
+      apply (div_lt_iff₀ (by positivity : 0<3*t)).mpr
+      nlinarith only [sq]
+    linarith only [du,uLoHi.2]
+  have hcase : ‖w‖=u∨‖w‖*‖w‖=u*u-1 := by
+    rcases hw with rfl|rfl|rfl
+    · exact Or.inl roots.mag_real_root
+    · exact Or.inr roots.mag_upper2
+    · exact Or.inr roots.mag_lower2
+  have wm := CubicRootAndPowerBounds.root_modulus_window t u ‖w‖ t1 htu (norm_nonneg w) hcase
+  have ell := exact_small_ell_bound s t w hs ht
+    (root_inverse_scale t w ht wm.1)
+  let X := t/(t^m)
+  have tpow0 : 0<t^m := pow_pos tpos _
+  have tpow1 : 1<t^m := one_lt_pow₀ t1 (by omega)
+  have X0 : 0<X := div_pos tpos tpow0
+  have tpower : t^14≤t^m := pow_le_pow_right₀ t1.le hm
+  have xs : X≤1/(645:ℝ)^13 := calc
+    _ ≤ t/t^14 := div_le_div_of_nonneg_left tpos.le (pow_pos tpos _) tpower
+    _ = 1/(t^13) := by
+      rw [show t^14=t^13*t by rw [pow_succ]]
+      field_simp [tpos.ne'] <;> ring
+    _ ≤ _ := div_le_div_of_nonneg_left (by norm_num) (by positivity) (pow_le_pow_left₀ (by norm_num) ht _)
+  have Xsmall : (1000001/1000000:ℝ)*X≤1/100 := by
+    have e := mul_le_mul_of_nonneg_left xs (show (0:ℝ)≤1000001/1000000 by norm_num)
+    exact e.trans (by norm_num)
+  have wps : ‖w*(p:ℂ)⁻¹‖≤(1000001/1000000:ℝ)*X := by
+    rw [norm_mul,norm_inv,Complex.norm_intCast,abs_of_pos pp,←div_eq_mul_inv]
+    calc
+      _ ≤ ‖w‖/t^m := div_le_div_of_nonneg_left (norm_nonneg _) tpow0 pLo.le
+      _ ≤ u/t^m := div_le_div_of_nonneg_right wm.2 tpow0.le
+      _ ≤ ((1000001/1000000:ℝ)*t)/t^m := div_le_div_of_nonneg_right ub.le tpow0.le
+      _ = _ := by unfold X; ring
+  have qpow : (q:ℝ)^m=(t^m)^3 := by
+    rw [←qube,←pow_mul,←pow_mul,Nat.mul_comm 3 m]
+  have corr_id := correction_norm_matches_root_scale p (q:Int) m t
+    (by exact_mod_cast q0) qp (by simpa only [Int.cast_natCast] using qube.symm) he
+  have tl : (2:ℝ)<t*t^m := by
+    have ee := mul_lt_mul_of_pos_left tpow1 tpos
+    rw [mul_one] at ee
+    linarith only [ee,ht]
+  have c := CubicRootAndPowerBounds.real_correction_bound Real.log
+    CubicPlain840RealLog.realLogLaws (p:ℝ) (q:ℝ) t m t1 pLo pHi tpow1 tl q0 pq
+    (by rw [←qpow]; exact eqR)
+  have c0 : ‖corrAt p (q:Int) m‖≤X := by
+    rw [corr_id]
+    dsimp only [X]
+    rw [div_eq_mul_inv]
+    exact c.2.le
+  have lam := exact_small_lambda_bound p (q:Int) m w X X0 wps Xsmall c0
+  have lam' : ‖lambdaAt p (q:Int) m w‖<5*t/t^m := by simpa only [X,mul_div_assoc] using lam
+  have sm : 5*X<(1/1000:ℝ) := by
+    have bb := mul_le_mul_of_nonneg_left xs (show (0:ℝ)≤5 by norm_num)
+    exact bb.trans_lt (by norm_num)
+  exact ⟨ell,lam',lam.trans sm⟩
+
+#print axioms actual_roots_645
+#print axioms actual_root_parameter
+#print axioms root_inverse_scale
+#print axioms exact_small_ell_bound
+#print axioms exact_root_upper_logs
+
+end Cubic645RootScales

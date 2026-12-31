@@ -1,0 +1,155 @@
+import Cubic645Geometry
+import Cubic645WeightedUpper
+import Cubic645RealScalars
+import Mathlib.Tactic
+
+/- Unrun 645 width, first radius and denominator budget. -/
+noncomputable section
+namespace Cubic645GeometryBudget
+
+open Cubic645Geometry Cubic645NormalizedBudget Cubic645RealJoint Cubic645WeightedUpper
+open Cubic645EndpointNumerics
+
+def widthCap : ℝ := (c0/2)*(r0+sp/x0)
+
+theorem width_div_K (m : Nat) (x : ℝ) (hm : 12045<m) (hx : x0<x) (G : Packet m x) :
+    halfWidth (R x) (S m) m/(K m x:ℝ)≤widthCap := by
+  have x0p : 0<x0 := by norm_num [x0]
+  have mp : (0:ℝ)<(m:ℝ) := by exact_mod_cast (by omega : 0<m)
+  have kp : (0:ℝ)<(K m x:ℝ) := by exact_mod_cast (by have e:=G.largeK; omega : 0<K m x)
+  have c0p : 0<c0 := by norm_num [c0]
+  have mr : (m:ℝ)*x≤c0*(K m x:ℝ) := by
+    simpa only [mul_comm] using (div_le_iff₀ c0p).mp G.lowerK
+  have sp0 : 0≤sp := by norm_num [sp,s0]
+  have r00 : 0≤r0 := by norm_num [r0]
+  have rs : ((R x:ℝ)-1)*(m:ℝ)≤r0*((m:ℝ)*x) := by
+    calc
+      _ ≤ (r0*x)*(m:ℝ) := mul_le_mul_of_nonneg_right G.predR.le mp.le
+      _ = _ := by ring
+  have ss : (S m:ℝ)-1≤(sp/x0)*((m:ℝ)*x) := by
+    have d : (1:ℝ)≤x/x0 := (le_div_iff₀ x0p).mpr (by simpa using hx.le)
+    calc
+      _ ≤ (S m:ℝ) := sub_le_self _ (by norm_num)
+      _ ≤ sp*(m:ℝ) := G.upperS.le
+      _ ≤ (sp*(m:ℝ))*(x/x0) := by
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left d (mul_nonneg sp0 mp.le)
+      _ = _ := by ring
+  have eW : ((Cubic645ColumnMoment.W (R x) (S m) m:Int):ℝ)=
+      ((R x:ℝ)-1)*(m:ℝ)+((S m:ℝ)-1) := by
+    unfold Cubic645ColumnMoment.W
+    push_cast
+    ring
+  have wa : ((Cubic645ColumnMoment.W (R x) (S m) m:Int):ℝ)≤
+      (r0+sp/x0)*(c0*(K m x:ℝ)) := by
+    rw [eW]
+    calc
+      _ ≤ r0*((m:ℝ)*x)+(sp/x0)*((m:ℝ)*x) := add_le_add rs ss
+      _ = (r0+sp/x0)*((m:ℝ)*x) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left mr (add_nonneg r00 (div_nonneg sp0 x0p.le))
+  apply (div_le_iff₀ kp).mpr
+  unfold halfWidth widthCap
+  calc
+    _ ≤ ((r0+sp/x0)*(c0*(K m x:ℝ)))/2 := div_le_div_of_nonneg_right wa (by norm_num)
+    _ = _ := by ring
+
+theorem width_over_K_exp (m : Nat) (x : ℝ) (hm : 12045<m) (hx : x0<x) (G : Packet m x) :
+    halfWidth (R x) (S m) m/(K m x:ℝ)<Real.exp (3269/1000) := by
+  have h := width_div_K m x hm hx G
+  have e : widthCap=((7909*wNum:Nat):ℝ)/((2000*wDen:Nat):ℝ) := by
+    norm_num [widthCap,c0,r0,sp,s0,x0,wNum,wDen,sNum,sDen]
+  have den : (0:ℝ)<((2000*wDen:Nat):ℝ) := by
+    norm_num [wDen,sDen]
+  have denE : (0:ℝ)<(expLowerDen 1000 25:ℝ) := by
+    norm_num [expLowerDen,Cubic645TangentNumerics.fact]
+  have raw : widthCap<(expLowerNum 3269 1000 25:ℝ)/(expLowerDen 1000 25:ℝ) := by
+    rw [e]
+    apply (div_lt_div_iff₀ den denE).mpr
+    have E := exact_645_log_upper_certs.2.2.2.2.2.2.2
+    exact_mod_cast (by simpa only [Nat.mul_comm] using E :
+      7909*wNum*expLowerDen 1000 25 < expLowerNum 3269 1000 25*(2000*wDen))
+  exact h.trans_lt (raw.trans_le (Cubic645RealScalars.exp_lower_num 3269 1000 (by decide)))
+
+theorem first_radius_scale (m : Nat) (x t : ℝ) (hm : 12045<m) (hx : x0<x)
+    (G : Packet m x) (ht : 645≤t) (ell : ℂ) (hl : ‖ell‖≤(601/200:ℝ)/t) :
+    (129/10:ℝ)*‖ell‖*halfWidth (R x) (S m) m≤((K m x:ℝ)/2)*(1579/500:ℝ) := by
+  let K := K m x
+  let h := halfWidth (R x) (S m) m
+  have kp : (0:ℝ)<(K:ℝ) := by exact_mod_cast (by have e:=G.largeK; change 9851<K at e; omega : 0<K)
+  have hp : 0<h := halfWidth_positive _ _ _ (by have e:=G.largeR; omega)
+    (by have e:=G.posS2; unfold S; omega) (by omega)
+  have mx : h/(K:ℝ)≤widthCap := width_div_K m x hm hx G
+  have ell1 : ‖ell‖≤(601/200:ℝ)/645 :=
+    hl.trans (div_le_div_of_nonneg_left (by norm_num) (by norm_num) ht)
+  have E : (129/10:ℝ)*((601/200:ℝ)/645)*widthCap<(1579/500:ℝ)/2 := by
+    norm_num [widthCap,c0,r0,sp,s0,x0]
+  have c : ((129/10:ℝ)*‖ell‖*h)/(K:ℝ)≤(1579/500:ℝ)/2 := by
+    calc
+      _ = (129/10:ℝ)*‖ell‖*(h/(K:ℝ)) := by ring
+      _ ≤ (129/10:ℝ)*(((601/200:ℝ)/645)*widthCap) := by
+        rw [mul_assoc]
+        exact mul_le_mul_of_nonneg_left
+          (mul_le_mul ell1 mx (by positivity) (by norm_num)) (by norm_num)
+      _ ≤ _ := by simpa only [mul_assoc] using E.le
+  have cc := (div_le_iff₀ kp).mp c
+  nlinarith only [cc]
+
+theorem error_secondG (m : Nat) (x : ℝ) (hx : x0<x) (G : Packet m x) :
+    5*secondG (K m x) (R x)<20*(m:ℝ)*x^2 := by
+  have xp : 0<x := (by norm_num [x0] : 0<x0).trans hx
+  have mp : (0:ℝ)<(m:ℝ) := by
+    have h := G.upperN
+    exact (pos_of_mul_pos_left ((by positivity : (0:ℝ)≤(K m x:ℝ)*6).trans_lt h) xp.le)
+  have N0 : (0:ℝ)≤((K m x*6:Nat):ℝ) := Nat.cast_nonneg _
+  have NN : ((K m x*6:Nat):ℝ)<(m:ℝ)*x := by
+    simpa only [Nat.cast_mul,Nat.cast_ofNat] using G.upperN
+  have rp : (0:ℝ)<(R x:ℝ) := by exact_mod_cast (by have e:=G.largeR; omega : 0<R x)
+  have prod :
+      ((K m x*6:Nat):ℝ)*(R x:ℝ)<(m:ℝ)*x*(7*x) :=
+    (mul_lt_mul_of_pos_right NN rp).trans
+      (mul_lt_mul_of_pos_left G.upperR7 (mul_pos mp xp))
+  rw [secondG_formula]
+  have p := mul_lt_mul_of_pos_left prod (show (0:ℝ)<5*(247/500:ℝ) by norm_num)
+  have z : 0<(m:ℝ)*x^2 := mul_pos mp (pow_pos xp _)
+  nlinarith only [p,z]
+
+theorem denominator_debt (m : Nat) (x : ℝ) (hx : x0<x) (G : Packet m x) (D : Nat)
+    (b : 250*D<247*(6*(K m x)*(S m))) :
+    2*(D:ℝ)*x<jointMass (K m x)*(3597550/1000000:ℝ) := by
+  let K := K m x
+  let N : ℝ := ((K*6:Nat):ℝ)
+  let B : ℝ := (S m:ℝ)
+  have xp : 0<x := (by norm_num [x0] : 0<x0).trans hx
+  have kp : (0:ℝ)<(K:ℝ) := by exact_mod_cast (by have e:=G.largeK; change 9851<K at e; omega : 0<K)
+  have np : 0<N := by unfold N; positivity
+  have sp0 : 0≤sp := by norm_num [sp,s0]
+  have upperD : (250:ℝ)*(D:ℝ)<247*N*B := by
+    have a : (250:ℝ)*(D:ℝ)<247*(6*(K:ℝ)*(S m:ℝ)) := by exact_mod_cast b
+    dsimp only [N,B]
+    push_cast
+    nlinarith only [a]
+  have mr : (m:ℝ)*x≤c0*(K:ℝ) := by
+    have c0p : 0<c0 := by norm_num [c0]
+    simpa only [mul_comm] using (div_le_iff₀ c0p).mp G.lowerK
+  have xs : B*x≤sp*(c0*(K:ℝ)) := calc
+    _ ≤ (sp*(m:ℝ))*x := mul_le_mul_of_nonneg_right G.upperS.le xp.le
+    _ = sp*((m:ℝ)*x) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left mr sp0
+  have A : (247/250:ℝ)*(2*sp*c0)<(3597550/1000000:ℝ)/2 := by
+    norm_num [sp,s0,c0]
+  have h1 : 2*(D:ℝ)*x<(247/250:ℝ)*N*(2*(B*x)) := by
+    have e := mul_lt_mul_of_pos_right upperD xp
+    nlinarith only [e]
+  have h2 : (247/250:ℝ)*N*(2*(B*x))≤(247/250:ℝ)*N*(2*(sp*(c0*(K:ℝ)))) :=
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left xs (by norm_num)) (by positivity)
+  have h3 := mul_lt_mul_of_pos_right A (mul_pos kp np)
+  unfold jointMass
+  change 2*(D:ℝ)*x<((K:ℝ)*N)/2*(3597550/1000000:ℝ)
+  nlinarith only [h1,h2,h3]
+
+#print axioms width_div_K
+#print axioms width_over_K_exp
+#print axioms first_radius_scale
+#print axioms error_secondG
+#print axioms denominator_debt
+
+end Cubic645GeometryBudget

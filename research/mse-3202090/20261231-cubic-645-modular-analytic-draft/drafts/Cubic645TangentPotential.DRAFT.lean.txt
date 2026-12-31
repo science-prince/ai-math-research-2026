@@ -1,0 +1,165 @@
+import Cubic645RealScalars
+import Mathlib.Tactic
+
+/- Unrun Mathlib bridge from the exact 33-node table to every actual row.
+   The interpolated quantity is affine in d for a fixed displacement;
+   no sSup, convex-analysis import, or numerical log oracle is needed. -/
+noncomputable section
+namespace Cubic645TangentPotential
+
+open Cubic645TangentNumerics Cubic645TangentTable Cubic645DiscreteRow
+
+def phaseMagnitude (r : Fin 3) : ℝ := (2*(r.val:ℝ)+1)/2
+def potential (d τ v : ℝ) : ℝ :=
+  2*d*Real.log v+(1579/500:ℝ)*τ*v-(279/50:ℝ)*v^2
+def interp (r : Fin 3) (K k : Nat) : ℝ :=
+  (lerp (2*K) (table r) (20*k):ℝ)/((2*(K:ℝ))*1000000)
+
+private theorem log_tangent {u v : ℝ} (u0 : 0<u) (v0 : 0<v) :
+    Real.log v≤Real.log u+v/u-1 := by
+  have h := Real.log_le_sub_one_of_pos (div_pos v0 u0)
+  rw [Real.log_div v0.ne' u0.ne'] at h
+  linarith only [h]
+
+theorem node_zero_nonnegative : ∀ r : Fin 3, 0≤node r 0 := by
+  decide +kernel
+
+theorem potential_at_node (r : Fin 3) (j : Fin 11) {v : ℝ} (v0 : 0<v) :
+    potential ((j.val:ℝ)/10) (phaseMagnitude r) v≤(node r j:ℝ)/1000000 := by
+  let d : ℝ := (j.val:ℝ)/10
+  let τ := phaseMagnitude r
+  let V : ℝ := (vNum r j:ℝ)
+  let a : ℝ := (aNum r j:ℝ)
+  let J : ℝ := (j.val:ℝ)
+  let R : ℝ := (r.val:ℝ)
+  let u : ℝ := V/1000
+  let B : ℝ := (1579/500:ℝ)*τ+2*d/u
+  let X : ℝ := (5000000000:ℝ)*558*1000000*V^2
+  change potential d τ v≤(node r j:ℝ)/1000000
+  have vp : 0<V := by
+    exact_mod_cast (node_positive r j).2.2.1
+  have up : 0<u := by dsimp only [u]; positivity
+  have xp : 0<X := by dsimp only [X]; positivity
+  have dp : 0≤d := by dsimp only [d]; positivity
+  have LT := log_tangent up v0
+  have La := Cubic645RealScalars.log_node_upper r j
+  change Real.log u< -a/1000000000 at La
+  have hlog : 2*d*Real.log v≤2*d*((-a/1000000000)+v/u-1) :=
+    mul_le_mul_of_nonneg_left (by linarith only [LT,La]) (by positivity)
+  have tangent : potential d τ v≤2*d*((-a/1000000000)-1)+
+      B*v-(279/50:ℝ)*v^2 := by
+    unfold potential B
+    nlinarith only [hlog]
+  have sq : B*v-(279/50:ℝ)*v^2≤B^2/(4*(279/50:ℝ)) := by
+    nlinarith only [sq_nonneg (2*(279/50:ℝ)*v-B)]
+  have b : potential d τ v≤2*d*((-a/1000000000)-1)+B^2/(4*(279/50:ℝ)) :=
+    tangent.trans (by linarith only [sq])
+  have raw : (tangentNumeratorLeft r j:ℝ)<(tangentNumeratorRight r j:ℝ) := by
+    exact_mod_cast node_tangent_caps r j
+  have l :
+      (2*d*((-a/1000000000)-1)+B^2/(4*(279/50:ℝ)))*X=
+        (tangentNumeratorLeft r j:ℝ) := by
+    unfold tangentNumeratorLeft tangentShift
+    push_cast
+    dsimp only [X,B,d,a,τ,phaseMagnitude,u,V]
+    field_simp [ne_of_gt (show (0:ℝ)<(vNum r j:ℝ) from vp)] <;> ring
+  have rr : ((node r j:ℝ)/1000000)*X=(tangentNumeratorRight r j:ℝ) := by
+    unfold tangentNumeratorRight
+    push_cast
+    dsimp only [X,V]
+    ring
+  refine b.trans (le_of_lt ((mul_lt_mul_right xp).mp ?_))
+  rwa [l,rr]
+
+private theorem table_at_node (r : Fin 3) (j : Nat) (hj : j≤10) :
+    table r j=node r ⟨j,by omega⟩ := by
+  unfold table
+  apply congrArg (node r)
+  apply Fin.ext
+  exact Nat.min_eq_left hj
+
+theorem potential_at_index_pos (r : Fin 3) {K k : Nat} (hk : k<K)
+    {v : ℝ} (vp : 0<v) :
+    potential ((k:ℝ)/(K:ℝ)) (phaseMagnitude r) v≤interp r K k := by
+  let w : Nat := 2*K
+  let x : Nat := 20*k
+  let j : Nat := x/w
+  let e : Nat := x%w
+  let θ : ℝ := (e:ℝ)/(w:ℝ)
+  have Kp : 0<K := by omega
+  have wp : 0<w := by dsimp only [w]; omega
+  have d0 : (0:ℝ)<(w:ℝ) := by exact_mod_cast wp
+  have el : e<w := Nat.mod_lt x wp
+  have j10 : j<10 := by
+    apply (Nat.div_lt_iff_lt_mul wp).mpr
+    dsimp only [x,w]
+    omega
+  have θ0 : 0≤θ := by unfold θ; positivity
+  have θ1 : θ≤1 := (div_le_iff₀ d0).mpr (by
+    rw [one_mul]
+    exact_mod_cast el.le)
+  have H := Nat.mod_add_div x w
+  have Hreal : (e:ℝ)+(w:ℝ)*(j:ℝ)=(20:ℝ)*(k:ℝ) := by
+    change e+w*j=20*k at H
+    exact_mod_cast H
+  have Hwidth : (w:ℝ)=2*(K:ℝ) := by
+    simp only [w,Nat.cast_mul,Nat.cast_ofNat]
+  have dim : ((k:ℝ)/(K:ℝ))=(1-θ)*((j:ℝ)/10)+θ*((j:ℝ)+1)/10 := by
+    have K0 : (K:ℝ)≠0 := by positivity
+    calc
+      _ = ((20:ℝ)*(k:ℝ))/((w:ℝ)*10) := by
+        rw [Hwidth]
+        field_simp [K0] <;> ring
+      _ = ((e:ℝ)+(w:ℝ)*(j:ℝ))/((w:ℝ)*10) := by rw [Hreal]
+      _ = _ := by unfold θ; field_simp [d0.ne'] <;> ring
+  have Hnext : ((j+1:Nat):ℝ)=(j:ℝ)+1 := by simp only [Nat.cast_add,Nat.cast_one]
+  have h0 := potential_at_node r ⟨j,by omega⟩ vp
+  have h1 := potential_at_node r ⟨j+1,by omega⟩ vp
+  change potential ((j:ℝ)/10) (phaseMagnitude r) v≤(node r ⟨j,by omega⟩:ℝ)/1000000 at h0
+  change potential (((j+1:Nat):ℝ)/10) (phaseMagnitude r) v≤
+    (node r ⟨j+1,by omega⟩:ℝ)/1000000 at h1
+  rw [Hnext] at h1
+  rw [←table_at_node r j (by omega)] at h0
+  rw [←table_at_node r (j+1) (by omega)] at h1
+  calc
+    _ = (1-θ)*potential ((j:ℝ)/10) (phaseMagnitude r) v+
+        θ*potential (((j:ℝ)+1)/10) (phaseMagnitude r) v := by
+      rw [dim]
+      unfold potential
+      ring
+    _ ≤ (1-θ)*((table r j:ℝ)/1000000)+θ*((table r (j+1):ℝ)/1000000) :=
+      add_le_add (mul_le_mul_of_nonneg_left h0 (by linarith only [θ1]))
+        (mul_le_mul_of_nonneg_left h1 θ0)
+    _ = _ := by
+      unfold interp lerp
+      change _=(((((w:Int)-(e:Int))*table r j+(e:Int)*table r (j+1):Int):ℝ))/
+        ((2*(K:ℝ))*1000000)
+      push_cast
+      rw [←Hwidth]
+      unfold θ
+      field_simp [d0.ne'] <;> ring
+
+theorem potential_at_index (r : Fin 3) {K k : Nat} (hk : k<K)
+    {v : ℝ} (v0 : 0≤v) (hzero : v=0→k=0) :
+    potential ((k:ℝ)/(K:ℝ)) (phaseMagnitude r) v≤interp r K k := by
+  rcases eq_or_lt_of_le v0 with e|hp
+  · subst v
+    have e := hzero rfl
+    subst k
+    simp only [Nat.cast_zero,zero_div,potential,zero_mul,Real.log_zero,mul_zero,pow_succ,
+      sub_zero,add_zero]
+    have ht : 0≤table r 0 := by
+      rw [table_at_node r 0 (by omega)]
+      exact node_zero_nonnegative r
+    unfold interp lerp
+    norm_num only [Nat.mul_zero,Nat.zero_mod,Nat.zero_div,Int.natCast_zero,Int.sub_zero,
+      Int.zero_mul,Int.add_zero,Int.cast_mul,Int.cast_natCast]
+    have H : (0:ℝ)≤(table r 0:ℝ) := by exact_mod_cast ht
+    positivity
+  · exact potential_at_index_pos r hk hp
+
+#print axioms potential_at_node
+#print axioms potential_at_index_pos
+#print axioms potential_at_index
+
+end Cubic645TangentPotential

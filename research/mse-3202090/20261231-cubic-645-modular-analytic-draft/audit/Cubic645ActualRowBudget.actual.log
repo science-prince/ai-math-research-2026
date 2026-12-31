@@ -1,0 +1,34 @@
+LEAN=4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+THREADS=1 STDIN_ONLY TIMEOUT_SECONDS=16 KILL_GRACE_SECONDS=2
+SOURCE_SHA256=33efe8728a17cb400fdd26940430efc4a59b3d0f30261d503b1d31e3de9f383f
+--- BEGIN ACTUAL LEAN OUTPUT ---
+'Cubic645DiscreteRow.finiteSum_add' depends on axioms: [propext]
+'Cubic645DiscreteRow.finiteSum_blocks' depends on axioms: [propext]
+'Cubic645DiscreteRow.finiteSum_shift' depends on axioms: [propext, Quot.sound]
+'Cubic645DiscreteRow.midpoint_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_block' depends on axioms: [propext, Quot.sound]
+'Cubic645DiscreteRow.lerp_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.finiteSum_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_midpoint_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_midpoint_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TangentTable.node_antitone' depends on axioms: [propext]
+'Cubic645TangentTable.table_antitone' depends on axioms: [propext, Quot.sound]
+'Cubic645TangentTable.table_totals' depends on axioms: [propext, Quot.sound]
+'Cubic645TangentTable.per_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TangentTable.certified_645_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TangentNumerics.factorial_clears_term' does not depend on any axioms
+'Cubic645TangentNumerics.node_positive' depends on axioms: [propext]
+'Cubic645TangentNumerics.node_exp_caps' depends on axioms: [propext]
+'Cubic645TangentNumerics.node_tangent_caps' depends on axioms: [propext]
+'Cubic645EndpointNumerics.exact_645_root_and_shape_constants' does not depend on any axioms
+'Cubic645EndpointNumerics.exact_645_joint_and_error_constants' does not depend on any axioms
+'Cubic645EndpointNumerics.exact_645_log_lower_certs' does not depend on any axioms
+'Cubic645EndpointNumerics.lower_factorial_clears' does not depend on any axioms
+'Cubic645EndpointNumerics.exact_645_log_upper_certs' does not depend on any axioms
+'Cubic645EndpointNumerics.exact_645_endpoint_budget' does not depend on any axioms
+'Cubic645ActualRowBudget.phase_magnitude_exact' depends on axioms: [propext]
+'Cubic645ActualRowBudget.actual_row_total_identity' depends on axioms: [propext, Quot.sound]
+'Cubic645ActualRowBudget.actual_row_total_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT=0 WALL_NS=6570441157
