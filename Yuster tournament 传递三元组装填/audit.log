@@ -1,0 +1,3 @@
+Executed in the hosted JavaScript runtime. Source also runs with Node (node audit.mjs). All assertions passed.
+{"cases":144,"baseArcs":791640,"transCases":97,"transArcs":670146,"robustCases":308,"robustReversals":13440,"robustArcs":893970,"exactCases":781,"exactArcs":3316071}
+elapsed_ms=13433
