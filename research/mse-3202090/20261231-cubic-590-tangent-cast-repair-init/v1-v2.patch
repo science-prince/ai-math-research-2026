@@ -1,0 +1,31 @@
+--- Cubic590TangentPotential.V1.lean
++++ Cubic590TangentPotential.V2.lean
+@@ -32,14 +32,14 @@
+   · rw [if_neg z,if_neg (fun h=>z (h0.mp h))]
+     by_cases q : B≤2*cb
+     · rw [if_pos q,if_pos (h2.mpr q)]
+-      simp only [Rat.cast_div,Rat.cast_pow,Rat.cast_mul,Rat.cast_ofNat,div_eq_mul_inv]
++      simp only [div_eq_mul_inv,Rat.cast_pow,Rat.cast_mul,Rat.cast_inv,Rat.cast_ofNat]
+     · rw [if_neg q,if_neg (fun h=>q (h2.mp h)),Rat.cast_sub]
+ 
+ private theorem real_cast_beta (r : Fin 3) (j : Fin 21) :
+     ((beta r j:Rat):ℝ)=
+       (A:ℝ)*(r.val:ℝ)-(ca:ℝ)+2*((j.val:ℝ)/20)*(((seed r j:ℝ)/100000)⁻¹) := by
+-  simp only [beta,dNode,seedQ,Rat.cast_add,Rat.cast_sub,Rat.cast_mul,Rat.cast_div,
+-    Rat.cast_natCast,Rat.cast_ofNat,div_eq_mul_inv]
++  simp only [beta,dNode,seedQ,div_eq_mul_inv,Rat.cast_add,Rat.cast_sub,Rat.cast_mul,
++    Rat.cast_inv,Rat.cast_natCast,Rat.cast_ofNat]
+ 
+ theorem real_tangent_certificate (r : Fin 3) (j : Fin 21) :
+     2*((j.val:ℝ)/20)*(-(negLog r j:ℝ)/1000000000-1)+
+@@ -55,7 +55,9 @@
+ theorem potential_at_node (r : Fin 3) (j : Fin 21) {v : ℝ} (vp : 0<v) (v1 : v≤1) :
+     potential ((j.val:ℝ)/20) (phaseMagnitude r) v≤(upper r j:ℝ)/1000000 := by
+   have sp : (0:ℝ)<(seed r j:ℝ) := by exact_mod_cast (exact_exp_node_upper r j).1
+-  have cp : (0:ℝ)<(cb:ℝ) := Rat.cast_pos.mpr (by decide : (0:Rat)<cb)
++  have cp : (0:ℝ)<(cb:ℝ) := Rat.cast_pos.mpr (by
++    unfold Cubic590Numeric.cb
++    decide +kernel)
+   have h := Cubic590PortableTangent.joint_row_clipped_potential (E:=ℝ)
+     Real.log real_log_laws ((j.val:ℝ)/20) ((A:ℝ)*(r.val:ℝ)-(ca:ℝ)) (cb:ℝ) v
+     ((seed r j:ℝ)/100000) (-(negLog r j:ℝ)/1000000000)

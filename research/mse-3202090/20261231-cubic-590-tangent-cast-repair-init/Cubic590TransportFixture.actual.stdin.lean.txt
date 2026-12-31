@@ -1,0 +1,40 @@
+import Init
+import Init.Data.Rat.Lemmas
+
+namespace Cubic590TransportFixture
+open Lean.Grind
+attribute [local instance] Lean.Grind.Semiring.natCast
+variable {F : Type} [Field F]
+
+structure Morph (φ : Rat → F) : Prop where
+  add (p q : Rat) : φ (p+q)=φ p+φ q
+  sub (p q : Rat) : φ (p-q)=φ p-φ q
+  mul (p q : Rat) : φ (p*q)=φ p*φ q
+  inv (p : Rat) : φ p⁻¹=(φ p)⁻¹
+  pow (p : Rat) (n : Nat) : φ (p^n)=(φ p)^n
+  nat (n : Nat) : φ (n:Rat)=(n:F)
+  two : φ 2=2
+  four : φ 4=4
+  twenty : φ 20=20
+  hundredK : φ 100000=100000
+
+theorem square_vertex_inverse_transport (φ : Rat → F) (M : Morph φ) (B cb : Rat) :
+    φ (B^2/(4*cb))=(φ B)^2*((4:F)*φ cb)⁻¹ := by
+  simp only [Rat.div_def,M.pow,M.mul,M.inv,M.four]
+
+theorem beta_nested_inverse_transport (φ : Rat → F) (M : Morph φ) (A ca : Rat)
+    (r j u : Nat) :
+    φ (A*(r:Rat)-ca+2*((j:Rat)/20)/((u:Rat)/100000))=
+      φ A*(r:F)-φ ca+2*((j:F)*(20:F)⁻¹)*(((u:F)*(100000:F)⁻¹)⁻¹) := by
+  simp only [Rat.div_def,M.add,M.sub,M.mul,M.inv,M.nat,M.two,M.twenty,M.hundredK]
+
+@[irreducible] def importedCb : Rat := 193/100
+
+theorem exact_cb_positive : 0<importedCb := by
+  unfold importedCb
+  decide +kernel
+
+#print axioms square_vertex_inverse_transport
+#print axioms beta_nested_inverse_transport
+#print axioms exact_cb_positive
+end Cubic590TransportFixture
