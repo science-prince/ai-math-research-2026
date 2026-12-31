@@ -1,0 +1,39 @@
+Exact hosted JavaScript replay of the two targeted PhaseAudit.js trials, 2026-12-31 UTC.
+The all-D6 row classification was not performed. No unproved phase was used for exclusion.
+
+{
+  "four": {
+    "exactRows": 2164,
+    "totalRows": 3241,
+    "exactMs": 10326,
+    "projectedCertainNewPhases": 4114854,
+    "projectionMs": 9207,
+    "remainingCandidateClasses": 60,
+    "events": []
+  },
+  "five": {
+    "exactRows": 1609,
+    "totalRows": 2205,
+    "exactMs": 7289,
+    "projectedCertainNewPhases": 2504434,
+    "projectionMs": 6429,
+    "remainingCandidateClasses": 60,
+    "target": [
+      {
+        "a": [
+          1,
+          2,
+          4,
+          8,
+          32
+        ],
+        "id": 2204,
+        "bad": [],
+        "ps": 0,
+        "unknown": 60,
+        "on": 84718,
+        "exact": false
+      }
+    ]
+  }
+}
