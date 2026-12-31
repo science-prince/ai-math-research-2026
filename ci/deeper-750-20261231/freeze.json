@@ -1,7 +1,7 @@
 {
   "repository": "science-prince/ai-math-research-2026",
   "branch": "ci/deeper-mathlib-20261230",
-  "parent": "0bf0bfc11b936e190582599b6efad6e0be3e2f93",
+  "parent": "4e82983e68e845f68e8b2d98f43c6e8e4a732fb0",
   "archive_checkout": "1e4ab3e79a0850527b90daeceb2facf61c34e003",
   "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -62,11 +62,6 @@
       "path": "research/mse-3202090/20261231-cubic-plain840-adapters-first/CubicPlain840Poly.lean",
       "sha256": "1ba69bcb638ace3ffb2d0994ef75db31b94deb4933ff9e766316c5708b643873"
     },
-    "CubicVerifiedGammaFromRoots": {
-      "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
-      "path": "research/mse-3202090/20261231-cubic-plain840-adapters-first/CubicVerifiedGammaFromRoots.lean",
-      "sha256": "e8df01365e6ffcf4be993219d572a48020d0ceab9a07d31cf038db292a994a41"
-    },
     "CubicPlain840Terminal": {
       "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
       "path": "research/mse-3202090/20261231-cubic-plain840-terminal-third/CubicPlain840Terminal.lean",
@@ -76,11 +71,6 @@
       "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
       "path": "research/mse-3202090/20261231-cubic-plain840-terminal-third/CubicPlain840ErrorScale.lean",
       "sha256": "278e42bb7316b856134c8b79a59726e26a3d3c793bf42b2b9a668cd77a8da666"
-    },
-    "CubicPlain840Growth": {
-      "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
-      "path": "research/mse-3202090/20261231-cubic-plain840-terminal-third/CubicPlain840Growth.lean",
-      "sha256": "b1d108b0520fcc2b14ec608d1e42d4ef59abcc47242aa457fc6f0661c575eba0"
     },
     "CubicPlain840LogBounds": {
       "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
@@ -97,11 +87,6 @@
       "path": "research/mse-3202090/20261231-cubic-plain840-weight-gamma-fifth/CubicPlain840Weights.lean",
       "sha256": "85a1f390805a1ef8cee45330d0a47b80280ea42692b6d43912e760e9569b7650"
     },
-    "CubicPlain840Gamma": {
-      "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
-      "path": "research/mse-3202090/20261231-cubic-plain840-weight-gamma-fifth/CubicPlain840Gamma.lean",
-      "sha256": "cf580bf8e6b83afcc12da1de5096ccea97b2d855a035bfd1bfdc8fa1d29973bc"
-    },
     "CubicPlain840SameMinorGlue": {
       "ref": "581183e7ed036b09ce3d9c7451be712efa5ff409",
       "path": "research/mse-3202090/20261231-cubic-plain840-full-analytic/CubicPlain840SameMinorGlue.lean",
@@ -113,9 +98,9 @@
       "sha256": "ea4dff372980f6ba71cbcc78c2402a13049a01b0e940459ac41a93eb3b3b8170"
     },
     "Cubic750YoungProduct": {
-      "ref": "4cce6db29d1b338ddb008af672d0431cbea14a79",
-      "path": "research/mse-3202090/20261231-cubic-750-integer-splice/drafts/Cubic750YoungProduct.DRAFT.lean.txt",
-      "sha256": "3a6c268b81dd465f663072846d7d54b1e2f10526fbfd0475824b0f40f4ca5e22"
+      "ref": "6370d0947c4ea6cb6e9c7f9e3a17cd029b5ff8f3",
+      "path": "research/mse-3202090/20261231-cubic-750-static-repair/Cubic750YoungProduct.DRAFT.lean.txt",
+      "sha256": "31b15d2380e84c4da73fdc1aa35e5ad7d67dc40d692e42e7d828b6cb0a422d09"
     },
     "CubicPlain750Endpoint": {
       "ref": "4cce6db29d1b338ddb008af672d0431cbea14a79",
@@ -123,29 +108,9 @@
       "sha256": "e9daa5002578fe0b151beee8d684419b3e1cc0788de2b7cbb96d1390e9bd3b46"
     },
     "Cubic750RealMoments": {
-      "ref": "4cce6db29d1b338ddb008af672d0431cbea14a79",
-      "path": "research/mse-3202090/20261231-cubic-750-integer-splice/drafts/Cubic750RealMoments.DRAFT.lean.txt",
-      "sha256": "becb562bb5ce3a428bf7a8fed3d336f3a19595573123b4ec0060ee9d684b0501",
-      "patch": {
-        "before": "≤113*(N:ℝ)*W*W*W*W at h4Weak",
-        "after": "≤113*(N:ℝ)*(W*W*W*W) at h4Weak",
-        "effective_sha256": "a266ab48736b5bdd3fcd5f1b0b9fdcce0792a548ec84aeebba621d77238e5b6b"
-      }
-    },
-    "CubicPlain750ConditionalAnalytic": {
-      "ref": "4cce6db29d1b338ddb008af672d0431cbea14a79",
-      "path": "research/mse-3202090/20261231-cubic-750-integer-splice/drafts/CubicPlain750ConditionalAnalytic.DRAFT.lean.txt",
-      "sha256": "78b50e8c1279e12d690c02ed9795c6992e6c04b186216f6f90e3fa6b4ce3e73b"
-    },
-    "CubicPlain750Polynomial": {
-      "ref": "4cce6db29d1b338ddb008af672d0431cbea14a79",
-      "path": "research/mse-3202090/20261231-cubic-750-integer-splice/drafts/CubicPlain750Polynomial.DRAFT.lean.txt",
-      "sha256": "d3b15e52a0b4f4b2760bcf90133c08c35c644bf59032657d538827d2265cc19f",
-      "patch": {
-        "before": "simpa only [div_mul_eq_mul_div] using combined",
-        "after": "simpa only [div_mul_eq_mul_div₀] using combined",
-        "effective_sha256": "84b89cc3aafc8f4c42e90769542e68516fcf85e4ffdd11d1c050876057727112"
-      }
+      "ref": "6370d0947c4ea6cb6e9c7f9e3a17cd029b5ff8f3",
+      "path": "research/mse-3202090/20261231-cubic-750-static-repair/Cubic750RealMoments.DRAFT.lean.txt",
+      "sha256": "d8aae7abc10d6038613035950e18b202734bb9589e6d5b354326cbe7dd254efb"
     }
   },
   "stages": [
@@ -172,12 +137,6 @@
       "audits": 6,
       "limit": 25,
       "mode": "init"
-    },
-    {
-      "name": "CubicPlain840Geometry",
-      "audits": 2,
-      "limit": 65,
-      "mode": "mathlib"
     },
     {
       "name": "CubicVerifiedRoots",
@@ -213,6 +172,12 @@
       "name": "Cubic750RealMoments",
       "audits": 2,
       "limit": 55,
+      "mode": "mathlib"
+    },
+    {
+      "name": "CubicPlain840Geometry",
+      "audits": 2,
+      "limit": 65,
       "mode": "mathlib"
     },
     {
@@ -262,36 +227,7 @@
       "audits": 6,
       "limit": 70,
       "mode": "mathlib"
-    },
-    {
-      "name": "CubicVerifiedGammaFromRoots",
-      "audits": 16,
-      "limit": 50,
-      "mode": "mathlib"
-    },
-    {
-      "name": "CubicPlain840Gamma",
-      "audits": 1,
-      "limit": 55,
-      "mode": "mathlib"
-    },
-    {
-      "name": "CubicPlain840Growth",
-      "audits": 3,
-      "limit": 55,
-      "mode": "mathlib"
-    },
-    {
-      "name": "CubicPlain750ConditionalAnalytic",
-      "audits": 1,
-      "limit": 80,
-      "mode": "mathlib"
-    },
-    {
-      "name": "CubicPlain750Polynomial",
-      "audits": 2,
-      "limit": 85,
-      "mode": "mathlib"
     }
-  ]
+  ],
+  "scope": "YoungProduct, RealMoments and Endpoint only. No final q theorem and no finite or stock run."
 }

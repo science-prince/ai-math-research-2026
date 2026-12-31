@@ -1,24 +1,24 @@
 version: 2.1
 jobs:
-  cubic_750_analytic_splice:
+  cubic_750_three_adapters:
     docker:
       - image: cimg/python:3.12
     resource_class: large
     steps:
       - checkout
       - run:
-          name: Single pinned 750 analytic splice (not stock)
+          name: Pinned Young, real moments and endpoint only (not stock)
           no_output_timeout: 5m
           command: |
             set -o pipefail
             mkdir -p ci/deeper-750-20261231/verdicts
-            timeout --signal=TERM --kill-after=5s 675s bash ci/deeper-750-20261231/run.sh 2>&1 | tee ci/deeper-750-20261231/verdicts/whole.console.log
+            timeout --signal=TERM --kill-after=5s 510s bash ci/deeper-750-20261231/run.sh 2>&1 | tee ci/deeper-750-20261231/verdicts/whole.console.log
       - store_artifacts:
           path: ci/deeper-750-20261231/verdicts
 workflows:
-  deeper-750-analytic-oneoff:
+  deeper-750-three-adapter-oneoff:
     jobs:
-      - cubic_750_analytic_splice:
+      - cubic_750_three_adapters:
           filters:
             branches:
               only: ci/deeper-mathlib-20261230

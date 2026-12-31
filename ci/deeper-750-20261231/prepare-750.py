@@ -82,9 +82,21 @@ def audit(name, path, expected):
     print(f"{name} AXIOM_AUDITS={count} NO_AXIOMS={free} EXTRA_AXIOMS={sorted(extra)}")
     if extra or (count != expected and not (name == "CubicVerifiedRoots" and count >= expected)):
         raise ValueError(f"{name}: forbidden axioms or unexpected audit count")
-    if name == "CubicPlain750Polynomial" and not re.search(
-          r"'CubicPlain750Polynomial\.q_upper_even_750' depends on axioms:\s*\[[^\]]*\]", s):
-        raise ValueError("the final exact theorem audit was not observed")
+    required = {
+        "Cubic750YoungProduct": [
+            "Cubic750YoungProduct.pointwise", "Cubic750YoungProduct.weighted_second",
+            "Cubic750YoungProduct.exp_endpoint", "Cubic750YoungProduct.product_discount"],
+        "Cubic750RealMoments": [
+            "Cubic750RealMoments.column_moments", "Cubic750RealMoments.row_moments"],
+        "CubicPlain750Endpoint": [
+            "CubicPlain840Geometry.first_cost750", "CubicPlain840SameMinorGlue.argument_debt750",
+            "CubicPlain840RootScales.actual_root_parameter750",
+            "CubicPlain840Terminal.terminal_contradiction750"],
+    }
+    for theorem in required.get(name, []):
+        if not re.search("'" + re.escape(theorem) + "' (?:depends on axioms:|does not depend on any axioms)", s):
+            raise ValueError(f"{theorem}: named audit was not observed")
+
 
 op, *args = sys.argv[1:]
 if op == "sources":

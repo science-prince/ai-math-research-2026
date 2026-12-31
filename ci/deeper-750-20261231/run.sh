@@ -102,5 +102,5 @@ python3 "$F" stage-list > "$W/order.txt"
     last="$name"
   done
 } < "$W/order.txt"
-test "$last" = CubicPlain750Polynomial
-printf 'WHOLE_ANALYTIC_750_ACCEPTED=1 FINITE_CERTIFICATE_RUN=0 OFFICIAL_STOCK_RUN=0\n' | tee -a "$V/status.txt"
+test "$last" = CubicPlain750Endpoint
+printf 'THREE_SCOPED_750_ADAPTERS_ACCEPTED=1 WHOLE_ANALYTIC_750_ACCEPTED=0 FINITE_CERTIFICATE_RUN=0 OFFICIAL_STOCK_RUN=0\n' | tee -a "$V/status.txt"
