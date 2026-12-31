@@ -1,0 +1,3 @@
+Executed in the hosted JavaScript runtime. Source also runs with Node (node audit.mjs). All assertions passed.
+{"minima":[[2,3,3],[3,8,8]],"fullStates":4112,"finiteSpanners":284,"finiteSaturated":78,"randomSpanners":36,"randomSaturated":36,"products":5,"scores":[{"d":2,"S":4,"squares":1},{"d":4,"S":26,"squares":12},{"d":6,"S":120,"squares":60},{"d":10,"S":2432,"squares":2112},{"d":14,"S":39424,"squares":34048}],"sweeps":1604,"missingWitnesses":209100,"goodEndpoints":166136,"chargedPairs":135681,"chargedSquares":117263,"maxWitness":7}
+elapsed_ms=3190
