@@ -67,3 +67,5 @@ Finally, the official H1 uses an ordinary natural-valued floor recurrence plus d
 **Ordinary integer continuation:** [OrdinaryDescent.md](OrdinaryDescent.md) supplies infinite explicit families with an exact first odd-prime failure, including two equal-valuation families at 7. With a compatible dyadic seed condition, it rigorously excludes infinitely many actual H1 floor-recurrence candidates. This is not a nonexistence proof for H1.
 
 [Zero-offset density bound](ZeroOffsetDensity.md): over all positive integer seeds at (d=0), the upper natural density of H1 candidates is strictly below (10^{-316}), by a finite-prime CRT product with exact double-audited rational probabilities. This does not prove density zero or rule out all starts.
+
+[High-prime continuation](HighPrimes.md) gives two whole simple-root entry discs for every prime greater than the offset plus one, an exact finite CRT necessary condition for any fixed offset, and a height bound on early prime absorption. It does not show that all large primes act independently or force a global failure.
