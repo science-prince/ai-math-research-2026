@@ -1,0 +1,38 @@
+Actual hosted local replays, 2026-12-31. No remote CI.
+
+Python 3, standard library, python - < audit.py
+EXIT=0 host wall=2.6642563299999997s
+small exact carry and independently searched pair coverage passed
+n=1000 P=15015 split=55,273 R=18,56 t=4 U=66 prefix=122 parts=306,224 |basis|=649 actual_quotient=0..66 raw_carry=478
+one-ended optimal n=1000: 669 (modulus, residue count, quotient count, factors)=(3003, 336, 333, (3, 7, 11, 13)), nodes=963
+n=10000 P=255255 split=273,935 R=56,162 t=12 U=391 prefix=505 parts=1848,1944 |basis|=4295 actual_quotient=0..391 raw_carry=5091
+one-ended optimal n=10000: 4973 (modulus, residue count, quotient count, factors)=(40755, 2520, 2453, (3, 5, 11, 13, 19)), nodes=8389
+n=100000 P=4849845 split=935,5187 R=162,560 t=24 U=2061 prefix=2202 parts=13932,13440 |basis|=29571 actual_quotient=0..2061 raw_carry=46409
+one-ended optimal n=100000: 36880 (modulus, residue count, quotient count, factors)=(533715, 18144, 18736, (3, 5, 7, 13, 17, 23)), nodes=71315
+one-ended optimal over ALL positive moduli n=10000: 2870 (modulus, residues, quotients, factorization)=(65520, 1344, 1526, ((2, 4), (3, 2), (5, 1), (7, 1), (13, 1))), nodes=21346
+n=100000 P=12252240 split=1001,12240 R=168,432 t=19 U=816 prefix=3500 parts=7224,8208 |basis|=18925 actual_quotient=0..816 raw_carry=46896
+one-ended optimal over ALL positive moduli n=100000: 20978 (modulus, residues, quotients, factorization)=(942480, 10368, 10610, ((2, 4), (3, 2), (5, 1), (7, 1), (11, 1), (17, 1))), nodes=184325
+
+Node.js, standard library, node - < audit.js
+EXIT=0 host wall=1.8274357239999999s
+{"n":1000,"P":15015,"p":55,"q":273,"t":4,"min":0,"max":66,"carries":478,"basis":649,"verifiedSquares":1000}
+{"n":10000,"P":255255,"p":273,"q":935,"t":12,"min":0,"max":391,"carries":5091,"basis":4295,"verifiedSquares":10000}
+{"n":100000,"P":4849845,"p":935,"q":5187,"t":24,"min":0,"max":2061,"carries":46409,"basis":29571,"verifiedSquares":100000}
+{"n":100000,"P":12252240,"p":1001,"q":12240,"t":19,"min":0,"max":816,"carries":46896,"basis":18925,"verifiedSquares":100000}
+exact squarefree old comparison by breadth levels 4973 40755 1,2261,6754,6329,1848,107
+recursion integer certificate 6 276210 2 4849845 2202 7
+recursion integer certificate 12 26818552628 4 307444891294245705 554477133 14
+recursion integer certificate 30 81792266559523716465153662 8 262948239526313870385685898536205956450305483726315 16215678817931547523750455 31
+recursion integer certificate 60 10671230101956256705556199380503499897519204891295105 15 158330270225701103025761980899890071844543665268899586847946667333079391537796469204912568077818940104719265535 12582935675974073063431326909607983115886240826708367659 57
+all positive moduli exact 10000 2870 65520 rigorous modulus cap 100020001 levels 1,2329,12805,18312,7736,815,9
+all positive moduli exact 100000 20978 942480 rigorous modulus cap 10000200001 levels 1,18122,104273,177764,110335,24842,1346,4
+
+Lean 4.33.1, / Init only (lean --stdin --threads=1 < Arithmetic.lean)
+EXIT=0 host wall=1.686057328s
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Green61Audit.nonnegativeCarry' depends on axioms: [propext, Quot.sound]
+'Green61Audit.quotientBound' depends on axioms: [propext]
+'Green61Audit.highIndexBound' depends on axioms: [propext]
+'Green61Audit.twoDigits' depends on axioms: [propext, Quot.sound]
+'Green61Audit.balanceStep' depends on axioms: [propext]
+LEAN_WALL_SECONDS=1.397
