@@ -1,0 +1,12 @@
+INPUT_SHA256=01634f71ff09133fb8fa1c2e6c6964d2c65a9b674a71d4668b7854ff90467288
+<stdin>:39:37: error: Type mismatch
+  Eq.symm (Nat.mod_add_mod n 1 s)
+has type
+  (n + s) % 1 = (n % 1 + s) % 1
+but is expected to have type
+  (n + 1) % s = (n % s + 1) % s
+'Cubic645Quantile.floorPrefix_eq_rangeSum' depends on axioms: [propext]
+'Cubic645Quantile.floorPrefix_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645Quantile.floorPrefix_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645Quantile.six_strip_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACTUAL_EXIT=1 NANOSEC=6222602543

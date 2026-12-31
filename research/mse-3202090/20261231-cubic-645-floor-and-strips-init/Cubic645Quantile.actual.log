@@ -1,0 +1,6 @@
+INPUT_SHA256=2fc558366527ab6bc2b415dd503cae6f0af39e0ddf67bb01f11b456ef974fd26
+'Cubic645Quantile.floorPrefix_eq_rangeSum' depends on axioms: [propext]
+'Cubic645Quantile.floorPrefix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.floorPrefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.six_strip_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACTUAL_EXIT=0 NANOSEC=1580982921
