@@ -106,3 +106,5 @@ A useful extension does not require all pole degrees to divide one of those test
 The remaining issue is ordinary infinite formal series, and even for rational series the weighted graph may conceivably have finite supports over other even-degree fields. A small exact finite sweep of known pivot bands would not answer either question.
 
 Separate continuation: [Band42.md](Band42.md) proves monic pivots for three infinite classes modulo 4096 inside the previously unaddressed exact \(d\equiv42\pmod{64}\) leaf. This uses new certificates with the earlier credited method and includes six local Init-only Lean acceptance proofs for the finite mask arithmetic. The all-degree transfer is paper, not Lean/stock.
+
+[FormalGap.md](FormalGap.md) gives a separate completed-field intersection proof, the exact radix-4 obstruction to bounded band widths on the limiting cylinder, and an untwisted finite-set version of the rational graph criterion. These are paper constraints, not a solution.
