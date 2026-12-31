@@ -1,0 +1,36 @@
+{
+  "lean_pin": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "stock": false,
+  "finite_slots": 512,
+  "modules": {
+    "CubicPlain840Poly": {
+      "actual_exit": 0,
+      "elapsed_ns": 7664653785,
+      "raw_bytes": 286,
+      "raw_sha256": "aa57298a17bd5864f1021d63257af183928a3387ecad16cba7e0a3271c3967ba",
+      "source_sha256": "1ba69bcb638ace3ffb2d0994ef75db31b94deb4933ff9e766316c5708b643873"
+    },
+    "CubicVerifiedGammaFromRoots": {
+      "actual_exit": 0,
+      "elapsed_ns": 9082708352,
+      "raw_bytes": 1578,
+      "raw_sha256": "d7ce4eddf710345f0143de4a461ab79ee39f5a07b7e7b13d1404236d92c40942",
+      "source_sha256": "e8df01365e6ffcf4be993219d572a48020d0ceab9a07d31cf038db292a994a41"
+    },
+    "CubicPlain840Geometry": {
+      "actual_exit": 1,
+      "elapsed_ns": 14374730501,
+      "raw_bytes": 4064,
+      "raw_sha256": "76498b15c006f9794183b01ca98872fc2defc0116fd28a978f21d9b83749e038",
+      "source_sha256": "d88f00600c0967a88119202b50702d2140dd3a09acf63eb35238651b5dbc62cc"
+    },
+    "CubicPlain840RealLog": {
+      "actual_exit": 1,
+      "elapsed_ns": 7344679279,
+      "raw_bytes": 1137,
+      "raw_sha256": "bae140c600288b84340cbdefdf4fd01f7c94df7384bfa40c2b2ad00d4e7a6e1a",
+      "source_sha256": "c823a9a9e08eb55b9561617948b2732a2a892cb37fc13f79681e332974dda2f5"
+    }
+  }
+}

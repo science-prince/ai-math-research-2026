@@ -1,0 +1,3 @@
+'CubicPlain840Poly.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Poly.bound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Poly.all_column_polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]

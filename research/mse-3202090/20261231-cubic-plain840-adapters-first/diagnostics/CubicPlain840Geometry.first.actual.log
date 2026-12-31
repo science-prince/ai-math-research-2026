@@ -1,0 +1,72 @@
+CubicPlain840Geometry.lean:61:4: error: Type mismatch
+  LT.lt.trans
+    (have this :=
+      of_eq_true
+        (Eq.trans
+          (congrArg (LT.lt 1)
+            (Eq.trans
+              (congr
+                (congrArg HMul.hMul
+                  (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                    (Mathlib.Meta.NormNum.isNNRat_div
+                      (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 53)))
+                        (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8))))
+                        (Eq.refl (Nat.mul 53 1)) (Eq.refl 8)))
+                    (Eq.refl 53) (Eq.refl 8)))
+                (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 331)))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 50))))
+                      (Eq.refl (Nat.mul 331 1)) (Eq.refl 50)))
+                  (Eq.refl 331) (Eq.refl 50)))
+              (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 53)))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8))))
+                      (Eq.refl (Nat.mul 53 1)) (Eq.refl 8)))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 331)))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 50))))
+                      (Eq.refl (Nat.mul 331 1)) (Eq.refl 50)))
+                  (Eq.refl (Nat.mul 53 331)) (Eq.refl 400))
+                (Eq.refl 17543) (Eq.refl 400))))
+          (eq_true
+            (Mathlib.Meta.NormNum.isNNRat_lt_true
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+              (Mathlib.Meta.NormNum.isNNRat_div
+                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 17543)))
+                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 400))))
+                  (Eq.refl (Nat.mul 17543 1)) (Eq.refl 400)))
+              (Eq.refl true))));
+    this)
+    (mul_lt_mul_of_pos_left hx hr0)
+has type
+  1 < r0 * x
+but is expected to have type
+  ↑1 < r0 * x
+CubicPlain840Geometry.lean:68:23: error: Type mismatch
+  add_lt_add_left hd ?m.462
+has type
+  1 + ?m.462 < x / x0 + ?m.462
+but is expected to have type
+  r0 * x + 1 < r0 * x + x / x0
+CubicPlain840Geometry.lean:76:42: error: Type mismatch
+  add_lt_add_left ee ?m.594
+has type
+  6 + ?m.594 < 6 / 13300 * ↑m + ?m.594
+but is expected to have type
+  s0 * ↑m + 6 < s0 * ↑m + 6 / 13300 * ↑m
+CubicPlain840Geometry.lean:163:41: error: `ring_nf` made no progress on the goal
+'CubicPlain840Geometry.exact_parameter_geometry' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicPlain840Geometry.first_cost' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
