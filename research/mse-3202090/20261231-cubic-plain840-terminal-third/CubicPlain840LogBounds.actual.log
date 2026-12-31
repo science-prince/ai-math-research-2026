@@ -1,0 +1,10 @@
+CubicPlain840LogBounds.lean:16:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CubicPlain840LogBounds.complex_log1p_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.complex_log1p_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.root_inverse_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.exact_small_ell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.exact_small_lambda_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.ell_at_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.lambda_at_real' depends on axioms: [propext, Classical.choice, Quot.sound]
