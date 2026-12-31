@@ -1,0 +1,14 @@
+# Exact exponent period and order-linked local filters (even m)
+
+This is one standalone accepted portable Init module with ten named audits (including two tiny arithmetic fixtures). Stock Lean 4.33.1/819816b2e0a3bf405af45ae5c7af2491d8f5bee6, one bounded read-only stdin check, EXIT0 in 2.388s, only standard axioms. Source SHA-256 0513e7a974c7a84a6d45f9f9790e14e9f8b2f2e1e33df2226e6c62c10a352b4c. The current full Lean analytic bound, actual finite coverage and official leaf are unchanged.
+
+## Exact statements
+Let natural numbers satisfy p>q>1, gcd(p,q)=1, even m≥2 and p³−p=qᵐ−q. Put n=m−1. Then q^n≡1 mod p and, for every natural t, q^t≡1 mod p implies n divides t. Thus n is the **least positive period**, not just a period. This theorem itself does not assume p prime. The p−1 divisibility theorem additionally assumes the Fermat congruence q^(p−1)≡1 mod p, which holds for prime p under the stated hypotheses. For any auxiliary natural r>1 with r|n and gcd(r,q)=1, q^n≡1 mod r is now forced. In particular r=5 gives q≡1 mod 5 when 5|m−1 and 5∤q. This improves the local sieve only; no scan or coverage extension occurred.
+
+### Proof and strictness
+From F(p)=q(q^n−1) and coprimality, p divides q^n−1. The least positive period d divides n by quotient/remainder. If d<n then n odd implies n/d≥3, hence 3d≤n<m. The original equality and p>q give p³>qᵐ, so q^d<p, yet q^d≡1 mod p and q^d>1. This is impossible. Fermat then gives n|p−1. Thus for each r|n, r|p−1 and r|F(p); if gcd(r,q)=1, cancellation forces q^n≡1 mod r. The mod-5 consequence follows because n is odd and all nontrivial unit orders in (Z/5Z)× are even.
+
+The accepted fixture (q,m)=(73,26) satisfies the usual q≡1 mod24 and bare cubic image at 5 (witness residue p=2 mod5), yet fails the new modulus-5 requirement. This is not an integer solution. The known odd m example (p,q,m)=(13,3,7) has a positive period 3 that is not a multiple of m−1=6, so evenness cannot simply be dropped. The original [Math Stack Exchange discussion](https://math.stackexchange.com/questions/3202090/prove-there-is-only-one-solution-to-the-diophantine-equation-pn-p-qm-q) studies multiplicative orders and the related degree comparison for a special odd-m family; there is no priority claim here.
+
+### Paper-only valuation consequence
+For distinct primes p>q and an odd prime r|n with r≠q, r|(p−1) and r∤(p+1)p. The exact equality gives v_r(p−1)=v_r(q^n−1). Setting d=ord_r(q), d|n, d|r−1, so LTE yields v_r(p−1)=v_r(q^d−1)+v_r(n)≥1+v_r(n). If q|n, then q|p−1, v_q(F(p))=1 and v_q(n)≤1. In particular n times the product of all primes r|n with r≠q divides p−1. Also if ℓ is the least prime factor of n and ℓ≠q, the order of q modulo ℓ divides gcd(n,ℓ−1)=1, forcing q≡1 mod ℓ. These valuation and least-prime refinements were **not** formalized by the module. The result does not itself exclude all q,m or replace the finite residual certificate.

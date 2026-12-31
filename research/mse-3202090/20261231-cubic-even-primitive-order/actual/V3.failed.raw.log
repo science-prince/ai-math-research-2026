@@ -1,0 +1,28 @@
+<stdin>:13:53: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<stdin>:148:35: error: Application type mismatch: The argument
+  fun a => odd_power_one_mod_five._proof_1_4 hn a
+has type
+  n ≠ 0
+but is expected to have type
+  0 < n
+in the application
+  Nat.zero_pow fun a => odd_power_one_mod_five._proof_1_4 hn a
+<stdin>:152:47: error: No goals to be solved
+<stdin>:152:47: error: No goals to be solved
+<stdin>:152:47: error: No goals to be solved
+'CubicEvenPrimitiveOrder.odd_proper_divisor_three_mul_le' depends on axioms: [propext, Quot.sound]
+'CubicEvenPrimitiveOrder.power_lt_of_exponent_third' depends on axioms: [propext, Quot.sound]
+'CubicEvenPrimitiveOrder.power_residue_reduces' depends on axioms: [propext]
+'CubicEvenPrimitiveOrder.exact_positive_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.period_dvd_p_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.aux_residue_when_dvd_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.odd_power_one_mod_five' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicEvenPrimitiveOrder.five_dvd_period_forces_base_one' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

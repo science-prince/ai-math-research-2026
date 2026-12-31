@@ -1,0 +1,84 @@
+<stdin>:17:5: error: unknown tactic
+<stdin>:16:21: error: unsolved goals
+d : Nat
+hd : 0 < d
+j : Nat
+hn : d * j % 2 = 1
+hlt : d < d * j
+⊢ 3 ≤ j
+<stdin>:14:65: error: unsolved goals
+d : Nat
+hd : 0 < d
+j : Nat
+hn : d * j % 2 = 1
+hlt : d < d * j
+hj : 3 ≤ j
+⊢ 3 * d ≤ d * j
+<stdin>:37:3: error: unknown tactic
+<stdin>:27:32: error: unsolved goals
+p q m d : Nat
+hq : 1 < q
+hpq : q < p
+hm : 1 ≤ m
+heq : p ^ 3 - p = q ^ m - q
+hd : 3 * d ≤ m
+hp : 0 < p
+hpp : p ≤ p ^ 3
+hqq : q ≤ q ^ m
+pcub : q ^ m < p ^ 3
+cb : (q ^ d) ^ 3 ≤ q ^ m
+⊢ q ^ d < p
+<stdin>:56:34: error: Application type mismatch: The argument
+  Nat.dvd_mul_left (p ^ 2) p
+has type
+  p ^ 2 ∣ p * p ^ 2
+but is expected to have type
+  p ∣ p ^ 3
+in the application
+  Nat.dvd_sub (Nat.dvd_mul_left (p ^ 2) p)
+<stdin>:84:5: error: unknown tactic
+<stdin>:80:51: error: unsolved goals
+p q m : Nat
+hq : 1 < q
+hpq : q < p
+hm : 2 ≤ m
+he : m % 2 = 0
+hcop : p.gcd q = 1
+heq : p ^ 3 - p = q ^ m - q
+n : Nat := ⋯
+hnpos : 0 < n
+hnodd : n % 2 = 1
+hp : 1 < p
+hn : q ^ n % p = 1
+d : Nat
+hmin : ∀ (e : Nat), 0 < e ∧ q ^ e % p = 1 → d ≤ e
+hd : 0 < d
+hD : q ^ d % p = 1
+t : Nat
+ht : q ^ t % p = 1
+HH : 1 = q ^ (t % d) % p
+⊢ t % d = 0
+<stdin>:69:50: error: unsolved goals
+p q m : Nat
+hq : 1 < q
+hpq : q < p
+hm : 2 ≤ m
+he : m % 2 = 0
+hcop : p.gcd q = 1
+heq : p ^ 3 - p = q ^ m - q
+n : Nat := m - 1
+hnpos : 0 < n
+hnodd : n % 2 = 1
+hp : 1 < p
+hn : q ^ n % p = 1
+d : Nat
+hmin : ∀ (e : Nat), 0 < e ∧ q ^ e % p = 1 → d ≤ e
+hd : 0 < d
+hD : q ^ d % p = 1
+dvd_any : ∀ (t : Nat), q ^ t % p = 1 → d ∣ t
+⊢ ∀ (t : Nat), q ^ t % p = 1 → m - 1 ∣ t
+'CubicEvenPrimitiveOrder.odd_proper_divisor_three_mul_le' depends on axioms: [sorryAx]
+'CubicEvenPrimitiveOrder.power_lt_of_exponent_third' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicEvenPrimitiveOrder.power_residue_reduces' depends on axioms: [propext]
+'CubicEvenPrimitiveOrder.exact_positive_period' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.period_dvd_p_pred' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
