@@ -110,3 +110,5 @@ Separate continuation: [Band42.md](Band42.md) proves monic pivots for three infi
 [FormalGap.md](FormalGap.md) gives a separate completed-field intersection proof, the exact radix-4 obstruction to bounded band widths on the limiting cylinder, and an untwisted finite-set version of the rational graph criterion. These are paper constraints, not a solution.
 
 [PoleSupport.md](PoleSupport.md) excludes arbitrary-degree rational annihilators with at most six distinct highest-order finite nonzero poles, by classifying the pair/triple incidence graphs and proving lifted cubic constraints. The exact replay is an independent finite audit, not a Lean result. Larger rational supports and the formal-series problem stay open.
+
+[PoleSeven.md](PoleSeven.md) strengthens the lower bound to **eight** highest-order finite nonzero poles. Two independent finite incidence/enumeration and linear algebra routes leave two conjugate linear branches, eliminated by an exact cubic-coefficient argument. This does not exclude all rational supports.

@@ -1,0 +1,436 @@
+Exact hosted JavaScript run of PoleSevenAudit.js, 2026-12-31 UTC.
+Successful completion; both independent incidence and linear routes agreed. Runtime is environment-specific.
+
+{
+  "incidenceByTripleCount": {
+    "1": 7980,
+    "3": 23940,
+    "5": 840
+  },
+  "represented": 32760,
+  "pairDegreeBins": 2499,
+  "classes": 16,
+  "testedBranches": 15616,
+  "symbolicVietaChecks": 4,
+  "table": [
+    {
+      "i": 0,
+      "triples": [
+        "012"
+      ],
+      "pairs": [
+        "03",
+        "04",
+        "13",
+        "14",
+        "25",
+        "26",
+        "35",
+        "46",
+        "56"
+      ],
+      "orbit": 1260,
+      "branches": 256,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 1,
+      "triples": [
+        "012"
+      ],
+      "pairs": [
+        "03",
+        "04",
+        "13",
+        "15",
+        "23",
+        "26",
+        "45",
+        "46",
+        "56"
+      ],
+      "orbit": 840,
+      "branches": 256,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 2,
+      "triples": [
+        "012"
+      ],
+      "pairs": [
+        "03",
+        "04",
+        "13",
+        "15",
+        "24",
+        "25",
+        "36",
+        "46",
+        "56"
+      ],
+      "orbit": 840,
+      "branches": 256,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 3,
+      "triples": [
+        "012"
+      ],
+      "pairs": [
+        "03",
+        "04",
+        "13",
+        "15",
+        "24",
+        "26",
+        "35",
+        "46",
+        "56"
+      ],
+      "orbit": 2520,
+      "branches": 256,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 4,
+      "triples": [
+        "012"
+      ],
+      "pairs": [
+        "03",
+        "04",
+        "13",
+        "15",
+        "24",
+        "26",
+        "36",
+        "45",
+        "56"
+      ],
+      "orbit": 2520,
+      "branches": 256,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 5,
+      "triples": [
+        "012",
+        "034",
+        "056"
+      ],
+      "pairs": [
+        "13",
+        "14",
+        "25",
+        "26",
+        "35",
+        "46"
+      ],
+      "orbit": 1260,
+      "branches": 1024,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 6,
+      "triples": [
+        "012",
+        "034",
+        "056"
+      ],
+      "pairs": [
+        "13",
+        "15",
+        "24",
+        "26",
+        "35",
+        "46"
+      ],
+      "orbit": 420,
+      "branches": 1024,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 7,
+      "triples": [
+        "012",
+        "034",
+        "056"
+      ],
+      "pairs": [
+        "13",
+        "15",
+        "24",
+        "26",
+        "36",
+        "45"
+      ],
+      "orbit": 420,
+      "branches": 1024,
+      "linearSurvivors": [
+        {
+          "mask": 1,
+          "dim": 3,
+          "omega": 2
+        },
+        {
+          "mask": 6,
+          "dim": 3,
+          "omega": 3
+        }
+      ],
+      "freeCoordinateMatrices": [
+        {
+          "dim": 3,
+          "mask": 6,
+          "y": [
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              1,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              3
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "dim": 3,
+          "mask": 1,
+          "y": [
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "triples": [
+        "012",
+        "034",
+        "135"
+      ],
+      "pairs": [
+        "05",
+        "14",
+        "23",
+        "26",
+        "46",
+        "56"
+      ],
+      "orbit": 840,
+      "branches": 1024,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 9,
+      "triples": [
+        "012",
+        "034",
+        "135"
+      ],
+      "pairs": [
+        "05",
+        "14",
+        "24",
+        "26",
+        "36",
+        "56"
+      ],
+      "orbit": 5040,
+      "branches": 1024,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 10,
+      "triples": [
+        "012",
+        "034",
+        "135"
+      ],
+      "pairs": [
+        "05",
+        "16",
+        "24",
+        "25",
+        "36",
+        "46"
+      ],
+      "orbit": 5040,
+      "branches": 1024,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 11,
+      "triples": [
+        "012",
+        "034",
+        "135"
+      ],
+      "pairs": [
+        "06",
+        "16",
+        "24",
+        "25",
+        "36",
+        "45"
+      ],
+      "orbit": 840,
+      "branches": 1024,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 12,
+      "triples": [
+        "012",
+        "034",
+        "156"
+      ],
+      "pairs": [
+        "05",
+        "13",
+        "23",
+        "26",
+        "45",
+        "46"
+      ],
+      "orbit": 5040,
+      "branches": 1024,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 13,
+      "triples": [
+        "012",
+        "034",
+        "156"
+      ],
+      "pairs": [
+        "05",
+        "13",
+        "24",
+        "26",
+        "35",
+        "46"
+      ],
+      "orbit": 2520,
+      "branches": 1024,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 14,
+      "triples": [
+        "012",
+        "034",
+        "156"
+      ],
+      "pairs": [
+        "05",
+        "13",
+        "24",
+        "26",
+        "36",
+        "45"
+      ],
+      "orbit": 2520,
+      "branches": 1024,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    },
+    {
+      "i": 15,
+      "triples": [
+        "012",
+        "034",
+        "056",
+        "135",
+        "246"
+      ],
+      "pairs": [
+        "14",
+        "25",
+        "36"
+      ],
+      "orbit": 840,
+      "branches": 4096,
+      "linearSurvivors": [],
+      "freeCoordinateMatrices": []
+    }
+  ],
+  "milliseconds": 3666
+}

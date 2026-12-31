@@ -76,3 +76,5 @@ The original maximal-order pole vector cannot have \(m\le6\), as asserted.
 ## Independent arithmetic audit
 
 Run `node PoleSupportAudit.js` (the replay uses no network or external input). It enumerates every labeled incidence pattern on 4–6 support vertices, independently of field data, and audits the lift and coefficient identities against exact finite fields of orders 16, 64 and 256. Finite-field adjacency is built directly from \((x+y)^3=xy\), not from the lifted formulas. The audit, including actual weighted zero triple configurations in orders 64 and 256, is recorded in [PoleSupportAudit.log](PoleSupportAudit.log). The characteristic-two proof above, not extrapolation from those finite checks, gives the result for arbitrary pole degrees.
+
+Continuation: [PoleSeven.md](PoleSeven.md) excludes support size seven by an exact finite linear certificate and a paper Vieta obstruction, strengthening the bound to at least eight.
