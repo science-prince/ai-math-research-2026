@@ -1,0 +1,33 @@
+Actual local scratch replays, 2026-12-31. No remote CI.
+
+Python 3 standard library, replay as python - < audit.py
+EXIT=0 wall=1.08598749s
+k=3, mu=1, n=10, deficit=6, edges=12->15, D=[0, 7, 8, 9], ranks plain/aug=3/4, det_abs=1
+  unit columns=[7, 8, 9]; pivot rows=[1, 2, 3, 'sum']
+  add=[(0, 7), (0, 8), (0, 9)]; delete=[]
+Petersen delete 1: reconstructed 15, of these augmented-rank-only 0, rank-inconclusive 0
+Petersen delete 2: reconstructed 90, of these augmented-rank-only 0, rank-inconclusive 15
+Petersen delete 3: reconstructed 190, of these augmented-rank-only 70, rank-inconclusive 265
+Petersen delete 4: reconstructed 120, of these augmented-rank-only 60, rank-inconclusive 1245
+k=7, mu=1, n=50, deficit=24, edges=163->175, D=[0, 1, 2, 3, 25, 27, 30, 32, 35, 37, 40, 42, 45, 47], ranks plain/aug=13/14, det_abs=1
+  unit columns=[1, 27, 32, 37, 42, 47]; pivot rows=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 26, 28, 29, 'sum']
+  add=[(0, 1), (0, 25), (0, 30), (0, 35), (0, 40), (0, 45), (1, 2), (2, 3), (2, 27), (2, 32), (2, 37), (2, 42), (2, 47)]; delete=[(0, 2)]
+Conway numeric branches checked: d<=6 and Delta<=10 or d=7 and Delta=8 allow at most one non-guaranteed private row.
+All exact rational repair checks passed.
+
+Node.js standard library, replay as node - < audit.js
+EXIT=0 wall=0.23740991s
+{"name":"Petersen center isolation","n":10,"k":3,"mu":1,"delta":[3,1,1,1],"D":[0,7,8,9],"det":"1","zeroColumn":0,"privateDef":[7,8,9],"added":[[0,7],[0,8],[0,9]],"deleted":[],"checkedPairs":45}
+{"name":"Hoffman-Singleton signed boundary","n":50,"k":7,"mu":1,"delta":[5,2,6,1,1,1,1,1,1,1,1,1,1,1],"D":[0,1,2,3,25,27,30,32,35,37,40,42,45,47],"det":"1","zeroColumn":2,"privateDef":[1,27,32,37,42,47],"added":[[0,1],[0,25],[0,30],[0,35],[0,40],[0,45],[1,2],[2,3],[2,27],[2,32],[2,37],[2,42],[2,47]],"deleted":[[0,2]],"checkedPairs":1225}
+All independent determinant and codegree audits passed.
+
+Local Lean Init audit, replay as timeout --kill-after=2s 30s lean --stdin --threads=1 < Arithmetic.lean
+EXIT=0
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'AugmentedRepairAudit.gapNN' depends on axioms: [propext, Quot.sound]
+'AugmentedRepairAudit.repairedBinary' depends on axioms: [propext, Quot.sound]
+'AugmentedRepairAudit.forcing' depends on axioms: [propext, Quot.sound]
+'AugmentedRepairAudit.atMostOneSix' depends on axioms: [propext, Quot.sound]
+'AugmentedRepairAudit.atMostOneSeven' depends on axioms: [propext, Quot.sound]
+'AugmentedRepairAudit.sevenSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_WALL_SECONDS=2.466
