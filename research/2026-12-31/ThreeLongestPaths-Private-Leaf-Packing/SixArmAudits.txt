@@ -1,0 +1,26 @@
+2026-12-31 UTC. Independent exact fixed-fixture checks.
+
+$ python audit_six_arms.py
+EXIT=0
+candidate and legal one-swap choices: all Hall fail 0 1 16 4
+candidate and legal one-swap choices: all Hall fail 0 13 3 5
+candidate and legal one-swap choices: all Hall fail 0 5 12 9
+candidate and legal one-swap choices: all Hall fail 0 12 4 8
+candidate and legal one-swap choices: all Hall fail 0 4 14 8
+candidate and legal one-swap choices: all Hall fail 1 0 8 3
+candidate and legal one-swap choices: all Hall fail 1 8 2 3
+candidate and legal one-swap choices: all Hall fail 1 5 7 4
+candidate and legal one-swap choices: all Hall fail 2 6 15 5
+candidate and legal one-swap choices: all Hall fail 2 17 8 3
+candidate and legal one-swap choices: all Hall fail 2 9 13 6
+candidate and legal one-swap choices: all Hall fail 2 16 10 2
+natural/one-swap negative exact candidates, legal moves 12 60
+two-swap recovery: row lengths (28, 30, 24)
+expanded rows ((18, 24, 2, 25, 0, 26, 1, 27, 16, 59, 12, 58, 14, 57, 13, 56, 9, 55, 8, 54, 17, 53, 15, 52, 6, 51, 7, 50, 22), (19, 36, 17, 35, 14, 34, 4, 42, 1, 27, 16, 28, 15, 29, 13, 30, 3, 31, 5, 44, 7, 45, 10, 46, 6, 47, 9, 48, 11, 49, 21), (20, 37, 3, 38, 0, 39, 8, 40, 2, 41, 4, 33, 12, 32, 5, 43, 1, 27, 16, 60, 10, 61, 11, 62, 23))
+exact surplus [((1, 27), 2), ((16, 27), 2)]
+
+$ node audit_arm_matching.js
+EXIT=0
+[[2,2000,0,0],[3,1998,2,0],[4,1959,41,0],[6,1796,204,0]]
+[[8,819,181,0],[10,732,268,0],[12,647,353,0],[16,549,451,0],[20,445,555,0]]
+adversarial core 12 natural and any one swap all fail; two-swap repair [[21,19,5],[19,20,4]] [[true,true,true],[true,false,true],[false,false,true]]
