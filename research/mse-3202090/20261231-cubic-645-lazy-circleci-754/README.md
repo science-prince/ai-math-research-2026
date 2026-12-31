@@ -1,0 +1,9 @@
+# CircleCI #754: repaired real joint product proved; Growth first error
+
+[Exact #754/job 61](https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/754/workflows/90c69a20-b9d4-4a70-b8fa-4c60b22b75d7/jobs/61) ran once from `0d501f6a4f7ca319d3975b870ef57841fd893897`, active `f60a154173cae262371ef7e9bba564eff8db5393`, approved frozen plan `6f0e6d71ee5ea16afe082f66524d253057f73496`. Provider 4m17s wall, 4m12s main, EXIT1. Free organization 5,390 before and 5,476 after (+86; 24,524 remaining), not an itemized job receipt.
+
+**RealJoint V3 is a genuinely new independent Mathlib module**: EXIT0 / 5.076705954s / 3 named standard audits (`tau_norm`, `point_joint_factor`, `actual_joint_product`). It proves the concrete same-selected-column joint product. **Growth V2 failed**, EXIT1 / 5.878315507s, sole primary typing error at L182: `log 62220 < 1105/100` supplied to an application expecting `log 62220 < 221/20`. The polynomial bound individually audits standard; `log_factorial_small` depends on `sorryAx`, so the whole module does not count. WeightedUpper through FullAnalytic never started. Accepted prefix 21/22 attempted modules, 605 standard audits in the accepted prefix; the 20 old modules were replays.
+
+Raw main capture, all 22 original result/digest rows and two exact key-module artifacts are preserved; CircleCI uploaded the rest of the raw logs. Growth V3 is an unrun two-fraction normalization candidate only. The second 537-byte ordered-field fixture independently proves the ratio and the exact order-bound transport (EXIT0 / 0.649s / 2 standard audits); the original fixture scope/setup failure and actual Growth V2 failure are retained separately. No new cloud test, finite work, paid action, or official action.
+
+Whole Lean analytic bound remains 840³, paper bound 645³, exact finite range only 576 grid slots.

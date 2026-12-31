@@ -1,0 +1,14 @@
+RAW_MAIN 25690 6fd016579ea617b4ab42d38820a3ae6b34c05251864ba2f58d6cc95f3da89755
+Cubic645RealJoint.actual.log 286 e2a98138d3aa9475ced9af99cffb2ce9809ceea7a0db2c0a0076d02d36bc6030
+Cubic645Growth.actual.log 521 fc330dd32080e25aa333f1d0c99442ca339a02673490ce3c2998b7c42ae71f0b
+TOTAL_ATTEMPTED 22 ACCEPTED_AUDITS 605
+FrozenFileBytes ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=641075071
+LeanDownload ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=1461534423
+LeanUnpack ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=9948308377
+ACTUAL_STAGE_ACCEPTED {"id": "PureRealJointDeps", "actual_pass": true, "modules": ["Cubic645EndpointNumerics", "Cubic645ActualRowBudget", "Cubic645SymbolicTaylor", "Cubic645SymbolicTangent", "Cubic645Barycentric", "Cubic645PortablePotential", "Cubic645MomentBase", "Cubic645ColumnMoment", "Cubic645NormalizationAlgebra", "CubicVerifiedRoots", "Cubic645JointAlgebra"], "count": 543}
+PureRealJointFoundation ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=84846191306
+FormalConjecturesPin ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=1056555059
+MathlibCache ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=85696416636
+ACTUAL_STAGE_ACCEPTED {"id": "RealJoint", "actual_pass": true, "modules": ["ConcreteLogEndpoint", "ConcreteTaylor", "Cubic645RealScalars", "Cubic645TangentPotential", "ConcreteRoots", "ConcreteMinorSandwich", "Cubic645NormalizedBudget", "Cubic645RealJoint"], "count": 50}
+STOPPED_AT=Cubic645Growth STAGE=Growth REASON=real-Lean-or-audit-gate no_following_module=1
+MathlibLazySuffix ACTUAL_EXIT=1 TEE_EXIT=0 NANOSEC=59702401972

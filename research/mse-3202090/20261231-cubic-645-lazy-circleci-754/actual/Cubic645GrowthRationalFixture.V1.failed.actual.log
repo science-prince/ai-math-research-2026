@@ -1,0 +1,67 @@
+PORTABLE_FIXTURE 519 9931c4a0da268f1d15bde8c4e165d4eecbd23978fbf420d1ee82af23fe33e4ca
+ACTUAL_FAILED_GROWTH_V2 9339 c2181d426e54cb1b6ca6715d800841f37f7a9ade591a6a3e5507eb3f061bd3d7
+CANDIDATE_GROWTH_V3_UNRUN 9479 b59b1dbf632f4a5f7810fc54c8375f80ed5b54c1b322333fcecc18db087b01d2
+<stdin>:4:45: error: invalid binder annotation, type is not a class instance
+  ?m.2
+
+Note: Use the command `set_option checkBinderAnnotations false` to disable the check
+<stdin>:6:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:6:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:7:2: error: `grind` failed
+case grind
+F : Type u_1
+h : ¬1105 / 100 = 221 / 20
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬1105 / 100 = 221 / 20
+  [eqc] False propositions
+    [prop] 1105 / 100 = 221 / 20
+[grind] Issues
+  [issue] failed to canonicalize instance
+        ?m.23
+      failed to synthesize
+        HDiv Nat Nat F
+  [issue] failed to canonicalize instance
+        ?m.24
+      failed to synthesize
+        HDiv Nat Nat F
+<stdin>:10:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat F 62220
+numerals are polymorphic in Lean, but the numeral `62220` cannot be used in a context where the expected type is
+  F
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:10:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:11:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat F 62220
+numerals are polymorphic in Lean, but the numeral `62220` cannot be used in a context where the expected type is
+  F
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:11:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:10:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:11:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'Cubic645GrowthRationalFixture.inv_written_ratio' depends on axioms: [sorryAx]
+'Cubic645GrowthRationalFixture.same_endpoint_transport' does not depend on any axioms
+EXIT 1 WALL_NS 3736706629

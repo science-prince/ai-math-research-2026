@@ -1,0 +1,4 @@
+FIXTURE 537 5f20a2786f501ba31db74e31c64b13fcafce4efe0f429e3d2e6624ff65966cbf
+'Cubic645GrowthRationalFixture.inv_written_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GrowthRationalFixture.same_endpoint_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 WALL_NS 648769634
