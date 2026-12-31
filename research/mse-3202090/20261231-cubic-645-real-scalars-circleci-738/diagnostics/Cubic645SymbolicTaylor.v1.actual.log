@@ -1,0 +1,139 @@
+LEAN=4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+THREADS=1 STDIN_ONLY TIMEOUT_SECONDS=20 KILL_GRACE_SECONDS=2
+SOURCE_SHA256=cfae6a1620380d6a578856595798d60b63bc60e3d4bd27ced8071986ddefb72b
+--- BEGIN ACTUAL LEAN OUTPUT ---
+'Cubic645DiscreteRow.finiteSum_add' depends on axioms: [propext]
+'Cubic645DiscreteRow.finiteSum_blocks' depends on axioms: [propext]
+'Cubic645DiscreteRow.finiteSum_shift' depends on axioms: [propext, Quot.sound]
+'Cubic645DiscreteRow.midpoint_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_block' depends on axioms: [propext, Quot.sound]
+'Cubic645DiscreteRow.lerp_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.finiteSum_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_midpoint_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_midpoint_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TangentTable.node_antitone' depends on axioms: [propext]
+'Cubic645TangentTable.table_antitone' depends on axioms: [propext, Quot.sound]
+'Cubic645TangentTable.table_totals' depends on axioms: [propext, Quot.sound]
+'Cubic645TangentTable.per_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TangentTable.certified_645_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TangentNumerics.factorial_clears_term' does not depend on any axioms
+'Cubic645TangentNumerics.node_positive' depends on axioms: [propext]
+'Cubic645TangentNumerics.node_exp_caps' depends on axioms: [propext]
+'Cubic645TangentNumerics.node_tangent_caps' depends on axioms: [propext]
+'Cubic645EndpointNumerics.exact_645_root_and_shape_constants' does not depend on any axioms
+'Cubic645EndpointNumerics.exact_645_joint_and_error_constants' does not depend on any axioms
+'Cubic645EndpointNumerics.exact_645_log_lower_certs' does not depend on any axioms
+'Cubic645EndpointNumerics.lower_factorial_clears' does not depend on any axioms
+'Cubic645EndpointNumerics.exact_645_log_upper_certs' does not depend on any axioms
+'Cubic645EndpointNumerics.exact_645_endpoint_budget' does not depend on any axioms
+<stdin>:474:3: error: unexpected token 'partial'; expected identifier
+<stdin>:476:26: error: unexpected token 'partial'; expected term
+<stdin>:477:9: error: unexpected identifier; expected 'abbrev', 'axiom', 'builtin_initialize', 'class', 'coinductive', 'def', 'example', 'inductive', 'initialize', 'instance', 'opaque', 'structure' or 'theorem'
+<stdin>:485:15: error: Application type mismatch: The argument
+  l
+has type
+  List Nat
+but is expected to have type
+  List E
+in the application
+  List.map (fun i => i) l
+<stdin>:487:8: error: unsolved goals
+case nil
+E : Type
+inst✝⁵ : Field E
+inst✝⁴ : LE E
+inst✝³ : LT E
+inst✝² : LawfulOrderLT E
+inst✝¹ : IsLinearOrder E
+inst✝ : OrderedRing E
+⊢ 0 = (List.map (fun i => i) sorry).sum
+<stdin>:488:16: error: unsolved goals
+case cons
+E : Type
+inst✝⁵ : Field E
+inst✝⁴ : LE E
+inst✝³ : LT E
+inst✝² : LawfulOrderLT E
+inst✝¹ : IsLinearOrder E
+inst✝ : OrderedRing E
+a : Nat
+l : List Nat
+ih : ↑l.sum = (List.map (fun i => i) sorry).sum
+⊢ ↑a + (List.map (fun i => i) sorry).sum = (List.map (fun i => i) sorry).sum
+<stdin>:487:57: warning: This simp argument is unused:
+  List.map_nil
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.sum_nil, Semiring.natCast_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:488:44: warning: This simp argument is unused:
+  List.map_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.sum_cons, Semiring.natCast_add, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:494:58: error(lean.unknownIdentifier): Unknown constant `Lean.Grind.Semiring.add_mul`
+<stdin>:494:16: error: unsolved goals
+case cons
+E : Type
+inst✝⁵ : Field E
+inst✝⁴ : LE E
+inst✝³ : LT E
+inst✝² : LawfulOrderLT E
+inst✝¹ : IsLinearOrder E
+inst✝ : OrderedRing E
+I : Type
+f : I → E
+z : E
+a : I
+l : List I
+ih : (List.map f l).sum * z = (List.map (fun i => f i * z) l).sum
+⊢ (f a + (List.map f l).sum) * z = f a * z + (List.map (fun i => f i * z) l).sum
+<stdin>:494:75: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_cons, List.sum_cons, Semiring.add_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:496:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTaylor.inv_pow_cancel`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:543:44: error(lean.invalidField): Invalid field `le`: The environment does not contain `Nat.le.le`, so it is not possible to project the field `le` from an expression
+  hil
+of type `i.succ.le 14`
+<stdin>:529:58: error: unsolved goals
+E : Type
+inst✝⁵ : Field E
+inst✝⁴ : LE E
+inst✝³ : LT E
+inst✝² : LawfulOrderLT E
+inst✝¹ : IsLinearOrder E
+inst✝ : OrderedRing E
+a : Nat
+d : E := ↑tDen
+F : E := ↑(fact 14 * 14)
+d0 : d ≠ 0
+F0 : F ≠ 0
+den : ↑expDen = d ^ 14 * F
+t : ∀ (i : Nat), i ∈ List.range 14 → term (↑a * d⁻¹) i * ↑expDen = ↑(a ^ i * tDen ^ (14 - i) * (fact 14 * 14 / fact i))
+T : (↑a * d⁻¹) ^ 14 * ↑15 * F⁻¹ * ↑expDen = ↑(15 * a ^ 14)
+⊢ sorry * ↑expDen = ↑(expNum a)
+<stdin>:557:24: error: unexpected identifier; expected 'abbrev', 'axiom', 'builtin_initialize', 'class', 'coinductive', 'def', 'example', 'inductive', 'initialize', 'instance', 'opaque', 'structure' or 'theorem'
+<stdin>:569:58: error: unexpected token 'partial'; expected term
+<stdin>:570:11: error: unexpected token '('; expected 'abbrev', 'axiom', 'builtin_initialize', 'class', 'coinductive', 'def', 'example', 'inductive', 'initialize', 'instance', 'opaque', 'structure' or 'theorem'
+<stdin>:588:28: error: unexpected identifier; expected 'abbrev', 'axiom', 'builtin_initialize', 'class', 'coinductive', 'def', 'example', 'inductive', 'initialize', 'instance', 'opaque', 'structure' or 'theorem'
+'Cubic645SymbolicTaylor.upper14_exact_denominator' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645SymbolicTaylor.lower25_exact_denominator' does not depend on any axioms
+
+EXIT=1 WALL_NS=9753813034

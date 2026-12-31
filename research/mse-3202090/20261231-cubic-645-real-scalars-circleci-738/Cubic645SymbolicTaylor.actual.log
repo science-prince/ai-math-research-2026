@@ -1,0 +1,38 @@
+LEAN=4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+THREADS=1 STDIN_ONLY TIMEOUT_SECONDS=18 KILL_GRACE_SECONDS=2
+SOURCE_SHA256=58b276a5e25bb5c10f77b1f7af63ed9fdfb01487bcd913f0becf944074e825e3
+--- BEGIN ACTUAL LEAN OUTPUT ---
+<stdin>:56:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTaylor.cast_sum`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:62:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTaylor.sum_scale`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:68:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTaylor.inv_pow_cancel`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cubic645SymbolicTaylor.upper14_exact_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SymbolicTaylor.lower25_exact_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT=0 WALL_NS=2880177298
