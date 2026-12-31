@@ -1,0 +1,13 @@
+grid 576 11180670 remaining 11180095
+exact wheel [5, 7, 11, 13, 17, 19] 5736196
+exact wheel [5, 7, 11, 13, 17, 19, 23, 29] 5297597
+exact wheel [5, 7, 11, 13, 17, 19, 23, 29, 31, 37] 4988147
+exact wheel [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53] 4564443
+prime asymptotic estimate 1828330.1779483366 Brun Titchmarsh upper 4133412.395427208
+WINDOW 4096 count 2730 max 1500 avg 0.5494505494505495 tail width 2111
+WINDOW 8192 count 1365 max 1500 avg 1.098901098901099 tail width 6207
+WINDOW 16384 count 683 max 1500 avg 2.1961932650073206 tail width 6207
+WINDOW 32768 count 342 max 1500 avg 4.385964912280702 tail width 6207
+WINDOW 65536 count 171 max 1500 avg 8.771929824561404 tail width 38975
+raw common dense 1397512 phase dense 55900480
+64 local naive seconds 13,18 2270956.796875 3144401.71875

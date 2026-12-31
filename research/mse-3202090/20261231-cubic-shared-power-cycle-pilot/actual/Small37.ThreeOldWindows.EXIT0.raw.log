@@ -1,0 +1,76 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+30007f14d84f06ead25b53e1d1326a78939b42b57211c3cd786cb59e00c4e2f6  -
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicInitSharedPhase.dpow_eq' depends on axioms: [propext]
+'CubicInitSharedPhase.passes_equation' depends on axioms: [propext, Quot.sound]
+'CubicInitSharedPhase.power_period' depends on axioms: [propext]
+'CubicInitSharedPhase.pass_period' depends on axioms: [propext]
+'CubicInitSharedPhase.lift_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.witness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.low_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.high_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.modulus_equals_base_rejected' depends on axioms: [propext]
+'CubicInitSharedPhase.missing_witness_rejected' depends on axioms: [propext]
+'CubicInitPhaseRows.dpow_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.pass_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.witness_q_congr' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.bits_spec' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.sample_valid' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_bit' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.matches_m' depends on axioms: [propext, Quot.sound]
+'CubicPhaseCoset.claim_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.project_bit' depends on axioms: [propext, Quot.sound]
+'CubicPhaseCoset.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.sample_good' depends on axioms: [propext]
+'CubicPhaseCoset.two_phase_projections' depends on axioms: [propext]
+'CubicPhaseCoset.sample_all_twenties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.wrong_divisor_rejected' depends on axioms: [propext]
+'CubicPhaseCoset.wrong_order_rejected' depends on axioms: [propext]
+<stdin>:675:44: warning: This simp argument is unused:
+  Bool.and_eq_true_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [claimCheck, periodGuard, residueGuard, Nat.dvd_refl, and_assoc, and_comm, and_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicSharedPowerCycle.orbitFrom_at' depends on axioms: [propext, Quot.sound]
+'CubicSharedPowerCycle.cycle_at' depends on axioms: [propext, Quot.sound]
+'CubicSharedPowerCycle.readPower_eq' depends on axioms: [propext, Quot.sound]
+'CubicSharedPowerCycle.guardedGroup_with_cycle_eq' depends on axioms: [propext, Quot.sound]
+'CubicSharedPowerCycle.ticketGate_sound' depends on axioms: [propext, Quot.sound]
+'CubicSharedPowerCycle.cycleClauses_sound' depends on axioms: [propext, Quot.sound]
+"BASELINE-37-CLAUSE-KERNEL"
+time: 1ms
+"CYCLE-37-PERIOD-KERNEL"
+time: 2ms
+"CYCLE-37-CLAUSE-KERNEL"
+time: 2ms
+"UNCHANGED-37-IMAGE-READY-ONCE"
+time: 1ms
+"TRANSFER-0-128-KERNEL"
+time: 41ms
+"TRANSFER-256-256-KERNEL"
+time: 41ms
+"TRANSFER-512-64-KERNEL"
+time: 30ms
+'CubicSharedPowerCyclePilot.oldGuard37' does not depend on any axioms
+'CubicSharedPowerCyclePilot.readyCycle37' does not depend on any axioms
+'CubicSharedPowerCyclePilot.newGuard37' does not depend on any axioms
+'CubicSharedPowerCyclePilot.imageReady37' does not depend on any axioms
+'CubicSharedPowerCyclePilot.accepted37_via_cycle' depends on axioms: [propext, Quot.sound]
+'CubicSharedPowerCyclePilot.wrong_ticket_rejected' does not depend on any axioms
+'CubicSharedPowerCyclePilot.wrong_period_rejected' does not depend on any axioms
+'CubicSharedPowerCyclePilot.checkedTransfer_0_128' depends on axioms: [propext, Quot.sound]
+'CubicSharedPowerCyclePilot.checkedTransfer_256_256' depends on axioms: [propext, Quot.sound]
+'CubicSharedPowerCyclePilot.checkedTransfer_512_64' depends on axioms: [propext, Quot.sound]
+EXIT=0
+ELAPSED=9.485
