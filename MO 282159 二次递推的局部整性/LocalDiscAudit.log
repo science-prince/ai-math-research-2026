@@ -1,0 +1,178 @@
+Exact hosted JavaScript replay, 2026-12-31 UTC. Nine modulus configurations. Prefix bijections, the normalized block map and the two local inverse branches checked exactly. Not a proof by enumeration of Z_p.
+
+{
+  "tests": [
+    {
+      "p": 2,
+      "d": 0,
+      "e": 5,
+      "b": 0,
+      "n0": 1,
+      "prefixCount": 32,
+      "blockLength": 1,
+      "inverseDiscs": [
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          16
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "d": 2,
+      "e": 5,
+      "b": 2,
+      "n0": 2,
+      "prefixCount": 32,
+      "blockLength": 4,
+      "inverseDiscs": [
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          16
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "d": 0,
+      "e": 4,
+      "b": 0,
+      "n0": 1,
+      "prefixCount": 81,
+      "blockLength": 2,
+      "inverseDiscs": [
+        [
+          0,
+          27
+        ],
+        [
+          2,
+          27
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "d": 4,
+      "e": 4,
+      "b": 2,
+      "n0": 5,
+      "prefixCount": 81,
+      "blockLength": 18,
+      "inverseDiscs": [
+        [
+          0,
+          27
+        ],
+        [
+          2,
+          27
+        ]
+      ]
+    },
+    {
+      "p": 5,
+      "d": 0,
+      "e": 3,
+      "b": 0,
+      "n0": 1,
+      "prefixCount": 125,
+      "blockLength": 4,
+      "inverseDiscs": [
+        [
+          0,
+          25
+        ],
+        [
+          4,
+          25
+        ]
+      ]
+    },
+    {
+      "p": 5,
+      "d": 7,
+      "e": 3,
+      "b": 2,
+      "n0": 18,
+      "prefixCount": 125,
+      "blockLength": 100,
+      "inverseDiscs": [
+        [
+          0,
+          25
+        ],
+        [
+          4,
+          25
+        ]
+      ]
+    },
+    {
+      "p": 7,
+      "d": 3,
+      "e": 3,
+      "b": 1,
+      "n0": 4,
+      "prefixCount": 343,
+      "blockLength": 42,
+      "inverseDiscs": [
+        [
+          0,
+          49
+        ],
+        [
+          6,
+          49
+        ]
+      ]
+    },
+    {
+      "p": 11,
+      "d": 11,
+      "e": 3,
+      "b": 2,
+      "n0": 110,
+      "prefixCount": 1331,
+      "blockLength": 1210,
+      "inverseDiscs": [
+        [
+          0,
+          121
+        ],
+        [
+          10,
+          121
+        ]
+      ]
+    },
+    {
+      "p": 13,
+      "d": 2,
+      "e": 3,
+      "b": 1,
+      "n0": 11,
+      "prefixCount": 2197,
+      "blockLength": 156,
+      "inverseDiscs": [
+        [
+          0,
+          169
+        ],
+        [
+          12,
+          169
+        ]
+      ]
+    }
+  ],
+  "milliseconds": 122
+}

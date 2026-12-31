@@ -1,0 +1,3618 @@
+Exact hosted JavaScript execution of HighPrimeAudit.js, 2026-12-31 UTC. All centered/direct and prefix assertions agreed. Products are exact rationals; finite illustrations only.
+
+{
+  "cap": 257,
+  "offsets": 8,
+  "directChecks": 49503,
+  "prefixChecks": 49503,
+  "derivativeChecks": 778,
+  "nonzeroFixedChecks": 393,
+  "all": [
+    {
+      "offset": 1,
+      "primes": 54,
+      "numerator": "337885741832615846993476346582964375",
+      "denominator": "926954215232706577014046527585210044641",
+      "strictPowerBound": 3,
+      "rows": [
+        {
+          "p": 3,
+          "firstCrossingAllowed": 3,
+          "prefixZeroCount": 2,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 5,
+          "firstCrossingAllowed": 5,
+          "prefixZeroCount": 2,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 7,
+          "firstCrossingAllowed": 7,
+          "prefixZeroCount": 2,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 11,
+          "firstCrossingAllowed": 11,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 13,
+          "firstCrossingAllowed": 13,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 17,
+          "firstCrossingAllowed": 11,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 19,
+          "firstCrossingAllowed": 19,
+          "prefixZeroCount": 18,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 23,
+          "firstCrossingAllowed": 23,
+          "prefixZeroCount": 14,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 29,
+          "firstCrossingAllowed": 29,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 31,
+          "firstCrossingAllowed": 31,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            9
+          ]
+        },
+        {
+          "p": 37,
+          "firstCrossingAllowed": 37,
+          "prefixZeroCount": 16,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 41,
+          "firstCrossingAllowed": 33,
+          "prefixZeroCount": 16,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 43,
+          "firstCrossingAllowed": 29,
+          "prefixZeroCount": 12,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 47,
+          "firstCrossingAllowed": 47,
+          "prefixZeroCount": 14,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 53,
+          "firstCrossingAllowed": 53,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            10
+          ]
+        },
+        {
+          "p": 59,
+          "firstCrossingAllowed": 37,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            11
+          ]
+        },
+        {
+          "p": 61,
+          "firstCrossingAllowed": 47,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            8
+          ]
+        },
+        {
+          "p": 67,
+          "firstCrossingAllowed": 31,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            10
+          ]
+        },
+        {
+          "p": 71,
+          "firstCrossingAllowed": 71,
+          "prefixZeroCount": 52,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 73,
+          "firstCrossingAllowed": 71,
+          "prefixZeroCount": 50,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 79,
+          "firstCrossingAllowed": 79,
+          "prefixZeroCount": 32,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 83,
+          "firstCrossingAllowed": 51,
+          "prefixZeroCount": 10,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            8
+          ]
+        },
+        {
+          "p": 89,
+          "firstCrossingAllowed": 89,
+          "prefixZeroCount": 46,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 97,
+          "firstCrossingAllowed": 91,
+          "prefixZeroCount": 10,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            16
+          ]
+        },
+        {
+          "p": 101,
+          "firstCrossingAllowed": 91,
+          "prefixZeroCount": 70,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 103,
+          "firstCrossingAllowed": 67,
+          "prefixZeroCount": 46,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 107,
+          "firstCrossingAllowed": 69,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            30
+          ]
+        },
+        {
+          "p": 109,
+          "firstCrossingAllowed": 27,
+          "prefixZeroCount": 20,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 113,
+          "firstCrossingAllowed": 113,
+          "prefixZeroCount": 32,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 127,
+          "firstCrossingAllowed": 127,
+          "prefixZeroCount": 34,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 131,
+          "firstCrossingAllowed": 131,
+          "prefixZeroCount": 100,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 137,
+          "firstCrossingAllowed": 137,
+          "prefixZeroCount": 74,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 139,
+          "firstCrossingAllowed": 139,
+          "prefixZeroCount": 66,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 149,
+          "firstCrossingAllowed": 149,
+          "prefixZeroCount": 44,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 151,
+          "firstCrossingAllowed": 151,
+          "prefixZeroCount": 134,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 157,
+          "firstCrossingAllowed": 89,
+          "prefixZeroCount": 60,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 163,
+          "firstCrossingAllowed": 89,
+          "prefixZeroCount": 42,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 167,
+          "firstCrossingAllowed": 71,
+          "prefixZeroCount": 46,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 173,
+          "firstCrossingAllowed": 165,
+          "prefixZeroCount": 68,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 179,
+          "firstCrossingAllowed": 179,
+          "prefixZeroCount": 28,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            21
+          ]
+        },
+        {
+          "p": 181,
+          "firstCrossingAllowed": 181,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 191,
+          "firstCrossingAllowed": 191,
+          "prefixZeroCount": 82,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 193,
+          "firstCrossingAllowed": 193,
+          "prefixZeroCount": 146,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 197,
+          "firstCrossingAllowed": 191,
+          "prefixZeroCount": 98,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 199,
+          "firstCrossingAllowed": 199,
+          "prefixZeroCount": 38,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            9
+          ]
+        },
+        {
+          "p": 211,
+          "firstCrossingAllowed": 211,
+          "prefixZeroCount": 44,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 223,
+          "firstCrossingAllowed": 223,
+          "prefixZeroCount": 130,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 227,
+          "firstCrossingAllowed": 227,
+          "prefixZeroCount": 166,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 229,
+          "firstCrossingAllowed": 195,
+          "prefixZeroCount": 80,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 233,
+          "firstCrossingAllowed": 233,
+          "prefixZeroCount": 202,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 239,
+          "firstCrossingAllowed": 225,
+          "prefixZeroCount": 12,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            7
+          ]
+        },
+        {
+          "p": 241,
+          "firstCrossingAllowed": 241,
+          "prefixZeroCount": 48,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 251,
+          "firstCrossingAllowed": 251,
+          "prefixZeroCount": 162,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 257,
+          "firstCrossingAllowed": 233,
+          "prefixZeroCount": 102,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2,
+      "primes": 54,
+      "numerator": "153126475554786997686255647475978240",
+      "denominator": "750817216081936851524850161833056731053",
+      "strictPowerBound": 3,
+      "rows": [
+        {
+          "p": 3,
+          "firstCrossingAllowed": 3,
+          "prefixZeroCount": 1,
+          "firstTwoGoodPrefixResidues": [
+            0
+          ]
+        },
+        {
+          "p": 5,
+          "firstCrossingAllowed": 4,
+          "prefixZeroCount": 2,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 7,
+          "firstCrossingAllowed": 7,
+          "prefixZeroCount": 5,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 11,
+          "firstCrossingAllowed": 11,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 13,
+          "firstCrossingAllowed": 13,
+          "prefixZeroCount": 9,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 17,
+          "firstCrossingAllowed": 11,
+          "prefixZeroCount": 5,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 19,
+          "firstCrossingAllowed": 14,
+          "prefixZeroCount": 10,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 23,
+          "firstCrossingAllowed": 23,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 29,
+          "firstCrossingAllowed": 29,
+          "prefixZeroCount": 12,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 31,
+          "firstCrossingAllowed": 31,
+          "prefixZeroCount": 24,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 37,
+          "firstCrossingAllowed": 37,
+          "prefixZeroCount": 21,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 41,
+          "firstCrossingAllowed": 41,
+          "prefixZeroCount": 24,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 43,
+          "firstCrossingAllowed": 43,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 47,
+          "firstCrossingAllowed": 47,
+          "prefixZeroCount": 32,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 53,
+          "firstCrossingAllowed": 51,
+          "prefixZeroCount": 22,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 59,
+          "firstCrossingAllowed": 55,
+          "prefixZeroCount": 22,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 61,
+          "firstCrossingAllowed": 59,
+          "prefixZeroCount": 33,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 67,
+          "firstCrossingAllowed": 67,
+          "prefixZeroCount": 15,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 71,
+          "firstCrossingAllowed": 63,
+          "prefixZeroCount": 48,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 73,
+          "firstCrossingAllowed": 73,
+          "prefixZeroCount": 40,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 79,
+          "firstCrossingAllowed": 79,
+          "prefixZeroCount": 43,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 83,
+          "firstCrossingAllowed": 83,
+          "prefixZeroCount": 21,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 89,
+          "firstCrossingAllowed": 89,
+          "prefixZeroCount": 34,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 97,
+          "firstCrossingAllowed": 81,
+          "prefixZeroCount": 5,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            40
+          ]
+        },
+        {
+          "p": 101,
+          "firstCrossingAllowed": 56,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            20
+          ]
+        },
+        {
+          "p": 103,
+          "firstCrossingAllowed": 103,
+          "prefixZeroCount": 54,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 107,
+          "firstCrossingAllowed": 107,
+          "prefixZeroCount": 24,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 109,
+          "firstCrossingAllowed": 109,
+          "prefixZeroCount": 20,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            14
+          ]
+        },
+        {
+          "p": 113,
+          "firstCrossingAllowed": 113,
+          "prefixZeroCount": 97,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 127,
+          "firstCrossingAllowed": 127,
+          "prefixZeroCount": 109,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 131,
+          "firstCrossingAllowed": 63,
+          "prefixZeroCount": 24,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            12
+          ]
+        },
+        {
+          "p": 137,
+          "firstCrossingAllowed": 137,
+          "prefixZeroCount": 43,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 139,
+          "firstCrossingAllowed": 83,
+          "prefixZeroCount": 48,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 149,
+          "firstCrossingAllowed": 149,
+          "prefixZeroCount": 46,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 151,
+          "firstCrossingAllowed": 139,
+          "prefixZeroCount": 66,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 157,
+          "firstCrossingAllowed": 141,
+          "prefixZeroCount": 29,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            7
+          ]
+        },
+        {
+          "p": 163,
+          "firstCrossingAllowed": 97,
+          "prefixZeroCount": 79,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 167,
+          "firstCrossingAllowed": 135,
+          "prefixZeroCount": 65,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 173,
+          "firstCrossingAllowed": 173,
+          "prefixZeroCount": 125,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 179,
+          "firstCrossingAllowed": 121,
+          "prefixZeroCount": 40,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            10
+          ]
+        },
+        {
+          "p": 181,
+          "firstCrossingAllowed": 147,
+          "prefixZeroCount": 111,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 191,
+          "firstCrossingAllowed": 191,
+          "prefixZeroCount": 127,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 193,
+          "firstCrossingAllowed": 121,
+          "prefixZeroCount": 87,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 197,
+          "firstCrossingAllowed": 77,
+          "prefixZeroCount": 32,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 199,
+          "firstCrossingAllowed": 79,
+          "prefixZeroCount": 30,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 211,
+          "firstCrossingAllowed": 211,
+          "prefixZeroCount": 158,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 223,
+          "firstCrossingAllowed": 173,
+          "prefixZeroCount": 147,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 227,
+          "firstCrossingAllowed": 183,
+          "prefixZeroCount": 125,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 229,
+          "firstCrossingAllowed": 199,
+          "prefixZeroCount": 32,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 233,
+          "firstCrossingAllowed": 233,
+          "prefixZeroCount": 84,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 239,
+          "firstCrossingAllowed": 192,
+          "prefixZeroCount": 154,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 241,
+          "firstCrossingAllowed": 241,
+          "prefixZeroCount": 43,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 251,
+          "firstCrossingAllowed": 203,
+          "prefixZeroCount": 141,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 257,
+          "firstCrossingAllowed": 179,
+          "prefixZeroCount": 18,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 3,
+      "primes": 53,
+      "numerator": "48680924010683430954216072083008389120000000",
+      "denominator": "1261745316494919222448438966086930991769836113197",
+      "strictPowerBound": 4,
+      "rows": [
+        {
+          "p": 5,
+          "firstCrossingAllowed": 4,
+          "prefixZeroCount": 2,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 7,
+          "firstCrossingAllowed": 6,
+          "prefixZeroCount": 2,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 11,
+          "firstCrossingAllowed": 11,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 13,
+          "firstCrossingAllowed": 13,
+          "prefixZeroCount": 11,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 17,
+          "firstCrossingAllowed": 16,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 19,
+          "firstCrossingAllowed": 15,
+          "prefixZeroCount": 10,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 23,
+          "firstCrossingAllowed": 23,
+          "prefixZeroCount": 11,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 29,
+          "firstCrossingAllowed": 29,
+          "prefixZeroCount": 16,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 31,
+          "firstCrossingAllowed": 29,
+          "prefixZeroCount": 13,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 37,
+          "firstCrossingAllowed": 33,
+          "prefixZeroCount": 16,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 41,
+          "firstCrossingAllowed": 28,
+          "prefixZeroCount": 10,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 43,
+          "firstCrossingAllowed": 40,
+          "prefixZeroCount": 38,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 47,
+          "firstCrossingAllowed": 45,
+          "prefixZeroCount": 16,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 53,
+          "firstCrossingAllowed": 41,
+          "prefixZeroCount": 28,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 59,
+          "firstCrossingAllowed": 59,
+          "prefixZeroCount": 15,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            9
+          ]
+        },
+        {
+          "p": 61,
+          "firstCrossingAllowed": 35,
+          "prefixZeroCount": 13,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 67,
+          "firstCrossingAllowed": 65,
+          "prefixZeroCount": 2,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            63
+          ]
+        },
+        {
+          "p": 71,
+          "firstCrossingAllowed": 46,
+          "prefixZeroCount": 28,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 73,
+          "firstCrossingAllowed": 60,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 79,
+          "firstCrossingAllowed": 77,
+          "prefixZeroCount": 45,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 83,
+          "firstCrossingAllowed": 48,
+          "prefixZeroCount": 30,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 89,
+          "firstCrossingAllowed": 49,
+          "prefixZeroCount": 38,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 97,
+          "firstCrossingAllowed": 97,
+          "prefixZeroCount": 27,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            8
+          ]
+        },
+        {
+          "p": 101,
+          "firstCrossingAllowed": 62,
+          "prefixZeroCount": 18,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            8
+          ]
+        },
+        {
+          "p": 103,
+          "firstCrossingAllowed": 96,
+          "prefixZeroCount": 24,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            11
+          ]
+        },
+        {
+          "p": 107,
+          "firstCrossingAllowed": 107,
+          "prefixZeroCount": 56,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 109,
+          "firstCrossingAllowed": 61,
+          "prefixZeroCount": 43,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 113,
+          "firstCrossingAllowed": 76,
+          "prefixZeroCount": 64,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 127,
+          "firstCrossingAllowed": 113,
+          "prefixZeroCount": 54,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 131,
+          "firstCrossingAllowed": 103,
+          "prefixZeroCount": 46,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 137,
+          "firstCrossingAllowed": 137,
+          "prefixZeroCount": 61,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 139,
+          "firstCrossingAllowed": 78,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 149,
+          "firstCrossingAllowed": 149,
+          "prefixZeroCount": 86,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 151,
+          "firstCrossingAllowed": 127,
+          "prefixZeroCount": 58,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 157,
+          "firstCrossingAllowed": 131,
+          "prefixZeroCount": 50,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 163,
+          "firstCrossingAllowed": 163,
+          "prefixZeroCount": 69,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 167,
+          "firstCrossingAllowed": 167,
+          "prefixZeroCount": 16,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 173,
+          "firstCrossingAllowed": 155,
+          "prefixZeroCount": 106,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 179,
+          "firstCrossingAllowed": 154,
+          "prefixZeroCount": 140,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 181,
+          "firstCrossingAllowed": 79,
+          "prefixZeroCount": 14,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            17
+          ]
+        },
+        {
+          "p": 191,
+          "firstCrossingAllowed": 191,
+          "prefixZeroCount": 32,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            16
+          ]
+        },
+        {
+          "p": 193,
+          "firstCrossingAllowed": 193,
+          "prefixZeroCount": 82,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 197,
+          "firstCrossingAllowed": 128,
+          "prefixZeroCount": 90,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 199,
+          "firstCrossingAllowed": 187,
+          "prefixZeroCount": 116,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 211,
+          "firstCrossingAllowed": 167,
+          "prefixZeroCount": 111,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 223,
+          "firstCrossingAllowed": 223,
+          "prefixZeroCount": 97,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 227,
+          "firstCrossingAllowed": 161,
+          "prefixZeroCount": 89,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 229,
+          "firstCrossingAllowed": 229,
+          "prefixZeroCount": 77,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            13
+          ]
+        },
+        {
+          "p": 233,
+          "firstCrossingAllowed": 215,
+          "prefixZeroCount": 62,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 239,
+          "firstCrossingAllowed": 82,
+          "prefixZeroCount": 78,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 241,
+          "firstCrossingAllowed": 241,
+          "prefixZeroCount": 76,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            7
+          ]
+        },
+        {
+          "p": 251,
+          "firstCrossingAllowed": 243,
+          "prefixZeroCount": 171,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 257,
+          "firstCrossingAllowed": 257,
+          "prefixZeroCount": 98,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 4,
+      "primes": 53,
+      "numerator": "10926101606896972942465011946164731520000",
+      "denominator": "5653569330479990672903771068178172705193673",
+      "strictPowerBound": 2,
+      "rows": [
+        {
+          "p": 5,
+          "firstCrossingAllowed": 5,
+          "prefixZeroCount": 1,
+          "firstTwoGoodPrefixResidues": [
+            0
+          ]
+        },
+        {
+          "p": 7,
+          "firstCrossingAllowed": 6,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 11,
+          "firstCrossingAllowed": 11,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 13,
+          "firstCrossingAllowed": 13,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            8
+          ]
+        },
+        {
+          "p": 17,
+          "firstCrossingAllowed": 17,
+          "prefixZeroCount": 12,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 19,
+          "firstCrossingAllowed": 12,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            14
+          ]
+        },
+        {
+          "p": 23,
+          "firstCrossingAllowed": 19,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            8
+          ]
+        },
+        {
+          "p": 29,
+          "firstCrossingAllowed": 29,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            9
+          ]
+        },
+        {
+          "p": 31,
+          "firstCrossingAllowed": 31,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            26
+          ]
+        },
+        {
+          "p": 37,
+          "firstCrossingAllowed": 37,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            32
+          ]
+        },
+        {
+          "p": 41,
+          "firstCrossingAllowed": 41,
+          "prefixZeroCount": 20,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 43,
+          "firstCrossingAllowed": 33,
+          "prefixZeroCount": 20,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 47,
+          "firstCrossingAllowed": 27,
+          "prefixZeroCount": 16,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 53,
+          "firstCrossingAllowed": 44,
+          "prefixZeroCount": 14,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 59,
+          "firstCrossingAllowed": 59,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            18
+          ]
+        },
+        {
+          "p": 61,
+          "firstCrossingAllowed": 61,
+          "prefixZeroCount": 18,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 67,
+          "firstCrossingAllowed": 67,
+          "prefixZeroCount": 22,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 71,
+          "firstCrossingAllowed": 71,
+          "prefixZeroCount": 18,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 73,
+          "firstCrossingAllowed": 73,
+          "prefixZeroCount": 14,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 79,
+          "firstCrossingAllowed": 73,
+          "prefixZeroCount": 34,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 83,
+          "firstCrossingAllowed": 77,
+          "prefixZeroCount": 41,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 89,
+          "firstCrossingAllowed": 73,
+          "prefixZeroCount": 47,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 97,
+          "firstCrossingAllowed": 89,
+          "prefixZeroCount": 49,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 101,
+          "firstCrossingAllowed": 101,
+          "prefixZeroCount": 24,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 103,
+          "firstCrossingAllowed": 103,
+          "prefixZeroCount": 46,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 107,
+          "firstCrossingAllowed": 107,
+          "prefixZeroCount": 59,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 109,
+          "firstCrossingAllowed": 109,
+          "prefixZeroCount": 38,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 113,
+          "firstCrossingAllowed": 47,
+          "prefixZeroCount": 28,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 127,
+          "firstCrossingAllowed": 127,
+          "prefixZeroCount": 40,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 131,
+          "firstCrossingAllowed": 95,
+          "prefixZeroCount": 29,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 137,
+          "firstCrossingAllowed": 137,
+          "prefixZeroCount": 70,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 139,
+          "firstCrossingAllowed": 63,
+          "prefixZeroCount": 11,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            27
+          ]
+        },
+        {
+          "p": 149,
+          "firstCrossingAllowed": 149,
+          "prefixZeroCount": 89,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 151,
+          "firstCrossingAllowed": 137,
+          "prefixZeroCount": 111,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 157,
+          "firstCrossingAllowed": 157,
+          "prefixZeroCount": 73,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 163,
+          "firstCrossingAllowed": 106,
+          "prefixZeroCount": 42,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 167,
+          "firstCrossingAllowed": 137,
+          "prefixZeroCount": 70,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 173,
+          "firstCrossingAllowed": 173,
+          "prefixZeroCount": 26,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 179,
+          "firstCrossingAllowed": 179,
+          "prefixZeroCount": 114,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 181,
+          "firstCrossingAllowed": 169,
+          "prefixZeroCount": 85,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 191,
+          "firstCrossingAllowed": 191,
+          "prefixZeroCount": 149,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 193,
+          "firstCrossingAllowed": 162,
+          "prefixZeroCount": 76,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 197,
+          "firstCrossingAllowed": 175,
+          "prefixZeroCount": 151,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 199,
+          "firstCrossingAllowed": 199,
+          "prefixZeroCount": 12,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 211,
+          "firstCrossingAllowed": 168,
+          "prefixZeroCount": 52,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 223,
+          "firstCrossingAllowed": 219,
+          "prefixZeroCount": 107,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 227,
+          "firstCrossingAllowed": 189,
+          "prefixZeroCount": 66,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 229,
+          "firstCrossingAllowed": 173,
+          "prefixZeroCount": 52,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 233,
+          "firstCrossingAllowed": 233,
+          "prefixZeroCount": 22,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 239,
+          "firstCrossingAllowed": 217,
+          "prefixZeroCount": 151,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 241,
+          "firstCrossingAllowed": 229,
+          "prefixZeroCount": 213,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 251,
+          "firstCrossingAllowed": 235,
+          "prefixZeroCount": 52,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 257,
+          "firstCrossingAllowed": 257,
+          "prefixZeroCount": 190,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 5,
+      "primes": 52,
+      "numerator": "52907823510557766951024560736000000",
+      "denominator": "47318813618291516836370434771330887271",
+      "strictPowerBound": 2,
+      "rows": [
+        {
+          "p": 7,
+          "firstCrossingAllowed": 7,
+          "prefixZeroCount": 2,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 11,
+          "firstCrossingAllowed": 11,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 13,
+          "firstCrossingAllowed": 13,
+          "prefixZeroCount": 5,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 17,
+          "firstCrossingAllowed": 17,
+          "prefixZeroCount": 5,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 19,
+          "firstCrossingAllowed": 19,
+          "prefixZeroCount": 11,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 23,
+          "firstCrossingAllowed": 23,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 29,
+          "firstCrossingAllowed": 29,
+          "prefixZeroCount": 12,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 31,
+          "firstCrossingAllowed": 31,
+          "prefixZeroCount": 15,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 37,
+          "firstCrossingAllowed": 37,
+          "prefixZeroCount": 14,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 41,
+          "firstCrossingAllowed": 35,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            14
+          ]
+        },
+        {
+          "p": 43,
+          "firstCrossingAllowed": 31,
+          "prefixZeroCount": 13,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            7
+          ]
+        },
+        {
+          "p": 47,
+          "firstCrossingAllowed": 45,
+          "prefixZeroCount": 30,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 53,
+          "firstCrossingAllowed": 53,
+          "prefixZeroCount": 25,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 59,
+          "firstCrossingAllowed": 44,
+          "prefixZeroCount": 22,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 61,
+          "firstCrossingAllowed": 57,
+          "prefixZeroCount": 49,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 67,
+          "firstCrossingAllowed": 67,
+          "prefixZeroCount": 14,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            7
+          ]
+        },
+        {
+          "p": 71,
+          "firstCrossingAllowed": 59,
+          "prefixZeroCount": 26,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 73,
+          "firstCrossingAllowed": 34,
+          "prefixZeroCount": 26,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 79,
+          "firstCrossingAllowed": 55,
+          "prefixZeroCount": 22,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 83,
+          "firstCrossingAllowed": 83,
+          "prefixZeroCount": 50,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 89,
+          "firstCrossingAllowed": 89,
+          "prefixZeroCount": 42,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 97,
+          "firstCrossingAllowed": 97,
+          "prefixZeroCount": 89,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 101,
+          "firstCrossingAllowed": 66,
+          "prefixZeroCount": 30,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 103,
+          "firstCrossingAllowed": 91,
+          "prefixZeroCount": 14,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 107,
+          "firstCrossingAllowed": 107,
+          "prefixZeroCount": 83,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 109,
+          "firstCrossingAllowed": 109,
+          "prefixZeroCount": 71,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 113,
+          "firstCrossingAllowed": 113,
+          "prefixZeroCount": 69,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 127,
+          "firstCrossingAllowed": 127,
+          "prefixZeroCount": 21,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            13
+          ]
+        },
+        {
+          "p": 131,
+          "firstCrossingAllowed": 131,
+          "prefixZeroCount": 51,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 137,
+          "firstCrossingAllowed": 105,
+          "prefixZeroCount": 66,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 139,
+          "firstCrossingAllowed": 119,
+          "prefixZeroCount": 95,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 149,
+          "firstCrossingAllowed": 105,
+          "prefixZeroCount": 65,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 151,
+          "firstCrossingAllowed": 151,
+          "prefixZeroCount": 102,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 157,
+          "firstCrossingAllowed": 157,
+          "prefixZeroCount": 135,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 163,
+          "firstCrossingAllowed": 76,
+          "prefixZeroCount": 16,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            11
+          ]
+        },
+        {
+          "p": 167,
+          "firstCrossingAllowed": 117,
+          "prefixZeroCount": 40,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 173,
+          "firstCrossingAllowed": 129,
+          "prefixZeroCount": 68,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 179,
+          "firstCrossingAllowed": 155,
+          "prefixZeroCount": 20,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 181,
+          "firstCrossingAllowed": 181,
+          "prefixZeroCount": 12,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            9
+          ]
+        },
+        {
+          "p": 191,
+          "firstCrossingAllowed": 173,
+          "prefixZeroCount": 105,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 193,
+          "firstCrossingAllowed": 193,
+          "prefixZeroCount": 151,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 197,
+          "firstCrossingAllowed": 112,
+          "prefixZeroCount": 68,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 199,
+          "firstCrossingAllowed": 122,
+          "prefixZeroCount": 64,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 211,
+          "firstCrossingAllowed": 211,
+          "prefixZeroCount": 70,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 223,
+          "firstCrossingAllowed": 223,
+          "prefixZeroCount": 21,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            12
+          ]
+        },
+        {
+          "p": 227,
+          "firstCrossingAllowed": 227,
+          "prefixZeroCount": 131,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 229,
+          "firstCrossingAllowed": 229,
+          "prefixZeroCount": 201,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 233,
+          "firstCrossingAllowed": 173,
+          "prefixZeroCount": 145,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 239,
+          "firstCrossingAllowed": 183,
+          "prefixZeroCount": 52,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 241,
+          "firstCrossingAllowed": 241,
+          "prefixZeroCount": 50,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 251,
+          "firstCrossingAllowed": 251,
+          "prefixZeroCount": 145,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 257,
+          "firstCrossingAllowed": 257,
+          "prefixZeroCount": 196,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 10,
+      "primes": 51,
+      "numerator": "3080375085135500193311836494888960000000",
+      "denominator": "6036009270586093836935088428193672707360183",
+      "strictPowerBound": 3,
+      "rows": [
+        {
+          "p": 11,
+          "firstCrossingAllowed": 11,
+          "prefixZeroCount": 1,
+          "firstTwoGoodPrefixResidues": [
+            0
+          ]
+        },
+        {
+          "p": 13,
+          "firstCrossingAllowed": 13,
+          "prefixZeroCount": 2,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 17,
+          "firstCrossingAllowed": 17,
+          "prefixZeroCount": 2,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 19,
+          "firstCrossingAllowed": 19,
+          "prefixZeroCount": 11,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 23,
+          "firstCrossingAllowed": 17,
+          "prefixZeroCount": 13,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 29,
+          "firstCrossingAllowed": 27,
+          "prefixZeroCount": 10,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 31,
+          "firstCrossingAllowed": 24,
+          "prefixZeroCount": 20,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 37,
+          "firstCrossingAllowed": 33,
+          "prefixZeroCount": 18,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 41,
+          "firstCrossingAllowed": 38,
+          "prefixZeroCount": 20,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 43,
+          "firstCrossingAllowed": 35,
+          "prefixZeroCount": 31,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 47,
+          "firstCrossingAllowed": 47,
+          "prefixZeroCount": 21,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 53,
+          "firstCrossingAllowed": 53,
+          "prefixZeroCount": 30,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 59,
+          "firstCrossingAllowed": 56,
+          "prefixZeroCount": 40,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 61,
+          "firstCrossingAllowed": 50,
+          "prefixZeroCount": 28,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 67,
+          "firstCrossingAllowed": 67,
+          "prefixZeroCount": 35,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 71,
+          "firstCrossingAllowed": 52,
+          "prefixZeroCount": 30,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            8
+          ]
+        },
+        {
+          "p": 73,
+          "firstCrossingAllowed": 69,
+          "prefixZeroCount": 43,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 79,
+          "firstCrossingAllowed": 79,
+          "prefixZeroCount": 42,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 83,
+          "firstCrossingAllowed": 32,
+          "prefixZeroCount": 10,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 89,
+          "firstCrossingAllowed": 89,
+          "prefixZeroCount": 22,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 97,
+          "firstCrossingAllowed": 97,
+          "prefixZeroCount": 40,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 101,
+          "firstCrossingAllowed": 101,
+          "prefixZeroCount": 64,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 103,
+          "firstCrossingAllowed": 103,
+          "prefixZeroCount": 38,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 107,
+          "firstCrossingAllowed": 85,
+          "prefixZeroCount": 18,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 109,
+          "firstCrossingAllowed": 91,
+          "prefixZeroCount": 51,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 113,
+          "firstCrossingAllowed": 113,
+          "prefixZeroCount": 46,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 127,
+          "firstCrossingAllowed": 127,
+          "prefixZeroCount": 36,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 131,
+          "firstCrossingAllowed": 131,
+          "prefixZeroCount": 47,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 137,
+          "firstCrossingAllowed": 59,
+          "prefixZeroCount": 18,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 139,
+          "firstCrossingAllowed": 139,
+          "prefixZeroCount": 91,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 149,
+          "firstCrossingAllowed": 128,
+          "prefixZeroCount": 98,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 151,
+          "firstCrossingAllowed": 106,
+          "prefixZeroCount": 42,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 157,
+          "firstCrossingAllowed": 139,
+          "prefixZeroCount": 10,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 163,
+          "firstCrossingAllowed": 163,
+          "prefixZeroCount": 36,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 167,
+          "firstCrossingAllowed": 151,
+          "prefixZeroCount": 127,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 173,
+          "firstCrossingAllowed": 173,
+          "prefixZeroCount": 52,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 179,
+          "firstCrossingAllowed": 179,
+          "prefixZeroCount": 43,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 181,
+          "firstCrossingAllowed": 139,
+          "prefixZeroCount": 96,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 191,
+          "firstCrossingAllowed": 191,
+          "prefixZeroCount": 100,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 193,
+          "firstCrossingAllowed": 193,
+          "prefixZeroCount": 68,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 197,
+          "firstCrossingAllowed": 197,
+          "prefixZeroCount": 70,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 199,
+          "firstCrossingAllowed": 159,
+          "prefixZeroCount": 40,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 211,
+          "firstCrossingAllowed": 205,
+          "prefixZeroCount": 32,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            9
+          ]
+        },
+        {
+          "p": 223,
+          "firstCrossingAllowed": 195,
+          "prefixZeroCount": 123,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 227,
+          "firstCrossingAllowed": 227,
+          "prefixZeroCount": 56,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 229,
+          "firstCrossingAllowed": 55,
+          "prefixZeroCount": 11,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 233,
+          "firstCrossingAllowed": 233,
+          "prefixZeroCount": 56,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            7
+          ]
+        },
+        {
+          "p": 239,
+          "firstCrossingAllowed": 156,
+          "prefixZeroCount": 110,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 241,
+          "firstCrossingAllowed": 169,
+          "prefixZeroCount": 91,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 251,
+          "firstCrossingAllowed": 251,
+          "prefixZeroCount": 125,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 257,
+          "firstCrossingAllowed": 223,
+          "prefixZeroCount": 56,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 25,
+      "primes": 46,
+      "numerator": "1217689318611284542564913384512500000",
+      "denominator": "1440575863749622649315038706996873433797",
+      "strictPowerBound": 3,
+      "rows": [
+        {
+          "p": 29,
+          "firstCrossingAllowed": 29,
+          "prefixZeroCount": 2,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 31,
+          "firstCrossingAllowed": 31,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 37,
+          "firstCrossingAllowed": 37,
+          "prefixZeroCount": 11,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 41,
+          "firstCrossingAllowed": 41,
+          "prefixZeroCount": 7,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 43,
+          "firstCrossingAllowed": 43,
+          "prefixZeroCount": 16,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 47,
+          "firstCrossingAllowed": 47,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            21
+          ]
+        },
+        {
+          "p": 53,
+          "firstCrossingAllowed": 53,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 59,
+          "firstCrossingAllowed": 49,
+          "prefixZeroCount": 31,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 61,
+          "firstCrossingAllowed": 61,
+          "prefixZeroCount": 10,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 67,
+          "firstCrossingAllowed": 67,
+          "prefixZeroCount": 18,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 71,
+          "firstCrossingAllowed": 69,
+          "prefixZeroCount": 65,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 73,
+          "firstCrossingAllowed": 43,
+          "prefixZeroCount": 18,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 79,
+          "firstCrossingAllowed": 79,
+          "prefixZeroCount": 24,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 83,
+          "firstCrossingAllowed": 34,
+          "prefixZeroCount": 16,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 89,
+          "firstCrossingAllowed": 89,
+          "prefixZeroCount": 39,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 97,
+          "firstCrossingAllowed": 50,
+          "prefixZeroCount": 24,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 101,
+          "firstCrossingAllowed": 95,
+          "prefixZeroCount": 66,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 103,
+          "firstCrossingAllowed": 59,
+          "prefixZeroCount": 32,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 107,
+          "firstCrossingAllowed": 107,
+          "prefixZeroCount": 53,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 109,
+          "firstCrossingAllowed": 109,
+          "prefixZeroCount": 49,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 113,
+          "firstCrossingAllowed": 103,
+          "prefixZeroCount": 40,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            7
+          ]
+        },
+        {
+          "p": 127,
+          "firstCrossingAllowed": 127,
+          "prefixZeroCount": 84,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 131,
+          "firstCrossingAllowed": 129,
+          "prefixZeroCount": 30,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            5
+          ]
+        },
+        {
+          "p": 137,
+          "firstCrossingAllowed": 137,
+          "prefixZeroCount": 66,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 139,
+          "firstCrossingAllowed": 105,
+          "prefixZeroCount": 75,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 149,
+          "firstCrossingAllowed": 67,
+          "prefixZeroCount": 6,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            56
+          ]
+        },
+        {
+          "p": 151,
+          "firstCrossingAllowed": 143,
+          "prefixZeroCount": 64,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            7
+          ]
+        },
+        {
+          "p": 157,
+          "firstCrossingAllowed": 133,
+          "prefixZeroCount": 127,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 163,
+          "firstCrossingAllowed": 127,
+          "prefixZeroCount": 85,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 167,
+          "firstCrossingAllowed": 167,
+          "prefixZeroCount": 40,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            8
+          ]
+        },
+        {
+          "p": 173,
+          "firstCrossingAllowed": 143,
+          "prefixZeroCount": 131,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 179,
+          "firstCrossingAllowed": 139,
+          "prefixZeroCount": 59,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 181,
+          "firstCrossingAllowed": 68,
+          "prefixZeroCount": 30,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 191,
+          "firstCrossingAllowed": 191,
+          "prefixZeroCount": 76,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 193,
+          "firstCrossingAllowed": 193,
+          "prefixZeroCount": 28,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 197,
+          "firstCrossingAllowed": 197,
+          "prefixZeroCount": 86,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 199,
+          "firstCrossingAllowed": 191,
+          "prefixZeroCount": 109,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 211,
+          "firstCrossingAllowed": 125,
+          "prefixZeroCount": 29,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            16
+          ]
+        },
+        {
+          "p": 223,
+          "firstCrossingAllowed": 215,
+          "prefixZeroCount": 111,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 227,
+          "firstCrossingAllowed": 142,
+          "prefixZeroCount": 30,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 229,
+          "firstCrossingAllowed": 229,
+          "prefixZeroCount": 141,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 233,
+          "firstCrossingAllowed": 233,
+          "prefixZeroCount": 127,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 239,
+          "firstCrossingAllowed": 237,
+          "prefixZeroCount": 87,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 241,
+          "firstCrossingAllowed": 241,
+          "prefixZeroCount": 49,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 251,
+          "firstCrossingAllowed": 251,
+          "prefixZeroCount": 192,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 257,
+          "firstCrossingAllowed": 257,
+          "prefixZeroCount": 112,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 100,
+      "primes": 30,
+      "numerator": "4556638080783617566350412800",
+      "denominator": "243346616541737489809173907513",
+      "strictPowerBound": 1,
+      "rows": [
+        {
+          "p": 101,
+          "firstCrossingAllowed": 91,
+          "prefixZeroCount": 1,
+          "firstTwoGoodPrefixResidues": [
+            0
+          ]
+        },
+        {
+          "p": 103,
+          "firstCrossingAllowed": 96,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 107,
+          "firstCrossingAllowed": 103,
+          "prefixZeroCount": 14,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            6
+          ]
+        },
+        {
+          "p": 109,
+          "firstCrossingAllowed": 109,
+          "prefixZeroCount": 4,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            8
+          ]
+        },
+        {
+          "p": 113,
+          "firstCrossingAllowed": 113,
+          "prefixZeroCount": 18,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 127,
+          "firstCrossingAllowed": 127,
+          "prefixZeroCount": 56,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 131,
+          "firstCrossingAllowed": 117,
+          "prefixZeroCount": 16,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 137,
+          "firstCrossingAllowed": 87,
+          "prefixZeroCount": 14,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 139,
+          "firstCrossingAllowed": 139,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            17
+          ]
+        },
+        {
+          "p": 149,
+          "firstCrossingAllowed": 93,
+          "prefixZeroCount": 42,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 151,
+          "firstCrossingAllowed": 151,
+          "prefixZeroCount": 52,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 157,
+          "firstCrossingAllowed": 157,
+          "prefixZeroCount": 38,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            9
+          ]
+        },
+        {
+          "p": 163,
+          "firstCrossingAllowed": 163,
+          "prefixZeroCount": 12,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            62
+          ]
+        },
+        {
+          "p": 167,
+          "firstCrossingAllowed": 167,
+          "prefixZeroCount": 28,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            10
+          ]
+        },
+        {
+          "p": 173,
+          "firstCrossingAllowed": 173,
+          "prefixZeroCount": 73,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 179,
+          "firstCrossingAllowed": 120,
+          "prefixZeroCount": 42,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 181,
+          "firstCrossingAllowed": 153,
+          "prefixZeroCount": 22,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            9
+          ]
+        },
+        {
+          "p": 191,
+          "firstCrossingAllowed": 151,
+          "prefixZeroCount": 20,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        },
+        {
+          "p": 193,
+          "firstCrossingAllowed": 193,
+          "prefixZeroCount": 74,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 197,
+          "firstCrossingAllowed": 101,
+          "prefixZeroCount": 8,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            3
+          ]
+        },
+        {
+          "p": 199,
+          "firstCrossingAllowed": 171,
+          "prefixZeroCount": 113,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": 211,
+          "firstCrossingAllowed": 211,
+          "prefixZeroCount": 128,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 223,
+          "firstCrossingAllowed": 223,
+          "prefixZeroCount": 81,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            8
+          ]
+        },
+        {
+          "p": 227,
+          "firstCrossingAllowed": 132,
+          "prefixZeroCount": 42,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            8
+          ]
+        },
+        {
+          "p": 229,
+          "firstCrossingAllowed": 219,
+          "prefixZeroCount": 34,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            9
+          ]
+        },
+        {
+          "p": 233,
+          "firstCrossingAllowed": 215,
+          "prefixZeroCount": 62,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 239,
+          "firstCrossingAllowed": 199,
+          "prefixZeroCount": 144,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 241,
+          "firstCrossingAllowed": 187,
+          "prefixZeroCount": 36,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            16
+          ]
+        },
+        {
+          "p": 251,
+          "firstCrossingAllowed": 251,
+          "prefixZeroCount": 132,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": 257,
+          "firstCrossingAllowed": 257,
+          "prefixZeroCount": 39,
+          "firstTwoGoodPrefixResidues": [
+            0,
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "milliseconds": 1925
+}
