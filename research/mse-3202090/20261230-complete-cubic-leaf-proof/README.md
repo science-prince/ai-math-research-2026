@@ -8,7 +8,9 @@ The [840 uniform-width analytic bound](../20261231-cubic-plain840-full-analytic/
 
 ## Recommended minimal replay
 
-The [joint transport 675-radius argument](../20261230-joint-transport-675/JointTransport675.md) gives the current strict analytic bound **q < 307,546,875**. It uses the same selected determinant columns and replaces independent polynomial and exponential peaks by a joint bound. Its [two exact arithmetic replays](../20261230-joint-transport-675/README.md) are archived. The [integral-free discrete row bound and capacity simplification](../20261230-cubic-675-integral-free-potential/README.md) is an alternative for the same 675-radius argument, not a new cutoff or a complete Lean proof.
+The [645 quantile-capacity proof](../20261231-cubic-645-quantile/) gives the newest paper cutoff **q < 268,336,125**. An exact floor-sum and the doubled phases \((-5,-3,-1,1,3,5)\) replace the coarse coordinate bound with a quantile capacity inequality. The strict rechecked scalar budget removes 1,633,782 q-grid slots (about 12.75%) from the prior paper interval, without a new q sweep or new full Lean coverage.
+
+The [joint transport 675-radius argument](../20261230-joint-transport-675/JointTransport675.md) gives the previous strict paper bound **q < 307,546,875**. It uses the same selected determinant columns and replaces independent polynomial and exponential peaks by a joint bound. Its [two exact arithmetic replays](../20261230-joint-transport-675/README.md) are archived. The [integral-free discrete row bound and capacity simplification](../20261230-cubic-675-integral-free-potential/README.md) is an alternative for the same 675-radius argument, not a new cutoff or a complete Lean proof.
 
 As an independently replayable alternative, the [bivariate 750-radius argument](../20261230-bivariate750-cubic-closure/Bivariate750CubicClosure.md) gives the strict analytic bound **q < 421,875,000**. It combines the same nonzero minor and exact norm with distinct-pair bivariate coefficient vanishing and an improved polynomial estimate from the actual selected columns. See its [exact arithmetic replays](../20261230-bivariate750-cubic-closure/README.md).
 
@@ -58,6 +60,6 @@ This is a disjoint total of 1,184,923,203 relevant primes and zero unresolved ca
 
 ## 4. End-to-end conclusion and limitations
 
-A contradiction to H1 yields the exact equation by the existing registered equivalence. The known odd branch handles odd m. An even m is in classes 2,4 modulo 6 and forces q=1 modulo 24; the direct determinant places q below 216000000000, and the full grid certificate covers every such q. More simply, the recommended joint transport bound places q strictly below 307,546,875, already covered by the portable first interval. Hence no permitted counterexample remains.
+A contradiction to H1 yields the exact equation by the existing registered equivalence. The known odd branch handles odd m. An even m is in classes 2,4 modulo 6 and forces q=1 modulo 24; the direct determinant places q below 216000000000, and the full grid certificate covers every such q. More simply, the quantile-capacity bound places q strictly below 268,336,125, already covered by the portable first interval. Hence no permitted counterexample remains.
 
 The later 840 analytic route is kernel checked end to end, but the exact registered theorem's large finite base computation and official packaging have not passed Lean together. No official submission or acceptance is claimed. This archive distinguishes the mathematical proof from formal proof status and from the unresolved higher-exponent target.

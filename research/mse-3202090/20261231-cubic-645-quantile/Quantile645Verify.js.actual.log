@@ -1,0 +1,5 @@
+33 exact tangent entries, 3 monotone rows, signed capacity regressions 4661
+row/column/norm/width/small: 0.602609798883 2.004277902007 3.59754957006 4.769989747233 0.002243430498
+terminal: 10.976670448682 < 109767/10000 < 439223561/40000000 strict margin at least 155561/40000000
+q cutoff 268336125 grid lanes 11180671 removed 1633782
+PASS: independent positive-series rational replay, no q test and no Lean.
