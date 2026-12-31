@@ -1,8 +1,8 @@
 {
-  "scope": "One approved, capped Free-tier Stage A only. Seven exact modules; isolated 590 real upper/lower scalar bridge. No 590 downstream or official work.",
+  "scope": "One separately approved bounded public Free Stage A only; only the reviewed wNum/wDen width repair differs from #758.",
   "repository": "science-prince/ai-math-research-2026",
   "branch": "ci/deeper-mathlib-20261230",
-  "parent": "ab3d872f3b7cd544334dac17505f263f185b9afa",
+  "parent": "6566484ff6dacf8245984461419ebf6014713b69",
   "plan": "Free",
   "resource_class": "large",
   "credit_rate_per_minute": 20,
@@ -178,8 +178,8 @@
     },
     {
       "module": "Cubic590RealScalars",
-      "ref": "d991aea050588c47d70b89fed2be67453123dd8d",
-      "path": "research/mse-3202090/20261231-cubic-590-portable-bridges-and-dag/Cubic590RealScalars.UNRUN.lean.txt",
+      "ref": "b2801145e4316332f35c5101ded2d15b4b053f54",
+      "path": "research/mse-3202090/20261231-cubic-590-stage-a-width-fix/Cubic590RealScalars.V2.UNRUN.lean.txt",
       "imports": [
         "Cubic590Numeric",
         "Cubic645RealScalars",
@@ -200,7 +200,7 @@
         "Cubic590RealScalars.real_log_w_half_upper"
       ],
       "max_seconds": 23,
-      "sha256": "e0fd1c207afd5a7d386ffd8aedfcc3cdbfc76dc88348e478aa76c17d31dfc63e"
+      "sha256": "6c7045b6d7b4a4ab4b1245348518c3a67bb6603a6e601cd78d44caf7493205dd"
     }
   ],
   "targets": [
