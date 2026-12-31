@@ -29,7 +29,7 @@ def ishex(x,n):
 
 def validate_plan(p):
     assert p["repo"] == REPO and p["branch"] == "ci/deeper-mathlib-20261230"
-    assert p["parent"] == "1f8696149f72ed48906bca39e4535cd346ee57f2"
+    assert p["parent"] == "997b8e21dc92367c917b9fef327f9d5cf049eb96"
     assert p["job"] == "cubic_590_exact_c"
     assert (p["tier"],p["resource_class"],p["credits_per_minute"]) == ("Free","large",20)
     assert (p["max_job_wall_s"],p["max_credits"],p["outer_runner_s"],p["kill_grace_s"],p["cancel_at_s"]) == (480,160,443,2,460)
@@ -48,8 +48,12 @@ def validate_plan(p):
     assert p["expected_standard_audit_count"] == 768
     assert p["modules"][-1]["expected_names"] == [TERMINAL] and p["modules"][-1]["count"] == 1
     from collections import Counter
-    assert dict(Counter(m["evidence"] for m in p["modules"])) == p["stage_counts"] == {"accepted_B1_rebuild":16,"accepted_645_shared_rebuild":12,"local_body_passed_split_unrun":9,"new_concrete_unrun":9,"new_pure_integration_unrun":3}
+    assert dict(Counter(m["evidence"] for m in p["modules"])) == p["stage_counts"] == {"accepted_B1_rebuild":16,"accepted_645_shared_rebuild":12,"local_body_passed_split_unrun":9,"new_concrete_unrun":8,"accepted_764_normalization_rebuild":1,"new_pure_integration_unrun":3}
     inherited = {m["module"]:m for m in p["modules"]}
+    repaired=inherited["Cubic590NormalizedBudget"]
+    assert repaired["sha256"] == "68c92055d4c61266e6b1b3ffd48dfaafe89b52fd5c5a37841fc8791e725e9f9c"
+    assert repaired["source"] == {"ref":"0ef56b5997c476518c49a994956fdb0f59ae8d31","path":"research/mse-3202090/20261231-cubic-590-normalization-v4-circleci-764/accepted-source/Cubic590NormalizedBudget.V4.lean.txt"}
+    assert repaired["evidence"] == "accepted_764_normalization_rebuild" and repaired["count"]==7
     assert inherited["Cubic590TangentPotential"]["sha256"] == "e9f41b5a905d26bede4149d9c86d3835f6e28f4bbe093c5a1f49d396438f9ab6"
     seen, pure, external, internal = set(),set(),[],{}
     for m in p["modules"]:

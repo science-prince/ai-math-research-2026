@@ -2,7 +2,7 @@
   "scope": "Exact transitive closure of 590 analytic theorem; top-level still unrun. One public Free trial only if separately approved.",
   "repo": "science-prince/ai-math-research-2026",
   "branch": "ci/deeper-mathlib-20261230",
-  "parent": "1f8696149f72ed48906bca39e4535cd346ee57f2",
+  "parent": "997b8e21dc92367c917b9fef327f9d5cf049eb96",
   "job": "cubic_590_exact_c",
   "tier": "Free",
   "resource_class": "large",
@@ -399,10 +399,10 @@
     {
       "module": "Cubic590NormalizedBudget",
       "source": {
-        "ref": "74b0f09dc70fcf7e20b2d9e69f31e17d58766482",
-        "path": "research/mse-3202090/20261231-cubic-590-c-early-normalization/Cubic590NormalizedBudget.V3.CANDIDATE.lean.txt"
+        "ref": "0ef56b5997c476518c49a994956fdb0f59ae8d31",
+        "path": "research/mse-3202090/20261231-cubic-590-normalization-v4-circleci-764/accepted-source/Cubic590NormalizedBudget.V4.lean.txt"
       },
-      "sha256": "4da0654a3208c41e36b2e16a5fa9a8b6a5dd1b3763395d85dbfa3ae650effd3a",
+      "sha256": "68c92055d4c61266e6b1b3ffd48dfaafe89b52fd5c5a37841fc8791e725e9f9c",
       "imports": [
         "Cubic590TangentPotential",
         "Cubic590ColumnWidth",
@@ -420,7 +420,7 @@
         "Cubic590NormalizedBudget.ordered_column_penalty"
       ],
       "max_s": 38,
-      "evidence": "new_concrete_unrun"
+      "evidence": "accepted_764_normalization_rebuild"
     },
     {
       "module": "Cubic645JointAlgebra",
@@ -1156,14 +1156,16 @@
     "accepted_B1_rebuild": 16,
     "accepted_645_shared_rebuild": 12,
     "local_body_passed_split_unrun": 9,
-    "new_concrete_unrun": 9,
-    "new_pure_integration_unrun": 3
+    "new_concrete_unrun": 8,
+    "new_pure_integration_unrun": 3,
+    "accepted_764_normalization_rebuild": 1
   },
   "expected_standard_audit_count": 768,
   "source_evidence": {
     "B1": "fbc83506ad037cbd9910da9fe887da07cabd950f",
     "sharedAccepted645": "a0b7b66066657938e4d32e94af1399ca9b1c95e4",
-    "compactNorm": "74b0f09dc70fcf7e20b2d9e69f31e17d58766482"
+    "compactNorm": "74b0f09dc70fcf7e20b2d9e69f31e17d58766482",
+    "actual_764_normalization": "0ef56b5997c476518c49a994956fdb0f59ae8d31"
   },
   "prohibited": [
     "paid account",
