@@ -1,0 +1,128 @@
+Local Node, independent GF(2) matrix rank, Prüfer enumeration and literal collision checks. EXIT0.
+{
+  "rankTotals": {
+    "multisets": 2975,
+    "candidateColumns": 58212,
+    "oldDeficient": 325,
+    "oldLostRank": 336
+  },
+  "starEnumeration": [
+    {
+      "W": [
+        2,
+        2,
+        3,
+        4
+      ],
+      "all": 16,
+      "pass": 16,
+      "distinctSignatures": 9
+    },
+    {
+      "W": [
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "all": 125,
+      "pass": 125,
+      "distinctSignatures": 26
+    },
+    {
+      "W": [
+        2,
+        2,
+        3,
+        4,
+        5
+      ],
+      "all": 125,
+      "pass": 125,
+      "distinctSignatures": 67
+    },
+    {
+      "W": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "all": 1296,
+      "pass": 864,
+      "distinctSignatures": 56
+    },
+    {
+      "W": [
+        2,
+        2,
+        2,
+        3,
+        5,
+        7
+      ],
+      "all": 1296,
+      "pass": 1296,
+      "distinctSignatures": 251
+    },
+    {
+      "W": [
+        2,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "all": 1296,
+      "pass": 1296,
+      "distinctSignatures": 680
+    }
+  ],
+  "literalUnmarkedLinearAlgebra": {
+    "uniformLayerCounts": [
+      [
+        [
+          "2,2,3,3,5",
+          1
+        ]
+      ],
+      [
+        [
+          "2,2,3,8",
+          1
+        ],
+        [
+          "2,3,3,7",
+          1
+        ],
+        [
+          "2,3,5,5",
+          2
+        ]
+      ],
+      [
+        [
+          "2,3,10",
+          2
+        ],
+        [
+          "2,5,8",
+          2
+        ],
+        [
+          "3,5,7",
+          2
+        ]
+      ]
+    ],
+    "markedCoordinate": "z^2 p_3 p_4 p_6",
+    "coefficientByTree": [
+      1,
+      2
+    ]
+  }
+}

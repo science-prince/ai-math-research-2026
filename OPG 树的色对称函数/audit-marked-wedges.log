@@ -1,0 +1,10 @@
+Local Python, standard library only. EXIT0.
+arbitrary proper-core weights: wedge recoveries 480 typed wedges 2795 exceptional cancellation candidate extractions 1290
+one repeated class reconstruction e=0,1,>=2 [86, 128, 120] star edges histogram [(0, 86), (1, 128), (2, 103), (3, 14), (4, 3)]
+independent expanded ordinary-polynomial transforms 48
+unmarked first-two-layer separating witness ([2, 2, 3, 3, 5], [(0, 2), (0, 4), (1, 2), (3, 4)], [(0, 2), (0, 3), (1, 4), (2, 4)], 102, ((((2, -2), (3, -1), (4, 1), (5, -1), (6, 1)), 1), (((2, -1), (3, -2), (6, 1)), 1)))
+literal 15-vertex proper trees: all 5 no-singleton layers agree; exact z^2 p3 p4 p6 [1, 2] ordinary u1^2 u3 u4 u6 [31, 30]
+wedge boundary: arms (1,2,4)/(1,3,3), center weight3 others2, first three marked layers agree; differing next terms [(((2, -6), (4, 3)), 1, 0), (((2, -5), (3, -1), (4, 2), (5, 1)), 7, 8), (((2, -5), (4, 1), (6, 1)), 2, 4)]
+full-diameter subfamily witness 51 vertices, diameter 10 balanced edge False weights [2, 2, 2, 2, 3, 4, 5, 6, 7, 8, 10] core edges [(0, 1), (0, 2), (0, 3), (1, 4), (2, 7), (3, 10), (4, 5), (5, 6), (7, 8), (8, 9)] smaller-cut masses [14, 23, 12, 12, 21, 10, 9, 5, 15, 8]
+full-diameter subfamily witness 54 vertices, diameter 10 balanced edge True weights [2, 2, 2, 2, 3, 4, 5, 6, 7, 12, 9] core edges [(0, 1), (0, 2), (0, 3), (1, 4), (2, 7), (3, 10), (4, 5), (5, 6), (7, 8), (8, 9)] smaller-cut masses [14, 27, 11, 12, 25, 9, 9, 5, 19, 12]
+PASS
