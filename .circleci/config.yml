@@ -1,25 +1,25 @@
 version: 2.1
 jobs:
-  cubic_590_stage_b1:
+  cubic_590_exact_c:
     docker:
       - image: cimg/python:3.12
     resource_class: large
     steps:
       - checkout
       - run:
-          name: 590 B1 indexed tangents, geometry, radius and error; no determinant aggregate
-          no_output_timeout: 2m
+          name: 590 exact analytic closure with early normalization and same-minor gates
+          no_output_timeout: 3m
           command: |
             set -o pipefail
-            d=ci/deeper-590-stage-b1-20261231/verdicts
+            d=ci/deeper-590-exact-c-20261231/verdicts
             mkdir -p "$d"
-            timeout --signal=TERM --kill-after=2s 207s bash ci/deeper-590-stage-b1-20261231/run.sh 2>&1 | tee "$d/whole.console.log"
+            timeout --signal=TERM --kill-after=2s 443s bash ci/deeper-590-exact-c-20261231/run.sh 2>&1 | tee "$d/whole.console.log"
       - store_artifacts:
-          path: ci/deeper-590-stage-b1-20261231/verdicts
+          path: ci/deeper-590-exact-c-20261231/verdicts
 workflows:
-  deeper-590-stage-b1-once:
+  deeper-590-exact-c-once:
     jobs:
-      - cubic_590_stage_b1:
+      - cubic_590_exact_c:
           filters:
             branches:
               only: ci/deeper-mathlib-20261230
