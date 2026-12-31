@@ -1,0 +1,62 @@
+{
+  "module-status.json": {
+    "bytes": 1748,
+    "sha256": "8b83db53305411daded3e3a8306e7f2bd9d071405ac1a0659aa9f5b3000170c3",
+    "match": true
+  },
+  "Cubic590RealScalars.actual.log": {
+    "bytes": 1970,
+    "sha256": "bdd32471d544d756432d08967c9d69c2639d7bbc619e44a4d56c121b101258f4",
+    "match": true
+  },
+  "Cubic590Numeric.actual.log": {
+    "bytes": 712,
+    "sha256": "33e6738174b391fdaf19ae837ff4fb8876a50cb6ff8fd6c112ed0ed7bf99c84c",
+    "match": true
+  },
+  "source-receipt.txt": {
+    "bytes": 764,
+    "sha256": "06d7a6941587a246bbb11eed830994740eef99e20ed35a51d156fcb406aeaa28",
+    "match": true
+  },
+  "stage-status.txt": {
+    "bytes": 352,
+    "sha256": "c87ca94f4bb42900cbec1daf881adc9ebf0147f58c564d7be3b78e7a2650f095",
+    "match": true
+  },
+  "Scalar590Only.actual.log": {
+    "bytes": 3878,
+    "sha256": "33f21705a3a13936bd98e1ce93977faa94ad25863ee2639cf2426d12aa641668",
+    "match": true
+  },
+  "dep-pins.txt": {
+    "bytes": 680,
+    "sha256": "1827cc0461cf88800a2ec6ff7507172c4cac62d775df70b3c6c162968fcd1ef8",
+    "match": true
+  },
+  "ConcreteTaylor.actual.log": {
+    "bytes": 715,
+    "sha256": "a8babe6aa997558618c628a3a0de2ce6af373cabc76a8c803c620e5b72c449c6",
+    "match": true
+  },
+  "ConcreteLogEndpoint.actual.log": {
+    "bytes": 441,
+    "sha256": "2d73cc69a76aa9baf5913373cbb7e48b1b1b13613b000de5743d3a7b2300b824",
+    "match": true
+  },
+  "Cubic645RealScalars.actual.log": {
+    "bytes": 1343,
+    "sha256": "ffd99db651de194be3ca09826029e7ad6abc22e730958c49ecad71ac641bdb48",
+    "match": true
+  },
+  "Cubic645EndpointNumerics.actual.log": {
+    "bytes": 2104,
+    "sha256": "7f5f6328bcc7c8d7270b672b0335e7d2b61a707adb2ef3bb362a1e8a358e6243",
+    "match": true
+  },
+  "Cubic645SymbolicTaylor.actual.log": {
+    "bytes": 1838,
+    "sha256": "80b3dfb1dc1929e2429b242a03a5c6d4fe8b62148a52119e76262605a7536ae0",
+    "match": true
+  }
+}

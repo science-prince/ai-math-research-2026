@@ -1,0 +1,38 @@
+Cubic590RealScalars.lean:90:15: error: Ambiguous term
+  wNum
+Possible interpretations:
+  ↑Cubic645EndpointNumerics.wNum : ℝ
+  
+  ↑Cubic590Numeric.wNum : ℝ
+Cubic590RealScalars.lean:90:24: error: Ambiguous term
+  wDen
+Possible interpretations:
+  ↑Cubic645EndpointNumerics.wDen : ℝ
+  
+  ↑Cubic590Numeric.wDen : ℝ
+Cubic590RealScalars.lean:91:37: error: Ambiguous term
+  wNum
+Possible interpretations:
+  Cubic645EndpointNumerics.wNum : ℕ
+  
+  Cubic590Numeric.wNum : ℕ
+Cubic590RealScalars.lean:91:42: error: Ambiguous term
+  wDen
+Possible interpretations:
+  Cubic645EndpointNumerics.wDen : ℕ
+  
+  Cubic590Numeric.wDen : ℕ
+Cubic590RealScalars.lean:92:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'Cubic590RealScalars.real_log_node_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.log_ratio_lower_from_exp_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_rho_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_rho_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_k0_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_rows_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_m0_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_four_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_thirteen_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_w_half_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,54 @@
+START_LEAN_MODULE=ConcreteTaylor TIME_CAP=12.000s
+{"module": "ConcreteTaylor", "exit": 0, "seconds": 5.377017, "audit_lines": 7, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=ConcreteLogEndpoint TIME_CAP=12.000s
+{"module": "ConcreteLogEndpoint", "exit": 0, "seconds": 3.823467, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic645EndpointNumerics TIME_CAP=12.000s
+{"module": "Cubic645EndpointNumerics", "exit": 0, "seconds": 3.873301, "audit_lines": 25, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic645SymbolicTaylor TIME_CAP=12.000s
+{"module": "Cubic645SymbolicTaylor", "exit": 0, "seconds": 1.367608, "audit_lines": 2, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic645RealScalars TIME_CAP=15.000s
+{"module": "Cubic645RealScalars", "exit": 0, "seconds": 5.276499, "audit_lines": 14, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590Numeric TIME_CAP=20.000s
+{"module": "Cubic590Numeric", "exit": 0, "seconds": 2.169794, "audit_lines": 8, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590RealScalars TIME_CAP=23.000s
+{"module": "Cubic590RealScalars", "exit": 1, "seconds": 4.375605, "audit_lines": 11, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": ["sorryAx"], "emitted_error": true, "accepted": false}
+Cubic590RealScalars.lean:90:15: error: Ambiguous term
+  wNum
+Possible interpretations:
+  ↑Cubic645EndpointNumerics.wNum : ℝ
+  
+  ↑Cubic590Numeric.wNum : ℝ
+Cubic590RealScalars.lean:90:24: error: Ambiguous term
+  wDen
+Possible interpretations:
+  ↑Cubic645EndpointNumerics.wDen : ℝ
+  
+  ↑Cubic590Numeric.wDen : ℝ
+Cubic590RealScalars.lean:91:37: error: Ambiguous term
+  wNum
+Possible interpretations:
+  Cubic645EndpointNumerics.wNum : ℕ
+  
+  Cubic590Numeric.wNum : ℕ
+Cubic590RealScalars.lean:91:42: error: Ambiguous term
+  wDen
+Possible interpretations:
+  Cubic645EndpointNumerics.wDen : ℕ
+  
+  Cubic590Numeric.wDen : ℕ
+Cubic590RealScalars.lean:92:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'Cubic590RealScalars.real_log_node_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.log_ratio_lower_from_exp_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_rho_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_rho_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_k0_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_rows_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_m0_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_four_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_thirteen_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealScalars.real_log_w_half_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+STOPPED_AT=Cubic590RealScalars; no subsequent module started
+Scalar590Only ACTUAL_EXIT=1 TEE_EXIT=0 NANOSEC=27592492821
