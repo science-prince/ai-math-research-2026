@@ -1,0 +1,159 @@
+[
+  {
+    "P": [
+      2,
+      3
+    ],
+    "exponentsSearched": [
+      10,
+      8192
+    ],
+    "alignedCount": 726,
+    "largestSampledGap": 19,
+    "exactDistinctBaseSumChecks": 726,
+    "firstAlignedExponents": [
+      19,
+      27,
+      38,
+      46,
+      57,
+      65,
+      84,
+      103
+    ],
+    "examples": [
+      {
+        "k": 19,
+        "alignedExponents": [
+          19,
+          12
+        ]
+      },
+      {
+        "k": 27,
+        "alignedExponents": [
+          27,
+          17
+        ]
+      },
+      {
+        "k": 38,
+        "alignedExponents": [
+          38,
+          24
+        ]
+      },
+      {
+        "k": 46,
+        "alignedExponents": [
+          46,
+          29
+        ]
+      }
+    ]
+  },
+  {
+    "P": [
+      2,
+      3,
+      5
+    ],
+    "exponentsSearched": [
+      10,
+      8192
+    ],
+    "alignedCount": 42,
+    "largestSampledGap": 1103,
+    "exactDistinctBaseSumChecks": 126,
+    "firstAlignedExponents": [
+      65,
+      130,
+      195,
+      260,
+      1363,
+      1428,
+      1493,
+      1558
+    ],
+    "examples": [
+      {
+        "k": 65,
+        "alignedExponents": [
+          65,
+          41,
+          28
+        ]
+      },
+      {
+        "k": 130,
+        "alignedExponents": [
+          130,
+          82,
+          56
+        ]
+      },
+      {
+        "k": 195,
+        "alignedExponents": [
+          195,
+          123,
+          84
+        ]
+      },
+      {
+        "k": 260,
+        "alignedExponents": [
+          260,
+          164,
+          112
+        ]
+      }
+    ]
+  },
+  {
+    "P": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "exponentsSearched": [
+      10,
+      8192
+    ],
+    "alignedCount": 0,
+    "largestSampledGap": 0,
+    "exactDistinctBaseSumChecks": 0,
+    "firstAlignedExponents": [],
+    "examples": []
+  },
+  {
+    "P": [
+      2,
+      3,
+      7,
+      11
+    ],
+    "exponentsSearched": [
+      10,
+      8192
+    ],
+    "alignedCount": 1,
+    "largestSampledGap": 0,
+    "exactDistinctBaseSumChecks": 6,
+    "firstAlignedExponents": [
+      7462
+    ],
+    "examples": [
+      {
+        "k": 7462,
+        "alignedExponents": [
+          7462,
+          4708,
+          2658,
+          2157
+        ]
+      }
+    ]
+  }
+]
