@@ -11,6 +11,7 @@
 
 - [Sparse jump reduction](SparseJump.md): the −2, −13 and +36 hypotheses reduce to one signed integer jump whose exact image has one element per binary run of the odd normalized mask, including its leading zero run. The three comparison registers must have magnitude at most \(2B\) and exact valuation \(k+1\), rather than merely matching a congruence. Reference strands and actual versus synthetic audit sizes are explicit.
 - [Adaptive obstruction and block signatures](AdaptiveTransfer.md): exact registered-leaf obstruction to any fixed absolute dyadic modulus; the compactness equivalence for adaptive whole-layer rejection; general fixed-word higher-digit carry signatures and small exact modulo-4 transfer. The constructive signature recurrence is not claimed polynomial in the scale.
+- [Constant-target layers and signed quotient transfer](ConstantTargets.md): 407 exact valuation-offset comparisons become a single positive constant target for every odd multiplier (not 407 exclusions); explicit joint-zero conditions and an exact integer overflow-cocycle route for attacking the comparisons.
 
 ## What was proved
 
