@@ -1,0 +1,73 @@
+{
+  "circleci_pipeline": 750,
+  "job": 59,
+  "workflow": "ee9d03bf-f2d0-4398-8b2c-322c74794829",
+  "source_job": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/750/workflows/ee9d03bf-f2d0-4398-8b2c-322c74794829/jobs/59",
+  "terminal": "Success",
+  "duration_seconds": 146,
+  "main_step_seconds": 141,
+  "main_step_exit": 0,
+  "cache_seconds": 76.747661372,
+  "compile_sequence_seconds": 45.303704062,
+  "accepted_12_exact_modules": true,
+  "named_standard_audits": 73,
+  "new_complete_Mathlib_modules": [
+    "Cubic645TangentPotential",
+    "Cubic645ErrorScale",
+    "Cubic645Geometry"
+  ],
+  "expanded_scope": false,
+  "actual_cold_org_balance": {
+    "Free_before": 5250,
+    "Free_after": 5299,
+    "limit": 30000,
+    "remaining_after": 24701,
+    "displayed_change": 49,
+    "checked_after": "2026-12-31T10:06:05.033Z",
+    "scope": "Organization usage display, not an itemized per-job charge."
+  },
+  "single_ref": {
+    "sha": "33fd5c911a9cef98963173a50fdb76630fda6556",
+    "repo": "science-prince/ai-math-research-2026",
+    "visibility": "public",
+    "branch": "ci/deeper-mathlib-20261230",
+    "parent": "d0d412ff1af9883594377fcc9fe46855924ffb31",
+    "archive": "13a9811fc9a6897e7d65f8e8e57408a26c4bead1",
+    "tree": "8452522dbfb7e798da4d15102175d8f32c7e62d1",
+    "files": [
+      {
+        "path": ".circleci/config.yml",
+        "sha256": "95c59a65d99544eaa194762cb6c85de2718ca534833813ce27bc6438d695aec5",
+        "blob": "95006e2f7a498e559d8b947e0dd6e739ec406752"
+      },
+      {
+        "path": "ci/deeper-645-stage-a-20261231/freeze.json",
+        "sha256": "ea4aaee3cb5a47a5e3997876a8ed4c13986e813512b46b4a875ebb803f46b4ce",
+        "blob": "b6b06f7f53588ab5e0aef2a4ea0888d2a8f5cd88"
+      },
+      {
+        "path": "ci/deeper-645-stage-a-20261231/prepare.py",
+        "sha256": "5a5891cae310fea76246aa7b1be84cc5156225fcb722e0b27d0aa7db25f2aca9",
+        "blob": "f0d65e4d709ac4aa1e09e7bc288b658c241aecd0"
+      },
+      {
+        "path": "ci/deeper-645-stage-a-20261231/run.sh",
+        "sha256": "5886dde21f12efd2841e089761ebd4a36bd95c9d4b525610ec3b2b8769513b8f",
+        "blob": "06297b0326d737122568b1025da63ad8beb13ed4"
+      }
+    ],
+    "preBalance": {
+      "plan": "Free",
+      "used": 5250,
+      "total": 30000,
+      "remaining": 24750,
+      "checkedAt": "2026-12-31T10:01:40.399Z"
+    },
+    "checkAt": "2026-12-31T10:02:00.997Z",
+    "start": "2026-12-31T10:02:07.876Z",
+    "readAt": "2026-12-31T10:02:09.597Z",
+    "actual": "33fd5c911a9cef98963173a50fdb76630fda6556",
+    "success": true,
+    "error": false
+  }
+}

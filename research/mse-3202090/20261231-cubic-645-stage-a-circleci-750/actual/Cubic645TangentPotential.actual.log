@@ -1,0 +1,16 @@
+Cubic645TangentPotential.lean:61:32: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Cubic645TangentPotential.lean:61:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Cubic645TangentPotential.lean:107:48: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_zero, zero_div, potential, Real.log_zero, mul_zero, pow_succ, sub_zero, add_zero, mix]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Cubic645TangentPotential.potential_at_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TangentPotential.potential_at_index_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TangentPotential.potential_at_index' depends on axioms: [propext, Classical.choice, Quot.sound]

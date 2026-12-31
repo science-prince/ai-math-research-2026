@@ -1,0 +1,5 @@
+'Cubic645Barycentric.canonical_interp_indices' depends on axioms: [propext, Quot.sound]
+'Cubic645Barycentric.canonical_interp_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Barycentric.grade_is_barycentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Barycentric.scaled_lerp_barycentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Barycentric.affine_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
