@@ -1,0 +1,41 @@
+Final local runs, executed from the contents reproduced in this archive, via stdin.
+No remote job or stock official proof run was used.
+
+Python Fraction
+Replay: python3 audit.py
+Executor wall time 0.354861812 s; actual exit 0
+proved log2, pi, c, delta, angular frequency, and exp(-pi^2/log2) rational enclosure
+proved ghat(0)>5 and rotated-contour prefactor<301/100
+K hundredths [908, 914, 931, 959, 995, 1040, 1093, 1152, 1216, 1284, 1357, 1433, 1512, 1593, 1676]
+0 ratio_ceil_per_million= 1
+1 ratio_ceil_per_million= 84
+2 ratio_ceil_per_million= 707
+3 ratio_ceil_per_million= 3152
+4 ratio_ceil_per_million= 9794
+5 ratio_ceil_per_million= 23849
+6 ratio_ceil_per_million= 48768
+7 ratio_ceil_per_million= 87587
+8 ratio_ceil_per_million= 142406
+9 ratio_ceil_per_million= 214191
+10 ratio_ceil_per_million= 302789
+11 ratio_ceil_per_million= 407657
+12 ratio_ceil_per_million= 527660
+13 ratio_ceil_per_million= 661914
+14 ratio_ceil_per_million= 810173
+15 ratio_ceil_per_million= 974626
+all 16 derivative comparisons have certified >2% margin over the estimated error
+
+JavaScript BigInt
+Replay: node audit.js
+Executor wall time 0.995145154 s; actual exit 0
+r=15 exact cross products 23507478231381425468708292235481743552578280488960000000000000000000000000000000000000000000000000 23637111869461582707252633393994301735484827963654686126840479744000000000000000000000000000000000
+BigInt independent endpoints, integral enclosure (mesh 1/20), and all 16 exact derivative signs PASS.
+
+Lean Init
+Replay: lean --stdin --threads=1 < Arithmetic.lean
+Executor wall time 3.906752745 s; actual exit 0
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Green87NumericAudit.derivativeMargin' does not depend on any axioms
+'Green87NumericAudit.geometricDenominator' does not depend on any axioms
+'Green87NumericAudit.upperFactors' depends on axioms: [propext]
+LEAN_WALL_SECONDS=3.434
