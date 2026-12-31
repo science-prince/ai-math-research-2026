@@ -1,0 +1,32 @@
+Cubic645SymbolicTaylor.lean:22:8: warning: automatically included section variable(s) unused in theorem `_private.Cubic645SymbolicTaylor.0.Cubic645SymbolicTaylor.cast_sum`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Cubic645SymbolicTaylor.lean:28:8: warning: automatically included section variable(s) unused in theorem `_private.Cubic645SymbolicTaylor.0.Cubic645SymbolicTaylor.sum_scale`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Cubic645SymbolicTaylor.lean:34:8: warning: automatically included section variable(s) unused in theorem `_private.Cubic645SymbolicTaylor.0.Cubic645SymbolicTaylor.inv_pow_cancel`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cubic645SymbolicTaylor.upper14_exact_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SymbolicTaylor.lower25_exact_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]

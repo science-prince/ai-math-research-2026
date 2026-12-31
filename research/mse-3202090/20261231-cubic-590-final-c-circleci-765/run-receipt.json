@@ -1,0 +1,81 @@
+{
+  "state": "Failed",
+  "pipeline": 765,
+  "job": 71,
+  "job_url": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/765/workflows/60c9d1d7-1248-4d06-8671-73204b0be13d/jobs/71",
+  "repo": "science-prince/ai-math-research-2026",
+  "branch": "ci/deeper-mathlib-20261230",
+  "ci_head": "171508dd5fda558bf65af3bd87fde343f576c505",
+  "ci_parent": "997b8e21dc92367c917b9fef327f9d5cf049eb96",
+  "freeze_archive": "deb93c9040457e0650128b5d2e28cecc81100460",
+  "start_utc": "2026-12-31T14:24:56.301Z",
+  "display_job_seconds": 241,
+  "display_main_step_seconds": 212,
+  "budget": {
+    "hard_seconds": 480,
+    "hard_credits": 160,
+    "cancel_after_seconds": 460,
+    "cancelled": false
+  },
+  "credits": {
+    "tier": "Free",
+    "usedBefore": 6056,
+    "usedAfter": 6130,
+    "remaining": 23870,
+    "change": 74
+  },
+  "actual": {
+    "source_bytes_verified_for": 49,
+    "source_audit_commands": 768,
+    "attempted": 22,
+    "passed": 21,
+    "standard_audits_in_accepted_modules": 630,
+    "failed": {
+      "module": "Cubic590RealJoint",
+      "exit": 1,
+      "timed_out": false,
+      "nanoseconds": 4074067398,
+      "raw_bytes": 3601,
+      "raw_sha256": "a98661379f7207113db395d5d4bb6bff9275271bcfd579cead46f0053a4a43d5",
+      "olean_bytes": 0,
+      "audit_lines": 4,
+      "audit_names": [
+        "Cubic590RealJoint.tau_norm",
+        "Cubic590RealJoint.point_joint_factor",
+        "Cubic590RealJoint.exact_selected_coordinate",
+        "Cubic590RealJoint.actual_joint_product"
+      ],
+      "missing_named_targets": [],
+      "command_count_matches": true,
+      "mismatch": [],
+      "duplicate": false,
+      "extra_axioms": [
+        "sorryAx"
+      ],
+      "emitted_error": true,
+      "accepted": false,
+      "stage": "ActualJoint"
+    },
+    "new_standalone_packaging_only": [
+      "Cubic590JointAlgebra"
+    ],
+    "replayed_sha_identical_to_645": [
+      "Cubic645EndpointNumerics",
+      "Cubic645SymbolicTaylor",
+      "Cubic645MomentBase",
+      "ConcreteLogEndpoint",
+      "ConcreteTaylor",
+      "Cubic645RealScalars",
+      "Cubic645JointAlgebra",
+      "CubicVerifiedRoots",
+      "ConcreteRoots",
+      "ConcreteMinorSandwich"
+    ],
+    "not_started": 27,
+    "full_590_analytic": false,
+    "finite_grid_slots_before_and_after": 576,
+    "official": false
+  },
+  "wire_sha256": "34ea4f29299fd7402d2184d3e2ec196c496cf07199e06a68e794f12b997652dd",
+  "wire_bytes": 29837
+}

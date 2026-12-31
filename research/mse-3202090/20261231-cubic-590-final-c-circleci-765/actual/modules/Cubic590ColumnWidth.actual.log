@@ -1,0 +1,3 @@
+'Cubic590ColumnWidth.integer_coordinate_abs_le_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590ColumnWidth.selected_coordinate_abs_le_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590ColumnWidth.width_floor_34' depends on axioms: [propext, Quot.sound]

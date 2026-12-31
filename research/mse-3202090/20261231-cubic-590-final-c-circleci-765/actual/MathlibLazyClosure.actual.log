@@ -1,0 +1,96 @@
+START_LEAN_MODULE=ConcreteLogEndpoint TIME_CAP=24.000s EXPECTED_AUDITS=4
+{"module": "ConcreteLogEndpoint", "exit": 0, "timed_out": false, "nanoseconds": 3772982706, "raw_bytes": 441, "raw_sha256": "2d73cc69a76aa9baf5913373cbb7e48b1b1b13613b000de5743d3a7b2300b824", "olean_bytes": 331984, "audit_lines": 4, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+START_LEAN_MODULE=ConcreteTaylor TIME_CAP=24.000s EXPECTED_AUDITS=7
+{"module": "ConcreteTaylor", "exit": 0, "timed_out": false, "nanoseconds": 3772815980, "raw_bytes": 715, "raw_sha256": "a8babe6aa997558618c628a3a0de2ce6af373cabc76a8c803c620e5b72c449c6", "olean_bytes": 180888, "audit_lines": 7, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+START_LEAN_MODULE=Cubic645RealScalars TIME_CAP=24.000s EXPECTED_AUDITS=14
+{"module": "Cubic645RealScalars", "exit": 0, "timed_out": false, "nanoseconds": 4675902688, "raw_bytes": 1343, "raw_sha256": "ffd99db651de194be3ca09826029e7ad6abc22e730958c49ecad71ac641bdb48", "olean_bytes": 374184, "audit_lines": 14, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+START_LEAN_MODULE=Cubic590RealScalars TIME_CAP=24.000s EXPECTED_AUDITS=11
+{"module": "Cubic590RealScalars", "exit": 0, "timed_out": false, "nanoseconds": 3823077564, "raw_bytes": 1125, "raw_sha256": "23fb49b353f3cc84b84d7c60d98b968cffbac34d9e33fbbb8a5a0dc3c1c7f954", "olean_bytes": 212088, "audit_lines": 11, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+START_LEAN_MODULE=Cubic590TangentPotential TIME_CAP=24.000s EXPECTED_AUDITS=4
+{"module": "Cubic590TangentPotential", "exit": 0, "timed_out": false, "nanoseconds": 4024165386, "raw_bytes": 1086, "raw_sha256": "f6ea7320493a88a6b9ba6301cb256798e6413c14ba9091757076c941c807417f", "olean_bytes": 409544, "audit_lines": 4, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+START_LEAN_MODULE=Cubic590NormalizedBudget TIME_CAP=38.000s EXPECTED_AUDITS=7
+{"module": "Cubic590NormalizedBudget", "exit": 0, "timed_out": false, "nanoseconds": 5927866111, "raw_bytes": 2148, "raw_sha256": "4ee04986940f0867d8e7d7fd5ae6070cbff4a4ce2eb5b603746c7b87c6cee676", "olean_bytes": 809008, "audit_lines": 7, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+ACTUAL_STAGE_ACCEPTED {"id": "Normalization", "actual_pass": true, "modules": ["ConcreteLogEndpoint", "ConcreteTaylor", "Cubic645RealScalars", "Cubic590RealScalars", "Cubic590TangentPotential", "Cubic590NormalizedBudget"], "count": 47}
+START_LEAN_MODULE=Cubic645JointAlgebra TIME_CAP=24.000s EXPECTED_AUDITS=2
+{"module": "Cubic645JointAlgebra", "exit": 0, "timed_out": false, "nanoseconds": 1417506800, "raw_bytes": 2270, "raw_sha256": "e19792ce2e69755d6c70b0122f7ad7469c599e2bbdc67acb79eacbb9307411a0", "olean_bytes": 309200, "audit_lines": 2, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "ActualJoint"}
+START_LEAN_MODULE=Cubic590JointAlgebra TIME_CAP=24.000s EXPECTED_AUDITS=1
+{"module": "Cubic590JointAlgebra", "exit": 0, "timed_out": false, "nanoseconds": 1116759418, "raw_bytes": 1152, "raw_sha256": "82b589abce5ef355d51d0452381937b48dfa4b8fd3085d2b27a44728903c9885", "olean_bytes": 202976, "audit_lines": 1, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "ActualJoint"}
+START_LEAN_MODULE=CubicVerifiedRoots TIME_CAP=135.000s EXPECTED_AUDITS=479
+{"module": "CubicVerifiedRoots", "exit": 0, "timed_out": false, "nanoseconds": 54998179063, "raw_bytes": 54167, "raw_sha256": "6fb526b7d217cce1d1f905cde89d0c80add31b96fb05ad245815d897a57a23f4", "olean_bytes": 14192464, "audit_lines": 479, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "ActualJoint"}
+START_LEAN_MODULE=ConcreteRoots TIME_CAP=24.000s EXPECTED_AUDITS=6
+{"module": "ConcreteRoots", "exit": 0, "timed_out": false, "nanoseconds": 3122127976, "raw_bytes": 1324, "raw_sha256": "a9d0892142989b3c0fa859027b841109c7b1d374855876badca8d58583124063", "olean_bytes": 83112, "audit_lines": 6, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "ActualJoint"}
+START_LEAN_MODULE=ConcreteMinorSandwich TIME_CAP=24.000s EXPECTED_AUDITS=10
+{"module": "ConcreteMinorSandwich", "exit": 0, "timed_out": false, "nanoseconds": 6932876574, "raw_bytes": 1848, "raw_sha256": "087d2f211405eff99d31b3fa6e835a035e5d3be530f0ced733ded82a67bb8b48", "olean_bytes": 710584, "audit_lines": 10, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "ActualJoint"}
+START_LEAN_MODULE=Cubic590RealJoint TIME_CAP=38.000s EXPECTED_AUDITS=4
+{"module": "Cubic590RealJoint", "exit": 1, "timed_out": false, "nanoseconds": 4074067398, "raw_bytes": 3601, "raw_sha256": "a98661379f7207113db395d5d4bb6bff9275271bcfd579cead46f0053a4a43d5", "olean_bytes": 0, "audit_lines": 4, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": ["sorryAx"], "emitted_error": true, "accepted": false, "stage": "ActualJoint"}
+Cubic590RealJoint.lean:79:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Cubic590RealJoint.lean:101:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Cubic590RealJoint.lean:101:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Cubic590RealJoint.lean:182:15: error: unsolved goals
+K R S : ℕ
+hK : 9546 < K
+hL : 0 < 5
+hR : 35 ≤ R
+hS : 1 ≤ S
+m : ℕ
+hSm : S ≤ m
+cols : Fin (K * 5) → Fin R × Fin S
+inj : Function.Injective cols
+sGate : ↑S ≤ ↑sPlus * ↑m
+density : ↑R * ↑S ≤ ↑(K * 5) * ↑Q0
+ell : ℂ
+ρ : ℝ
+ρ0 : 0 ≤ ρ
+scale : ρ * ‖ell‖ * halfWidth R S m ≤ ↑K / 2 * ↑A
+p : SignedPermutation (K * 5)
+hp : p ∈ completePerms (K * 5)
+xs : List (Fin (K * 5)) := List.finRange (K * 5)
+h : ℝ := halfWidth R S m
+a : ℝ := ρ * ‖ell‖
+k : Fin (K * 5) → ℕ := rowDegree
+r : Fin (K * 5) → Fin 3 := fun i => phaseAt (rowPhase i)
+v : Fin (K * 5) → ℝ := fun i => vcol m cols (p.fn i)
+Z : Fin (K * 5) → ℂ := centerW m (ctr R S m) cols
+E : Fin (K * 5) → ℝ := fun i => a * h * phaseMagnitude (r i) * v i
+B : Fin (K * 5) → ℝ := fun i => ↑K / 2 * (rowI i + colPenalty (v i))
+f : Fin (K * 5) → ℝ := fun i => scalarWeight (h * v i) (k i)
+g : Fin (K * 5) → ℝ := fun i => scalarWeight h (k i)
+h0 : 0 < h
+v0 : ∀ (i : Fin (K * 5)), 0 ≤ v i
+v1 : ∀ (i : Fin (K * 5)), v i ≤ 1
+nh : ∀ (i : Fin (K * 5)), h * v i = ‖Z (p.fn i)‖
+klt : ∀ (i : Fin (K * 5)), k i < K
+rowf : ∀ (i : Fin (K * 5)), f i * Real.exp (E i) ≤ g i * Real.exp (B i)
+f0 : ∀ (i : Fin (K * 5)), 0 ≤ f i
+pv : prefNorm (fun z => ‖z‖) 1 k Z p = (List.map f xs).prod
+cs : ρ * argNorm (fun z => ‖z‖) (fun i => tau hL i * ell) Z p ≤ (List.map E xs).sum
+rB : (List.map rowI (List.finRange (K * 5))).sum ≤ ↑(K * 5) * ↑rowMean
+cB :
+  ↑ca * (List.map (fun i => vcol m cols (p.fn i)) (List.finRange (K * 5))).sum +
+      ↑cb * (List.map (fun i => vcol m cols (p.fn i) ^ 2) (List.finRange (K * 5))).sum ≤
+    ↑(K * 5) * (↑Q0 * (↑ca * ↑E0 + ↑cb * ↑D0))
+re : ↑rowMean + ↑Q0 * (↑ca * ↑E0 + ↑cb * ↑D0) = J
+b : (List.map rowI xs).sum + ↑ca * (List.map v xs).sum + ↑cb * (List.map (fun i => v i ^ 2) xs).sum ≤ ↑(K * 5) * J
+⊢ ↑K * ↑(K * 5) * J * (1 / 2) = ?m.875
+Cubic590RealJoint.lean:181:6: error: invalid 'calc' step, left-hand side is
+  ↑K / 2 * ((List.map rowI xs).sum + ↑ca * (List.map v xs).sum + ↑cb * (List.map (fun i => v i ^ 2) xs).sum) : ℝ
+but is expected to be
+  ↑K / 2 * ((List.map rowI xs).sum + (↑ca * (List.map v xs).sum + ↑cb * (List.map (fun i => v i ^ 2) xs).sum)) : ℝ
+'Cubic590RealJoint.tau_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.point_joint_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.exact_selected_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.actual_joint_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+STOPPED_AT=Cubic590RealJoint STAGE=ActualJoint REASON=real-Lean-or-audit-gate no_following_module=1
+MathlibLazyClosure ACTUAL_EXIT=1 TEE_EXIT=0 NANOSEC=98942484793

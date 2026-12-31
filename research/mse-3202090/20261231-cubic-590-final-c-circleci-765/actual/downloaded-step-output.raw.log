@@ -1,0 +1,253 @@
+CI_HEAD=171508dd5fda558bf65af3bd87fde343f576c505 CI_PARENT=997b8e21dc92367c917b9fef327f9d5cf049eb96 CI_BRANCH=ci/deeper-mathlib-20261230
+8b44187e6f0877978713faf5dcc287f0abbc3a2192aafa61b220f41abc57621f  /home/circleci/project/.circleci/config.yml
+f70c62b8700337b224c0906219fb6cb83beca736e0d2f8911d7804792b9973e4  /home/circleci/project/ci/deeper-590-exact-c-20261231/freeze.json
+ddfead7784045d8a31c4e972624a1c41b7ba57f03cd84a8ec203711c2ed966f3  /home/circleci/project/ci/deeper-590-exact-c-20261231/prepare.py
+295d94d0026163fc8f76d12ca7bddffbd7338d655cc74aabee5f3b7e383014e3  /home/circleci/project/ci/deeper-590-exact-c-20261231/run.sh
+PUBLIC_PROJECT_ONLY=1 EXACT_ANALYTIC_590_C_ONLY=1 ACTUAL_STOCK_PROBLEM_CHECKER=0 FINITE_SWEEP=0 OFFICIAL_ACTION=0 PERSISTENT_CACHE=0
+START_STAGE=FrozenFileBytes TIME_CAP=42s
+FROZEN_SOURCE Cubic645SymbolicTaylor d7f917f539d274f50531946f7726e50132243cb60e02c75ab9ac44fb2bac560a BYTES=5718 AUDIT_COMMANDS=2
+FROZEN_SOURCE Cubic590Barycentric ba571f1de7d8938c61a924561c7aa4a8142b59f585db80723b0864ef79050895 BYTES=5085 AUDIT_COMMANDS=5
+FROZEN_SOURCE Cubic590Numeric 677768a46e282671a65b6678de2250dbacf776349da6df1c31b5e54bee63df49 BYTES=6305 AUDIT_COMMANDS=8
+FROZEN_SOURCE Cubic590PortableTangent 0d720c8bf177267e307218d5bce91abb71d8d0bf9ae3dd3ccc6584e163a2d288 BYTES=3115 AUDIT_COMMANDS=4
+FROZEN_SOURCE Cubic590DiscreteTangentRows 050b1ef13010ebd397108dd1d3cf54023e7eefc5180803e52ceeefa97045b080 BYTES=4950 AUDIT_COMMANDS=10
+FROZEN_SOURCE Cubic645EndpointNumerics 56e310f1eca401c5566ac4f6bccdae9dce135c0e5599a971c59c8a21c31a1656 BYTES=17423 AUDIT_COMMANDS=25
+FROZEN_SOURCE Cubic590ColumnWidth 1bedb8693a6e884d16c6366c85a637bfabc65d6c870a87daff35fcb52efd0c81 BYTES=1615 AUDIT_COMMANDS=3
+FROZEN_SOURCE Cubic590AbsoluteGrid ec8d912b6f25ca4569531c571e13b81a4a22a873d2aef265c1a2e75047abf7a6 BYTES=3470 AUDIT_COMMANDS=7
+FROZEN_SOURCE ConcreteTaylor cf85c1da04a8f41d35e35ca763958bd21a4f6ff5a8b23bad136d90ba8eb5d368 BYTES=2204 AUDIT_COMMANDS=7
+FROZEN_SOURCE Cubic590ActualMoments 78be8ae3d261267ddd8097b57f21b93a4a4f0a7910c9d692d992c64486899a8f BYTES=9196 AUDIT_COMMANDS=5
+FROZEN_SOURCE ConcreteLogEndpoint efbf55cd55e87cb381e372a4dc0b6ab9899833e86fe17dd407b105d322338f6f BYTES=2254 AUDIT_COMMANDS=4
+FROZEN_SOURCE Cubic645MomentBase 440b958ebddf7de38929390a603ba0a280dc160d0340f0a78b280a030b074236 BYTES=12762 AUDIT_COMMANDS=16
+FROZEN_SOURCE Cubic590RealScalars 6c7045b6d7b4a4ab4b1245348518c3a67bb6603a6e601cd78d44caf7493205dd BYTES=4713 AUDIT_COMMANDS=11
+FROZEN_SOURCE Cubic645RealScalars 5b1c23df9f130ae225a98fe33a879cce5656351fb730c0be932648c52f2132bb BYTES=7941 AUDIT_COMMANDS=14
+FROZEN_SOURCE Cubic645JointAlgebra 650d2bab6e6d231afbc684ae8a2ef850ac972166d33e99800fc1131bca3da065 BYTES=6640 AUDIT_COMMANDS=2
+FROZEN_SOURCE Cubic590TangentPotential e9f41b5a905d26bede4149d9c86d3835f6e28f4bbe093c5a1f49d396438f9ab6 BYTES=6558 AUDIT_COMMANDS=4
+FROZEN_SOURCE Cubic590NormalizedBudget 68c92055d4c61266e6b1b3ffd48dfaafe89b52fd5c5a37841fc8791e725e9f9c BYTES=13573 AUDIT_COMMANDS=7
+FROZEN_SOURCE Cubic590JointAlgebra 3531b0dafd784d460423821c1fa52f4c1a8fc05c577ec760ff0781b829734dde BYTES=3641 AUDIT_COMMANDS=1
+FROZEN_SOURCE ConcreteRoots 1ddd6ce1d789cb11aeacc4f2146ec736e80efcfcb7c988ede053f742b2b07403 BYTES=2475 AUDIT_COMMANDS=6
+FROZEN_SOURCE CubicVerifiedRoots 1d99b86bf6301ec54966de1c09c4b15c691f72a422d457cdb27e3bb37a379778 BYTES=399231 AUDIT_COMMANDS=479
+FROZEN_SOURCE Cubic590RealJoint bbfba18f25755c5d2d2a12a1c9999aad73eba1bdf0c4724364ec3ca4cf2ea019 BYTES=8762 AUDIT_COMMANDS=4
+FROZEN_SOURCE ConcreteMinorSandwich 6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9 BYTES=18258 AUDIT_COMMANDS=10
+FROZEN_SOURCE Cubic645NormInterface 53b37bc5ded1cded1581a50451cbd9a0233d26c4beab8fcab8eca736eb6d3f09 BYTES=27364 AUDIT_COMMANDS=31
+FROZEN_SOURCE Cubic645GeometryAlgebra 0229aad71ddfa5cce44b0c7cb6edb64844304061146cdbf835d0b83aaa7e842a BYTES=3244 AUDIT_COMMANDS=3
+FROZEN_SOURCE Cubic590NormWindow c5a87346dae3d4a71571ec8937d9a54bd1edbdfb7302bfdd93655c463100db7b BYTES=12401 AUDIT_COMMANDS=5
+FROZEN_SOURCE Cubic590PermutationBounds 43482c8e6cec3204a3f01245622f60e3cb0001cb32066e9c633bb5579833e687 BYTES=4401 AUDIT_COMMANDS=4
+FROZEN_SOURCE Cubic590Weight 045c206b9e7ac9bfe8bb05838ecad29c01ca5b77bfea64ad1f94185406a0cdeb BYTES=3873 AUDIT_COMMANDS=5
+FROZEN_SOURCE Cubic590WeightedCoefficient e3d4a27fecb6f601403991a1a6a727b813db9294b8a2b561c9432843c4868240 BYTES=2866 AUDIT_COMMANDS=3
+FROZEN_SOURCE Cubic590WeightedMajorant aa68e8b6b790cc736e8d9223a9199b149fa8580736e5debe65d4d028297dc638 BYTES=8527 AUDIT_COMMANDS=6
+FROZEN_SOURCE Cubic590JointArch 76130fc4cf8a0fb04036634dca3a24c572fb417bedc50c5bea728adf4edf26b2 BYTES=5582 AUDIT_COMMANDS=3
+FROZEN_SOURCE Cubic590QuantileLaurentNorm 5b78ac82ed3ad80bbb9480f7645ba80f056f4c05d465cb601daee9806ca625d6 BYTES=5785 AUDIT_COMMANDS=1
+FROZEN_SOURCE Cubic590CenteredNorm 662b51d11ba1ca1ddec4fc5fb20185618573381df93b738b1dac1adbebdbaa00 BYTES=7266 AUDIT_COMMANDS=3
+FROZEN_SOURCE Cubic590WeightedUpper 4463711a7f23117d4e89ad14c8cb34061c8e6bb0228fa6b4554159a3255ed51f BYTES=6598 AUDIT_COMMANDS=2
+FROZEN_SOURCE Cubic590Radius 82a0b585e287a4cc7d998e611fcfbb798aef76d5674ad1b2e6f3c9b2ecff991b BYTES=1021 AUDIT_COMMANDS=4
+FROZEN_SOURCE CubicPlain840RealLog ab23c6edb07367c343fd853552bcacae1771db6eeb097519f0b5059fb3760ba5 BYTES=4018 AUDIT_COMMANDS=9
+FROZEN_SOURCE Cubic590Growth dd68b083bb12c4fb6d578322965abedb1a914d512259027668c49e7079b389ad BYTES=9619 AUDIT_COMMANDS=2
+FROZEN_SOURCE Cubic590GeometryBudget fceced7c1edc9f1c95f366551f9527fe5b46457753e36a82cc16ca9710146634 BYTES=8318 AUDIT_COMMANDS=6
+FROZEN_SOURCE Cubic590Geometry 38514ce67d7ec8da34e0a4958c0a13c6c1cc114a23a3e29a31a5b29ab0f30918 BYTES=5654 AUDIT_COMMANDS=1
+FROZEN_SOURCE CubicPlain840LogBounds 065cc6094a66312f3b1991967ae8dc7569482dff5bca39d9d8e033b8983e3a84 BYTES=6592 AUDIT_COMMANDS=7
+FROZEN_SOURCE CubicVerifiedGammaFromRoots e8df01365e6ffcf4be993219d572a48020d0ceab9a07d31cf038db292a994a41 BYTES=22977 AUDIT_COMMANDS=16
+FROZEN_SOURCE Cubic590RootScales 788910f4d37c6bd24ab8d475094b88d0550e0bddf844a921683dd4a30185da1d BYTES=8392 AUDIT_COMMANDS=5
+FROZEN_SOURCE Cubic590Gamma 4dac35ef37a04ed07559f286ccdc271afe47abbc63c6f777a5fe3d990b7ab765 BYTES=7284 AUDIT_COMMANDS=1
+FROZEN_SOURCE Cubic590TailArithmetic 04a235740de536c49d05afc32165c4bad93fb19f9c2ab7642baa4df07348b475 BYTES=874 AUDIT_COMMANDS=1
+FROZEN_SOURCE Cubic645TailScalingAlgebra a5362d5a3f761840bfcb7d0b928674a09b3a2313cd553fc099c2d636db970965 BYTES=2078 AUDIT_COMMANDS=4
+FROZEN_SOURCE Cubic590ErrorScale fab7154846e1cce46604afa5d38147b880fa5f6128f0608a09e856c0e3213935 BYTES=4325 AUDIT_COMMANDS=4
+FROZEN_SOURCE Cubic590Terminal 8e877c93011fd3f00f401e5dcc3e95cf105aac121255209cc0747e60b30f58b4 BYTES=4623 AUDIT_COMMANDS=1
+FROZEN_SOURCE CubicThresholdConjugates eab12cf748fb332c5b37f49c1a546ee3e69a0c2847a3c6453fd492d0b7ba6007 BYTES=5114 AUDIT_COMMANDS=3
+FROZEN_SOURCE Cubic590FullAnalytic 638f80474ef24adebb1343d45dd911bbf2fc73fd6838fa2db28ad520214fa7f9 BYTES=10021 AUDIT_COMMANDS=1
+FROZEN_SOURCE Cubic645GammaNorm a4c406ae71b62270522c3f0ea6f1ba101268d656ea6cc20b99efe9e0a92aa133 BYTES=6180 AUDIT_COMMANDS=3
+FROZEN_SOURCE_COUNT=49 AUDIT_COMMAND_COUNT=768
+FrozenFileBytes ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=914291812
+FROZEN_SOURCE_COUNT=49 AUDIT_COMMAND_COUNT=768
+START_STAGE=LeanDownload TIME_CAP=32s
+LeanDownload ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=2902462574
+/tmp/tmp.Z8V6PRSEDl/lean.tar.zst: OK
+START_STAGE=LeanUnpack TIME_CAP=24s
+LeanUnpack ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=7784503745
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+START_STAGE=PureNormalizationFoundation TIME_CAP=56s
+START_LEAN_MODULE=Cubic645EndpointNumerics TIME_CAP=24.000s EXPECTED_AUDITS=25
+{"module": "Cubic645EndpointNumerics", "exit": 0, "timed_out": false, "nanoseconds": 3473194624, "raw_bytes": 2104, "raw_sha256": "7f5f6328bcc7c8d7270b672b0335e7d2b61a707adb2ef3bb362a1e8a358e6243", "olean_bytes": 948560, "audit_lines": 25, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "PureNormalizationDependencies"}
+START_LEAN_MODULE=Cubic645SymbolicTaylor TIME_CAP=24.000s EXPECTED_AUDITS=2
+{"module": "Cubic645SymbolicTaylor", "exit": 0, "timed_out": false, "nanoseconds": 1066814502, "raw_bytes": 1838, "raw_sha256": "80b3dfb1dc1929e2429b242a03a5c6d4fe8b62148a52119e76262605a7536ae0", "olean_bytes": 257480, "audit_lines": 2, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "PureNormalizationDependencies"}
+START_LEAN_MODULE=Cubic590Numeric TIME_CAP=24.000s EXPECTED_AUDITS=8
+{"module": "Cubic590Numeric", "exit": 0, "timed_out": false, "nanoseconds": 1968896342, "raw_bytes": 712, "raw_sha256": "33e6738174b391fdaf19ae837ff4fb8876a50cb6ff8fd6c112ed0ed7bf99c84c", "olean_bytes": 665248, "audit_lines": 8, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "PureNormalizationDependencies"}
+START_LEAN_MODULE=Cubic590PortableTangent TIME_CAP=24.000s EXPECTED_AUDITS=4
+{"module": "Cubic590PortableTangent", "exit": 0, "timed_out": false, "nanoseconds": 1367521739, "raw_bytes": 419, "raw_sha256": "107fe45077caf6e93d86a6a24f22506bba2d472c6491d55f964ac440f406c1bd", "olean_bytes": 216576, "audit_lines": 4, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "PureNormalizationDependencies"}
+START_LEAN_MODULE=Cubic590Barycentric TIME_CAP=24.000s EXPECTED_AUDITS=5
+{"module": "Cubic590Barycentric", "exit": 0, "timed_out": false, "nanoseconds": 1217335432, "raw_bytes": 497, "raw_sha256": "a6a12b382c743016910107a8efbfa8963ca74a62bb0d00dd18d95f67b04c2616", "olean_bytes": 262608, "audit_lines": 5, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "PureNormalizationDependencies"}
+START_LEAN_MODULE=Cubic590DiscreteTangentRows TIME_CAP=24.000s EXPECTED_AUDITS=10
+{"module": "Cubic590DiscreteTangentRows", "exit": 0, "timed_out": false, "nanoseconds": 1267343829, "raw_bytes": 914, "raw_sha256": "11995d929192fe40a30cf24a8049f66e1e952e35bb68058ad4e644257e4d4835", "olean_bytes": 304136, "audit_lines": 10, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "PureNormalizationDependencies"}
+START_LEAN_MODULE=Cubic645MomentBase TIME_CAP=24.000s EXPECTED_AUDITS=16
+{"module": "Cubic645MomentBase", "exit": 0, "timed_out": false, "nanoseconds": 1818283615, "raw_bytes": 2077, "raw_sha256": "30011aaf2f61c612f43ae32078db047d11e863d3ad1948ecf0f31e39cb5ae65c", "olean_bytes": 595120, "audit_lines": 16, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "PureNormalizationDependencies"}
+START_LEAN_MODULE=Cubic590AbsoluteGrid TIME_CAP=24.000s EXPECTED_AUDITS=7
+{"module": "Cubic590AbsoluteGrid", "exit": 0, "timed_out": false, "nanoseconds": 966186947, "raw_bytes": 668, "raw_sha256": "e1791c12360d764475ceac4f7c86e849435aa9532e81bb209fe9d90711be2763", "olean_bytes": 351192, "audit_lines": 7, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "PureNormalizationDependencies"}
+START_LEAN_MODULE=Cubic590ActualMoments TIME_CAP=24.000s EXPECTED_AUDITS=5
+{"module": "Cubic590ActualMoments", "exit": 0, "timed_out": false, "nanoseconds": 1768086346, "raw_bytes": 1122, "raw_sha256": "31d740057e722957deb8949dde2a976361ce2a3151e0003967cd0c991e28328a", "olean_bytes": 494600, "audit_lines": 5, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "PureNormalizationDependencies"}
+START_LEAN_MODULE=Cubic590ColumnWidth TIME_CAP=24.000s EXPECTED_AUDITS=3
+{"module": "Cubic590ColumnWidth", "exit": 0, "timed_out": false, "nanoseconds": 515633828, "raw_bytes": 305, "raw_sha256": "643d5d410f33f9869cf45effe3041821cf5cbb698b5d68f3d5a3d5369b21c854", "olean_bytes": 119312, "audit_lines": 3, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "PureNormalizationDependencies"}
+ACTUAL_STAGE_ACCEPTED {"id": "PureNormalizationDependencies", "actual_pass": true, "modules": ["Cubic645EndpointNumerics", "Cubic645SymbolicTaylor", "Cubic590Numeric", "Cubic590PortableTangent", "Cubic590Barycentric", "Cubic590DiscreteTangentRows", "Cubic645MomentBase", "Cubic590AbsoluteGrid", "Cubic590ActualMoments", "Cubic590ColumnWidth"], "count": 85}
+C_PURE_NORMALIZATION_DEPS=1; ten Init prerequisites accepted, no aggregate or Mathlib yet
+PureNormalizationFoundation ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=15620133391
+C_PURE_NORMALIZATION_DEPS=1; ten Init prerequisites accepted, no aggregate or Mathlib yet
+START_STAGE=FormalConjecturesPin TIME_CAP=16s
+From https://github.com/google-deepmind/formal-conjectures
+ * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+FormalConjecturesPin ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=222127866
+FC_PIN=9097e2f90e66d2f6244209cb1c07f7120d17ec53 MATHLIB_PIN=0df444a360eaa60ab8c11dca51a86af692955474 PLAUSIBLE_PIN=b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+START_STAGE=MathlibCache TIME_CAP=120s
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+✔ [5/27] Built Cache.Cli (410ms)
+✔ [6/27] Built Cache.Lean (475ms)
+✔ [7/27] Built Cache.Infra (520ms)
+✔ [8/27] Built Cache.Cli:c.o (183ms)
+✔ [9/27] Built Cache.Lean:c.o (184ms)
+✔ [10/27] Built Cache.Infra:c.o (238ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (1.1s)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.5s)
+✔ [13/27] Built Cache.IO (1.7s)
+✔ [14/27] Built Cache.Hashing (972ms)
+✔ [15/27] Built Cache.Hashing:c.o (500ms)
+✔ [16/27] Built Cache.IO:c.o (1.9s)
+✔ [17/27] Built Cache.Requests (2.4s)
+✔ [18/27] Built Cache.Marker (762ms)
+✔ [19/27] Built Cache.Marker:c.o (135ms)
+✔ [20/27] Built Cache.Query (920ms)
+✔ [21/27] Built Cache.Query:c.o (346ms)
+✔ [22/27] Built Cache.Warning (822ms)
+✔ [23/27] Built Cache.Warning:c.o (321ms)
+✔ [24/27] Built Cache.Requests:c.o (3.4s)
+✔ [25/27] Built Cache.Main (1.5s)
+✔ [26/27] Built Cache.Main:c.o (1.4s)
+✔ [27/27] Built cache:exe (867ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 3370 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/3370 = 0%, 9 KB/s], Decompressed: 0[KDownloaded: 96 file(s) [attempted 96/3370 = 2%, 809 KB/s], Decompressed: 1[KDownloaded: 214 file(s) [attempted 214/3370 = 6%, 1774 KB/s], Decompressed: 31[KDownloaded: 319 file(s) [attempted 319/3370 = 9%, 1009 KB/s], Decompressed: 31[KDownloaded: 434 file(s) [attempted 434/3370 = 12%, 705 KB/s], Decompressed: 99[KDownloaded: 556 file(s) [attempted 556/3370 = 16%, 501 KB/s], Decompressed: 99[KDownloaded: 668 file(s) [attempted 668/3370 = 19%, 940 KB/s], Decompressed: 99[KDownloaded: 794 file(s) [attempted 794/3370 = 23%, 1608 KB/s], Decompressed: 99[KDownloaded: 919 file(s) [attempted 919/3370 = 27%, 1907 KB/s], Decompressed: 99[KDownloaded: 1055 file(s) [attempted 1055/3370 = 31%, 2806 KB/s], Decompressed: 99[KDownloaded: 1166 file(s) [attempted 1166/3370 = 34%, 162 KB/s], Decompressed: 99[KDownloaded: 1305 file(s) [attempted 1305/3370 = 38%, 523 KB/s], Decompressed: 99[KDownloaded: 1434 file(s) [attempted 1434/3370 = 42%, 1259 KB/s], Decompressed: 343[KDownloaded: 1563 file(s) [attempted 1563/3370 = 46%, 532 KB/s], Decompressed: 343[KDownloaded: 1674 file(s) [attempted 1674/3370 = 49%, 174 KB/s], Decompressed: 343[KDownloaded: 1796 file(s) [attempted 1796/3370 = 53%, 477 KB/s], Decompressed: 343[KDownloaded: 1925 file(s) [attempted 1925/3370 = 57%, 148 KB/s], Decompressed: 343[KDownloaded: 2040 file(s) [attempted 2040/3370 = 60%, 878 KB/s], Decompressed: 343[KDownloaded: 2155 file(s) [attempted 2155/3370 = 63%, 666 KB/s], Decompressed: 343[KDownloaded: 2270 file(s) [attempted 2270/3370 = 67%, 632 KB/s], Decompressed: 343[KDownloaded: 2396 file(s) [attempted 2396/3370 = 71%, 2912 KB/s], Decompressed: 343[KDownloaded: 2514 file(s) [attempted 2514/3370 = 74%, 531 KB/s], Decompressed: 343[KDownloaded: 2626 file(s) [attempted 2626/3370 = 77%, 246 KB/s], Decompressed: 343[KDownloaded: 2744 file(s) [attempted 2744/3370 = 81%, 677 KB/s], Decompressed: 343[KDownloaded: 2856 file(s) [attempted 2856/3370 = 84%, 1050 KB/s], Decompressed: 343[KDownloaded: 2981 file(s) [attempted 2981/3370 = 88%, 178 KB/s], Decompressed: 343[KDownloaded: 3107 file(s) [attempted 3107/3370 = 92%, 502 KB/s], Decompressed: 343[KDownloaded: 3228 file(s) [attempted 3228/3370 = 95%, 335 KB/s], Decompressed: 343[KDownloaded: 3334 file(s) [attempted 3334/3370 = 98%, 221 KB/s], Decompressed: 343[KDownloaded: 3370 file(s) [attempted 3370/3370 = 100%, 221 KB/s], Decompressed: 343[K
+Decompressed 3370 file(s)
+Already decompressed 3370 file(s)
+MathlibCache ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=77250075658
+PACKAGE mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PACKAGE plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+PACKAGE LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+PACKAGE importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+PACKAGE proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+PACKAGE aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+PACKAGE Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+PACKAGE batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+PACKAGE Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+START_STAGE=MathlibLazyClosure TIME_CAP=300s
+START_LEAN_MODULE=ConcreteLogEndpoint TIME_CAP=24.000s EXPECTED_AUDITS=4
+{"module": "ConcreteLogEndpoint", "exit": 0, "timed_out": false, "nanoseconds": 3772982706, "raw_bytes": 441, "raw_sha256": "2d73cc69a76aa9baf5913373cbb7e48b1b1b13613b000de5743d3a7b2300b824", "olean_bytes": 331984, "audit_lines": 4, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+START_LEAN_MODULE=ConcreteTaylor TIME_CAP=24.000s EXPECTED_AUDITS=7
+{"module": "ConcreteTaylor", "exit": 0, "timed_out": false, "nanoseconds": 3772815980, "raw_bytes": 715, "raw_sha256": "a8babe6aa997558618c628a3a0de2ce6af373cabc76a8c803c620e5b72c449c6", "olean_bytes": 180888, "audit_lines": 7, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+START_LEAN_MODULE=Cubic645RealScalars TIME_CAP=24.000s EXPECTED_AUDITS=14
+{"module": "Cubic645RealScalars", "exit": 0, "timed_out": false, "nanoseconds": 4675902688, "raw_bytes": 1343, "raw_sha256": "ffd99db651de194be3ca09826029e7ad6abc22e730958c49ecad71ac641bdb48", "olean_bytes": 374184, "audit_lines": 14, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+START_LEAN_MODULE=Cubic590RealScalars TIME_CAP=24.000s EXPECTED_AUDITS=11
+{"module": "Cubic590RealScalars", "exit": 0, "timed_out": false, "nanoseconds": 3823077564, "raw_bytes": 1125, "raw_sha256": "23fb49b353f3cc84b84d7c60d98b968cffbac34d9e33fbbb8a5a0dc3c1c7f954", "olean_bytes": 212088, "audit_lines": 11, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+START_LEAN_MODULE=Cubic590TangentPotential TIME_CAP=24.000s EXPECTED_AUDITS=4
+{"module": "Cubic590TangentPotential", "exit": 0, "timed_out": false, "nanoseconds": 4024165386, "raw_bytes": 1086, "raw_sha256": "f6ea7320493a88a6b9ba6301cb256798e6413c14ba9091757076c941c807417f", "olean_bytes": 409544, "audit_lines": 4, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+START_LEAN_MODULE=Cubic590NormalizedBudget TIME_CAP=38.000s EXPECTED_AUDITS=7
+{"module": "Cubic590NormalizedBudget", "exit": 0, "timed_out": false, "nanoseconds": 5927866111, "raw_bytes": 2148, "raw_sha256": "4ee04986940f0867d8e7d7fd5ae6070cbff4a4ce2eb5b603746c7b87c6cee676", "olean_bytes": 809008, "audit_lines": 7, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Normalization"}
+ACTUAL_STAGE_ACCEPTED {"id": "Normalization", "actual_pass": true, "modules": ["ConcreteLogEndpoint", "ConcreteTaylor", "Cubic645RealScalars", "Cubic590RealScalars", "Cubic590TangentPotential", "Cubic590NormalizedBudget"], "count": 47}
+START_LEAN_MODULE=Cubic645JointAlgebra TIME_CAP=24.000s EXPECTED_AUDITS=2
+{"module": "Cubic645JointAlgebra", "exit": 0, "timed_out": false, "nanoseconds": 1417506800, "raw_bytes": 2270, "raw_sha256": "e19792ce2e69755d6c70b0122f7ad7469c599e2bbdc67acb79eacbb9307411a0", "olean_bytes": 309200, "audit_lines": 2, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "ActualJoint"}
+START_LEAN_MODULE=Cubic590JointAlgebra TIME_CAP=24.000s EXPECTED_AUDITS=1
+{"module": "Cubic590JointAlgebra", "exit": 0, "timed_out": false, "nanoseconds": 1116759418, "raw_bytes": 1152, "raw_sha256": "82b589abce5ef355d51d0452381937b48dfa4b8fd3085d2b27a44728903c9885", "olean_bytes": 202976, "audit_lines": 1, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "ActualJoint"}
+START_LEAN_MODULE=CubicVerifiedRoots TIME_CAP=135.000s EXPECTED_AUDITS=479
+{"module": "CubicVerifiedRoots", "exit": 0, "timed_out": false, "nanoseconds": 54998179063, "raw_bytes": 54167, "raw_sha256": "6fb526b7d217cce1d1f905cde89d0c80add31b96fb05ad245815d897a57a23f4", "olean_bytes": 14192464, "audit_lines": 479, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "ActualJoint"}
+START_LEAN_MODULE=ConcreteRoots TIME_CAP=24.000s EXPECTED_AUDITS=6
+{"module": "ConcreteRoots", "exit": 0, "timed_out": false, "nanoseconds": 3122127976, "raw_bytes": 1324, "raw_sha256": "a9d0892142989b3c0fa859027b841109c7b1d374855876badca8d58583124063", "olean_bytes": 83112, "audit_lines": 6, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "ActualJoint"}
+START_LEAN_MODULE=ConcreteMinorSandwich TIME_CAP=24.000s EXPECTED_AUDITS=10
+{"module": "ConcreteMinorSandwich", "exit": 0, "timed_out": false, "nanoseconds": 6932876574, "raw_bytes": 1848, "raw_sha256": "087d2f211405eff99d31b3fa6e835a035e5d3be530f0ced733ded82a67bb8b48", "olean_bytes": 710584, "audit_lines": 10, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "ActualJoint"}
+START_LEAN_MODULE=Cubic590RealJoint TIME_CAP=38.000s EXPECTED_AUDITS=4
+{"module": "Cubic590RealJoint", "exit": 1, "timed_out": false, "nanoseconds": 4074067398, "raw_bytes": 3601, "raw_sha256": "a98661379f7207113db395d5d4bb6bff9275271bcfd579cead46f0053a4a43d5", "olean_bytes": 0, "audit_lines": 4, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": ["sorryAx"], "emitted_error": true, "accepted": false, "stage": "ActualJoint"}
+Cubic590RealJoint.lean:79:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Cubic590RealJoint.lean:101:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Cubic590RealJoint.lean:101:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Cubic590RealJoint.lean:182:15: error: unsolved goals
+K R S : ℕ
+hK : 9546 < K
+hL : 0 < 5
+hR : 35 ≤ R
+hS : 1 ≤ S
+m : ℕ
+hSm : S ≤ m
+cols : Fin (K * 5) → Fin R × Fin S
+inj : Function.Injective cols
+sGate : ↑S ≤ ↑sPlus * ↑m
+density : ↑R * ↑S ≤ ↑(K * 5) * ↑Q0
+ell : ℂ
+ρ : ℝ
+ρ0 : 0 ≤ ρ
+scale : ρ * ‖ell‖ * halfWidth R S m ≤ ↑K / 2 * ↑A
+p : SignedPermutation (K * 5)
+hp : p ∈ completePerms (K * 5)
+xs : List (Fin (K * 5)) := List.finRange (K * 5)
+h : ℝ := halfWidth R S m
+a : ℝ := ρ * ‖ell‖
+k : Fin (K * 5) → ℕ := rowDegree
+r : Fin (K * 5) → Fin 3 := fun i => phaseAt (rowPhase i)
+v : Fin (K * 5) → ℝ := fun i => vcol m cols (p.fn i)
+Z : Fin (K * 5) → ℂ := centerW m (ctr R S m) cols
+E : Fin (K * 5) → ℝ := fun i => a * h * phaseMagnitude (r i) * v i
+B : Fin (K * 5) → ℝ := fun i => ↑K / 2 * (rowI i + colPenalty (v i))
+f : Fin (K * 5) → ℝ := fun i => scalarWeight (h * v i) (k i)
+g : Fin (K * 5) → ℝ := fun i => scalarWeight h (k i)
+h0 : 0 < h
+v0 : ∀ (i : Fin (K * 5)), 0 ≤ v i
+v1 : ∀ (i : Fin (K * 5)), v i ≤ 1
+nh : ∀ (i : Fin (K * 5)), h * v i = ‖Z (p.fn i)‖
+klt : ∀ (i : Fin (K * 5)), k i < K
+rowf : ∀ (i : Fin (K * 5)), f i * Real.exp (E i) ≤ g i * Real.exp (B i)
+f0 : ∀ (i : Fin (K * 5)), 0 ≤ f i
+pv : prefNorm (fun z => ‖z‖) 1 k Z p = (List.map f xs).prod
+cs : ρ * argNorm (fun z => ‖z‖) (fun i => tau hL i * ell) Z p ≤ (List.map E xs).sum
+rB : (List.map rowI (List.finRange (K * 5))).sum ≤ ↑(K * 5) * ↑rowMean
+cB :
+  ↑ca * (List.map (fun i => vcol m cols (p.fn i)) (List.finRange (K * 5))).sum +
+      ↑cb * (List.map (fun i => vcol m cols (p.fn i) ^ 2) (List.finRange (K * 5))).sum ≤
+    ↑(K * 5) * (↑Q0 * (↑ca * ↑E0 + ↑cb * ↑D0))
+re : ↑rowMean + ↑Q0 * (↑ca * ↑E0 + ↑cb * ↑D0) = J
+b : (List.map rowI xs).sum + ↑ca * (List.map v xs).sum + ↑cb * (List.map (fun i => v i ^ 2) xs).sum ≤ ↑(K * 5) * J
+⊢ ↑K * ↑(K * 5) * J * (1 / 2) = ?m.875
+Cubic590RealJoint.lean:181:6: error: invalid 'calc' step, left-hand side is
+  ↑K / 2 * ((List.map rowI xs).sum + ↑ca * (List.map v xs).sum + ↑cb * (List.map (fun i => v i ^ 2) xs).sum) : ℝ
+but is expected to be
+  ↑K / 2 * ((List.map rowI xs).sum + (↑ca * (List.map v xs).sum + ↑cb * (List.map (fun i => v i ^ 2) xs).sum)) : ℝ
+'Cubic590RealJoint.tau_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.point_joint_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.exact_selected_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.actual_joint_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+STOPPED_AT=Cubic590RealJoint STAGE=ActualJoint REASON=real-Lean-or-audit-gate no_following_module=1
+MathlibLazyClosure ACTUAL_EXIT=1 TEE_EXIT=0 NANOSEC=98942484793
+
+Exited with code exit status 1

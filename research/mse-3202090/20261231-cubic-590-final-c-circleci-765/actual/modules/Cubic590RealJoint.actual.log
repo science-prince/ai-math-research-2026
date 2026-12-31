@@ -1,0 +1,69 @@
+Cubic590RealJoint.lean:79:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Cubic590RealJoint.lean:101:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Cubic590RealJoint.lean:101:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Cubic590RealJoint.lean:182:15: error: unsolved goals
+K R S : ℕ
+hK : 9546 < K
+hL : 0 < 5
+hR : 35 ≤ R
+hS : 1 ≤ S
+m : ℕ
+hSm : S ≤ m
+cols : Fin (K * 5) → Fin R × Fin S
+inj : Function.Injective cols
+sGate : ↑S ≤ ↑sPlus * ↑m
+density : ↑R * ↑S ≤ ↑(K * 5) * ↑Q0
+ell : ℂ
+ρ : ℝ
+ρ0 : 0 ≤ ρ
+scale : ρ * ‖ell‖ * halfWidth R S m ≤ ↑K / 2 * ↑A
+p : SignedPermutation (K * 5)
+hp : p ∈ completePerms (K * 5)
+xs : List (Fin (K * 5)) := List.finRange (K * 5)
+h : ℝ := halfWidth R S m
+a : ℝ := ρ * ‖ell‖
+k : Fin (K * 5) → ℕ := rowDegree
+r : Fin (K * 5) → Fin 3 := fun i => phaseAt (rowPhase i)
+v : Fin (K * 5) → ℝ := fun i => vcol m cols (p.fn i)
+Z : Fin (K * 5) → ℂ := centerW m (ctr R S m) cols
+E : Fin (K * 5) → ℝ := fun i => a * h * phaseMagnitude (r i) * v i
+B : Fin (K * 5) → ℝ := fun i => ↑K / 2 * (rowI i + colPenalty (v i))
+f : Fin (K * 5) → ℝ := fun i => scalarWeight (h * v i) (k i)
+g : Fin (K * 5) → ℝ := fun i => scalarWeight h (k i)
+h0 : 0 < h
+v0 : ∀ (i : Fin (K * 5)), 0 ≤ v i
+v1 : ∀ (i : Fin (K * 5)), v i ≤ 1
+nh : ∀ (i : Fin (K * 5)), h * v i = ‖Z (p.fn i)‖
+klt : ∀ (i : Fin (K * 5)), k i < K
+rowf : ∀ (i : Fin (K * 5)), f i * Real.exp (E i) ≤ g i * Real.exp (B i)
+f0 : ∀ (i : Fin (K * 5)), 0 ≤ f i
+pv : prefNorm (fun z => ‖z‖) 1 k Z p = (List.map f xs).prod
+cs : ρ * argNorm (fun z => ‖z‖) (fun i => tau hL i * ell) Z p ≤ (List.map E xs).sum
+rB : (List.map rowI (List.finRange (K * 5))).sum ≤ ↑(K * 5) * ↑rowMean
+cB :
+  ↑ca * (List.map (fun i => vcol m cols (p.fn i)) (List.finRange (K * 5))).sum +
+      ↑cb * (List.map (fun i => vcol m cols (p.fn i) ^ 2) (List.finRange (K * 5))).sum ≤
+    ↑(K * 5) * (↑Q0 * (↑ca * ↑E0 + ↑cb * ↑D0))
+re : ↑rowMean + ↑Q0 * (↑ca * ↑E0 + ↑cb * ↑D0) = J
+b : (List.map rowI xs).sum + ↑ca * (List.map v xs).sum + ↑cb * (List.map (fun i => v i ^ 2) xs).sum ≤ ↑(K * 5) * J
+⊢ ↑K * ↑(K * 5) * J * (1 / 2) = ?m.875
+Cubic590RealJoint.lean:181:6: error: invalid 'calc' step, left-hand side is
+  ↑K / 2 * ((List.map rowI xs).sum + ↑ca * (List.map v xs).sum + ↑cb * (List.map (fun i => v i ^ 2) xs).sum) : ℝ
+but is expected to be
+  ↑K / 2 * ((List.map rowI xs).sum + (↑ca * (List.map v xs).sum + ↑cb * (List.map (fun i => v i ^ 2) xs).sum)) : ℝ
+'Cubic590RealJoint.tau_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.point_joint_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.exact_selected_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.actual_joint_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
