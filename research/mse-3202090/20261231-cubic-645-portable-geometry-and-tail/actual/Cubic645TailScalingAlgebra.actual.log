@@ -1,0 +1,5 @@
+'Cubic645TailScalingAlgebra.anchor_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TailScalingAlgebra.two_from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TailScalingAlgebra.scaled_log_sum_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TailScalingAlgebra.tail_exp_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0 WALL_NS=1603015420

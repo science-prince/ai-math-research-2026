@@ -1,0 +1,6 @@
+Cubic645WeightedUpper public headers 7 audited names 2 imports ['Cubic645RealJoint', 'Cubic645GeometryAlgebra', 'Cubic645JointArch', 'Cubic645CenteredNorm', 'CubicPlain840RealLog', 'Mathlib.Tactic'] 8fc51b0911b899e2daf168a29a374f2b0e45659c05038680235d39d6ff564943
+Cubic645GeometryBudget public headers 6 audited names 5 imports ['Cubic645Geometry', 'Cubic645WeightedUpper', 'Cubic645RealScalars', 'Cubic645GeometryAlgebra', 'Mathlib.Tactic'] d1432e7e53466550cbcdfc485bdb970466b455588c302f5d03d318ae6ecdb729
+Cubic645ErrorScale public headers 5 audited names 4 imports ['Cubic645RealScalars', 'Cubic645TailScalingAlgebra', 'Mathlib.Tactic'] 6bdf3e7ef371c947c2451c89187e6ff7e0097610d2103dfa452330f51e618e1d
+geo actual Init pass with 3 standard-only named audits 0229aad71ddfa5cce44b0c7cb6edb64844304061146cdbf835d0b83aaa7e842a
+tail actual Init pass with 4 standard-only named audits a5362d5a3f761840bfcb7d0b928674a09b3a2313cd553fc099c2d636db970965
+Pinned Mathlib exp_lt_exp present; this static check does not compile any concrete adapter.
