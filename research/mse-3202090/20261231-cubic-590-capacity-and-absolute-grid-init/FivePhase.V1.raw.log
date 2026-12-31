@@ -1,0 +1,44 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+b6214f34903f7e1319317d7efbce570adf850d669c7409d12f4d0fb50b17c201  -
+<stdin>:409:39: error: Application type mismatch: The argument
+  shape
+has type
+  193 * r * s < 1000 * k
+but is expected to have type
+  5 * k < ?m.167
+in the application
+  Int.mul_lt_mul_of_pos_left shape
+<stdin>:425:4: error: 'change' tactic failed, pattern
+  List.countP (fun i => p (i % 5)) (List.range ((k + 1) * 6)) = (k + 1) * List.countP p (List.range 5)
+is not definitionally equal to target
+  List.countP (fun i => p (i % 5)) (List.range ((k + 1) * 5)) = (k + 1) * List.countP p (List.range 5)
+<stdin>:467:28: warning: This simp argument is unused:
+  Int.natCast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phaseWeighted, phaseDelta, phaseTop, phaseBottom, List.map_cons, List.sum_cons, List.filter_cons,
+    h0] at step ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:523:2: error: Type mismatch
+  five_strip_capacity (↑r) (↑s) (↑k) (phaseDelta 1 ph coord xs) (phaseDelta 2 ph coord xs)
+    (Eq.mp (congrArg (LE.le (↑s * phaseDelta 1 ph coord xs)) (congrArg (stripBound ↑r ↑s) (Int.one_mul ↑k))) a.left)
+    (Eq.mp (congrArg (LE.le (-(↑s * phaseDelta 1 ph coord xs))) (congrArg (stripBound ↑r ↑s) (Int.one_mul ↑k))) a.right)
+    b.left b.right
+has type
+  ↑s * (phaseDelta 1 ph coord xs + phaseDelta 2 ph coord xs) ≤ 3 * ↑k * ↑r * ↑s - 5 * ↑k * ↑k ∧
+    -(↑s * (phaseDelta 1 ph coord xs + phaseDelta 2 ph coord xs)) ≤ 3 * ↑k * ↑r * ↑s - 5 * ↑k * ↑k
+but is expected to have type
+  ↑s * (phaseDelta 1 ph coord xs + phaseDelta 2 ph coord xs) ≤ 3 * ↑k * ↑r * ↑s - 13 * ↑k * ↑k ∧
+    -(↑s * (phaseDelta 1 ph coord xs + phaseDelta 2 ph coord xs)) ≤ 3 * ↑k * ↑r * ↑s - 13 * ↑k * ↑k
+'Cubic590FivePhase.five_strip_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590FivePhase.fixed_shape_capacity' depends on axioms: [sorryAx]
+'Cubic590FivePhase.five_phase_count' depends on axioms: [propext, sorryAx]
+'Cubic590FivePhase.five_phase_fin_count' depends on axioms: [propext, sorryAx, Quot.sound]
+'Cubic590FivePhase.five_phase_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590FivePhase.canonical_top_count' depends on axioms: [propext, sorryAx, Quot.sound]
+'Cubic590FivePhase.canonical_bottom_count' depends on axioms: [propext, sorryAx, Quot.sound]
+'Cubic590FivePhase.actual_five_phase_first' depends on axioms: [sorryAx]
+'Cubic590FivePhase.actual_five_phase_second' depends on axioms: [sorryAx]
+ELAPSED_SEC=9
+EXIT=1
