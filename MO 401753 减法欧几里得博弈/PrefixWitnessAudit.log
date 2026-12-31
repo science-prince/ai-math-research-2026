@@ -1,0 +1,200 @@
+Exact hosted JavaScript replay, 2026-12-31 UTC. Full prefix grid and explicit witnesses; not a tail computation.
+
+{
+  "seed": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "rows": 22338,
+  "exactBootstrap": 291042,
+  "lastColumn": 1024,
+  "necessaryPrefix": [
+    256,
+    320,
+    384,
+    448,
+    512,
+    704,
+    832,
+    896,
+    960,
+    1024
+  ],
+  "blockers": [
+    {
+      "x": 256,
+      "blockingSubset": [
+        1,
+        4,
+        16,
+        32
+      ],
+      "winningChild": [
+        1,
+        4,
+        16,
+        32,
+        255
+      ]
+    },
+    {
+      "x": 320,
+      "blockingSubset": [
+        1,
+        4,
+        16,
+        32
+      ],
+      "winningChild": [
+        1,
+        4,
+        16,
+        31,
+        320
+      ]
+    },
+    {
+      "x": 384,
+      "blockingSubset": [
+        1,
+        2,
+        4,
+        8,
+        32
+      ],
+      "winningChild": [
+        1,
+        2,
+        4,
+        8,
+        31,
+        384
+      ]
+    },
+    {
+      "x": 448,
+      "blockingSubset": [
+        1,
+        4,
+        16,
+        32
+      ],
+      "winningChild": [
+        1,
+        4,
+        16,
+        32,
+        432
+      ]
+    },
+    {
+      "x": 512,
+      "blockingSubset": [
+        1,
+        2,
+        4,
+        16,
+        32
+      ],
+      "winningChild": [
+        1,
+        2,
+        4,
+        16,
+        28,
+        512
+      ]
+    },
+    {
+      "x": 704,
+      "blockingSubset": [
+        1,
+        2,
+        4,
+        8,
+        32
+      ],
+      "winningChild": [
+        1,
+        2,
+        4,
+        7,
+        32,
+        704
+      ]
+    },
+    {
+      "x": 832,
+      "blockingSubset": [
+        1,
+        2,
+        4,
+        8,
+        32
+      ],
+      "winningChild": [
+        1,
+        2,
+        4,
+        8,
+        32,
+        800
+      ]
+    },
+    {
+      "x": 896,
+      "blockingSubset": [
+        1,
+        2,
+        4,
+        8,
+        32
+      ],
+      "winningChild": [
+        1,
+        2,
+        4,
+        8,
+        32,
+        864
+      ]
+    },
+    {
+      "x": 960,
+      "blockingSubset": [
+        1,
+        2,
+        16,
+        32
+      ],
+      "winningChild": [
+        1,
+        2,
+        16,
+        32,
+        958
+      ]
+    },
+    {
+      "x": 1024,
+      "blockingSubset": [
+        1,
+        2,
+        8,
+        32
+      ],
+      "winningChild": [
+        1,
+        2,
+        8,
+        32,
+        1022
+      ]
+    }
+  ],
+  "elapsedMilliseconds": 26033
+}
