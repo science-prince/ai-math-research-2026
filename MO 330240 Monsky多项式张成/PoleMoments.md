@@ -72,3 +72,5 @@ These witnesses and the reverse fourth-power identity give \(M_1,\ldots,M_{746}=
 The \(s\)'s are distinct, so this Vandermonde matrix is nonsingular, a contradiction. Allowing the normalization to discard some coordinates only strengthens the result for the original highest-order poles.
 
 Run `node PoleMomentsAudit.js`; adding `--rescue-witnesses` also prints the 30 source masks. [PoleMomentsAudit.log](PoleMomentsAudit.log) contains the actual run. No nonzero kernel was constructed or excluded in unbounded support size.
+
+Continuation: [PoleNorm.md](PoleNorm.md) gives a strict support shrinkage for a norm and proves why three natural choices of output do not preserve the kernel.
