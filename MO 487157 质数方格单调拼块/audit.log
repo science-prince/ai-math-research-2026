@@ -1,0 +1,13 @@
+Executed independently in the hosted JavaScript runtime. The same source is runnable with Node (node audit.mjs). All assertions passed.
+order {"n":3,"permutationsChecked":6,"diagonalAssignments":54,"wrapChecks":36,"complete":[{"pi":[0,1,2],"word":"00"},{"pi":[2,1,0],"word":"11"}]}
+order {"n":5,"permutationsChecked":120,"diagonalAssignments":3000,"wrapChecks":2400,"complete":[{"pi":[0,1,2,3,4],"word":"0000"},{"pi":[4,3,2,1,0],"word":"1111"}]}
+order {"n":7,"permutationsChecked":5040,"diagonalAssignments":246960,"wrapChecks":211680,"complete":[{"pi":[0,1,2,3,4,5,6],"word":"000000"},{"pi":[6,5,4,3,2,1,0],"word":"111111"}]}
+order {"n":9,"permutationsChecked":362880,"diagonalAssignments":29393280,"wrapChecks":26127360,"complete":[{"pi":[0,1,2,3,4,5,6,7,8],"word":"00000000"},{"pi":[8,7,6,5,4,3,2,1,0],"word":"11111111"}]}
+projections {"p":3,"wordsChecked":2,"distinctProfiles":2,"orientationChecks":16,"frequencies":{"1":2}}
+projections {"p":5,"wordsChecked":14,"distinctProfiles":7,"orientationChecks":112,"frequencies":{"1":12,"2":2}}
+projections {"p":7,"wordsChecked":62,"distinctProfiles":20,"orientationChecks":496,"frequencies":{"1":54,"2":8}}
+projections {"p":11,"wordsChecked":1022,"distinctProfiles":143,"orientationChecks":8176,"frequencies":{"1":930,"2":78,"3":12,"4":2}}
+projections {"p":13,"wordsChecked":4094,"distinctProfiles":376,"orientationChecks":32752,"frequencies":{"1":3780,"2":314}}
+projections {"p":17,"wordsChecked":65534,"distinctProfiles":2583,"orientationChecks":524272,"frequencies":{"1":61680,"2":3784,"3":52,"4":18}}
+projections {"p":19,"wordsChecked":262142,"distinctProfiles":6764,"orientationChecks":2097136,"frequencies":{"1":248346,"2":12896,"3":812,"4":88}}
+elapsed_ms=66933
