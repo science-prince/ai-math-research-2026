@@ -1,0 +1,31 @@
+READY_WEIGHTED_PIN_STREAM 25
+INHERITED_PREFIX 196983 01c895c549893322cd22951a82b1c3f9bff219bbefca7acfe5611e34e6ad4e80 True
+INHERITED_PREFIX 217778 d31d1ba8719e2acb6b4558e155d906adad60ba633261e97f0df1084e1b94a320 True
+INHERITED_PREFIX 237499 b3be2cdd1549afdcb4750ccf404a048963c0939940d47a111f3a27ce3e4f01c6 True
+INHERITED_PREFIX 263507 5cc28abf510f07d30d9bfdf59e17f5c50ae131cfd5b99f5fb18cfbd1dd10a433 True
+EXACT_TEST_SOURCE_SHA256 e762b51f3650bd557b7222f777f41e9ef04ffe53c99feb07dd7dfa5c66ec9cb2 BYTES 271441
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+<stdin>:6600:0: warning: automatically included section variable(s) unused in theorem `Cubic590WeightedMajorant.term_weight_exact_590`:
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cubic590WeightedMajorant.actual_bivariate_complete_determinant_zero_590' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Cubic590WeightedMajorant.merged_coefficient_zero_below_gap_590' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Cubic590WeightedMajorant.term_weight_exact_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590WeightedMajorant.actual_weighted_partial_bound_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590WeightedMajorant.bound_partial_by_majorants_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590WeightedMajorant.actual_determinant_weighted_majorant_590' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RAW_LOG_SHA256 a176a61e37d791e3f1488dc51bd069fab4e45acfd6ee5e0133218c32fac6f8df BYTES 1219
+ELAPSED=45.089221
+EXIT=0
