@@ -1,0 +1,66 @@
+LEAN=4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+THREADS=1 STDIN_ONLY TIMEOUT_SECONDS=18 KILL_GRACE_SECONDS=2
+SOURCE_SHA256=b2a4d4d0abe760fd9de56f13f02953dcf85bfed6eaf08ef3a1ef5853eed414ce
+--- BEGIN ACTUAL LEAN OUTPUT ---
+<stdin>:29:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Field Nat
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:38:11: error(lean.unknownIdentifier): Unknown constant `Lean.Grind.Field.IsOrdered.mul_inv_le_iff_mul_le`
+<stdin>:39:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 * ?a
+in the target expression
+  (K k : Nat) → k < K → Field Nat
+
+F : Type
+inst✝⁵ : Field F
+inst✝⁴ : LE F
+inst✝³ : LT F
+inst✝² : LawfulOrderLT F
+inst✝¹ : IsLinearOrder F
+inst✝ : OrderedRing F
+⊢ (K k : Nat) → k < K → Field Nat
+<stdin>:58:26: error: unsolved goals
+F : Type
+inst✝⁵ : Field F
+inst✝⁴ : LE F
+inst✝³ : LT F
+inst✝² : LawfulOrderLT F
+inst✝¹ : IsLinearOrder F
+inst✝ : OrderedRing F
+K k : Nat
+hk : k < K
+W : F := ↑(2 * K)
+Q : F := ↑(blockRemain K k)
+J : F := ↑(blockIndex K k)
+Kf : F := ↑K
+kf : F := ↑k
+T : F := 10
+K0p : 0 < Kf
+Wp : 0 < W
+Tp : 0 < T
+Dp : 0 < W * T
+invK : Kf⁻¹ * Kf = 1
+invW : W⁻¹ * W = 1
+invT : T⁻¹ * T = 1
+⊢ OfNat.ofNat (2 * K) = 2 * OfNat.ofNat K
+<stdin>:62:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  OfNat.ofNat (blockRemain K k + 2 * K * blockIndex K k) = OfNat.ofNat (20 * k)
+but is expected to have type
+  OfNat.ofNat (blockRemain K k) + OfNat.ofNat (2 * K) * OfNat.ofNat (blockIndex K k) = 20 * OfNat.ofNat k
+<stdin>:58:45: warning: This simp argument is unused:
+  Semiring.natCast_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [W, Kf, Semiring.natCast_eq_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Cubic645Barycentric.canonical_interp_indices' depends on axioms: [propext, Quot.sound]
+<stdin>:110:14: error(lean.unknownIdentifier): Unknown constant `canonical_interp_weight`
+'Cubic645Barycentric.grade_is_barycentric' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645Barycentric.scaled_lerp_barycentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Barycentric.affine_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT=1 WALL_NS=1897191263

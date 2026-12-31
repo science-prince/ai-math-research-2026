@@ -1,0 +1,11 @@
+LEAN=4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+THREADS=1 STDIN_ONLY TIMEOUT_SECONDS=18 KILL_GRACE_SECONDS=2
+SOURCE_SHA256=fe1952626190af1e43ee6ff81b91079f699e26c1234c60676f5842cefc7c59d8
+--- BEGIN ACTUAL LEAN OUTPUT ---
+'Cubic645Barycentric.canonical_interp_indices' depends on axioms: [propext, Quot.sound]
+'Cubic645Barycentric.canonical_interp_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Barycentric.grade_is_barycentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Barycentric.scaled_lerp_barycentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Barycentric.affine_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT=0 WALL_NS=3975453965
