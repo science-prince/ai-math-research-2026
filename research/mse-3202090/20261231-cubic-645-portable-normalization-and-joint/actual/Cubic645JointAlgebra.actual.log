@@ -1,0 +1,39 @@
+<stdin>:20:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645JointAlgebra.zero_pow`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:25:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645JointAlgebra.exp_nat_mul`:
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:104:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645JointAlgebra.product_split`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:110:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645JointAlgebra.exp_sum`:
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cubic645JointAlgebra.point_joint_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645JointAlgebra.joint_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0 WALL_NS=2126736932

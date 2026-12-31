@@ -1,0 +1,23 @@
+<stdin>:14:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645NormalizationAlgebra.cast_sum`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:19:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645NormalizationAlgebra.scaled_sum`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cubic645NormalizationAlgebra.rows_from_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645NormalizationAlgebra.columns_from_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0 WALL_NS=2297311733

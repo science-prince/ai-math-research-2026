@@ -1,0 +1,117 @@
+import Cubic645ActualRowBudget
+import Cubic645TangentPotential
+import Cubic645ColumnMoment
+import Cubic645NormalizationAlgebra
+import ConcreteMinorSandwich
+import Mathlib.Tactic
+
+/- V2, UNRUN Mathlib geometry interface. The exact integer-to-field
+   row and column normalization is already checked in Init. -/
+noncomputable section
+namespace Cubic645NormalizedBudget
+
+open Cubic645ActualRowBudget Cubic645TangentPotential Cubic645TangentTable Cubic645DiscreteRow
+open Cubic645ColumnMoment (W signedCoord moment_eq_coordinate_square normalized_column_penalty_645)
+open CubicMoment675ActualColumns (valCol momentValue)
+open CubicCanonicalArchCapacity (rowDegree rowPhase)
+open CubicCanonicalArchMajorant (centerW)
+open CubicArchArgumentBridge (columnZ)
+open CubicPermutationWindow (SignedPermutation)
+
+def rowI {K : Nat} (i : Fin (K*6)) : ℝ :=
+  interp (phaseClass (rowPhase (K:=K) (L:=6) i)) K (rowDegree (K:=K) (L:=6) i)
+
+theorem actual_interp_sum (K : Nat) (hK : 9851<K) :
+    ((List.finRange (K*6)).map (rowI (K:=K))).sum<(602610/1000000:ℝ)*((K*6:Nat):ℝ) := by
+  let xs := List.finRange (K*6)
+  let f := fun i : Fin (K*6)=>lerp (2*K) (table (phaseClass (i.val%6))) (20*(i.val/6))
+  have H := Cubic645NormalizationAlgebra.rows_from_integer (F:=ℝ) K (xs.map f)
+    (by omega) (actual_row_total_strict K hK)
+  change (xs.map (fun i=>(f i:ℝ)/((2*(K:ℝ))*1000000))).sum <_
+  simpa only [List.map_map,Function.comp_def,div_eq_mul_inv] using H
+
+def halfWidth (R S m : Nat) : ℝ := (W R S m:ℝ)/2
+
+def ctr (R S m : Nat) : ℂ := (halfWidth R S m:ℂ)
+
+theorem halfWidth_positive (R S m : Nat) (hR : 43≤ R) (hS : 1≤ S) (hm : 0<m) :
+    0<halfWidth R S m := by
+  have e : (0:Int)<(R:Int)-1 := by omega
+  have f : (0:Int)<(m:Int) := by omega
+  have g := Int.mul_pos e f
+  have hp : 0<W R S m := by unfold W; omega
+  have h : (0:ℝ)<(W R S m:ℝ) := by exact_mod_cast hp
+  exact div_pos h (by norm_num)
+
+def vcol {K R S : Nat} (m : Nat) (cols : Fin (K*6)→Fin R×Fin S) (i : Fin (K*6)) : ℝ :=
+  ‖centerW m (ctr R S m) cols i‖/halfWidth R S m
+
+theorem vcol_nonnegative {K R S : Nat} (m : Nat) (cols : Fin (K*6)→Fin R×Fin S)
+    (wh : 0<halfWidth R S m) (i : Fin (K*6)) : 0≤ vcol m cols i :=
+  div_nonneg (norm_nonneg _) wh.le
+
+theorem vcol_exact {K R S : Nat} (m : Nat) (cols : Fin (K*6)→Fin R×Fin S)
+    (wh : 0<halfWidth R S m) (i : Fin (K*6)) :
+    ‖centerW m (ctr R S m) cols i‖=halfWidth R S m*vcol m cols i := by
+  unfold vcol
+  field_simp [wh.ne'] <;> ring
+
+theorem literal_centered_col_eq {K R S : Nat}
+    (m : Nat) (cols : Fin (K*6)→Fin R×Fin S) (i : Fin (K*6)) :
+    centerW m (ctr R S m) cols i=((((signedCoord R S m (valCol cols i):Int):ℝ)/2:ℝ):ℂ) := by
+  change (((cols i).1.val*m+(cols i).2.val:Nat):ℂ)-Complex.ofReal (halfWidth R S m)=_
+  rw [←Complex.ofReal_natCast,←Complex.ofReal_sub]
+  apply congrArg Complex.ofReal
+  unfold halfWidth W signedCoord valCol CubicMoment675Recurrence.center
+  push_cast
+  ring
+
+theorem vcol_square {K R S : Nat} (m : Nat) (cols : Fin (K*6)→Fin R×Fin S)
+    (wh : 0<halfWidth R S m) (i : Fin (K*6)) :
+    (vcol m cols i)^2=(momentValue R S m (valCol cols i):ℝ)/(W R S m:ℝ)^2 := by
+  have Wp : (0:ℝ)<(W R S m:ℝ) := by
+    change 0<(W R S m:ℝ)/2 at wh
+    linarith only [wh]
+  unfold vcol
+  rw [literal_centered_col_eq,Complex.norm_real,Real.norm_eq_abs,abs_div,
+    abs_of_pos (by norm_num : (0:ℝ)<2)]
+  change ((|(signedCoord R S m (valCol cols i):ℝ)|/2)/((W R S m:ℝ)/2))^2=_
+  have e : (|(signedCoord R S m (valCol cols i):ℝ)|/2)/((W R S m:ℝ)/2)=
+      |(signedCoord R S m (valCol cols i):ℝ)|/(W R S m:ℝ) := by
+    field_simp [Wp.ne'] <;> ring
+  rw [e,div_pow,sq_abs]
+  congr 1
+  rw [moment_eq_coordinate_square,Int.cast_mul,pow_two]
+
+theorem ordered_column_penalty {K R S : Nat} (m : Nat)
+    (cols : Fin (K*6)→Fin R×Fin S) (inj : Function.Injective cols)
+    (p : SignedPermutation (K*6))
+    (hK : 0<K) (hR : 43≤ R) (hS : 1≤ S) (hSm : S≤ m)
+    (density : (100000000:Int)*(R:Int)*(S:Int)<102858837*(((K*6:Nat):Int))) :
+    (279/50:ℝ)*((List.finRange (K*6)).map (fun i=>(vcol m cols (p.fn i))^2)).sum<
+      (2004278/1000000:ℝ)*((K*6:Nat):ℝ) := by
+  let xs := List.finRange (K*6)
+  let pick := fun i : Fin (K*6)=>cols (p.fn i)
+  let M := fun i : Fin (K*6)=>momentValue R S m (valCol pick i)
+  let Sq := (W R S m:ℝ)^2
+  have wh := halfWidth_positive R S m hR hS (by omega)
+  have hp₁ : (0:Int)<(R:Int)-1 := by omega
+  have hp₂ : (0:Int)<(m:Int) := by omega
+  have hp₃ := Int.mul_pos hp₁ hp₂
+  have Wp : 0 < W R S m := by unfold W; omega
+  have hv (i : Fin (K*6)) : (vcol m cols (p.fn i))^2=(M i:ℝ)/Sq :=
+    vcol_square m cols wh (p.fn i)
+  have intB := normalized_column_penalty_645 m pick (inj.comp p.inj)
+    (by omega) hR hS hSm density
+  have H := Cubic645NormalizationAlgebra.columns_from_integer (F:=ℝ) K (xs.map M)
+    (W R S m) Wp intB
+  change (279/50:ℝ)*(xs.map (fun i=>(vcol m cols (p.fn i))^2)).sum <_
+  rw [show (xs.map (fun i=>(vcol m cols (p.fn i))^2))=
+      (xs.map (fun i=>(M i:ℝ)/Sq)) from List.map_congr_left (fun i _=>hv i)]
+  simpa only [List.map_map,Function.comp_def,Sq,div_eq_mul_inv] using H
+
+#print axioms actual_interp_sum
+#print axioms literal_centered_col_eq
+#print axioms ordered_column_penalty
+
+end Cubic645NormalizedBudget

@@ -1,0 +1,109 @@
+{
+  "status": "Two independent generic Init modules passed. Both concrete V2 drafts are UNRUN. No new CI runner or job.",
+  "Lean": {
+    "version": "4.33.1",
+    "sha": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "base": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+  "Mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "replay_order_before_these": "Requires accepted old 840 context and canonical row/column modules; concrete tangent V4 is still outstanding.",
+  "portable": {
+    "Cubic645NormalizationAlgebra": {
+      "sha256": "b94da4c04aca2a53534bf25a0c1dcb4cb6a620c9538bbea94e47aa615961a5a8",
+      "imports": [
+        "Init"
+      ],
+      "actual_s": 2.297311733,
+      "audit": [
+        "rows_from_integer",
+        "columns_from_integer"
+      ],
+      "hypotheses": "Positive width and K where required, precise integer List.sum input bounds; no column geometry assumed."
+    },
+    "Cubic645JointAlgebra": {
+      "sha256": "650d2bab6e6d231afbc684ae8a2ef850ac972166d33e99800fc1131bca3da065",
+      "imports": [
+        "Init"
+      ],
+      "actual_s": 2.126736932,
+      "audit": [
+        "point_joint_factor",
+        "joint_of_products"
+      ],
+      "hypotheses": "Explicit exp/log laws, input positivity and attained tangent/row bounds, abstract finite products only."
+    }
+  },
+  "drafts": {
+    "Cubic645NormalizedBudget": {
+      "sha256": "eaec7a408a0866a4e6c80099d53e0a0013a9db516e32a64ca012a09561211292",
+      "imports": [
+        "Cubic645ActualRowBudget",
+        "Cubic645TangentPotential",
+        "Cubic645ColumnMoment",
+        "Cubic645NormalizationAlgebra",
+        "ConcreteMinorSandwich",
+        "Mathlib.Tactic"
+      ],
+      "oldRefs": {
+        "Cubic645ActualRowBudget": {
+          "file": "verified/Cubic645ActualRowBudget.lean",
+          "status": "Init fragment checked with exact endpoint definitions",
+          "imports": [
+            "Cubic645EndpointNumerics"
+          ],
+          "min_audits": 3,
+          "max_seconds": 45,
+          "sha256": "2993e67c4f015d80711427c2bcda21838e71d427a3360b3202ab41264efdcb9f"
+        },
+        "Cubic645ColumnMoment": {
+          "file": "verified/Cubic645ColumnMoment.lean",
+          "status": "Init fragment checked in slim replay",
+          "imports": [
+            "Cubic645MomentBase"
+          ],
+          "min_audits": 5,
+          "max_seconds": 45,
+          "sha256": "ed0f4db201b9aef7b8fe92eb4722787ea542d7be9e6f3b754af4756862eb1ae6"
+        },
+        "ConcreteMinorSandwich": {
+          "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+          "path": "research/mse-3202090/20261231-cubic-concrete-joint-v3/ConcreteMinorSandwich.lean",
+          "status": "unchanged 840 source in sealed manifest",
+          "imports": [
+            "ConcreteRoots",
+            "ConcreteTaylor",
+            "Mathlib.Tactic"
+          ],
+          "sha256": "6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9",
+          "min_audits": 10,
+          "max_seconds": 45
+        }
+      },
+      "tangentV4Ref": "d9fcbbdb48392b7056f32aeef60235edf200b3ea"
+    },
+    "Cubic645RealJoint": {
+      "sha256": "c688605b46960110c58ad510b4f05af72ab2be95bc213f1c9f9cf996aa05b366",
+      "imports": [
+        "Cubic645NormalizedBudget",
+        "Cubic645JointAlgebra",
+        "ConcreteMinorSandwich",
+        "Mathlib.Tactic"
+      ],
+      "oldRefs": {
+        "ConcreteMinorSandwich": {
+          "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+          "path": "research/mse-3202090/20261231-cubic-concrete-joint-v3/ConcreteMinorSandwich.lean",
+          "status": "unchanged 840 source in sealed manifest",
+          "imports": [
+            "ConcreteRoots",
+            "ConcreteTaylor",
+            "Mathlib.Tactic"
+          ],
+          "sha256": "6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9",
+          "min_audits": 10,
+          "max_seconds": 45
+        }
+      }
+    }
+  }
+}

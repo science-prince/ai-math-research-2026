@@ -1,0 +1,155 @@
+<stdin>:14:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645NormalizationAlgebra.cast_sum`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:19:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645NormalizationAlgebra.scaled_sum`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:42:4: error: Type mismatch: After simplification, term
+  v
+ has type
+  ↑xs.sum < ↑7231320 * ↑K * ↑K
+but is expected to have type
+  ↑xs.sum < 7231320 * ↑K * ↑K
+<stdin>:47:4: error: `grind` failed
+case grind.2
+F : Type
+inst : Field F
+inst_1 : LE F
+inst_2 : LT F
+inst_3 : LawfulOrderLT F
+inst_4 : IsLinearOrder F
+inst_5 : OrderedRing F
+K : Nat
+xs : List Int
+Kp : 0 < K
+h : xs.sum < 7231320 * ↑K * ↑K
+D : F := 2 * ↑K * 1000000
+kp : 0 < ↑K
+hd : 0 < D
+ic : D⁻¹ * D = 1
+c : 1000000⁻¹ * 1000000 = 1
+B : ↑xs.sum < 7231320 * ↑K * ↑K
+h_1 :
+  ¬602610 * 1000000⁻¹ * OfNat.ofNat (K * 6) * (2 * OfNat.ofNat K * 1000000) = 7231320 * OfNat.ofNat K * OfNat.ofNat K
+h_2 : ¬2 * ↑K * 1000000 = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] LawfulOrderLT F
+    [prop] IsLinearOrder F
+    [prop] OrderedRing F
+    [prop] 1 ≤ K
+    [prop] xs.sum + -1 * (7231320 * ↑K * ↑K) + 1 ≤ 0
+    [prop] 0 < ↑K
+    [prop] 0 < 2 * ↑K * 1000000
+    [prop] (2 * ↑K * 1000000)⁻¹ * (2 * ↑K * 1000000) = 1
+    [prop] if 2 * ↑K * 1000000 = 0 then (2 * ↑K * 1000000)⁻¹ = 0 else 2 * ↑K * 1000000 * (2 * ↑K * 1000000)⁻¹ = 1
+    [prop] 1000000⁻¹ * 1000000 = 1
+    [prop] 1000000 * 1000000⁻¹ = 1
+    [prop] IntCast.intCast xs.sum < 7231320 * ↑K * ↑K
+    [prop] ¬602610 * 1000000⁻¹ * OfNat.ofNat (K * 6) * (2 * OfNat.ofNat K * 1000000) =
+            7231320 * OfNat.ofNat K * OfNat.ofNat K
+    [prop] 0 ≤ ↑K
+    [prop] 0 ≤ ↑K
+    [prop] 0 ≤ ↑K
+    [prop] ¬2 * ↑K * 1000000 = 0
+    [prop] 0 ≤ ↑K
+  [eqc] True propositions
+    [prop] IsLinearOrder F
+    [prop] IsPreorder F
+    [prop] 2 * ↑K * 1000000 * (2 * ↑K * 1000000)⁻¹ = 1
+    [prop] LawfulOrderLT F
+    [prop] 0 ≤ ↑K
+    [prop] xs.sum + -1 * (7231320 * ↑K * ↑K) + 1 ≤ 0
+    [prop] 1 ≤ K
+    [prop] IntCast.intCast xs.sum < 7231320 * ↑K * ↑K
+    [prop] 0 < ↑K
+    [prop] 0 < 2 * ↑K * 1000000
+    [prop] OrderedRing F
+    [prop] if 2 * ↑K * 1000000 = 0 then (2 * ↑K * 1000000)⁻¹ = 0 else 2 * ↑K * 1000000 * (2 * ↑K * 1000000)⁻¹ = 1
+  [eqc] False propositions
+    [prop] 2 * ↑K * 1000000 = 0
+    [prop] 602610 * 1000000⁻¹ * OfNat.ofNat (K * 6) * (2 * OfNat.ofNat K * 1000000) =
+          7231320 * OfNat.ofNat K * OfNat.ofNat K
+  [eqc] Equivalence classes
+    [eqc] {1,
+        1000000⁻¹ * 1000000,
+        (2 * ↑K * 1000000)⁻¹ * (2 * ↑K * 1000000),
+        1000000 * 1000000⁻¹,
+        2 * ↑K * 1000000 * (2 * ↑K * 1000000)⁻¹,
+        (602610 * 1000000⁻¹ * OfNat.ofNat (K * 6) * (2 * OfNat.ofNat K * 1000000) -
+            7231320 * OfNat.ofNat K * OfNat.ofNat K) *
+          (602610 * 1000000⁻¹ * OfNat.ofNat (K * 6) * (2 * OfNat.ofNat K * 1000000) -
+              7231320 * OfNat.ofNat K * OfNat.ofNat K)⁻¹}
+  [cases] Case analyses
+    [cases] [2/2]: if 2 * ↑K * 1000000 = 0 then (2 * ↑K * 1000000)⁻¹ = 0
+        else 2 * ↑K * 1000000 * (2 * ↑K * 1000000)⁻¹ = 1
+      [cases] source: Initial goal
+  [cutsat] Assignment satisfying linear constraints
+    [assign] K := 1
+    [assign] xs.sum := 0
+    [assign] 「↑K ^ 2」 := 1
+  [linarith] Linarith assignment for `F`
+    [assign] D := 2
+    [assign] 「IntCast.intCast xs.sum」 := -1
+    [assign] 「↑K ^ 2」 := 0
+    [assign] 「OfNat.ofNat K ^ 2」 := 1
+  [ring] Ring `F`
+    [basis] Basis
+      [_] 1205220 *
+                  (OfNat.ofNat (K * 6) * OfNat.ofNat K *
+                    (602610 * 1000000⁻¹ * OfNat.ofNat (K * 6) * (2 * OfNat.ofNat K * 1000000) -
+                        7231320 * OfNat.ofNat K * OfNat.ofNat K)⁻¹) +
+                -7231320 *
+                  (OfNat.ofNat K ^ 2 *
+                    (602610 * 1000000⁻¹ * OfNat.ofNat (K * 6) * (2 * OfNat.ofNat K * 1000000) -
+                        7231320 * OfNat.ofNat K * OfNat.ofNat K)⁻¹) +
+              -1 =
+            0
+      [_] 2000000 * (↑K * (2 * ↑K * 1000000)⁻¹) + -1 = 0
+      [_] 1000000 * 1000000⁻¹ + -1 = 0
+[grind] Issues
+  [issue] ring term with unexpected instance
+        OfNat.ofNat (K * 6)
+  [issue] ring term with unexpected instance
+        OfNat.ofNat K
+  [issue] ring term with unexpected instance
+        OfNat.ofNat K
+  [issue] ring term with unexpected instance
+        OfNat.ofNat K
+  [issue] ring term with unexpected instance
+        OfNat.ofNat (K * 6)
+  [issue] ring term with unexpected instance
+        OfNat.ofNat K
+  [issue] ring term with unexpected instance
+        OfNat.ofNat K
+<stdin>:46:15: warning: This simp argument is unused:
+  Semiring.natCast_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Semiring.natCast_eq_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:81:2: error: Type mismatch: After simplification, term
+  H
+ has type
+  ↑279 * ↑1000000 * ↑xs.sum < ↑2004278 * ↑50 * ↑(K * 6) * ↑W ^ 2
+but is expected to have type
+  279 * 1000000 * ↑xs.sum < 2004278 * 50 * ↑(K * 6) * ↑W ^ 2
+'Cubic645NormalizationAlgebra.rows_from_integer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645NormalizationAlgebra.columns_from_integer' depends on axioms: [sorryAx]
+EXIT=1 WALL_NS=2217944068
