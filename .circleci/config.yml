@@ -1,25 +1,25 @@
 version: 2.1
 jobs:
-  cubic_590_stage_a:
+  cubic_590_stage_b1:
     docker:
       - image: cimg/python:3.12
     resource_class: large
     steps:
       - checkout
       - run:
-          name: 590 analytic scalars, seven exact prerequisite modules only
+          name: 590 B1 indexed tangents, geometry, radius and error; no determinant aggregate
           no_output_timeout: 2m
           command: |
             set -o pipefail
-            d=ci/deeper-590-stage-a-20261231/verdicts
+            d=ci/deeper-590-stage-b1-20261231/verdicts
             mkdir -p "$d"
-            timeout --signal=TERM --kill-after=2s 147s bash ci/deeper-590-stage-a-20261231/run.sh 2>&1 | tee "$d/whole.console.log"
+            timeout --signal=TERM --kill-after=2s 207s bash ci/deeper-590-stage-b1-20261231/run.sh 2>&1 | tee "$d/whole.console.log"
       - store_artifacts:
-          path: ci/deeper-590-stage-a-20261231/verdicts
+          path: ci/deeper-590-stage-b1-20261231/verdicts
 workflows:
-  deeper-590-stage-a-once:
+  deeper-590-stage-b1-once:
     jobs:
-      - cubic_590_stage_a:
+      - cubic_590_stage_b1:
           filters:
             branches:
               only: ci/deeper-mathlib-20261230
