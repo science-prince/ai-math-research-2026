@@ -1,0 +1,35 @@
+/tmp/tmp.E17PZV1oup/src/Cubic750YoungProduct.lean:76:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.exp (-?x)
+in the target expression
+  C ≤ Real.exp (-3 / 5)
+
+v : ℝ
+hv : 0 ≤ v
+C : ℝ := 27 / 50
+C0 : 0 < C
+⊢ C ≤ Real.exp (-3 / 5)
+/tmp/tmp.E17PZV1oup/src/Cubic750YoungProduct.lean:83:36: error: Application type mismatch: The argument
+  e1
+has type
+  v ^ 2 / C - 1 + 1 ≤ Real.exp (v ^ 2 / C - 1)
+but is expected to have type
+  v ^ 2 / C - 1 + 1 ≤ Real.exp (C * (v ^ 2 / C - 1 + 1) / C - 1)
+in the application
+  mul_le_mul_of_nonneg_left e1
+/tmp/tmp.E17PZV1oup/src/Cubic750YoungProduct.lean:72:42: error: unsolved goals
+v : ℝ
+hv : 0 ≤ v
+C : ℝ := 27 / 50
+C0 : 0 < C
+hC : C ≤ Real.exp (-3 / 5)
+e1 : v ^ 2 / C - 1 + 1 ≤ Real.exp (v ^ 2 / C - 1)
+lin : v ^ 2 ≤ C * Real.exp (v ^ 2 / C - 1)
+e2 : C * Real.exp (v ^ 2 / C - 1) ≤ Real.exp (-3 / 5) * Real.exp (v ^ 2 / C - 1)
+sq : v ^ 2 ≤ Real.exp ((v ^ 2 / C - 8 / 5) / 2) ^ 2
+h : Real.exp ((v ^ 2 / (27 / 50) - 8 / 5) / 2) < v
+⊢ False
+'Cubic750YoungProduct.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.weighted_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.exp_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.product_discount' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Cubic750YoungProduct ACTUAL_EXIT=1 TEE_EXIT=0 NANOSEC=5504146904

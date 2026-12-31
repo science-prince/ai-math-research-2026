@@ -1,0 +1,16 @@
+# Original CircleCI artifact links
+
+- [Cubic750YoungProduct.actual.log](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/Cubic750YoungProduct.actual.log)
+- [status.txt](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/status.txt)
+- [ConcreteLogEndpoint.actual.log](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/ConcreteLogEndpoint.actual.log)
+- [Cubic750IntegerMoments.actual.log](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/Cubic750IntegerMoments.actual.log)
+- [dep-pins.txt](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/dep-pins.txt)
+- [source-receipt.txt](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/source-receipt.txt)
+- [toolchain.txt](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/toolchain.txt)
+- [lean-sha.txt](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/lean-sha.txt)
+- [FrozenFileBytes.actual.log](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/FrozenFileBytes.actual.log)
+- [LeanDownload.actual.log](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/LeanDownload.actual.log)
+- [LeanUnpack.actual.log](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/LeanUnpack.actual.log)
+- [FormalConjecturesPin.actual.log](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/FormalConjecturesPin.actual.log)
+- [MathlibCache.actual.log](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/MathlibCache.actual.log)
+- [whole.console.log](https://output.circle-artifacts.com/output/job/842e5dbc-8c02-453f-8861-0d0b62f210c1/artifacts/0/ci/deeper-750-20261231/verdicts/whole.console.log)
