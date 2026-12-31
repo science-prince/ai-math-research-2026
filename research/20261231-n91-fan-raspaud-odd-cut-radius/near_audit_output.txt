@@ -1,0 +1,16 @@
+2026-12-31, exact local audits; no network jobs.
+
+PYTHON (ports plus all 3-edge deletions for h=5,7) EXIT 0
+h=5 n=22 all-P odd sizes=[5, 7], x-tight cut count=24, bad overlap=7 (whole B cut)
+h=7 n=30 all-P odd sizes=[7, 9], x-tight cut count=32, bad overlap=9 (whole B cut)
+h=9 n=38 all-P odd sizes=[9, 11], x-tight cut count=40, bad overlap=11 (whole B cut)
+h=11 n=46 all-P odd sizes=[11, 13], x-tight cut count=48, bad overlap=13 (whole B cut)
+h=15 n=62 all-P odd sizes=[15, 17], x-tight cut count=64, bad overlap=17 (whole B cut)
+PASS
+
+NODE (complete 2^20 odd shores h=5) EXIT 0
+PASS: all 1048576 odd shores up to complement, minimum capacity=5, tight cuts=24, pure odd cuts=2, Q extends none across its size-7 whole cut.
+
+LEAN 4.33.1 Init --stdin --threads=1 (two scalar implications only) EXIT 0
+'FanRaspaudNearFace.main' depends on axioms: [propext, Quot.sound]
+'FanRaspaudNearFace.smallOverlapForcesSaturation' depends on axioms: [propext, Quot.sound]
