@@ -1,0 +1,97 @@
+--- Cubic590NormalizedBudget.V3.lean
++++ Cubic590NormalizedBudget.V4.lean
+@@ -26,6 +26,17 @@
+ 
+ def rowI {K : Nat} (i : Fin (K*5)) : ℝ :=
+   interp (phaseAt (i.val%5)) K (i.val/5)
++
++private theorem rowUpper_endpoint_repr (r : Fin 3) :
++    rowUpper r=(trapNum r:Rat)/40000000+
++      ((table r 0:Rat)-(table r 20:Rat))/(1000000*K0) := by
++  have L : table r 0=upper r (0:Fin 21) := by
++    refine (table_at_node r 0 (by decide)).trans ?_
++    exact congrArg (upper r) (Fin.ext (by decide +kernel))
++  have U : table r 20=upper r (20:Fin 21) := by
++    refine (table_at_node r 20 (by decide)).trans ?_
++    exact congrArg (upper r) (Fin.ext (by decide +kernel))
++  simp only [L,U,rowUpper]
+ 
+ theorem per_row_normalized (r : Fin 3) (K : Nat) (hk : 9546<K) :
+     (rowTotal r K:ℝ)/(2*(K:ℝ)*1000000)≤(K:ℝ)*(rowUpper r:ℝ) := by
+@@ -49,18 +60,20 @@
+     ring
+   have hscale : (1:ℝ)≤(K:ℝ)/9546 :=
+     (le_div_iff₀ (by norm_num : (0:ℝ)<9546)).mpr (by simpa only [one_mul] using KL)
+-  have hdebt := mul_le_mul_of_nonneg_left hscale (div_nonneg d0 (by norm_num : (0:ℝ)≤1000000))
++  have hdebt : d/1000000≤(d/1000000)*((K:ℝ)/9546) := by
++    have hD := mul_le_mul_of_nonneg_left hscale
++      (div_nonneg d0 (by norm_num : (0:ℝ)≤1000000))
++    simpa only [mul_one] using hD
+   have re : (rowUpper r:ℝ)=(trapNum r:ℝ)/40000000+d/(1000000*(9546:ℝ)) := by
+-    have L := table_at_node r 0 (by decide : (0:Nat)≤20)
+-    have U := table_at_node r 20 (by decide)
+-    simp only [d,L,U,rowUpper,K0,Rat.cast_add,Rat.cast_sub,Rat.cast_mul,Rat.cast_div,
+-      Rat.cast_intCast,Rat.cast_ofNat]
+-  rw [re]
+-  refine b1.trans (?_ : _≤_)
++    have eqn := congrArg (fun y : Rat => (y:ℝ)) (rowUpper_endpoint_repr r)
++    simpa only [d,K0,Rat.cast_add,Rat.cast_sub,Rat.cast_mul,Rat.cast_div,
++      Rat.cast_intCast,Rat.cast_ofNat] using eqn
+   calc
++    (rowTotal r K:ℝ)/(2*(K:ℝ)*1000000) ≤
++        (K:ℝ)*((trapNum r:ℝ)/40000000)+d/1000000 := b1
+     _ ≤ (K:ℝ)*((trapNum r:ℝ)/40000000)+(d/1000000)*((K:ℝ)/9546) :=
+-      add_le_add_left (by simpa only [mul_one] using hdebt) _
+-    _ = _ := by ring
++      add_le_add (le_refl _) hdebt
++    _ = (K:ℝ)*(rowUpper r:ℝ) := by rw [re]; ring
+ 
+ theorem actual_interp_sum (K : Nat) (hK : 9546<K) :
+     ((List.finRange (K*5)).map (rowI (K:=K))).sum≤((K*5:Nat):ℝ)*(rowMean:ℝ) := by
+@@ -163,7 +176,10 @@
+   have sp0 : (0:ℝ)≤(sPlus:ℝ) := Rat.cast_nonneg.mpr (by decide +kernel : (0:Rat)≤sPlus)
+   have east := mul_le_mul_of_nonneg_left W (div_nonneg sp0 (by norm_num : (0:ℝ)≤34))
+   have E : (sPlus:ℝ)*(m:ℝ)≤((sPlus:ℝ)/34)*(width R S m:ℝ) := by
+-    convert east using 1 <;> ring
++    calc
++      (sPlus:ℝ)*(m:ℝ) = ((sPlus:ℝ)/34)*(34*(m:ℝ)) := by
++        rw [←mul_assoc, div_mul_cancel₀ _ (by norm_num : (34:ℝ)≠0)]
++      _ ≤ ((sPlus:ℝ)/34)*(width R S m:ℝ) := east
+   apply (div_le_iff₀ wp).mpr
+   exact (sub_le_self _ zero_le_one).trans (sGate.trans E)
+ 
+@@ -191,9 +207,12 @@
+   have h : (68:ℝ)*((xs.map U).sum:ℝ)≤n*(35*W+33*d) := by
+     change 68*((xs.map U).sum:ℝ)≤(R:ℝ)*(S:ℝ)*(35*(width R S m:ℝ)+33*((S:ℝ)-1))
+     exact_mod_cast hi
++  have jCast : (102:ℝ)*((xs.map V).sum:ℝ)≤
++      36*(R:ℝ)*(S:ℝ)*(width R S m:ℝ)^2 := by
++    exact_mod_cast hj
+   have j : (102:ℝ)*((xs.map V).sum:ℝ)≤36*n*W^2 := by
+-    change 102*((xs.map V).sum:ℝ)≤36*(R:ℝ)*(S:ℝ)*(width R S m:ℝ)^2
+-    exact_mod_cast hj
++    dsimp only [n,W]
++    simpa only [mul_assoc] using jCast
+   have first_eq (i : Fin (K*5)) : vcol m cols (perm i)=(U i:ℝ)/W :=
+     vcol_abs m cols wh (perm i)
+   have second_eq (i : Fin (K*5)) : (vcol m cols (perm i))^2=(V i:ℝ)/W^2 :=
+@@ -207,7 +226,8 @@
+   constructor
+   · rw [show (xs.map (fun i=>vcol m cols (perm i)))=(xs.map (fun i=>(U i:ℝ)/W))
+         from List.map_congr_left (fun i _=>first_eq i),sum_div,←cast_sum]
+-    have bound := (le_div_iff₀ (by norm_num : (0:ℝ)<68)).mpr (by simpa only [mul_comm] using h)
++    have bound : ((xs.map U).sum:ℝ)≤n*(35*W+33*d)/68 :=
++      (le_div_iff₀' (by norm_num : (0:ℝ)<68)).mpr h
+     have sD : d/W≤(sPlus:ℝ)/34 := normalized_width_debt R S m hR hS hm sGate
+     have sE : 35/68+(33/68:ℝ)*(d/W)≤(E0:ℝ) := by
+       rw [HE]
+@@ -219,7 +239,8 @@
+       _ ≤ _ := mul_le_mul_of_nonneg_left sE n0
+   · rw [show (xs.map (fun i=>(vcol m cols (perm i))^2))=(xs.map (fun i=>(V i:ℝ)/W^2))
+         from List.map_congr_left (fun i _=>second_eq i),sum_div,←cast_sum]
+-    have bound := (le_div_iff₀ (by norm_num : (0:ℝ)<102)).mpr (by simpa only [mul_comm] using j)
++    have bound : ((xs.map V).sum:ℝ)≤(36*n*W^2)/102 :=
++      (le_div_iff₀' (by norm_num : (0:ℝ)<102)).mpr j
+     calc
+       _ ≤ (36*n*W^2/102)/W^2 := div_le_div_of_nonneg_right bound (sq_nonneg _)
+       _ = _ := by rw [HD]; field_simp [wp.ne'] <;> ring

@@ -1,0 +1,1001 @@
+import Init
+
+namespace Cubic645DiscreteRow
+
+def finiteSum (n : Nat) (f : Nat→Int) : Int :=
+  ((List.range n).map f).sum
+
+theorem finiteSum_succ (n : Nat) (f : Nat→Int) :
+    finiteSum (n+1) f=finiteSum n f+f n := by
+  simp only [finiteSum,List.range_succ,List.map_append,List.sum_append_int,
+    List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Int.add_zero]
+
+theorem finiteSum_add (a b : Nat) (f : Nat→Int) :
+    finiteSum (a+b) f=finiteSum a f+finiteSum b (fun j=>f (a+j)) := by
+  simp only [finiteSum,List.range_add,List.map_append,List.sum_append_int,List.map_map,Function.comp_def]
+
+theorem finiteSum_const (n : Nat) (c : Int) :
+    finiteSum n (fun _=>c)=(n:Int)*c := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ,ih,Int.natCast_succ]
+    grind only
+
+theorem finiteSum_scale (n : Nat) (f : Nat→Int) (c : Int) :
+    finiteSum n (fun i=>c*f i)=c*finiteSum n f := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ n (fun i=>c*f i),finiteSum_succ n f,ih,Int.mul_add]
+
+theorem finiteSum_mono (n : Nat) (f g : Nat→Int) (h : ∀ j<n, f j≤g j) :
+    finiteSum n f≤finiteSum n g := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ n f,finiteSum_succ n g]
+    exact Int.add_le_add (ih (fun j hj=> h j (by omega))) (h n (by omega))
+
+theorem finiteSum_blocks (k w : Nat) (f : Nat→Int) :
+    finiteSum (k*w) f=finiteSum k (fun i=>finiteSum w (fun j=>f (i*w+j))) := by
+  induction k with
+  | zero => simp [finiteSum]
+  | succ k ih =>
+    change finiteSum ((k+1)*w) f=finiteSum (k+1) (fun i=>finiteSum w (fun j=>f (i*w+j)))
+    rw [Nat.add_mul,Nat.one_mul,finiteSum_add,finiteSum_succ,ih]
+
+theorem finiteSum_shift (k : Nat) (f : Nat→Int) :
+    finiteSum k f+f k=f 0+finiteSum k (fun i=>f (i+1)) := by
+  induction k with
+  | zero => simp [finiteSum]
+  | succ k ih =>
+    rw [finiteSum_succ k f,finiteSum_succ k (fun i=>f (i+1))]
+    omega
+
+/-- Compare a decreasing sequence's left grid sum to its midpoint refined
+    sum, without integrals or divisions and with the exact endpoint debt. -/
+theorem midpoint_domination (k w : Nat) (f : Nat→Int)
+    (anti : ∀ i j, i≤j → f j≤f i) :
+    (w:Int)*finiteSum k (fun i=>f (i*(2*w))) ≤
+      finiteSum (k*w) (fun j=>f (2*j+1)) +
+        (w:Int)*(f 0-f (k*(2*w))) := by
+  let left := fun i : Nat=>f (i*(2*w))
+  let right := fun i : Nat=>f ((i+1)*(2*w))
+  let mid := fun j : Nat=>f (2*j+1)
+  have per (i : Nat) : (w:Int)*right i≤finiteSum w (fun j=>mid (i*w+j)) := by
+    rw [←finiteSum_const w (right i)]
+    apply finiteSum_mono
+    intro j hj
+    change f ((i+1)*(2*w))≤f (2*(i*w+j)+1)
+    apply anti
+    have e : (i+1)*(2*w)=2*(i*w)+2*w := by grind only
+    rw [e]
+    omega
+  have whole := finiteSum_mono k _ _ (fun i _=>per i)
+  have lower : (w:Int)*finiteSum k right≤finiteSum (k*w) mid := by
+    rw [←finiteSum_scale,finiteSum_blocks]
+    exact whole
+  have tt : finiteSum k left+f (k*(2*w))=f 0+finiteSum k right := by
+    simpa only [left,right,Nat.zero_mul] using finiteSum_shift k left
+  have debt := congrArg (fun x : Int => (w:Int)*x) tt
+  simp only [Int.mul_add] at debt
+  change (w:Int)*finiteSum k left≤finiteSum (k*w) mid+(w:Int)*(f 0-f (k*(2*w)))
+  rw [Int.mul_sub]
+  omega
+
+
+def lerp (w : Nat) (B : Nat→Int) (x : Nat) : Int :=
+  ((w:Int)-(↑(x%w : Nat):Int))*B (x/w)+(↑(x%w : Nat):Int)*B (x/w+1)
+
+theorem lerp_block (w : Nat) (hw : 0<w) (B : Nat→Int) (j t : Nat) (ht : t<w) :
+    lerp w B (w*j+t)=((w:Int)-(t:Int))*B j+(t:Int)*B (j+1) := by
+  unfold lerp
+  rw [Nat.mul_add_div hw,Nat.mul_add_mod,Nat.div_eq_of_lt ht,Nat.mod_eq_of_lt ht,Nat.add_zero]
+
+private theorem lerp_bounds (w : Nat) (hw : 0<w) (B : Nat→Int)
+    (anti : ∀ a b, a≤b→B b≤B a) (x : Nat) :
+    (w:Int)*B (x/w+1)≤lerp w B x ∧ lerp w B x≤(w:Int)*B (x/w) := by
+  let R : Int := ↑(x%w)
+  let H := B (x/w)
+  let L := B (x/w+1)
+  have u : x%w<w := Nat.mod_lt x hw
+  have hL : L≤H := anti _ _ (by omega)
+  have R0 : 0≤R := by dsimp only [R]; omega
+  have Rw : 0≤(w:Int)-R := by dsimp only [R]; omega
+  have u1 := Int.mul_nonneg R0 (show 0≤H-L by omega)
+  have u2 := Int.mul_nonneg Rw (show 0≤H-L by omega)
+  change (w:Int)*L≤((w:Int)-R)*H+R*L ∧ ((w:Int)-R)*H+R*L≤(w:Int)*H
+  have e1 : ((w:Int)-R)*H+R*L=(w:Int)*L+((w:Int)-R)*(H-L) := by grind only
+  have e2 : ((w:Int)-R)*H+R*L=(w:Int)*H-R*(H-L) := by grind only
+  constructor <;> omega
+
+theorem lerp_antitone (w : Nat) (hw : 0<w) (B : Nat→Int)
+    (anti : ∀ a b, a≤b→B b≤B a) : ∀ x y, x≤y→lerp w B y≤lerp w B x := by
+  intro x y xy
+  have d := Nat.div_le_div_right (c:=w) xy
+  by_cases h : x/w=y/w
+  · have hx := Nat.div_add_mod x w
+    have hy := Nat.div_add_mod y w
+    rw [h] at hx
+    have v : (↑(x%w : Nat):Int)≤(↑(y%w : Nat):Int) := by omega
+    let H := B (y/w)
+    let L := B (y/w+1)
+    have hh : L≤H := anti _ _ (by omega)
+    have diff : 0≤H-L := by omega
+    have u := Int.mul_nonneg (show 0≤(↑(y%w : Nat):Int)-(↑(x%w : Nat):Int) by omega) diff
+    unfold lerp
+    rw [h]
+    change ((w:Int)-(↑(y%w : Nat):Int))*H+(↑(y%w : Nat):Int)*L≤
+      ((w:Int)-(↑(x%w : Nat):Int))*H+(↑(x%w : Nat):Int)*L
+    have e :
+        ((w:Int)-(↑(x%w : Nat):Int))*H+(↑(x%w : Nat):Int)*L =
+        ((w:Int)-(↑(y%w : Nat):Int))*H+(↑(y%w : Nat):Int)*L+
+        ((↑(y%w : Nat):Int)-(↑(x%w : Nat):Int))*(H-L) := by grind only
+    omega
+  · have hs : x/w+1≤y/w := by omega
+    have bits := Int.mul_le_mul_of_nonneg_left (anti _ _ hs) (show (0:Int)≤w by omega)
+    exact Int.le_trans (lerp_bounds w hw B anti y).2 (Int.le_trans bits (lerp_bounds w hw B anti x).1)
+
+theorem finiteSum_congr (n : Nat) (f g : Nat→Int) (h : ∀ j<n, f j=g j) :
+    finiteSum n f=finiteSum n g := by
+  apply Int.le_antisymm
+  · exact finiteSum_mono n f g (fun i hi=>(by have eq := h i hi; omega))
+  · exact finiteSum_mono n g f (fun i hi=>(by have eq := h i hi; omega))
+
+theorem finiteSum_affine (n : Nat) (f : Nat→Int) (a b : Int) :
+    finiteSum n (fun j=>a+b*f j)=(n:Int)*a+b*finiteSum n f := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ n (fun j=>a+b*f j),ih,finiteSum_succ n f,Int.natCast_succ]
+    grind only
+
+theorem finiteSum_odd (n : Nat) :
+    finiteSum n (fun j=>2*(j:Int)+1)=(n:Int)*(n:Int) := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ n (fun j=>2*(j:Int)+1),ih,Int.natCast_succ]
+    grind only
+
+theorem lerp_midpoint_block (k : Nat) (hk : 0<k) (B : Nat→Int) (i : Nat) :
+    finiteSum k (fun j=>lerp (2*k) B (2*(i*k+j)+1)) =
+      (k:Int)*(k:Int)*(B i+B (i+1)) := by
+  let A := (2*(k:Int))*B i
+  let D := B (i+1)-B i
+  have Hk : 0<2*k := by omega
+  have c2 : ((2:Nat):Int)=2 := by decide
+  have atj (j : Nat) (hj : j<k) :
+      lerp (2*k) B (2*(i*k+j)+1)=A+D*(2*(j:Int)+1) := by
+    have e : 2*(i*k+j)+1=(2*k)*i+(2*j+1) := by grind only
+    rw [e,lerp_block (2*k) Hk B i (2*j+1) (by omega)]
+    simp only [Int.natCast_mul,Int.natCast_add_one,c2]
+    unfold A D
+    grind only
+  rw [finiteSum_congr _ _ _ atj,finiteSum_affine,finiteSum_odd]
+  unfold A D
+  grind only
+
+theorem lerp_midpoint_mass (k count : Nat) (hk : 0<k) (B : Nat→Int) :
+    finiteSum (count*k) (fun j=>lerp (2*k) B (2*j+1)) =
+      (k:Int)*(k:Int)*finiteSum count (fun i=>B i+B (i+1)) := by
+  rw [finiteSum_blocks,←finiteSum_scale]
+  apply finiteSum_congr
+  intro i hi
+  exact lerp_midpoint_block k hk B i
+
+theorem lerp_row_budget (k count : Nat) (hk : 0<k) (B : Nat→Int)
+    (anti : ∀ a b, a≤b→B b≤B a) :
+    (count:Int)*finiteSum k (fun i=>lerp (2*k) B (i*(2*count))) ≤
+      (k:Int)*(k:Int)*finiteSum count (fun i=>B i+B (i+1))+
+        (count:Int)*((2*(k:Int))*B 0-(2*(k:Int))*B count) := by
+  let f := lerp (2*k) B
+  have ww : 0<2*k := by omega
+  have bridge := midpoint_domination k count f (lerp_antitone (2*k) ww B anti)
+  have e1 : k*(2*count)=(2*k)*count+0 := by grind only
+  have e0 : (0:Nat)=(2*k)*0+0 := by simp
+  have head : f 0=(2*(k:Int))*B 0 := by
+    change lerp (2*k) B 0=_
+    conv => lhs; rw [e0,lerp_block (2*k) ww B 0 0 ww]
+    have c2 : ((2:Nat):Int)=2 := by decide
+    simp [Int.natCast_mul,c2]
+  have tail : f (k*(2*count))=(2*(k:Int))*B count := by
+    change lerp (2*k) B (k*(2*count))=_
+    rw [e1,lerp_block (2*k) ww B count 0 ww]
+    have c2 : ((2:Nat):Int)=2 := by decide
+    simp [Int.natCast_mul,c2]
+  have bb : finiteSum (k*count) (fun j=>f (2*j+1))=
+      (k:Int)*(k:Int)*finiteSum count (fun i=>B i+B (i+1)) := by
+    rw [Nat.mul_comm k count]
+    exact lerp_midpoint_mass k count hk B
+  rwa [bb,head,tail] at bridge
+
+
+end Cubic645DiscreteRow
+
+namespace Cubic645TangentTable
+
+open Cubic645DiscreteRow
+
+def rowData (r : Fin 3) : List Int :=
+  if r.val=0 then [111705,-225433,-504057,-749287,-970637,-1173182,-1360285,-1534197,-1696576,-1848751,-1991685]
+  else if r.val=1 then [1005340,843204,696584,562667,439606,326078,220956,123422,32894,-51320,-129523]
+  else [2792609,2727030,2667924,2614688,2566921,2524165,2486188,2452606,2423227,2397839,2376174]
+
+def node (r : Fin 3) (i : Fin 11) : Int := (rowData r).getD i.val 0
+
+def table (r : Fin 3) (i : Nat) : Int :=
+  node r ⟨min i 10, by have z := Nat.min_le_right i 10; omega⟩
+
+theorem node_antitone : ∀ (r : Fin 3) (i j : Fin 11), i.val≤j.val→node r j≤node r i := by
+  decide +kernel
+
+theorem table_antitone (r : Fin 3) : ∀ i j, i≤j→table r j≤table r i := by
+  intro i j h
+  unfold table
+  apply node_antitone
+  exact Nat.le_min_of_le_of_le
+    (Nat.le_trans (Nat.min_le_left i 10) h) (Nat.min_le_right i 10)
+
+def trapezoidNum (r : Fin 3) : Int :=
+  finiteSum 10 (fun i=>table r i+table r (i+1))
+
+def endpointDelta (r : Fin 3) : Int := table r 0-table r 10
+
+def rowTotal (r : Fin 3) (k : Nat) : Int :=
+  finiteSum k (fun i=>lerp (2*k) (table r) (20*i))
+
+theorem table_totals :
+    trapezoidNum 0+trapezoidNum 1+trapezoidNum 2=36149168 ∧
+    endpointDelta 0+endpointDelta 1+endpointDelta 2=3654688 := by
+  decide +kernel
+
+theorem per_row_budget (r : Fin 3) (k : Nat) (hk : 0<k) :
+    10*rowTotal r k ≤ (k:Int)*(k:Int)*trapezoidNum r+20*(k:Int)*endpointDelta r := by
+  have h := lerp_row_budget k 10 hk (table r) (table_antitone r)
+  have e : (10:Nat)=(10:Nat) := rfl
+  have ten : ((10:Nat):Int)=10 := by decide
+  simp only [ten] at h
+  have sEq : finiteSum k (fun i=>lerp (2*k) (table r) (i*(2*10)))=rowTotal r k := by
+    apply finiteSum_congr
+    intro i hi
+    congr 1
+    omega
+  rw [sEq] at h
+  have num : finiteSum 10 (fun i=>table r i+table r (i+1))=trapezoidNum r := rfl
+  rw [num] at h
+  have debt : (10:Int)*((2*(k:Int))*table r 0-(2*(k:Int))*table r 10)=
+    20*(k:Int)*endpointDelta r := by
+    unfold endpointDelta
+    grind only
+  rwa [debt] at h
+
+theorem certified_645_row_budget (k : Nat) (hk : 9851<k) :
+    rowTotal 0 k+rowTotal 1 k+rowTotal 2 k <3615660*(k:Int)*(k:Int) := by
+  let K : Int := k
+  let a := rowTotal 0 k
+  let b := rowTotal 1 k
+  let c := rowTotal 2 k
+  have positive : 0<K := by dsimp only [K]; omega
+  have a0 := per_row_budget 0 k (by omega)
+  have a1 := per_row_budget 1 k (by omega)
+  have a2 := per_row_budget 2 k (by omega)
+  have total := Int.add_le_add (Int.add_le_add a0 a1) a2
+  have lhs : 10*a+10*b+10*c=10*(a+b+c) := by grind only
+  have rhs :
+      (K*K*trapezoidNum 0+20*K*endpointDelta 0)+
+        (K*K*trapezoidNum 1+20*K*endpointDelta 1)+
+        (K*K*trapezoidNum 2+20*K*endpointDelta 2)=
+      K*K*(trapezoidNum 0+trapezoidNum 1+trapezoidNum 2)+
+        20*K*(endpointDelta 0+endpointDelta 1+endpointDelta 2) := by grind only
+  change 10*a+10*b+10*c ≤
+      (K*K*trapezoidNum 0+20*K*endpointDelta 0)+
+        (K*K*trapezoidNum 1+20*K*endpointDelta 1)+
+        (K*K*trapezoidNum 2+20*K*endpointDelta 2) at total
+  rw [lhs,rhs,table_totals.1,table_totals.2] at total
+  have steep : 0<7432*K-20*3654688 := by dsimp only [K]; omega
+  have extra := Int.mul_pos positive steep
+  have comp :
+      K*K*36149168+20*K*3654688+K*(7432*K-20*3654688)=10*(3615660*K*K) := by grind only
+  change a+b+c<3615660*K*K
+  omega
+
+
+end Cubic645TangentTable
+
+namespace Cubic645TangentNumerics
+
+open Cubic645TangentTable
+
+def vData (r : Fin 3) : List Nat :=
+  if r.val=0 then [135,218,269,309,344,374,402,428,452,475,496]
+  else if r.val=1 then [406,446,480,511,539,564,588,611,632,653,672]
+  else [676,702,725,748,769,790,809,828,846,863,880]
+
+def aData (r : Fin 3) : List Nat :=
+  if r.val=0 then [2002480500,1523260216,1313043899,1174414002,1067113621,983499481,911303190,848632083,794073099,744440474,701179352]
+  else if r.val=1 then [901402119,807436326,733969175,671385688,618039708,572701027,531028331,492658319,458865884,426178149,397496938]
+  else [391562202,353821874,321583624,290352301,262664309,235722333,211956361,188742124,167235919,147340587,127833371]
+
+def vNum (r : Fin 3) (j : Fin 11) : Nat := (vData r).getD j.val 0
+
+def aNum (r : Fin 3) (j : Fin 11) : Nat := (aData r).getD j.val 0
+
+def fact : Nat→Nat
+  | 0 => 1
+  | n+1 => (n+1)*fact n
+
+def tDen : Nat := 8000000000
+
+def expDen : Nat := tDen^14*(fact 14*14)
+
+def expNum (a : Nat) : Nat :=
+  ((List.range 14).map (fun i=>a^i*tDen^(14-i)*(fact 14*14/fact i))).sum + 15*a^14
+
+theorem factorial_clears_term : ∀ i : Fin 14,
+    fact i.val*(fact 14*14/fact i.val)=fact 14*14 := by
+  decide +kernel
+
+theorem node_positive : ∀ (r : Fin 3) (j : Fin 11),
+    0<aNum r j ∧ aNum r j<tDen ∧ 0<vNum r j ∧ vNum r j≤1000 := by
+  decide +kernel
+
+set_option maxRecDepth 6000 in
+set_option maxHeartbeats 2200000 in
+theorem node_exp_caps : ∀ (r : Fin 3) (j : Fin 11),
+    vNum r j * expNum (aNum r j)^8 < 1000*expDen^8 := by
+  decide +kernel
+
+def tangentShift (r : Fin 3) (j : Fin 11) : Nat :=
+  1579*(2*r.val+1)*vNum r j + 200000*j.val
+
+def tangentNumeratorLeft (r : Fin 3) (j : Fin 11) : Int :=
+  -(j.val:Int)*((aNum r j:Int)+1000000000)*558*1000000*(vNum r j:Int)^2+
+    25*(tangentShift r j:Int)^2*5000000000
+
+def tangentNumeratorRight (r : Fin 3) (j : Fin 11) : Int :=
+  node r j * 5000000000*558*(vNum r j:Int)^2
+
+set_option maxRecDepth 6000 in
+set_option maxHeartbeats 2200000 in
+theorem node_tangent_caps : ∀ (r : Fin 3) (j : Fin 11),
+  tangentNumeratorLeft r j<tangentNumeratorRight r j := by
+  decide +kernel
+
+
+end Cubic645TangentNumerics
+
+namespace Cubic645EndpointNumerics
+
+open Cubic645TangentNumerics
+
+def rNum : Nat := 53*6469+8*1000
+def rDen : Nat := 8*6469
+def sNum : Nat := 573*12045+6*5000
+def sDen : Nat := 5000*12045
+def wNum : Nat := 53*sDen*6469+8*sNum*1000
+def wDen : Nat := 8*sDen*6469
+def shapeNum : Nat := rNum*sNum*7909
+def shapeDen : Nat := rDen*sDen*1000*6
+
+theorem exact_645_root_and_shape_constants :
+    3*645^2*200 < 601*(645^2-645-1) ∧
+    12045*601*5 < 645*(9*6469-2101) ∧
+    9851*7909 ≤ 12045*6469 ∧
+    42*8000 < 53*6469 ∧
+    6*8*5000*1000 < 53*573*7909 ∧
+    rNum < 7*rDen ∧ sNum<sDen ∧
+    6*7909*1000 < (7909-6000)*12045*6469 ∧
+    shapeDen<shapeNum ∧ 2304*shapeNum<2375*shapeDen := by
+  decide +kernel
+
+theorem exact_645_joint_and_error_constants :
+    129*601*7909*wNum*500 < 1579*10*200*1000*wDen*645 ∧
+    35*247<20*500 ∧
+    103*6*255728*500 < 3951*200*100000 ∧
+    67*7909 < 7*10*12045 ∧
+    5451*50 < 79*6469 := by
+  decide +kernel
+
+theorem exact_645_log_lower_certs :
+    expNum 6469000000^8 < 645*expDen^8 ∧
+    10*expNum 2557000000^8 < 129*expDen^8 :=
+  by decide +kernel
+
+def expLowerDen (d n : Nat) : Nat := d^n*fact n
+
+def expLowerNum (a d n : Nat) : Nat :=
+  ((List.range (n+1)).map (fun i=>a^i*d^(n-i)*(fact n/fact i))).sum
+
+theorem lower_factorial_clears : ∀ i : Fin 26,
+    fact i.val*(fact 25/fact i.val)=fact 25 :=
+  by decide +kernel
+
+theorem exact_645_log_upper_certs :
+    2*expLowerDen 10 25 < expLowerNum 7 10 25 ∧
+    10370*expLowerDen 100 25 < expLowerNum 925 100 25 ∧
+    62220*expLowerDen 100 25 < expLowerNum 1105 100 25 ∧
+    12045*expLowerDen 50000 25 < expLowerNum 498113 50000 25 ∧
+    6469*expLowerDen 1 25 < 1000*expLowerNum 2 1 25 ∧
+    20*expLowerDen 1 25 < expLowerNum 3 1 25 ∧
+    129*expLowerDen 100000 25 < 10*expLowerNum 255728 100000 25 ∧
+    7909*wNum*expLowerDen 1000 25 < 2000*wDen*expLowerNum 3269 1000 25 :=
+  by decide +kernel
+
+theorem exact_645_endpoint_budget :
+    279*shapeNum*22*1000000 < 2004278*50*shapeDen*63 ∧
+    8*247*7909*sNum*1000000 < 3597550*500*1000*sDen ∧
+    975*1000000 < 990*100*9851 ∧
+    (221*3*9851+10)*1000000 < 2244*30*9851^2 ∧
+    602610+2004278+3597550+4769990+2244 < 10976700 ∧
+    10976700*40 < 439223561 ∧
+    439223561-10976700*40 = 155561 :=
+  by decide +kernel
+
+
+end Cubic645EndpointNumerics
+
+
+namespace Cubic645SymbolicTaylor
+
+open Lean.Grind Std Cubic645TangentNumerics Cubic645EndpointNumerics
+
+attribute [local instance] Lean.Grind.Semiring.natCast
+
+variable {E : Type} [Field E] [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E]
+
+def term (x : E) (i : Nat) : E := x^i*((fact i:E)⁻¹)
+def partialTaylor (x : E) (n : Nat) : E := ((List.range n).map (term x)).sum
+
+def upper14 (x : E) : E :=
+  partialTaylor x 14+x^14*((15:Nat):E)*(((fact 14*14:Nat):E)⁻¹)
+
+private theorem nat_pos {n : Nat} (np : 0<n) : (0:E)<(n:E) := by
+  simpa only [Semiring.natCast_zero] using OrderedRing.natCast_lt_natCast_of_lt (R:=E) 0 n np
+
+private theorem d_ne (n : Nat) (np : 0<n) : (n:E)≠0 := Preorder.ne_of_gt (nat_pos np)
+
+private theorem cast_sum (l : List Nat) :
+    (l.sum:E)=(l.map (fun i : Nat=>(i:E))).sum := by
+  induction l with
+  | nil => simp only [List.sum_nil,Semiring.natCast_zero,List.map_nil]
+  | cons a l ih => simp only [List.sum_cons,List.map_cons,Semiring.natCast_add,ih]
+
+private theorem sum_scale {I : Type} (l : List I) (f : I→E) (z : E) :
+    ((l.map f).sum)*z=(l.map (fun i=>f i*z)).sum := by
+  induction l with
+  | nil => simp only [List.map_nil,List.sum_nil,Semiring.zero_mul]
+  | cons a l ih => simp only [List.map_cons,List.sum_cons,Semiring.right_distrib,ih]
+
+private theorem inv_pow_cancel (d : E) (h : d≠0) (i : Nat) :
+    (d⁻¹)^i*d^i=1 := by
+  induction i with
+  | zero => simp only [Semiring.pow_zero,Semiring.one_mul]
+  | succ i ih =>
+    rw [Semiring.pow_succ,Semiring.pow_succ]
+    have eq : ((d⁻¹)^i*d⁻¹)*(d^i*d)=((d⁻¹)^i*d^i)*(d⁻¹*d) := by grind only
+    rw [eq,ih,Field.inv_mul_cancel h,Semiring.one_mul]
+
+private theorem clear_piece (a d F L : E) (h : d≠0) (n i : Nat) (le : i≤n) :
+    ((a*d⁻¹)^i*L⁻¹)*(d^n*F)=a^i*d^(n-i)*(F*L⁻¹) := by
+  have H : d^n=d^(n-i)*d^i := by rw [←Semiring.pow_add,Nat.sub_add_cancel le]
+  rw [CommSemiring.mul_pow,H]
+  calc
+    _ = (a^i*d^(n-i)*(F*L⁻¹))*((d⁻¹)^i*d^i) := by grind only
+    _ = _ := by rw [inv_pow_cancel d h i,Semiring.mul_one]
+
+private theorem fact_pos_nat (i : Nat) : 0<fact i := by
+  induction i with
+  | zero => decide
+  | succ i ih => exact Nat.mul_pos (by omega) ih
+
+private theorem exact_cast_quot (L hF : Nat) (Lp : 0<L)
+    (h : L*(hF/L)=hF) : (hF:E)*((L:E)⁻¹)=((hF/L:Nat):E) := by
+  have em := congrArg (fun n : Nat=>(n:E)) h
+  rw [Semiring.natCast_mul] at em
+  have hl := Field.mul_inv_cancel (d_ne (E:=E) L Lp)
+  calc
+    _ = ((L:E)*((hF/L:Nat):E))*((L:E)⁻¹) := by rw [em]
+    _ = ((hF/L:Nat):E)*((L:E)*(L:E)⁻¹) := by grind only
+    _ = _ := by rw [hl,Semiring.mul_one]
+
+theorem upper14_exact_denominator (a : Nat) :
+    upper14 ((a:E)*(tDen:E)⁻¹)*(expDen:E)=(expNum a:E) := by
+  let d : E := tDen
+  let F : E := ((fact 14*14:Nat):E)
+  have d0 : d≠0 := d_ne tDen (by decide)
+  have F0 : F≠0 := d_ne (fact 14*14) (by decide)
+  have den : (expDen:E)=d^14*F := by simp only [expDen,Semiring.natCast_mul,Semiring.natCast_pow,d,F]
+  have t (i : Nat) (hi : i∈List.range 14) :
+      term ((a:E)*d⁻¹) i*(expDen:E)=
+        ((a^i*tDen^(14-i)*(fact 14*14/fact i):Nat):E) := by
+    have hil := List.mem_range.mp hi
+    have C := factorial_clears_term ⟨i,hil⟩
+    change fact i*(fact 14*14/fact i)=fact 14*14 at C
+    have Q := exact_cast_quot (E:=E) (fact i) (fact 14*14) (fact_pos_nat i) C
+    unfold term
+    rw [den,clear_piece _ _ _ _ d0 14 i (Nat.le_of_lt hil)]
+    change (a:E)^i*d^(14-i)*(F*(fact i:E)⁻¹)=_
+    rw [show F*(fact i:E)⁻¹=((fact 14*14/fact i:Nat):E) from Q]
+    simp only [Semiring.natCast_mul,Semiring.natCast_pow,d]
+  have T :
+      (((a:E)*d⁻¹)^14*((15:Nat):E)*F⁻¹)*(expDen:E)=((15*a^14:Nat):E) := by
+    rw [den]
+    have C := clear_piece (a:E) d F F d0 14 14 (by omega)
+    have x := Field.mul_inv_cancel F0
+    rw [Nat.sub_self,Semiring.pow_zero,x,Semiring.mul_one,Semiring.mul_one] at C
+    calc
+      _ = ((15:Nat):E)*((((a:E)*d⁻¹)^14*F⁻¹)*(d^14*F)) := by grind only
+      _ = ((15:Nat):E)*(a:E)^14 := by rw [C]
+      _ = _ := by simp only [Semiring.natCast_mul,Semiring.natCast_pow]
+  unfold upper14 partialTaylor
+  change (((List.range 14).map (term ((a:E)*d⁻¹))).sum+
+    ((a:E)*d⁻¹)^14*((15:Nat):E)*F⁻¹)*(expDen:E)=_
+  rw [Semiring.right_distrib,sum_scale,T]
+  unfold expNum
+  rw [Semiring.natCast_add,cast_sum,List.map_map]
+  apply congrArg (fun y : E=>y+((15*a^14:Nat):E))
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro i hi
+  exact t i hi
+
+theorem lower25_exact_denominator (a d : Nat) (hd : 0<d) :
+    partialTaylor ((a:E)*(d:E)⁻¹) 26*(expLowerDen d 25:E)=(expLowerNum a d 25:E) := by
+  let D : E := d
+  let F : E := fact 25
+  have d0 : D≠0 := d_ne d hd
+  have den : (expLowerDen d 25:E)=D^25*F := by
+    simp only [expLowerDen,Semiring.natCast_mul,Semiring.natCast_pow,D,F]
+  have t (i : Nat) (hi : i∈List.range 26) :
+      term ((a:E)*D⁻¹) i*(expLowerDen d 25:E)=
+        ((a^i*d^(25-i)*(fact 25/fact i):Nat):E) := by
+    have hil := List.mem_range.mp hi
+    have C := lower_factorial_clears ⟨i,hil⟩
+    change fact i*(fact 25/fact i)=fact 25 at C
+    have Q := exact_cast_quot (E:=E) (fact i) (fact 25) (fact_pos_nat i) C
+    unfold term
+    rw [den,clear_piece _ _ _ _ d0 25 i (by omega)]
+    change (a:E)^i*D^(25-i)*(F*(fact i:E)⁻¹)=_
+    rw [show F*(fact i:E)⁻¹=((fact 25/fact i:Nat):E) from Q]
+    simp only [Semiring.natCast_mul,Semiring.natCast_pow,D]
+  unfold expLowerNum partialTaylor
+  rw [sum_scale,cast_sum,List.map_map]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro i hi
+  exact t i hi
+
+
+end Cubic645SymbolicTaylor
+
+
+namespace Cubic590Numeric
+
+open Cubic645TangentNumerics Cubic645EndpointNumerics
+
+def seedData (r : Fin 3) : List Nat :=
+ if r.val=0 then [1,2810,5463,7983,10387,12691,14906,17041,19105,21104,23044,24930,26767,28557,30305,32012,33683,35319,36922,38494,40037]
+ else if r.val=1 then [1,9467,15509,20330,24463,28137,31479,34566,37447,40160,42730,45178,47521,49770,51936,54028,56052,58015,59922,61778,63586]
+ else [53580,58044,61945,65454,68671,71657,74457,77101,79613,82011,84309,86518,88649,90709,92704,94641,96524,98357,100000,100000,100000]
+def negLogData (r : Fin 3) : List Nat :=
+ if r.val=0 then [0,3571985694,2907172088,2527855897,2264615153,2064277097,1903406361,1769547972,1655220097,1555707582,1467764746,1389098280,1318000392,1253268088,1193857462,1139059345,1088176918,1040749115,996362598,954667792,915366151]
+ else if r.val=1 then [0,2357358110,1863749677,1593072550,1408008406,1268084741,1155849521,1062299638,982243578,912298702,850268928,794559935,743998459,697757785,655157986,615667747,578890346,544468580,512126461,481622863,452776857]
+ else [623994313,543968834,478923283,423822572,375843193,333279331,294948400,260053927,227992781,198316793,170681557,144817693,120485425,97513597,75758556,55079392,35378495,16566461,0,0,0]
+def upperData (r : Fin 3) : List Int :=
+ if r.val=0 then [1,-455666,-775666,-1046068,-1285019,-1501061,-1699182,-1882643,-2053742,-2214181,-2365269,-2508042,-2643340,-2771855,-2894171,-3010782,-3122112,-3228532,-3330364,-3427895,-3521379]
+ else if r.val=1 then [1,-318439,-526322,-698149,-847715,-981236,-1102246,-1213023,-1315154,-1409808,-1497879,-1580072,-1656961,-1729016,-1796634,-1860151,-1919859,-1976009,-2028822,-2078495,-2125202]
+ else [554075,495833,444787,399719,359787,324370,292990,265266,240885,219588,201153,185392,172139,161250,152596,146062,141547,138957,138201,138201,138201]
+
+def seed (r : Fin 3) (j : Fin 21) : Nat := (seedData r).getD j.val 0
+def negLog (r : Fin 3) (j : Fin 21) : Nat := (negLogData r).getD j.val 0
+def upper (r : Fin 3) (j : Fin 21) : Int := (upperData r).getD j.val 0
+
+def A : Rat := 27591/10000
+def ca : Rat := 69/20
+def cb : Rat := 193/100
+def seedQ (r : Fin 3) (j : Fin 21) : Rat := (seed r j:Rat)/100000
+def dNode (j : Fin 21) : Rat := (j.val:Rat)/20
+def logU (r : Fin 3) (j : Fin 21) : Rat := -(negLog r j:Rat)/1000000000
+def nodeU (r : Fin 3) (j : Fin 21) : Rat := (upper r j:Rat)/1000000
+def beta (r : Fin 3) (j : Fin 21) : Rat :=
+  A*(r.val:Rat)-ca+2*dNode j/seedQ r j
+def parabolicCap (B : Rat) : Rat :=
+  if B≤0 then 0 else if B≤2*cb then B^2/(4*cb) else B-cb
+def tangentCap (r : Fin 3) (j : Fin 21) : Rat :=
+  2*dNode j*(logU r j-1)+parabolicCap (beta r j)
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 2500000 in
+theorem exact_exp_node_upper :
+    ∀ (r : Fin 3) (j : Fin 21),
+      0<seed r j ∧ seed r j≤100000 ∧ negLog r j≤tDen ∧
+      seed r j * expNum (negLog r j)^8 ≤ 100000 * expDen^8 := by
+  decide +kernel
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 2500000 in
+theorem exact_all_tangent_caps :
+    ∀ (r : Fin 3) (j : Fin 21), tangentCap r j≤nodeU r j := by
+  decide +kernel
+
+theorem exact_nodes_antitone :
+    ∀ (r : Fin 3) (j : Fin 20), nodeU r j.succ ≤ nodeU r j.castSucc := by
+  decide +kernel
+
+def T : Rat := 590
+def x0 : Rat := 159503/25000
+def m0 : Rat := 10856
+def K0 : Rat := 9546
+def MR : Rat := 35
+def c0 : Rat := 1451/200
+def r0 : Rat := 53301/10000
+def s0 : Rat := 1297/10000
+def rho : Rat := 279/20
+def mu : Rat := 11/20
+def aStar : Rat := 906/125
+def ell : Rat := 1503/500
+def gp : Rat := 407/1000
+def sigma : Rat := 719/800
+def rPlus : Rat := r0+1/x0
+def sPlus : Rat := s0+5/m0
+def Q0 : Rat := rPlus*sPlus*c0/5
+def wHalf : Rat := c0*(r0+sPlus/x0)/2
+def D0 : Rat := (MR+1)/(3*(MR-1))
+def E0 : Rat := MR/(2*(MR-1))+sPlus/(2*(MR-1))
+
+theorem exact_root_shape_and_log_link :
+    3/(1-1/T-1/T^2)<ell ∧
+    1+1/(3*T^2)<1001/1000 ∧
+    (1001/1000:Rat)/T^13<1/100 ∧
+    T*(9*x0-2101/1000)/ell>m0 ∧
+    r0*x0>MR-1 ∧ m0*x0/c0>K0 ∧ 5<r0*s0*c0 ∧
+    5/c0+5/(m0*x0)<1 ∧ rPlus<6 ∧ sPlus<1 ∧
+    1<Q0 ∧ Q0<200/193 ∧ 3/5-1/(5*Q0)<gp ∧
+    sigma=1-(1-mu)^2/2 ∧ 1/3≤mu ∧ mu≤1 ∧
+    rho*ell*c0*(r0+sPlus/x0)/T<A ∧
+    5*gp*6<13 ∧ sPlus/(MR-1)<1/2 ∧
+    mu*5*(263549/100000)<aStar ∧
+    (1-aStar/c0)*m0>67/10 ∧ 4647/500<3*x0/2 ∧
+    aStar+3+(2+3/2-67/10)*x0<0 := by
+  decide +kernel
+
+-- The already verified generic exp-upper proof instantiates these two comparisons.
+theorem exact_log_lower_certs :
+    expNum 6380120000 ^8 < 590*expDen^8 ∧
+    20*expNum 2635470000 ^8 < 279*expDen^8 := by
+  decide +kernel
+
+-- Then the generic exp-lower proof instantiates these power-sum comparisons.
+theorem exact_log_upper_certs :
+    279*expLowerDen 100000 25 < 20*expLowerNum 263549 100000 25 ∧
+    9546*expLowerDen 1000 25 < expLowerNum 9165 1000 25 ∧
+    47730*expLowerDen 1000 25 < expLowerNum 10775 1000 25 ∧
+    10856*expLowerDen 500 25 < expLowerNum 4647 500 25 ∧
+    4*expLowerDen 1 25 < expLowerNum 2 1 25 ∧
+    13*expLowerDen 1 25 < expLowerNum 3 1 25 := by
+  decide +kernel
+
+-- Exact reduced numerator/denominator of W/(2K) upper enclosure.
+def wNum : Nat := 16803918336917821
+def wDen : Nat := 865782284000000
+theorem exact_log_w_upper_cert :
+    wHalf=(wNum:Rat)/(wDen:Rat) ∧
+    wNum*expLowerDen 5000 25 < wDen*expLowerNum 14829 5000 25 := by
+  decide +kernel
+
+def trapNum (r : Fin 3) : Int :=
+  (upper r 0)+(upper r 20)+2*((((upperData r).drop 1).take 19).sum)
+def rowUpper (r : Fin 3) : Rat :=
+  (trapNum r:Rat)/40000000+((upper r 0:Rat)-(upper r 20:Rat))/(1000000*K0)
+def mixedJ : Rat :=
+  (rowUpper 0+2*rowUpper 1+2*rowUpper 2)/5+Q0*(ca*E0+cb*D0)
+def budgetRhs : Rat :=
+  2*(431/40)/K0+2/(5*K0^2)+14829/5000+3/2+(1833/200+1/2)/K0+
+    mixedJ+8*gp*c0*sPlus
+def budgetLhs : Rat := (sigma*5-1)*(263547/100000)
+
+theorem exact_terminal_budget :
+    budgetRhs<1841/200 ∧ 1841/200<(23019/2500:Rat) ∧ 23019/2500<budgetLhs := by
+  decide +kernel
+
+end Cubic590Numeric
+
+
+namespace Cubic590Barycentric
+
+open Lean.Grind Std
+
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F]
+  [IsLinearOrder F] [OrderedRing F]
+
+private theorem pos_nat {n : Nat} (h : 0<n) : (0:F)<(n:F) := by
+  simpa only [Semiring.natCast_zero] using OrderedRing.natCast_lt_natCast_of_lt (R:=F) 0 n h
+
+def blockIndex (K k : Nat) : Nat := (40*k)/(2*K)
+def blockRemain (K k : Nat) : Nat := (40*k)%(2*K)
+def weight (K k : Nat) : F := (blockRemain K k:F)*((2*K:Nat):F)⁻¹
+def scaledLerp (B : Nat→Int) (K k : Nat) : Int :=
+  ((2*K:Nat):Int)*B (blockIndex K k) -
+    (blockRemain K k:Int)*B (blockIndex K k) +
+      (blockRemain K k:Int)*B (blockIndex K k+1)
+
+theorem canonical_interp_indices (K k : Nat) (hk : k<K) :
+    blockIndex K k<20 ∧ blockRemain K k<2*K := by
+  have w0 : 0<2*K := by omega
+  exact ⟨(Nat.div_lt_iff_lt_mul w0).mpr (by omega),Nat.mod_lt _ w0⟩
+
+theorem canonical_interp_weight (K k : Nat) (hk : k<K) :
+    (0:F)≤weight K k ∧ (weight K k:F)≤1 := by
+  have w : (0:F)<((2*K:Nat):F) := pos_nat (by omega)
+  have h := (canonical_interp_indices K k hk).2
+  have b : (blockRemain K k:F)≤((2*K:Nat):F) :=
+    OrderedRing.natCast_le_natCast_of_le (R:=F) _ _ (by omega)
+  constructor
+  · exact OrderedRing.mul_nonneg OrderedRing.natCast_nonneg
+      (Preorder.le_of_lt (Field.IsOrdered.inv_pos_iff.mpr w))
+  · unfold weight
+    apply (Field.IsOrdered.mul_le_mul_iff_of_pos_right w).mp
+    rw [Semiring.mul_assoc,Field.inv_mul_cancel (Preorder.ne_of_gt w),Semiring.mul_one,Semiring.one_mul]
+    exact b
+
+theorem grade_is_barycentric (K k : Nat) (hk : k<K) :
+    (k:F)*(K:F)⁻¹=
+      (1-weight K k)*((blockIndex K k:F)*(20:F)⁻¹) +
+        weight K k*((((blockIndex K k+1:Nat):F))*(20:F)⁻¹) := by
+  let W : F := ((2*K:Nat):F)
+  let Q : F := (blockRemain K k:F)
+  let J : F := (blockIndex K k:F)
+  let Kf : F := (K:F)
+  let kf : F := (k:F)
+  let T : F := 20
+  have K0p : (0:F)<Kf := pos_nat (by omega)
+  have Wp : 0<W := pos_nat (by omega)
+  have Tp : 0<T := by dsimp only [T]; grind only
+  have Dp := OrderedRing.mul_pos Wp Tp
+  have invK := Field.inv_mul_cancel (Preorder.ne_of_gt K0p)
+  have invW := Field.inv_mul_cancel (Preorder.ne_of_gt Wp)
+  have invT := Field.inv_mul_cancel (Preorder.ne_of_gt Tp)
+  have hw : W=(2:F)*Kf := by
+    change ((2*K:Nat):F)=(2:F)*(K:F)
+    rw [Semiring.natCast_mul]
+    simp only [Semiring.natCast_eq_ofNat]
+  have D : Q+W*J=40*kf := by
+    have h := congrArg (fun i : Nat=>(i:F)) (Nat.mod_add_div (40*k) (2*K))
+    change (((blockRemain K k)+(2*K)*(blockIndex K k):Nat):F)=((40*k:Nat):F) at h
+    dsimp only [Q,W,J,kf]
+    rw [Semiring.natCast_mul]
+    simp only [Semiring.natCast_add,Semiring.natCast_mul] at h
+    simpa only [Semiring.natCast_eq_ofNat] using h
+  have J1 : (((blockIndex K k+1:Nat):F))=J+1 := by
+    simp only [Semiring.natCast_add,Semiring.natCast_one,J]
+  rw [J1]
+  change kf*Kf⁻¹=(1-Q*W⁻¹)*(J*T⁻¹)+(Q*W⁻¹)*((J+1)*T⁻¹)
+  let L := kf*Kf⁻¹
+  let R := (1-Q*W⁻¹)*(J*T⁻¹)+(Q*W⁻¹)*((J+1)*T⁻¹)
+  change L=R
+  have lhs : L*(W*T)=40*kf := by
+    rw [hw]
+    calc
+      _ = ((2:F)*T)*kf*(Kf⁻¹*Kf) := by unfold L; grind only
+      _ = _ := by rw [invK,Semiring.mul_one]; dsimp only [T]; grind only
+  have rhs : R*(W*T)=40*kf := by
+    calc
+      _ = (W*J+Q*(W⁻¹*W))*(T⁻¹*T) := by unfold R; grind only
+      _ = _ := by rw [invW,invT,Semiring.mul_one,Semiring.mul_one,Semiring.add_comm (W*J) Q,D]
+  have M := lhs.trans rhs.symm
+  exact IsPartialOrder.le_antisymm _ _
+    ((Field.IsOrdered.mul_le_mul_iff_of_pos_right Dp).mp (by rw [M]; exact IsPreorder.le_refl _))
+    ((Field.IsOrdered.mul_le_mul_iff_of_pos_right Dp).mp (by rw [M]; exact IsPreorder.le_refl _))
+
+theorem scaled_lerp_barycentric (B : Nat→Int) (K k : Nat) (hk : k<K) :
+    (scaledLerp B K k:F)*((2*K:Nat):F)⁻¹=
+      (1-weight K k)*(B (blockIndex K k):F) +
+        weight K k*(B (blockIndex K k+1):F) := by
+  let W : F := ((2*K:Nat):F)
+  let Q : F := (blockRemain K k:F)
+  let b : F := (B (blockIndex K k):F)
+  let c : F := (B (blockIndex K k+1):F)
+  have Wp : 0<W := pos_nat (by omega)
+  have i := Field.mul_inv_cancel (Preorder.ne_of_gt Wp)
+  have h : (scaledLerp B K k:F)=W*b-Q*b+Q*c := by
+    simp only [scaledLerp,Ring.intCast_add,Ring.intCast_sub,Ring.intCast_mul,Ring.intCast_natCast,W,Q,b,c]
+  rw [h]
+  change (W*b-Q*b+Q*c)*W⁻¹=(1-Q*W⁻¹)*b+(Q*W⁻¹)*c
+  calc
+    _ = b*(W*W⁻¹)-Q*b*W⁻¹+Q*c*W⁻¹ := by grind only
+    _ = _ := by rw [i,Semiring.mul_one]; grind only
+
+theorem affine_monotone {θ a b A B : F}
+    (θ0 : 0≤θ) (θ1 : θ≤1) (ha : a≤A) (hb : b≤B) :
+    (1-θ)*a+θ*b≤(1-θ)*A+θ*B := by
+  have o : 0≤1-θ := by grind only
+  exact OrderedAdd.add_le_add (OrderedRing.mul_le_mul_of_nonneg_left ha o)
+    (OrderedRing.mul_le_mul_of_nonneg_left hb θ0)
+
+
+end Cubic590Barycentric
+
+
+namespace Cubic590DiscreteTangentRows
+open Cubic590Numeric Cubic645DiscreteRow
+
+def table (r : Fin 3) (i : Nat) : Int :=
+  upper r ⟨min i 20, by have h := Nat.min_le_right i 20; omega⟩
+
+theorem table_at_node (r : Fin 3) (j : Nat) (hj : j≤20) :
+    table r j=upper r ⟨j,by omega⟩ := by
+  unfold table
+  apply congrArg (upper r)
+  apply Fin.ext
+  exact Nat.min_eq_left hj
+
+theorem upper_antitone : ∀ (r : Fin 3) (a b : Fin 21), a.val≤b.val→upper r b≤upper r a := by
+  decide +kernel
+
+theorem table_antitone (r : Fin 3) : ∀ i j, i≤j→table r j≤table r i := by
+  intro i j h
+  unfold table
+  apply upper_antitone
+  exact Nat.le_min_of_le_of_le (Nat.le_trans (Nat.min_le_left i 20) h) (Nat.min_le_right i 20)
+
+theorem zero_nonnegative : ∀ r : Fin 3, 0≤table r 0 := by
+  decide +kernel
+
+theorem actual_trapezoid_num : ∀ r : Fin 3,
+    finiteSum 20 (fun i=>table r i+table r (i+1))=trapNum r := by
+  decide +kernel
+
+def rowTotal (r : Fin 3) (K : Nat) : Int :=
+  finiteSum K (fun k=>lerp (2*K) (table r) (40*k))
+
+theorem scaled_lerp_agreement (r : Fin 3) (K k : Nat) :
+    lerp (2*K) (table r) (40*k)=Cubic590Barycentric.scaledLerp (table r) K k := by
+  unfold lerp Cubic590Barycentric.scaledLerp Cubic590Barycentric.blockRemain
+    Cubic590Barycentric.blockIndex
+  grind only
+
+theorem per_row_budget (r : Fin 3) (K : Nat) (hK : 0<K) :
+    20*rowTotal r K ≤ (K:Int)^2*trapNum r+40*(K:Int)*(table r 0-table r 20) := by
+  have h := lerp_row_budget K 20 hK (table r) (table_antitone r)
+  have twenty : ((20:Nat):Int)=20 := by decide
+  simp only [twenty,actual_trapezoid_num] at h
+  have e : finiteSum K (fun i=>lerp (2*K) (table r) (i*(2*20)))=rowTotal r K := by
+    apply finiteSum_congr
+    intro i _
+    congr 1
+    omega
+  rw [e] at h
+  have d : (20:Int)*((2*(K:Int))*table r 0-(2*(K:Int))*table r 20)=
+    40*(K:Int)*(table r 0-table r 20) := by grind only
+  rw [d] at h
+  simpa only [Int.pow_succ, Int.pow_zero,Int.one_mul] using h
+
+def phaseClass (i : Fin 5) : Fin 3 :=
+  ⟨((i.val:Int)-2).natAbs, by have h := i.isLt; omega⟩
+
+theorem phase_class_explicit :
+    phaseClass 0=2 ∧ phaseClass 1=1 ∧ phaseClass 2=0 ∧
+    phaseClass 3=1 ∧ phaseClass 4=2 := by decide +kernel
+
+
+def phaseAt (j : Nat) : Fin 3 := phaseClass ⟨j%5,Nat.mod_lt _ (by decide)⟩
+
+private theorem fin_range_values (n : Nat) :
+    (List.finRange n).map Fin.val=List.range n := by
+  apply List.ext_getElem
+  · simp
+  · intro i h1 h2
+    simp only [List.getElem_map,List.getElem_finRange,List.getElem_range] <;> rfl
+
+private theorem fsum_add (n : Nat) (f g : Nat→Int) :
+    finiteSum n (fun i=>f i+g i)=finiteSum n f+finiteSum n g := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ n (fun i=>f i+g i),finiteSum_succ n f,finiteSum_succ n g,ih]
+    omega
+
+
+private def term (K k j : Nat) : Int := lerp (2*K) (table (phaseAt j)) (40*k)
+
+private theorem one_phase_block (K n : Nat) :
+    finiteSum 5 (fun j=>term K ((n*5+j)/5) ((n*5+j)%5)) =
+      term K n 2+2*(term K n 1)+2*(term K n 0) := by
+  have e := finiteSum_congr 5 (fun j=>term K ((n*5+j)/5) ((n*5+j)%5)) (term K n)
+    (by intro j hj
+        have d : (n*5+j)/5=n := by omega
+        have m : (n*5+j)%5=j := by omega
+        rw [d,m])
+  rw [e,finiteSum,show List.range 5=[0,1,2,3,4] by decide]
+  simp only [List.map_cons,List.sum_cons,List.map_nil,List.sum_nil]
+  have p0 : phaseAt 0=2 := by decide
+  have p1 : phaseAt 1=1 := by decide
+  have p2 : phaseAt 2=0 := by decide
+  have p3 : phaseAt 3=1 := by decide
+  have p4 : phaseAt 4=2 := by decide
+  simp only [term,p0,p1,p2,p3,p4]
+  omega
+
+theorem actual_row_total_identity (K : Nat) :
+    ((List.finRange (K*5)).map (fun i=>
+      lerp (2*K) (table (phaseAt (i.val%5))) (40*(i.val/5)))).sum =
+      rowTotal 0 K+2*rowTotal 1 K+2*rowTotal 2 K := by
+  have h := congrArg (fun xs : List Nat=>(xs.map (fun x=>term K (x/5) (x%5))).sum)
+    (fin_range_values (K*5))
+  simp only [List.map_map,Function.comp_def] at h
+  change ((List.finRange (K*5)).map (fun i=>term K (i.val/5) (i.val%5))).sum=
+    finiteSum (K*5) (fun x=>term K (x/5) (x%5)) at h
+  rw [finiteSum_blocks] at h
+  have sub := finiteSum_congr K _ _ (fun n _=>one_phase_block K n)
+  rw [sub,fsum_add,fsum_add,finiteSum_scale,finiteSum_scale] at h
+  have p0 : phaseAt 0=2 := by decide
+  have p1 : phaseAt 1=1 := by decide
+  have p2 : phaseAt 2=0 := by decide
+  simp only [term,p0,p1,p2] at h
+  exact h
+
+theorem phaseAt_exact (j : Nat) :
+    (phaseAt j).val=(((j%5:Nat):Int)-2).natAbs := by
+  rfl
+
+
+end Cubic590DiscreteTangentRows
+
+namespace Cubic590NormalizationLocalV4
+open Cubic590Numeric Cubic590DiscreteTangentRows
+
+theorem actual_row_upper_endpoints (r : Fin 3) :
+    rowUpper r=(trapNum r:Rat)/40000000+
+      ((table r 0:Rat)-(table r 20:Rat))/(1000000*K0) := by
+  have L : table r 0=upper r (0:Fin 21) := by
+    refine (table_at_node r 0 (by decide)).trans ?_
+    exact congrArg (upper r) (Fin.ext (by decide +kernel))
+  have U : table r 20=upper r (20:Fin 21) := by
+    refine (table_at_node r 20 (by decide)).trans ?_
+    exact congrArg (upper r) (Fin.ext (by decide +kernel))
+  simp only [L,U,rowUpper]
+
+open Lean.Grind Std
+attribute [local instance] Lean.Grind.Semiring.natCast
+variable {E : Type} [Field E] [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E]
+
+theorem typed_row_add (a d k : E) (d0 : 0≤d) (k0 : 1≤k/9546) :
+    a+d/1000000≤a+(d/1000000)*(k/9546) := by
+  have hD : 0≤d/(1000000:E) := by
+    rw [Field.div_eq_mul_inv]
+    exact OrderedRing.mul_nonneg d0
+      (Preorder.le_of_lt (Field.IsOrdered.inv_pos_iff.mpr (by grind only : (0:E)<1000000)))
+  have h0 := OrderedRing.mul_le_mul_of_nonneg_left k0 hD
+  have h1 : d/1000000≤(d/1000000)*(k/9546) := by
+    simpa only [Semiring.mul_one] using h0
+  exact OrderedAdd.add_le_add (Std.IsPreorder.le_refl a) h1
+
+theorem exact_width_factor (s m : E) : s*m=(s/34)*(34*m) := by
+  have h : (34:E)≠0 := Preorder.ne_of_gt (by grind only : (0:E)<34)
+  rw [← Semiring.mul_assoc, Field.div_mul_cancel h]
+
+theorem exact_column_regroup (x R S W : E)
+    (jCast : 102*x≤36*R*S*W^2) :
+    102*x≤36*(R*S)*W^2 := by
+  let n := R*S
+  have j : 102*x≤36*n*W^2 := by
+    dsimp only [n]
+    simpa only [Semiring.mul_assoc] using jCast
+  exact j
+
+theorem typed_positive_divide (x cap den : E) (dp : 0<den) (h : den*x≤cap) :
+    x≤cap/den := by
+  apply (Field.IsOrdered.mul_le_mul_iff_of_pos_right dp).mp
+  rw [Field.div_mul_cancel (Preorder.ne_of_gt dp), CommSemiring.mul_comm x den]
+  exact h
+
+#print axioms actual_row_upper_endpoints
+#print axioms typed_row_add
+#print axioms exact_width_factor
+#print axioms exact_column_regroup
+#print axioms typed_positive_divide
+end Cubic590NormalizationLocalV4

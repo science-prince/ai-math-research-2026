@@ -1,0 +1,46 @@
+6fe5cbd28b1cfe045a5334953d14954b6703b4318cd9b247f6369ddcd331e178  -
+<stdin>:459:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTaylor.cast_sum`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:465:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTaylor.sum_scale`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:471:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTaylor.inv_pow_cancel`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:981:0: warning: automatically included section variable(s) unused in theorem `Cubic590NormalizationLocalV4.exact_column_regroup`:
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cubic590NormalizationLocalV4.actual_row_upper_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormalizationLocalV4.typed_row_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormalizationLocalV4.exact_width_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormalizationLocalV4.exact_column_regroup' does not depend on any axioms
+'Cubic590NormalizationLocalV4.typed_positive_divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0 NANOSECONDS=11200362701

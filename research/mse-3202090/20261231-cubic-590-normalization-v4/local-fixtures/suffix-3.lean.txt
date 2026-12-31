@@ -1,0 +1,55 @@
+
+namespace Cubic590NormalizationLocalV4
+open Cubic590Numeric Cubic590DiscreteTangentRows
+
+theorem actual_row_upper_endpoints (r : Fin 3) :
+    rowUpper r=(trapNum r:Rat)/40000000+
+      ((table r 0:Rat)-(table r 20:Rat))/(1000000*K0) := by
+  have L : table r 0=upper r (0:Fin 21) := by
+    refine (table_at_node r 0 (by decide)).trans ?_
+    exact congrArg (upper r) (Fin.ext (by decide +kernel))
+  have U : table r 20=upper r (20:Fin 21) := by
+    refine (table_at_node r 20 (by decide)).trans ?_
+    exact congrArg (upper r) (Fin.ext (by decide +kernel))
+  simp only [L,U,rowUpper]
+
+open Lean.Grind Std
+attribute [local instance] Lean.Grind.Semiring.natCast
+variable {E : Type} [Field E] [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E]
+
+theorem typed_row_add (a d k : E) (d0 : 0≤d) (k0 : 1≤k/9546) :
+    a+d/1000000≤a+(d/1000000)*(k/9546) := by
+  have hD : 0≤d/(1000000:E) := by
+    rw [Field.div_eq_mul_inv]
+    exact OrderedRing.mul_nonneg d0
+      (Preorder.le_of_lt (Field.IsOrdered.inv_pos_iff.mpr (by grind only : (0:E)<1000000)))
+  have h0 := OrderedRing.mul_le_mul_of_nonneg_left k0 hD
+  have h1 : d/1000000≤(d/1000000)*(k/9546) := by
+    simpa only [Semiring.mul_one] using h0
+  exact OrderedAdd.add_le_add (Std.IsPreorder.le_refl a) h1
+
+theorem exact_width_factor (s m : E) : s*m=(s/34)*(34*m) := by
+  have h : (34:E)≠0 := Preorder.ne_of_gt (by grind only : (0:E)<34)
+  rw [← Semiring.mul_assoc, Field.div_mul_cancel h]
+
+theorem exact_column_regroup (x R S W : E)
+    (jCast : 102*x≤36*R*S*W^2) :
+    102*x≤36*(R*S)*W^2 := by
+  let n := R*S
+  have j : 102*x≤36*n*W^2 := by
+    dsimp only [n]
+    simpa only [Semiring.mul_assoc] using jCast
+  exact j
+
+theorem typed_positive_divide (x cap den : E) (dp : 0<den) (h : den*x≤cap) :
+    x≤cap/den := by
+  apply (Field.IsOrdered.mul_le_mul_iff_of_pos_right dp).mp
+  rw [Field.div_mul_cancel (Preorder.ne_of_gt dp), CommSemiring.mul_comm x den]
+  exact h
+
+#print axioms actual_row_upper_endpoints
+#print axioms typed_row_add
+#print axioms exact_width_factor
+#print axioms exact_column_regroup
+#print axioms typed_positive_divide
+end Cubic590NormalizationLocalV4
