@@ -1,0 +1,43 @@
+CubicPlain840LogBounds.lean:16:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+CubicPlain840LogBounds.lean:43:11: error(lean.unknownIdentifier): Unknown identifier `mul_lt_mul_right₀`
+CubicPlain840LogBounds.lean:44:4: error: No goals to be solved
+CubicPlain840LogBounds.lean:85:56: error: `ring_nf` made no progress on the goal
+CubicPlain840LogBounds.lean:94:22: error: linarith failed to find a contradiction
+p q : ℤ
+m : ℕ
+w : ℂ
+X : ℝ
+Xpos : 0 < X
+hz : ‖w * (↑p)⁻¹‖ ≤ 1000001 / 1000000 * X
+Xcap : 1000001 / 1000000 * X ≤ 1 / 100
+correction : ‖corrAt p q m‖ ≤ X
+A : ℝ := 1000001 / 1000000 * X
+A0 : 0 ≤ A
+a✝ : 1 ≤ A
+⊢ False
+failed
+CubicPlain840LogBounds.lean:100:30: error: linarith failed to find a contradiction
+p q : ℤ
+m : ℕ
+w : ℂ
+X : ℝ
+Xpos : 0 < X
+hz : ‖w * (↑p)⁻¹‖ ≤ 1000001 / 1000000 * X
+Xcap : 1000001 / 1000000 * X ≤ 1 / 100
+correction : ‖corrAt p q m‖ ≤ X
+A : ℝ := 1000001 / 1000000 * X
+A0 : 0 ≤ A
+A1 : A < 1
+hl : ‖Complex.log (1 - w * (↑p)⁻¹)‖ ≤ A * (1 - A)⁻¹
+a✝ : 1 - A < 99 / 100
+⊢ False
+failed
+'CubicPlain840LogBounds.complex_log1p_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.complex_log1p_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.root_inverse_scale' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.exact_small_ell_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.exact_small_lambda_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.ell_at_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840LogBounds.lambda_at_real' depends on axioms: [propext, Classical.choice, Quot.sound]
