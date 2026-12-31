@@ -1,0 +1,18 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+BYTES=17066
+799871447048fa6fa64bbf85222227e7d0e11841429bbdba930fa50fb7eb80b0  -
+'Cubic590Barycentric.canonical_interp_indices' depends on axioms: [propext, Quot.sound]
+'Cubic590Barycentric.canonical_interp_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Barycentric.grade_is_barycentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Barycentric.scaled_lerp_barycentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Barycentric.affine_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590DiscreteTangentRows.table_at_node' depends on axioms: [propext, Quot.sound]
+'Cubic590DiscreteTangentRows.upper_antitone' depends on axioms: [propext]
+'Cubic590DiscreteTangentRows.table_antitone' depends on axioms: [propext, Quot.sound]
+'Cubic590DiscreteTangentRows.zero_nonnegative' depends on axioms: [propext, Quot.sound]
+'Cubic590DiscreteTangentRows.actual_trapezoid_num' depends on axioms: [propext, Quot.sound]
+'Cubic590DiscreteTangentRows.scaled_lerp_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590DiscreteTangentRows.per_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590DiscreteTangentRows.phase_class_explicit' depends on axioms: [propext, Quot.sound]
+ELAPSED_NANOSEC=4970643777
+ACTUAL_EXIT=0
