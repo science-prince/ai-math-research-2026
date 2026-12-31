@@ -1,0 +1,76 @@
+N94, D9 supplement: actual bounded local runs on 2026-12-31.
+All six exits are 0. No remote runner or official proof checkout was used.
+
+[1] JS Q(sqrt(5)): 10,080 triple word systems and 840 intra-orbit injections.
+{"P":1009,"phi":383,"cnt":{"all":10080,"posDim1":336,"posDim2":36,"deg2":18,"deg1":16,"deg0":2},"surv":[]}
+{
+  total: 840,
+  count: {
+    'degree 0': 767,
+    'degree 1': 68,
+    'degree 3': 4,
+    'high no positive root': 3,
+    'high violates diameter': 1,
+    'high no positive scale': 1,
+    'degree 2': 1
+  },
+  actual: 0
+}
+EXIT=0
+
+real	0m1.939s
+user	0m2.295s
+sys	0m0.516s
+
+[2] Independent Python Q(phi): exact checks for the same two claims.
+3-orbit exact audit: {'triples': 10080, 1: 336, 2: 36, ('degree', 2): 18, ('degree', 1): 16, ('degree', 0): 2}
+one-orbit exact audit: {0: 767, 1: 68, 3: 4, 2: 1}
+EXIT=0
+
+real	0m40.746s
+user	0m39.902s
+sys	0m0.355s
+
+[3] JS Q(sqrt(5)): at most one extra label in 7-word-union; conservative graphs.
+{"pos":41,"S in union":273,"S outside union":46}
+EXIT=0
+
+real	0m36.532s
+user	0m36.709s
+sys	0m0.630s
+
+[4] Independent Python Q(phi): compulsory inner-length polynomial factors, no graph needed.
+counts Counter({'pos': 41, 'excluded exception root': 22})
+independent seven-union two-orbit audit: {'S in union': 273, 'S outside union': 46}
+
+real	0m20.836s
+user	0m20.699s
+sys	0m0.075s
+EXIT=0
+
+[5] JS Q(sqrt(5)): 8-word-union, full 423,360 disposition stream, exact residuals.
+{"patternCount":1512,"cnt":{"wordpairs":280,"assignments":423360,"not positive1":28931,"forced zero":48583,"mod full":345556,"not positive2":181,"goodDim1":57,"not b1":39,"goodDim2":13,"gdeg1":4,"gdeg0":9},"lensCount":0,"digest":"1e75f372da8ddbe9f69e329bd070d5fadf13641d41a796c5bf12f5b28b5534b5","linearCases":[["0,1,7/2,3,4/0,7/0,7/2",1],["0,1,7/2,3,4/1,7/1,7/2",0],["0,1,7/2,3,5/0,7/0,7/3",1],["0,1,7/2,3,5/1,7/1,7/3",0],["0,1,7/2,3,5/2,7/2,7/3",0],["0,2,7/1,3,5/0,7/0,7/3",1],["0,2,7/1,3,5/1,7/1,7/3",0],["0,2,7/1,3,5/2,7/2,7/3",0],["0,3,7/1,4,5/0,5/0,5/3",0],["0,3,7/1,4,5/1,5/1,5/3",1],["0,3,7/2,4,5/0,4/0,4/3",0],["0,4,7/2,3,5/0,3/0,3/4",0],["0,4,7/2,3,6/0,2/0,2/4",0]]}
+EXIT=0
+
+real	0m8.245s
+user	0m9.017s
+sys	0m0.927s
+
+[6] Independent Python Q(phi): distinct modular prime, exact three-coordinate kernels,
+cross products and interpolation, and alternative normalization.
+{"p": 109, "phi": 11, "patternCount": 1512, "counts": {"wordpairs": 280, "cases": 423360, "not one positive": 28931, "zero gap": 48583, "modular rank7": 345556, "not two positive": 181, "positive line": 57, "not b": 39, "positive plane": 13, "degree1": 6, "degree0": 7}, "digest": "1e75f372da8ddbe9f69e329bd070d5fadf13641d41a796c5bf12f5b28b5534b5", "linears": [["0,1,7/2,3,4/0,7/0,7/2", 1, false], ["0,1,7/2,3,4/1,7/1,7/2", 0, false], ["0,1,7/2,3,5/0,7/0,7/3", 1, false], ["0,1,7/2,3,5/1,7/1,7/3", 1, true], ["0,1,7/2,3,5/2,7/2,7/3", 0, false], ["0,2,7/1,3,5/0,7/0,7/3", 1, false], ["0,2,7/1,3,5/1,7/1,7/3", 0, false], ["0,2,7/1,3,5/2,7/2,7/3", 1, true], ["0,3,7/1,4,5/0,5/0,5/3", 0, false], ["0,3,7/1,4,5/1,5/1,5/3", 1, false], ["0,3,7/2,4,5/0,4/0,4/3", 0, false], ["0,4,7/2,3,5/0,3/0,3/4", 0, false], ["0,4,7/2,3,6/0,2/0,2/4", 0, false]]}
+EXIT=0
+
+real	0m13.292s
+user	0m13.130s
+sys	0m0.044s
+
+Independent transcript comparison: 423,360 disposition codes have identical
+digest 1e75f372da8ddbe9f69e329bd070d5fadf13641d41a796c5bf12f5b28b5534b5. The same 13 positive-plane IDs
+are listed. The two extra finite Python roots are on the boundary of physical positivity: exact substitution gives zero for the JavaScript chart's normalizing gap.
+IDs: 0,1,7/2,3,5/1,7/1,7/3; 0,2,7/1,3,5/2,7/2,7/3.
+Official preflight at 00a006d0e9ad9cf893b08e91dd084d757f3e3d7e:
+exact leaf proof and next R1 absent; only same-token open search hit #250736,
+whose changed files address two different branches. Same personal #492 updated,
+no duplicate PR for this problem. Earlier Lean checks from D8 not repeated;
+no Lean claim for the D9 mathematics.

@@ -1,0 +1,55 @@
+N94: independent exact local audit, 2026-12-31 UTC
+No remote CI, no original-verifier result, no numerical root sampling.
+
+Python 3 standard library, audit_exact.py (stdin execution of this exact source):
+two-word spacing shapes: [(0, 3), (2, 5)] triple ranks: {5: 38, 6: 67} middle-angle nonzero mod 5: 100
+counts Counter({'pos': 41, 'excluded exception root': 22})
+RESULT [('polys', 287), (('clique', 1), 126), (('clique', 2), 133), (('clique', 5), 14), (('degree', 0), 14), (('degree', 1), 28), (('degree', 2), 182), (('degree', 4), 63)] []
+
+real	0m45.186s
+user	0m44.824s
+sys	0m0.165s
+EXIT=0
+
+Node v24.24.0, audit_independent.js (stdin execution of this exact source):
+{
+  rank6: 67,
+  rank5: 38,
+  pairs: [ '0,3', '2,5' ],
+  halfSectorDoubleMatches: 0
+}
+{
+  admissible: 41,
+  exceptionExclusions: 22,
+  deg: { '0': 14, '1': 28, '2': 182, '4': 63 },
+  cl: { '1': 126, '2': 133, '5': 14 },
+  checkedEdgePairsPerGraph: 190
+}
+
+real	0m8.067s
+user	0m8.424s
+sys	0m0.797s
+EXIT=0
+
+Stock Lean 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6.
+LocalAudit.lean using --stdin --threads=1 and a 65s outer timeout:
+'PentAudit.halfSectorHundred' depends on axioms: [propext]
+'PentAudit.allThirteenDualPairs' depends on axioms: [propext]
+'PentAudit.dualTriples0' depends on axioms: [propext]
+'PentAudit.dualTriples1' depends on axioms: [propext]
+'PentAudit.dualTriples2' depends on axioms: [propext]
+'PentAudit.dualTriples3' depends on axioms: [propext]
+'PentAudit.dualTriples4' depends on axioms: [propext]
+'PentAudit.dualTriples5' depends on axioms: [propext]
+'PentAudit.dualTriples6' depends on axioms: [propext]
+EXIT=0
+
+real	0m20.393s
+user	0m19.492s
+sys	0m0.799s
+
+Preflight: upstream main d62659765b07b709910ca322cfbcec845b8e64d5.
+Exact residual proof and immediate next R1 path absent (GitHub 404). The only
+exact-token open-PR search match, #250736, contains two Erdos1082 files both
+in the older R1.H2.R1.H4.R1.H2.R1.H3.R1 sibling branch, not this exact path.
+Personal PR searches for Erdos1082 and N94 found no earlier same-target PR.
