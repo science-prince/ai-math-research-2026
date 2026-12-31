@@ -44,7 +44,7 @@ python3 -I "$OMA/tools/prooflen.py" "$WORK/old.lean" "$F" | tee "$DIR/verdicts/$
 grep -Fx 'shorter 957 1784' "$DIR/verdicts/$NAME.length.txt"
 python3 -I "$OMA/tools/prooflen.py" --check-headers "$WORK/old.lean" "$F"
 cp "$F" "$OMA/proofs/$NAME"
-python3 -I "$OMA/tools/lint.py" "$OMA/proofs/$NAME" "$OMA/data/catalog.json" | tee "$DIR/verdicts/$NAME.lint.json"
+(cd "$OMA" && python3 -I tools/lint.py "proofs/$NAME" data/catalog.json) | tee "$DIR/verdicts/$NAME.lint.json"
 echo "Install exact Lean 4.33.1 at $(date -u +%FT%TZ)"
 if ! command -v zstd >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y zstd; fi
 curl --fail --show-error --location --max-time 240 -o "$WORK/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
