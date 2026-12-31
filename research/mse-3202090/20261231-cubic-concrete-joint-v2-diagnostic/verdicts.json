@@ -1,0 +1,62 @@
+{
+  "target": "mse-3202090.R1.H2.R3.H1",
+  "experiment": "immutable_v2_local_integration",
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+  "v4_sha": "1d99b86bf6301ec54966de1c09c4b15c691f72a422d457cdb27e3bb37a379778",
+  "v2_sha": "e7393acd20681569dfcaa15102edf97530fdcc0be52cf9489feb67665cfdf891",
+  "v3_candidate_sha": "6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9",
+  "v3_run": false,
+  "verdicts": {
+    "PlausiblePinFetch": {
+      "exit": 0,
+      "ns": 5836583970,
+      "bytes": 131,
+      "sha": "68ffcdb88d722dc91d24ced7854a369a4762d9932118b56f1da06058ec5c34f1"
+    },
+    "MathlibCache": {
+      "exit": 0,
+      "ns": 187426054823,
+      "bytes": 19112,
+      "sha": "de06aacecb7d0cdb8a3ca9a9dbd806ea6e995d184fc416a7706e957ae5cb4fbc"
+    },
+    "CubicVerifiedRoots": {
+      "exit": 0,
+      "ns": 84385275637,
+      "bytes": 54167,
+      "sha": "6fb526b7d217cce1d1f905cde89d0c80add31b96fb05ad245815d897a57a23f4"
+    },
+    "ConcreteRoots": {
+      "exit": 0,
+      "ns": 13792322149,
+      "bytes": 1324,
+      "sha": "a9d0892142989b3c0fa859027b841109c7b1d374855876badca8d58583124063"
+    },
+    "ConcreteTaylor": {
+      "exit": 0,
+      "ns": 6948608797,
+      "bytes": 715,
+      "sha": "a8babe6aa997558618c628a3a0de2ce6af373cabc76a8c803c620e5b72c449c6"
+    },
+    "ConcreteMinorSandwich": {
+      "exit": 1,
+      "ns": 11059059340,
+      "bytes": 2401,
+      "sha": "854b80c420d3de831a0a6335d946d48ca6c9332997c9d4191682437b375512b0"
+    }
+  },
+  "axiom_audits": {
+    "CubicVerifiedRoots": 479,
+    "ConcreteRoots": 6,
+    "ConcreteTaylor": 7,
+    "ConcreteMinorSandwich": 10
+  },
+  "v2_extra_recovery_axioms": [
+    "sorryAx"
+  ],
+  "official_stock": false,
+  "circleci_jobs": 0,
+  "colab_jobs": 0
+}

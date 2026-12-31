@@ -1,0 +1,6 @@
+'CubicPlain840Constants.same_ceiling_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Constants.plain_840_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Constants.cube_and_grid_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Constants.exact_grid_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Constants.index_in_width' depends on axioms: [propext, Quot.sound]
+'CubicPlain840Constants.centered_twice_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
