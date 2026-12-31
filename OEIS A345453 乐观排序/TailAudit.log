@@ -1,0 +1,10 @@
+$ python3 TailAudit.py
+{"direct_permutations_n_max":8,"deranged_arrow_checks":133496,"slow_counts_inverse_n4_to13":[[4,6],[5,6],[6,8],[7,10],[8,14],[9,30],[10,74],[11,200],[12,576],[13,1896]],"two_insertion_profiles":[[[1,0],[0,1],[1,0],[1,1],[0,0]],[[0,1],[0,0],[0,1],[0,0],[1,0]],[[1,0],[0,0],[0,1],[0,0],[0,1]],[[0,0],[1,1],[1,0],[0,1],[1,0]]],"general_reflection_failure_n7":[[1,4,6,5,3,2,0],[6,0,5,4,2,1,3],4,3]}
+EXIT 0
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ lean --threads=1 --stdin < TailCore.lean
+'OptimistTail.initial_classes' depends on axioms: [propext]
+'OptimistTail.all_two_insertions' depends on axioms: [propext]
+elapsed=5.145 s
+EXIT 0
