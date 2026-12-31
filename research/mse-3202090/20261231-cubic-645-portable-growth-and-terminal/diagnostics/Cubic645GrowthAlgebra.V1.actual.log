@@ -1,0 +1,6 @@
+<stdin>:11:5: error: unexpected token 'prefix'; expected '_' or identifier
+<stdin>:11:13: error: unexpected identifier; expected prec
+<stdin>:82:14: error(lean.unknownIdentifier): Unknown constant `polynomial_log_budget`
+'Cubic645GrowthAlgebra.crude_factorial_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GrowthAlgebra.gamma_anchor_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=1 WALL_NS=2596258552
