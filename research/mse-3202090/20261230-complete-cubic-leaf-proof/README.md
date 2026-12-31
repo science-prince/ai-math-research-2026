@@ -4,7 +4,7 @@
 
 ## December 31 formal status
 
-The [840 uniform-width analytic bound](../20261231-cubic-plain840-full-analytic/) has now passed actual pinned Lean end to end: for an even solution to the exact prime cubic equation, `q < 592,704,000`, with no auxiliary determinant or analytic hypotheses. This is a larger cutoff with a simpler formal argument than the stronger paper 675 bound. Only 512 initial q-grid slots have a complete Lean finite certificate; the independent first-billion dual arithmetic replay is separate. No official stock acceptance is claimed.
+The [840 uniform-width analytic bound](../20261231-cubic-plain840-full-analytic/) has now passed actual pinned Lean end to end: for an even solution to the exact prime cubic equation, `q < 592,704,000`, with no auxiliary determinant or analytic hypotheses. This is a larger cutoff with a simpler formal argument than the stronger paper 675 bound. The [next-64 pilot](../20261231-cubic-init-next64-after512-lean/) brings complete Lean finite coverage to the initial 576 q-grid slots in three individually accepted files; the independent first-billion dual arithmetic replay is separate. No official stock acceptance is claimed.
 
 ## Recommended minimal replay
 
