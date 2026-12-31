@@ -1,0 +1,873 @@
+CI_SOURCE_HEAD=77c3df672a5eda5f768791ec3e98a6791def3d21 CI_BRANCH=ci/deeper-mathlib-20261230
+cbbbbc27de76256ab667745ea22a9e18e5541a73f6ee7a43c2e72676d9df3d14  /home/circleci/project/ci/deeper-750-20261231/freeze.json
+bd45e44fb15bc48d4083ec0e0dab98b228f760281321147367383d930c7e82cd  /home/circleci/project/ci/deeper-750-20261231/run.sh
+6e3b70d54586df46efb9efdb10580076bdfff61afc65dffd4744006d80d3ab22  /home/circleci/project/ci/deeper-750-20261231/prepare-750.py
+fea1abea668f91f3c7153bab59e77c67f956353c9b87217ed9eed27c26adb968  /home/circleci/project/.circleci/config.yml
+START FrozenFileBytes limit=82s
+ConcreteLogEndpoint ORIGINAL_SHA=efbf55cd55e87cb381e372a4dc0b6ab9899833e86fe17dd407b105d322338f6f EFFECTIVE_SHA=efbf55cd55e87cb381e372a4dc0b6ab9899833e86fe17dd407b105d322338f6f BYTES=2254
+ConcreteMinorSandwich ORIGINAL_SHA=6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9 EFFECTIVE_SHA=6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9 BYTES=18258
+ConcreteTaylor ORIGINAL_SHA=cf85c1da04a8f41d35e35ca763958bd21a4f6ff5a8b23bad136d90ba8eb5d368 EFFECTIVE_SHA=cf85c1da04a8f41d35e35ca763958bd21a4f6ff5a8b23bad136d90ba8eb5d368 BYTES=2204
+ConcreteRoots ORIGINAL_SHA=1ddd6ce1d789cb11aeacc4f2146ec736e80efcfcb7c988ede053f742b2b07403 EFFECTIVE_SHA=1ddd6ce1d789cb11aeacc4f2146ec736e80efcfcb7c988ede053f742b2b07403 BYTES=2475
+CubicPlain840RealLog ORIGINAL_SHA=ab23c6edb07367c343fd853552bcacae1771db6eeb097519f0b5059fb3760ba5 EFFECTIVE_SHA=ab23c6edb07367c343fd853552bcacae1771db6eeb097519f0b5059fb3760ba5 BYTES=4018
+CubicPlain840Constants ORIGINAL_SHA=10e99a12f121f17e4aaee791953f433b5671ff409c1ea1b4c016225047a6226e EFFECTIVE_SHA=10e99a12f121f17e4aaee791953f433b5671ff409c1ea1b4c016225047a6226e BYTES=2014
+CubicPlain840Geometry ORIGINAL_SHA=2e936b1ea2caf0d153ed8bfc614437d48fcb9a60ee6cfa95be131cf1eed8eb03 EFFECTIVE_SHA=2e936b1ea2caf0d153ed8bfc614437d48fcb9a60ee6cfa95be131cf1eed8eb03 BYTES=8652
+CubicPlain840Poly ORIGINAL_SHA=1ba69bcb638ace3ffb2d0994ef75db31b94deb4933ff9e766316c5708b643873 EFFECTIVE_SHA=1ba69bcb638ace3ffb2d0994ef75db31b94deb4933ff9e766316c5708b643873 BYTES=3295
+CubicPlain840Terminal ORIGINAL_SHA=bfd91ec90289ea470736c1f86d11204685bfd074467489e3b6563a2e37e0d0f5 EFFECTIVE_SHA=bfd91ec90289ea470736c1f86d11204685bfd074467489e3b6563a2e37e0d0f5 BYTES=3121
+CubicPlain840ErrorScale ORIGINAL_SHA=278e42bb7316b856134c8b79a59726e26a3d3c793bf42b2b9a668cd77a8da666 EFFECTIVE_SHA=278e42bb7316b856134c8b79a59726e26a3d3c793bf42b2b9a668cd77a8da666 BYTES=4889
+CubicPlain840LogBounds ORIGINAL_SHA=065cc6094a66312f3b1991967ae8dc7569482dff5bca39d9d8e033b8983e3a84 EFFECTIVE_SHA=065cc6094a66312f3b1991967ae8dc7569482dff5bca39d9d8e033b8983e3a84 BYTES=6592
+CubicPlain840RootScales ORIGINAL_SHA=b44c94f2f172e3e1688814affd55a62b455deef7ca09117f4b23533792c00586 EFFECTIVE_SHA=b44c94f2f172e3e1688814affd55a62b455deef7ca09117f4b23533792c00586 BYTES=5614
+CubicPlain840Weights ORIGINAL_SHA=85a1f390805a1ef8cee45330d0a47b80280ea42692b6d43912e760e9569b7650 EFFECTIVE_SHA=85a1f390805a1ef8cee45330d0a47b80280ea42692b6d43912e760e9569b7650 BYTES=5830
+Cubic750IntegerMoments ORIGINAL_SHA=ea4dff372980f6ba71cbcc78c2402a13049a01b0e940459ac41a93eb3b3b8170 EFFECTIVE_SHA=ea4dff372980f6ba71cbcc78c2402a13049a01b0e940459ac41a93eb3b3b8170 BYTES=31216
+CubicPlain840SameMinorGlue ORIGINAL_SHA=264f1246d7f078544419c011f66e0f7502461a3a8e17abb34d8e9b0532f22c51 EFFECTIVE_SHA=264f1246d7f078544419c011f66e0f7502461a3a8e17abb34d8e9b0532f22c51 BYTES=6058
+Cubic750YoungProduct ORIGINAL_SHA=31b15d2380e84c4da73fdc1aa35e5ad7d67dc40d692e42e7d828b6cb0a422d09 EFFECTIVE_SHA=31b15d2380e84c4da73fdc1aa35e5ad7d67dc40d692e42e7d828b6cb0a422d09 BYTES=5901
+CubicPlain750Endpoint ORIGINAL_SHA=e9daa5002578fe0b151beee8d684419b3e1cc0788de2b7cbb96d1390e9bd3b46 EFFECTIVE_SHA=e9daa5002578fe0b151beee8d684419b3e1cc0788de2b7cbb96d1390e9bd3b46 BYTES=7727
+Composer ORIGINAL_SHA=1853ead130a8977f9d2ad3315db692732043b7a2eeda3403615a26d323713543 EFFECTIVE_SHA=1853ead130a8977f9d2ad3315db692732043b7a2eeda3403615a26d323713543 BYTES=4982
+Cubic750RealMoments ORIGINAL_SHA=d8aae7abc10d6038613035950e18b202734bb9589e6d5b354326cbe7dd254efb EFFECTIVE_SHA=d8aae7abc10d6038613035950e18b202734bb9589e6d5b354326cbe7dd254efb BYTES=6147
+OriginalRoot ORIGINAL_SHA=142914e92ba5489f8b13722c1d5c26579b8ed862adc16c2fbcf5ac9f5b2150d6 EFFECTIVE_SHA=142914e92ba5489f8b13722c1d5c26579b8ed862adc16c2fbcf5ac9f5b2150d6 BYTES=66508
+FrozenFileBytes ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=499454114
+START LeanDownload limit=105s
+LeanDownload ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=1809080895
+/tmp/tmp.aUEreOpgOw/lean.tar.zst: OK
+START LeanUnpack limit=56s
+LeanUnpack ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=8406607790
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+START Cubic750IntegerMoments limit=30s
+'CubicMoment675Recurrence.progress_sq_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.progress_sq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.translated_centered_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.compare_full_rect_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.bound_selected_with_rect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.exact_boundary_sharp' does not depend on any axioms
+/tmp/tmp.aUEreOpgOw/src/Cubic750IntegerMoments.lean:139:39: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.zero_add, Int.mul_zero] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.aUEreOpgOw/src/Cubic750IntegerMoments.lean:150:33: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicMoment675Full.exact_rect_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Full.selected_rect_moment_le' depends on axioms: [propext, Quot.sound]
+'CubicMoment675Full.t675_selected_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Full.actual_simple_rect' does not depend on any axioms
+'CubicMoment675Full.actual_simple_filtered_rect' depends on axioms: [propext, Quot.sound]
+'CubicMoment675ActualColumns.grid_nodup' depends on axioms: [propext, Quot.sound]
+'CubicMoment675ActualColumns.valCol_inj' does not depend on any axioms
+'CubicMoment675ActualColumns.actual_cols_perm_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Cubic750IntegerMoments.0.CubicMoment675ActualColumns.sum_grid_filter' depends on axioms: [propext]
+'CubicMoment675ActualColumns.actual_injective_cols_moment_675' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMoment675Normalized.normalized_integer_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Normalized.normalized_injective_columns_675' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/tmp.aUEreOpgOw/src/Cubic750IntegerMoments.lean:460:13: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_zero, Int.zero_add] at h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicFourthMoment.fourth_rec_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.fourth_rec_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.scaled_centered_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.exact_rect_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.translated_numeric_check' does not depend on any axioms
+'CubicFourthMoment.rectangle_numeric_check' does not depend on any axioms
+'_private.Cubic750IntegerMoments.0.CubicFourthMomentBound.cap_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Cubic750IntegerMoments.0.CubicFourthMomentBound.cap_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicFourthMomentBound.width_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Cubic750IntegerMoments.0.CubicFourthMomentBound.cap_large' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicFourthMomentBound.rectangular_width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMomentBound.normalized_rect_example' does not depend on any axioms
+/tmp/tmp.aUEreOpgOw/src/Cubic750IntegerMoments.lean:675:28: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicSelectedFourthMoment.selected_le_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSelectedFourthMoment.actual_cols_normalized_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750CenteredRows.translated_center_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750CenteredRows.centered_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750CenteredRows.centered_second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cubic750IntegerMoments ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=4641719520
+Cubic750IntegerMoments AXIOM_AUDITS=35 NO_AXIOMS=6 EXTRA_AXIOMS=[]
+START FormalConjecturesPin limit=55s
+From ssh://github.com/google-deepmind/formal-conjectures
+ * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+FormalConjecturesPin ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=303868121
+FC_PIN=9097e2f90e66d2f6244209cb1c07f7120d17ec53 MATHLIB_PIN=0df444a360eaa60ab8c11dca51a86af692955474 PLAUSIBLE_PIN=b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+START MathlibCache limit=265s
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+✔ [5/27] Built Cache.Cli (372ms)
+✔ [6/27] Built Cache.Lean (460ms)
+✔ [7/27] Built Cache.Cli:c.o (160ms)
+✔ [8/27] Built Cache.Infra (499ms)
+✔ [9/27] Built Cache.Lean:c.o (171ms)
+✔ [10/27] Built Cache.Infra:c.o (226ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (1.0s)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.4s)
+✔ [13/27] Built Cache.IO (1.5s)
+✔ [14/27] Built Cache.Hashing (915ms)
+✔ [15/27] Built Cache.Hashing:c.o (472ms)
+✔ [16/27] Built Cache.IO:c.o (1.8s)
+✔ [17/27] Built Cache.Requests (2.2s)
+✔ [18/27] Built Cache.Marker (731ms)
+✔ [19/27] Built Cache.Marker:c.o (134ms)
+✔ [20/27] Built Cache.Query (835ms)
+✔ [21/27] Built Cache.Query:c.o (346ms)
+✔ [22/27] Built Cache.Warning (802ms)
+✔ [23/27] Built Cache.Warning:c.o (286ms)
+✔ [24/27] Built Cache.Requests:c.o (3.4s)
+✔ [25/27] Built Cache.Main (1.4s)
+✔ [26/27] Built Cache.Main:c.o (1.3s)
+✔ [27/27] Built cache:exe (785ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 3370 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/3370 = 0%, 10 KB/s], Decompressed: 0[KDownloaded: 100 file(s) [attempted 100/3370 = 2%, 28 KB/s], Decompressed: 24[KDownloaded: 213 file(s) [attempted 213/3370 = 6%, 1128 KB/s], Decompressed: 69[KDownloaded: 322 file(s) [attempted 322/3370 = 9%, 604 KB/s], Decompressed: 69[KDownloaded: 448 file(s) [attempted 448/3370 = 13%, 4197 KB/s], Decompressed: 69[KDownloaded: 571 file(s) [attempted 571/3370 = 16%, 1663 KB/s], Decompressed: 69[KDownloaded: 712 file(s) [attempted 712/3370 = 21%, 1101 KB/s], Decompressed: 209[KDownloaded: 821 file(s) [attempted 821/3370 = 24%, 631 KB/s], Decompressed: 209[KDownloaded: 964 file(s) [attempted 964/3370 = 28%, 802 KB/s], Decompressed: 209[KDownloaded: 1101 file(s) [attempted 1101/3370 = 32%, 2718 KB/s], Decompressed: 209[KDownloaded: 1234 file(s) [attempted 1234/3370 = 36%, 403 KB/s], Decompressed: 209[KDownloaded: 1364 file(s) [attempted 1364/3370 = 40%, 900 KB/s], Decompressed: 209[KDownloaded: 1487 file(s) [attempted 1487/3370 = 44%, 4777 KB/s], Decompressed: 209[KDownloaded: 1620 file(s) [attempted 1620/3370 = 48%, 831 KB/s], Decompressed: 209[KDownloaded: 1736 file(s) [attempted 1736/3370 = 51%, 15008 KB/s], Decompressed: 209[KDownloaded: 1869 file(s) [attempted 1869/3370 = 55%, 5494 KB/s], Decompressed: 209[KDownloaded: 1999 file(s) [attempted 1999/3370 = 59%, 497 KB/s], Decompressed: 209[KDownloaded: 2129 file(s) [attempted 2129/3370 = 63%, 1439 KB/s], Decompressed: 209[KDownloaded: 2265 file(s) [attempted 2265/3370 = 67%, 1591 KB/s], Decompressed: 209[KDownloaded: 2388 file(s) [attempted 2388/3370 = 70%, 676 KB/s], Decompressed: 209[KDownloaded: 2525 file(s) [attempted 2525/3370 = 74%, 1743 KB/s], Decompressed: 209[KDownloaded: 2655 file(s) [attempted 2655/3370 = 78%, 4492 KB/s], Decompressed: 708[KDownloaded: 2792 file(s) [attempted 2792/3370 = 82%, 3690 KB/s], Decompressed: 708[KDownloaded: 2921 file(s) [attempted 2921/3370 = 86%, 785 KB/s], Decompressed: 708[KDownloaded: 3057 file(s) [attempted 3057/3370 = 90%, 553 KB/s], Decompressed: 708[KDownloaded: 3191 file(s) [attempted 3191/3370 = 94%, 198 KB/s], Decompressed: 708[KDownloaded: 3320 file(s) [attempted 3320/3370 = 98%, 2800 KB/s], Decompressed: 708[KDownloaded: 3368 file(s) [attempted 3368/3370 = 99%, 2402 KB/s], Decompressed: 708[KDownloaded: 3370 file(s) [attempted 3370/3370 = 100%, 2402 KB/s], Decompressed: 708[K
+Decompressed 3370 file(s)
+Already decompressed 3370 file(s)
+MathlibCache ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=72086537205
+PACKAGE mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PACKAGE plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+PACKAGE LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+PACKAGE importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+PACKAGE proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+PACKAGE aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+PACKAGE Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+PACKAGE batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+PACKAGE Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+START ConcreteLogEndpoint limit=30s
+'CubicConcreteLogEndpoint.exp_split_upper14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogEndpoint.real_log_lt_of_exp_neg_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogEndpoint.tangent_first_decimal_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogEndpoint.sample_q_log_lower750' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConcreteLogEndpoint ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=4242707626
+ConcreteLogEndpoint AXIOM_AUDITS=4 NO_AXIOMS=0 EXTRA_AXIOMS=[]
+START Cubic750YoungProduct limit=42s
+'Cubic750YoungProduct.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.weighted_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.exp_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.product_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cubic750YoungProduct ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=4881367696
+Cubic750YoungProduct AXIOM_AUDITS=4 NO_AXIOMS=0 EXTRA_AXIOMS=[]
+START CubicPlain840Constants limit=25s
+'CubicPlain840Constants.same_ceiling_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Constants.plain_840_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Constants.cube_and_grid_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Constants.exact_grid_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Constants.index_in_width' depends on axioms: [propext, Quot.sound]
+'CubicPlain840Constants.centered_twice_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicPlain840Constants ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=494974277
+CubicPlain840Constants AXIOM_AUDITS=6 NO_AXIOMS=0 EXTRA_AXIOMS=[]
+START ComposeArchiveDownload limit=48s
+ComposeArchiveDownload ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=2534190267
+START ComposeArchiveUnpack limit=35s
+ComposeArchiveUnpack ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=540112755
+START AssembleVerifiedRoots limit=30s
+AssembleVerifiedRoots ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=388050903
+/tmp/tmp.aUEreOpgOw/src/CubicVerifiedRoots.lean: OK
+START CubicVerifiedRoots limit=155s
+'CubicPermutationWindow.productTerm_aexp' depends on axioms: [propext]
+'CubicPermutationWindow.permutationTerm_exponent' depends on axioms: [propext]
+'CubicPermutationWindow.finRange_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationWindow.int_sum_fin_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationWindow.int_cast_nat_sum' depends on axioms: [propext]
+'CubicPermutationWindow.int_sum_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationWindow.exponent_center_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationWindow.min_nat_on_nonempty' depends on axioms: [propext, Quot.sound]
+'CubicPermutationWindow.max_nat_on_nonempty' depends on axioms: [propext, Quot.sound]
+'CubicPermutationWindow.permutation_exponent_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationWindow.permutation_exponent_squared_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationWindow.value_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationWindow.value_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationWindow.permutation_monomial_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationWindow.signed_permutation_sum_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.island_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.island_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.island_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.island_le_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.crossSquare_sum_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.gramList_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.cauchy_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.centerY_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.centered_capacity_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.centered_sum_and_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.rect_sum_column_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCapacity.selected_column_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.rect_sum_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.weightPairs_dot' depends on axioms: [propext]
+'CubicLaurentWindow.weightPairs_row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.weightPairs_row_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.weightPairs_col_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.exact_laurent_centered_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.exact_laurent_monomial_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.square_ge_one_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.capacity_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.exact_laurent_window_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.rect_member' depends on axioms: [propext, Quot.sound]
+'CubicLaurentWindow.rect_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.rect_length' depends on axioms: [propext, Quot.sound]
+'CubicLaurentWindow.row_full_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLaurentWindow.canonical_laurent_exponent_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompletePermutations.enum_mem_perm' depends on axioms: [propext, Quot.sound]
+'CubicCompletePermutations.insertIdx_unique_of_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompletePermutations.enum_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompletePermutations.enum_perm_len' depends on axioms: [propext, Quot.sound]
+'CubicCompletePermutations.complete_perms_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompletePermutations.complete_perms_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompletePermutations.list_permutation_fns_injective' depends on axioms: [propext, Quot.sound]
+'CubicCompletePermutations.complete_perms_no_repeated_functions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicCompletePermutations.inv_head_swap_delta' depends on axioms: [propext, Quot.sound]
+'CubicCompletePermutations.sign_head_swap' depends on axioms: [propext, Quot.sound]
+'CubicCompletePermutations.sign_prefix_neg' depends on axioms: [propext, Quot.sound]
+'CubicCompletePermutations.gap_swap_perm' does not depend on any axioms
+'CubicCompletePermutations.sign_gap_swap' depends on axioms: [propext, Quot.sound]
+'CubicCompletePermutations.sign_any_transposition' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantListLaws.swap_word_length' depends on axioms: [propext]
+'CubicDeterminantListLaws.swap_word_perm' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantListLaws.swap_at_lookup' depends on axioms: [propext]
+'CubicDeterminantListLaws.swap_word_cancel' depends on axioms: [propext]
+'CubicDeterminantListLaws.word_split_at_pair' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantListLaws.sign_swap_of_increasing_indices' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantListLaws.swapped_words_preserve_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantListLaws.flip_twice' depends on axioms: [propext]
+'CubicDeterminantListLaws.flip_val' depends on axioms: [propext]
+'CubicDeterminantListLaws.product_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantListLaws.sum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantListLaws.swap_term_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantListLaws.sum_negated_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantListLaws.canonical_det_equal_row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantListLaws.canonical_det_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantListLaws.canonical_det_scaled_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantListLaws.row_replace_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantListLaws.determinant_replace_row_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantListLaws.canonical_det_left_null_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantColumnLaws.swap_word_comm' depends on axioms: [propext]
+'CubicDeterminantColumnLaws.sign_word_flip_values' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantColumnLaws.flipped_values_preserve_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantColumnLaws.column_word_term_neg' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantColumnLaws.canonical_det_equal_columns_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantColumnLaws.column_replace_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantColumnLaws.col_replace_term_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantColumnLaws.determinant_replace_column_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicDeterminantColumnLaws.canonical_det_right_null_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.ev_sub_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.syq_length' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.syq_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.lead_nonzero_one_length' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.distinct_root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.exists_non_root_of_many_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.len_dpadd' depends on axioms: [propext]
+'CubicSyntheticRoots.leading_dpadd_equal' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.leading_dpadd_right' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.ev_dpadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.ev_dpscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.leading_dpscale' depends on axioms: [propext]
+'CubicSyntheticRoots.ev_dpmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.len_dpmul' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.leading_dpmul' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.len_dpshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.leading_dpshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.ev_dpshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.dpProduct_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.dpProduct_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.dpProduct_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.dpSum_len' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.dpSum_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.dpSum_leading' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.shiftDet_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.shiftDet_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.shiftTerm_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.shiftDet_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.translated_det_rank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.field_pow_mul' depends on axioms: [propext]
+'CubicSyntheticRoots.laurent_translated_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.laurent_value_vector_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.laurent_positions_distinct' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.laurent_grid_rank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.dpTrim_ev' depends on axioms: [propext]
+'CubicSyntheticRoots.dpTrim_len' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.dpTrim_lead' depends on axioms: [propext]
+'CubicSyntheticRoots.many_zero_evals_force_all_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.ev_finRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.vandermonde_left_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.sum_filter_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.degreeTotal_le' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.finRange_get' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticRoots.sparse_laurent_grid_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.pascal_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.binPoly_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.binPoly_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.binPoly_nat_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.binCombo_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.ev_binCombo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.laurent_pascal_matrix_rows_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.pascalChoose_unique' does not depend on any axioms
+'CubicSyntheticRoots.grouped_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticRoots.laurent_raw_matrix_rows_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicNumericActualDet.valid_word_term_eq' depends on axioms: [propext, Quot.sound]
+'CubicNumericActualDet.complete_numeric_det_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicNumericActualDet.complete_numeric_det_equal_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicNumericActualDet.complete_numeric_det_equal_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicNumericActualDet.complete_numeric_det_row_scaled_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicNumericActualDet.complete_numeric_det_right_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicNumericActualDet.complete_numeric_det_left_relation_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicDeterminantPivot.map_insertIdx_preserved' depends on axioms: [propext]
+'CubicDeterminantPivot.enumerate_commutes_map' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantPivot.inversions_succ_map' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantPivot.wordSign_zero_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantPivot.term_head_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantPivot.zero_factor_kills_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantPivot.term_other_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantPivot.head_insertion_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantPivot.field_sum_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantPivot.field_sum_flatMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantPivot.det_first_column_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRankSelect.fsum_zero_each' depends on axioms: [propext]
+'CubicRankSelect.fsum_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRankSelect.fsum_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRankSelect.fsum_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRankSelect.combo_succ' depends on axioms: [propext]
+'CubicRankSelect.combo_zero_rows' depends on axioms: [propext, Quot.sound]
+'CubicRankSelect.combo_zero_coeff' depends on axioms: [propext, Quot.sound]
+'CubicRankSelect.combo_scale_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRankSelect.elimRows_zero_at_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRankSelect.elim_combo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRankSelect.exists_pivot_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRankSelect.elim_rows_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRankSelect.choose_square_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRankSelect.affine_grid_injective' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantElimination.flipCols_word_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantElimination.flipCols_det_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantElimination.flipCols_equal' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantElimination.flipCols_independent' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantElimination.replace_row_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantElimination.replace_row_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantElimination.row_elimination_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantElimination.tail_indices_nodup' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantElimination.zero_not_tail_indices' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantElimination.tail_indices_mem_succ' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantElimination.eliminate_first_column_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicDeterminantElimination.determinant_nonzero_of_row_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicDeterminantElimination.iterative_fsum_is_list' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantElimination.determinant_zero_has_left_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.power_positive' does not depend on any axioms
+'CubicOrderedAlgebra.powers_strict_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.powers_strict_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.positive_powers_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.cubic_ratio_positive_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.cubic_ratio_powers_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.positive_cubes_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.real_cubic_root_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.upper_and_lower_cube_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.cube_neighbor_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.nonreal_root_modulus_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.radius_reciprocal_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.nonreal_root_modulus_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedAlgebra.upper_residual_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderedRankAdapter.full_rectangle_laurent_binomial_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicActualSelectedMinor.encode_decode' depends on axioms: [propext]
+'CubicActualSelectedMinor.decode_encode' depends on axioms: [propext]
+'CubicActualSelectedMinor.mem_rowsRaw' depends on axioms: [propext, Quot.sound]
+'CubicActualSelectedMinor.rowsRaw_nodup' depends on axioms: [propext, Quot.sound]
+'CubicActualSelectedMinor.rowsRaw_perm_finRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualSelectedMinor.perm_sums_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualSelectedMinor.fsum_eq_list' depends on axioms: [propext, Quot.sound]
+'CubicActualSelectedMinor.raw_combo_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualSelectedMinor.actual_laurent_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.expPartialND_denominator' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantConstants.expPartialND_positive' does not depend on any axioms
+'CubicDeterminantConstants.scaled_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.expPartialND_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.expHi_is_partial_plus_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.increasing_weight' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantConstants.distinct_orders_weight' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantConstants.repeated_degree_below_cutoff' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantConstants.error_weight_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.error_weight_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.t_and_unit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.root_reciprocals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.ell_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.ell_real_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.nontriviality_and_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.m_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.rank_and_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.K_and_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.determinant_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.N_log_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.error_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.rho_log_upper_and_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.rho_log_lower_and_main_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.portable_cutoff' does not depend on any axioms
+'CubicDeterminantConstants.exp_tail_factors' does not depend on any axioms
+'CubicDeterminantConstants.low_degree_term_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.low_degree_sum_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.mem_degreeCompositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.nat_weight_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.degree_vector_list' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantConstants.good_degree_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantConstants.taylorMatrix_scaled' depends on axioms: [propext, Quot.sound]
+'CubicDeterminantConstants.finiteDetTaylorCoefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariateTaylor.mem_layer' depends on axioms: [propext]
+'CubicBivariateTaylor.layer_nodup' depends on axioms: [propext]
+'CubicBivariateTaylor.layer_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariateTaylor.scaled_two_layer_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariateTaylor.scaled_two_layer_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariateTaylor.distinct_pairs_have_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariateTaylor.pair_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariateTaylor.bivariate_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariateTaylor.sum_of_zero_terms' does not depend on any axioms
+'CubicBivariateTaylor.finiteBivarCoefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariateTaylor.exact_twenty_band_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariateTaylor.twenty_band_gain_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariateTaylor.exact_bivariate_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualRankAndCoefficients.complete_numeric_det_zero_left_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicActualRankAndCoefficients.actual_bivariate_complete_determinant_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicActualRankAndCoefficients.actual_laurent_minor_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicTriangularDeterminant.determinant_replace_sparse_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTriangularDeterminant.determinant_add_sparse_others' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTriangularDeterminant.determinant_unit_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBinomialTriangularSpan.ev_append_zero' depends on axioms: [propext]
+'CubicBinomialTriangularSpan.ev_drop_zero_leading' depends on axioms: [propext]
+'CubicBinomialTriangularSpan.basis_spans_dense_polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBinomialTriangularSpan.lin_power_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBinomialTriangularSpan.lin_power_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBinomialTriangularSpan.lin_power_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBinomialTriangularSpan.binPoly_leading_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBinomialTriangularSpan.centered_monomial_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBinomialTriangularSpan.centered_monomial_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualCentering.centered_minor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualCentering.actual_centered_laurent_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExponentialCentering.pow_exp' does not depend on any axioms
+'CubicExponentialCentering.exp_sum' depends on axioms: [propext]
+'CubicExponentialCentering.determinant_col_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExponentialCentering.determinant_row_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExponentialCentering.tau_total_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExponentialCentering.exponential_entry_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExponentialCentering.centered_exponential_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorialCauchy.ecoef_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorialCauchy.ecoef_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorialCauchy.conv_succ_left_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorialCauchy.conv_succ_right_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorialCauchy.conv_exp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorialCauchy.conv_shift_left' depends on axioms: [propext, Quot.sound]
+'CubicFactorialCauchy.conv_shift_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorialCauchy.shift_add' depends on axioms: [propext, Quot.sound]
+'CubicFactorialCauchy.conv_shifted_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompositionCauchy.compose_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompositionCauchy.compose_row_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompositionCauchy.compose_shifted_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompositionCauchy.compose_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompositionCauchy.bicomp_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompositionCauchy.bicomp_row_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualCauchyCoefficient.cell_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualCauchyCoefficient.numeric_det_complete_row_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualCauchyCoefficient.perm_coefficient_merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualCauchyCoefficient.finite_coeff_eq_merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualCauchyCoefficient.merged_coefficient_zero_below_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicActualCauchyCoefficient.actual_exponential_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualCauchyCoefficient.permutation_exponential_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualCauchyCoefficient.complete_exponential_determinant_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicFiniteMagnitude.magnitude_pow' depends on axioms: [propext]
+'CubicFiniteMagnitude.magnitude_ecoef' depends on axioms: [propext]
+'CubicFiniteMagnitude.magnitude_shift_ecoef' depends on axioms: [propext]
+'CubicFiniteMagnitude.magnitude_prod' depends on axioms: [propext]
+'CubicFiniteMagnitude.sum_order' depends on axioms: [propext]
+'CubicFiniteMagnitude.magnitude_sum' depends on axioms: [propext]
+'CubicFiniteMagnitude.integer_power_mul' depends on axioms: [propext]
+'CubicFiniteMagnitude.pow_le_of_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFiniteMagnitude.rect_sum_order' depends on axioms: [propext]
+'CubicFiniteMagnitude.magnitude_rect_sum' depends on axioms: [propext]
+'CubicFiniteMagnitude.rect_sum_const_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFiniteMagnitude.rect_sum_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFiniteMagnitude.rect_norm_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualMajorant.exp_coeff_scale' depends on axioms: [propext]
+'CubicActualMajorant.exp_shift_scale' depends on axioms: [propext]
+'CubicActualMajorant.sum_shift_ecoef' depends on axioms: [propext, Quot.sound]
+'CubicActualMajorant.power_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualMajorant.coefficient_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualMajorant.partial_exp_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualMajorant.term_weight_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualMajorant.rectangular_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualMajorant.actual_weighted_partial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualMajorant.shift_partial_bound' depends on axioms: [propext]
+'CubicActualMajorant.bound_partial_by_majorants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMagnitudeLimit.mag_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMagnitudeLimit.mag_sub_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMagnitudeLimit.approaches_after_index_shift' depends on axioms: [propext, Quot.sound]
+'CubicMagnitudeLimit.approaches_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMagnitudeLimit.approaches_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMagnitudeLimit.perturbation_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMagnitudeLimit.approaches_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMagnitudeLimit.approaches_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMagnitudeLimit.norm_upper_of_approaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantLimit.merged_rectangular_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantLimit.actual_determinant_taylor_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDeterminantLimit.actual_determinant_weighted_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalArchCapacity.canonical_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalArchCapacity.swap_grid_nodup' depends on axioms: [propext, Quot.sound]
+'CubicCanonicalArchCapacity.signed_square_nat_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalArchCapacity.column_capacity_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalArchCapacity.rect_sum_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalArchCapacity.twice_range_index_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalArchCapacity.canonical_total_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationMajorant.count_enumerate' depends on axioms: [propext, Quot.sound]
+'CubicPermutationMajorant.complete_count' depends on axioms: [propext, Quot.sound]
+'CubicPermutationMajorant.magnitude_int_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationMajorant.actual_perm_sign_magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationMajorant.pref_norm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPermutationMajorant.perm_sum_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArchArgumentBridge.tau_as_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArchArgumentBridge.phase_dot_as_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArchArgumentBridge.main_arg_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArchArgumentBridge.error_arg_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArchArgumentBridge.cast_nat_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArchArgumentBridge.mag_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArchArgumentBridge.mag_phase_dot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArchArgumentBridge.actual_argument_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalArchMajorant.canonical_centered_arch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariate750ExactLean.root_and_first_log_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariate750ExactLean.lambda_and_gamma_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariate750ExactLean.actual_rank_and_ceiling_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicBivariate750ExactLean.band_and_mu_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariate750ExactLean.two_log_radius_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariate750ExactLean.unbounded_error_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariate750ExactLean.determinant_growth_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariate750ExactLean.final_normalized_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBivariate750ExactLean.exact_cube_cutoff' does not depend on any axioms
+'CubicBivariate750ExactLean.exact_six_phase_exponent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.mul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.mul_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.matrix_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.norm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.adjugate_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.norm_dvd_of_const_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.residue_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.cubic_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.norm_beta_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.norm_common_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.scalar_mul_scalar' depends on axioms: [propext]
+'CubicOrderCore.pow_scalar' depends on axioms: [propext]
+'CubicOrderCore.norm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.difference_of_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.integral_unit_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.norm_integral_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.residue_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.residue_cancel_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.residue_integral_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.residue_of_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.norm_unit_shift_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.integral_unit_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.norm_cleared_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.evalInt_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.evalInt_scalar' depends on axioms: [propext]
+'CubicOrderCore.evalInt_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.clearTerm_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.clearTermList_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.clearTermList_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.termValue_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.termValue_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOrderCore.determinant_monomial_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalNorm.converted_term_sum' depends on axioms: [propext]
+'CubicCanonicalNorm.value_is_converted_monomial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalNorm.pow_nonzero_of_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalNorm.actual_canonical_minor_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualRootValues.eval_int_linear' depends on axioms: [propext]
+'CubicActualRootValues.eval_int_p_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualRootValues.inverse_nat_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualRootValues.alpha_two_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualRootValues.unit_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualRootValues.unit_quotient_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualRootValues.norm_alpha_one_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualRootValues.norm_alpha_two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualRootValues.ratio_connects_alpha_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualRootValues.real_alpha_ratio_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualRootValues.no_ideal_unit_with_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSameActualMinor.literal_entry_in_raw_expansion' depends on axioms: [propext]
+'CubicSameActualMinor.equivalent_signed_minor_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSameActualMinor.exact_same_minor_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSameActualMinor.same_minor_magnitude_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCenterNormCancellation.squared_center_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCenterNormCancellation.three_centers_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCenterNormCancellation.mag_square_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCenterNormCancellation.triple_center_factors_mag_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCenterNormCancellation.centered_norm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogAlgebra.exp_value_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogAlgebra.exp_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogAlgebra.exp_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogAlgebra.explode_small_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogAlgebra.root_shifts_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogAlgebra.log_unit_second_equals_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogAlgebra.log_error_equals_alpha_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogAlgebra.log_ratio_equals_alpha_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicClosedNormLink.nat_total_cast' depends on axioms: [propext]
+'CubicClosedNormLink.same_minor_exact_center_prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicClosedNormLink.same_centered_minor_norm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.log_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.log_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.log_line_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.log_ratio_upper_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.log_ratio_monotone_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.two_log_upper_from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.log_positive_perturbation_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.potential_increment_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.potential_increment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.sum_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.nsum_zero' does not depend on any axioms
+'CubicLogFactorial.nsum_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.cast_one_le' depends on axioms: [propext]
+'CubicLogFactorial.potential_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.potential_sharp_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.pow_pos_explicit' does not depend on any axioms
+'CubicLogFactorial.log_pow' depends on axioms: [propext]
+'CubicLogFactorial.fac_pos' does not depend on any axioms
+'CubicLogFactorial.log_fac_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.nsum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.nsum_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.twice_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.factorial_prefix_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.inv_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.log_plus_inv_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.log_ge_one_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.factorial_correction_750' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.cube_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.lt_of_cube_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.cube_pow' depends on axioms: [propext]
+'CubicRootAndPowerBounds.cubic_p_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.cubic_u_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.root_modulus_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.real_correction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCardano750.cardano_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCardano750.obtain_positive_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/tmp.aUEreOpgOw/src/CubicVerifiedRoots.lean:9365:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.cast_two_embedding`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/tmp.aUEreOpgOw/src/CubicVerifiedRoots.lean:9368:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.cast_three_embedding`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/tmp.aUEreOpgOw/src/CubicVerifiedRoots.lean:9371:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.cast_four_embedding`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/tmp.aUEreOpgOw/src/CubicVerifiedRoots.lean:9381:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.conj_eval_int`:
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CubicActualConjugates750.cast_two_embedding' does not depend on any axioms
+'CubicActualConjugates750.cast_three_embedding' does not depend on any axioms
+'CubicActualConjugates750.cast_four_embedding' does not depend on any axioms
+'CubicActualConjugates750.complex_two_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualConjugates750.conj_eval_int' depends on axioms: [propext]
+'CubicActualConjugates750.conj_actual_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualConjugates750.construct_cubic_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicOrderCore.integral_unit_packet (p q s H : Int) (m : Nat) (hq : q ≠ 0) (he : p * p * p - p + q = q ^ m)
+  (hs : s = 1 ∨ s = -1) (hd : p - s = q * H) (hm : m % 2 = 0) :
+  ∃ z w,
+    CubicOrderCore.mul q { a := p, b := -1, c := 0 } z = CubicOrderCore.pow q { a := -s, b := 1, c := 0 } m ∧
+      CubicOrderCore.mul q z w = CubicOrderCore.scalar 1 ∧
+        CubicOrderCore.norm q z = 1 ∧
+          q ∣ CubicOrderCore.norm q (CubicOrderCore.sub z (CubicOrderCore.scalar s)) ∧
+            q ∣ CubicOrderCore.norm q (CubicOrderCore.sub w (CubicOrderCore.scalar s))
+CubicActualConjugates750.construct_cubic_packet {E F : Type} [Lean.Grind.Field E] [Lean.Grind.Field F] [LE E] [LT E]
+  [Std.LawfulOrderLT E] [Std.IsLinearOrder E] [Lean.Grind.OrderedRing E] (rad : CubicCardano750.RealRadicals) (q : Nat)
+  (q750 : 750 ^ 3 ≤ ↑q) (φ : E → F) (hf : CubicScalarEmbedding.Embedding φ) (conj : F → F) (mag : F → E)
+  (hm : CubicFiniteMagnitude.Magnitude mag) (J : F) (cx : CubicActualConjugates750.ComplexOps φ conj mag J) :
+  Nonempty (CubicActualConjugates750.CubicRoots q φ mag)
+CubicActualRankAndCoefficients.actual_laurent_minor_complete {F : Type} [Lean.Grind.Field F] [LE F] [LT F]
+  [Std.LawfulOrderLT F] [Std.IsLinearOrder F] [Lean.Grind.OrderedRing F] {K L : Nat} (hL : 0 < L) (a1 a2 u s : F)
+  (m R S2 : Nat) (two : 2 ≠ 0) (hnat : Function.Injective fun a => ↑a) (h1 : a1 ≠ 0) (hu : 1 < u) (hs : s = 1 ∨ s = -1)
+  (ratio : a2 * (u * (u - s)) = (u + s) * (u + s)) (hms : S2 ≤ m) (hcard : (K - 1) * L < R * S2) :
+  ∃ cols,
+    Function.Injective cols ∧
+      CubicSyntheticRoots.numericDet
+          (fun i j => CubicActualSelectedMinor.laurentEntry hL CubicSyntheticRoots.pascalChoose a1 a2 m i (cols j))
+          (CubicNumericActualDet.completeChoices F (K * L)) ≠
+        0
+CubicClosedNormLink.same_centered_minor_norm_lower {F E : Type} [Lean.Grind.Field F] [Lean.Grind.Field E] [LE E] [LT E]
+  [Std.LawfulOrderLT E] [Std.IsLinearOrder E] [Lean.Grind.OrderedRing E] {K L R S : Nat} (hK : 0 < K) (hL : 0 < L)
+  (hR : 0 < R) (hS : 0 < S) (q : Nat) (s : Int) (U : CubicOrderCore.C) (m : Nat) (cols : Fin (K * L) → Fin R × Fin S)
+  (ci : Function.Injective cols) (a b : Nat) (ha : 0 < a) (hb : 0 < b)
+  (shape : ↑b ^ 2 * (↑R * ↑S) < 36 * ↑a ^ 2 * (↑K * ↑L)) (x y z : F) (hci : Function.Injective fun v => ↑v)
+  (hq0 : ↑q ≠ 0) (hq : ↑q % 2 = 1) (hs : s = 1 ∨ s = -1) (hx : x * x * x - x + ↑q = 0) (hy : y * y * y - y + ↑q = 0)
+  (hz : z * z * z - z + ↑q = 0) (hs1 : x + y + z = 0) (hs2 : x * y + x * z + y * z = -1) (hs3 : x * y * z = -↑q)
+  (hU : CubicOrderCore.norm (↑q) U = 1) (nz : CubicSameActualMinor.minorAt hL (↑q) s U m cols x ≠ 0)
+  (ell1 ell2 ell3 lam1 lam2 lam3 C : F) (exp : F → F) (he : CubicExponentialCentering.ExpLaws exp) (mag : F → E)
+  (hm : CubicFiniteMagnitude.Magnitude mag) (two : 2 ≠ 0) (hnat : Function.Injective fun t => ↑t)
+  (l1 : exp (↑m * ell1 - lam1) = CubicActualRootValues.alphaOne (↑q) U x)
+  (l2 : exp (↑m * ell2 - lam2) = CubicActualRootValues.alphaOne (↑q) U y)
+  (l3 : exp (↑m * ell3 - lam3) = CubicActualRootValues.alphaOne (↑q) U z)
+  (t1 : exp ell1 = CubicActualRootValues.alphaTwo (↑q) s x) (t2 : exp ell2 = CubicActualRootValues.alphaTwo (↑q) s y)
+  (t3 : exp ell3 = CubicActualRootValues.alphaTwo (↑q) s z) :
+  ∃ D,
+    b * D < a * (K * L) * L * S ∧
+      1 ≤
+        ↑q ^ (2 * D) *
+          (mag (CubicClosedNormLink.centeredAt hL exp ell1 lam1 C m cols) *
+              mag (CubicClosedNormLink.centeredAt hL exp ell2 lam2 C m cols) *
+            mag (CubicClosedNormLink.centeredAt hL exp ell3 lam3 C m cols))
+CubicCanonicalArchMajorant.canonical_centered_arch_bound {F E : Type} [Lean.Grind.Field F] [Lean.Grind.Field E] [LE E]
+  [LT E] [Std.LawfulOrderLT E] [Std.IsLinearOrder E] [Lean.Grind.OrderedRing E] {K L R S : Nat} (hK : 0 < K)
+  (hL : 0 < L) (hR : 0 < R) (hS : 0 < S) (cols : Fin (K * L) → Fin R × Fin S) (hc : Function.Injective cols) (a b : Nat)
+  (ha : 0 < a) (hb : 0 < b) (shape : ↑b ^ 2 * (↑R * ↑S) < 36 * ↑a ^ 2 * (↑K * ↑L)) (mag : F → E)
+  (hm : CubicFiniteMagnitude.Magnitude mag) (exp : F → F) (he : CubicExponentialCentering.ExpLaws exp)
+  (hTaylor : CubicDeterminantLimit.TaylorHypothesis mag exp) (realExp : E → E)
+  (hr : CubicCanonicalArchMajorant.ScalarMajorant realExp) (m : Nat) (ell lam C : F) (two : 2 ≠ 0)
+  (hnat : Function.Injective fun v => ↑v) (q V : E) (hq : 1 < q) (V0 : 0 ≤ V)
+  (poly :
+    ∀ (p : CubicPermutationWindow.SignedPermutation (K * L)),
+      p ∈ CubicCompletePermutations.completePerms (K * L) →
+        (List.map
+              (fun i =>
+                mag (CubicCanonicalArchMajorant.centerW m C cols (p.fn i)) ^ CubicCanonicalArchCapacity.rowDegree i *
+                  (↑(CubicDeterminantConstants.fac (CubicCanonicalArchCapacity.rowDegree i)))⁻¹)
+              (List.finRange (K * L))).prod ≤
+          V) :
+  q ^ CubicActualMajorant.gapThreshold (K * L) *
+      mag
+        (CubicSyntheticRoots.numericDet (CubicExponentialCentering.centeredExpArray hL exp ell lam C 1 1 m cols)
+          (CubicNumericActualDet.completeChoices F (K * L))) ≤
+    ↑(CubicDeterminantConstants.fac (K * L)) *
+      (V * (q ^ 160000) ^ (List.map CubicCanonicalArchCapacity.rowDegree (List.finRange (K * L))).sum *
+          realExp
+            (q ^ 160000 *
+              (mag ell *
+                (↑m * CubicArchArgumentBridge.geometricG a b K L R + CubicArchArgumentBridge.geometricG a b K L S))) *
+        realExp (q ^ (82400 * (K * L)) * (mag lam * CubicArchArgumentBridge.geometricG a b K L R)))
+CubicVerifiedRoots ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=40591634879
+CubicVerifiedRoots AXIOM_AUDITS=479 NO_AXIOMS=15 EXTRA_AXIOMS=[]
+START CubicPlain840Poly limit=45s
+'CubicPlain840Poly.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Poly.bound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Poly.all_column_polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicPlain840Poly ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=4771210486
+CubicPlain840Poly AXIOM_AUDITS=3 NO_AXIOMS=0 EXTRA_AXIOMS=[]
+START ConcreteTaylor limit=50s
+'CubicConcreteTaylor.complex_taylor_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.complex_taylor_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.log_disc_bound_for_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.exp_on_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.log_on_positive_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.complex_log_exponentiate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.real_minor_exp_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConcreteTaylor ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=4305988599
+ConcreteTaylor AXIOM_AUDITS=7 NO_AXIOMS=0 EXTRA_AXIOMS=[]
+START CubicPlain840RealLog limit=50s
+'CubicPlain840RealLog.realLogLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.realExpTermLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.log_K0_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.log_rho_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.rho_exp_scale_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.gamma_exp_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.actual_factorial_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.smallRadius_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.smallRadius_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicPlain840RealLog ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=4508992112
+CubicPlain840RealLog AXIOM_AUDITS=9 NO_AXIOMS=0 EXTRA_AXIOMS=[]
+START CubicPlain840Weights limit=55s
+'CubicPlain840Weights.degree_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Weights.polynomial_normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicPlain840Weights ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=5130853887
+CubicPlain840Weights AXIOM_AUDITS=2 NO_AXIOMS=0 EXTRA_AXIOMS=[]
+START Cubic750RealMoments limit=55s
+/tmp/tmp.aUEreOpgOw/src/Cubic750RealMoments.lean:65:33: warning: This simp argument is unused:
+  xs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, z, Zreal, CubicFourthMoment.fourth, Int.cast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.aUEreOpgOw/src/Cubic750RealMoments.lean:65:83: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.aUEreOpgOw/src/Cubic750RealMoments.lean:111:2: error: 'change' tactic failed, pattern
+  5000 * (List.map (fun j => f j * f j) (List.range K)).sum ≤ 1668 * ↑K * (↑K - 1) * (↑K - 1)
+is not definitionally equal to target
+  5000 *
+      (List.map (fun x => ↑(CubicMoment675Recurrence.center K x) * ↑(CubicMoment675Recurrence.center K x))
+          (List.range K)).sum ≤
+    1668 * ↑K * (↑K - ↑1) * (↑K - ↑1)
+'Cubic750RealMoments.column_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750RealMoments.row_moments' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Cubic750RealMoments ACTUAL_EXIT=1 TEE_EXIT=0 NANOSEC=4618445561

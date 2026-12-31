@@ -1,0 +1,5 @@
+'Cubic750YoungProduct.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.weighted_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.exp_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.product_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cubic750YoungProduct ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=4881367696

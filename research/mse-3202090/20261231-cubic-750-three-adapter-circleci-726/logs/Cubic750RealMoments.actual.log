@@ -1,0 +1,20 @@
+/tmp/tmp.aUEreOpgOw/src/Cubic750RealMoments.lean:65:33: warning: This simp argument is unused:
+  xs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, z, Zreal, CubicFourthMoment.fourth, Int.cast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.aUEreOpgOw/src/Cubic750RealMoments.lean:65:83: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.aUEreOpgOw/src/Cubic750RealMoments.lean:111:2: error: 'change' tactic failed, pattern
+  5000 * (List.map (fun j => f j * f j) (List.range K)).sum ≤ 1668 * ↑K * (↑K - 1) * (↑K - 1)
+is not definitionally equal to target
+  5000 *
+      (List.map (fun x => ↑(CubicMoment675Recurrence.center K x) * ↑(CubicMoment675Recurrence.center K x))
+          (List.range K)).sum ≤
+    1668 * ↑K * (↑K - ↑1) * (↑K - ↑1)
+'Cubic750RealMoments.column_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750RealMoments.row_moments' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Cubic750RealMoments ACTUAL_EXIT=1 TEE_EXIT=0 NANOSEC=4618445561

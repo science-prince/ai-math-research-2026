@@ -1,0 +1,8 @@
+'CubicConcreteTaylor.complex_taylor_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.complex_taylor_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.log_disc_bound_for_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.exp_on_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.log_on_positive_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.complex_log_exponentiate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteTaylor.real_minor_exp_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConcreteTaylor ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=4305988599

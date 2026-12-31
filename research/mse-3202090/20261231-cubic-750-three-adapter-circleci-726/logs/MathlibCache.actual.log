@@ -1,0 +1,48 @@
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+✔ [5/27] Built Cache.Cli (372ms)
+✔ [6/27] Built Cache.Lean (460ms)
+✔ [7/27] Built Cache.Cli:c.o (160ms)
+✔ [8/27] Built Cache.Infra (499ms)
+✔ [9/27] Built Cache.Lean:c.o (171ms)
+✔ [10/27] Built Cache.Infra:c.o (226ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (1.0s)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.4s)
+✔ [13/27] Built Cache.IO (1.5s)
+✔ [14/27] Built Cache.Hashing (915ms)
+✔ [15/27] Built Cache.Hashing:c.o (472ms)
+✔ [16/27] Built Cache.IO:c.o (1.8s)
+✔ [17/27] Built Cache.Requests (2.2s)
+✔ [18/27] Built Cache.Marker (731ms)
+✔ [19/27] Built Cache.Marker:c.o (134ms)
+✔ [20/27] Built Cache.Query (835ms)
+✔ [21/27] Built Cache.Query:c.o (346ms)
+✔ [22/27] Built Cache.Warning (802ms)
+✔ [23/27] Built Cache.Warning:c.o (286ms)
+✔ [24/27] Built Cache.Requests:c.o (3.4s)
+✔ [25/27] Built Cache.Main (1.4s)
+✔ [26/27] Built Cache.Main:c.o (1.3s)
+✔ [27/27] Built cache:exe (785ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 3370 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/3370 = 0%, 10 KB/s], Decompressed: 0[KDownloaded: 100 file(s) [attempted 100/3370 = 2%, 28 KB/s], Decompressed: 24[KDownloaded: 213 file(s) [attempted 213/3370 = 6%, 1128 KB/s], Decompressed: 69[KDownloaded: 322 file(s) [attempted 322/3370 = 9%, 604 KB/s], Decompressed: 69[KDownloaded: 448 file(s) [attempted 448/3370 = 13%, 4197 KB/s], Decompressed: 69[KDownloaded: 571 file(s) [attempted 571/3370 = 16%, 1663 KB/s], Decompressed: 69[KDownloaded: 712 file(s) [attempted 712/3370 = 21%, 1101 KB/s], Decompressed: 209[KDownloaded: 821 file(s) [attempted 821/3370 = 24%, 631 KB/s], Decompressed: 209[KDownloaded: 964 file(s) [attempted 964/3370 = 28%, 802 KB/s], Decompressed: 209[KDownloaded: 1101 file(s) [attempted 1101/3370 = 32%, 2718 KB/s], Decompressed: 209[KDownloaded: 1234 file(s) [attempted 1234/3370 = 36%, 403 KB/s], Decompressed: 209[KDownloaded: 1364 file(s) [attempted 1364/3370 = 40%, 900 KB/s], Decompressed: 209[KDownloaded: 1487 file(s) [attempted 1487/3370 = 44%, 4777 KB/s], Decompressed: 209[KDownloaded: 1620 file(s) [attempted 1620/3370 = 48%, 831 KB/s], Decompressed: 209[KDownloaded: 1736 file(s) [attempted 1736/3370 = 51%, 15008 KB/s], Decompressed: 209[KDownloaded: 1869 file(s) [attempted 1869/3370 = 55%, 5494 KB/s], Decompressed: 209[KDownloaded: 1999 file(s) [attempted 1999/3370 = 59%, 497 KB/s], Decompressed: 209[KDownloaded: 2129 file(s) [attempted 2129/3370 = 63%, 1439 KB/s], Decompressed: 209[KDownloaded: 2265 file(s) [attempted 2265/3370 = 67%, 1591 KB/s], Decompressed: 209[KDownloaded: 2388 file(s) [attempted 2388/3370 = 70%, 676 KB/s], Decompressed: 209[KDownloaded: 2525 file(s) [attempted 2525/3370 = 74%, 1743 KB/s], Decompressed: 209[KDownloaded: 2655 file(s) [attempted 2655/3370 = 78%, 4492 KB/s], Decompressed: 708[KDownloaded: 2792 file(s) [attempted 2792/3370 = 82%, 3690 KB/s], Decompressed: 708[KDownloaded: 2921 file(s) [attempted 2921/3370 = 86%, 785 KB/s], Decompressed: 708[KDownloaded: 3057 file(s) [attempted 3057/3370 = 90%, 553 KB/s], Decompressed: 708[KDownloaded: 3191 file(s) [attempted 3191/3370 = 94%, 198 KB/s], Decompressed: 708[KDownloaded: 3320 file(s) [attempted 3320/3370 = 98%, 2800 KB/s], Decompressed: 708[KDownloaded: 3368 file(s) [attempted 3368/3370 = 99%, 2402 KB/s], Decompressed: 708[KDownloaded: 3370 file(s) [attempted 3370/3370 = 100%, 2402 KB/s], Decompressed: 708[K
+Decompressed 3370 file(s)
+Already decompressed 3370 file(s)
+MathlibCache ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=72086537205
