@@ -1,0 +1,56 @@
+Actual hosted local scratch executions, 2026-12-31 UTC. All commands below are standard local equivalents to the stdin replays; no remote CI or alternate dependency.
+ 
+Python 3, standard library (python - < audit.py)
+EXIT=0 host wall=0.628982364s
+Hall finite audit M=1 all_permutations=1 admissible=1 supported_permutations=1
+Hall finite audit M=3 all_permutations=6 admissible=2 supported_permutations=2
+Hall finite audit M=5 all_permutations=120 admissible=5 supported_permutations=13
+Hall finite audit M=7 all_permutations=5040 admissible=18 supported_permutations=144
+Hall finite audit M=9 all_permutations=362880 admissible=81 supported_permutations=2783
+load-count M=1 zero=1 all=1 min=1 max_nonzero=0
+load-count M=3 zero=2 all=4 min=1 max_nonzero=1
+load-count M=5 zero=5 all=21 min=4 max_nonzero=4
+load-count M=7 zero=18 all=120 min=17 max_nonzero=17
+load-count M=9 zero=81 all=715 min=79 max_nonzero=80
+load-count M=15 zero=11374 all=170544 min=11368 max_nonzero=11372
+load-count M=25 zero=74099324 all=1852482996 min=74099319 max_nonzero=74099323
+load-count M=41 zero=152113334238035 all=6236646703759395 min=152113334238034 max_nonzero=152113334238034
+load-count all residue classes audited for 21 odd M in 1..41
+rho audit N=9 M=9 gcd=9 q=2 modules=2 output_v=41 darts=80 max_degree=6 root_loaded_locations=3
+routing N=9 M=9 pi=[8, 1, 7, 2, 0, 5, 6, 3, 4]
+edge-list label check N=9 M=9: 0-36,36-9,9-27,27-18,2-3,1-3,1-4,9-4,20-12,20-13,19-13,0-13,38-21,37-21,37-22,36-22,56-30,56-31,55-31,9-31,74-39,73-39,73-40,36-40,11-48,11-49,10-49,0-49,29-57,28-57,28-58,0-58,47-66,47-67,46-67,36-67,65-75,64-75,64-76,36-76
+rho audit N=15 M=15 gcd=15 q=4 modules=1 output_v=113 darts=224 max_degree=26 root_loaded_locations=3
+routing N=15 M=15 pi=[14, 1, 10, 2, 12, 13, 5, 0, 8, 9, 3, 4, 11, 6, 7]
+edge-list label check N=15 M=15: 0-105,105-15,15-90,90-30,30-75,75-45,45-60,15-2,15-14,15-12,2-8,14-4,14-6,6-10,0-17,0-29,0-27,17-38,29-34,29-36,36-25,105-32,105-44,105-42,32-68,44-64,44-66,66-40,15-47,15-59,15-57,47-98,59-94,59-96,96-55,105-62,105-74,105-72,62-128,74-124,74-126,126-70,105-77,105-89,105-87,77-158,89-154,89-156,156-85,15-92,15-104,15-102,92-188,104-184,104-186,186-100,105-107,105-119,105-117,107-218,119-214,119-216,216-115,0-122,0-134,0-132,122-23,134-19,134-21,21-130,0-137,0-149,0-147,137-53,149-49,149-51,51-145,105-152,105-164,105-162,152-83,164-79,164-81,81-160,105-167,105-179,105-177,167-113,179-109,179-111,111-175,15-182,15-194,15-192,182-143,194-139,194-141,141-190,105-197,105-209,105-207,197-173,209-169,209-171,171-205,105-212,105-224,105-222,212-203,224-199,224-201,201-220
+out-of-zero-sum class: skeleton edge 01, loads 2,1, length-two modules, direct graceful output (0, 2, 5, 4, 7, 1, 6, 3)
+nonreverse certificate: all projections fail [(0, 1, 0), (0, 2, 4), (0, 0, 4)]
+
+Node.js, standard library (node - < audit.js)
+EXIT=0 host wall=0.303224651s
+independent composition loops 1 1
+independent composition loops 3 2,1,1
+independent composition loops 5 5,4,4,4,4
+independent composition loops 7 18,17,17,17,17,17,17
+independent composition loops 9 81,79,79,80,79,79,80,79,79
+independent composition loops 11 398,397,397,397,397,397,397,397,397,397,397
+independent composition loops 13 2088,2087,2087,2087,2087,2087,2087,2087,2087,2087,2087,2087,2087
+independent composition loops 15 11374,11368,11368,11372,11368,11369,11372,11368,11368,11372,11369,11368,11372,11368,11368
+heterogeneous Z81; varying nonisomorphic modules; support 3 order=81 base_vertices=41 base_edges=40 translated_edges=3240
+unrestricted Z225; N=M=15; support 3 order=225 base_vertices=113 base_edges=112 translated_edges=25200
+nonsplit Z27xZ3 with A=Z3^2 and B=Z9 order=81 base_vertices=41 base_edges=40 translated_edges=3240
+ALL TRANSLATED EDGES VERIFIED
+
+Local Lean 4.33.1, stock Init only
+Command: timeout --kill-after=2s 30s lean --stdin --threads=1 < Arithmetic.lean
+EXIT=0 host wall=4.497994418s
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'KotzigAssemblyAudit.signedCarry' depends on axioms: [propext, Quot.sound]
+'KotzigAssemblyAudit.normalizedPair' depends on axioms: [propext, Quot.sound]
+'KotzigAssemblyAudit.lowRemainder' depends on axioms: [propext]
+'KotzigAssemblyAudit.oddTwoUnit' depends on axioms: [propext, Quot.sound]
+'KotzigAssemblyAudit.routePerm' does not depend on any axioms
+'KotzigAssemblyAudit.rootLoads' depends on axioms: [propext]
+'KotzigAssemblyAudit.mixedVertexCert' depends on axioms: [propext]
+'KotzigAssemblyAudit.mixedEdgeCert' depends on axioms: [propext]
+'KotzigAssemblyAudit.mixedCovers' depends on axioms: [propext]
+LEAN_WALL_SECONDS=4.454
