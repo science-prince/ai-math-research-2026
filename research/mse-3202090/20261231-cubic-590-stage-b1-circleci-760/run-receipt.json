@@ -1,0 +1,48 @@
+{
+  "pipeline": 760,
+  "workflow": "7620ba06-d609-4138-bee8-da2ddee9c5e9",
+  "jobNumber": 67,
+  "job": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/760/workflows/7620ba06-d609-4138-bee8-da2ddee9c5e9/jobs/67",
+  "status": "failed",
+  "outerWall": "2m28s",
+  "mainWall": "2m23s",
+  "ciParent": "f7d1b8c1d9b9ffecfcad6868ae6a59d05ab6fec6",
+  "runnerCommit": "88291f741d7a155b69a0071d013456e1f3e1b57c",
+  "sourceBundle": "338a1997597b4b4b95918c733ef7b9a405c19831",
+  "trigger": "one approved nonforce fast-forward; no retry, no follow-up job",
+  "triggerUtc": "2026-12-31T13:27:39.103Z",
+  "refAcknowledgedUtc": "2026-12-31T13:27:40.643Z",
+  "budget": {
+    "plan": "Free",
+    "usedBefore": 5851,
+    "usedAfter": 5901,
+    "orgDelta": 50,
+    "remaining": 24099,
+    "monthlyLimit": 30000,
+    "maxWallSeconds": 240,
+    "maxCredits": 80
+  },
+  "stockLean": "4.33.1",
+  "passedPreviousModules": 12,
+  "passedStandardAudits": 95,
+  "firstFailure": {
+    "module": "Cubic590TangentPotential",
+    "seconds": 4.424799,
+    "exit": 1,
+    "nonstandardAuditLines": 4,
+    "independentRootErrors": [
+      34,
+      40,
+      58
+    ]
+  },
+  "unstarted": [
+    "Cubic590Geometry",
+    "Cubic590Radius",
+    "Cubic590ErrorScale"
+  ],
+  "noNewConcreteModules": true,
+  "full590": false,
+  "finiteCoverageAdded": 0,
+  "officialSubmission": false
+}

@@ -1,0 +1,160 @@
+[
+  {
+    "module": "Cubic645EndpointNumerics",
+    "exit": 0,
+    "seconds": 3.672176,
+    "audit_lines": 25,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic645SymbolicTaylor",
+    "exit": 0,
+    "seconds": 1.066417,
+    "audit_lines": 2,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic590Numeric",
+    "exit": 0,
+    "seconds": 2.118806,
+    "audit_lines": 8,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic590Barycentric",
+    "exit": 0,
+    "seconds": 1.216988,
+    "audit_lines": 5,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic590DiscreteTangentRows",
+    "exit": 0,
+    "seconds": 1.267767,
+    "audit_lines": 10,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic590PortableTangent",
+    "exit": 0,
+    "seconds": 1.317606,
+    "audit_lines": 4,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic645TailScalingAlgebra",
+    "exit": 0,
+    "seconds": 0.916707,
+    "audit_lines": 4,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic590TailArithmetic",
+    "exit": 0,
+    "seconds": 0.666177,
+    "audit_lines": 1,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "ConcreteTaylor",
+    "exit": 0,
+    "seconds": 5.778767,
+    "audit_lines": 7,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "ConcreteLogEndpoint",
+    "exit": 0,
+    "seconds": 3.973387,
+    "audit_lines": 4,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic645RealScalars",
+    "exit": 0,
+    "seconds": 5.228937,
+    "audit_lines": 14,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic590RealScalars",
+    "exit": 0,
+    "seconds": 4.123539,
+    "audit_lines": 11,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic590TangentPotential",
+    "exit": 1,
+    "seconds": 4.424799,
+    "audit_lines": 4,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [
+      "sorryAx"
+    ],
+    "emitted_error": true,
+    "accepted": false
+  }
+]
