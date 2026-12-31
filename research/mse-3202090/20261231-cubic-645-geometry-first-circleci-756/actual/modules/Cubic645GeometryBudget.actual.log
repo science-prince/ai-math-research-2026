@@ -1,0 +1,33 @@
+Cubic645GeometryBudget.lean:27:2: error: (kernel) application type mismatch
+  CommRing.Stepwise.core ctx e_2 e_3 p_1 (eagerReduce (Eq.refl true))
+    (CommRing.diseq_to_eq (7909 * 2000⁻¹ * (53 * 8⁻¹ + n * d⁻¹ * (6469⁻¹ * 1000)))
+      (7909 * (53 * d * 6469 + 8 * n * 1000) * (2000⁻¹ * (8⁻¹ * d⁻¹ * 6469⁻¹))) h)
+argument has type
+  (7909 * 2000⁻¹ * (53 * 8⁻¹ + n * d⁻¹ * (6469⁻¹ * 1000)) -
+        7909 * (53 * d * 6469 + 8 * n * 1000) * (2000⁻¹ * (8⁻¹ * d⁻¹ * 6469⁻¹))) *
+      (7909 * 2000⁻¹ * (53 * 8⁻¹ + n * d⁻¹ * (6469⁻¹ * 1000)) -
+          7909 * (53 * d * 6469 + 8 * n * 1000) * (2000⁻¹ * (8⁻¹ * d⁻¹ * 6469⁻¹)))⁻¹ =
+    1
+but function has type
+  CommRing.Expr.denote ctx e_2 = CommRing.Expr.denote ctx e_3 → CommRing.Poly.denote ctx p_1 = 0
+Cubic645GeometryBudget.lean:88:4: error: Type mismatch
+  Cubic645GeometryBudgetSymbolic.sum_frac 573 5000 6 12045
+    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5000)) (Eq.refl false))
+    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 12045)) (Eq.refl false))
+has type
+  573 / 5000 + 6 / 12045 = (573 * 12045 + 5000 * 6) / (5000 * 12045)
+but is expected to have type
+  573 / 5000 + 6 / 12045 = (573 * 12045 + 6 * 5000) / (5000 * 12045)
+Cubic645GeometryBudget.lean:90:63: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Cubic645GeometryBudget.lean:171:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Cubic645GeometryBudget.width_div_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudget.width_over_K_exp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645GeometryBudget.first_radius_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudget.error_secondG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudget.denominator_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
