@@ -1,0 +1,28 @@
+2026-12-31 UTC; Python 3.12.16; standard library and separate SymPy 1.14.0
+
+$ python check_examples.py
+EXIT=0
+binary support (0, 4, 8, 10, 44, 48, 52, 54, 66, 70, 74, 76, 77, 81, 85, 87)
+factorizations and Rabin 3 (((1, 0, 1, 0, 1, 1),), ((1, 0, 0, 0, 1, 0, 1, 1),))
+factorizations and Rabin 137 (((57, 1), (91, 1), (36, 129, 127, 1)), ((69, 1), (86, 1), (51, 36, 108, 126, 120, 1)))
+squarefree, D, norm symbols 137 15 (136, 136, 1)
+cyclotomic extension squarefree, order, D 137 17 255
+factorizations and Rabin 353 (((85, 1), (54, 261, 80, 269, 1)), ((229, 1), (234, 1), (237, 322, 111, 58, 244, 1)))
+squarefree, D, norm symbols 353 20 (131, 256, 1)
+cyclotomic extension squarefree, order, D 353 102 1020
+all exact finite-field audits passed
+
+$ python audit_sympy.py
+EXIT=0
+3 [((1, 0, 1, 0, 1, 1), 1)] [((1, 0, 0, 0, 1, 0, 1, 1), 1)]
+137 [((57, 1), 1), ((91, 1), 1), ((36, 129, 127, 1), 1)] [((69, 1), 1), ((86, 1), 1), ((51, 36, 108, 126, 120, 1), 1)]
+sqfree 0
+norm [80, 46, 101] values [136, 136, 1] D 15 phase 1
+353 [((85, 1), 1), ((54, 261, 80, 269, 1), 1)] [((229, 1), 1), ((234, 1), 1), ((237, 322, 111, 58, 244, 1), 1)]
+sqfree 0
+norm [124, 119, 116] values [131, 256, 1] D 20 phase 1
+negative 4448/3125 142952/78125
+support [0, 4, 8, 10, 44, 48, 52, 54, 66, 70, 74, 76, 77, 81, 85, 87]
+cyclotomic extension squarefree, order, D 137 17 255
+cyclotomic extension squarefree, order, D 353 102 1020
+Disc v11 of product 81
