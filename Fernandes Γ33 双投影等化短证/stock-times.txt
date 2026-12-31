@@ -1,0 +1,19 @@
+OMA_PIN=070a03bc35eb884c5921cfa27372285e347769bc
+BASELINE_BLOB=e477d136ab36e154d813f77a0028b8d2ab97a96d
+CHECKER_BLOB=d399e72ec239fd59ca92b7bc720d42580d471c12
+PROOFLEN_BLOB=9831b8e4970754a481762df718d2477f6720abf1
+LINT_BLOB=0b4b429aaa70dccf629d6c7b668659c8b2b2b995
+shorter 957 1784
+shorter 957 1784
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+FC_PIN=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+MATHLIB_PIN=0df444a360eaa60ab8c11dca51a86af692955474
+TOOLCHAIN=leanprover/lean4:v4.33.1
+Unmodified original stock checker starts at 2026-12-31T07:10:25Z
+check times: lint=0.27 prepare=0.48 build=263.32 lean=32.79 audit=0.35 total=297.21
+BASELINE_BLOB=e477d136ab36e154d813f77a0028b8d2ab97a96d
+CHECK_SHA=c7d1ea8b4e482b474d49ff643588865f8707fe68375fcc35cbead6ab92ed5650
+STOCK_CHECK_EXIT=0
+ORIGINAL_STOCK_ACCEPTED kernel accepted; axioms within propext, Classical.choice, Quot.sound
+RUNNER_EXIT=0
