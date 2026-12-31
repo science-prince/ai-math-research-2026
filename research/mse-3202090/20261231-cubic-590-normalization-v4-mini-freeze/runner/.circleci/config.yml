@@ -1,0 +1,53 @@
+version: 2.1
+jobs:
+  cubic_590_normalization_v4:
+    docker:
+      - image: cimg/python:3.12
+    working_directory: ~/project
+    resource_class: large
+    steps:
+      - run:
+          name: Verify only the repaired 590 Normalization adapter
+          no_output_timeout: 3m
+          command: |
+            set -euo pipefail
+            mkdir -p .circleci ci/deeper-590-normalization-v4-20261231/verdicts
+            timeout --signal=TERM --kill-after=2s 214s bash -s <<'NORMALIZATION_V4_BOOTSTRAP' 2>&1 | tee ci/deeper-590-normalization-v4-20261231/verdicts/whole.console.log
+            set -euo pipefail
+            unset PYTHONOPTIMIZE PYTHONHOME PYTHONPATH || true
+            base='ci/deeper-590-normalization-v4-20261231'
+            repo='science-prince/ai-math-research-2026'
+            head="${CIRCLE_SHA1:?}"
+            test "${CIRCLE_PROJECT_USERNAME:?}/${CIRCLE_PROJECT_REPONAME:?}" = "$repo"
+            test "${CIRCLE_BRANCH:?}" = 'ci/deeper-mathlib-20261230'
+            test "${CIRCLE_JOB:?}" = 'cubic_590_normalization_v4'
+            test -z "${CIRCLE_TAG:-}"
+            [[ "$head" =~ ^[0-9a-f]{40}$ ]]
+            parent="$(curl --proto '=https' -fsS --retry 0 --max-time 10 -H 'Accept: application/vnd.github+json' \
+              "https://api.github.com/repos/$repo/git/commits/$head" | python3 -c \
+              'import sys,json; d=json.load(sys.stdin); assert d["sha"]==sys.argv[1] and len(d["parents"])==1; print(d["parents"][0]["sha"])' "$head")"
+            test "$parent" = '95a25a61ce6d02955780c4426798b9ae2e7aaf60'
+            printf '%s\n' "$parent" > "$base/.verified-parent"
+            fetch() { curl --proto '=https' -fsS --retry 0 --max-time 10 -o "$2" "https://raw.githubusercontent.com/$repo/$head/$1"; }
+            fetch .circleci/config.yml .circleci/config.yml
+            fetch "$base/freeze.json" "$base/freeze.json"
+            fetch "$base/prepare.py" "$base/prepare.py"
+            fetch "$base/run.sh" "$base/run.sh"
+            printf '%s\n' \
+              '9ddcccee0e5396bcf08255ddfc6f3cb46415280f0151adf44acae72b97bca987  ci/deeper-590-normalization-v4-20261231/freeze.json' \
+              'ccd1fcbca08afa81ea05dd55f4057236d7c5d2f770a407c32921a47a6715da0a  ci/deeper-590-normalization-v4-20261231/prepare.py' \
+              '4eeed3b0378ef151a2dbf8893e1889b57d08da27561337f6bed33a9373e51478  ci/deeper-590-normalization-v4-20261231/run.sh' | sha256sum --check
+            printf 'BOOTSTRAP_IMMUTABLE_FILES=4 GIT_CHECKOUT=0 LATER_C_SOURCE_DOWNLOAD=0\n'
+            exec bash "$base/run.sh"
+            NORMALIZATION_V4_BOOTSTRAP
+      - store_artifacts:
+          path: ci/deeper-590-normalization-v4-20261231/verdicts
+workflows:
+  deeper-590-normalization-v4-once:
+    jobs:
+      - cubic_590_normalization_v4:
+          filters:
+            branches:
+              only: ci/deeper-mathlib-20261230
+            tags:
+              ignore: /.*/
