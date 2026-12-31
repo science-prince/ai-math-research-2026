@@ -9,6 +9,9 @@
 - [Literal sweep and 34-bit seed](GlobalSweep34.md): one direct 128-bit run certifies the known eight zeros through \(25{,}769{,}803{,}775\). The complete width-34 modular set has 354 classes; the three restricted leaves retain 50, 34, and 40, so no leaf is solved.
 - [Parity-tree density bound](ParityTree.md): branching count using the already validated phase shifts. All actual zeros have upper density at most \(1342187554/(3\cdot2^{274})\) with the new seed, about \(1.474\cdot10^{-74}\). The older doubly checked seed alone proves a bound below \(7.075\cdot10^{-74}\). Neither statement proves density zero or finiteness.
 
+- [Sparse jump reduction](SparseJump.md): the −2, −13 and +36 hypotheses reduce to one signed integer jump whose exact image has one element per binary run of the odd normalized mask, including its leading zero run. The three comparison registers must have magnitude at most \(2B\) and exact valuation \(k+1\), rather than merely matching a congruence. Reference strands and actual versus synthetic audit sizes are explicit.
+- [Adaptive obstruction and block signatures](AdaptiveTransfer.md): exact registered-leaf obstruction to any fixed absolute dyadic modulus; the compactness equivalence for adaptive whole-layer rejection; general fixed-word higher-digit carry signatures and small exact modulo-4 transfer. The constructive signature recurrence is not claimed polynomial in the scale.
+
 ## What was proved
 
 For arbitrary true boundary B=3Mu, M a power of two ≥128, define N=B/M, X=a(B)/M, Y=(a(B+1)−1)/M. The verified dyadic congruence and signed XOR splitting give a unified exact, reversible quotient recurrence across offsets −13 to +36, using the known small bilateral reference orbit. The half of the recurrence with negative offsets uses mask N−1, positive offsets mask N; both allow arbitrary negative integers.
