@@ -1,0 +1,139 @@
+import Cubic590RealScalars
+import Cubic590PortableTangent
+import Cubic590DiscreteTangentRows
+import Mathlib.Tactic
+
+noncomputable section
+namespace Cubic590TangentPotential
+
+open Cubic590Numeric Cubic590DiscreteTangentRows Cubic645DiscreteRow
+
+def phaseMagnitude (r : Fin 3) : ℝ := (r.val:ℝ)
+def potential (d τ v : ℝ) : ℝ :=
+  2*d*Real.log v+((A:ℝ)*τ-(ca:ℝ))*v-(cb:ℝ)*v^2
+def interp (r : Fin 3) (K k : Nat) : ℝ :=
+  (lerp (2*K) (table r) (40*k):ℝ)/((2*(K:ℝ))*1000000)
+
+private theorem real_log_laws : Cubic590PortableTangent.LogLaws (E:=ℝ) Real.log :=
+  ⟨fun _ _ ap bp => Real.log_mul ap.ne' bp.ne', fun _ ap => Real.log_le_sub_one_of_pos ap⟩
+
+private theorem real_cast_parabolicCap (B : Rat) :
+    ((parabolicCap B:Rat):ℝ)=Cubic590PortableTangent.clippedParabolic (B:ℝ) (cb:ℝ) := by
+  classical
+  have h0 : (B:ℝ)≤0 ↔ B≤0 := Rat.cast_nonpos
+  have h2 : (B:ℝ)≤2*(cb:ℝ) ↔ B≤2*cb := by
+    have e : (((2*cb:Rat)):ℝ)=2*(cb:ℝ) := by
+      simp only [Rat.cast_mul,Rat.cast_ofNat]
+    rw [←e]
+    exact Rat.cast_le
+  unfold parabolicCap Cubic590PortableTangent.clippedParabolic
+  by_cases z : B≤0
+  · rw [if_pos z,if_pos (h0.mpr z),Rat.cast_zero]
+  · rw [if_neg z,if_neg (fun h=>z (h0.mp h))]
+    by_cases q : B≤2*cb
+    · rw [if_pos q,if_pos (h2.mpr q)]
+      simp only [div_eq_mul_inv,Rat.cast_pow,Rat.cast_mul,Rat.cast_inv,Rat.cast_ofNat]
+    · rw [if_neg q,if_neg (fun h=>q (h2.mp h)),Rat.cast_sub]
+
+private theorem real_cast_beta (r : Fin 3) (j : Fin 21) :
+    ((beta r j:Rat):ℝ)=
+      (A:ℝ)*(r.val:ℝ)-(ca:ℝ)+2*((j.val:ℝ)/20)*(((seed r j:ℝ)/100000)⁻¹) := by
+  simp only [beta,dNode,seedQ,div_eq_mul_inv,Rat.cast_add,Rat.cast_sub,Rat.cast_mul,
+    Rat.cast_inv,Rat.cast_natCast,Rat.cast_ofNat]
+
+theorem real_tangent_certificate (r : Fin 3) (j : Fin 21) :
+    2*((j.val:ℝ)/20)*(-(negLog r j:ℝ)/1000000000-1)+
+        Cubic590PortableTangent.clippedParabolic
+          ((A:ℝ)*(r.val:ℝ)-(ca:ℝ)+2*((j.val:ℝ)/20)*(((seed r j:ℝ)/100000)⁻¹)) (cb:ℝ)
+      ≤(upper r j:ℝ)/1000000 := by
+  have h : ((tangentCap r j:Rat):ℝ)≤((nodeU r j:Rat):ℝ) :=
+    Rat.cast_le.mpr (exact_all_tangent_caps r j)
+  simpa only [tangentCap,nodeU,dNode,logU,Rat.cast_add,Rat.cast_sub,Rat.cast_mul,
+    Rat.cast_div,Rat.cast_neg,Rat.cast_one,Rat.cast_natCast,Rat.cast_intCast,Rat.cast_ofNat,
+    real_cast_parabolicCap,real_cast_beta] using h
+
+theorem potential_at_node (r : Fin 3) (j : Fin 21) {v : ℝ} (vp : 0<v) (v1 : v≤1) :
+    potential ((j.val:ℝ)/20) (phaseMagnitude r) v≤(upper r j:ℝ)/1000000 := by
+  have sp : (0:ℝ)<(seed r j:ℝ) := by exact_mod_cast (exact_exp_node_upper r j).1
+  have cp : (0:ℝ)<(cb:ℝ) := Rat.cast_pos.mpr (by
+    unfold Cubic590Numeric.cb
+    decide +kernel)
+  have h := Cubic590PortableTangent.joint_row_clipped_potential (E:=ℝ)
+    Real.log real_log_laws ((j.val:ℝ)/20) ((A:ℝ)*(r.val:ℝ)-(ca:ℝ)) (cb:ℝ) v
+    ((seed r j:ℝ)/100000) (-(negLog r j:ℝ)/1000000000)
+    (div_nonneg (Nat.cast_nonneg _) (by norm_num)) cp vp v1
+    (div_pos sp (by norm_num)) (Cubic590RealScalars.real_log_node_upper r j)
+  exact h.trans (real_tangent_certificate r j)
+
+private theorem interp_as_mixture (r : Fin 3) {K k : Nat} (hk : k<K) :
+    interp r K k=
+      (1-Cubic590Barycentric.weight (F:=ℝ) K k)*
+        ((table r (Cubic590Barycentric.blockIndex K k):ℝ)/1000000) +
+        Cubic590Barycentric.weight (F:=ℝ) K k*
+        ((table r (Cubic590Barycentric.blockIndex K k+1):ℝ)/1000000) := by
+  have el := scaled_lerp_agreement r K k
+  have wpos : (0:ℝ)<((2*K:Nat):ℝ) := by exact_mod_cast (by omega : 0<2*K)
+  calc
+    _ = (((Cubic590Barycentric.scaledLerp (table r) K k:Int):ℝ)*
+          ((2*K:Nat):ℝ)⁻¹)/1000000 := by
+      unfold interp
+      rw [el,show (2:ℝ)*(K:ℝ)=((2*K:Nat):ℝ) by simp only [Nat.cast_mul,Nat.cast_ofNat]]
+      field_simp [wpos.ne'] <;> ring
+    _ = _ := by
+      rw [Cubic590Barycentric.scaled_lerp_barycentric (F:=ℝ) (table r) K k hk]
+      ring
+
+theorem potential_at_index_pos (r : Fin 3) {K k : Nat} (hk : k<K)
+    {v : ℝ} (vp : 0<v) (v1 : v≤1) :
+    potential ((k:ℝ)/(K:ℝ)) (phaseMagnitude r) v ≤ interp r K k := by
+  let j := Cubic590Barycentric.blockIndex K k
+  let θ : ℝ := Cubic590Barycentric.weight (F:=ℝ) K k
+  have j10 : j<20 := (Cubic590Barycentric.canonical_interp_indices K k hk).1
+  have θH : 0≤θ ∧ θ≤1 := Cubic590Barycentric.canonical_interp_weight (F:=ℝ) K k hk
+  have dim : ((k:ℝ)/(K:ℝ))=
+      (1-θ)*((j:ℝ)/20)+θ*(((j+1:Nat):ℝ)/20) := by
+    simpa only [j,θ,div_eq_mul_inv] using
+      (Cubic590Barycentric.grade_is_barycentric (F:=ℝ) K k hk)
+  have h0 := potential_at_node r ⟨j,by omega⟩ vp v1
+  have h1 := potential_at_node r ⟨j+1,by omega⟩ vp v1
+  change potential ((j:ℝ)/20) (phaseMagnitude r) v≤(upper r ⟨j,by omega⟩:ℝ)/1000000 at h0
+  change potential (((j+1:Nat):ℝ)/20) (phaseMagnitude r) v≤
+    (upper r ⟨j+1,by omega⟩:ℝ)/1000000 at h1
+  rw [←table_at_node r j (by omega)] at h0
+  rw [←table_at_node r (j+1) (by omega)] at h1
+  calc
+    _ = (1-θ)*potential ((j:ℝ)/20) (phaseMagnitude r) v+
+        θ*potential (((j+1:Nat):ℝ)/20) (phaseMagnitude r) v := by
+      rw [dim]
+      unfold potential
+      ring
+    _ ≤ (1-θ)*((table r j:ℝ)/1000000)+θ*((table r (j+1):ℝ)/1000000) :=
+      Cubic590Barycentric.affine_monotone (F:=ℝ) θH.1 θH.2 h0 h1
+    _ = _ := (interp_as_mixture r hk).symm
+
+theorem potential_at_index (r : Fin 3) {K k : Nat} (hk : k<K)
+    {v : ℝ} (v0 : 0≤v) (v1 : v≤1) (hzero : v=0→k=0) :
+    potential ((k:ℝ)/(K:ℝ)) (phaseMagnitude r) v ≤ interp r K k := by
+  rcases eq_or_lt_of_le v0 with e|hp
+  · subst v
+    have e := hzero rfl
+    subst k
+    have mix := interp_as_mixture r hk
+    have w0 : Cubic590Barycentric.weight (F:=ℝ) K 0=0 := by
+      simp [Cubic590Barycentric.weight,Cubic590Barycentric.blockRemain]
+    have j0 : Cubic590Barycentric.blockIndex K 0=0 := by
+      simp [Cubic590Barycentric.blockIndex]
+    rw [w0,j0,sub_zero,one_mul,zero_mul,add_zero] at mix
+    simp only [Nat.cast_zero,zero_div,potential,zero_mul,Real.log_zero,mul_zero,pow_succ,
+      sub_zero,add_zero,mix]
+    have ht := zero_nonnegative r
+    have H : (0:ℝ)≤(table r 0:ℝ) := by exact_mod_cast ht
+    exact div_nonneg H (by norm_num)
+  · exact potential_at_index_pos r hk hp v1
+
+#print axioms real_tangent_certificate
+#print axioms potential_at_node
+#print axioms potential_at_index_pos
+#print axioms potential_at_index
+
+end Cubic590TangentPotential
