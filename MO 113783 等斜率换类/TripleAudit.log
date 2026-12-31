@@ -1,0 +1,74 @@
+{
+  "tests": 102640,
+  "totalVertices": 8488884,
+  "maxQ": 36540,
+  "maxTwo": 6,
+  "maxThree": 42,
+  "maxShort": 4,
+  "maxCompressed": 6,
+  "maxSpecialSides": 16,
+  "maxSpecialIndices": 16,
+  "maxEstimate": 72,
+  "maxQ1Generators": 2,
+  "overlapTriples": 44924,
+  "maximumTies": 40672,
+  "identicalEntries": 7057,
+  "bestThree": [
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      3,
+      0,
+      2
+    ],
+    [
+      7,
+      0,
+      6
+    ],
+    42
+  ],
+  "bestShort": [
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      3,
+      0,
+      1
+    ],
+    [
+      5,
+      0,
+      4
+    ],
+    30
+  ],
+  "bestCompressed": [
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      3,
+      0,
+      2
+    ],
+    [
+      5,
+      0,
+      4
+    ],
+    30
+  ],
+  "library": 84,
+  "exhaustive": 102340,
+  "randomCases": 300,
+  "milliseconds": 20761
+}
