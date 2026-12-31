@@ -1,0 +1,8 @@
+import Init
+example (xs : List Nat) (f g : Nat → Nat) (h : ∀ i, f i = g i) :
+    (xs.map f).sum = (xs.map g).sum := by
+  congr 1
+  trace_state
+  congr 1
+  funext i
+  exact h i
