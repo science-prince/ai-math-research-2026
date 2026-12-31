@@ -1,0 +1,26 @@
+794ed012689229d63f8faa53f91933aca1c3367828b011c8449ad5c86a96f139  -
+<stdin>:7:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic590RealJointV3Local.sum_scale`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:13:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic590RealJointV3Local.sum_additive`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cubic590RealJointV3Local.original_left_shape_is_not_definitional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Cubic590RealJointV3Local.actual_right_grouped_sum_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0 NANOSECONDS=989498098
