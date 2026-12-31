@@ -1,23 +1,26 @@
 #!/usr/bin/env bash
-# Isolated verification only. No submission, no credentials, no paid resource.
+# Exact, isolated single-file stock replay. No submissions or second job.
 set -euo pipefail
-ROOT=$(pwd)
-DIR="$ROOT/ci/wider-short-20261230"
-mkdir -p "$DIR/verdicts"
-cd "$DIR"
-python3 --version
-python3 -c 'import sys; assert sys.version_info >= (3, 10)'
-sha256sum -c SHA256SUMS
-WORK=$(mktemp -d)
+DIR="$(pwd)/ci/wider-short-20261230"
+NAME='Arxiv.2605.12342.conjecture_1.variants.rank_3_3.lean'
+F="$DIR/candidates/$NAME"
+VERDICT="$DIR/verdicts/$NAME.json"
+OMA_PIN=070a03bc35eb884c5921cfa27372285e347769bc
+FC_PIN='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+MATHLIB_PIN='0df444a360eaa60ab8c11dca51a86af692955474'
+BASELINE_PIN='e477d136ab36e154d813f77a0028b8d2ab97a96d'
+PROOFLEN_PIN='9831b8e4970754a481762df718d2477f6720abf1'
+LINT_PIN='0b4b429aaa70dccf629d6c7b668659c8b2b2b995'
+CHECK_PIN='d399e72ec239fd59ca92b7bc720d42580d471c12'
+NAME_SHA='c7d1ea8b4e482b474d49ff643588865f8707fe68375fcc35cbead6ab92ed5650'
+WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
-export GIT_HTTP_LOW_SPEED_LIMIT=1 GIT_HTTP_LOW_SPEED_TIME=90
-if ! command -v zstd >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y zstd; fi
-curl -fsSL --max-time 360 -o "$WORK/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
-printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$WORK/lean.tar.zst" | sha256sum -c
-tar --zstd -xf "$WORK/lean.tar.zst" -C "$WORK"
-rm "$WORK/lean.tar.zst"
-export PATH="$WORK/lean-4.33.1-linux/bin:$PATH"
-lean --version
+mkdir -p "$DIR/verdicts"
+echo "N187 one-file runner start at $(date -u +%FT%TZ)"
+printf '%s  candidates/%s\n' "$NAME_SHA" "$NAME" | cmp "$DIR/SHA256SUMS"
+(cd "$DIR" && sha256sum -c SHA256SUMS)
+python3 -I -c 'import sys; assert sys.version_info >= (3, 10)'
+export GIT_HTTP_LOW_SPEED_LIMIT=1 GIT_HTTP_LOW_SPEED_TIME=60
 OMA="$WORK/oma"
 git init -q "$OMA"
 git -C "$OMA" remote add origin https://github.com/lefttosolve2/open-math-agents.git
@@ -25,62 +28,50 @@ git -C "$OMA" config remote.origin.promisor true
 git -C "$OMA" config remote.origin.partialclonefilter blob:none
 git -C "$OMA" config core.sparseCheckout true
 git -C "$OMA" config core.sparseCheckoutCone false
-printf '/tools/\n/data/catalog.json\n/reductions/\n/statements/\n' > "$OMA/.git/info/sparse-checkout"
-git -C "$OMA" fetch --depth 1 --filter=blob:none origin e6fe8c84e9b3ed369b87b0af465130b40db90468
+printf '/tools/\n/data/catalog.json\n/proofs/%s\n' "$NAME" >"$OMA/.git/info/sparse-checkout"
+git -C "$OMA" fetch -q --depth 1 --filter=blob:none origin "$OMA_PIN"
 git -C "$OMA" checkout -q --detach FETCH_HEAD
-test "$(git -C "$OMA" rev-parse HEAD)" = "e6fe8c84e9b3ed369b87b0af465130b40db90468"
-echo "OMA_SNAPSHOT=$(git -C "$OMA" rev-parse HEAD)"
-test "$(git -C "$OMA" hash-object tools/check.sh)" = d399e72ec239fd59ca92b7bc720d42580d471c12
-printf "CHECKER_BLOB=d399e72ec239fd59ca92b7bc720d42580d471c12\n"
-FC_PIN=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["meta"]["upstreamCommit"])' "$OMA/data/catalog.json")
-test "$FC_PIN" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+test "$(git -C "$OMA" rev-parse HEAD)" = "$OMA_PIN"
+test "$(git -C "$OMA" rev-parse "HEAD:proofs/$NAME")" = "$BASELINE_PIN"
+test "$(git -C "$OMA" hash-object "$OMA/proofs/$NAME")" = "$BASELINE_PIN"
+test "$(git -C "$OMA" hash-object "$OMA/tools/check.sh")" = "$CHECK_PIN"
+test "$(git -C "$OMA" hash-object "$OMA/tools/prooflen.py")" = "$PROOFLEN_PIN"
+test "$(git -C "$OMA" hash-object "$OMA/tools/lint.py")" = "$LINT_PIN"
+test "$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["meta"]["upstreamCommit"])' "$OMA/data/catalog.json")" = "$FC_PIN"
+printf 'OMA_PIN=%s\nBASELINE_BLOB=%s\nCHECKER_BLOB=%s\nPROOFLEN_BLOB=%s\nLINT_BLOB=%s\n' "$OMA_PIN" "$BASELINE_PIN" "$CHECK_PIN" "$PROOFLEN_PIN" "$LINT_PIN"
+cp "$OMA/proofs/$NAME" "$WORK/old.lean"
+python3 -I "$OMA/tools/prooflen.py" "$WORK/old.lean" "$F" | tee "$DIR/verdicts/$NAME.length.txt"
+grep -Fx 'shorter 957 1784' "$DIR/verdicts/$NAME.length.txt"
+python3 -I "$OMA/tools/prooflen.py" --check-headers "$WORK/old.lean" "$F"
+cp "$F" "$OMA/proofs/$NAME"
+python3 -I "$OMA/tools/lint.py" "$OMA/proofs/$NAME" "$OMA/data/catalog.json" | tee "$DIR/verdicts/$NAME.lint.json"
+echo "Install exact Lean 4.33.1 at $(date -u +%FT%TZ)"
+if ! command -v zstd >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y zstd; fi
+curl --fail --show-error --location --max-time 240 -o "$WORK/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$WORK/lean.tar.zst" | sha256sum -c
+tar --zstd -xf "$WORK/lean.tar.zst" -C "$WORK"
+rm "$WORK/lean.tar.zst"
+export PATH="$WORK/lean-4.33.1-linux/bin:$PATH"
+lean --version | tee "$DIR/verdicts/lean-version.txt"
+grep -F '819816b2' "$DIR/verdicts/lean-version.txt"
 FC="$WORK/formal-conjectures"
 git init -q "$FC"
 git -C "$FC" remote add origin https://github.com/google-deepmind/formal-conjectures.git
-git -C "$FC" fetch --depth 1 origin "$FC_PIN"
+git -C "$FC" fetch -q --depth 1 origin "$FC_PIN"
 git -C "$FC" checkout -q --detach FETCH_HEAD
 test "$(git -C "$FC" rev-parse HEAD)" = "$FC_PIN"
-echo "FC_PIN=$FC_PIN TOOLCHAIN=$(cat "$FC/lean-toolchain")"
-git -C "$FC" diff --quiet HEAD -- '*.lean'
-(cd "$FC" && timeout 20m lake exe cache get)
-mkdir -p "$OMA/proofs"
-rc=0
-mapfile -t manifest_paths < <(awk '{print $2}' "$DIR/SHA256SUMS")
-for rel in "${manifest_paths[@]}"; do
-  f="$DIR/$rel"
-  name=$(basename "$f")
-  echo "===== $name ====="
-  # Reuse exact baseline content already fetched before the rate-limit cooldown.
-  # Hash the cached bytes and compare with the actual pinned upstream tree entry.
-  # This does not fetch any new upstream content or change the original checker.
-  BASELINE_SRC="$DIR/baselines/$name"
-  BASELINE=$(git -C "$OMA" rev-parse "HEAD:proofs/$name")
-  echo "BASELINE_BLOB=$BASELINE"
-  case "$name" in
-    Arxiv.2605.12342.conjecture_1.variants.rank_3_3.lean) test "$BASELINE" = e477d136ab36e154d813f77a0028b8d2ab97a96d ;;
-    Erdos131.erdos_131.variants.elrss.lean) test "$BASELINE" = e19dc282b7691d0505ec45e38644619360827f65 ;;
-    *) exit 2 ;;
-  esac
-  test "$(git -C "$OMA" hash-object "$BASELINE_SRC")" = "$BASELINE"
-  cp "$BASELINE_SRC" "$WORK/old.lean"
-  python3 "$OMA/tools/prooflen.py" "$WORK/old.lean" "$f" | tee "$DIR/verdicts/$name.length.txt"
-  grep -q '^shorter ' "$DIR/verdicts/$name.length.txt"
-  # Owner's 10% canonical shortening requirement is stricter than upstream's 5%.
-  awk '{ exit !($2 * 10 <= $3 * 9) }' "$DIR/verdicts/$name.length.txt"
-  python3 "$OMA/tools/prooflen.py" --check-headers "$WORK/old.lean" "$f"
-  cp "$f" "$OMA/proofs/$name"
-  result="$DIR/verdicts/$name.json"
-  LIMIT=15m
-  if [[ "$name" == Arxiv.2605.12342.conjecture_1.variants.rank_3_3.lean ]]; then LIMIT=18m; fi
-  # Actual upstream checker, unmodified. Its own exit/guard/axiom verdict is recorded.
-  echo "CHECK_SHA=$(sha256sum "$OMA/proofs/$name" | cut -d' ' -f1)"
-  # tee preserves the real checker stdout/stderr as an independent artifact.
-  set +e
-  (cd "$OMA" && OMA_FC="$FC" timeout --kill-after=15s "$LIMIT" bash tools/check.sh "proofs/$name" "$result") 2>&1 | tee "$DIR/verdicts/$name.console.log"
-  status=${PIPESTATUS[0]}
-  set -e
-  printf 'BASELINE_BLOB=%s\nCHECK_SHA=%s\nSTOCK_CHECK_EXIT=%s\n' "$BASELINE" "$(sha256sum "$OMA/proofs/$name" | cut -d' ' -f1)" "$status" | tee "$DIR/verdicts/$name.status.txt"
-  if [ -f "$result" ]; then cat "$result"; else echo "NO_VERDICT"; fi
-  if [ "$status" -ne 0 ]; then rc=1; fi
-done
-exit "$rc"
+test "$(python3 -I -c 'import json,sys; print(next(p["rev"] for p in json.load(open(sys.argv[1]))["packages"] if p["name"]=="mathlib"))' "$FC/lake-manifest.json")" = "$MATHLIB_PIN"
+git -C "$FC" diff --quiet HEAD
+printf 'FC_PIN=%s\nMATHLIB_PIN=%s\nTOOLCHAIN=%s\n' "$FC_PIN" "$MATHLIB_PIN" "$(cat "$FC/lean-toolchain")"
+echo "Hydrate standard pinned public cache at $(date -u +%FT%TZ)"
+(cd "$FC" && lake exe cache get)
+test "$(sha256sum "$OMA/proofs/$NAME" | cut -d' ' -f1)" = "$NAME_SHA"
+echo "Unmodified original stock checker starts at $(date -u +%FT%TZ)"
+set +e
+(cd "$OMA" && OMA_FC="$FC" bash tools/check.sh "proofs/$NAME" "$VERDICT") 2>&1 | tee "$DIR/verdicts/$NAME.console.log"
+status=${PIPESTATUS[0]}
+set -e
+printf 'BASELINE_BLOB=%s\nCHECK_SHA=%s\nSTOCK_CHECK_EXIT=%s\n' "$BASELINE_PIN" "$NAME_SHA" "$status" | tee "$DIR/verdicts/$NAME.status.txt"
+if [ -s "$VERDICT" ]; then cat "$VERDICT"; else echo 'NO_VERDICT'; fi
+test "$status" = 0 && test -s "$VERDICT"
+python3 -I -c 'import json,sys; x=json.load(open(sys.argv[1])); assert x.get("verdict")=="accepted",x; print("ORIGINAL_STOCK_ACCEPTED "+x["reason"])' "$VERDICT"

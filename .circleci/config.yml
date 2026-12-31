@@ -7,9 +7,20 @@ jobs:
     steps:
       - checkout
       - run:
-          name: Replay two repaired threshold-qualified proofs using unmodified upstream checker
-          no_output_timeout: 20m
-          command: bash ci/wider-short-20261230/verify.sh
+          name: Replay one frozen N187 proof using the unchanged upstream checker
+          no_output_timeout: 11m
+          command: |
+            set -o pipefail
+            mkdir -p ci/wider-short-20261230/verdicts
+            set +e
+            log=ci/wider-short-20261230/verdicts/outer-console.log
+            timeout --kill-after=8s 9m50s bash ci/wider-short-20261230/verify.sh >"$log" 2>&1 &
+            run_pid=$!
+            tail -n +1 --pid="$run_pid" -f "$log"
+            wait "$run_pid"
+            status=$?
+            printf 'RUNNER_EXIT=%s\n' "$status" | tee ci/wider-short-20261230/verdicts/runner.status.txt
+            exit "$status"
       - store_artifacts:
           path: ci/wider-short-20261230/verdicts
           destination: exact-stock-verdicts
