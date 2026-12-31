@@ -1,0 +1,17 @@
+Exact public single branch/job; YAML/Bash/Python validated and inserted B–D aggregate rejected
+Genuine existing audit fixture parsed ConcreteTaylor 7
+Genuine existing audit fixture parsed ConcreteLogEndpoint 4
+Genuine existing audit fixture parsed Cubic645EndpointNumerics 25
+Genuine existing audit fixture parsed Cubic645SymbolicTaylor 2
+Genuine existing audit fixture parsed Cubic645RealScalars 14
+Genuine existing audit fixture parsed Cubic645SymbolicTangent 1
+Genuine existing audit fixture parsed Cubic645Barycentric 5
+Genuine existing audit fixture parsed Cubic645PortablePotential 3
+Prior #742 V3 negative rejected Cubic645TangentPotential 1 ['sorryAx']
+Genuine existing audit fixture parsed Cubic645TailScalingAlgebra 4
+All 12 immutable source bytes validated for SHA256, exact imports and 73 named commands
+No network or Lean replay in the static validation; no new job triggered
+95c59a65d99544eaa194762cb6c85de2718ca534833813ce27bc6438d695aec5 config.CANDIDATE.yml
+ea4aaee3cb5a47a5e3997876a8ed4c13986e813512b46b4a875ebb803f46b4ce freeze.json
+5a5891cae310fea76246aa7b1be84cc5156225fcb722e0b27d0aa7db25f2aca9 prepare.py
+5886dde21f12efd2841e089761ebd4a36bd95c9d4b525610ec3b2b8769513b8f run.sh
