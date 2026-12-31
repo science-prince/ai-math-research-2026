@@ -1,0 +1,92 @@
+{
+  "periods": 139,
+  "sumModuli": 196139,
+  "s120": {
+    "claims": 19366,
+    "liftChecks": 24456,
+    "marks": 13049,
+    "claimBytes": 355960,
+    "sparseListBytes": 57111,
+    "hybridMarksBytes": 24604,
+    "rawBytes": 414643,
+    "hypotheticalHybridBytes": 382136,
+    "groups": 5105,
+    "groupedRawBytes": 200895,
+    "hypotheticalGroupedHybridBytes": 154768,
+    "listMembershipWorstCase": 30905495
+  },
+  "s360": {
+    "claims": 55024,
+    "liftChecks": 67840,
+    "marks": 19553,
+    "claimBytes": 1043106,
+    "sparseListBytes": 86137,
+    "hybridMarksBytes": 30176,
+    "rawBytes": 1130815,
+    "hypotheticalHybridBytes": 1074854,
+    "groups": 8690,
+    "groupedRawBytes": 410786,
+    "hypotheticalGroupedHybridBytes": 304913,
+    "listMembershipWorstCase": 48267995
+  },
+  "merged": {
+    "claims": 56157,
+    "liftChecks": 71239,
+    "marks": 19553,
+    "claimBytes": 1064128,
+    "sparseListBytes": 86137,
+    "hybridMarksBytes": 30176,
+    "rawBytes": 1151837,
+    "hypotheticalHybridBytes": 1095876,
+    "groups": 9470,
+    "groupedRawBytes": 427707,
+    "hypotheticalGroupedHybridBytes": 321798,
+    "listMembershipWorstCase": 48267995
+  },
+  "largestMergedMarkSet": {
+    "ell": 4561,
+    "s120": {
+      "claims": 1158,
+      "liftChecks": 1502,
+      "marks": 981,
+      "claimBytes": 22368,
+      "sparseListBytes": 4665,
+      "hybridMarksBytes": 1142,
+      "rawBytes": 27045,
+      "hypotheticalHybridBytes": 23522,
+      "groups": 216,
+      "groupedRawBytes": 12012,
+      "hypotheticalGroupedHybridBytes": 7645,
+      "listMembershipWorstCase": 4474341
+    },
+    "s360": {
+      "claims": 1158,
+      "liftChecks": 1502,
+      "marks": 981,
+      "claimBytes": 22368,
+      "sparseListBytes": 4665,
+      "hybridMarksBytes": 1142,
+      "rawBytes": 27045,
+      "hypotheticalHybridBytes": 23522,
+      "groups": 216,
+      "groupedRawBytes": 12012,
+      "hypotheticalGroupedHybridBytes": 7645,
+      "listMembershipWorstCase": 4474341
+    },
+    "merged": {
+      "claims": 1158,
+      "liftChecks": 1502,
+      "marks": 981,
+      "claimBytes": 22368,
+      "sparseListBytes": 4665,
+      "hybridMarksBytes": 1142,
+      "rawBytes": 27045,
+      "hypotheticalHybridBytes": 23522,
+      "groups": 216,
+      "groupedRawBytes": 12012,
+      "hypotheticalGroupedHybridBytes": 7645,
+      "listMembershipWorstCase": 4474341
+    }
+  },
+  "eligiblePeriodRecords": 131
+}
