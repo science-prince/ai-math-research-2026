@@ -1,0 +1,203 @@
+import Cubic590Gamma
+import Cubic590GeometryBudget
+import Cubic590ErrorScale
+import Cubic590Terminal
+import Mathlib.Tactic
+
+/- Proposed 590 complete analytic splice. UNRUN as a compiled Mathlib
+   chain. There is deliberately no finite-range certificate here. -/
+noncomputable section
+namespace Cubic590FullAnalytic
+
+open Cubic590Geometry Cubic590GeometryBudget Cubic590RootScales Cubic590WeightedUpper
+open Cubic590NormalizedBudget Cubic590RealJoint
+open CubicConcreteMinorSandwich
+open CubicDeterminantConstants (fac)
+open Cubic590Radius (smallRadius smallRadius_second)
+open CubicActualRootValues (alphaOne alphaTwo)
+open CubicSameActualMinor (minorAt)
+open CubicOrderCore (C evalInt)
+open Cubic590WeightedMajorant (gapThreshold590)
+
+private theorem sign_lift (p q m : Nat)
+    (hp : p.Prime) (hq : q.Prime) (qp : q<p) (hm : 14≤m) (eqn : p^3=q^m+(p-q)) :
+    ∃ s J : Int, (s=1∨s= -1) ∧ ((p:Int)-s=(q:Int)*J) := by
+  have e : p^3-p=q^m-q := by omega
+  have dq : q∣p^3-p := by
+    rw [e]
+    exact Nat.dvd_sub (dvd_pow_self _ (by omega : m≠0)) (Nat.dvd_refl _)
+  have eq' : p^3-p=p*(p^2-1) := by
+    rw [Nat.mul_sub,Nat.mul_one]
+    congr 1
+    ring
+  rw [eq'] at dq
+  have hpq : ¬ q∣p := by
+    intro d
+    have w := (Nat.dvd_prime hp).mp d
+    have q2 := hq.two_le
+    omega
+  have d2 := (hq.dvd_mul.mp dq).resolve_left hpq
+  have fact : (p-1)*(p+1)=p^2-1 := by
+    rw [Nat.sub_mul,Nat.one_mul,Nat.mul_add,Nat.mul_one,Nat.pow_two]
+    omega
+  rw [←fact] at d2
+  rcases hq.dvd_mul.mp d2 with ⟨J,hJ⟩|⟨J,hJ⟩
+  · refine ⟨1,J,Or.inl rfl,?_⟩
+    have pp : 1≤p := by have := hp.two_le; omega
+    have h := congrArg (fun v:Nat=>(v:Int)) hJ
+    simpa only [Int.natCast_sub pp,Int.natCast_one,Int.natCast_mul] using h
+  · refine ⟨-1,J,Or.inr rfl,?_⟩
+    have h := congrArg (fun v:Nat=>(v:Int)) hJ
+    simpa only [Int.natCast_add,Int.natCast_one,Int.natCast_mul,sub_neg_eq_add] using h
+
+private theorem choose_minor {K R S2 : Nat} (hL : 0<(5:Nat))
+    (q : Nat) (p s : Int) (m : Nat) (roots : Roots q)
+    (qN : 0<q) (sign : s=1∨s= -1)
+    (U : C) (unitEq : CubicOrderCore.mul (q:Int) ⟨p,-1,0⟩ U=
+      CubicOrderCore.pow (q:Int) ⟨-s,1,0⟩ m)
+    (hms : S2≤m) (hcard : (K-1)*5<R*S2) :
+    ∃ cols : Fin (K*5)→Fin R×Fin (S2+5-1), Function.Injective cols∧
+      minorAt hL q s U m cols roots.x≠0 := by
+  have qNZ : ((q:Int):ℝ)≠0 := by exact_mod_cast qN.ne'
+  have rroot : (-roots.u)*(-roots.u)*(-roots.u)-(-roots.u)+((q:Int):ℝ)=0 := by
+    push_cast <;> nlinarith only [roots.uCubic]
+  have u1 : 1<roots.u := by linarith only [roots.tmin,roots.tl]
+  have sr : (s:ℝ)=1∨(s:ℝ)= -1 := by
+    rcases sign with hs|hs
+    · left; exact_mod_cast hs
+    · right; exact_mod_cast hs
+  have two : (2:ℝ)≠0 := by norm_num
+  have natInj : Function.Injective (fun n : Nat => (n:ℝ)) := by
+    intro i j h
+    exact Nat.cast_injective (show (i:ℝ)=(j:ℝ) from h)
+  have er := CubicActualRootValues.unit_at_root (q:Int) p s m U (-roots.u) rroot unitEq
+  have U0 : evalInt U (-roots.u)≠0 := by
+    intro z
+    rw [z,mul_zero] at er
+    exact pow_ne_zero m (CubicConcreteLogAlgebra.root_shifts_nonzero
+      (q:Int) s (-roots.u) qNZ sign rroot).2.1 er.symm
+  have A0 : alphaOne (q:Int) U (-roots.u)≠0 := by
+    unfold alphaOne
+    rw [CubicOrderCore.evalInt_pow _ _ _ rroot]
+    exact pow_ne_zero 3 U0
+  have rat := CubicActualRootValues.real_alpha_ratio_cross (q:Int) s roots.u rroot sign qNZ
+  obtain ⟨cols,inj,nonzeroReal⟩ := CubicActualRankAndCoefficients.actual_laurent_minor_complete hL
+    (alphaOne (q:Int) U (-roots.u)) (alphaTwo (q:Int) s (-roots.u))
+    roots.u (s:ℝ) m R S2 two natInj A0 u1 sr rat hms hcard
+  have nonzero : minorAt hL q s U m cols roots.x≠0 := by
+    intro z
+    have em := real_minor_map hL (q:Int) s U m cols (-roots.u)
+    rw [←roots.anchored,z] at em
+    exact nonzeroReal (Complex.ofReal_injective (em.trans Complex.ofReal_zero.symm))
+  exact ⟨cols,inj,nonzero⟩
+
+theorem q_upper_even_590 (p q m : Nat)
+    (hp : p.Prime) (hq : q.Prime) (oq : Odd q) (qp : q<p)
+    (hm : 14≤m) (even : m%2=0) (eqn : p^3=q^m+(p-q)) :
+    q<205379000 := by
+  by_contra! large
+  have q590 : (590:ℝ)^3≤(q:ℝ) := by norm_num; exact_mod_cast large
+  have qI : (0:Int)<(q:Int) := by exact_mod_cast hq.pos
+  have pI : (0:Int)<(p:Int) := by exact_mod_cast hp.pos
+  have qpI : (q:Int)<(p:Int) := by exact_mod_cast qp
+  have eqN : p^3+q=q^m+p := by omega
+  have eqI := congrArg (fun v : Nat => (v:Int)) eqN
+  push_cast at eqI
+  have eqC : (p:Int)*(p:Int)*(p:Int)-(p:Int)+(q:Int)=(q:Int)^m := by
+    calc
+      _ = (p:Int)^3+(q:Int)-(p:Int) := by ring
+      _ = _ := by omega
+  obtain ⟨s,H,hs,hH⟩ := sign_lift p q m hp hq qp hm eqn
+  obtain ⟨roots⟩ := actual_roots_590 q q590
+  have mlarge := Cubic590Gamma.actual_m_threshold roots p s H m qpI hs hm even hH eqC
+  obtain ⟨U,_,unitEq,_,normU,_,_⟩ := CubicOrderCore.integral_unit_packet
+    p (q:Int) s H m qI.ne' eqC hs hH even
+  let x : ℝ := Real.log (q:ℝ)/3
+  have par := actual_root_parameter roots
+  have hx : x0<x := par.1
+  have xt : x=Real.log roots.t := by dsimp only [x]; rw [par.2]; ring
+  have tp : 0<roots.t := by linarith only [roots.tmin]
+  let K := Cubic590Geometry.K m x
+  let R := Cubic590Geometry.R x
+  let S2 := Cubic590Geometry.S2 m
+  let S := S2+5-1
+  have Sgeo : S=Cubic590Geometry.S m := by dsimp only [S,S2,Cubic590Geometry.S]; omega
+  let G := exact_parameter_geometry m x mlarge hx
+  have Klarge : 9546<K := G.largeK
+  have K0 : 0<K := by omega
+  have Rlarge : 35≤R := by have e:=G.largeR; change 34<R at e; omega
+  have S2pos : 0<S2 := G.posS2
+  have S1 : 1≤S := by unfold S; omega
+  have totalS : S<m := by simpa only [Sgeo] using G.smallS
+  have Sle : S2≤m := by unfold S at totalS; omega
+  have shape : (193:Int)*(R:Int)*(S:Int)<1000*(K:Int) := by
+    simpa only [Sgeo] using G.exactShape
+  obtain ⟨density_G,sGate_G⟩ := density_and_column_shape m x G
+  have density : (R:ℝ)*(S:ℝ)≤((K*5:Nat):ℝ)*(Cubic590Numeric.Q0:ℝ) := by
+    simpa only [Sgeo] using density_G
+  have sGate : (S:ℝ)≤(Cubic590Numeric.sPlus:ℝ)*(m:ℝ) := by
+    simpa only [Sgeo] using sGate_G
+  let hL : 0<(5:Nat) := by decide
+  obtain ⟨cols,inj,nz⟩ := choose_minor hL q p s m roots hq.pos hs U unitEq Sle G.enoughRank
+  have qodd : (q:Int)%2=1 := by obtain ⟨d,u⟩ := oq; omega
+  have values (w : ℂ) (hw : w=roots.x∨w=roots.y∨w=roots.z) :
+      Complex.exp (ellAt s w)=alphaTwo q s w ∧
+      Complex.exp ((m:ℂ)*ellAt s w-lambdaAt p (q:Int) m w)=alphaOne q U w := by
+    have eqw : w*w*w-w+(q:ℂ)=0 := by
+      rcases hw with e|e|e
+      · rw [e]; exact roots.rx
+      · rw [e]; exact roots.ry
+      · rw [e]; exact roots.rz
+    have ew : w*w*w-w+((q:Int):ℂ)=0 := by simpa only [Int.cast_natCast] using eqw
+    have z := embedding_value_at_the_same_unit p (q:Int) s m U w pI qI hs eqC even ew unitEq
+    exact ⟨z.1,z.2.2⟩
+  have Nupper : ((K*5:Nat):ℝ)<5*((m:ℝ)*x/(1451/200:ℝ)+1) := by
+    push_cast
+    have e := G.ceilingK
+    change (K:ℝ)<(m:ℝ)*x/(1451/200:ℝ)+1 at e
+    linarith only [e]
+  have N0 : (0:ℝ)≤((K*5:Nat):ℝ) := Nat.cast_nonneg _
+  have G0 : 0≤secondG K R := by rw [secondG_formula]; positivity
+  have Herror := Cubic590ErrorScale.uniform_error_term (m:ℝ) x ((K*5:Nat):ℝ) (secondG K R)
+    (by exact_mod_cast mlarge.le) hx.le N0 Nupper G0 (error_secondG m x hx G)
+  have rootScale : 5*roots.t/roots.t^m=5*Real.exp (x-(m:ℝ)*x) := by
+    rw [xt,Real.exp_sub,Real.exp_nat_mul,Real.exp_log tp]
+    ring
+  have mainScale (w : ℂ) (hw : w=roots.x∨w=roots.y∨w=roots.z) :
+      (279/20:ℝ)*‖ellAt s w‖*halfWidth R S m≤((K:ℝ)/2)*(Cubic590Numeric.A:ℝ) := by
+    have bounds := exact_root_upper_logs roots p s m qpI hs hm eqC w hw
+    simpa only [Sgeo] using first_radius_scale m x roots.t mlarge hx G roots.tmin (ellAt s w) bounds.1.le
+  have errorScale (w : ℂ) (hw : w=roots.x∨w=roots.y∨w=roots.z) :
+      smallRadius^(880*(K*5))*(‖lambdaAt p (q:Int) m w‖*secondG K R)≤1 := by
+    have bounds := exact_root_upper_logs roots p s m qpI hs hm eqC w hw
+    have b : ‖lambdaAt p (q:Int) m w‖≤5*Real.exp (x-(m:ℝ)*x) := by
+      rw [←rootScale]; exact bounds.2.1.le
+    have v := mul_le_mul_of_nonneg_right b G0
+    rw [smallRadius_second]
+    exact (mul_le_mul_of_nonneg_left v (Real.exp_pos _).le).trans
+      (by simpa only [mul_assoc] using Herror.le)
+  obtain ⟨D,Dcap,compare⟩ := concrete_joint_sandwich Klarge hL Rlarge S1 m totalS.le cols inj
+    shape sGate density q s U hq.pos qodd hs roots.x roots.y roots.z roots.rx roots.ry roots.rz
+    roots.v1 roots.v2 roots.v3 normU nz (ellAt s) (lambdaAt p (q:Int) m)
+    (fun w hw=>(values w hw).2) (fun w hw=>(values w hw).1) mainScale errorScale
+  have h0 : 0<halfWidth R S m := halfWidth_positive R S m Rlarge S1 (by omega)
+  have width : halfWidth R S m/(K:ℝ)<Real.exp (14829/5000) := by
+    simpa only [Sgeo] using width_over_K_exp m x mlarge hx G
+  have poly := Cubic590Growth.polynomial_normalized_bound K (halfWidth R S m) (by omega) h0 width
+  have factB := Cubic590Growth.log_factorial_small K (by omega)
+  have Dnew : 500*D<407*(5*K*(Cubic590Geometry.S m)) := by simpa only [Sgeo] using Dcap
+  have debt := denominator_debt m x hx G D Dnew
+  have qlog : Real.log (q:ℝ)=3*x := by dsimp only [x]; ring
+  have debt' : 2*(D:ℝ)*x<jointMass K*Cubic590Terminal.denBudget := by
+    have dc : (Cubic590Numeric.c0:ℝ)=Cubic590Geometry.c0 := by
+      simp only [Cubic590Numeric.c0,Cubic590Geometry.c0,Rat.cast_div,Rat.cast_ofNat]
+    have sc : (Cubic590Numeric.sPlus:ℝ)=Cubic590Geometry.sp := by
+      simp only [Cubic590Numeric.sPlus,Cubic590Numeric.s0,Cubic590Numeric.m0,
+        Cubic590Geometry.sp,Cubic590Geometry.s0,Rat.cast_add,Rat.cast_div,Rat.cast_ofNat]
+    simpa only [Cubic590Terminal.denBudget,dc,sc] using debt
+  exact Cubic590Terminal.terminal_contradiction K D q (halfWidth R S m) x K0 hq.pos h0 qlog
+    factB poly debt' compare
+
+#print axioms q_upper_even_590
+
+end Cubic590FullAnalytic

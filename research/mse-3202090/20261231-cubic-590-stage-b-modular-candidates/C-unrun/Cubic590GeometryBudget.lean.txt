@@ -1,0 +1,176 @@
+import Cubic590Geometry
+import Cubic590WeightedUpper
+import Cubic590RealScalars
+import Mathlib.Tactic
+
+noncomputable section
+namespace Cubic590GeometryBudget
+
+open Cubic590Geometry Cubic590NormalizedBudget Cubic590RealJoint Cubic590WeightedUpper
+
+def widthCap : ℝ := (c0/2)*(r0+sp/x0)
+
+theorem width_div_K (m : Nat) (x : ℝ) (hm : 10856<m) (hx : x0<x) (G : Packet m x) :
+    halfWidth (R x) (S m) m/(K m x:ℝ)≤ widthCap := by
+  have x0p : 0<x0 := by norm_num [x0]
+  have mp : (0:ℝ)<(m:ℝ) := by exact_mod_cast (by omega : 0<m)
+  have kp : (0:ℝ)<(K m x:ℝ) := by exact_mod_cast (by have e:=G.largeK; omega : 0<K m x)
+  have c0p : 0<c0 := by norm_num [c0]
+  have mr : (m:ℝ)*x≤ c0*(K m x:ℝ) := by
+    simpa only [mul_comm] using (div_le_iff₀ c0p).mp G.lowerK
+  have sp0 : 0≤ sp := by norm_num [sp,s0]
+  have r00 : 0≤ r0 := by norm_num [r0]
+  have rs : ((R x:ℝ)-1)*(m:ℝ)≤ r0*((m:ℝ)*x) := by
+    calc
+      _ ≤ (r0*x)*(m:ℝ) := mul_le_mul_of_nonneg_right G.predR.le mp.le
+      _ = _ := by ring
+  have ss : (S m:ℝ)-1≤(sp/x0)*((m:ℝ)*x) := by
+    have d : (1:ℝ)≤ x/x0 := (le_div_iff₀ x0p).mpr (by simpa using hx.le)
+    calc
+      _ ≤ (S m:ℝ) := sub_le_self _ (by norm_num)
+      _ ≤ sp*(m:ℝ) := G.upperS.le
+      _ ≤ (sp*(m:ℝ))*(x/x0) := by
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left d (mul_nonneg sp0 mp.le)
+      _ = _ := by ring
+  have eW : ((Cubic590ActualMoments.width (R x) (S m) m:Int):ℝ)=
+      ((R x:ℝ)-1)*(m:ℝ)+((S m:ℝ)-1) := by
+    unfold Cubic590ActualMoments.width
+    push_cast
+    ring
+  have wa : ((Cubic590ActualMoments.width (R x) (S m) m:Int):ℝ)≤
+      (r0+sp/x0)*(c0*(K m x:ℝ)) := by
+    rw [eW]
+    calc
+      _ ≤ r0*((m:ℝ)*x)+(sp/x0)*((m:ℝ)*x) := add_le_add rs ss
+      _ = (r0+sp/x0)*((m:ℝ)*x) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left mr (add_nonneg r00 (div_nonneg sp0 x0p.le))
+  apply (div_le_iff₀ kp).mpr
+  unfold halfWidth widthCap
+  calc
+    _ ≤ ((r0+sp/x0)*(c0*(K m x:ℝ)))/2 := div_le_div_of_nonneg_right wa (by norm_num)
+    _ = _ := by ring
+
+
+private theorem encoded_widthCap : widthCap=(Cubic590Numeric.wHalf:ℝ) := by
+  simp only [widthCap,Cubic590Numeric.wHalf,sp,Cubic590Numeric.sPlus,c0,Cubic590Numeric.c0,
+    r0,Cubic590Numeric.r0,s0,Cubic590Numeric.s0,x0,Cubic590Numeric.x0,Cubic590Numeric.m0,
+    Rat.cast_add,Rat.cast_mul,Rat.cast_div,Rat.cast_ofNat]
+  ring
+
+theorem width_over_K_exp (m : Nat) (x : ℝ) (hm : 10856<m) (hx : x0<x) (G : Packet m x) :
+    halfWidth (R x) (S m) m/(K m x:ℝ)<Real.exp (14829/5000) := by
+  have raw := width_div_K m x hm hx G
+  have wc := congrArg (fun r : Rat=>(r:ℝ)) Cubic590Numeric.exact_log_w_upper_cert.1
+  have eq : widthCap=(Cubic590Numeric.wNum:ℝ)/(Cubic590Numeric.wDen:ℝ) := by
+    rw [encoded_widthCap]
+    simpa only [Rat.cast_div,Rat.cast_natCast] using wc
+  have wp : 0<Cubic590Numeric.wNum := by decide +kernel
+  have dp : 0<Cubic590Numeric.wDen := by decide +kernel
+  have ps : (0:ℝ)<widthCap := by rw [eq]; exact div_pos (by exact_mod_cast wp) (by exact_mod_cast dp)
+  apply raw.trans_lt
+  apply (Real.log_lt_iff_lt_exp ps).mp
+  rw [eq]
+  exact Cubic590RealScalars.real_log_w_half_upper
+
+theorem first_radius_scale (m : Nat) (x t : ℝ) (hm : 10856<m) (hx : x0<x)
+    (G : Packet m x) (ht : 590≤t) (ell : ℂ) (hl : ‖ell‖≤(1503/500:ℝ)/t) :
+    (279/20:ℝ)*‖ell‖*halfWidth (R x) (S m) m≤((K m x:ℝ)/2)*(Cubic590Numeric.A:ℝ) := by
+  let h := halfWidth (R x) (S m) m
+  have kp : (0:ℝ)<(K m x:ℝ) := by exact_mod_cast (by have e:=G.largeK; omega : 0<K m x)
+  have mx : h/(K m x:ℝ)≤widthCap := width_div_K m x hm hx G
+  have ell1 : ‖ell‖≤(1503/500:ℝ)/590 :=
+    hl.trans (div_le_div_of_nonneg_left (by norm_num) (by norm_num) ht)
+  have E : (279/20:ℝ)*((1503/500:ℝ)/590)*widthCap<(Cubic590Numeric.A:ℝ)/2 := by
+    norm_num [widthCap,c0,r0,sp,s0,x0,Cubic590Numeric.A,Rat.cast_div]
+  have c : ((279/20:ℝ)*‖ell‖*h)/(K m x:ℝ)≤(Cubic590Numeric.A:ℝ)/2 := by
+    calc
+      _ = (279/20:ℝ)*‖ell‖*(h/(K m x:ℝ)) := by ring
+      _ ≤ (279/20:ℝ)*(((1503/500:ℝ)/590)*widthCap) := by
+        rw [mul_assoc]
+        exact mul_le_mul_of_nonneg_left
+          (mul_le_mul ell1 mx (by positivity) (by norm_num)) (by norm_num)
+      _ ≤ _ := by simpa only [mul_assoc] using E.le
+  have cc := (div_le_iff₀ kp).mp c
+  calc
+    _ ≤ ((Cubic590Numeric.A:ℝ)/2)*(K m x:ℝ) := cc
+    _ = _ := by ring
+
+theorem density_and_column_shape (m : Nat) (x : ℝ) (G : Packet m x) :
+    (R x:ℝ)*(S m:ℝ)≤((K m x*5:Nat):ℝ)*(Cubic590Numeric.Q0:ℝ) ∧
+    (S m:ℝ)≤(Cubic590Numeric.sPlus:ℝ)*(m:ℝ) := by
+  have sp_eq : (Cubic590Numeric.sPlus:ℝ)=sp := by
+    simp only [Cubic590Numeric.sPlus,Cubic590Numeric.s0,Cubic590Numeric.m0,sp,s0,
+      Rat.cast_add,Rat.cast_div,Rat.cast_ofNat]
+  have rp_eq : (Cubic590Numeric.rPlus:ℝ)=rp := by
+    simp only [Cubic590Numeric.rPlus,Cubic590Numeric.r0,Cubic590Numeric.x0,rp,r0,x0,
+      Rat.cast_add,Rat.cast_div,Rat.cast_ofNat,Rat.cast_one]
+  have c_eq : (Cubic590Numeric.c0:ℝ)=c0 := by
+    simp only [Cubic590Numeric.c0,c0,Rat.cast_div,Rat.cast_ofNat]
+  refine ⟨?_,by rw [sp_eq]; exact G.upperS.le⟩
+  calc
+    _ ≤ (rp*sp*c0)*(K m x:ℝ) := G.density.le
+    _ = _ := by
+      simp only [Cubic590Numeric.Q0,Rat.cast_div,Rat.cast_mul,Rat.cast_ofNat,sp_eq,rp_eq,c_eq,Nat.cast_mul,Nat.cast_ofNat]
+      ring
+
+theorem error_secondG (m : Nat) (x : ℝ) (hx : x0<x) (G : Packet m x) :
+    5*secondG (K m x) (R x)<13*(m:ℝ)*x^2 := by
+  have xp : 0<x := (by norm_num [x0] : 0<x0).trans hx
+  have mp : (0:ℝ)<(m:ℝ) := by
+    exact pos_of_mul_pos_left ((by positivity : (0:ℝ)≤(K m x:ℝ)*5).trans_lt G.upperN) xp.le
+  have NN : ((K m x*5:Nat):ℝ)<(m:ℝ)*x := by
+    simpa only [Nat.cast_mul,Nat.cast_ofNat] using G.upperN
+  have rg : (0:ℝ)<(R x:ℝ) := by exact_mod_cast (by have e:=G.largeR; omega : 0<R x)
+  have H : ((K m x*5:Nat):ℝ)*(R x:ℝ)<((m:ℝ)*x)*(6*x) :=
+    (mul_lt_mul_of_pos_right NN rg).trans_le
+      (mul_le_mul_of_nonneg_left G.upperR6.le (mul_nonneg mp.le xp.le))
+  have C := mul_lt_mul_of_pos_left H (by norm_num : (0:ℝ)<5*(407/1000:ℝ))
+  have M := mul_pos mp (sq_pos_of_pos xp)
+  rw [secondG_formula]
+  nlinarith only [C,M]
+
+theorem denominator_debt (m : Nat) (x : ℝ) (hx : x0<x) (G : Packet m x) (D : Nat)
+    (b : 500*D<407*(5*(K m x)*(S m))) :
+    2*(D:ℝ)*x<jointMass (K m x)*(8*(Cubic590Numeric.gp:ℝ)*c0*sp) := by
+  let K := K m x
+  let N : ℝ := ((K*5:Nat):ℝ)
+  let B : ℝ := (S m:ℝ)
+  have xp : 0<x := (by norm_num [x0] : 0<x0).trans hx
+  have kp : (0:ℝ)<(K:ℝ) := by exact_mod_cast (by have e:=G.largeK; omega : 0<K)
+  have np : 0<N := by
+    simpa only [N,Nat.cast_mul,Nat.cast_ofNat] using mul_pos kp (by norm_num : (0:ℝ)<5)
+  have sp0 : 0≤sp := by norm_num [sp,s0]
+  have upperD : (500:ℝ)*(D:ℝ)<407*N*B := by
+    have a : (500:ℝ)*(D:ℝ)<407*(5*(K:ℝ)*(S m:ℝ)) := by exact_mod_cast b
+    calc
+      _ < 407*(5*(K:ℝ)*(S m:ℝ)) := a
+      _ = _ := by dsimp only [N,B]; push_cast <;> ring
+  have dB : (D:ℝ)<(407/500:ℝ)*N*B := by
+    have E := (lt_div_iff₀ (by norm_num : (0:ℝ)<500)).mpr
+      (by simpa only [mul_comm,mul_assoc,mul_left_comm] using upperD)
+    convert E using 1 <;> ring
+  have mr : (m:ℝ)*x≤c0*(K:ℝ) := by
+    have c0p : 0<c0 := by norm_num [c0]
+    simpa only [mul_comm] using (div_le_iff₀ c0p).mp G.lowerK
+  have xs : B*x≤sp*(c0*(K:ℝ)) := calc
+    _ ≤ (sp*(m:ℝ))*x := mul_le_mul_of_nonneg_right G.upperS.le xp.le
+    _ = sp*((m:ℝ)*x) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left mr sp0
+  have gp_eq : (Cubic590Numeric.gp:ℝ)=407/1000 := by
+    simp only [Cubic590Numeric.gp,Rat.cast_div,Rat.cast_ofNat]
+  calc
+    _ < 2*((407/500:ℝ)*N*B)*x := by
+      exact mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left dB (by norm_num)) xp
+    _ = (2*(407/500:ℝ)*N)*(B*x) := by ring
+    _ ≤ (2*(407/500:ℝ)*N)*(sp*(c0*(K:ℝ))) :=
+      mul_le_mul_of_nonneg_left xs (by positivity)
+    _ = _ := by rw [gp_eq]; unfold jointMass; change _=(K:ℝ)*N/2*(8*(407/1000:ℝ)*c0*sp); ring
+
+#print axioms width_div_K
+#print axioms width_over_K_exp
+#print axioms first_radius_scale
+#print axioms density_and_column_shape
+#print axioms error_secondG
+#print axioms denominator_debt
+
+end Cubic590GeometryBudget

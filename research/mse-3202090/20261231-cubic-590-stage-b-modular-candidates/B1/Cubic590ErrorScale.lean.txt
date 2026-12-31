@@ -1,0 +1,97 @@
+import Cubic590RealScalars
+import Cubic645TailScalingAlgebra
+import Cubic590TailArithmetic
+import Mathlib.Tactic
+
+/- Proposed 590 error scale, same bounded-log strategy. Its 590
+   concrete Mathlib instantiation has not yet run. -/
+noncomputable section
+namespace Cubic590ErrorScale
+open Cubic590RealScalars
+
+theorem log_rescale (u y : ℝ) (u0 : 0<u) (y0 : 0<y) :
+    Real.log y≤ Real.log u+y/u-1 := by
+  have z := Real.log_le_sub_one_of_pos (div_pos y0 u0)
+  rw [Real.log_div y0.ne' u0.ne'] at z
+  linarith only [z]
+
+theorem log_m_majorized (m x : ℝ) (hm : (10856:ℝ)≤ m) (hx : (159503/25000:ℝ)≤ x) :
+    Real.log m<(3/2:ℝ)*x*(m/10856) := by
+  have m0 : 0<m := by linarith only [hm]
+  have e := log_rescale 10856 m (by norm_num) m0
+  have a : (1:ℝ)≤ m/10856 := (le_div_iff₀ (by norm_num : (0:ℝ)<10856)).mpr (by simpa using hm)
+  have b : Real.log m<(4647/500:ℝ)+(m/10856)-1 := by
+    linarith only [e,real_log_m0_upper]
+  exact Cubic645TailScalingAlgebra.anchor_linear (F:=ℝ) (Real.log m) (4647/500)
+    ((3/2:ℝ)*x) (m/10856) (by norm_num) (by linarith only [hx]) a b
+
+theorem two_log_lt (x : ℝ) (hx : (159503/25000:ℝ)≤ x) : 2*Real.log x<x := by
+  have xp : 0<x := by linarith only [hx]
+  have r := log_rescale 4 x (by norm_num) xp
+  linarith only [hx,r,real_log_four_upper]
+
+theorem scaled_log_error_negative (m x : ℝ) (hm : 10856≤ m) (hx : 159503/25000≤ x) :
+    (906/125:ℝ)+(1-(67/10:ℝ)*(m/10856))*x+Real.log (13*m*x^2)<0 := by
+  have m0 : 0<m := by linarith only [hm]
+  have x0 : 0<x := by linarith only [hx]
+  have e : Real.log (13*m*x^2)=Real.log 13+Real.log m+2*Real.log x := by
+    rw [Real.log_mul (by positivity) (by positivity),Real.log_mul (by norm_num) m0.ne',Real.log_pow]
+    norm_num
+  rw [e]
+  have a := log_m_majorized m x hm hx
+  have b := two_log_lt x hx
+  have t : (1:ℝ)≤ m/10856 := by linarith only [hm]
+  have x4 : 4≤x := by linarith only [hx]
+  have a2 : 2*Real.log m<3*x*(m/10856) := by nlinarith only [a]
+  have E := Cubic590TailArithmetic.scaled_log_sum_negative (F:=ℝ)
+    x (m/10856) (Real.log m) (2*Real.log x) (Real.log 13) x4 t a2 b real_log_thirteen_upper
+  apply (Lean.Grind.Field.IsOrdered.mul_lt_mul_iff_of_pos_right (by norm_num : (0:ℝ)<500)).mp
+  rw [zero_mul]
+  convert E using 1 <;> ring
+
+theorem uniform_error_term
+    (m x N G1 : ℝ)
+    (hm : 10856≤ m) (hx : 159503/25000≤ x)
+    (N0 : 0≤ N) (hN : N<5*(m*x/(1451/200:ℝ)+1))
+    (G0 : 0≤ G1) (hG : 5*G1<13*m*x^2) :
+    Real.exp ((11/20:ℝ)*N*Real.log (279/20:ℝ))*
+      (5*Real.exp (x-m*x))*G1<1 := by
+  let A : ℝ := (11/20:ℝ)*5*Real.log (279/20:ℝ)
+  let C : ℝ := 1451/200
+  have C0 : 0<C := by norm_num [C]
+  have m0 : 0<m := by linarith only [hm]
+  have x0 : 0<x := by linarith only [hx]
+  have mx0 : 0≤ m*x := mul_nonneg m0.le x0.le
+  have hApos : 0<A := mul_pos (by norm_num) (Real.log_pos (by norm_num))
+  have hAmax : A<(906/125:ℝ) := by
+    dsimp only [A]
+    linarith only [real_log_rho_upper]
+  have hNfirst : N/5<m*x/C+1 := by
+    change N<5*(m*x/C+1) at hN
+    linarith only [hN]
+  have E : (11/20:ℝ)*N*Real.log (279/20:ℝ) < (906/125:ℝ)*(m*x/C+1) := calc
+    _ = A*(N/5) := by dsimp only [A]; ring
+    _ < A*(m*x/C+1) := mul_lt_mul_of_pos_left hNfirst hApos
+    _ ≤ _ := mul_le_mul_of_nonneg_right hAmax.le (by positivity)
+  have Slack : (67/10:ℝ)/10856<1-(906/125:ℝ)/C := by norm_num [C]
+  have hsl := mul_lt_mul_of_pos_right Slack (mul_pos m0 x0)
+  have ex : (11/20:ℝ)*N*Real.log (279/20:ℝ)+(x-m*x) <
+      (906/125:ℝ)+(1-(67/10:ℝ)*(m/10856))*x := by
+    calc
+      _ < (906/125:ℝ)*(m*x/C+1)+(x-m*x) := by linarith only [E]
+      _ = (906/125:ℝ)+x-(1-(906/125:ℝ)/C)*(m*x) := by ring
+      _ < (906/125:ℝ)+x-((67/10:ℝ)/10856)*(m*x) := by linarith only [hsl]
+      _ = _ := by ring
+  have hneg := scaled_log_error_negative m x hm hx
+  have zw : 0<13*m*x^2 := by positivity
+  exact Cubic645TailScalingAlgebra.tail_exp_cap (F:=ℝ) Real.exp Real.log
+    Real.exp_zero Real.exp_add Real.exp_pos (fun H => Real.exp_lt_exp.mpr H)
+    (fun _ H => Real.exp_log H) ((11/20:ℝ)*N*Real.log (279/20:ℝ))
+    (x-m*x) G1 (13*m*x^2) 5 zw hG (by linarith only [ex,hneg])
+
+#print axioms log_m_majorized
+#print axioms two_log_lt
+#print axioms scaled_log_error_negative
+#print axioms uniform_error_term
+
+end Cubic590ErrorScale

@@ -1,0 +1,282 @@
+{
+  "order": [
+    "CubicVerifiedRoots",
+    "CubicThresholdConjugates",
+    "Cubic645EndpointNumerics",
+    "Cubic645SymbolicTaylor",
+    "Cubic590Numeric",
+    "ConcreteLogEndpoint",
+    "ConcreteTaylor",
+    "Cubic645RealScalars",
+    "Cubic590RealScalars",
+    "ConcreteRoots",
+    "ConcreteMinorSandwich",
+    "CubicPlain840LogBounds",
+    "CubicPlain840RealLog",
+    "Cubic590RootScales",
+    "CubicVerifiedGammaFromRoots",
+    "Cubic645GammaNorm",
+    "Cubic590Gamma",
+    "Cubic590Geometry",
+    "Cubic590PortableTangent",
+    "Cubic590Barycentric",
+    "Cubic590DiscreteTangentRows",
+    "Cubic590TangentPotential",
+    "Cubic645MomentBase",
+    "Cubic590AbsoluteGrid",
+    "Cubic590ActualMoments",
+    "Cubic590ColumnWidth",
+    "Cubic590NormalizedBudget",
+    "Cubic645JointAlgebra",
+    "Cubic590JointAlgebra",
+    "Cubic590RealJoint",
+    "Cubic645GeometryAlgebra",
+    "Cubic645NormInterface",
+    "Cubic590NormWindow",
+    "Cubic590PermutationBounds",
+    "Cubic590Weight",
+    "Cubic590WeightedCoefficient",
+    "Cubic590WeightedMajorant",
+    "Cubic590JointArch",
+    "Cubic590QuantileLaurentNorm",
+    "Cubic590CenteredNorm",
+    "Cubic590Radius",
+    "Cubic590WeightedUpper",
+    "Cubic590GeometryBudget",
+    "Cubic645TailScalingAlgebra",
+    "Cubic590TailArithmetic",
+    "Cubic590ErrorScale",
+    "Cubic590Growth",
+    "Cubic590Terminal",
+    "Cubic590FullAnalytic"
+  ],
+  "cache": [
+    "Mathlib.Analysis.Complex.Exponential",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Tactic",
+    "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Algebra.Order.Floor.Semiring"
+  ],
+  "imports": {
+    "CubicVerifiedRoots": [
+      "Init",
+      "Init.Data.List.Sort.Lemmas",
+      "Init.Data.Rat.Lemmas",
+      "Lean.Elab.Tactic.Grind"
+    ],
+    "CubicThresholdConjugates": [
+      "CubicVerifiedRoots"
+    ],
+    "Cubic645EndpointNumerics": [
+      "Init"
+    ],
+    "Cubic645SymbolicTaylor": [
+      "Cubic645EndpointNumerics"
+    ],
+    "Cubic590Numeric": [
+      "Cubic645SymbolicTaylor"
+    ],
+    "ConcreteLogEndpoint": [
+      "Mathlib.Analysis.Complex.Exponential",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Tactic"
+    ],
+    "ConcreteTaylor": [
+      "Mathlib.Analysis.Complex.Exponential",
+      "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+      "Mathlib.Tactic"
+    ],
+    "Cubic645RealScalars": [
+      "Cubic645SymbolicTaylor",
+      "ConcreteLogEndpoint",
+      "ConcreteTaylor",
+      "Mathlib.Tactic"
+    ],
+    "Cubic590RealScalars": [
+      "Cubic590Numeric",
+      "Cubic645RealScalars",
+      "Mathlib.Tactic"
+    ],
+    "ConcreteRoots": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.Complex.Exponential",
+      "Mathlib.Tactic",
+      "CubicVerifiedRoots"
+    ],
+    "ConcreteMinorSandwich": [
+      "ConcreteRoots",
+      "ConcreteTaylor",
+      "Mathlib.Tactic"
+    ],
+    "CubicPlain840LogBounds": [
+      "ConcreteMinorSandwich",
+      "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+      "Mathlib.Tactic"
+    ],
+    "CubicPlain840RealLog": [
+      "CubicVerifiedRoots",
+      "ConcreteTaylor",
+      "ConcreteLogEndpoint",
+      "Mathlib.Tactic"
+    ],
+    "Cubic590RootScales": [
+      "CubicThresholdConjugates",
+      "Cubic590RealScalars",
+      "CubicPlain840LogBounds",
+      "CubicPlain840RealLog",
+      "Mathlib.Tactic"
+    ],
+    "CubicVerifiedGammaFromRoots": [
+      "CubicVerifiedRoots"
+    ],
+    "Cubic645GammaNorm": [
+      "CubicVerifiedGammaFromRoots"
+    ],
+    "Cubic590Gamma": [
+      "Cubic590RootScales",
+      "Cubic645GammaNorm",
+      "Cubic645RealScalars",
+      "CubicVerifiedGammaFromRoots",
+      "Mathlib.Tactic"
+    ],
+    "Cubic590Geometry": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Algebra.Order.Floor.Semiring",
+      "Mathlib.Tactic"
+    ],
+    "Cubic590PortableTangent": [
+      "Init"
+    ],
+    "Cubic590Barycentric": [
+      "Init"
+    ],
+    "Cubic590DiscreteTangentRows": [
+      "Cubic645EndpointNumerics",
+      "Cubic590Barycentric",
+      "Cubic590Numeric"
+    ],
+    "Cubic590TangentPotential": [
+      "Cubic590RealScalars",
+      "Cubic590PortableTangent",
+      "Cubic590DiscreteTangentRows",
+      "Mathlib.Tactic"
+    ],
+    "Cubic645MomentBase": [
+      "Init"
+    ],
+    "Cubic590AbsoluteGrid": [
+      "Init"
+    ],
+    "Cubic590ActualMoments": [
+      "Cubic645MomentBase",
+      "Cubic590AbsoluteGrid"
+    ],
+    "Cubic590ColumnWidth": [
+      "Cubic590ActualMoments"
+    ],
+    "Cubic590NormalizedBudget": [
+      "Cubic590TangentPotential",
+      "Cubic590ColumnWidth",
+      "ConcreteMinorSandwich",
+      "Mathlib.Tactic"
+    ],
+    "Cubic645JointAlgebra": [
+      "Init"
+    ],
+    "Cubic590JointAlgebra": [
+      "Cubic645JointAlgebra"
+    ],
+    "Cubic590RealJoint": [
+      "Cubic590NormalizedBudget",
+      "Cubic590JointAlgebra",
+      "ConcreteMinorSandwich",
+      "Mathlib.Tactic"
+    ],
+    "Cubic645GeometryAlgebra": [
+      "Init"
+    ],
+    "Cubic645NormInterface": [
+      "Init"
+    ],
+    "Cubic590NormWindow": [
+      "Cubic645NormInterface"
+    ],
+    "Cubic590PermutationBounds": [
+      "CubicVerifiedRoots",
+      "Cubic590NormWindow"
+    ],
+    "Cubic590Weight": [
+      "CubicVerifiedRoots"
+    ],
+    "Cubic590WeightedCoefficient": [
+      "CubicVerifiedRoots",
+      "Cubic590Weight"
+    ],
+    "Cubic590WeightedMajorant": [
+      "CubicVerifiedRoots",
+      "Cubic590WeightedCoefficient"
+    ],
+    "Cubic590JointArch": [
+      "Cubic590PermutationBounds",
+      "Cubic590WeightedMajorant",
+      "CubicVerifiedRoots"
+    ],
+    "Cubic590QuantileLaurentNorm": [
+      "Cubic590PermutationBounds"
+    ],
+    "Cubic590CenteredNorm": [
+      "Cubic590QuantileLaurentNorm"
+    ],
+    "Cubic590Radius": [
+      "Cubic590RealScalars",
+      "Mathlib.Tactic"
+    ],
+    "Cubic590WeightedUpper": [
+      "Cubic590RealJoint",
+      "Cubic645GeometryAlgebra",
+      "Cubic590JointArch",
+      "Cubic590CenteredNorm",
+      "Cubic590Radius",
+      "Mathlib.Tactic"
+    ],
+    "Cubic590GeometryBudget": [
+      "Cubic590Geometry",
+      "Cubic590WeightedUpper",
+      "Cubic590RealScalars",
+      "Mathlib.Tactic"
+    ],
+    "Cubic645TailScalingAlgebra": [
+      "Init"
+    ],
+    "Cubic590TailArithmetic": [
+      "Init"
+    ],
+    "Cubic590ErrorScale": [
+      "Cubic590RealScalars",
+      "Cubic645TailScalingAlgebra",
+      "Cubic590TailArithmetic",
+      "Mathlib.Tactic"
+    ],
+    "Cubic590Growth": [
+      "Cubic590RealJoint",
+      "Cubic590RealScalars",
+      "CubicPlain840RealLog",
+      "Mathlib.Tactic"
+    ],
+    "Cubic590Terminal": [
+      "Cubic590Growth",
+      "Cubic590GeometryBudget",
+      "Mathlib.Tactic"
+    ],
+    "Cubic590FullAnalytic": [
+      "Cubic590Gamma",
+      "Cubic590GeometryBudget",
+      "Cubic590ErrorScale",
+      "Cubic590Terminal",
+      "Mathlib.Tactic"
+    ]
+  },
+  "weightSameAsActualJoined": true,
+  "note": "Verified module dependency graph statically. This does not compile any untested wrapper."
+}

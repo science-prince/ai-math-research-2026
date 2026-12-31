@@ -1,0 +1,26 @@
+import Init
+
+namespace Cubic590TailArithmetic
+open Lean.Grind Std
+variable {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F]
+
+theorem scaled_log_sum_negative (x t a b c : F)
+    (x4 : 4≤x) (t1 : 1≤t)
+    (aB : 2*a<3*x*t) (bB : b<x) (cB : c<3) :
+    500*(a+b+c)+(3624+(500-3350*t)*x)<0 := by
+  have xp : 0≤x := by grind only
+  have h := OrderedRing.mul_le_mul_of_nonneg_right t1 xp
+  rw [Semiring.one_mul] at h
+  have ee : x*t=t*x := CommSemiring.mul_comm _ _
+  rw [←ee] at h
+  have hq := OrderedRing.mul_le_mul_of_nonneg_left x4 (by grind only : (0:F)≤1600)
+  have eeq : (1600:F)*4=6400 := by grind only
+  rw [eeq] at hq
+  have e : 500*(a+b+c)+(3624+(500-3350*t)*x)=
+      250*(2*a)+(500*b)+(500*c)+3624+500*x-3350*(x*t) := by grind only
+  rw [e]
+  grind only
+
+#print axioms scaled_log_sum_negative
+
+end Cubic590TailArithmetic

@@ -1,0 +1,111 @@
+import Cubic590Growth
+import Cubic590GeometryBudget
+import Mathlib.Tactic
+
+/- Proposed concrete terminal. The exact rational separation is already
+   kernel-verified. This new real/complex integration has not run. -/
+noncomputable section
+namespace Cubic590Terminal
+
+open Cubic590Numeric Cubic590Growth Cubic590WeightedUpper Cubic590RealJoint
+open Cubic590Radius (smallRadius smallRadius_greater_one log_smallRadius)
+open CubicDeterminantConstants (fac)
+open Cubic590WeightedMajorant (gapThreshold590)
+open CubicCanonicalArchCapacity (canonical_total_degree)
+
+def cap (f V : ℝ) (P : Nat) (A : ℝ) : ℝ :=
+  f*V*(279/20:ℝ)^P*Real.exp (A+1)
+
+theorem take_logs_uniform_triple {r q f V A : ℝ} {G D P : Nat}
+    (r0 : 0<r) (q0 : 0<q) (fp : 0<f) (Vp : 0<V)
+    (h : (r^G)^3≤ q^(2*D)*(cap f V P A)^3) :
+    (G:ℝ)*Real.log r≤
+      ((2*(D:ℝ))/3)*Real.log q+Real.log f+Real.log V+
+       (P:ℝ)*Real.log (279/20:ℝ)+A+1 := by
+  have rr : 0<r^G := pow_pos r0 _
+  have qp : 0<q^(2*D) := pow_pos q0 _
+  have c : 0<cap f V P A := by unfold cap; positivity
+  have e := Real.log_le_log (pow_pos rr 3) h
+  have hc : Real.log (cap f V P A)=
+      Real.log f+Real.log V+(P:ℝ)*Real.log (279/20:ℝ)+(A+1) := by
+    unfold cap
+    simp (disch := positivity) only [Real.log_mul,Real.log_exp,Real.log_pow]
+  rw [Real.log_mul qp.ne' (pow_pos c 3).ne',Real.log_pow,Real.log_pow,Real.log_pow,
+    Real.log_pow,hc] at e
+  push_cast at e
+  nlinarith only [e]
+
+
+def denBudget : ℝ := 8*(gp:ℝ)*(c0:ℝ)*(sPlus:ℝ)
+
+private theorem rhs_components :
+    (budgetRhs:ℝ)=factorialBudget+polyBudget+J+denBudget := by
+  simp only [budgetRhs,factorialBudget,polyBudget,correctionBudget,J,denBudget,K0,
+    Rat.cast_add,Rat.cast_mul,Rat.cast_pow,Rat.cast_div,Rat.cast_ofNat]
+  ring
+
+theorem terminal_contradiction (K D q : Nat) (h x : ℝ)
+    (Kp : 0<K) (qp : 0<q) (hp : 0<h)
+    (qlog : Real.log (q:ℝ)=3*x)
+    (factorialB : Real.log (fac (K*5):ℝ)+1<jointMass K*factorialBudget)
+    (polyB : Real.log (baseWeight K h)<jointMass K*polyBudget)
+    (denB : 2*(D:ℝ)*x<jointMass K*denBudget)
+    (H : (smallRadius^(gapThreshold590 (K*5)))^3≤(q:ℝ)^(2*D)*commonCap K h^3) :
+    False := by
+  let G := gapThreshold590 (K*5)
+  let Z := jointMass K
+  have hz : 0<Z := by
+    unfold Z jointMass
+    have HK : (0:ℝ)<(K:ℝ) := by exact_mod_cast Kp
+    have hn : (0:ℝ)<((K*5:Nat):ℝ) := by exact_mod_cast (by omega : 0<K*5)
+    positivity
+  have qR : (0:ℝ)<(q:ℝ) := by exact_mod_cast qp
+  have fp : (0:ℝ)<(fac (K*5):ℝ) := by
+    have F (k : Nat) : 0<fac k := by
+      induction k with
+      | zero => decide
+      | succ k ih => exact Nat.mul_pos (by omega) ih
+    exact_mod_cast F (K*5)
+  have v0 := baseWeight_pos K h hp
+  have H' : (smallRadius^G)^3≤(q:ℝ)^(2*D)*
+      (cap (fac (K*5):ℝ) (baseWeight K h) (P K) (Z*J))^3 := H
+  have lg := take_logs_uniform_triple
+    (lt_trans zero_lt_one smallRadius_greater_one) qR fp v0 H'
+  rw [log_smallRadius,qlog] at lg
+  have spent : 2*P K=(K-1)*(5*K) := by
+    rw [Nat.mul_comm 5 K]
+    exact canonical_total_degree Kp (by decide)
+  have gap : G=1600*(P K)+2795*(5*K)*K := by
+    unfold G
+    rw [Nat.mul_comm K 5]
+    exact (Cubic590Weight.exact_gap_after_prefactor K (P K) Kp spent).symm
+  have Gcast := congrArg (fun k : Nat=>(k:ℝ)) gap
+  have ge : (G:ℝ)=1600*(P K:ℝ)+5590*Z := by
+    rw [Gcast]
+    unfold Z jointMass
+    push_cast
+    ring
+  have absLog : Z*((559/160:ℝ)*Real.log (279/20:ℝ))≤
+      Real.log (fac (K*5):ℝ)+1+Real.log (baseWeight K h)+2*(D:ℝ)*x+Z*J := by
+    calc
+      _ = (G:ℝ)*(Real.log (279/20:ℝ)/1600)-(P K:ℝ)*Real.log (279/20:ℝ) := by
+        rw [ge]; ring
+      _ ≤ _ := by nlinarith only [lg]
+  have rhs : Real.log (fac (K*5):ℝ)+1+Real.log (baseWeight K h)+2*(D:ℝ)*x+Z*J
+       < Z*(budgetRhs:ℝ) := calc
+    _ < Z*factorialBudget+Z*polyBudget+Z*denBudget+Z*J := by
+      linarith only [factorialB,polyB,denB]
+    _ = _ := by rw [rhs_components]; ring
+  have gapCert : (budgetRhs:ℝ)<(budgetLhs:ℝ) :=
+    Rat.cast_lt.mpr (exact_terminal_budget.1.trans (exact_terminal_budget.2.1.trans exact_terminal_budget.2.2))
+  have lower : (budgetLhs:ℝ)<(559/160:ℝ)*Real.log (279/20:ℝ) := by
+    have eq : (budgetLhs:ℝ)=(559/160:ℝ)*(263547/100000:ℝ) := by
+      norm_num [budgetLhs,sigma,Rat.cast_sub,Rat.cast_mul,Rat.cast_div]
+    rw [eq]
+    exact mul_lt_mul_of_pos_left Cubic590RealScalars.real_log_rho_lower (by norm_num)
+  exact (not_lt_of_ge absLog) ((rhs.trans (mul_lt_mul_of_pos_left gapCert hz)).trans
+    (mul_lt_mul_of_pos_left lower hz))
+
+#print axioms terminal_contradiction
+
+end Cubic590Terminal

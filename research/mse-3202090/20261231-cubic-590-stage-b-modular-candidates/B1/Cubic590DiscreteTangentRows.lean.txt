@@ -1,0 +1,138 @@
+import Cubic645EndpointNumerics
+import Cubic590Barycentric
+import Cubic590Numeric
+
+namespace Cubic590DiscreteTangentRows
+open Cubic590Numeric Cubic645DiscreteRow
+
+def table (r : Fin 3) (i : Nat) : Int :=
+  upper r ⟨min i 20, by have h := Nat.min_le_right i 20; omega⟩
+
+theorem table_at_node (r : Fin 3) (j : Nat) (hj : j≤20) :
+    table r j=upper r ⟨j,by omega⟩ := by
+  unfold table
+  apply congrArg (upper r)
+  apply Fin.ext
+  exact Nat.min_eq_left hj
+
+theorem upper_antitone : ∀ (r : Fin 3) (a b : Fin 21), a.val≤b.val→upper r b≤upper r a := by
+  decide +kernel
+
+theorem table_antitone (r : Fin 3) : ∀ i j, i≤j→table r j≤table r i := by
+  intro i j h
+  unfold table
+  apply upper_antitone
+  exact Nat.le_min_of_le_of_le (Nat.le_trans (Nat.min_le_left i 20) h) (Nat.min_le_right i 20)
+
+theorem zero_nonnegative : ∀ r : Fin 3, 0≤table r 0 := by
+  decide +kernel
+
+theorem actual_trapezoid_num : ∀ r : Fin 3,
+    finiteSum 20 (fun i=>table r i+table r (i+1))=trapNum r := by
+  decide +kernel
+
+def rowTotal (r : Fin 3) (K : Nat) : Int :=
+  finiteSum K (fun k=>lerp (2*K) (table r) (40*k))
+
+theorem scaled_lerp_agreement (r : Fin 3) (K k : Nat) :
+    lerp (2*K) (table r) (40*k)=Cubic590Barycentric.scaledLerp (table r) K k := by
+  unfold lerp Cubic590Barycentric.scaledLerp Cubic590Barycentric.blockRemain
+    Cubic590Barycentric.blockIndex
+  grind only
+
+theorem per_row_budget (r : Fin 3) (K : Nat) (hK : 0<K) :
+    20*rowTotal r K ≤ (K:Int)^2*trapNum r+40*(K:Int)*(table r 0-table r 20) := by
+  have h := lerp_row_budget K 20 hK (table r) (table_antitone r)
+  have twenty : ((20:Nat):Int)=20 := by decide
+  simp only [twenty,actual_trapezoid_num] at h
+  have e : finiteSum K (fun i=>lerp (2*K) (table r) (i*(2*20)))=rowTotal r K := by
+    apply finiteSum_congr
+    intro i _
+    congr 1
+    omega
+  rw [e] at h
+  have d : (20:Int)*((2*(K:Int))*table r 0-(2*(K:Int))*table r 20)=
+    40*(K:Int)*(table r 0-table r 20) := by grind only
+  rw [d] at h
+  simpa only [Int.pow_succ, Int.pow_zero,Int.one_mul] using h
+
+def phaseClass (i : Fin 5) : Fin 3 :=
+  ⟨((i.val:Int)-2).natAbs, by have h := i.isLt; omega⟩
+
+theorem phase_class_explicit :
+    phaseClass 0=2 ∧ phaseClass 1=1 ∧ phaseClass 2=0 ∧
+    phaseClass 3=1 ∧ phaseClass 4=2 := by decide +kernel
+
+
+def phaseAt (j : Nat) : Fin 3 := phaseClass ⟨j%5,Nat.mod_lt _ (by decide)⟩
+
+private theorem fin_range_values (n : Nat) :
+    (List.finRange n).map Fin.val=List.range n := by
+  apply List.ext_getElem
+  · simp
+  · intro i h1 h2
+    simp only [List.getElem_map,List.getElem_finRange,List.getElem_range] <;> rfl
+
+private theorem fsum_add (n : Nat) (f g : Nat→Int) :
+    finiteSum n (fun i=>f i+g i)=finiteSum n f+finiteSum n g := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ n (fun i=>f i+g i),finiteSum_succ n f,finiteSum_succ n g,ih]
+    omega
+
+
+private def term (K k j : Nat) : Int := lerp (2*K) (table (phaseAt j)) (40*k)
+
+private theorem one_phase_block (K n : Nat) :
+    finiteSum 5 (fun j=>term K ((n*5+j)/5) ((n*5+j)%5)) =
+      term K n 2+2*(term K n 1)+2*(term K n 0) := by
+  have e := finiteSum_congr 5 (fun j=>term K ((n*5+j)/5) ((n*5+j)%5)) (term K n)
+    (by intro j hj
+        have d : (n*5+j)/5=n := by omega
+        have m : (n*5+j)%5=j := by omega
+        rw [d,m])
+  rw [e,finiteSum,show List.range 5=[0,1,2,3,4] by decide]
+  simp only [List.map_cons,List.sum_cons,List.map_nil,List.sum_nil]
+  have p0 : phaseAt 0=2 := by decide
+  have p1 : phaseAt 1=1 := by decide
+  have p2 : phaseAt 2=0 := by decide
+  have p3 : phaseAt 3=1 := by decide
+  have p4 : phaseAt 4=2 := by decide
+  simp only [term,p0,p1,p2,p3,p4]
+  omega
+
+theorem actual_row_total_identity (K : Nat) :
+    ((List.finRange (K*5)).map (fun i=>
+      lerp (2*K) (table (phaseAt (i.val%5))) (40*(i.val/5)))).sum =
+      rowTotal 0 K+2*rowTotal 1 K+2*rowTotal 2 K := by
+  have h := congrArg (fun xs : List Nat=>(xs.map (fun x=>term K (x/5) (x%5))).sum)
+    (fin_range_values (K*5))
+  simp only [List.map_map,Function.comp_def] at h
+  change ((List.finRange (K*5)).map (fun i=>term K (i.val/5) (i.val%5))).sum=
+    finiteSum (K*5) (fun x=>term K (x/5) (x%5)) at h
+  rw [finiteSum_blocks] at h
+  have sub := finiteSum_congr K _ _ (fun n _=>one_phase_block K n)
+  rw [sub,fsum_add,fsum_add,finiteSum_scale,finiteSum_scale] at h
+  have p0 : phaseAt 0=2 := by decide
+  have p1 : phaseAt 1=1 := by decide
+  have p2 : phaseAt 2=0 := by decide
+  simp only [term,p0,p1,p2] at h
+  exact h
+
+theorem phaseAt_exact (j : Nat) :
+    (phaseAt j).val=(((j%5:Nat):Int)-2).natAbs := by
+  rfl
+
+#print axioms actual_row_total_identity
+#print axioms phaseAt_exact
+
+#print axioms table_at_node
+#print axioms upper_antitone
+#print axioms table_antitone
+#print axioms zero_nonnegative
+#print axioms actual_trapezoid_num
+#print axioms scaled_lerp_agreement
+#print axioms per_row_budget
+#print axioms phase_class_explicit
+end Cubic590DiscreteTangentRows
