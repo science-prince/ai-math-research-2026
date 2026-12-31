@@ -1,0 +1,6 @@
+Original local Lean 4.33.1, --stdin --threads=1, EXIT0, zero warnings. Local arithmetic only.
+'StanleyWedgeAudit.offSingletonIndex' depends on axioms: [propext, Quot.sound]
+'StanleyWedgeAudit.shiftedNumerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StanleyWedgeAudit.properShiftNonEdgeCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StanleyWedgeAudit.noDoubleCrossCancel' depends on axioms: [propext, Quot.sound]
+'StanleyWedgeAudit.tripleNumeratorStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
