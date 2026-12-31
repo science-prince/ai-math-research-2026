@@ -1,0 +1,2191 @@
+n ps with
+  | nil => exact fun e=>Field.zero_ne_one e.symm
+  | cons a as ih =>
+    intro e
+    change a*as.prod=0 at e
+    rcases Field.of_mul_eq_zero e with q|q
+    · exact h a List.mem_cons_self q
+    · exact ih (fun p hp=>h p (List.mem_cons_of_mem a hp)) q
+
+/-- Generic translation determinant: if its leading numerical matrix has a
+    nonzero determinant sum, it cannot vanish at too many distinct nodes. -/
+theorem translated_det_rank_obstruction {n : Nat} (cols : Fin n → List F) (shift : Fin n → F)
+    (wt : Fin n → Fin n → F) (ps : List (SignedChoice F n)) (nodes : List F)
+    (hc : ∀ j,LeadNonzero (cols j)) (hwt : numericDet wt ps≠0)
+    (hn : nodes.Nodup) (hm : width cols≤nodes.length)
+    (hz : ∀ x∈nodes,numericDet (fun i j => wt i j*ev (x+shift i) (cols j)) ps=0) : False := by
+  have nonempty (j : Fin n) := lead_nonzero_nonempty (cols j) (hc j)
+  let P := shiftDetPoly cols shift wt ps
+  have len : P.length=width cols := shiftDet_len cols shift wt ps nonempty
+  have leadnz : leading P≠0 := by
+    change leading (shiftDetPoly cols shift wt ps)≠0
+    rw [shiftDet_leading cols shift wt ps nonempty]
+    intro z
+    rcases Field.of_mul_eq_zero z with z|z
+    · exact hwt z
+    · apply prod_nonzero_of_nonzero_items _ ?_ z
+      intro a ha
+      obtain ⟨j,_,rfl⟩ := List.mem_map.mp ha
+      exact leading_nonzero_of_LeadNonzero (cols j) (hc j)
+  have roots (x : F) (hx : x∈nodes) : ev x P=0 :=
+    (shiftDet_ev cols shift wt ps x).trans (hz x hx)
+  have lt := distinct_root_count P nodes (leadNonzero_of_leading_nonzero P leadnz) hn roots
+  omega
+
+
+section LaurentNodeRange
+
+attribute [local instance] Semiring.natCast
+
+def gridNode (m : Nat) (p : Nat×Nat) : F := ((p.1*m+p.2:Nat):F)
+
+theorem field_pow_mul (a : F) (m n : Nat) : (a^m)^n=a^(m*n) := by
+  induction n with
+  | zero => simp only [Nat.mul_zero,Semiring.pow_zero]
+  | succ n ih =>
+    rw [Semiring.pow_succ,ih,Nat.mul_succ,Semiring.pow_add]
+
+theorem laurent_translated_row {d : Nat} (cols : Fin d → List F) (ell : Fin d → Nat)
+    (a1 a2 : F) (m R S2 : Nat)
+    (h : ∀ r<R,∀ w<S2+d-1,
+      ((List.finRange d).map (fun j =>
+        ev (gridNode m (r,w)) (cols j)*(a1^r*a2^w)^(ell j))).sum=0)
+    (r w : Nat) (hr : r<R) (hw : w<S2) (i : Fin d) :
+    ((List.finRange d).map (fun j =>
+      (a2^(ell j))^i.val * ev (gridNode m (r,w)+(i.val:F)) (cols j) *
+        (a1^r*a2^w)^(ell j))).sum=0 := by
+  have hwi : w+i.val<S2+d-1 := by have hi:=i.isLt; omega
+  have base := h r hr (w+i.val) hwi
+  have hx : gridNode m (r,w+i.val)=(gridNode m (r,w):F)+(i.val:F) := by
+    unfold gridNode
+    change ((r*m+(w+i.val):Nat):F)=((r*m+w:Nat):F)+(i.val:F)
+    rw [←Nat.add_assoc,Semiring.natCast_add]
+  rw [hx] at base
+  have mapEq :
+      (List.finRange d).map (fun j =>
+        ev (gridNode m (r,w)+(i.val:F)) (cols j)*(a1^r*a2^(w+i.val))^(ell j)) =
+      (List.finRange d).map (fun j =>
+        (a2^(ell j))^i.val * ev (gridNode m (r,w)+(i.val:F)) (cols j) *
+          (a1^r*a2^w)^(ell j)) := by
+    apply List.map_congr_left
+    intro j _
+    rw [Semiring.pow_add,←Semiring.mul_assoc,CommSemiring.mul_pow,field_pow_mul,field_pow_mul,
+      Nat.mul_comm (ell j) i.val]
+    grind only
+  rw [mapEq] at base
+  exact base
+
+theorem laurent_value_vector_nonzero {d : Nat} (j : Fin d)
+    (ell : Fin d → Nat) (a1 a2 : F) (h1 : a1≠0) (h2 : a2≠0) (r w : Nat) :
+    (a1^r*a2^w)^(ell j)≠0 := by
+  intro he
+  rcases Field.of_mul_eq_zero (Field.of_pow_eq_zero _ _ he) with h|h
+  · exact h1 (Field.of_pow_eq_zero _ _ h)
+  · exact h2 (Field.of_pow_eq_zero _ _ h)
+
+theorem laurent_positions_distinct (m : Nat) (ps : List (Nat×Nat))
+    (hcast : Function.Injective fun a : Nat => (a:F))
+    (hne : ps.Nodup) (hw : ∀ p∈ps,p.2<m) : (ps.map (gridNode m : Nat×Nat→F)).Nodup := by
+  rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+  refine List.Pairwise.imp_of_mem ?_ (List.nodup_iff_pairwise_ne.mp hne)
+  intro a b ha hb hne e
+  have t : a.1*m+a.2=b.1*m+b.2 := hcast e
+  have rem := congrArg (fun x : Nat=>x%m) t
+  change (a.1*m+a.2)%m=(b.1*m+b.2)%m at rem
+  rw [Nat.add_comm (a.1*m) a.2,Nat.add_comm (b.1*m) b.2,Nat.mul_comm a.1 m,Nat.mul_comm b.1 m,
+    Nat.add_mul_mod_self_left,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt (hw a ha),
+    Nat.mod_eq_of_lt (hw b hb)] at rem
+  have k : a.1=b.1 := Nat.eq_of_mul_eq_mul_right (Nat.zero_lt_of_lt (hw a ha)) (by omega)
+  exact hne (Prod.ext k rem)
+
+/-- Actual Laurent shift of a purported row relation. The two standard
+    determinant inputs are a nonzero Vandermonde signed sum and the
+    zero-determinant rule for a nonzero right null vector. -/
+theorem laurent_grid_rank_obstruction {d : Nat} (j0 : Fin d)
+    (cols : Fin d → List F) (ell : Fin d → Nat) (a1 a2 : F)
+    (m R S2 : Nat) (ps : List (Nat×Nat)) (choices : List (SignedChoice F d))
+    (hnat : Function.Injective fun a : Nat => (a:F))
+    (h1 : a1≠0) (h2 : a2≠0) (hc : ∀ j, LeadNonzero (cols j))
+    (hps : ps.Nodup) (hms : S2≤m) (hsize : width cols≤ps.length)
+    (hb : ∀ p∈ps,p.1<R ∧ p.2<S2)
+    (hV : numericDet (fun i j : Fin d => (a2^(ell j))^i.val) choices≠0)
+    (hker : ∀ (A : Fin d → Fin d → F) (v : Fin d → F),
+      (∃ j,v j≠0) →
+      (∀ i,((List.finRange d).map (fun j=>A i j*v j)).sum=0) → numericDet A choices=0)
+    (h : ∀ r<R,∀ w<S2+d-1,
+      ((List.finRange d).map (fun j => ev (gridNode m (r,w)) (cols j)*
+        (a1^r*a2^w)^(ell j))).sum=0) : False := by
+  let nds := ps.map (gridNode m : Nat×Nat → F)
+  have nd : nds.Nodup := laurent_positions_distinct m ps hnat hps
+    (fun p pp => Nat.lt_of_lt_of_le (hb p pp).2 hms)
+  have hl : width cols≤nds.length := by simpa [nds] using hsize
+  apply translated_det_rank_obstruction cols (fun i:Fin d=>(i.val:F))
+    (fun i j : Fin d => (a2^(ell j))^i.val) choices nds hc hV nd hl
+  intro x hx
+  obtain ⟨p,hp,rfl⟩ := List.mem_map.mp hx
+  have ⟨hp1,hp2⟩ := hb p hp
+  apply hker _ (fun j => (a1^p.1*a2^p.2)^(ell j))
+  · exact ⟨j0,laurent_value_vector_nonzero j0 ell a1 a2 h1 h2 p.1 p.2⟩
+  · intro i
+    exact laurent_translated_row cols ell a1 a2 m R S2 h p.1 p.2 hp1 hp2 i
+
+end LaurentNodeRange
+
+
+section VandermondeKernel
+
+def dpTrim [DecidableEq F] : List F → List F
+  | [] => []
+  | a::p => if dpTrim p=[] ∧ a=0 then [] else a::dpTrim p
+
+theorem dpTrim_ev [DecidableEq F] (p : List F) (x : F) : ev x (dpTrim p)=ev x p := by
+  induction p with
+  | nil => rfl
+  | cons a p ih =>
+    by_cases h : dpTrim p=[] ∧ a=0
+    · rw [dpTrim,if_pos h]
+      have e : ev x p=0 := ih.symm.trans (h.1 ▸ rfl)
+      simp only [ev,h.2,e,Semiring.mul_zero,Semiring.add_zero]
+    · simp only [dpTrim,if_neg h,ev,ih]
+
+theorem dpTrim_len [DecidableEq F] (p : List F) : (dpTrim p).length≤p.length := by
+  induction p with
+  | nil => exact Nat.le_refl _
+  | cons a p ih =>
+    by_cases h : dpTrim p=[] ∧ a=0
+    · simp [dpTrim,h]
+    · simp only [dpTrim,if_neg h,List.length_cons]
+      omega
+
+theorem dpTrim_empty_means_zero [DecidableEq F] (p : List F) (h : dpTrim p=[]) :
+    ∀ a∈p,a=0 := by
+  induction p with
+  | nil => simp
+  | cons a p ih =>
+    by_cases z : dpTrim p=[] ∧ a=0
+    · intro b hb
+      rcases List.mem_cons.mp hb with rfl|hb
+      · exact z.2
+      · exact ih z.1 b hb
+    · simp [dpTrim,z] at h
+
+theorem dpTrim_lead [DecidableEq F] (p : List F) (h : dpTrim p≠[]) :
+    LeadNonzero (dpTrim p) := by
+  induction p with
+  | nil => contradiction
+  | cons a p ih =>
+    have z : ¬(dpTrim p=[] ∧ a=0) := by
+      intro e
+      exact h (by simp [dpTrim,e])
+    rw [dpTrim,if_neg z]
+    by_cases e : dpTrim p=[]
+    · have a0 : a≠0 := fun ha=>z ⟨e,ha⟩
+      exact ⟨a,by simp [e],a0⟩
+    · obtain ⟨b,hb,b0⟩ := ih e
+      exact ⟨b,(List.getLast?_cons_of_ne_nil e).trans hb,b0⟩
+
+theorem many_zero_evals_force_all_coeff_zero (p nodes : List F)
+    (hn : nodes.Nodup) (hl : p.length≤nodes.length)
+    (h : ∀ x∈nodes,ev x p=0) : ∀ a∈p,a=0 := by
+  classical
+  by_cases z : dpTrim p=[]
+  · exact dpTrim_empty_means_zero p z
+  · have e (x : F) (hx : x∈nodes) : ev x (dpTrim p)=0 := (dpTrim_ev p x).trans (h x hx)
+    intro a _
+    have lt := distinct_root_count (dpTrim p) nodes (dpTrim_lead p z) hn e
+    have le := dpTrim_len p
+    omega
+
+theorem ev_finRange (n : Nat) (f : Fin n → F) (x : F) :
+    ev x ((List.finRange n).map f)=((List.finRange n).map (fun i => f i*x^i.val)).sum := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [List.finRange_succ]
+    simp only [List.map_cons,List.map_map,Function.comp_def,ev,List.sum_cons,Fin.val_zero,
+      Semiring.pow_zero,Semiring.mul_one,ih]
+    have e : (fun i : Fin n => f i.succ*x^i.succ.val)=(fun i=> (f i.succ*x^i.val)*x) := by
+      funext i
+      change _=_
+      rw [Fin.val_succ,Semiring.pow_succ,Semiring.mul_assoc]
+    rw [e,sum_map_mul_right]
+    grind only
+
+/-- Literal Vandermonde row combinations are injective at distinct nodes. -/
+theorem vandermonde_left_injective {n : Nat} (b f : Fin n → F)
+    (hb : Function.Injective b)
+    (h : ∀ j,((List.finRange n).map (fun i => f i*(b j)^i.val)).sum=0) :
+    ∀ i,f i=0 := by
+  let p := (List.finRange n).map f
+  let nodes := (List.finRange n).map b
+  have nd : nodes.Nodup := by
+    unfold nodes
+    rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+    exact (List.nodup_iff_pairwise_ne.mp (List.nodup_finRange n)).imp
+      (fun h h' => h (hb h'))
+  have len : p.length≤nodes.length := by simp [p,nodes]
+  have hroots (z : F) (hz : z∈nodes) : ev z p=0 := by
+    obtain ⟨j,_,rfl⟩ := List.mem_map.mp hz
+    exact (ev_finRange n f (b j)).trans (h j)
+  have all := many_zero_evals_force_all_coeff_zero p nodes nd len hroots
+  intro i
+  exact all (f i) (List.mem_map.mpr ⟨i,List.mem_finRange i,rfl⟩)
+
+end VandermondeKernel
+
+
+section SparseLaurent
+
+attribute [local instance] Semiring.natCast
+
+theorem sum_filter_zeros {A : Type} (ps : List A) (p : A → Bool) (f : A → F)
+    (h : ∀ a∈ps, p a=false → f a=0) :
+    ((ps.filter p).map f).sum=(ps.map f).sum := by
+  induction ps with
+  | nil => rfl
+  | cons a ps ih =>
+    have ht := ih (fun v hv => h v (List.mem_cons_of_mem a hv))
+    cases e : p a with
+    | false =>
+      simp only [List.filter_cons,e,List.map_cons,List.sum_cons,
+        h a List.mem_cons_self e]
+      grind only
+    | true => simp only [List.filter_cons,e,if_true,List.map_cons,List.sum_cons,ht]
+
+omit [Field F] in
+theorem degreeTotal_le (ps : List (List F)) (K : Nat) (h : ∀ p∈ps,p.length≤K) :
+    degreeTotal ps≤ps.length*(K-1) := by
+  induction ps with
+  | nil => simp [degreeTotal]
+  | cons p ps ih =>
+    have b := h p List.mem_cons_self
+    have ht := ih (fun q hq=>h q (List.mem_cons_of_mem p hq))
+    change (p.length-1)+degreeTotal ps≤(ps.length+1)*(K-1)
+    rw [Nat.add_mul,Nat.one_mul]
+    omega
+
+theorem finRange_get (ps : List α) :
+    ((List.finRange ps.length).map (fun i => ps[i.val]))=ps := by
+  simp [List.finRange,Function.comp_def]
+
+/-- Actual active-column support of a Laurent row relation, allowing zero
+    polynomial columns. Both determinant laws are stated for the supplied
+    complete family of signed permutation sums. -/
+theorem sparse_laurent_grid_rank {L : Nat}
+    (Q : Fin L → List F) (a1 a2 : F) (m K R S2 : Nat)
+    (pos : List (Nat×Nat)) (choices : (d : Nat) → List (SignedChoice F d))
+    (hnat : Function.Injective fun a : Nat => (a:F))
+    (h1 : a1≠0) (h2 : a2≠0)
+    (hdeg : ∀ j,(Q j).length≤K) (hpowers : Function.Injective fun j : Fin L => a2^j.val)
+    (hpos : pos.Nodup) (hms : S2≤m) (hcard : (K-1)*L<pos.length)
+    (hb : ∀ t∈pos,t.1<R ∧ t.2<S2)
+    (hleft : ∀ (d : Nat) (A : Fin d → Fin d → F),
+      numericDet A (choices d)=0 →
+      ∃ v : Fin d → F, (∃ j,v j≠0) ∧
+        ∀ j,((List.finRange d).map (fun i=>v i*A i j)).sum=0)
+    (hker : ∀ (d : Nat) (A : Fin d → Fin d → F) (v : Fin d → F),
+      (∃ j,v j≠0) →
+      (∀ i,((List.finRange d).map (fun j=>A i j*v j)).sum=0) → numericDet A (choices d)=0)
+    (h : ∀ r<R,∀ w<S2+L-1,
+      ((List.finRange L).map (fun j =>
+        ev (gridNode m (r,w)) (Q j)*(a1^r*a2^w)^j.val)).sum=0) :
+    ∀ j,∀ a∈Q j,a=0 := by
+  classical
+  let keep := fun j : Fin L => decide (dpTrim (Q j)≠[])
+  let act := (List.finRange L).filter keep
+  by_cases e : act=[]
+  · intro j
+    apply dpTrim_empty_means_zero
+    apply Classical.byContradiction
+    intro hn
+    have b : keep j=true := decide_eq_true hn
+    have p : j∈act := List.mem_filter.mpr ⟨List.mem_finRange j,b⟩
+    simp [e] at p
+  let d := act.length
+  have dPos : 0<d := Nat.pos_of_ne_zero (mt List.length_eq_zero_iff.mp e)
+  have dLe : d≤L := by
+    simpa [d,act] using List.length_filter_le keep (List.finRange L)
+  let pick := fun i : Fin d => act[i.val]
+  let ell := fun i : Fin d => (pick i).val
+  let col := fun i : Fin d => dpTrim (Q (pick i))
+  have pm (i : Fin d) : pick i∈act := List.getElem_mem _
+  have on (i : Fin d) : col i≠[] := of_decide_eq_true (List.mem_filter.mp (pm i)).2
+  have nc (i : Fin d) : LeadNonzero (col i) := dpTrim_lead (Q (pick i)) (on i)
+  have ad : act.Nodup := (List.filter_sublist (p:=keep)).nodup (List.nodup_finRange L)
+  have pickInj : Function.Injective pick := by
+    intro i j he
+    apply Fin.ext
+    apply (List.getElem?_inj i.isLt ad).mp
+    have hi : some (pick i)=act[i.val]? :=
+      (List.some_getElem_eq_getElem?_iff i.isLt).mpr True.intro
+    have hj : some (pick j)=act[j.val]? :=
+      (List.some_getElem_eq_getElem?_iff j.isLt).mpr True.intro
+    exact hi.symm.trans ((congrArg Option.some he).trans hj)
+  have hnV : Function.Injective fun i : Fin d => a2^(ell i) := by
+    intro i j eq
+    exact pickInj (hpowers eq)
+  have hw0 : numericDet (fun i j : Fin d => (a2^(ell j))^i.val) (choices d)≠0 := by
+    intro equiv
+    obtain ⟨v,⟨j,hj⟩,hv⟩ := hleft d _ equiv
+    exact hj (vandermonde_left_injective (fun j=>a2^(ell j)) v hnV hv j)
+  have wh : width col≤pos.length := by
+    have bound : degreeTotal ((List.finRange d).map col)≤
+        ((List.finRange d).map col).length*(K-1) := by
+      apply degreeTotal_le
+      intro q hq
+      obtain ⟨i,_,rfl⟩ := List.mem_map.mp hq
+      exact Nat.le_trans (dpTrim_len (Q (pick i))) (hdeg (pick i))
+    simp only [List.length_map,List.length_finRange] at bound
+    have dl := Nat.mul_le_mul_right (K-1) dLe
+    unfold width
+    rw [Nat.mul_comm (K-1) L] at hcard
+    omega
+  have newH : ∀ r<R,∀ w<S2+d-1,
+      ((List.finRange d).map (fun j =>
+        ev (gridNode m (r,w)) (col j)*(a1^r*a2^w)^(ell j))).sum=0 := by
+    intro r hr w hw
+    let f := fun j : Fin L => ev (gridNode m (r,w)) (Q j)*(a1^r*a2^w)^j.val
+    have zero : ∀ a∈List.finRange L, keep a=false → f a=0 := by
+      intro a _ hk
+      have z : dpTrim (Q a)=[] := by
+        apply Classical.byContradiction
+        intro uz
+        have c : keep a=true := decide_eq_true uz
+        rw [c] at hk
+        contradiction
+      have e : ev (gridNode m (r,w)) (Q a)=0 := by
+        rw [←dpTrim_ev (Q a) _,z,ev]
+      simp [f,e,Semiring.zero_mul]
+    have filt := sum_filter_zeros (List.finRange L) keep f zero
+    have step : ((List.finRange d).map (fun j =>
+        ev (gridNode m (r,w)) (col j)*(a1^r*a2^w)^(ell j))).sum=(act.map f).sum := by
+      have nil : ((List.finRange d).map pick)=act := finRange_get act
+      rw [←nil,List.map_map]
+      simp only [Function.comp_def,col,ell,f,dpTrim_ev]
+    rw [step]
+    exact filt.trans (h r hr w (by omega))
+  have contra := laurent_grid_rank_obstruction (⟨0,dPos⟩ : Fin d) col ell a1 a2 m R S2 pos
+      (choices d) hnat h1 h2 nc hpos hms wh hb hw0 (hker d) newH
+  exact False.elim contra
+
+end SparseLaurent
+
+
+def pascalChoose : Nat → Nat → Nat
+  | _,0 => 1
+  | 0,_+1 => 0
+  | n+1,k+1 => pascalChoose n k + pascalChoose n (k+1)
+
+/-- This recurrence is signed in Int, so it covers k>n without silently
+    subtracting in Nat. -/
+theorem pascal_recurrence (n k : Nat) :
+    ((k+1:Nat):Int)*(pascalChoose n (k+1):Int) =
+      ((n:Int)-(k:Int))*(pascalChoose n k:Int) := by
+  induction n generalizing k with
+  | zero =>
+    cases k with
+    | zero => decide +kernel
+    | succ k => simp [pascalChoose]
+  | succ n ih =>
+    cases k with
+    | zero =>
+      have e := ih 0
+      simp only [pascalChoose,Int.natCast_add,Int.natCast_zero,Int.natCast_one] at e ⊢
+      grind only
+    | succ k =>
+      have e1 := ih k
+      have e2 := ih (k+1)
+      simp only [pascalChoose,Int.natCast_add,Int.natCast_one] at e1 e2 ⊢
+      change ((k:Int)+1+1)*((pascalChoose n (k+1):Int)+(pascalChoose n (k+1+1):Int))=
+        ((n:Int)+1-((k:Int)+1))*((pascalChoose n k:Int)+(pascalChoose n (k+1):Int))
+      grind only
+
+section BinomialRank
+
+attribute [local instance] Semiring.natCast Ring.intCast
+
+def binPoly : Nat → List F
+  | 0 => [1]
+  | k+1 => dpscale (((k+1:Nat):F)⁻¹)
+      (dpmul [-(k:F),1] (binPoly k))
+
+theorem binPoly_len (k : Nat) : (binPoly k : List F).length=k+1 := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    have hx : (binPoly k:List F)≠[] := by intro e; simp [e] at ih
+    simp only [binPoly,dpscale,List.length_map]
+    rw [len_dpmul [-(k:F),1] _ (by simp) hx,ih]
+    simp only [List.length_cons,List.length_nil]
+    omega
+
+theorem binPoly_leading (k : Nat) (hn : Function.Injective fun n : Nat => (n:F)) :
+    leading (binPoly k: List F)≠0 := by
+  induction k with
+  | zero => exact fun e=>Field.zero_ne_one e.symm
+  | succ k ih =>
+    have hlen := (binPoly_len k : (binPoly k:List F).length=k+1)
+    have hne : (binPoly k:List F)≠[] := by intro h; simp [h] at hlen
+    rw [binPoly,leading_dpscale,leading_dpmul _ _ (by simp) hne]
+    have ez : leading ([-(k:F),1]:List F)=1 := rfl
+    rw [ez,Semiring.one_mul]
+    have q : ((k+1:Nat):F)≠0 := by
+      intro z
+      have e := hn (z.trans Semiring.natCast_zero.symm)
+      omega
+    intro e
+    rcases Field.of_mul_eq_zero e with e|e
+    · exact q (Field.inv_eq_zero_iff.mp e)
+    · exact ih e
+
+theorem binPoly_nat_eval (n k : Nat) (hn : Function.Injective fun a : Nat => (a:F)) :
+    ev (n:F) (binPoly k)=(pascalChoose n k:F) := by
+  induction k with
+  | zero =>
+    simp only [binPoly,ev,Semiring.mul_zero,Semiring.add_zero,pascalChoose,Semiring.natCast_one]
+  | succ k ih =>
+    have q : ((k+1:Nat):F)≠0 := by
+      intro z
+      have e := hn (z.trans Semiring.natCast_zero.symm)
+      omega
+    have lin : ev (n:F) [-(k:F),1]=(n:F)-(k:F) := by
+      simp only [ev,Semiring.mul_zero,Semiring.add_zero,Semiring.mul_one]
+      grind only
+    have h := congrArg (fun a : Int => (a:F)) (pascal_recurrence n k)
+    simp only [Ring.intCast_mul,Ring.intCast_sub,Ring.intCast_natCast] at h
+    rw [binPoly,ev_dpscale,ev_dpmul,lin,ih,←h,←Semiring.mul_assoc,
+      Field.inv_mul_cancel q,Semiring.one_mul]
+
+def binCombo : (n : Nat) → (Fin n → F) → List F
+  | 0,_ => []
+  | n+1,w => dpadd (binCombo n (fun i=>w i.castSucc)) (dpscale (w (Fin.last n)) (binPoly n))
+
+theorem binCombo_len (n : Nat) (w : Fin n → F) : (binCombo n w).length=n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [binCombo,len_dpadd,dpscale,List.length_map,binPoly_len,ih]
+    omega
+
+theorem leading_eq_zero_if_coeff_zero (p : List F) (h : ∀ a∈p,a=0) : leading p=0 := by
+  cases z : p.getLast? with
+  | none => simp [leading,z]
+  | some a =>
+    obtain ⟨ys,e⟩ := List.getLast?_eq_some_iff.mp z
+    have hz : a∈p := by simp [e]
+    simpa [leading,z] using h a hz
+
+/-- The actual binomial basis has no nontrivial identically-zero combination. -/
+theorem binCombo_independent (n : Nat) (w : Fin n → F)
+    (hn : Function.Injective fun a : Nat => (a:F))
+    (h : ∀ x,ev x (binCombo n w)=0) :
+    ∀ i,w i=0 := by
+  induction n with
+  | zero => intro i; exact Fin.elim0 i
+  | succ n ih =>
+    let p := binCombo (n+1) w
+    let nds := (List.range (n+1)).map (fun a : Nat => (a:F))
+    have nd : nds.Nodup := by
+      unfold nds
+      rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+      exact (List.nodup_iff_pairwise_ne.mp List.nodup_range).imp
+        (fun z e => z (hn e))
+    have hl : p.length≤nds.length := by simp [p,nds,binCombo_len]
+    have hp : ∀ a∈p,a=0 := many_zero_evals_force_all_coeff_zero p nds nd hl (fun x _ => h x)
+    have lead := leading_eq_zero_if_coeff_zero p hp
+    have small : (binCombo n (fun i=>w i.castSucc)).length<
+        (dpscale (w (Fin.last n)) (binPoly n)).length := by
+      simp [binCombo_len,dpscale,binPoly_len]
+    change leading (binCombo (n+1) w)=0 at lead
+    rw [binCombo,leading_dpadd_right _ _ small,leading_dpscale] at lead
+    have w0 : w (Fin.last n)=0 := (Field.of_mul_eq_zero lead).resolve_right (binPoly_leading n hn)
+    have old : ∀ x,ev x (binCombo n (fun i=>w i.castSucc))=0 := by
+      intro x
+      have all := h x
+      rw [binCombo,ev_dpadd,ev_dpscale,w0,Semiring.zero_mul,Semiring.add_zero] at all
+      exact all
+    have low := ih (fun i=>w i.castSucc) old
+    exact fun i => Fin.lastCases w0 (fun j=>low j) i
+
+theorem field_list_sum_append {A : Type} (f : A → F) (a b : List A) :
+    ((a++b).map f).sum=(a.map f).sum+(b.map f).sum := by
+  induction a with
+  | nil => simp only [List.nil_append,List.map_nil,List.sum_nil]; grind only
+  | cons t ts ih =>
+    simp only [List.cons_append,List.map_cons,List.sum_cons,ih]
+    grind only
+
+theorem ev_binCombo (n : Nat) (w : Fin n → F) (x : F) :
+    ev x (binCombo n w)=((List.finRange n).map (fun i=>w i*ev x (binPoly i.val))).sum := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [binCombo,ev_dpadd,ev_dpscale,ih,List.finRange_succ_last,field_list_sum_append]
+    simp only [List.map_map,Function.comp_def,Fin.val_castSucc,List.map_cons,List.sum_cons,
+      List.map_nil,List.sum_nil,Semiring.add_zero,Fin.val_last]
+
+/-- The grouped Laurent grid written using integer binomial entries. The only
+    determinant prerequisites are the standard two kernel/null-vector laws
+    for the actual signed permutation family. -/
+theorem laurent_pascal_matrix_rows_independent {K L : Nat}
+    (coef : Fin K → Fin L → F) (a1 a2 : F) (m R S2 : Nat)
+    (pos : List (Nat×Nat)) (choices : (d : Nat) → List (SignedChoice F d))
+    (hnat : Function.Injective fun a : Nat => (a:F))
+    (h1 : a1≠0) (h2 : a2≠0) (hpow : Function.Injective fun j : Fin L=>a2^j.val)
+    (hpos : pos.Nodup) (hms : S2≤m) (hcard : (K-1)*L<pos.length)
+    (hb : ∀ t∈pos,t.1<R ∧ t.2<S2)
+    (hleft : ∀ (d : Nat) (A : Fin d → Fin d → F),
+      numericDet A (choices d)=0 →
+      ∃ v : Fin d → F, (∃ j,v j≠0) ∧
+        ∀ j,((List.finRange d).map (fun i=>v i*A i j)).sum=0)
+    (hker : ∀ (d : Nat) (A : Fin d → Fin d → F) (v : Fin d → F),
+      (∃ j,v j≠0) →
+      (∀ i,((List.finRange d).map (fun j=>A i j*v j)).sum=0) → numericDet A (choices d)=0)
+    (h : ∀ r<R,∀ w<S2+L-1,
+      ((List.finRange L).map (fun j =>
+        (((List.finRange K).map (fun i =>
+          coef i j*(pascalChoose (r*m+w) i.val:F))).sum)*(a1^r*a2^w)^j.val)).sum=0) :
+    ∀ i j,coef i j=0 := by
+  let Q := fun j : Fin L=>binCombo K (fun i=>coef i j)
+  have hQ : ∀ r<R,∀ w<S2+L-1,
+      ((List.finRange L).map (fun j=>ev (gridNode m (r,w)) (Q j)*(a1^r*a2^w)^j.val)).sum=0 := by
+    intro r hr w hw
+    change ((List.finRange L).map (fun j=>
+      ev ((r*m+w:Nat):F) (binCombo K (fun i=>coef i j))*(a1^r*a2^w)^j.val)).sum=0
+    simp only [ev_binCombo,binPoly_nat_eval _ _ hnat]
+    exact h r hr w hw
+  have hLen (j : Fin L) : (Q j).length≤K := Nat.le_of_eq (binCombo_len K _)
+  have result := sparse_laurent_grid_rank Q a1 a2 m K R S2 pos choices hnat h1 h2 hLen
+    hpow hpos hms hcard hb hleft hker hQ
+  intro i j
+  apply binCombo_independent K (fun i=>coef i j) hnat _ i
+  intro x
+  have ev0 (p : List F) (hh : ∀ a∈p,a=0) : ev x p=0 := by
+    induction p with
+    | nil => rfl
+    | cons a p ih =>
+      rw [ev,hh a List.mem_cons_self,ih (fun z hz=>hh z (List.mem_cons_of_mem a hz)),
+        Semiring.mul_zero,Semiring.add_zero]
+  exact ev0 (Q j) (result j)
+
+end BinomialRank
+
+
+theorem pascalChoose_unique (choose : Nat → Nat → Nat)
+    (h0 : ∀ n,choose n 0=1) (hz : ∀ k,choose 0 (k+1)=0)
+    (hs : ∀ n k,choose (n+1) (k+1)=choose n k+choose n (k+1)) :
+    ∀ n k,choose n k=pascalChoose n k := by
+  intro n
+  induction n with
+  | zero =>
+    intro k
+    cases k with
+    | zero => exact h0 _
+    | succ k => exact hz _
+  | succ n ih =>
+    intro k
+    cases k with
+    | zero => exact h0 _
+    | succ k => rw [hs,ih,ih,pascalChoose]
+
+section RawRows
+
+attribute [local instance] Semiring.natCast
+
+def rowsRaw (K L : Nat) : List (Fin K×Fin L) :=
+  (List.finRange L).flatMap (fun j => (List.finRange K).map (fun i=>(i,j)))
+
+theorem grouped_row_sum (K L : Nat) (choose : Nat→Nat→Nat)
+    (coef : Fin K → Fin L → F) (x : Nat) (b : F) :
+    ((rowsRaw K L).map (fun q => coef q.1 q.2*(choose x q.1.val:F)*b^q.2.val)).sum =
+      ((List.finRange L).map (fun j =>
+        (((List.finRange K).map (fun i=>coef i j*(choose x i.val:F))).sum)*b^j.val)).sum := by
+  have lem (js : List (Fin L)) :
+      ((js.flatMap (fun j => (List.finRange K).map (fun i=>(i,j)))).map
+        (fun q => coef q.1 q.2*(choose x q.1.val:F)*b^q.2.val)).sum =
+        (js.map (fun j=>(((List.finRange K).map (fun i=>coef i j*(choose x i.val:F))).sum)*b^j.val)).sum := by
+    induction js with
+    | nil => rfl
+    | cons j js ih =>
+      rw [List.flatMap_cons,field_list_sum_append,ih]
+      simp only [List.map_map,Function.comp_def,List.map_cons,List.sum_cons,sum_map_mul_right]
+  exact lem _
+
+/-- Direct Laurent matrix statement for any standard integer binomial
+    convention, so an imported Nat.choose can be attached by its recursion. -/
+theorem laurent_raw_matrix_rows_independent {K L : Nat}
+    (choose : Nat→Nat→Nat) (coef : Fin K → Fin L → F)
+    (choose0 : ∀ n,choose n 0=1) (chooseEmpty : ∀ k,choose 0 (k+1)=0)
+    (chooseStep : ∀ n k,choose (n+1) (k+1)=choose n k+choose n (k+1))
+    (a1 a2 : F) (m R S2 : Nat) (pos : List (Nat×Nat)) (choices : (d : Nat) → List (SignedChoice F d))
+    (hnat : Function.Injective fun a : Nat => (a:F))
+    (h1 : a1≠0) (h2 : a2≠0) (hpow : Function.Injective fun j : Fin L=>a2^j.val)
+    (hpos : pos.Nodup) (hms : S2≤m) (hcard : (K-1)*L<pos.length)
+    (hb : ∀ t∈pos,t.1<R ∧ t.2<S2)
+    (hleft : ∀ (d : Nat) (A : Fin d → Fin d → F),
+      numericDet A (choices d)=0 →
+      ∃ v : Fin d → F, (∃ j,v j≠0) ∧
+        ∀ j,((List.finRange d).map (fun i=>v i*A i j)).sum=0)
+    (hker : ∀ (d : Nat) (A : Fin d → Fin d → F) (v : Fin d → F),
+      (∃ j,v j≠0) →
+      (∀ i,((List.finRange d).map (fun j=>A i j*v j)).sum=0) → numericDet A (choices d)=0)
+    (h : ∀ r<R,∀ w<S2+L-1,
+      ((rowsRaw K L).map (fun q => coef q.1 q.2*(choose (r*m+w) q.1.val:F)*
+         (a1^r*a2^w)^q.2.val)).sum=0) :
+    ∀ i j,coef i j=0 := by
+  apply laurent_pascal_matrix_rows_independent coef a1 a2 m R S2 pos choices hnat h1 h2 hpow
+    hpos hms hcard hb hleft hker
+  intro r hr w hw
+  have d := h r hr w hw
+  rw [grouped_row_sum] at d
+  have eq := pascalChoose_unique choose choose0 chooseEmpty chooseStep
+  simpa only [eq] using d
+
+end RawRows
+
+
+end CubicSyntheticRoots
+
+
+namespace CubicCanonicalNorm
+open Lean.Grind
+attribute [local instance] Lean.Grind.Ring.intCast
+section DeterminantOrientation
+
+variable {F : Type} [Field F]
+
+noncomputable def inverseChoice {n : Nat} (p : CubicPermutationWindow.SignedPermutation n) (j : Fin n) : Fin n :=
+  Classical.choose (p.surj j)
+
+theorem inverse_choice_right {n : Nat} (p : CubicPermutationWindow.SignedPermutation n) (j : Fin n) :
+    p.fn (inverseChoice p j)=j := Classical.choose_spec (p.surj j)
+
+theorem inverse_choice_left {n : Nat} (p : CubicPermutationWindow.SignedPermutation n) (i : Fin n) :
+    inverseChoice p (p.fn i)=i := by
+  apply p.inj
+  exact inverse_choice_right p (p.fn i)
+
+noncomputable def castSignedChoice {n : Nat} (p : CubicPermutationWindow.SignedPermutation n) :
+    CubicSyntheticRoots.SignedChoice F n :=
+  ⟨inverseChoice p,(p.sign:F)⟩
+
+theorem perm_product {A : Type} (f : A→F) {xs ys : List A} (h : xs.Perm ys) :
+    (xs.map f).prod=(ys.map f).prod := by
+  induction h with
+  | nil => rfl
+  | cons a h ih => simp only [List.map_cons,List.prod_cons,ih]
+  | swap x y zs => simp only [List.map_cons,List.prod_cons]; grind only
+  | trans a b u v => exact u.trans v
+
+theorem column_choice_equals_row_choice {n : Nat} (M : Fin n→Fin n→F)
+    (p : CubicPermutationWindow.SignedPermutation n) :
+    CubicSyntheticRoots.numericChoice M (castSignedChoice p) =
+      (p.sign:F)*((List.finRange n).map (fun i=>M i (p.fn i))).prod := by
+  have v := perm_product (fun j=>M (inverseChoice p j) j) (CubicPermutationWindow.finRange_perm p)
+  have e : ((List.finRange n).map (fun j=>M (inverseChoice p j) j)).prod =
+      ((List.finRange n).map (fun i=>M i (p.fn i))).prod := by
+    simpa only [List.map_map,Function.comp_def,inverse_choice_left] using v.symm
+  simp only [CubicSyntheticRoots.numericChoice,castSignedChoice,e]
+
+def rawLaurentArray {n : Nat} (coef : Fin n→Fin n→Int) (ell r w : Fin n→Nat)
+    (U alpha : F) (i j : Fin n) : F :=
+  (coef i j:F)*U^(ell i*r j)*alpha^(ell i*w j)
+
+end DeterminantOrientation
+end CubicCanonicalNorm
+
+
+namespace CubicNumericActualDet
+
+open Lean.Grind CubicCompletePermutations CubicDeterminantListLaws CubicDeterminantColumnLaws
+attribute [local instance] Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F]
+
+noncomputable def completeChoices (F : Type) [Field F] (n : Nat) :
+    List (CubicSyntheticRoots.SignedChoice F n) :=
+  (completePerms n).map CubicCanonicalNorm.castSignedChoice
+
+theorem valid_word_term_eq {n : Nat} (M : Fin n→Fin n→F) (xs : List (Fin n))
+    (h : xs∈enumPermLists n) :
+    ((listPermutation xs h).sign:F)*
+      ((List.finRange n).map (fun i=>M i ((listPermutation xs h).fn i))).prod =
+      rowWordTerm M xs := by
+  unfold rowWordTerm
+  have id : ((List.finRange n).map (fun i=>M i ((listPermutation xs h).fn i))) =
+      ((List.finRange n).map (fun i=>M i (xs[i.val]?.getD i))) := by
+    apply List.map_congr_left
+    intro i im
+    have il : i.val<xs.length := by rw [enum_perm_len xs h]; exact i.isLt
+    rw [List.getElem?_eq_getElem il,Option.getD_some]
+    rfl
+  rw [id]
+  rfl
+
+theorem complete_numeric_det_eq {n : Nat} (M : Fin n→Fin n→F) :
+    CubicSyntheticRoots.numericDet M (completeChoices F n)=listDet M := by
+  unfold CubicSyntheticRoots.numericDet completeChoices completePerms listDet
+  simp only [List.map_map,Function.comp_def,CubicCanonicalNorm.column_choice_equals_row_choice]
+  apply congrArg (fun xs : List F=>xs.sum)
+  have e : ((enumPermLists n).attach.map (fun x =>
+      ((listPermutation x.val x.property).sign:F)*
+      ((List.finRange n).map (fun i=>M i ((listPermutation x.val x.property).fn i))).prod)) =
+      ((enumPermLists n).attach.map (fun x=>rowWordTerm M x.val)) := by
+    apply List.map_congr_left
+    intro xs hx
+    exact valid_word_term_eq M xs.val xs.property
+  rw [e]
+  have h := congrArg (List.map (rowWordTerm M)) (List.attach_map_subtype_val (enumPermLists n))
+  simpa only [List.map_map,Function.comp_def] using h
+
+theorem complete_numeric_det_equal_rows {n : Nat} (M : Fin n→Fin n→F) (i j : Fin n)
+    (ij : i≠j) (two : (2:F)≠0) (h : ∀ k,M i k=M j k) :
+    CubicSyntheticRoots.numericDet M (completeChoices F n)=0 := by
+  rw [complete_numeric_det_eq]
+  exact canonical_det_equal_row_zero M i j ij two h
+
+theorem complete_numeric_det_equal_columns {n : Nat} (M : Fin n→Fin n→F) (i j : Fin n)
+    (ij : i≠j) (two : (2:F)≠0) (h : ∀ k,M k i=M k j) :
+    CubicSyntheticRoots.numericDet M (completeChoices F n)=0 := by
+  rw [complete_numeric_det_eq]
+  exact canonical_det_equal_columns_zero M i j ij two h
+
+theorem complete_numeric_det_row_scaled_zero {n : Nat} (v : Fin n→F) (M : Fin n→Fin n→F)
+    (h : CubicSyntheticRoots.numericDet M (completeChoices F n)=0) :
+    CubicSyntheticRoots.numericDet (fun i j=>v i*M i j) (completeChoices F n)=0 := by
+  rw [complete_numeric_det_eq] at h ⊢
+  exact canonical_det_scaled_zero v M h
+
+theorem complete_numeric_det_right_null {n : Nat} (M : Fin n→Fin n→F) (v : Fin n→F)
+    (two : (2:F)≠0) (nv : ∃ i,v i≠0)
+    (h : ∀ i,((List.finRange n).map (fun j=>M i j*v j)).sum=0) :
+    CubicSyntheticRoots.numericDet M (completeChoices F n)=0 := by
+  rw [complete_numeric_det_eq]
+  apply canonical_det_right_null_zero M v two nv
+  intro i
+  simpa only [finiteWeightedCols,CommSemiring.mul_comm] using h i
+
+theorem complete_numeric_det_left_relation_zero {n : Nat} (M : Fin n→Fin n→F) (v : Fin n→F)
+    (two : (2:F)≠0) (nv : ∃ i,v i≠0)
+    (h : ∀ j,((List.finRange n).map (fun i=>v i*M i j)).sum=0) :
+    CubicSyntheticRoots.numericDet M (completeChoices F n)=0 := by
+  rw [complete_numeric_det_eq]
+  exact canonical_det_left_null_zero M v two nv h
+
+
+end CubicNumericActualDet
+
+
+namespace CubicDeterminantPivot
+
+open Lean.Grind CubicCompletePermutations CubicDeterminantListLaws
+attribute [local instance] Lean.Grind.Ring.intCast
+
+theorem map_insertIdx_preserved {A B : Type} (f : A→B) (xs : List A) (i : Nat) (a : A) :
+    (xs.insertIdx i a).map f=(xs.map f).insertIdx i (f a) := by
+  induction xs generalizing i with
+  | nil => cases i <;> simp
+  | cons x xs ih =>
+    cases i with
+    | zero => rfl
+    | succ i => simp only [List.insertIdx_succ_cons,List.map_cons,ih]
+
+theorem enumerate_commutes_map {A B : Type} (f : A→B) (xs : List A) :
+    enumerate (xs.map f)=(enumerate xs).map (fun t=>t.map f) := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih =>
+    simp only [List.map_cons,enumerate,ih,List.flatMap_map,List.map_flatMap,List.length_map,
+      List.map_map,Function.comp_def,map_insertIdx_preserved]
+
+theorem inversions_succ_map {n : Nat} (xs : List (Fin n)) :
+    inversions (xs.map Fin.succ)=inversions xs := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih =>
+    simp [inversions,List.filter_map,Function.comp_def,ih]
+
+theorem wordSign_zero_succ {n : Nat} (xs : List (Fin n)) :
+    wordSign (0::xs.map Fin.succ)=wordSign xs := by
+  have hz : (xs.map Fin.succ).filter (fun _=>false)=[] := List.filter_eq_nil_iff.mpr (by simp)
+  simp [wordSign,inversions,inversions_succ_map,hz]
+
+section Algebra
+
+variable {F : Type} [Field F]
+
+def tailMatrix {n : Nat} (M : Fin (n+1)→Fin (n+1)→F) (i j : Fin n) : F := M i.succ j.succ
+
+theorem term_head_zero {n : Nat} (M : Fin (n+1)→Fin (n+1)→F) (xs : List (Fin n))
+    (hx : xs∈enumPermLists n) :
+    rowWordTerm M (0::xs.map Fin.succ)=M 0 0*rowWordTerm (tailMatrix M) xs := by
+  have e : ((List.finRange n).map (fun i =>
+      M i.succ (((0::xs.map Fin.succ)[i.succ.val]?).getD i.succ))) =
+      ((List.finRange n).map (fun i =>tailMatrix M i ((xs[i.val]?).getD i))) := by
+    apply List.map_congr_left
+    intro i hi
+    have id : i.val<xs.length := by rw [enum_perm_len xs hx]; exact i.isLt
+    simp [Fin.val_succ, List.getElem?_map,List.getElem?_eq_getElem id,tailMatrix]
+  simp only [rowWordTerm,wordSign_zero_succ,List.finRange_succ,List.map_cons,List.map_map,
+    Function.comp_def,List.prod_cons,Fin.val_zero,List.getElem?_cons_zero,Option.getD_some,e]
+  grind only
+
+theorem zero_factor_kills_term {n : Nat} (M : Fin n→Fin n→F) (xs : List (Fin n)) (i : Fin n)
+    (h : M i ((xs[i.val]?).getD i)=0) : rowWordTerm M xs=0 := by
+  unfold rowWordTerm
+  have p := product_perm (fun k : Fin n=>M k (xs[k.val]?.getD k)) (List.perm_cons_erase (List.mem_finRange i))
+  simp only [List.map_cons,List.prod_cons,h,Semiring.zero_mul] at p
+  rw [p,Semiring.mul_zero]
+
+theorem term_other_zero {n : Nat} (M : Fin (n+1)→Fin (n+1)→F) (xs : List (Fin n))
+    (hx : xs∈enumPermLists n) (j : Nat) (hpos : 0<j) (hsize : j<n+1)
+    (hz : ∀ i : Fin (n+1), i≠0 → M i 0=0) :
+    rowWordTerm M ((xs.map Fin.succ).insertIdx j 0)=0 := by
+  let i : Fin (n+1) := ⟨j,hsize⟩
+  have t : j≤(xs.map Fin.succ).length := by rw [List.length_map,enum_perm_len xs hx]; omega
+  apply zero_factor_kills_term M _ i
+  change M i (((xs.map Fin.succ).insertIdx j 0)[j]?.getD i)=0
+  rw [List.getElem?_insertIdx_self,if_pos t,Option.getD_some]
+  exact hz i (fun e=>Nat.ne_of_gt hpos (congrArg Fin.val e))
+
+theorem head_insertion_sum {n : Nat} (M : Fin (n+1)→Fin (n+1)→F) (xs : List (Fin n))
+    (hx : xs∈enumPermLists n) (hz : ∀ i : Fin (n+1),i≠0 → M i 0=0) :
+    ((List.range ((xs.map Fin.succ).length+1)).map (fun j=>
+      rowWordTerm M ((xs.map Fin.succ).insertIdx j 0))).sum =
+      M 0 0*rowWordTerm (tailMatrix M) xs := by
+  rw [List.length_map,enum_perm_len xs hx,List.range_succ_eq_map,List.map_cons,List.sum_cons]
+  change rowWordTerm M (0::xs.map Fin.succ)+
+    (((List.range n).map Nat.succ).map (fun j=>rowWordTerm M ((xs.map Fin.succ).insertIdx j 0))).sum=_
+  have h0 : (((List.range n).map Nat.succ).map (fun j=>rowWordTerm M ((xs.map Fin.succ).insertIdx j 0))).sum=0 := by
+    apply sum_map_all_zero
+    intro j hj
+    obtain ⟨k,hk,rfl⟩ := List.mem_map.mp hj
+    exact term_other_zero M xs hx (k+1) (Nat.succ_pos k)
+      (Nat.succ_lt_succ (List.mem_range.mp hk)) hz
+  rw [h0,Semiring.add_zero,term_head_zero M xs hx]
+
+theorem field_sum_append {T : Type} (xs ys : List T) (f : T→F) :
+    ((xs++ys).map f).sum=(xs.map f).sum+(ys.map f).sum := by
+  induction xs with
+  | nil => simp only [List.nil_append,List.map_nil,List.sum_nil]; grind only
+  | cons a xs ih =>
+    simp only [List.cons_append,List.map_cons,List.sum_cons,ih]
+    grind only
+
+theorem field_sum_flatMap {T J : Type} (xs : List T) (f : T→List J) (g : J→F) :
+    ((xs.flatMap f).map g).sum=(xs.map (fun x=>((f x).map g).sum)).sum := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih => simp only [List.flatMap_cons,field_sum_append,List.map_cons,List.sum_cons,ih]
+
+theorem det_first_column_pivot {n : Nat} (M : Fin (n+1)→Fin (n+1)→F)
+    (hz : ∀ i : Fin (n+1),i≠0 → M i 0=0) :
+    listDet M=M 0 0*listDet (tailMatrix M) := by
+  unfold listDet enumPermLists
+  rw [List.finRange_succ,enumerate,enumerate_commutes_map,List.flatMap_map,field_sum_flatMap,
+    ←sum_map_mul_left]
+  apply congrArg (fun xs : List F=>xs.sum)
+  apply List.map_congr_left
+  intro xs hx
+  simpa only [List.map_map,Function.comp_def] using head_insertion_sum M xs hx hz
+
+end Algebra
+
+
+end CubicDeterminantPivot
+
+
+namespace CubicRankSelect
+
+open Lean.Grind
+
+def fsum {F : Type} [Semiring F] : (n : Nat) → (Fin n → F) → F
+  | 0,_ => 0
+  | n+1,f => f 0+fsum n (fun i => f i.succ)
+
+section Algebra
+
+variable {F : Type} [Field F]
+
+theorem fsum_zero_each (n : Nat) : fsum n (fun _ : Fin n => (0:F))=0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [fsum,ih,Semiring.add_zero]
+
+theorem fsum_sub (n : Nat) (f g : Fin n → F) :
+    fsum n (fun i => f i-g i)=fsum n f-fsum n g := by
+  induction n with
+  | zero => simp only [fsum]; grind only
+  | succ n ih =>
+    simp only [fsum,ih]
+    grind only
+
+theorem fsum_mul_left (n : Nat) (f : Fin n → F) (a : F) :
+    fsum n (fun i => a*f i)=a*fsum n f := by
+  induction n with
+  | zero => simp only [fsum,Semiring.mul_zero]
+  | succ n ih =>
+    simp only [fsum,ih]
+    grind only
+
+theorem fsum_mul_right (n : Nat) (f : Fin n → F) (a : F) :
+    fsum n (fun i => f i*a)=fsum n f*a := by
+  induction n with
+  | zero => simp only [fsum,Semiring.zero_mul]
+  | succ n ih =>
+    simp only [fsum,ih]
+    grind only
+
+def combo {n : Nat} {C : Type} (A : Fin n → C → F) (w : Fin n → F) (j : C) : F :=
+  fsum n (fun i => w i * A i j)
+
+def RowsIndependent {n : Nat} {C : Type} (A : Fin n → C → F) : Prop :=
+  ∀ w : Fin n → F, (∀ j, combo A w j=0) → ∀ i, w i=0
+
+def tailRows {n : Nat} {C : Type} (A : Fin (n+1) → C → F) : Fin n → C → F :=
+  fun i j => A i.succ j
+
+theorem combo_succ {n : Nat} {C : Type} (A : Fin (n+1) → C → F)
+    (w : Fin (n+1) → F) (j : C) :
+    combo A w j=w 0 * A 0 j+combo (tailRows A) (fun i => w i.succ) j := rfl
+
+theorem combo_zero_rows {n : Nat} {C : Type} (A : Fin n → C → F)
+    (w : Fin n → F) (j : C) (h : ∀ i, A i j=0) : combo A w j=0 := by
+  unfold combo
+  have e : (fun i => w i*A i j) = fun _ => 0 := by
+    funext i
+    rw [h i,Semiring.mul_zero]
+  rw [e,fsum_zero_each]
+
+theorem combo_zero_coeff {n : Nat} {C : Type} (A : Fin n → C → F)
+    (w : Fin n → F) (j : C) (h : ∀ i, w i=0) : combo A w j=0 := by
+  unfold combo
+  have e : (fun i => w i*A i j) = fun _ => 0 := by
+    funext i
+    rw [h i,Semiring.zero_mul]
+  rw [e,fsum_zero_each]
+
+theorem combo_scale_coeff {n : Nat} {C : Type} (A : Fin n → C → F)
+    (w : Fin n → F) (j : C) (a : F) :
+    combo A (fun i => a*w i) j=a*combo A w j := by
+  unfold combo
+  have e : (fun i => (a*w i)*A i j) = fun i => a*(w i*A i j) := by
+    funext i
+    rw [Semiring.mul_assoc]
+  rw [e,fsum_mul_left]
+
+/-- Fraction-free elimination of the first row from the remaining rows. -/
+def elimRows {n : Nat} {C : Type} (A : Fin (n+1) → C → F) (pivot : C) : Fin n → C → F :=
+  fun i j => A 0 pivot*A i.succ j-A i.succ pivot*A 0 j
+
+theorem elimRows_zero_at_pivot {n : Nat} {C : Type} (A : Fin (n+1) → C → F)
+    (pivot : C) (i : Fin n) : elimRows A pivot i pivot=0 := by
+  unfold elimRows
+  grind only
+
+theorem elim_combo {n : Nat} {C : Type} (A : Fin (n+1) → C → F)
+    (pivot j : C) (w : Fin n → F) :
+    combo (elimRows A pivot) w j =
+      A 0 pivot*combo (tailRows A) w j-combo (tailRows A) w pivot*A 0 j := by
+  unfold combo elimRows tailRows
+  have f : (fun i : Fin n => w i * (A 0 pivot*A i.succ j-A i.succ pivot*A 0 j)) =
+      (fun i : Fin n => A 0 pivot*(w i*A i.succ j)-(w i*A i.succ pivot)*A 0 j) := by
+    funext i
+    grind only
+  rw [f,fsum_sub,fsum_mul_left,fsum_mul_right]
+
+theorem exists_pivot_nonzero {n : Nat} {C : Type} (A : Fin (n+1) → C → F)
+    (ha : RowsIndependent A) : ∃ c : C, A 0 c≠0 := by
+  apply Classical.byContradiction
+  intro h
+  have z (j : C) : A 0 j=0 := by
+    apply Classical.byContradiction
+    intro e
+    exact h ⟨j,e⟩
+  let w : Fin (n+1) → F := Fin.cases 1 (fun _ => 0)
+  have hC (j : C) : combo A w j=0 := by
+    rw [combo_succ,z]
+    change (1:F)*0+combo (tailRows A) (fun _ => 0) j=0
+    rw [combo_zero_coeff _ _ _ (fun _ => rfl),Semiring.mul_zero,Semiring.add_zero]
+  have bad := ha w hC 0
+  change (1:F)=0 at bad
+  exact Field.zero_ne_one bad.symm
+
+theorem elim_rows_independent {n : Nat} {C : Type} (A : Fin (n+1) → C → F)
+    (ha : RowsIndependent A) (pivot : C) (hp : A 0 pivot≠0) :
+    RowsIndependent (fun i : Fin n => fun j : {c : C // c≠pivot} => elimRows A pivot i j.1) := by
+  intro v hv i
+  let L := combo (tailRows A) v pivot
+  let w : Fin (n+1)→F := Fin.cases (-L) (fun k => A 0 pivot*v k)
+  have h0 (j : C) : combo (elimRows A pivot) v j=0 := by
+    by_cases hj : j=pivot
+    · subst j
+      exact combo_zero_rows _ _ _ (fun k=>elimRows_zero_at_pivot A pivot k)
+    · exact hv ⟨j,hj⟩
+  have e (j : C) : combo A w j=combo (elimRows A pivot) v j := by
+    rw [combo_succ,elim_combo]
+    change (-L)*A 0 j+combo (tailRows A) (fun k=>A 0 pivot*v k) j=_
+    rw [combo_scale_coeff]
+    change (-L)*A 0 j+_ = _-L*A 0 j
+    grind only
+  have zero := ha w (fun j => (e j).trans (h0 j)) i.succ
+  change A 0 pivot*v i=0 at zero
+  exact (Field.of_mul_eq_zero zero).resolve_left hp
+
+/-- Independent row combinations over an arbitrary column set admit a
+    square injective column restriction. This is the nonzero-minor
+    selection step, expressed independently of the determinant API. -/
+theorem choose_square_columns (n : Nat) (C : Type) (A : Fin n → C → F)
+    (hA : RowsIndependent A) :
+    ∃ cols : Fin n → C, Function.Injective cols ∧
+        RowsIndependent (fun i : Fin n => fun j : Fin n => A i (cols j)) := by
+  induction n generalizing C with
+  | zero =>
+    refine ⟨Fin.elim0, ?_, ?_⟩
+    · intro a
+      exact Fin.elim0 a
+    · intro w h i
+      exact Fin.elim0 i
+  | succ n ih =>
+    obtain ⟨p,hp⟩ := exists_pivot_nonzero A hA
+    let C0 := {c : C // c≠p}
+    let E : Fin n → C0 → F := fun i j => elimRows A p i j.1
+    have hE : RowsIndependent E := elim_rows_independent A hA p hp
+    obtain ⟨tail,htinj,hTail⟩ := ih C0 E hE
+    let cols : Fin (n+1)→C := Fin.cases p (fun i=> (tail i).1)
+    refine ⟨cols,?_,?_⟩
+    · intro i
+      refine Fin.cases ?_ ?_ i
+      · intro j
+        refine Fin.cases (fun _ => rfl) ?_ j
+        intro j e
+        change p=(tail j).1 at e
+        exact False.elim ((tail j).2 e.symm)
+      · intro i j
+        refine Fin.cases ?_ ?_ j
+        · intro e
+          change (tail i).1=p at e
+          exact False.elim ((tail i).2 e)
+        · intro j e
+          change (tail i).1=(tail j).1 at e
+          exact congrArg Fin.succ (htinj (Subtype.ext e))
+    · intro w hw i
+      let v : Fin n → F := fun j => w j.succ
+      have hP : combo A w p=0 := hw 0
+      have hJ (j : Fin n) : combo A w (tail j).1=0 := hw j.succ
+      have hn (j : Fin n) : combo (fun i k => E i (tail k)) v j=0 := by
+        change combo (elimRows A p) v (tail j).1=0
+        rw [elim_combo]
+        have e0 := hP
+        have ej := hJ j
+        rw [combo_succ] at e0 ej
+        change w 0*A 0 p+combo (tailRows A) v p=0 at e0
+        change w 0*A 0 (tail j).1+combo (tailRows A) v (tail j).1=0 at ej
+        grind only
+      have hv : ∀ k, v k=0 := hTail v hn
+      have hfirst : w 0=0 := by
+        rw [combo_succ] at hP
+        change w 0*A 0 p+combo (tailRows A) v p=0 at hP
+        rw [combo_zero_coeff (tailRows A) v p hv,Semiring.add_zero] at hP
+        exact (Field.of_mul_eq_zero hP).resolve_right hp
+      exact Fin.cases hfirst (fun j => hv j) i
+
+end Algebra
+
+theorem affine_grid_injective (m r w rr ww : Nat) (hw : w<m) (hww : ww<m)
+    (h : r*m+w=rr*m+ww) : r=rr ∧ w=ww := by
+  have hmod := congrArg (fun n : Nat => n%m) h
+  change (r*m+w)%m=(rr*m+ww)%m at hmod
+  rw [Nat.add_comm (r*m) w,Nat.add_comm (rr*m) ww,Nat.mul_comm r m,
+    Nat.mul_comm rr m,Nat.add_mul_mod_self_left,Nat.add_mul_mod_self_left,
+    Nat.mod_eq_of_lt hw,Nat.mod_eq_of_lt hww] at hmod
+  refine ⟨Nat.eq_of_mul_eq_mul_right (Nat.zero_lt_of_lt hw) (by omega),hmod⟩
+
+
+end CubicRankSelect
+
+
+namespace CubicDeterminantElimination
+
+open Lean.Grind CubicCompletePermutations CubicDeterminantListLaws CubicDeterminantColumnLaws
+  CubicDeterminantPivot CubicRankSelect
+attribute [local instance] Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F]
+
+def flipCols {n : Nat} (M : Fin n→Fin n→F) (a b : Fin n) : Fin n→Fin n→F :=
+  fun i j=>M i (CubicDeterminantListLaws.flip a b j)
+
+theorem flipCols_word_term {n : Nat} (M : Fin n→Fin n→F) (xs : List (Fin n))
+    (hx : xs∈enumPermLists n) (a b : Fin n) (ab : a≠b) :
+    rowWordTerm (flipCols M a b) xs= -rowWordTerm M (xs.map (CubicDeterminantListLaws.flip a b)) := by
+  rw [rowWordTerm,rowWordTerm,sign_word_flip_values xs hx a b ab,Ring.intCast_neg]
+  have e : ((List.finRange n).map (fun i=>flipCols M a b i ((xs[i.val]?).getD i))) =
+      ((List.finRange n).map (fun i=>M i (((xs.map (CubicDeterminantListLaws.flip a b))[i.val]?).getD i))) := by
+    apply List.map_congr_left
+    intro i im
+    have h : i.val<xs.length := by rw [enum_perm_len xs hx]; exact i.isLt
+    simp [flipCols,List.getElem?_map,List.getElem?_eq_getElem h]
+  rw [e]
+  grind only
+
+theorem flipCols_det_neg {n : Nat} (M : Fin n→Fin n→F) (a b : Fin n) (ab : a≠b) :
+    listDet (flipCols M a b)= -listDet M := by
+  have ep := sum_perm (rowWordTerm M) (flipped_values_preserve_census a b)
+  simp only [List.map_map,Function.comp_def] at ep
+  have q : ((enumPermLists n).map (rowWordTerm (flipCols M a b))) =
+      ((enumPermLists n).map (fun xs=> -rowWordTerm M (xs.map (CubicDeterminantListLaws.flip a b)))) := by
+    apply List.map_congr_left
+    intro xs hx
+    exact flipCols_word_term M xs hx a b ab
+  unfold listDet
+  rw [q,sum_negated_words,ep]
+
+omit [Field F] in
+theorem flipCols_equal {n : Nat} (M : Fin n→Fin n→F) (a : Fin n) :
+    flipCols M a a=M := by
+  funext i j
+  unfold flipCols CubicDeterminantListLaws.flip
+  by_cases h : j=a <;> simp [h]
+
+theorem flipCols_independent {n : Nat} (M : Fin n→Fin n→F) (a b : Fin n)
+    (hf : RowsIndependent M) : RowsIndependent (flipCols M a b) := by
+  intro v e i
+  apply hf v _ i
+  intro j
+  have z := e (CubicDeterminantListLaws.flip a b j)
+  simpa only [combo,flipCols,flip_twice] using z
+
+theorem replace_row_add {n : Nat} (M : Fin n→Fin n→F) (i : Fin n) (u v : Fin n→F) :
+    listDet (replaceRow M i (fun j=>u j+v j)) =
+      listDet (replaceRow M i u)+listDet (replaceRow M i v) := by
+  unfold listDet
+  rw [←sum_map_add]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro xs _
+  simp only [row_replace_factor]
+  grind only
+
+theorem replace_row_smul {n : Nat} (M : Fin n→Fin n→F) (i : Fin n) (u : Fin n→F) (c : F) :
+    listDet (replaceRow M i (fun j=>c*u j))=c*listDet (replaceRow M i u) := by
+  unfold listDet
+  rw [←sum_map_mul_left]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro xs _
+  simp only [row_replace_factor,Semiring.mul_assoc]
+
+def rowEliminationSet {n : Nat} (M : Fin (n+1)→Fin (n+1)→F) (c : F)
+    (t : Fin (n+1)→F) (s : List (Fin (n+1))) : Fin (n+1)→Fin (n+1)→F :=
+  fun i j=>if i∈s then c*M i j-t i*M 0 j else M i j
+
+theorem row_elimination_det {n : Nat} (M : Fin (n+1)→Fin (n+1)→F) (c : F)
+    (t : Fin (n+1)→F) (s : List (Fin (n+1)))
+    (hn : s.Nodup) (h0 : (0:Fin (n+1))∉s) (two : (2:F)≠0) :
+    listDet (rowEliminationSet M c t s)=c^s.length*listDet M := by
+  induction s with
+  | nil =>
+    have z : rowEliminationSet M c t []=M := by funext i j; simp [rowEliminationSet]
+    rw [z,List.length_nil,Semiring.pow_zero,Semiring.one_mul]
+  | cons i s ih =>
+    obtain ⟨hi,hs⟩ := List.nodup_cons.mp hn
+    have no : (0:Fin (n+1))∉s := fun e=>h0 (List.mem_cons_of_mem i e)
+    have ino : i≠0 := fun e=>h0 (by rw [e]; exact List.mem_cons_self)
+    let E := rowEliminationSet M c t s
+    have q : rowEliminationSet M c t (i::s) =
+        replaceRow E i (fun j=>c*E i j+(-t i)*E 0 j) := by
+      funext a b
+      by_cases e : a=i
+      · subst a
+        simp [rowEliminationSet,replaceRow,E,hi,no]
+        grind only
+      · simp [rowEliminationSet,replaceRow,E,e]
+    have id : replaceRow E i (E i)=E := by
+      funext a b
+      by_cases e : a=i
+      · subst a; simp [replaceRow]
+      · simp [replaceRow,e]
+    have same : ∀ b,replaceRow E i (E 0) i b=replaceRow E i (E 0) 0 b := by
+      intro b; simp [replaceRow,Ne.symm ino]
+    rw [q,replace_row_add,replace_row_smul,replace_row_smul,id,
+      canonical_det_equal_row_zero _ _ _ ino two same,Semiring.mul_zero,Semiring.add_zero]
+    change c*listDet (rowEliminationSet M c t s)=_
+    rw [ih hs no,List.length_cons,Semiring.pow_succ]
+    grind only
+
+def tailIndices (n : Nat) : List (Fin (n+1)) := (List.finRange n).map Fin.succ
+
+theorem tail_indices_nodup (n : Nat) : (tailIndices n).Nodup := by
+  unfold tailIndices
+  rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+  exact (List.nodup_iff_pairwise_ne.mp (List.nodup_finRange _)).imp (fun h e=>h (Fin.succ_inj.mp e))
+
+theorem zero_not_tail_indices (n : Nat) : (0:Fin (n+1))∉tailIndices n := by
+  intro e
+  obtain ⟨i,_,z⟩ := List.mem_map.mp e
+  have w := congrArg Fin.val z
+  simp at w
+
+theorem tail_indices_mem_succ {n : Nat} (i : Fin n) : i.succ∈tailIndices n :=
+  List.mem_map.mpr ⟨i,List.mem_finRange _,rfl⟩
+
+theorem eliminate_first_column_independent {n : Nat} (M : Fin (n+1)→Fin (n+1)→F)
+    (ind : RowsIndependent M) (hn : M 0 0≠0) :
+    let E := rowEliminationSet M (M 0 0) (fun i=>M i 0) (tailIndices n)
+    RowsIndependent (tailMatrix E) := by
+  let E := rowEliminationSet M (M 0 0) (fun i=>M i 0) (tailIndices n)
+  have el := elim_rows_independent M ind 0 hn
+  have et : (fun i j=>elimRows M 0 i j.succ)=tailMatrix E := by
+    funext i j
+    simp only [elimRows,tailMatrix,E,rowEliminationSet,tail_indices_mem_succ,if_true]
+  change RowsIndependent (tailMatrix E)
+  intro v ev i
+  apply el v _ i
+  intro j
+  let k := j.val.pred j.property
+  have g : combo (elimRows M 0) v k.succ=0 := by
+    change combo (fun i j=>elimRows M 0 i j.succ) v k=0
+    rw [et]
+    exact ev k
+  change combo (elimRows M 0) v j.val=0
+  simpa only [k,Fin.succ_pred] using g
+
+theorem determinant_nonzero_of_row_independent (n : Nat) (M : Fin n→Fin n→F)
+    (two : (2:F)≠0) (ind : RowsIndependent M) : listDet M≠0 := by
+  induction n with
+  | zero =>
+    have e : listDet M=(1:F) := by
+      simp only [listDet,enumPermLists,List.finRange_zero,enumerate,List.map_cons,List.map_nil,
+        List.sum_cons,List.sum_nil,rowWordTerm,wordSign,inversions,Int.pow_zero,
+        Ring.intCast_one,List.prod_nil,Semiring.one_mul,Semiring.add_zero]
+    rw [e]
+    exact Ne.symm Field.zero_ne_one
+  | succ n ih =>
+    obtain ⟨p,hp⟩ := exists_pivot_nonzero M ind
+    let P := flipCols M 0 p
+    have iP : RowsIndependent P := flipCols_independent M 0 p ind
+    have p0 : P 0 0=M 0 p := by simp [P,flipCols,CubicDeterminantListLaws.flip]
+    have pq : P 0 0≠0 := p0 ▸ hp
+    let E := rowEliminationSet P (P 0 0) (fun i=>P i 0) (tailIndices n)
+    have e1 := row_elimination_det P (P 0 0) (fun i=>P i 0) (tailIndices n)
+      (tail_indices_nodup n) (zero_not_tail_indices n) two
+    change listDet E=(P 0 0)^((tailIndices n).length)*listDet P at e1
+    have no : ∀ i : Fin (n+1), i≠0 → E i 0=0 := by
+      intro i
+      refine Fin.cases (fun ne=>False.elim (ne rfl)) (fun k _=>?_) i
+      simp only [E,rowEliminationSet,tail_indices_mem_succ,if_true]
+      grind only
+    have de := det_first_column_pivot E no
+    have top : E 0 0=P 0 0 := by simp [E,rowEliminationSet,zero_not_tail_indices]
+    rw [top] at de
+    have tn : listDet (tailMatrix E)≠0 := ih _ (eliminate_first_column_independent P iP pq)
+    have hp' : listDet P≠0 := by
+      intro z
+      rw [z,Semiring.mul_zero,de] at e1
+      exact tn ((Field.of_mul_eq_zero e1).resolve_left pq)
+    intro zm
+    apply hp'
+    by_cases pz : p=0
+    · subst p
+      unfold P
+      rw [flipCols_equal,zm]
+    · unfold P
+      rw [flipCols_det_neg _ _ _ (Ne.symm pz),zm]
+      grind only
+
+def leftWitness {n : Nat} (M : Fin n→Fin n→F) (v : Fin n→F) : Prop :=
+  (∃ j,v j≠0) ∧ ∀ j,((List.finRange n).map (fun i=>v i*M i j)).sum=0
+
+theorem iterative_fsum_is_list {n : Nat} (f : Fin n→F) :
+    fsum n f=((List.finRange n).map f).sum := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [fsum,List.finRange_succ,List.map_cons,List.map_map,List.sum_cons,Function.comp_def,ih]
+
+theorem determinant_zero_has_left_null {n : Nat} (M : Fin n→Fin n→F)
+    (two : (2:F)≠0) (h0 : listDet M=0) : ∃ v : Fin n→F,leftWitness M v := by
+  apply Classical.byContradiction
+  intro bad
+  have ind : RowsIndependent M := by
+    intro v h i
+    apply Classical.byContradiction
+    intro hi
+    apply bad
+    refine ⟨v,⟨i,hi⟩,?_⟩
+    intro j
+    simpa only [combo,iterative_fsum_is_list] using h j
+  exact (determinant_nonzero_of_row_independent n M two ind) h0
+
+
+end CubicDeterminantElimination
+
+
+namespace CubicOrderedAlgebra
+
+set_option linter.unusedSectionVars false
+
+open Lean.Grind Std
+
+variable {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F]
+  [IsLinearOrder F] [OrderedRing F]
+
+theorem power_positive (a : F) (h : 0<a) (n : Nat) : 0<a^n := by
+  induction n with
+  | zero => rw [Semiring.pow_zero]; exact OrderedRing.zero_lt_one
+  | succ n ih => rw [Semiring.pow_succ]; exact OrderedRing.mul_pos ih h
+
+theorem powers_strict_inc (a : F) (ha : 1<a) (i j : Nat) (h : i<j) :
+    a^i<a^j := by
+  have z : 0<a := Preorder.lt_trans OrderedRing.zero_lt_one ha
+  have step (n : Nat) : a^n<a^(n+1) := by
+    have e := OrderedRing.mul_lt_mul_of_pos_left ha (power_positive a z n)
+    simpa only [Semiring.mul_one,←Semiring.pow_succ] using e
+  induction j with
+  | zero => omega
+  | succ j ih =>
+    by_cases e : i=j
+    · simpa [e] using step j
+    · exact Preorder.lt_trans (ih (by omega)) (step j)
+
+theorem powers_strict_dec (a : F) (h0 : 0<a) (ha : a<1) (i j : Nat) (h : i<j) :
+    a^j<a^i := by
+  have step (n : Nat) : a^(n+1)<a^n := by
+    have e := OrderedRing.mul_lt_mul_of_pos_left ha (power_positive a h0 n)
+    simpa only [Semiring.mul_one,←Semiring.pow_succ] using e
+  induction j with
+  | zero => omega
+  | succ j ih =>
+    by_cases e : i=j
+    · simpa [e] using step j
+    · exact Preorder.lt_trans (step j) (ih (by omega))
+
+theorem positive_powers_injective (a : F) (h0 : 0<a) (hn : a≠1) :
+    Function.Injective (fun n : Nat => a^n) := by
+  intro i j e
+  have es : a^i=a^j := e
+  rcases Nat.lt_trichotomy i j with hi|hij|hj
+  · rcases LinearOrder.trichotomy a 1 with h|h|h
+    · exact False.elim (Preorder.ne_of_lt (powers_strict_dec a h0 h i j hi) es.symm)
+    · exact False.elim (hn h)
+    · exact False.elim (Preorder.ne_of_lt (powers_strict_inc a h i j hi) es)
+  · exact hij
+  · rcases LinearOrder.trichotomy a 1 with h|h|h
+    · exact False.elim (Preorder.ne_of_lt (powers_strict_dec a h0 h j i hj) es)
+    · exact False.elim (hn h)
+    · exact False.elim (Preorder.ne_of_lt (powers_strict_inc a h j i hj) es.symm)
+
+/-- The actual real alpha2 ratio, expressed without division. -/
+theorem cubic_ratio_positive_ne_one (u s a : F) (hu : 1<u) (hs : s=1 ∨ s= -1)
+    (h : a*(u*(u-s))=(u+s)*(u+s)) : 0<a ∧ a≠1 := by
+  have h01 : (0:F)<1 := OrderedRing.zero_lt_one
+  have u0 : 0<u := Preorder.lt_trans h01 hu
+  have p1 : 0<u-s := by rcases hs with z|z <;> rw [z] <;> grind only
+  have p2 : 0<u+s := by rcases hs with z|z <;> rw [z] <;> grind only
+  have B0 := OrderedRing.mul_pos u0 p1
+  have e : 0*(u*(u-s))<a*(u*(u-s)) := by
+    rw [Semiring.zero_mul,h]
+    exact OrderedRing.mul_pos p2 p2
+  refine ⟨(Field.IsOrdered.mul_lt_mul_iff_of_pos_right B0).mp e,?_⟩
+  intro hA
+  rw [hA,Semiring.one_mul] at h
+  rcases hs with z|z
+  · rw [z] at h
+    have k : 3*u+1=0 := by grind only
+    grind only
+  · rw [z] at h
+    have k : 1-3*u=0 := by grind only
+    grind only
+
+theorem cubic_ratio_powers_injective (u s a : F) (hu : 1<u) (hs : s=1 ∨ s= -1)
+    (h : a*(u*(u-s))=(u+s)*(u+s)) :
+    Function.Injective (fun n : Nat => a^n) := by
+  obtain ⟨ap,an⟩ := cubic_ratio_positive_ne_one u s a hu hs h
+  exact positive_powers_injective a ap an
+
+theorem positive_cubes_strict (a b : F) (ha : 0<a) (h : a<b) :
+    a*a*a<b*b*b := by
+  have bp := Preorder.lt_trans ha h
+  have h1 := OrderedRing.mul_lt_mul_of_pos_right h ha
+  have h2 := OrderedRing.mul_lt_mul_of_pos_left h bp
+  have h3 := OrderedRing.mul_lt_mul_of_pos_right (Preorder.lt_trans h1 h2) ha
+  have h4 := OrderedRing.mul_lt_mul_of_pos_left h (OrderedRing.mul_pos bp bp)
+  exact Preorder.lt_trans h3 h4
+
+theorem positive_cubes_reflect (a b : F) (_ha : 0<a) (hb : 0<b) (h : a*a*a<b*b*b) :
+    a<b := by
+  rcases LinearOrder.trichotomy a b with z|z|z
+  · exact z
+  · rw [z] at h
+    exact False.elim (Preorder.lt_irrefl _ h)
+  · exact False.elim (Preorder.lt_irrefl _ (Preorder.lt_trans h (positive_cubes_strict b a hb z)))
+
+theorem real_cubic_root_bracket (u t : F) (hu : 0<u) (ht : 0<t) (h : u*u*u-u=t*t*t) :
+    t<u ∧ 3*t*(u-t)<1 := by
+  have hcu : t*t*t<u*u*u := by grind only
+  have htu := positive_cubes_reflect t u ht hu hcu
+  have d0 : 0<u-t := by grind only
+  have d3 := OrderedRing.mul_pos (OrderedRing.mul_pos d0 d0) d0
+  have ex : u=(3*t*(u-t))*u+(u-t)*(u-t)*(u-t) := by grind only
+  have hlast : (3*t*(u-t))*u<1*u := by rw [Semiring.one_mul]; grind only
+  exact ⟨htu,(Field.IsOrdered.mul_lt_mul_iff_of_pos_right hu).mp hlast⟩
+
+theorem upper_and_lower_cube_neighbor (p q w : F) (hp : q<p) (hq : 1<q) (hw : 0<w)
+    (h : p*p*p-p=w*w*w-q) :
+    w<p ∧ p<w+1 := by
+  have z1 : (0:F)<1 := OrderedRing.zero_lt_one
+  have p1 := Preorder.lt_trans hq hp
+  have p0 := Preorder.lt_trans z1 p1
+  have e1 : w*w*w<p*p*p := by grind only
+  have low := positive_cubes_reflect w p hw p0 e1
+  have pd : 0<p-1 := by grind only
+  have p3 : 0<3*p-1 := by grind only
+  have pq := OrderedRing.mul_pos pd p3
+  have q0 := Preorder.lt_trans z1 hq
+  have fact : w*w*w-(p-1)*(p-1)*(p-1)=(p-1)*(3*p-1)+q := by grind only
+  have e2 : (p-1)*(p-1)*(p-1)<w*w*w := by grind only
+  have away := positive_cubes_reflect (p-1) w pd hw e2
+  exact ⟨low,by grind only⟩
+
+theorem cube_neighbor_error (p q w : F) (h : p*p*p-p=w*w*w-q)
+    (hp : q<p) (hq : 2<q) (hw : 0<w) :
+    0<p*p*p-w*w*w ∧ p*p*p-w*w*w<2*w := by
+  have h1 : 1<q := by grind only
+  have pp := (upper_and_lower_cube_neighbor p q w hp h1 hw h).2
+  have w1 : 1<w := by grind only
+  exact ⟨by grind only,by grind only⟩
+
+theorem positive_squares_reflect (a b : F) (ha : 0<a) (hb : 0<b) (h : a*a<b*b) : a<b := by
+  rcases LinearOrder.trichotomy a b with z|z|z
+  · exact z
+  · rw [z] at h
+    exact False.elim (Preorder.lt_irrefl _ h)
+  · have e1 := OrderedRing.mul_lt_mul_of_pos_left z hb
+    have e2 := OrderedRing.mul_lt_mul_of_pos_right z ha
+    exact False.elim (Preorder.lt_irrefl _ (Preorder.lt_trans h (Preorder.lt_trans e1 e2)))
+
+theorem nonreal_root_modulus_lower (t u v : F) (ht : 1<t) (htu : t<u) (hv : 0<v)
+    (h : v*v=u*u-1) : t-t⁻¹<v := by
+  have t0 : 0<t := Preorder.lt_trans OrderedRing.zero_lt_one ht
+  have u0 : 0<u := Preorder.lt_trans t0 htu
+  have tsq := Preorder.lt_trans (OrderedRing.mul_lt_mul_of_pos_right htu t0)
+    (OrderedRing.mul_lt_mul_of_pos_left htu u0)
+  have t2 : 1<t*t := by
+    have z := OrderedRing.mul_lt_mul_of_pos_left ht t0
+    rw [Semiring.mul_one] at z
+    exact Preorder.lt_trans ht z
+  have tz : 0<t*t-1 := by grind only
+  have tzv := OrderedRing.mul_pos t0 hv
+  have tp := OrderedRing.mul_pos t0 t0
+  have hsq : (t*t-1)*(t*t-1)<(t*v)*(t*v) := by
+    calc
+      _ < (t*t)*(t*t-1) := OrderedRing.mul_lt_mul_of_pos_right (by grind only) tz
+      _ < (t*t)*(u*u-1) := OrderedRing.mul_lt_mul_of_pos_left (by grind only) tp
+      _ = _ := by rw [←h]; grind only
+  have cmp := positive_squares_reflect (t*t-1) (t*v) tz tzv hsq
+  have nt : t≠0 := Preorder.ne_of_gt t0
+  have div := Field.inv_mul_cancel nt
+  have e : (t-t⁻¹)*t=t*t-1 := by grind only
+  apply (Field.IsOrdered.mul_lt_mul_iff_of_pos_right t0).mp
+  rw [e,CommRing.mul_comm v t]
+  exact cmp
+
+
+/-- Multiplicative form of the 1.000002 reciprocal-root constant. -/
+theorem radius_reciprocal_window (t v : F) (ht : (1000:F)≤t)
+    (h : t*t-1<t*v) : (1000000:F)*t<(1000002:F)*v := by
+  have z := OrderedRing.zero_lt_one (R:=F)
+  have t0 : 0<t := by grind only
+  have hz : 0<(1000:F) := by grind only
+  have sq : (1000000:F)≤t*t := by
+    have f := OrderedRing.mul_le_mul_of_nonneg_left ht (Preorder.le_of_lt hz)
+    have g := OrderedRing.mul_le_mul_of_nonneg_right ht (Preorder.le_of_lt t0)
+    have e : (1000:F)*1000=1000000 := by grind only
+    rw [e] at f
+    exact IsPreorder.le_trans _ _ _ f g
+  have pos : 0<(1000002:F) := by grind only
+  have p := OrderedRing.mul_lt_mul_of_pos_left h pos
+  have low : (1000000:F)*(t*t)<(1000002:F)*(t*t-1) := by
+    have e : (1000002:F)*(t*t-1)-(1000000:F)*(t*t)=2*(t*t)-1000002 := by grind only
+    have f : 0<2*(t*t)-(1000002:F) := by grind only
+    grind only
+  apply (Field.IsOrdered.mul_lt_mul_iff_of_pos_right t0).mp
+  calc
+    _ = (1000000:F)*(t*t) := by grind only
+    _ < (1000002:F)*(t*t-1) := low
+    _ < (1000002:F)*(t*v) := p
+    _ = _ := by grind only
+
+theorem nonreal_root_modulus_upper (u v : F) (hu : 0<u) (hv : 0<v)
+    (h : v*v=u*u-1) : v<u := by
+  apply positive_squares_reflect v u hv hu
+  rw [h]
+  have z := OrderedRing.zero_lt_one (R:=F)
+  grind only
+
+/-- The real denominator estimate 3u/(p-u) < 4t/W, in a strict
+    cross-multiplied form. The concrete domain has W=t^m > 1000t. -/
+theorem upper_residual_cross (t u p W : F) (ht : 0<t) (_hu : 0<u)
+    (ub : 100*u<101*t) (hW : 1000*t<W) (hp : W<p) :
+    0<p-u ∧ 3*u*W<4*t*(p-u) := by
+  have z := OrderedRing.zero_lt_one (R:=F)
+  have tBig : t<W := by grind only
+  have W0 : 0<W := Preorder.lt_trans ht tBig
+  have uW : 100*u < W := by grind only
+  have up : 0<p-u := by grind only
+  have g1 := OrderedRing.mul_lt_mul_of_pos_right ub W0
+  have g2 := OrderedRing.mul_lt_mul_of_pos_left uW ht
+  have g3 := OrderedRing.mul_lt_mul_of_pos_left hp ht
+  have ge : 0<t*W := OrderedRing.mul_pos ht W0
+  exact ⟨up,by grind only⟩
+
+
+end CubicOrderedAlgebra
+
+
+namespace CubicOrderedRankAdapter
+
+open Lean.Grind Std
+
+variable {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F]
+  [IsLinearOrder F] [OrderedRing F]
+attribute [local instance] Semiring.natCast
+
+/-- The actual rank-stage input from the ordered-real ratio and the full
+    second rectangle, without any assumed injectivity of the alpha2 powers
+    or distinctness/count hypotheses on a supplied list of grid points. -/
+theorem full_rectangle_laurent_binomial_rows {K L : Nat}
+    (choose : Nat→Nat→Nat) (coef : Fin K → Fin L → F)
+    (choose0 : ∀ n,choose n 0=1) (chooseEmpty : ∀ k,choose 0 (k+1)=0)
+    (chooseStep : ∀ n k,choose (n+1) (k+1)=choose n k+choose n (k+1))
+    (a1 a2 u s : F) (m R S2 : Nat)
+    (choices : (d : Nat) → List (CubicSyntheticRoots.SignedChoice F d))
+    (hnat : Function.Injective fun a : Nat => (a:F))
+    (h1 : a1≠0) (hu : 1<u) (hs : s=1 ∨ s= -1)
+    (ratio : a2*(u*(u-s))=(u+s)*(u+s))
+    (hms : S2≤m) (hcard : (K-1)*L<R*S2)
+    (hleft : ∀ (d : Nat) (A : Fin d → Fin d → F),
+      CubicSyntheticRoots.numericDet A (choices d)=0 →
+      ∃ v : Fin d → F, (∃ j,v j≠0) ∧
+        ∀ j,((List.finRange d).map (fun i=>v i*A i j)).sum=0)
+    (hker : ∀ (d : Nat) (A : Fin d → Fin d → F) (v : Fin d → F),
+      (∃ j,v j≠0) →
+      (∀ i,((List.finRange d).map (fun j=>A i j*v j)).sum=0) →
+      CubicSyntheticRoots.numericDet A (choices d)=0)
+    (h : ∀ r<R,∀ w<S2+L-1,
+      ((CubicSyntheticRoots.rowsRaw K L).map (fun q =>
+        coef q.1 q.2*(choose (r*m+w) q.1.val:F)*(a1^r*a2^w)^q.2.val)).sum=0) :
+    ∀ i j,coef i j=0 := by
+  let pos := CubicCapacity.rect R S2
+  have hnd : pos.Nodup := CubicLaurentWindow.rect_nodup R S2
+  have hsz : (K-1)*L<pos.length := by simpa only [pos,CubicLaurentWindow.rect_length] using hcard
+  have hb : ∀ p∈pos,p.1<R ∧ p.2<S2 := by
+    intro p mem
+    exact (CubicLaurentWindow.rect_member p.1 p.2 R S2).mp mem
+  have hpow : Function.Injective fun j : Fin L => a2^j.val := by
+    intro i j e
+    exact Fin.ext (CubicOrderedAlgebra.cubic_ratio_powers_injective u s a2 hu hs ratio e)
+  obtain ⟨a2p,_⟩ := CubicOrderedAlgebra.cubic_ratio_positive_ne_one u s a2 hu hs ratio
+  exact CubicSyntheticRoots.laurent_raw_matrix_rows_independent choose coef choose0 chooseEmpty chooseStep
+    a1 a2 m R S2 pos choices hnat h1 (Preorder.ne_of_gt a2p) hpow hnd hms hsz hb hleft hker h
+
+end CubicOrderedRankAdapter
+
+
+
+namespace CubicActualSelectedMinor
+
+open Lean.Grind Std CubicRankSelect CubicSyntheticRoots
+
+def decodeRow {K L : Nat} (hL : 0<L) (i : Fin (K*L)) : Fin K×Fin L :=
+  (⟨i.val/L,(Nat.div_lt_iff_lt_mul hL).mpr i.isLt⟩,⟨i.val%L,Nat.mod_lt _ hL⟩)
+
+def encodeRow {K L : Nat} (p : Fin K×Fin L) : Fin (K*L) :=
+  ⟨p.1.val*L+p.2.val,by
+    have h := Nat.mul_le_mul_right L (Nat.succ_le_of_lt p.1.isLt)
+    rw [Nat.succ_mul] at h
+    have h' := Nat.add_lt_add_left p.2.isLt (p.1.val*L)
+    exact Nat.lt_of_lt_of_le h' h⟩
+
+theorem encode_decode {K L : Nat} (hL : 0<L) (i : Fin (K*L)) :
+    encodeRow (decodeRow hL i)=i := by
+  apply Fin.ext
+  change i.val/L*L+i.val%L=i.val
+  rw [Nat.add_comm (i.val/L*L) (i.val%L),Nat.mul_comm (i.val/L) L]
+  exact Nat.mod_add_div _ _
+
+theorem decode_encode {K L : Nat} (hL : 0<L) (p : Fin K×Fin L) :
+    decodeRow hL (encodeRow p)=p := by
+  apply Prod.ext
+  · apply Fin.ext
+    change (p.1.val*L+p.2.val)/L=p.1.val
+    rw [Nat.add_comm,Nat.mul_comm p.1.val L,Nat.add_mul_div_left _ _ hL,
+      Nat.div_eq_of_lt p.2.isLt,Nat.zero_add]
+  · apply Fin.ext
+    change (p.1.val*L+p.2.val)%L=p.2.val
+    rw [Nat.add_comm,Nat.mul_comm p.1.val L,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt p.2.isLt]
+
+theorem mem_rowsRaw {K L : Nat} (p : Fin K×Fin L) : p∈rowsRaw K L := by
+  apply List.mem_flatMap.mpr
+  exact ⟨p.2,List.mem_finRange p.2,List.mem_map.mpr ⟨p.1,List.mem_finRange p.1,rfl⟩⟩
+
+theorem rowsRaw_nodup (K L : Nat) : (rowsRaw K L).Nodup := by
+  have aux (xs : List (Fin L)) (h : xs.Nodup) :
+      (xs.flatMap (fun j => (List.finRange K).map (fun i=>(i,j)))).Nodup := by
+    induction xs with
+    | nil => exact List.nodup_nil
+    | cons a xs ih =>
+      obtain ⟨na,nt⟩ := List.nodup_cons.mp h
+      rw [List.flatMap_cons,List.nodup_append]
+      refine ⟨?_,ih nt,?_⟩
+      · rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+        exact (List.nodup_iff_pairwise_ne.mp (List.nodup_finRange K)).imp
+          (fun hn eq=>hn (congrArg Prod.fst eq))
+      · intro p hp q hq e
+        obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hp
+        obtain ⟨b,hb,hh⟩ := List.mem_flatMap.mp hq
+        obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hh
+        have ae : a=b := congrArg Prod.snd e
+        exact na (ae.symm ▸ hb)
+  exact aux _ (List.nodup_finRange L)
+
+theorem rowsRaw_perm_finRange (K L : Nat) (hL : 0<L) :
+    (rowsRaw K L).Perm ((List.finRange (K*L)).map (decodeRow hL)) := by
+  have nd : ((List.finRange (K*L)).map (decodeRow hL)).Nodup := by
+    rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+    exact (List.nodup_iff_pairwise_ne.mp (List.nodup_finRange (K*L))).imp (fun a b=>a (by
+      have c := congrArg encodeRow b
+      simpa only [encode_decode] using c))
+  apply (List.perm_ext_iff_of_nodup (rowsRaw_nodup K L) nd).mpr
+  intro p
+  refine ⟨fun _=>List.mem_map.mpr ⟨encodeRow p,List.mem_finRange _,decode_encode hL p⟩,
+    fun _=>mem_rowsRaw p⟩
+
+section Algebra
+
+variable {F : Type} [Field F]
+attribute [local instance] Semiring.natCast
+
+theorem perm_sums_eq {I : Type} (f : I→F) {xs ys : List I} (p : xs.Perm ys) :
+    (xs.map f).sum=(ys.map f).sum := by
+  induction p with
+  | nil => rfl
+  | cons x p ih => simp only [List.map_cons,List.sum_cons,ih]
+  | swap x y zs =>
+    simp only [List.map_cons,List.sum_cons]
+    grind only
+  | trans p q ihp ihq => exact ihp.trans ihq
+
+theorem fsum_eq_list (n : Nat) (f : Fin n→F) :
+    fsum n f=((List.finRange n).map f).sum := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [fsum,List.finRange_succ,List.map_cons,List.map_map,List.sum_cons,Function.comp_def,ih]
+
+def laurentEntry {K L R S : Nat} (hL : 0<L) (choose : Nat→Nat→Nat) (a1 a2 : F)
+    (m : Nat) (i : Fin (K*L)) (j : Fin R×Fin S) : F :=
+  (choose (j.1.val*m+j.2.val) (decodeRow hL i).1.val:F)*
+    (a1^j.1.val*a2^j.2.val)^(decodeRow hL i).2.val
+
+theorem raw_combo_eq {K L R S : Nat} (hL : 0<L) (choose : Nat→Nat→Nat) (a1 a2 : F)
+    (m : Nat) (v : Fin (K*L)→F) (j : Fin R×Fin S) :
+    ((rowsRaw K L).map (fun q =>
+      v (encodeRow q)*(choose (j.1.val*m+j.2.val) q.1.val:F)*(a1^j.1.val*a2^j.2.val)^q.2.val)).sum=
+      combo (laurentEntry hL choose a1 a2 m) v j := by
+  rw [perm_sums_eq _ (rowsRaw_perm_finRange K L hL)]
+  simp only [combo,fsum_eq_list,List.map_map,Function.comp_def,encode_decode,laurentEntry,
+    Semiring.mul_assoc]
+
+variable [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F]
+
+/-- Actual selected column map of the original binomial matrix, and
+    nonzero value of the same intended signed determinant. The universal
+    two null-vector rules still describe the determinant implementation. -/
+theorem actual_laurent_minor {K L : Nat} (hL : 0<L) (choose : Nat→Nat→Nat)
+    (choose0 : ∀ n,choose n 0=1) (chooseEmpty : ∀ k,choose 0 (k+1)=0)
+    (chooseStep : ∀ n k,choose (n+1) (k+1)=choose n k+choose n (k+1))
+    (a1 a2 u s : F) (m R S2 : Nat)
+    (choices : (d : Nat) → List (SignedChoice F d))
+    (hnat : Function.Injective fun a : Nat => (a:F))
+    (h1 : a1≠0) (hu : 1<u) (hs : s=1 ∨ s= -1)
+    (ratio : a2*(u*(u-s))=(u+s)*(u+s))
+    (hms : S2≤m) (hcard : (K-1)*L<R*S2)
+    (hleft : ∀ (d : Nat) (A : Fin d → Fin d → F),
+      numericDet A (choices d)=0 →
+      ∃ v : Fin d → F, (∃ j,v j≠0) ∧
+        ∀ j,((List.finRange d).map (fun i=>v i*A i j)).sum=0)
+    (hker : ∀ (d : Nat) (A : Fin d → Fin d → F) (v : Fin d → F),
+      (∃ j,v j≠0) →
+      (∀ i,((List.finRange d).map (fun j=>A i j*v j)).sum=0) →
+      numericDet A (choices d)=0) :
+    ∃ c : Fin (K*L) → Fin R×Fin (S2+L-1), Function.Injective c ∧
+      numericDet (fun i j=>laurentEntry hL choose a1 a2 m i (c j)) (choices (K*L))≠0 := by
+  let A : Fin (K*L)→(Fin R×Fin (S2+L-1))→F := laurentEntry hL choose a1 a2 m
+  have ind : RowsIndependent A := by
+    intro v e i
+    have z := CubicOrderedRankAdapter.full_rectangle_laurent_binomial_rows
+      choose (fun k l=>v (encodeRow (k,l))) choose0 chooseEmpty chooseStep
+      a1 a2 u s m R S2 choices hnat h1 hu hs ratio hms hcard hleft hker (by
+        intro r hr w hw
+        have eq := raw_combo_eq hL choose a1 a2 m v (⟨r,hr⟩,⟨w,hw⟩)
+        rw [eq]
+        exact e (⟨r,hr⟩,⟨w,hw⟩))
+    have z' := z (decodeRow hL i).1 (decodeRow hL i).2
+    simpa only [Prod.eta,encode_decode] using z'
+  obtain ⟨c,cinj,hc⟩ := choose_square_columns (K*L) _ A ind
+  refine ⟨c,cinj,?_⟩
+  intro z
+  obtain ⟨v,⟨j,hj⟩,r⟩ := hleft (K*L) (fun i j=>A i (c j)) z
+  apply hj
+  apply hc v _ j
+  intro k
+  simpa only [combo,fsum_eq_list] using r k
+
+end Algebra
+
+
+end CubicActualSelectedMinor
+
+
+open scoped Rat
+
+namespace CubicDeterminantConstants
+
+/-- The minimum sum of any increasing list, with lower endpoint b. -/
+theorem increasing_weight (degs : List Nat) (b : Nat)
+    (hi : degs.Pairwise (· < ·)) (hb : ∀ x∈degs, b≤x) :
+    2*degs.sum+degs.length ≥ 2*(b*degs.length)+degs.length*degs.length := by
+  induction degs generalizing b with
+  | nil => simp
+  | cons a degs ih =>
+    have ha := hb a List.mem_cons_self
+    have htail : ∀ x∈degs, b+1≤x := by
+      intro x hx
+      have z := List.rel_of_pairwise_cons hi hx
+      omega
+    have step := ih (b+1) hi.tail htail
+    simp only [List.sum_cons,List.length_cons]
+    simp only [Nat.add_mul,Nat.mul_add,Nat.one_mul,Nat.mul_one] at step ⊢
+    omega
+
+theorem distinct_orders_weight (degs : List Nat) (hn : degs.Nodup) :
+    2*degs.sum+degs.length ≥ degs.length*degs.length := by
+  let leB := fun a b : Nat => decide (a≤b)
+  let sorted := degs.mergeSort leB
+  have perm : sorted.Perm degs := List.mergeSort_perm degs leB
+  have hn' := perm.symm.nodup hn
+  have ht : ∀ a b c : Nat, leB a b → leB b c → leB a c := by
+    intro a b c hab hbc
+    exact decide_eq_true (Nat.le_trans (of_decide_eq_true hab) (of_decide_eq_true hbc))
+  have htot : ∀ a b : Nat, leB a b || leB b a := by
+    intro a b
+    rcases Nat.le_total a b with h|h <;> simp [leB,h]
+  have hs : sorted.Pairwise (· ≤ ·) :=
+    (List.pairwise_mergeSort ht htot degs).imp (fun h => of_decide_eq_true h)
+  have hlt : sorted.Pairwise (· < ·) := by
+    exact List.Pairwise.imp₂ (fun a b h e => Nat.lt_of_le_of_ne h e)
+      hs (List.nodup_iff_pairwise_ne.mp hn')
+  have h := increasing_weight sorted 0 hlt (fun x _ => Nat.zero_le x)
+  simpa [perm.sum_nat,perm.length_eq] using h
+
+/-- Coefficient choices below the triangular degree cutoff necessarily repeat. -/
+theorem repeated_degree_below_cutoff (degs : List Nat)
+    (h : 2*degs.sum+degs.length < degs.length*degs.length) : ¬degs.Nodup :=
+  fun hn => Nat.not_lt_of_le (distinct_orders_weight degs hn) h
+
+/-- The one-billion determinant parameters have mu=209/250.  This is the exact
+    no-rounding square-completion identity scaled by 62500. -/
+theorem error_weight_identity (n h : Int) :
+    104500*n*(n-h)+62500*h*(h-1)-(60819*n*n-62500*n) =
+      (250*h-209*n)^2+62500*(n-h) := by grind
+
+theorem error_weight_ge (n h : Int) (hn : h≤n) :
+    60819*n*n-62500*n ≤ 104500*n*(n-h)+62500*h*(h-1) := by
+  have e := error_weight_identity n h
+  have hs := Int.sq_nonneg (250*h-209*n)
+  have hm : 0≤62500*(n-h) := Int.mul_nonneg (by decide) (Int.sub_nonneg.mpr hn)
+  omega
+
+def natRat (x : Nat) : Rat := Rat.ofInt (Int.ofNat x)
+
+/-- Numerator of the partial sum of exp(a/b), denominator b^n n!.
+    The second output is that denominator. -/
+def expPartialND (a b : Nat) : Nat → Nat × Nat
+  | 0 => (1,1)
+  | n+1 =>
+    let (s,d) := expPartialND a b n
+    (b*(n+1)*s+a^(n+1),b*(n+1)*d)
+
+
+def fac : Nat → Nat
+  | 0 => 1
+  | n+1 => (n+1)*fac n
+
+theorem expPartialND_denominator (a b n : Nat) :
+    (expPartialND a b n).2=b^n*fac n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change b*(n+1)*(expPartialND a b n).2 = b^(n+1)*((n+1)*fac n)
+    rw [ih,Nat.pow_succ]
+    ac_rfl
+
+theorem expPartialND_positive (a b n : Nat) (hb : 0<b) :
+    0<(expPartialND a b n).2 := by
+  induction n with
+  | zero => exact Nat.succ_pos _
+  | succ n ih =>
+    change 0<b*(n+1)*(expPartialND a b n).2
+    exact Nat.mul_pos (Nat.mul_pos hb (Nat.succ_pos _)) ih
+
+theorem common_den_add (x y d : Int) (hd : d≠0) :
+    (x /. d)+(y /. d)=(x+y) /. d := by
+  rw [Rat.divInt_add_divInt _ _ hd hd,←Int.add_mul,Rat.divInt_mul_right hd]
+
+theorem natRat_frac_eq_divInt (n d : Nat) :
+    natRat n/natRat d=(n:Int) /. (d:Int) :=
+  (Rat.divInt_eq_div _ _).symm
+
+theorem scaled_fraction (s a f d : Nat) (hf : f≠0) (hd : d≠0) :
+    natRat (f*s+a)/natRat (f*d) =
+      natRat s/natRat d + natRat a/natRat (f*d) := by
+  simp only [natRat_frac_eq_divInt,Int.natCast_mul,Int.natCast_add]
+  have fi : (f : Int)≠0 := by exact mt Int.natCast_eq_zero.mp hf
+  have di : (d : Int)≠0 := by exact mt Int.natCast_eq_zero.mp hd
+  calc
+    _ = ((f:Int)*s) /. ((f:Int)*d)+(a:Int) /. ((f:Int)*d) :=
+      (common_den_add _ _ _ (Int.mul_ne_zero fi di)).symm
+    _ = _ := by rw [Rat.divInt_mul_left fi]
+
+/-- Taylor partial sum including its degree-zero term. -/
+def taylorPartial (a b : Nat) : Nat → Rat
+  | 0 => 1
+  | n+1 => taylorPartial a b n+
+      natRat (a^(n+1))/natRat (b^(n+1)*fac (n+1))
+
+theorem expPartialND_ratio (a b n : Nat) (hb : 0<b) :
+    natRat (expPartialND a b n).1/natRat (expPartialND a b n).2 =
+      taylorPartial a b n := by
+  induction n with
+  | zero => change (1:Rat)/1=1; decide +kernel
+  | succ n ih =>
+    rw [taylorPartial,←ih,←expPartialND_denominator a b (n+1)]
+    change natRat (b*(n+1)*(expPartialND a b n).1+a^(n+1)) /
+      natRat (b*(n+1)*(expPartialND a b n).2) = _
+    exact scaled_fraction _ _ _ _ (Nat.ne_of_gt (Nat.mul_pos hb (Nat.succ_pos _)))
+      (Nat.ne_of_gt (expPartialND_positive a b n hb))
+
+def eTerms : Nat := 50
+
+def expLo (a b : Nat) : Rat :=
+  let (s,d) := expPartialND a b eTerms
+  natRat s / natRat d
+
+def expHi (a b : Nat) : Rat :=
+  let (s,d) := expPartialND a b eTerms
+  let f := (eTerms+1)*(b*(eTerms+2)-a)
+  natRat (s*f + a^(eTerms+1)*(eTerms+2)) / natRat (d*f)
+
+
+theorem expHi_is_partial_plus_tail (a b : Nat) (hb : 0<b) (h : a<b*(eTerms+2)) :
+    expHi a b = taylorPartial a b eTerms+
+      natRat (a^(eTerms+1)*(eTerms+2))/
+        natRat ((b^eTerms*fac eTerms)*((eTerms+1)*(b*(eTerms+2)-a))) := by
+  have hn := expPartialND_positive a b eTerms hb
+  unfold expHi
+  let p := expPartialND a b eTerms
+  let f := (eTerms+1)*(b*(eTerms+2)-a)
+  change natRat (p.1*f+a^(eTerms+1)*(eTerms+2))/natRat (p.2*f) = _
+  rw [Nat.mul_comm p.1 f,Nat.mul_comm p.2 f]
+  rw [scaled_fraction _ _ _ _]
+  · rw [expPartialND_ratio a b eTerms hb]
+    simp only [p,expPartialND_denominator]
+    rw [Nat.mul_comm f]
+  · exact Nat.ne_of_gt (Nat.mul_pos (Nat.succ_pos _) (Nat.sub_pos_of_lt h))
+  · exact Nat.ne_of_gt hn
+
+def radius : Nat := 1000
+def x0 : Rat := 69/10
+def m0 : Rat := 18600
+def rho : Rat := 131/10
+def L : Rat := 6
+def mu : Rat := 209/250
+def c : Rat := 323/25
+def r : Rat := 603/100
+def s : Rat := 7703/100000
+def g : Rat := 1691/10000
+def rp : Rat := r+1/x0
+def sp : Rat := s+L/m0
+def w : Rat := 1000002/1000000
+def u : Rat := 1+1/(3*1000^2)
+def sigma : Rat := 2*mu-mu*mu
+def lhs : Rat := (sigma*L-1)*(2572/1000)
+def rhs : Rat := 25/10000+517/100+g*L*c*
+    (rp*rho*(3004/(1000*1000))+sp*(4+rho*(3004/(1000*1000))/x0))
+
+theorem t_and_unit_lower :
+    expHi 69 10 < 1000 ∧ expHi 466 25 < 1000^3/8 := by decide +kernel
+
+theorem root_reciprocals : 1/(1-1/1000^2)<w ∧ w/1000<1/999 := by decide +kernel
+
+theorem ell_upper : 3*w/(1-1/999)<3004/1000 := by decide +kernel
+
+theorem ell_real_lower : u+1/1000<2 ∧ u<2 := by decide +kernel
+
+theorem nontriviality_and_lambda :
+    3*u/(1-u/1000^13)<4 ∧ (2/(1000^15) : Rat)<1 ∧
+    (5/(1000^13) : Rat)<1/1000 ∧ (5/(1000^12) : Rat)<14 := by decide +kernel
+
+theorem m_lower : (3*(466/25)-1/1000)*1000/(3004/1000)>m0 := by decide +kernel
+
+theorem rank_and_capacity : r*s>L/c ∧ s<1 ∧ rp*sp*c/L<(6*g)^2 := by decide +kernel
+
+theorem K_and_factorial :
+    m0*x0/c>9900 ∧ expLo 93 10>9900 ∧ (98/10/9900 : Rat)<1/1000 := by decide +kernel
+
+theorem determinant_b : expLo 3669 1000>c*(r+sp/x0)/2 := by decide +kernel
+
+theorem N_log_term :
+    expLo 12 1>12*9900 ∧ (24/9900 : Rat)<25/10000 := by decide +kernel
+
+theorem error_row :
+    (L/2)*rp*5<93 ∧ (93/1000^12 : Rat)<1 ∧ expHi 1 1<3 ∧
+    93*3<300 ∧ expLo 6 1>300 ∧ x0>6 := by decide +kernel
+
+theorem rho_log_upper_and_margin :
+    expLo 12905 5016>rho ∧
+    (m0*(1-12905/1000/c)-3)*x0>12905/1000 := by decide +kernel
+
+theorem rho_log_lower_and_main_gap :
+    expHi 2572 1000<rho ∧ rhs<12419604/1000000 ∧ 12419604/1000000<lhs ∧
+    lhs=12444940928/1000000000 := by decide +kernel
+
+theorem portable_cutoff : radius^3=1000000000 ∧ radius^3<1000000001 := by decide +kernel
+
+theorem exp_tail_factors :
+  ([(69,10),(466,25),(93,10),(3669,1000),(12,1),(1,1),(6,1),
+    (12905,5016),(2572,1000)] : List (Nat×Nat)).all
+      (fun a => decide (0<a.2 ∧ a.1<a.2*(eTerms+2)))=true := by decide +kernel
+
+
+section RowSupport
+
+variable {I C α : Type} [DecidableEq I] [Lean.Grind.Semiring α]
+
+/-- After scaling genuine Taylor rows, their shape depends only on the chosen
+    nonnegative degree. Rows from the error subset are arbitrary. -/
+def normalizedSeriesRows (good : List I) (degree : I → Nat)
+    (nodes : C → α) (errorRows : I → C → α) : I → C → α :=
+  fun i j => if i∈good then nodes j^(degree i) else errorRows i j
+
+def scaleSeriesRows (weights : I → α) (A : I → C → α) : I → C → α :=
+  fun i j => weights i * A i j
+
+/-- Abstract determinant step with the standard alternating and row-scaling
+    laws as arguments; it does not assume the wanted coefficient vanishing. -/
+theorem low_degree_term_vanishes
+    (det : (I → C → α) → α) (good : List I) (hd : good.Nodup)
+    (degree : I → Nat) (nodes : C → α) (errorRows : I → C → α) (weights : I → α)
+    (total : Nat) (hs : (good.map degree).sum≤total)
+    (hlow : 2*total+good.length<good.length*good.length)
+    (alt : ∀ A : I → C → α, ∀ i j, i≠j → (∀ t, A i t=A j t) → det A=0)
+    (scaled : ∀ A : I → C → α, ∀ v : I → α, det A=0 → det (scaleSeriesRows v A)=0) :
+    det (scaleSeriesRows weights (normalizedSeriesRows good degree nodes errorRows))=0 := by
+  apply scaled
+  apply Classical.byContradiction
+  intro hn
+  have hne : ∀ a b, a∈good → b∈good → a≠b → degree a≠degree b := by
+    intro a b ha hb hab he
+    apply hn
+    apply alt _ a b hab
+    intro t
+    simp [normalizedSeriesRows,ha,hb,he]
+  have nd : (good.map degree).Nodup := by
+    rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+    exact List.Pairwise.imp_of_mem (fun {_ _} => hne _ _) (List.nodup_iff_pairwise_ne.mp hd)
+  have hlarge := distinct_orders_weight (good.map degree) nd
+  simp only [List.length_map] at hlarge
+  omega
+
+/-- A coefficient expressed as a finite list sum of row choices vanishes
+    when every row choice obeys the same low-degree cutoff. -/
+theorem low_degree_sum_vanishes {T : Type} (terms : List T)
+    (det : (I → C → α) → α) (good : List I) (hd : good.Nodup)
+    (degree : T → I → Nat) (nodes : C → α)
+    (errorRows : T → I → C → α) (weights : T → I → α) (total : Nat)
+    (hs : ∀ z∈terms, (good.map (degree z)).sum≤total)
+    (hlow : 2*total+good.length<good.length*good.length)
+    (alt : ∀ A : I → C → α, ∀ i j, i≠j → (∀ t, A i t=A j t) → det A=0)
+    (scaled : ∀ A : I → C → α, ∀ v : I → α, det A=0 → det (scaleSeriesRows v A)=0) :
+    (terms.map (fun z => det (scaleSeriesRows (weights z)
+      (normalizedSeriesRows good (degree z) nodes (errorRows z))))).sum=0 := by
+  induction terms with
+  | nil => rfl
+  | cons z ts ih =>
+    simp only [List.map_cons,List.sum_cons]
+    rw [low_degree_term_vanishes det good hd (degree z) nodes (errorRows z) (weights z)
+      total (hs z List.mem_cons_self) hlow alt scaled,
+      ih (fun a ha => hs a (List.mem_cons_of_mem z ha))]
+    exact Lean.Grind.Semiring.add_zero 0
+
+end RowSupport
+
+
+/-- Ordered weak compositions: the choices used in a finite Cauchy
+    coefficient of a product with n rows. -/
+def degreeCompositions : Nat → Nat → List (List Nat)
+  | 0,t => if t=0 then [[]] else []
+  | n+1,t =>
+    (List.range (t+1)).flatMap fun k =>
+      (degreeCompositions n (t-k)).map (fun ks => k::ks)
+
+theorem mem_degreeCompositions (n t : Nat) (ds : List Nat) :
+    ds∈degreeCompositions n t ↔ ds.length=n ∧ ds.sum=t := by
+  induction n generalizing t ds with
+  | zero =>
+    cases ds with
+    | nil => simp [degreeCompositions, eq_comm]
+    | cons k ks => by_cases z : t=0 <;> simp [degreeCompositions,z]
+  | succ n ih =>
+    constructor
+    · intro h
+      obtain ⟨k,hk,hh⟩ := List.mem_flatMap.mp h
+      obtain ⟨ks,hks,rfl⟩ := List.mem_map.mp hh
+      obtain ⟨l,s⟩ := (ih (t-k) ks).mp hks
+      have hk' := List.mem_range.mp hk
+      rw [List.length_cons,l,List.sum_cons,s]
+      exact ⟨rfl,Nat.add_sub_of_le (Nat.le_of_lt_succ hk')⟩
+    · rintro ⟨hL,hS⟩
+      cases ds with
+      | nil => simp at hL
+      | cons k ks =>
+        have hkn : k<t+1 := by simp only [List.sum_cons] at hS; omega
+        apply List.mem_flatMap.mpr
+        refine ⟨k,List.mem_range.mpr hkn,List.mem_map.mpr ⟨ks,?_,rfl⟩⟩
+        apply (ih (t-k) ks).mpr
+        simp only [List.length_cons,List.sum_cons] at hL hS
+        omega
+
+theorem nat_weight_subset [BEq I] [LawfulBEq I] (f : I → Nat)
+    (xs ys : List I) (nd : xs.Nodup) (inc : xs ⊆ ys) :
+    (xs.map f).sum≤(ys.map f).sum := by
+  induction xs generalizing ys with
+  | nil => exact Nat.zero_le _
+  | cons a xs ih =>
+    obtain ⟨nA,nT⟩ := List.nodup_cons.mp nd
+    have ma : a∈ys := inc List.mem_cons_self
+    have su : xs ⊆ ys.erase a := by
+      intro p hp
+      have ne : p≠a := fun e => nA (e ▸ hp)
+      exact (List.mem_erase_of_ne ne).mpr (inc (List.mem_cons_of_mem a hp))
+    have P := ((List.perm_cons_erase ma).map f).sum_nat
+    simp only [List.map_cons,List.sum_cons] at P ⊢
+    rw [P]
+    exact Nat.add_le_add_left (ih _ nT su) _
+
+def degAt {n : Nat} (ds : List Nat) (i : Fin n) : Nat := ds[i.val]?.getD 0
+
+theorem degree_vector_list (n : Nat) (ds : List Nat) (hl : ds.length=n) :
+    ((List.finRange n).map (degAt ds))=ds := by
+  subst n
+  have e : (fun i : Fin ds.length => degAt ds i)=fun i=>ds[i.val] := by
+    funext i
+    unfold degAt
+    rw [show ds[i.val]?=some ds[i.val] from
+      (List.getElem?_eq_some_getElem_iff i.isLt).mpr True.intro]
+    rfl
+  change (List.finRange ds.length).map (fun i => degAt ds i)=ds
+  rw [e]
+  simp [List.finRange,Function.comp_def]
+
+theorem good_degree_budget {n t : Nat} (ds : List Nat) (good : List (Fin n))
+    (hg : good.Nodup) (hm : ds∈degreeCompositions n t) :
+    (good.map (degAt ds)).sum≤t := by
+  obtain ⟨l,s⟩ := (mem_degreeCompositions n t ds).mp hm
+  have e := nat_weight_subset (degAt ds) good (List.finRange n) hg
+    (fun {i} _=>List.mem_finRange i)
+  rw [degree_vector_list n ds l,s] at e
+  exact e
+
+section ActualTaylorRows
+
+variable {F J : Type} [Lean.Grind.Field F]
+attribute [local instance] Lean.Grind.Semiring.natCast
+
+/-- kth polynomial power followed by the ordinary exponential Taylor
+    weight for degree d in a good row (or the scalar part of a bad row). -/
+def taylorRowWeight (m a : F) (k d : Nat) : F :=
+  if k≤d then
+    m^k*((fac k:F)⁻¹)*a^(d-k)*((fac (d-k):F)⁻¹)
+  else 0
+
+def taylorMatrix {n : Nat} (m : F) (nodes : J → F) (k : Fin n → Nat)
+    (a : Fin n → F) (good : List (Fin n)) (err : Fin n → J → F) (ds : List Nat) :
+    Fin n → J → F :=
+  fun i j => taylorRowWeight m (a i) (k i) (degAt ds i)*nodes j^(degAt ds i)*
+    (if i∈good then 1 else err i j)
+
+theorem taylorMatrix_scaled {n : Nat} (m : F) (nodes : J → F) (k : Fin n → Nat)
+    (a : Fin n → F) (good : List (Fin n)) (err : Fin n → J → F) (ds : List Nat) :
+    taylorMatrix m nodes k a good err ds =
+      scaleSeriesRows (fun i => taylorRowWeight m (a i) (k i) (degAt ds i))
+        (normalizedSeriesRows good (degAt ds) nodes (fun i j=>nodes j^(degAt ds i)*err i j)) := by
+  funext i j
+  by_cases h : i∈good
+  · simp [taylorMatrix,scaleSeriesRows,normalizedSeriesRows,h,Lean.Grind.Semiring.mul_one]
+  · simp only [taylorMatrix,scaleSeriesRows,normalizedSeriesRows,h,if_false,
+      Lean.Grind.Semiring.mul_assoc]
+
+def finiteDetTaylorCoefficient {n : Nat} (det : (Fin n → J → F) → F)
+    (m : F) (nodes : J → F) (k : Fin n → Nat) (a : Fin n → F)
+    (good : List (Fin n)) (err : Fin n → J → F) (total : Nat) : F :=
+  ((degreeCompositions n total).map (fun ds=>det (taylorMatrix m nodes k a good err ds))).sum
+
+/-- For the actual finite Cauchy tuple expression of the Taylor
+    coefficient, the good rows force the triangular cutoff. -/
+theorem finiteDetTaylorCoefficient_zero {n : Nat} (det : (Fin n → J → F) → F)
+    (m : F) (nodes : J → F) (k : Fin n → Nat) (a : Fin n → F)
+    (good : List (Fin n)) (err : Fin n → J → F) (total : Nat)
+    (hg : good.Nodup) (hlow : 2*total+good.length<good.length*good.length)
+    (alt : ∀ M : Fin n → J → F, ∀ i j, i≠j → (∀ t, M i t=M j t) → det M=0)
+    (scale : ∀ M : Fin n → J → F, ∀ w : Fin n → F,
+      det M=0 → det (scaleSeriesRows w M)=0) :
+    finiteDetTaylorCoefficient det m nodes k a good err total=0 := by
+  simpa only [finiteDetTaylorCoefficient,taylorMatrix_scaled] using
+    (low_degree_sum_vanishes (degreeCompositions n total) det good hg
+      (fun ds i=>degAt ds i) nodes
+      (fun ds i j=>nodes j^(degAt ds i)*err i j)
+      (fun ds i=>taylorRowWeight m (a i) (k i) (degAt ds i))
+      total (fun ds hm=>good_degree_budget ds good hg hm) hlow alt scale)
+
+end ActualTaylorRows
+
+
+end CubicDeterminantConstants
+
+
+namespace CubicBivariateTaylor
+
+open CubicDeterminantConstants Lean.Grind
+
+/-- First degrees on the indicated second-degree layer. -/
+def layer (c : Nat) : List (Nat×Nat) → List Nat
+  | [] => []
+  | (a,b)::ds => if b=c then a::layer c ds else layer c ds
+
+theorem mem_layer (c d : Nat) (ds : List (Nat×Nat)) :
+    d∈layer c ds ↔ (d,c)∈ds := by
+  induction ds with
+  | nil => simp [layer]
+  | cons p ds ih =>
+    obtain ⟨a,b⟩ := p
+    by_cases e : b=c
+    · subst b
+      simp [layer,ih]
+    · simp [layer,e,ih,Ne.symm e]
+
+theorem layer_nodup (c : Nat) (ds : List (Nat×Nat)) (hn : ds.Nodup) :
+    (layer c ds).Nodup := by
+  induction 

@@ -1,0 +1,41 @@
+import Cubic590ActualMoments
+
+namespace Cubic590ColumnWidth
+open Cubic590ActualMoments CubicMoment675ActualColumns
+
+theorem integer_coordinate_abs_le_width (R S m r w : Nat) (hr : r<R) (hw : w<S) :
+    absoluteValue R S m (r,w)≤width R S m := by
+  let z:=signedCoord R S m (r,w)
+  have rBound : (r:Int)*(m:Int)≤((R:Int)-1)*(m:Int) :=
+    Int.mul_le_mul_of_nonneg_right (by omega) (Int.natCast_nonneg _)
+  have p0 : 0≤((r:Int)*(m:Int)) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+  have sym : z=2*((r:Int)*(m:Int)+(w:Int))-width R S m := by
+    unfold z
+    rw [signed_coordinate_doubled_actual,Int.natCast_add,Int.natCast_mul]
+  have b : 0≤(r:Int)*(m:Int)+(w:Int) ∧ (r:Int)*(m:Int)+(w:Int)≤width R S m := by
+    unfold width
+    omega
+  change (z.natAbs:Int)≤width R S m
+  by_cases h : 0≤z
+  · rw [Int.ofNat_natAbs_of_nonneg h]
+    omega
+  · rw [Int.ofNat_natAbs_of_nonpos (by omega : z≤0)]
+    omega
+
+theorem selected_coordinate_abs_le_width {N R S : Nat} (m : Nat)
+    (cols : Fin N→Fin R×Fin S) (i : Fin N) :
+    absoluteValue R S m (valCol cols i)≤width R S m :=
+  integer_coordinate_abs_le_width R S m (cols i).1.val (cols i).2.val (cols i).1.isLt (cols i).2.isLt
+
+theorem width_floor_34 (R S m : Nat) (hR : 35≤R) (hS : 1≤S) :
+    (34:Int)*(m:Int)≤width R S m := by
+  have g : (34:Int)*(m:Int)≤((R:Int)-1)*(m:Int) :=
+    Int.mul_le_mul_of_nonneg_right (by omega) (Int.natCast_nonneg _)
+  unfold width
+  omega
+
+#print axioms integer_coordinate_abs_le_width
+#print axioms selected_coordinate_abs_le_width
+#print axioms width_floor_34
+
+end Cubic590ColumnWidth

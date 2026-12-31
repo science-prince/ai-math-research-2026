@@ -1,0 +1,101 @@
+import CubicVerifiedRoots
+import Cubic590NormWindow
+
+namespace Cubic590Window
+
+open CubicPermutationWindow CubicCanonicalArchCapacity
+open Cubic590FivePhase Cubic590NormWindow
+open Lean.Grind
+
+theorem exponent_cast_is_quantile {K R S : Nat}
+    (cols : Fin (K*5)→Fin R×Fin S) (p : SignedPermutation (K*5)) :
+    ((exponentOf (fun i => i.val%5) (fun j => (cols j).2.val) p : Nat):Int) =
+      rawSecondExponent (fun i => cols (p.fn i)) := by
+  unfold exponentOf rawSecondExponent
+  rw [int_cast_nat_sum]
+  simp only [List.map_map,Function.comp_def,Int.natCast_mul,canonicalPhase]
+
+theorem actual_quantile_laurent_window_590 {K R S : Nat}
+    (hK : 0<K) (hR : 0<R) (hS : 0<S)
+    (cols : Fin (K*5)→Fin R×Fin S) (ci : Function.Injective cols)
+    (shape : (193:Int)*(R:Int)*(S:Int)<1000*(K:Int))
+    (coef : Fin (K*5)→Fin (K*5)→Int)
+    (ps : List (SignedPermutation (K*5))) (psne : ps≠[]) :
+    ∃ nmin D : Nat, (500:Int)*(D:Int)<407*(5*(K:Int)*(S:Int)) ∧
+      ∀ t ∈ ps.map (permutationTerm coef (fun i=>i.val%5)
+        (fun j=>(cols j).1.val) (fun j=>(cols j).2.val)),
+          nmin≤t.aexp ∧ t.aexp≤nmin+D := by
+  let e : Fin (K*5)→Nat := fun i=>i.val%5
+  let w : Fin (K*5)→Nat := fun j=>(cols j).2.val
+  obtain ⟨p,hp,hlo⟩ := min_nat_on_nonempty (exponentOf e w) ps psne
+  obtain ⟨z,hz,hhi⟩ := max_nat_on_nonempty (exponentOf e w) ps psne
+  have span := norm_span_same_selected_minor hK hR hS shape cols ci z.fn p.fn z.inj p.inj z.surj p.surj
+  rw [←exponent_cast_is_quantile cols z,←exponent_cast_is_quantile cols p] at span
+  change (500:Int)*((exponentOf e w z:Int)-(exponentOf e w p:Int))<407*(5*(K:Int)*(S:Int)) at span
+  have epz := hlo z hz
+  refine ⟨exponentOf e w p,exponentOf e w z-exponentOf e w p,by omega,?_⟩
+  intro t ht
+  obtain ⟨v,hv,rfl⟩ := List.mem_map.mp ht
+  rw [permutationTerm_exponent]
+  change exponentOf e w p≤exponentOf e w v ∧ exponentOf e w v≤
+    exponentOf e w p+(exponentOf e w z-exponentOf e w p)
+  exact ⟨hlo v hv,by have h:=hhi v hv; omega⟩
+
+#print axioms exponent_cast_is_quantile
+#print axioms actual_quantile_laurent_window_590
+
+theorem doubledCenter_first_590 {K R S : Nat}
+    (cols : Fin (K*5)→Fin R×Fin S) (p : SignedPermutation (K*5)) :
+    doubledCenter 5 (rowPhase (K:=K) (L:=5)) (fun j=>(cols j).1.val) p =
+      2*actual_weighted_first (fun i=>cols (p.fn i)) := by
+  have h (d:Int) : 2*d-(5:Int)+1=2*(d-2) := by omega
+  have c5 : ((5:Nat):Int)=(5:Int) := rfl
+  unfold doubledCenter actual_weighted_first phaseWeighted
+  simp only [canonicalPhase,rowPhase,c5,h]
+  have pull (xs : List (Fin (K*5))) :
+      (xs.map (fun i=>(2*(((i.val%5:Nat):Int)-2))*(↑(cols (p.fn i)).1.val:Int))).sum =
+      2*(xs.map (fun i=>(((i.val%5:Nat):Int)-2)*(↑(cols (p.fn i)).1.val:Int))).sum := by
+    induction xs with
+    | nil => simp
+    | cons a xs ih =>
+      simp only [List.map_cons,List.sum_cons,ih]
+      grind only
+  exact pull (List.finRange (K*5))
+
+private theorem lift_budget_natAbs (u a b : Int)
+    (ha : 500*u<407*(5*a*b)) (hb : -(500*u)<407*(5*a*b)) :
+    (2500:Int)*(u.natAbs:Int)<407*(a*5)*5*b := by
+  have e : 407*(a*5)*5*b=5*(407*(5*a*b)) := by grind only
+  rw [e]
+  by_cases h : 0≤u
+  · rw [Int.natAbs_of_nonneg h]
+    omega
+  · rw [Int.ofNat_natAbs_of_nonpos (by omega : u≤0)]
+    omega
+
+theorem actual_first_doubled_budget_590 {K R S : Nat}
+    (hK : 0<K) (hR : 0<R) (hS : 0<S)
+    (cols : Fin (K*5)→Fin R×Fin S) (hc : Function.Injective cols)
+    (shape : (193:Int)*(R:Int)*(S:Int)<1000*(K:Int)) (p : SignedPermutation (K*5)) :
+    2500*(doubledCenter 5 (rowPhase (K:=K) (L:=5)) (fun j=>(cols j).1.val) p).natAbs<
+      407*(K*5)*5*R := by
+  let r := fun j : Fin (K*5)=>(cols j).1.val
+  have h := actual_first_407 hK hR hS shape (fun i=>cols (p.fn i)) (hc.comp p.inj)
+  have i := doubledCenter_first_590 cols p
+  have hZ : (500:Int)*doubledCenter 5 (rowPhase (K:=K) (L:=5)) r p<407*(5*(K:Int)*(R:Int)) ∧
+      -(500*doubledCenter 5 (rowPhase (K:=K) (L:=5)) r p)<407*(5*(K:Int)*(R:Int)) := by
+    dsimp only [r]
+    rw [i]
+    omega
+  have z := lift_budget_natAbs _ (K:Int) (R:Int) hZ.1 hZ.2
+  apply Int.ofNat_lt.mp
+  simp only [Int.natCast_mul]
+  change (2500:Int)*((doubledCenter 5 (rowPhase (K:=K) (L:=5)) r p).natAbs:Int) <
+    407*((K:Int)*5)*5*(R:Int)
+  exact z
+
+#print axioms doubledCenter_first_590
+#print axioms actual_first_doubled_budget_590
+
+end Cubic590Window
+

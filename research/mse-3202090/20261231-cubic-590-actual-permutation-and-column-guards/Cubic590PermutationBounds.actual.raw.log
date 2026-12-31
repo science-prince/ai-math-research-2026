@@ -1,0 +1,9 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+BYTES=40913
+d2743ee73235d94429dae11d39099c7a6f221805a9d1577f82bbdb238bf3c525  -
+'Cubic590Window.exponent_cast_is_quantile' depends on axioms: [propext]
+'Cubic590Window.actual_quantile_laurent_window_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Window.doubledCenter_first_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Window.actual_first_doubled_budget_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED_NANOSEC=8804913282
+ACTUAL_EXIT=0

@@ -1,0 +1,285 @@
+import Cubic645NormInterface
+
+namespace Cubic590FivePhase
+
+open Cubic645SelectedStrips Cubic645Quantile
+
+theorem five_strip_capacity (r s k a b : Int)
+    (a1 : s*a≤stripBound r s k) (a2 : -(s*a)≤stripBound r s k)
+    (b1 : s*b≤stripBound r s (2*k)) (b2 : -(s*b)≤stripBound r s (2*k)) :
+    s*(a+b)≤3*k*r*s-5*k*k ∧ -(s*(a+b))≤3*k*r*s-5*k*k := by
+  unfold stripBound at a1 a2 b1 b2
+  rw [Int.mul_add]
+  grind only
+
+theorem fixed_shape_capacity (r s k w : Int) (kh : 0<k)
+    (shape : 193*r*s<1000*k)
+    (bound : s*w≤3*k*r*s-5*k*k ∧ -(s*w)≤3*k*r*s-5*k*k) :
+    1000*(s*w)<407*(5*k)*r*s ∧ -(1000*(s*w))<407*(5*k)*r*s := by
+  have H := Int.mul_lt_mul_of_pos_left shape (c:=5*k) (by omega : 0<5*k)
+  grind only
+
+
+private theorem fin_range_values (n : Nat) :
+    (List.finRange n).map Fin.val=List.range n := by
+  apply List.ext_getElem
+  · simp
+  · intro i h1 h2
+    simp only [List.getElem_map,List.getElem_finRange,List.getElem_range] <;> rfl
+
+theorem five_phase_count (k : Nat) (p : Nat→Bool) :
+    (List.range (k*5)).countP (fun i=>p (i%5))=k*(List.range 5).countP p := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    change (List.range ((k+1)*5)).countP (fun i=>p (i%5))=(k+1)*(List.range 5).countP p
+    rw [Nat.add_mul,Nat.one_mul,List.range_add,List.countP_append,ih,List.countP_map]
+    have er : (List.range 5).countP ((fun i=>p (i%5)) ∘ (fun i=>k*5+i)) =
+        (List.range 5).countP p := by
+      apply List.countP_congr
+      intro i hi
+      have il := List.mem_range.mp hi
+      have hv : (k*5+i)%5=i := by omega
+      simp only [Function.comp_def,hv]
+    rw [er,Nat.add_mul,Nat.one_mul]
+
+theorem five_phase_fin_count (k : Nat) (p : Nat→Bool) :
+    ((List.finRange (k*5)).filter (fun i=>p (i.val%5))).length=k*(List.range 5).countP p := by
+  have h := congrArg (fun l : List Nat=>l.countP (fun i=>p (i%5))) (fin_range_values (k*5))
+  rw [List.countP_map] at h
+  rw [←List.countP_eq_length_filter]
+  exact h.trans (five_phase_count k p)
+
+def phaseTop {I : Type} (j : Nat) (phase : I→Nat) (xs : List I) : List I :=
+  xs.filter (fun i=>decide (5-j≤phase i))
+
+def phaseBottom {I : Type} (j : Nat) (phase : I→Nat) (xs : List I) : List I :=
+  xs.filter (fun i=>decide (phase i<j))
+
+def phaseDelta {I : Type} (j : Nat) (phase coord : I→Nat) (xs : List I) : Int :=
+  ((phaseTop j phase xs).map coord).sum - (((phaseBottom j phase xs).map coord).sum:Int)
+
+def phaseWeighted {I : Type} (phase coord : I→Nat) (xs : List I) : Int :=
+  (xs.map (fun i=>((phase i:Int)-2)*(coord i:Int))).sum
+
+theorem five_phase_decomp {I : Type} (phase coord : I→Nat) (xs : List I)
+    (lt5 : ∀ i∈xs, phase i<5) :
+    phaseWeighted phase coord xs =
+      phaseDelta 1 phase coord xs+phaseDelta 2 phase coord xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    have h := lt5 x (List.mem_cons_self ..)
+    have step := ih (fun i hi=>lt5 i (List.mem_cons_of_mem _ hi))
+    have split : phase x=0∨phase x=1∨phase x=2∨phase x=3∨phase x=4 := by omega
+    rcases split with h0|h0|h0|h0|h0 <;>
+      simp only [phaseWeighted,phaseDelta,phaseTop,phaseBottom,List.map_cons,List.sum_cons,
+        List.filter_cons,h0] at step ⊢ <;>
+      simp <;> grind only
+
+def canonicalPhase {n : Nat} (i : Fin n) : Nat := i.val%5
+
+theorem canonical_top_count (k j : Nat) (h : j=1∨j=2) :
+    (phaseTop j canonicalPhase (List.finRange (k*5))).length=k*j := by
+  unfold phaseTop canonicalPhase
+  rw [five_phase_fin_count k (fun v=>decide (5-j≤v))]
+  rcases h with rfl|rfl
+  · have b : (List.range 5).countP (fun i=>decide (5-1≤i))=1 := by decide
+    rw [b]
+  · have b : (List.range 5).countP (fun i=>decide (5-2≤i))=2 := by decide
+    rw [b]
+
+theorem canonical_bottom_count (k j : Nat) (h : j=1∨j=2) :
+    (phaseBottom j canonicalPhase (List.finRange (k*5))).length=k*j := by
+  unfold phaseBottom canonicalPhase
+  rw [five_phase_fin_count k (fun v=>decide (v<j))]
+  rcases h with rfl|rfl
+  · have b : (List.range 5).countP (fun i=>decide (i<1))=1 := by decide
+    rw [b]
+  · have b : (List.range 5).countP (fun i=>decide (i<2))=2 := by decide
+    rw [b]
+
+def actual_weighted_first {k r s : Nat} (cols : Fin (k*5)→Fin r×Fin s) : Int :=
+  phaseWeighted canonicalPhase (fun i=>(cols i).1.val) (List.finRange (k*5))
+
+theorem actual_five_phase_first {k r s : Nat} (hr : 0<r) (hs : 0<s)
+    (cols : Fin (k*5)→Fin r×Fin s) (inj : Function.Injective cols) :
+    (s:Int)*actual_weighted_first cols≤3*(k:Int)*(r:Int)*(s:Int)-5*(k:Int)*(k:Int) ∧
+    -((s:Int)*actual_weighted_first cols)≤3*(k:Int)*(r:Int)*(s:Int)-5*(k:Int)*(k:Int) := by
+  let xs := List.finRange (k*5)
+  let ph := canonicalPhase (n:=k*5)
+  let coord := fun i=>(cols i).1.val
+  have delta (j : Nat) (hj : j=1∨j=2) :
+      (s:Int)*phaseDelta j ph coord xs≤stripBound (r:Int) (s:Int) ((j:Int)*(k:Int)) ∧
+      -((s:Int)*phaseDelta j ph coord xs)≤stripBound (r:Int) (s:Int) ((j:Int)*(k:Int)) := by
+    let pp := phaseTop j ph xs
+    let nn := phaseBottom j ph xs
+    have hp : pp.length=k*j := canonical_top_count k j hj
+    have hn : nn.length=k*j := canonical_bottom_count k j hj
+    have pnd : pp.Nodup := List.Pairwise.filter _ (List.nodup_finRange _)
+    have nnd : nn.Nodup := List.Pairwise.filter _ (List.nodup_finRange _)
+    have aa := actual_strip_two_sided hr hs cols inj pp nn pnd nnd (hp.trans hn.symm)
+    change (s:Int)*phaseDelta j ph coord xs≤stripBound (r:Int) (s:Int) (pp.length:Int) ∧
+        -((s:Int)*phaseDelta j ph coord xs)≤stripBound (r:Int) (s:Int) (pp.length:Int) at aa
+    rw [hp,Int.natCast_mul,Int.mul_comm (k:Int) (j:Int)] at aa
+    exact aa
+  have a := delta 1 (by decide)
+  have b := delta 2 (by decide)
+  change (s:Int)*phaseWeighted ph coord xs≤_ ∧ -((s:Int)*phaseWeighted ph coord xs)≤_
+  have phi : ∀ i∈xs, ph i<5 := by
+    intro i hi
+    exact Nat.mod_lt _ (by decide)
+  rw [five_phase_decomp ph coord xs phi]
+  exact five_strip_capacity (r:Int) (s:Int) (k:Int) _ _
+    (by simpa only [Int.natCast_one,Int.one_mul] using a.1)
+    (by simpa only [Int.natCast_one,Int.one_mul] using a.2)
+    b.1 b.2
+
+theorem actual_five_phase_second {k r s : Nat} (hr : 0<r) (hs : 0<s)
+    (cols : Fin (k*5)→Fin r×Fin s) (inj : Function.Injective cols) :
+    let w := phaseWeighted canonicalPhase (fun i=>(cols i).2.val) (List.finRange (k*5))
+    (r:Int)*w≤3*(k:Int)*(s:Int)*(r:Int)-5*(k:Int)*(k:Int) ∧
+    -((r:Int)*w)≤3*(k:Int)*(s:Int)*(r:Int)-5*(k:Int)*(k:Int) := by
+  let sw := fun i : Fin (k*5)=>((cols i).2,(cols i).1)
+  have si : Function.Injective sw := by
+    intro i j h
+    apply inj
+    exact Prod.ext (congrArg Prod.snd h) (congrArg Prod.fst h)
+  exact actual_five_phase_first hs hr sw si
+
+
+
+
+
+
+
+
+
+
+
+end Cubic590FivePhase
+
+
+namespace Cubic590NormWindow
+open Cubic590FivePhase
+
+theorem scaled_cancel_first {r s k w : Int} (sp : 0<s)
+    (h : 1000*(s*w)<407*(5*k)*r*s ∧ -(1000*(s*w))<407*(5*k)*r*s) :
+    1000*w<407*(5*k)*r ∧ -(1000*w)<407*(5*k)*r := by
+  constructor
+  · apply Int.lt_of_mul_lt_mul_left (a:=s) _ (Int.le_of_lt sp)
+    grind only
+  · apply Int.lt_of_mul_lt_mul_left (a:=s) _ (Int.le_of_lt sp)
+    grind only
+
+theorem actual_first_407 {k r s : Nat} (hk : 0<k) (hr : 0<r) (hs : 0<s)
+    (shape : (193:Int)*(r:Int)*(s:Int)<1000*(k:Int))
+    (cols : Fin (k*5)→Fin r×Fin s) (inj : Function.Injective cols) :
+    1000*actual_weighted_first cols<407*(5*(k:Int)*(r:Int)) ∧
+    -(1000*actual_weighted_first cols)<407*(5*(k:Int)*(r:Int)) := by
+  have h := actual_five_phase_first hr hs cols inj
+  have H := fixed_shape_capacity (r:Int) (s:Int) (k:Int) _ (by omega) shape h
+  have Q := scaled_cancel_first (s:=(s:Int)) (by omega) H
+  grind only
+
+def actual_weighted_second {k r s : Nat} (cols : Fin (k*5)→Fin r×Fin s) : Int :=
+  phaseWeighted canonicalPhase (fun i=>(cols i).2.val) (List.finRange (k*5))
+
+theorem actual_second_407 {k r s : Nat} (hk : 0<k) (hr : 0<r) (hs : 0<s)
+    (shape : (193:Int)*(r:Int)*(s:Int)<1000*(k:Int))
+    (cols : Fin (k*5)→Fin r×Fin s) (inj : Function.Injective cols) :
+    1000*actual_weighted_second cols<407*(5*(k:Int)*(s:Int)) ∧
+    -(1000*actual_weighted_second cols)<407*(5*(k:Int)*(s:Int)) := by
+  have h := actual_five_phase_second hr hs cols inj
+  have equiv : (193:Int)*(s:Int)*(r:Int)=193*(r:Int)*(s:Int) := by grind only
+  have sh : (193:Int)*(s:Int)*(r:Int)<1000*(k:Int) := by rwa [equiv]
+  have H := fixed_shape_capacity (s:Int) (r:Int) (k:Int)
+    (actual_weighted_second cols) (by omega) sh h
+  have Q := scaled_cancel_first (s:=(r:Int)) (by omega) H
+  grind only
+
+def rawSecondExponent {k r s : Nat} (cols : Fin (k*5)→Fin r×Fin s) : Int :=
+  ((List.finRange (k*5)).map (fun i=>(canonicalPhase i:Int)*((cols i).2.val:Int))).sum
+
+def sumSecond {k r s : Nat} (cols : Fin (k*5)→Fin r×Fin s) : Int :=
+  ((List.finRange (k*5)).map (fun i=>((cols i).2.val:Int))).sum
+
+theorem second_phase_centering {k r s : Nat} (cols : Fin (k*5)→Fin r×Fin s) :
+    actual_weighted_second cols=rawSecondExponent cols-2*sumSecond cols := by
+  unfold actual_weighted_second phaseWeighted rawSecondExponent sumSecond
+  let ixs := List.finRange (k*5)
+  have all (l : List (Fin (k*5))) :
+      (l.map (fun i=>((canonicalPhase i:Int)-2)*((cols i).2.val:Int))).sum =
+        (l.map (fun i=>(canonicalPhase i:Int)*((cols i).2.val:Int))).sum -
+        2*(l.map (fun i=>((cols i).2.val:Int))).sum := by
+    induction l with
+    | nil => simp
+    | cons i xs ih =>
+      simp only [List.map_cons,List.sum_cons,ih]
+      grind only
+  exact all ixs
+
+theorem norm_exponent_span_407 {k r s : Nat} (hk : 0<k) (hr : 0<r) (hs : 0<s)
+    (shape : (193:Int)*(r:Int)*(s:Int)<1000*(k:Int))
+    (a b : Fin (k*5)→Fin r×Fin s) (ia : Function.Injective a) (ib : Function.Injective b)
+    (same_cols_sum : sumSecond a=sumSecond b) :
+    500*(rawSecondExponent a-rawSecondExponent b)<407*(5*(k:Int)*(s:Int)) := by
+  have h1 := (actual_second_407 hk hr hs shape a ia).1
+  have h2 := (actual_second_407 hk hr hs shape b ib).2
+  rw [second_phase_centering,same_cols_sum] at h1
+  rw [second_phase_centering] at h2
+  omega
+
+private theorem int_perm_sum {xs ys : List Int} (p : xs.Perm ys) : xs.sum=ys.sum := by
+  induction p with
+  | nil => rfl
+  | cons x p ih => simp only [List.sum_cons,ih]
+  | swap a b xs => simp only [List.sum_cons]; omega
+  | trans p q hp hq => exact hp.trans hq
+
+theorem same_columns_sum_of_perm {k r s : Nat} (a b : Fin (k*5)→Fin r×Fin s)
+    (perm : ((List.finRange (k*5)).map a).Perm ((List.finRange (k*5)).map b)) :
+    sumSecond a=sumSecond b := by
+  have h := int_perm_sum (perm.map (fun i : Fin r×Fin s=>(i.2.val:Int)))
+  simpa only [sumSecond,List.map_map,Function.comp_def] using h
+
+theorem mapped_bijection_perm {n : Nat} {A : Type} (cols : Fin n→A) (v : Fin n→Fin n)
+    (inj : Function.Injective v) (surj : ∀ j, ∃ i, v i=j) :
+    ((List.finRange n).map (fun i=>cols (v i))).Perm ((List.finRange n).map cols) := by
+  have nd : ((List.finRange n).map v).Nodup := by
+    unfold List.Nodup
+    rw [List.pairwise_map]
+    exact List.Pairwise.imp (fun h h' => h (inj h')) (List.nodup_finRange n)
+  have pv : ((List.finRange n).map v).Perm (List.finRange n) := by
+    apply (List.perm_ext_iff_of_nodup nd (List.nodup_finRange n)).mpr
+    intro j
+    constructor
+    · intro h
+      exact List.mem_finRange j
+    · intro h
+      obtain ⟨i,e⟩:=surj j
+      exact List.mem_map.mpr ⟨i,List.mem_finRange i,e⟩
+  simpa only [List.map_map,Function.comp_def] using pv.map cols
+
+
+theorem norm_span_same_selected_minor {k r s : Nat} (hk : 0<k) (hr : 0<r) (hs : 0<s)
+    (shape : (193:Int)*(r:Int)*(s:Int)<1000*(k:Int))
+    (cols : Fin (k*5)→Fin r×Fin s) (inj : Function.Injective cols)
+    (v w : Fin (k*5)→Fin (k*5)) (vi : Function.Injective v) (wi : Function.Injective w)
+    (vs : ∀ j,∃ i,v i=j) (ws : ∀ j,∃ i,w i=j) :
+    500*(rawSecondExponent (fun i=>cols (v i))-rawSecondExponent (fun i=>cols (w i)))<
+      407*(5*(k:Int)*(s:Int)) := by
+  let a := fun i=>cols (v i)
+  let b := fun i=>cols (w i)
+  have pa := mapped_bijection_perm cols v vi vs
+  have pb := mapped_bijection_perm cols w wi ws
+  exact norm_exponent_span_407 hk hr hs shape a b (inj.comp vi) (inj.comp wi)
+    (same_columns_sum_of_perm a b (pa.trans pb.symm))
+
+#print axioms actual_first_407
+#print axioms actual_second_407
+#print axioms second_phase_centering
+#print axioms norm_exponent_span_407
+#print axioms norm_span_same_selected_minor
+
+end Cubic590NormWindow
