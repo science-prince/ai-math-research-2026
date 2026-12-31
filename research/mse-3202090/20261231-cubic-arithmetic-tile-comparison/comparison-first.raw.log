@@ -1,0 +1,44 @@
+CASE arith SHA256 fb94a1a566f7f9ddf48a1695cf427038db91edcdd1d8d7b02dc6574e021ba177 10038
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicArithTile.arithTile_bound' depends on axioms: [propext]
+'CubicArithTile.arithTile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.shiftedArith_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.shiftedArith_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.scaleSynthetic65' does not depend on any axioms
+'CubicArithTile.scaleSyntheticQuad' does not depend on any axioms
+ELAPSED 1.231727 EXIT 0
+CASE original SHA256 5a89daf04ce07bb73aae42d2c06dbc88284fe4a4b915ff6b86e820cb0687ecf9 10028
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicArithTile.arithTile_bound' depends on axioms: [propext]
+'CubicArithTile.arithTile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.shiftedArith_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.shiftedArith_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:166:27: error: Function expected at
+  shifted
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  65
+
+Hint: The identifier `shifted` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+'CubicArithTile.scaleSynthetic65' depends on axioms: [sorryAx]
+<stdin>:168:29: error: Function expected at
+  shifted
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  16835
+
+Hint: The identifier `shifted` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+'CubicArithTile.scaleSyntheticQuad' depends on axioms: [sorryAx]
+ELAPSED 1.172534 EXIT 1
