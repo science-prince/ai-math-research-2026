@@ -1,0 +1,21 @@
+2026-12-31, local exact checks, no remote job.
+
+PYTHON (deterministic DPLL, vertex cuts, >=2^m distinct cycles) EXIT 0
+m=3, n=15, weak UNSAT in 13 nodes; all <=3 vertex deletions connected; matching in red segments; 8 explicit different edge sets
+m=4, n=20, weak UNSAT in 13 nodes; all <=3 vertex deletions connected; matching in red segments; 16 explicit different edge sets
+m=5, n=25, weak UNSAT in 15 nodes; all <=3 vertex deletions connected; matching in red segments; 32 explicit different edge sets
+m=6, n=30, weak UNSAT in 17 nodes; all <=3 vertex deletions connected; matching in red segments; 64 explicit different edge sets
+m=7, n=35, weak UNSAT in 21 nodes; all <=3 vertex deletions connected; matching in red segments; 128 explicit different edge sets
+m=8, n=40, weak UNSAT in 27 nodes; all <=3 vertex deletions connected; matching in red segments; 256 explicit different edge sets
+m=9, n=45, weak UNSAT in 27 nodes; all <=3 vertex deletions connected; matching in red segments; 512 explicit different edge sets
+m=11, n=55, weak UNSAT in 39 nodes; all <=3 vertex deletions connected; matching in red segments; 2048 explicit different edge sets
+PASS
+
+NODE (exhaustive red-stable sets, vertex cuts) EXIT 0
+m=3 n=15 all 1364 stable subsets (empty included) audited; all 576 deletions of <=3 vertices connected; all vertex-neighbourhood 4-cuts verified; switch verified.
+m=4 n=20 all 15127 stable subsets (empty included) audited; all 1351 deletions of <=3 vertices connected; all vertex-neighbourhood 4-cuts verified; switch verified.
+m=5 n=25 all 167761 stable subsets (empty included) audited; all 2626 deletions of <=3 vertices connected; all vertex-neighbourhood 4-cuts verified; switch verified.
+PASS
+
+LEAN 4.33.1 Init (--stdin --threads=1) EXIT 0
+'SheehanWideParity.noWeak' does not depend on any axioms
