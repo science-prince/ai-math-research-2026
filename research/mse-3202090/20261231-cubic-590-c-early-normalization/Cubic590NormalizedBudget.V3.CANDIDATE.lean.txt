@@ -1,0 +1,256 @@
+import Cubic590TangentPotential
+import Cubic590ColumnWidth
+import ConcreteTaylor
+import Mathlib.Tactic
+
+noncomputable section
+namespace Cubic590NormalizedBudget
+
+open Cubic590Numeric Cubic590DiscreteTangentRows Cubic590TangentPotential
+open Cubic590ActualMoments Cubic590ColumnWidth
+open CubicMoment675ActualColumns (valCol momentValue)
+
+private theorem cast_sum {I : Type} (xs : List I) (f : I→Int) :
+    ((xs.map f).sum:ℝ)=(xs.map (fun i=>(f i:ℝ))).sum := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih => simp only [List.map_cons,List.sum_cons,Int.cast_add,ih]
+
+private theorem sum_div {I : Type} (xs : List I) (f : I→ℝ) (d : ℝ) :
+    (xs.map (fun i=>f i/d)).sum=(xs.map f).sum/d := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih => simp only [List.map_cons,List.sum_cons,ih,add_div]
+
+def rowMean : Rat := (rowUpper 0+2*rowUpper 1+2*rowUpper 2)/5
+
+def rowI {K : Nat} (i : Fin (K*5)) : ℝ :=
+  interp (phaseAt (i.val%5)) K (i.val/5)
+
+theorem per_row_normalized (r : Fin 3) (K : Nat) (hk : 9546<K) :
+    (rowTotal r K:ℝ)/(2*(K:ℝ)*1000000)≤(K:ℝ)*(rowUpper r:ℝ) := by
+  let d : ℝ := (table r 0:ℝ)-(table r 20:ℝ)
+  have d0 : 0≤d := by
+    apply sub_nonneg.mpr
+    exact_mod_cast (table_antitone r 0 20 (by decide))
+  have KP : (0:ℝ)<(K:ℝ) := by exact_mod_cast (by omega : 0<K)
+  have KL : (9546:ℝ)≤(K:ℝ) := by exact_mod_cast (by omega : 9546≤K)
+  have D : 0<2*(K:ℝ)*1000000 := by positivity
+  have orig := per_row_budget r K (by omega)
+  have h : (20:ℝ)*(rowTotal r K:ℝ)≤(K:ℝ)^2*(trapNum r:ℝ)+40*(K:ℝ)*d := by
+    dsimp only [d]
+    exact_mod_cast orig
+  have b0 : (rowTotal r K:ℝ)≤((K:ℝ)^2*(trapNum r:ℝ)+40*(K:ℝ)*d)/20 :=
+    (le_div_iff₀ (by norm_num : (0:ℝ)<20)).mpr (by simpa only [mul_comm] using h)
+  have b1 : (rowTotal r K:ℝ)/(2*(K:ℝ)*1000000)≤
+      (K:ℝ)*((trapNum r:ℝ)/40000000)+d/1000000 := by
+    apply (div_le_iff₀ D).mpr
+    refine b0.trans_eq ?_
+    ring
+  have hscale : (1:ℝ)≤(K:ℝ)/9546 :=
+    (le_div_iff₀ (by norm_num : (0:ℝ)<9546)).mpr (by simpa only [one_mul] using KL)
+  have hdebt := mul_le_mul_of_nonneg_left hscale (div_nonneg d0 (by norm_num : (0:ℝ)≤1000000))
+  have re : (rowUpper r:ℝ)=(trapNum r:ℝ)/40000000+d/(1000000*(9546:ℝ)) := by
+    have L := table_at_node r 0 (by decide : (0:Nat)≤20)
+    have U := table_at_node r 20 (by decide)
+    simp only [d,L,U,rowUpper,K0,Rat.cast_add,Rat.cast_sub,Rat.cast_mul,Rat.cast_div,
+      Rat.cast_intCast,Rat.cast_ofNat]
+  rw [re]
+  refine b1.trans (?_ : _≤_)
+  calc
+    _ ≤ (K:ℝ)*((trapNum r:ℝ)/40000000)+(d/1000000)*((K:ℝ)/9546) :=
+      add_le_add_left (by simpa only [mul_one] using hdebt) _
+    _ = _ := by ring
+
+theorem actual_interp_sum (K : Nat) (hK : 9546<K) :
+    ((List.finRange (K*5)).map (rowI (K:=K))).sum≤((K*5:Nat):ℝ)*(rowMean:ℝ) := by
+  let den : ℝ := 2*(K:ℝ)*1000000
+  let xs := List.finRange (K*5)
+  let f := fun i : Fin (K*5)=>Cubic645DiscreteRow.lerp (2*K) (table (phaseAt (i.val%5))) (40*(i.val/5))
+  have e : (xs.map (rowI (K:=K))).sum=(rowTotal 0 K:ℝ)/den+2*((rowTotal 1 K:ℝ)/den)+2*((rowTotal 2 K:ℝ)/den) := by
+    change (xs.map (fun i=>(f i:ℝ)/den)).sum=_
+    rw [sum_div,←cast_sum,show (xs.map f).sum=_ from actual_row_total_identity K]
+    push_cast
+    ring
+  rw [e]
+  have B0 := per_row_normalized 0 K hK
+  have B1 := mul_le_mul_of_nonneg_left (per_row_normalized 1 K hK) (by norm_num : (0:ℝ)≤2)
+  have B2 := mul_le_mul_of_nonneg_left (per_row_normalized 2 K hK) (by norm_num : (0:ℝ)≤2)
+  have H := add_le_add (add_le_add B0 B1) B2
+  refine H.trans_eq ?_
+  simp only [rowMean,Rat.cast_add,Rat.cast_mul,Rat.cast_div,Rat.cast_ofNat,Nat.cast_mul,Nat.cast_ofNat]
+  ring
+
+def halfWidth (R S m : Nat) : ℝ := (width R S m:ℝ)/2
+
+def ctr (R S m : Nat) : ℂ := (halfWidth R S m:ℂ)
+
+theorem halfWidth_positive (R S m : Nat) (hr : 35≤R) (hs : 1≤S) (hm : 0<m) :
+    0<halfWidth R S m :=
+  div_pos (by exact_mod_cast (width_positive R S m (by omega) hs hm)) (by norm_num)
+
+/-- Literal coordinate of a selected column. The identical inherited
+    centerW expression is related by rfl in the subsequent joint product. -/
+def centeredCol {N R S : Nat} (m : Nat) (cols : Fin N→Fin R×Fin S) (i : Fin N) : ℂ :=
+  (((cols i).1.val*m+(cols i).2.val:Nat):ℂ)-ctr R S m
+
+def vcol {N R S : Nat} (m : Nat) (cols : Fin N→Fin R×Fin S) (i : Fin N) : ℝ :=
+  ‖centeredCol m cols i‖/halfWidth R S m
+
+theorem vcol_nonnegative {N R S : Nat} (m : Nat) (cols : Fin N→Fin R×Fin S)
+    (wh : 0<halfWidth R S m) (i : Fin N) : 0≤vcol m cols i :=
+  div_nonneg (norm_nonneg _) wh.le
+
+theorem vcol_exact {N R S : Nat} (m : Nat) (cols : Fin N→Fin R×Fin S)
+    (wh : 0<halfWidth R S m) (i : Fin N) :
+    ‖centeredCol m cols i‖=halfWidth R S m*vcol m cols i := by
+  unfold vcol
+  field_simp [wh.ne'] <;> ring
+
+theorem literal_centered_col_eq {N R S : Nat}
+    (m : Nat) (cols : Fin N→Fin R×Fin S) (i : Fin N) :
+    centeredCol m cols i=((((signedCoord R S m (valCol cols i):Int):ℝ)/2:ℝ):ℂ) := by
+  change (((cols i).1.val*m+(cols i).2.val:Nat):ℂ)-Complex.ofReal (halfWidth R S m)=_
+  rw [←Complex.ofReal_natCast,←Complex.ofReal_sub]
+  apply congrArg Complex.ofReal
+  change ((↑((cols i).1.val*m+(cols i).2.val):ℝ)-halfWidth R S m)=_
+  rw [show valCol cols i=((cols i).1.val,(cols i).2.val) from rfl,signed_coordinate_doubled_actual]
+  unfold halfWidth
+  push_cast
+  ring
+
+private theorem absoluteValue_cast (R S m : Nat) (p : Nat×Nat) :
+    (absoluteValue R S m p:ℝ)=|(signedCoord R S m p:ℝ)| := by
+  unfold absoluteValue
+  rw [Int.natCast_natAbs,Int.cast_abs]
+
+theorem vcol_abs {N R S : Nat} (m : Nat) (cols : Fin N→Fin R×Fin S)
+    (wh : 0<halfWidth R S m) (i : Fin N) :
+    vcol m cols i=(absoluteValue R S m (valCol cols i):ℝ)/(width R S m:ℝ) := by
+  have Wp : (0:ℝ)<(width R S m:ℝ) := by
+    change 0<(width R S m:ℝ)/2 at wh
+    linarith only [wh]
+  unfold vcol
+  rw [literal_centered_col_eq,Complex.norm_real,Real.norm_eq_abs,abs_div,
+    abs_of_pos (by norm_num : (0:ℝ)<2),absoluteValue_cast]
+  unfold halfWidth
+  field_simp [Wp.ne'] <;> ring
+
+theorem vcol_one {N R S : Nat} (m : Nat) (cols : Fin N→Fin R×Fin S)
+    (wh : 0<halfWidth R S m) (i : Fin N) :
+    vcol m cols i≤1 := by
+  have Wp : (0:ℝ)<(width R S m:ℝ) := by
+    change 0<(width R S m:ℝ)/2 at wh
+    linarith only [wh]
+  rw [vcol_abs m cols wh i]
+  exact (div_le_one Wp).mpr (by exact_mod_cast selected_coordinate_abs_le_width m cols i)
+
+theorem vcol_square {N R S : Nat} (m : Nat) (cols : Fin N→Fin R×Fin S)
+    (wh : 0<halfWidth R S m) (i : Fin N) :
+    (vcol m cols i)^2=(momentValue R S m (valCol cols i):ℝ)/(width R S m:ℝ)^2 := by
+  rw [vcol_abs m cols wh i,absoluteValue_cast,div_pow,sq_abs]
+  congr 1
+  change (signedCoord R S m (valCol cols i):ℝ)^2=
+    ((signedCoord R S m (valCol cols i)*signedCoord R S m (valCol cols i):Int):ℝ)
+  simp only [Int.cast_mul,pow_two]
+
+private theorem normalized_width_debt (R S m : Nat) (hR : 35≤R) (hS : 1≤S)
+    (hm : 0<m) (sGate : (S:ℝ)≤(sPlus:ℝ)*(m:ℝ)) :
+    ((S:ℝ)-1)/(width R S m:ℝ)≤(sPlus:ℝ)/34 := by
+  have wp : (0:ℝ)<(width R S m:ℝ) := by
+    exact_mod_cast width_positive R S m (by omega) hS hm
+  have W : (34:ℝ)*(m:ℝ)≤(width R S m:ℝ) := by exact_mod_cast width_floor_34 R S m hR hS
+  have sp0 : (0:ℝ)≤(sPlus:ℝ) := Rat.cast_nonneg.mpr (by decide +kernel : (0:Rat)≤sPlus)
+  have east := mul_le_mul_of_nonneg_left W (div_nonneg sp0 (by norm_num : (0:ℝ)≤34))
+  have E : (sPlus:ℝ)*(m:ℝ)≤((sPlus:ℝ)/34)*(width R S m:ℝ) := by
+    convert east using 1 <;> ring
+  apply (div_le_iff₀ wp).mpr
+  exact (sub_le_self _ zero_le_one).trans (sGate.trans E)
+
+theorem ordered_column_moments {K R S : Nat} (m : Nat)
+    (cols : Fin (K*5)→Fin R×Fin S) (inj : Function.Injective cols)
+    (perm : Fin (K*5)→Fin (K*5)) (permInj : Function.Injective perm) (hR : 35≤R) (hS : 1≤S) (hSm : S≤m)
+    (sGate : (S:ℝ)≤(sPlus:ℝ)*(m:ℝ)) :
+    ((List.finRange (K*5)).map (fun i=>vcol m cols (perm i))).sum≤
+      (R:ℝ)*(S:ℝ)*(E0:ℝ) ∧
+    ((List.finRange (K*5)).map (fun i=>(vcol m cols (perm i))^2)).sum≤
+      (R:ℝ)*(S:ℝ)*(D0:ℝ) := by
+  let xs := List.finRange (K*5)
+  let pick := fun i : Fin (K*5)=>cols (perm i)
+  let U := fun i => absoluteValue R S m (valCol pick i)
+  let V := fun i => momentValue R S m (valCol pick i)
+  let W : ℝ := (width R S m:ℝ)
+  let d : ℝ := (S:ℝ)-1
+  let n : ℝ := (R:ℝ)*(S:ℝ)
+  have hm : 0<m := by omega
+  have wh := halfWidth_positive R S m hR hS hm
+  have wp : 0<W := by dsimp only [W]; exact_mod_cast width_positive R S m (by omega) hS hm
+  have n0 : 0≤n := by dsimp only [n]; positivity
+  have hi := normalized_abs_int_bound m pick (inj.comp permInj) hR hS
+  have hj := normalized_square_int_bound m pick (inj.comp permInj) hR hS hSm
+  have h : (68:ℝ)*((xs.map U).sum:ℝ)≤n*(35*W+33*d) := by
+    change 68*((xs.map U).sum:ℝ)≤(R:ℝ)*(S:ℝ)*(35*(width R S m:ℝ)+33*((S:ℝ)-1))
+    exact_mod_cast hi
+  have j : (102:ℝ)*((xs.map V).sum:ℝ)≤36*n*W^2 := by
+    change 102*((xs.map V).sum:ℝ)≤36*(R:ℝ)*(S:ℝ)*(width R S m:ℝ)^2
+    exact_mod_cast hj
+  have first_eq (i : Fin (K*5)) : vcol m cols (perm i)=(U i:ℝ)/W :=
+    vcol_abs m cols wh (perm i)
+  have second_eq (i : Fin (K*5)) : (vcol m cols (perm i))^2=(V i:ℝ)/W^2 :=
+    vcol_square m cols wh (perm i)
+  have HE : (E0:ℝ)=35/68+(sPlus:ℝ)/68 := by
+    simp only [E0,MR,Rat.cast_add,Rat.cast_mul,Rat.cast_sub,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat]
+    ring
+  have HD : (D0:ℝ)=36/102 := by
+    norm_num [D0,MR,Rat.cast_add,Rat.cast_mul,Rat.cast_sub,Rat.cast_div]
+  have s0 : (0:ℝ)≤(sPlus:ℝ) := Rat.cast_nonneg.mpr (by decide +kernel : (0:Rat)≤sPlus)
+  constructor
+  · rw [show (xs.map (fun i=>vcol m cols (perm i)))=(xs.map (fun i=>(U i:ℝ)/W))
+        from List.map_congr_left (fun i _=>first_eq i),sum_div,←cast_sum]
+    have bound := (le_div_iff₀ (by norm_num : (0:ℝ)<68)).mpr (by simpa only [mul_comm] using h)
+    have sD : d/W≤(sPlus:ℝ)/34 := normalized_width_debt R S m hR hS hm sGate
+    have sE : 35/68+(33/68:ℝ)*(d/W)≤(E0:ℝ) := by
+      rw [HE]
+      have HH := mul_le_mul_of_nonneg_left sD (by norm_num : (0:ℝ)≤33/68)
+      linarith only [HH,s0]
+    calc
+      _ ≤ (n*(35*W+33*d)/68)/W := div_le_div_of_nonneg_right bound wp.le
+      _ = n*(35/68+(33/68:ℝ)*(d/W)) := by field_simp [wp.ne'] <;> ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left sE n0
+  · rw [show (xs.map (fun i=>(vcol m cols (perm i))^2))=(xs.map (fun i=>(V i:ℝ)/W^2))
+        from List.map_congr_left (fun i _=>second_eq i),sum_div,←cast_sum]
+    have bound := (le_div_iff₀ (by norm_num : (0:ℝ)<102)).mpr (by simpa only [mul_comm] using j)
+    calc
+      _ ≤ (36*n*W^2/102)/W^2 := div_le_div_of_nonneg_right bound (sq_nonneg _)
+      _ = _ := by rw [HD]; field_simp [wp.ne'] <;> ring
+
+theorem ordered_column_penalty {K R S : Nat} (m : Nat)
+    (cols : Fin (K*5)→Fin R×Fin S) (inj : Function.Injective cols)
+    (perm : Fin (K*5)→Fin (K*5)) (permInj : Function.Injective perm) (hR : 35≤R) (hS : 1≤S) (hSm : S≤m)
+    (sGate : (S:ℝ)≤(sPlus:ℝ)*(m:ℝ)) (density : (R:ℝ)*(S:ℝ)≤((K*5:Nat):ℝ)*(Q0:ℝ)) :
+    (ca:ℝ)*((List.finRange (K*5)).map (fun i=>vcol m cols (perm i))).sum+
+    (cb:ℝ)*((List.finRange (K*5)).map (fun i=>(vcol m cols (perm i))^2)).sum≤
+      ((K*5:Nat):ℝ)*((Q0:ℝ)*((ca:ℝ)*(E0:ℝ)+(cb:ℝ)*(D0:ℝ))) := by
+  have A0 : (0:ℝ)≤(ca:ℝ) := Rat.cast_nonneg.mpr (by decide +kernel : (0:Rat)≤ca)
+  have B0 : (0:ℝ)≤(cb:ℝ) := Rat.cast_nonneg.mpr (by decide +kernel : (0:Rat)≤cb)
+  have E : (0:ℝ)≤(E0:ℝ) := Rat.cast_nonneg.mpr (by decide +kernel : (0:Rat)≤E0)
+  have D : (0:ℝ)≤(D0:ℝ) := Rat.cast_nonneg.mpr (by decide +kernel : (0:Rat)≤D0)
+  have P := add_nonneg (mul_nonneg A0 E) (mul_nonneg B0 D)
+  obtain ⟨a,b⟩ := ordered_column_moments m cols inj perm permInj hR hS hSm sGate
+  calc
+    _ ≤ (ca:ℝ)*((R:ℝ)*(S:ℝ)*(E0:ℝ))+(cb:ℝ)*((R:ℝ)*(S:ℝ)*(D0:ℝ)) :=
+      add_le_add (mul_le_mul_of_nonneg_left a A0) (mul_le_mul_of_nonneg_left b B0)
+    _ = (R:ℝ)*(S:ℝ)*((ca:ℝ)*(E0:ℝ)+(cb:ℝ)*(D0:ℝ)) := by ring
+    _ ≤ (((K*5:Nat):ℝ)*(Q0:ℝ))*((ca:ℝ)*(E0:ℝ)+(cb:ℝ)*(D0:ℝ)) :=
+      mul_le_mul_of_nonneg_right density P
+    _ = _ := by ring
+
+#print axioms per_row_normalized
+#print axioms actual_interp_sum
+#print axioms literal_centered_col_eq
+#print axioms vcol_one
+#print axioms vcol_square
+#print axioms ordered_column_moments
+#print axioms ordered_column_penalty
+
+end Cubic590NormalizedBudget
