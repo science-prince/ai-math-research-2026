@@ -1,0 +1,95 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+9dddb1088ec74a84a44b8f28a57b197a4c82fc5788836b8556b522db013818c9  -
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicInitSharedPhase.dpow_eq' depends on axioms: [propext]
+'CubicInitSharedPhase.passes_equation' depends on axioms: [propext, Quot.sound]
+'CubicInitSharedPhase.power_period' depends on axioms: [propext]
+'CubicInitSharedPhase.pass_period' depends on axioms: [propext]
+'CubicInitSharedPhase.lift_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.witness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.low_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.high_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.modulus_equals_base_rejected' depends on axioms: [propext]
+'CubicInitSharedPhase.missing_witness_rejected' depends on axioms: [propext]
+'CubicInitPhaseRows.dpow_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.pass_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.witness_q_congr' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.bits_spec' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.sample_valid' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_bit' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSparseLanes.mem_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSparseLanes.sample_sparse' depends on axioms: [propext]
+'CubicInitSparseLanes.sample_clipped' depends on axioms: [propext]
+'CubicInitPhaseBlock.factor_sound' depends on axioms: [propext]
+'CubicInitPhaseBlock.candidates_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseBlock.checkCover_mem' depends on axioms: [propext]
+'CubicInitPhaseBlock.phaseBlock_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSparsePhaseBlock.primeBits_keeps' depends on axioms: [propext, Quot.sound]
+'CubicInitSparsePhaseBlock.sparse_candidate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSparsePhaseBlock.sparseBlock_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+time: 1ms
+time: 3ms
+'CubicInitSparsePhaseBlock.readyNext64After512' depends on axioms: [propext]
+'CubicInitSparsePhaseBlock.checkedNext64After512' depends on axioms: [propext]
+'CubicInitSparsePhaseBlock.next64_after512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.matches_m' depends on axioms: [propext, Quot.sound]
+'CubicPhaseCoset.claim_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.project_bit' depends on axioms: [propext, Quot.sound]
+'CubicPhaseCoset.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.sample_good' depends on axioms: [propext]
+'CubicPhaseCoset.two_phase_projections' depends on axioms: [propext]
+'CubicPhaseCoset.sample_all_twenties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.wrong_divisor_rejected' depends on axioms: [propext]
+'CubicPhaseCoset.wrong_order_rejected' depends on axioms: [propext]
+'CubicPhaseRefined.andFold_contains' depends on axioms: [propext, Quot.sound]
+'CubicPhaseRefined.refined_bad_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseRefined.sparse_refined_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseRefined.residual_rows_valid' depends on axioms: [propext]
+'CubicPhaseRefined.exact_refined_residues' does not depend on any axioms
+'CubicPhaseRefined.three_refined_lifts' depends on axioms: [propext]
+'CubicPhaseRefined.middle_branch_needed' depends on axioms: [propext]
+'CubicPhaseRefined.width64_refined_check' depends on axioms: [propext]
+'CubicPhaseRefined.next64_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.odd_proper_divisor_three_mul_le' depends on axioms: [propext, Quot.sound]
+'CubicEvenPrimitiveOrder.power_lt_of_exponent_third' depends on axioms: [propext, Quot.sound]
+'CubicEvenPrimitiveOrder.power_residue_reduces' depends on axioms: [propext]
+'CubicEvenPrimitiveOrder.exact_positive_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.period_dvd_p_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.aux_residue_when_dvd_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.odd_power_one_mod_five' depends on axioms: [propext, Quot.sound]
+'CubicEvenPrimitiveOrder.five_dvd_period_forces_base_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.odd_solution_negative_fixture' depends on axioms: [propext]
+'CubicEvenPrimitiveOrder.five_mask_strict_fixture' depends on axioms: [propext]
+<stdin>:1061:16: warning: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CubicEvenOrderMasks.power_one_at_gcd_of_periods' depends on axioms: [propext, Quot.sound]
+'CubicEvenOrderMasks.gcd_only_needs_base_residue' depends on axioms: [propext, Quot.sound]
+'CubicEvenOrderMasks.orderAux_lookup_pos_index' depends on axioms: [propext, Quot.sound]
+'CubicEvenOrderMasks.gcd_index_is_odd_divisor' depends on axioms: [propext, Quot.sound]
+'CubicEvenOrderMasks.orderAuxMask_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenOrderMasks.seventeen_strict_fixture' depends on axioms: [propext]
+'CubicEvenOrderMasks.lookup_requires_enabled_phase_fixture' does not depend on any axioms
+time: 86ms
+time: 25ms
+time: 30ms
+'CubicLinkedOrderPilot.orderMask_phase_transport' depends on axioms: [propext, Quot.sound]
+'CubicLinkedOrderPilot.old_and_order_mask_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLinkedOrderPilot.oldCoarseExact' depends on axioms: [propext]
+'CubicLinkedOrderPilot.sample_periods_ready' does not depend on any axioms
+'CubicLinkedOrderPilot.exact_pre_tail_counts' depends on axioms: [propext]
+'CubicLinkedOrderPilot.unchanged_old_coarse_lifts_new_counts' depends on axioms: [propext]
+ELAPSED=25.484
+EXIT=0
