@@ -1,0 +1,47 @@
+Exact local reruns, 2026-12-31. No network jobs.
+
+PYTHON 3 (general adjacency/matching branching), EXIT 0
+h=3 n=18 edges=27 F=3 pure odd cuts=[3, 3, 3, 3] odd sizes=[1, 1, 3, 3, 3, 3] every one-edge restoration works
+  14 perfect matchings; fixed P has 6 unextendable second matchings; minimum overlap=1; honest FR triple independently verified
+h=5 n=22 edges=33 F=5 pure odd cuts=[5, 5, 5, 5] odd sizes=[1, 1, 3, 3, 5, 5] every one-edge restoration works
+  41 perfect matchings; fixed P has 8 unextendable second matchings; minimum overlap=1; honest FR triple independently verified
+  P = [(0, 12), (1, 3), (2, 14), (4, 13), (5, 15), (6, 17), (7, 9), (8, 19), (10, 18), (11, 20), (16, 21)]
+  bad Q = [(0, 1), (2, 14), (3, 4), (5, 15), (6, 7), (8, 19), (9, 10), (11, 20), (12, 13), (16, 21), (17, 18)]
+  good Q = [(0, 1), (2, 3), (4, 5), (6, 7), (8, 9), (10, 11), (12, 13), (14, 15), (16, 21), (17, 18), (19, 20)]
+  good R = [(0, 1), (2, 3), (4, 13), (5, 6), (7, 8), (9, 10), (11, 20), (12, 16), (14, 15), (17, 21), (18, 19)]
+  exhaustive fixed-P deletion test: 562 subsets below 5 all succeed; 6 blockers among 462 five-subsets
+h=7 n=26 edges=39 F=7 pure odd cuts=[7, 7, 7, 7] odd sizes=[1, 1, 3, 3, 7, 7] every one-edge restoration works
+  90 perfect matchings; fixed P has 8 unextendable second matchings; minimum overlap=1; honest FR triple independently verified
+h=9 n=30 edges=45 F=9 pure odd cuts=[9, 9, 9, 9] odd sizes=[1, 1, 3, 3, 9, 9] every one-edge restoration works
+  215 perfect matchings; fixed P has 8 unextendable second matchings; minimum overlap=1; honest FR triple independently verified
+h=11 n=34 edges=51 F=11 pure odd cuts=[11, 11, 11, 11] odd sizes=[1, 1, 3, 3, 11, 11] every one-edge restoration works
+  541 perfect matchings; fixed P has 8 unextendable second matchings; minimum overlap=1; honest FR triple independently verified
+h=15 n=42 edges=63 F=15 pure odd cuts=[15, 15, 15, 15] odd sizes=[1, 1, 3, 3, 15, 15] every one-edge restoration works
+h=21 n=54 edges=81 F=21 pure odd cuts=[21, 21, 21, 21] odd sizes=[1, 1, 3, 3, 21, 21] every one-edge restoration works
+h=31 n=74 edges=111 F=31 pure odd cuts=[31, 31, 31, 31] odd sizes=[1, 1, 3, 3, 31, 31] every one-edge restoration works
+PASS; time=0.404s
+
+NODE (independent cycle masks/ports), EXIT 0
+h=3 n=18 P∩Q=3 perfect matchings=14 blocked Q=6 tight cuts=25, tight Q=3, all tight Q extend
+all 562 subsets of P of size <5 avoidable; exactly 6 size-5 blockers
+h=5 n=22 P∩Q=5 perfect matchings=41 blocked Q=8 tight cuts=27, tight Q=9, all tight Q extend
+h=7 n=26 P∩Q=7 perfect matchings=90 blocked Q=8 tight cuts=30, tight Q=14, all tight Q extend
+h=9 n=30 P∩Q=9 perfect matchings=215 blocked Q=8 tight cuts=34, tight Q=18, all tight Q extend
+h=11 n=34 P∩Q=11 perfect matchings=541 blocked Q=8 tight cuts=38, tight Q=22, all tight Q extend
+h=15 n=42 P∩Q=15 connected deletion; exact cut and Tutte witness
+h=21 n=54 P∩Q=21 connected deletion; exact cut and Tutte witness
+h=31 n=74 P∩Q=31 connected deletion; exact cut and Tutte witness
+PASS; time=3.549s
+
+LEAN 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6), --stdin --threads=1, EXIT 0; only finite/arithmetic support, no graph theorem.
+'FanRaspaudCapacity.oddCutMixedCapacity' depends on axioms: [propext, Quot.sound]
+'FanRaspaudCapacity.onlyOneCyclePairNearMinimum' depends on axioms: [propext, Quot.sound]
+'FanRaspaudCapacity.oneCyclePairExcess' depends on axioms: [propext, Quot.sound]
+'FanRaspaudCapacity.slackIdentity' depends on axioms: [propext, Quot.sound]
+'FanRaspaudCapacity.nearDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanRaspaudCapacity.noMissingCycleIncidences' depends on axioms: [propext, Quot.sound]
+'FanRaspaudCapacity.noAllTightBlocker' depends on axioms: [propext, Quot.sound]
+'FanRaspaudCapacity.noLooseMixedBlocker' depends on axioms: [propext, Quot.sound]
+'FanRaspaudCapacity.noOneLoosePureBlocker' depends on axioms: [propext, Quot.sound]
+'FanRaspaudCapacity.sharpOrder' depends on axioms: [propext, Quot.sound]
+'FanRaspaudCapacity.uniform68' depends on axioms: [propext, Quot.sound]
