@@ -1,0 +1,15 @@
+YAML exact single branch/job Gen1 large, Bash -n, Python compile, manifest OK
+Existing axiom-audit fixture parsed: ConcreteTaylor 7
+Existing axiom-audit fixture parsed: ConcreteLogEndpoint 4
+Existing axiom-audit fixture parsed: Cubic645EndpointNumerics 25
+Existing axiom-audit fixture parsed: Cubic645SymbolicTaylor 2
+Known raw V1 failure fixture was rejected: Cubic645RealScalars 14 ['sorryAx']
+Existing axiom-audit fixture parsed: Cubic645SymbolicTangent 1
+Existing axiom-audit fixture parsed: Cubic645Barycentric 5
+Exact 8 source hashes, imports, explicit named audits verified
+Synthetic audit rejects duplicate, missing name, unexpected name, forbidden axiom
+No network/no Lean replay/no CI: static checks only
+04a5f691f2382dd583db07a7a26f15adc3d5977a298a687bc8f844c56d921bc7 config.CANDIDATE.yml
+0d2c5a513fb47b5463236aa4afb1e4b5f8331017d281021f93eba2c8162625dc freeze.json
+73efa9e07c8e8e1295dbb96df58e8cc48bce433414868bd85e55bcf74be1dbed prepare.py
+789fe0246e56d220fbb793517bf794277a3610a0b15aaa53ae1ef50890323156 run.sh
