@@ -1,0 +1,50 @@
+INPUT_SHA256=2c1d82bea0fdb4896aff1b46a262ac6b049799db3bd13c0cd9c08a994839a9d8
+'Cubic645Quantile.floorPrefix_eq_rangeSum' depends on axioms: [propext]
+'Cubic645Quantile.floorPrefix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.floorPrefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.six_strip_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.prefixCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.prefix_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.deficit_succ' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.support_integral' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.twice_deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.cap_sum_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.cap_sum_ge_floorPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.fst_count_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.injected_projection_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.reflect_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.reflect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.strip_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.actual_strip_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:451:28: warning: This simp argument is unused:
+  Int.natCast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phaseWeighted, phaseDelta, phaseTop, phaseBottom, List.map_cons, List.sum_cons, List.filter_cons,
+    h0] at step ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:459:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (List.filter (fun i => ?p (↑i % 6)) (List.finRange (?k * 6))).length
+in the target expression
+  (List.filter (fun i => decide (6 - j ≤ ↑i % 6)) (List.finRange (k * 6))).length = k * j
+
+k j : Nat
+h : j = 1 ∨ j = 2 ∨ j = 3
+⊢ (List.filter (fun i => decide (6 - j ≤ ↑i % 6)) (List.finRange (k * 6))).length = k * j
+<stdin>:471:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (List.filter (fun i => ?p (↑i % 6)) (List.finRange (?k * 6))).length
+in the target expression
+  (List.filter (fun i => decide (↑i % 6 < j)) (List.finRange (k * 6))).length = k * j
+
+k j : Nat
+h : j = 1 ∨ j = 2 ∨ j = 3
+⊢ (List.filter (fun i => decide (↑i % 6 < j)) (List.finRange (k * 6))).length = k * j
+'Cubic645SixPhase.six_phase_count' depends on axioms: [propext, Quot.sound]
+'Cubic645SixPhase.six_phase_fin_count' depends on axioms: [propext, Quot.sound]
+'Cubic645SixPhase.six_phase_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SixPhase.canonical_top_count' depends on axioms: [sorryAx]
+'Cubic645SixPhase.canonical_bottom_count' depends on axioms: [sorryAx]
+'Cubic645SixPhase.actual_six_phase_first' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645SixPhase.actual_six_phase_second' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ACTUAL_EXIT=1 NANOSEC=6593805279
