@@ -1,0 +1,122 @@
+{
+  "job": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/757/workflows/be5219f7-3915-4097-a013-4834b211a2e6/jobs/64",
+  "pipeline": 757,
+  "job_number": 64,
+  "commit": "ab3d872f3b7cd544334dac17505f263f185b9afa",
+  "parent": "c6ef7b38ae132fc2504df6e5c8d53fbdce4eca36",
+  "manifest_archive": "20d0637b53956e16cc39bfd877af7161ea6df7dc",
+  "trigger": "2026-12-31T11:30:49.115Z",
+  "single_nonforce": true,
+  "status": "Passed",
+  "job_elapsed_ui": "5m 13s",
+  "main_elapsed_ui": "5m 7s",
+  "provider_main_start": "2026-12-31T11:31:07Z",
+  "provider_main_finish": "2026-12-31T11:36:14Z",
+  "main_exit": 0,
+  "worked_on_public_repository_only": true,
+  "plan": "Free",
+  "billing": {
+    "before_used": 5655,
+    "after_used": 5760,
+    "budget": 30000,
+    "org_delta": 105,
+    "remaining": 24240,
+    "not_itemized": true
+  },
+  "worker": {
+    "count": 41,
+    "audits": 707,
+    "terminal": "Cubic645FullAnalytic.q_upper_even_645",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "raw_main_bytes": 35653,
+    "raw_main_sha256": "2ddaea51b5950850fadfa5654790992f2ae14374ab86bafb94e78dda7d16a69e",
+    "module_status_bytes": 57314,
+    "module_status_sha256": "b5e8eddfa199fbda194ef8994017017b287e371990e965f6fc3acd96bab2b74f",
+    "status_artifact_url": "https://output.circle-artifacts.com/output/job/555016b4-1fc8-463b-b828-d8e7a30f7b81/artifacts/0/ci/deeper-645-geometry-first-20261231/verdicts/modules/module-status.json",
+    "closed": true
+  },
+  "scope": {
+    "old_strict_cutoff": 592704000,
+    "new_strict_cutoff": 268336125,
+    "old_grid_slots": 24695999,
+    "new_grid_slots": 11180671,
+    "remaining_grid_slots": 11180095,
+    "accepted_finite_slots": 576,
+    "analytic_only": true,
+    "no_full_H1_or_official_stock_acceptance": true
+  },
+  "new_module_results": [
+    {
+      "module": "Cubic645GeometryBudget",
+      "source_sha256": "b627e5326513aa4ac78b0e4332591c40494f7de445adf6075b51f4ee3f72eed1",
+      "source_bytes": 8575,
+      "raw_sha256": "c48145e5709cf76d5c384d10c31db5ac83e82eea9bdb34703132e32d7633280c",
+      "raw_bytes": 1332,
+      "olean_bytes": 628632,
+      "nanoseconds": 5476927582,
+      "audit_names": [
+        "Cubic645GeometryBudget.width_div_K",
+        "Cubic645GeometryBudget.width_over_K_exp",
+        "Cubic645GeometryBudget.first_radius_scale",
+        "Cubic645GeometryBudget.error_secondG",
+        "Cubic645GeometryBudget.denominator_debt"
+      ]
+    },
+    {
+      "module": "Cubic645Terminal",
+      "source_sha256": "98345b034a21bf1ce6c7666e918c98366ce4971ea7ff999170d572c6db2b314a",
+      "source_bytes": 4070,
+      "raw_sha256": "0463d50548de7e20a6d1436ccacab2c8e33f0115827beb858b3e0d01fcd8fe5f",
+      "raw_bytes": 101,
+      "olean_bytes": 300552,
+      "nanoseconds": 4474962995,
+      "audit_names": [
+        "Cubic645Terminal.terminal_contradiction"
+      ]
+    },
+    {
+      "module": "Cubic645RootScales",
+      "source_sha256": "5e604d367ff927d03b1902bc1fef40def590eafcc4940a61d9450b5e13800498",
+      "source_bytes": 8340,
+      "raw_sha256": "bac501b21db30eea29a82663c2d14333965d7ae8818a5d9a04e6f38ac7ef9bbb",
+      "raw_bytes": 819,
+      "olean_bytes": 722496,
+      "nanoseconds": 6930863874,
+      "audit_names": [
+        "Cubic645RootScales.actual_roots_645",
+        "Cubic645RootScales.actual_root_parameter",
+        "Cubic645RootScales.root_inverse_scale",
+        "Cubic645RootScales.exact_small_ell_bound",
+        "Cubic645RootScales.exact_root_upper_logs"
+      ]
+    },
+    {
+      "module": "Cubic645Gamma",
+      "source_sha256": "584acf5404217bc8e2e12cc43e75705c4013d081317963ef7dce530b02c72bcb",
+      "source_bytes": 7335,
+      "raw_sha256": "8b9a35f00b6f2d6d63853dfced9fcc9c0a720845a8dc6c70eacc037c63265de6",
+      "raw_bytes": 269,
+      "olean_bytes": 593312,
+      "nanoseconds": 6529388119,
+      "audit_names": [
+        "Cubic645Gamma.actual_m_threshold"
+      ]
+    },
+    {
+      "module": "Cubic645FullAnalytic",
+      "source_sha256": "4ece86b8c43f25ddf468ae6d63e1caf52c034507af3ca7fdf6522198542eff03",
+      "source_bytes": 9685,
+      "raw_sha256": "773aea4e4abcd2b8a1ca7e107bd8c32ba6cf48701dcad0f60a994f440e8f3b23",
+      "raw_bytes": 283,
+      "olean_bytes": 838016,
+      "nanoseconds": 5827337290,
+      "audit_names": [
+        "Cubic645FullAnalytic.q_upper_even_645"
+      ]
+    }
+  ]
+}

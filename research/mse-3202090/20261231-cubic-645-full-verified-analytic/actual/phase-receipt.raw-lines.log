@@ -1,0 +1,26 @@
+FrozenFileBytes ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=606923991
+LeanDownload ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=2047481751
+LeanUnpack ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=8515235909
+ACTUAL_STAGE_ACCEPTED {"id": "PureGeometryDeps", "actual_pass": true, "modules": ["Cubic645EndpointNumerics", "Cubic645ActualRowBudget", "Cubic645SymbolicTaylor", "Cubic645SymbolicTangent", "Cubic645Barycentric", "Cubic645PortablePotential", "Cubic645MomentBase", "Cubic645ColumnMoment", "Cubic645NormalizationAlgebra", "CubicVerifiedRoots", "Cubic645JointAlgebra", "Cubic645GeometryAlgebra", "Cubic645NormInterface", "Cubic645QuantileLaurentNorm", "Cubic645JointArch", "Cubic645CenteredNorm"], "count": 587}
+LAZY_GEOMETRY_16_PURE_DEPS_ACCEPTED=1; Mathlib not yet started
+PureGeometryFoundation ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=88741421945
+LAZY_GEOMETRY_16_PURE_DEPS_ACCEPTED=1; Mathlib not yet started
+FormalConjecturesPin ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=248255434
+MathlibCache ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=80425440424
+PACKAGE mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PACKAGE plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+PACKAGE LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+PACKAGE importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+PACKAGE proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+PACKAGE aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+PACKAGE Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+PACKAGE batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+PACKAGE Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+ACTUAL_STAGE_ACCEPTED {"id": "GeometryBudget", "actual_pass": true, "modules": ["Cubic645Geometry", "ConcreteLogEndpoint", "ConcreteTaylor", "Cubic645RealScalars", "Cubic645TangentPotential", "ConcreteRoots", "ConcreteMinorSandwich", "Cubic645NormalizedBudget", "Cubic645RealJoint", "CubicPlain840RealLog", "Cubic645WeightedUpper", "Cubic645GeometryBudget"], "count": 67}
+ACTUAL_STAGE_ACCEPTED {"id": "Terminal", "actual_pass": true, "modules": ["Cubic645GrowthAlgebra", "Cubic645Growth", "Cubic645TerminalAlgebra", "Cubic645Terminal"], "count": 9}
+ACTUAL_STAGE_ACCEPTED {"id": "RootScales", "actual_pass": true, "modules": ["CubicThresholdConjugates", "CubicPlain840LogBounds", "Cubic645RootScales"], "count": 15}
+ACTUAL_STAGE_ACCEPTED {"id": "Gamma", "actual_pass": true, "modules": ["CubicVerifiedGammaFromRoots", "Cubic645GammaNorm", "Cubic645Gamma"], "count": 20}
+ACTUAL_STAGE_ACCEPTED {"id": "FullAnalytic", "actual_pass": true, "modules": ["Cubic645TailScalingAlgebra", "Cubic645ErrorScale", "Cubic645FullAnalytic"], "count": 9}
+ACTUAL_CLOSED_LEAN_645=1 TARGET=Cubic645FullAnalytic.q_upper_even_645 MODULES=41 STANDARD_AUDITS=707; no finite/H1/official-stock claim
+MathlibLazySuffix ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=116966435338
+ACTUAL_CLOSED_LEAN_645=1 TARGET=Cubic645FullAnalytic.q_upper_even_645 MODULES=41 STANDARD_AUDITS=707; no finite/H1/official-stock claim
