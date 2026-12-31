@@ -1,0 +1,16 @@
+START_LEAN_MODULE=ConcreteTaylor TIME_CAP=12.000s
+{"module": "ConcreteTaylor", "exit": 0, "seconds": 5.427683, "audit_lines": 7, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=ConcreteLogEndpoint TIME_CAP=12.000s
+{"module": "ConcreteLogEndpoint", "exit": 0, "seconds": 3.573138, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic645EndpointNumerics TIME_CAP=12.000s
+{"module": "Cubic645EndpointNumerics", "exit": 0, "seconds": 3.523264, "audit_lines": 25, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic645SymbolicTaylor TIME_CAP=12.000s
+{"module": "Cubic645SymbolicTaylor", "exit": 0, "seconds": 1.166947, "audit_lines": 2, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic645RealScalars TIME_CAP=15.000s
+{"module": "Cubic645RealScalars", "exit": 0, "seconds": 4.775803, "audit_lines": 14, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590Numeric TIME_CAP=20.000s
+{"module": "Cubic590Numeric", "exit": 0, "seconds": 1.918561, "audit_lines": 8, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590RealScalars TIME_CAP=23.000s
+{"module": "Cubic590RealScalars", "exit": 0, "seconds": 3.923338, "audit_lines": 11, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+SCALAR_590_A_ACCEPTED=1; only numeric and real scalar bridges, no complete 590 bound, finite range or official stock claim.
+Scalar590Only ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=25569977564
