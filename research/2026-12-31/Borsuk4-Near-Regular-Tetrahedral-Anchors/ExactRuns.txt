@@ -1,0 +1,66 @@
+N107 exact local checks, 2026-12-31. No remote CI or official original-verifier claim.
+Fresh official main 91b0b0c151942a7c696af550af437222c5583ad6.
+Exact residual proof and next R1 absent. Exact open PR search and personal
+Borsuk/N107 searches found no same-target match.
+
+Python exact clipping and independent rank-three completeness, embedded
+certificate equivalent to reading certificate.json:
+0 vertices 34 incident lines 86 squared maximum 350591430276199783801/351472805721664000000 upward 1246865421/1250000000
+1 vertices 42 incident lines 84 squared maximum 550622319030400710524827516038417/554028742284128850511878400000000 upward 4969257703/5000000000
+
+real	0m0.173s
+user	0m0.122s
+sys	0m0.049s
+EXIT=0
+
+Independent Node v24.24.0: all rational four-wall systems, then direct
+permutation distances (rather than relying on the rearrangement formula):
+{
+  j: 0,
+  cutRows: 27,
+  systems: 17550,
+  vertices: 34,
+  checks: 14280,
+  squaredMaximum: '350591430276199783801/351472805721664000000'
+}
+{
+  j: 1,
+  cutRows: 26,
+  systems: 14950,
+  vertices: 42,
+  checks: 5418,
+  squaredMaximum: '550622319030400710524827516038417/554028742284128850511878400000000'
+}
+
+real	0m1.409s
+user	0m1.577s
+sys	0m0.384s
+EXIT=0
+
+Lean 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,
+LocalAudit.lean via --stdin --threads=1, outer 70s timeout. The listed
+vertices are exactly the homogeneous vertices from the Python check.
+'RegularAnchorAudit.lens_coeff' does not depend on any axioms
+'RegularAnchorAudit.height_cap' does not depend on any axioms
+'RegularAnchorAudit.polar_gap' does not depend on any axioms
+'RegularAnchorAudit.perturb_budget' does not depend on any axioms
+'RegularAnchorAudit.global_constant' does not depend on any axioms
+'RegularAnchorAudit.vertexCounts' does not depend on any axioms
+'RegularAnchorAudit.c0' does not depend on any axioms
+'RegularAnchorAudit.c6' does not depend on any axioms
+'RegularAnchorAudit.c12' does not depend on any axioms
+'RegularAnchorAudit.c18' does not depend on any axioms
+'RegularAnchorAudit.c24' does not depend on any axioms
+'RegularAnchorAudit.c30' does not depend on any axioms
+'RegularAnchorAudit.p0' does not depend on any axioms
+'RegularAnchorAudit.p6' does not depend on any axioms
+'RegularAnchorAudit.p12' does not depend on any axioms
+'RegularAnchorAudit.p18' does not depend on any axioms
+'RegularAnchorAudit.p24' does not depend on any axioms
+'RegularAnchorAudit.p30' does not depend on any axioms
+'RegularAnchorAudit.p36' does not depend on any axioms
+
+real	0m27.691s
+user	0m26.636s
+sys	0m0.935s
+EXIT=0
