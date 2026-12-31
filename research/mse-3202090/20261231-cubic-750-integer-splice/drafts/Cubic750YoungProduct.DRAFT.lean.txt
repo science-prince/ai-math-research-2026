@@ -1,0 +1,135 @@
+import ConcreteLogEndpoint
+import Mathlib.Tactic
+
+/- Unrun ordered-field adapter for the verified integer moments.
+   It is independent of the determinant modules and the finite sieve. -/
+noncomputable section
+namespace Cubic750YoungProduct
+
+private theorem listSumLe {I : Type} (xs : List I) (f g : I→ℝ)
+    (h : ∀ a, f a≤g a) : (xs.map f).sum≤(xs.map g).sum := by
+  induction xs with
+  | nil => simp
+  | cons a as ih =>
+    simpa only [List.map_cons,List.sum_cons] using add_le_add (h a) ih
+
+private theorem sum4 {I : Type} (xs : List I) (f g h j : I→ℝ)
+    (A B C D E : ℝ) :
+    (xs.map (fun i=>A*f i+B*g i+C*h i+D*j i+E)).sum =
+      A*(xs.map f).sum+B*(xs.map g).sum+C*(xs.map h).sum+D*(xs.map j).sum+
+        (xs.length:ℝ)*E := by
+  induction xs with
+  | nil => simp
+  | cons i is ih =>
+    simp only [List.map_cons,List.sum_cons,List.length_cons,Nat.cast_succ,ih]
+    ring
+
+theorem pointwise (u w : ℝ) :
+    2*u*w≤(19/55:ℝ)*w+(10/11:ℝ)*w^2+
+      (11/10:ℝ)*(u-1/2)^2+(18/25:ℝ)*(u-1/2)+(810/6875:ℝ) := by
+  nlinarith only [sq_nonneg (11*(u-1/2)-10*(w-9/25))]
+
+theorem weighted_second {I : Type} (xs : List I) (u w : I→ℝ)
+    (centered : (xs.map (fun i=>u i-1/2)).sum=0)
+    (variance : (xs.map (fun i=>(u i-1/2)^2)).sum≤(417/5000:ℝ)*(xs.length:ℝ))
+    (m2 : (xs.map w).sum≤(9/25:ℝ)*(xs.length:ℝ))
+    (m4 : (xs.map (fun i=>(w i)^2)).sum≤(113/500:ℝ)*(xs.length:ℝ)) :
+    (xs.map (fun i=>2*u i*w i)).sum≤(27/50:ℝ)*(xs.length:ℝ) := by
+  have h1 := listSumLe xs (fun i=>2*u i*w i) _ (fun i=>pointwise (u i) (w i))
+  rw [sum4,centered,mul_zero,add_zero] at h1
+  have a2 := mul_le_mul_of_nonneg_left m2 (show (0:ℝ)≤19/55 by norm_num)
+  have a4 := mul_le_mul_of_nonneg_left m4 (show (0:ℝ)≤10/11 by norm_num)
+  have av := mul_le_mul_of_nonneg_left variance (show (0:ℝ)≤11/10 by norm_num)
+  have n0 : (0:ℝ)≤(xs.length:ℝ) := Nat.cast_nonneg _
+  linarith only [h1,a2,a4,av,n0]
+
+theorem exp_endpoint : (27/50:ℝ)*Real.exp (3/5)<1 := by
+  have E := CubicConcreteLogEndpoint.exp_split_upper14 (3/5:ℝ) 1
+    (by decide) (by norm_num) (by norm_num)
+  have D : CubicConcreteLogEndpoint.upper14 (3/5:ℝ)<50/27 := by
+    norm_num [CubicConcreteLogEndpoint.upper14,CubicConcreteLogEndpoint.partial14,
+      Finset.sum_range_succ,Nat.factorial_succ]
+  have E' : Real.exp (3/5:ℝ)≤CubicConcreteLogEndpoint.upper14 (3/5:ℝ) := by
+    simpa using E
+  nlinarith only [E'.trans_lt D]
+
+private theorem list_prod_nonneg {I : Type} (f : I→ℝ) (h : ∀ i,0≤f i) (xs : List I) :
+    0≤(xs.map f).prod := by
+  induction xs with
+  | nil => simp
+  | cons a as ih => simpa only [List.map_cons,List.prod_cons] using mul_nonneg (h a) ih
+
+private theorem product_le_exp_sum {I : Type} (xs : List I) (f z : I→ℝ)
+    (nf : ∀ i,0≤f i) (le : ∀ i, f i≤Real.exp (z i)) :
+    (xs.map f).prod≤Real.exp ((xs.map z).sum) := by
+  induction xs with
+  | nil => simp
+  | cons a as ih =>
+    simp only [List.map_cons,List.prod_cons,List.sum_cons,Real.exp_add]
+    exact mul_le_mul (le a) ih (list_prod_nonneg f nf as) (Real.exp_pos _).le
+
+private theorem halfLogPoint (v : ℝ) (hv : 0≤v) :
+    v≤Real.exp ((v^2/(27/50:ℝ)-8/5)/2) := by
+  let C : ℝ := 27/50
+  have C0 : 0<C := by norm_num [C]
+  have hC : C≤Real.exp (-3/5) := by
+    rw [Real.exp_neg,←one_div]
+    apply (le_div_iff₀ (Real.exp_pos _)).mpr
+    exact exp_endpoint.le
+  have e1 := Real.add_one_le_exp (v^2/C-1)
+  have lin : v^2 ≤ C*Real.exp (v^2/C-1) := by
+    have id : C*((v^2/C-1)+1)=v^2 := by field_simp [C0.ne'] <;> ring
+    rw [←id]
+    exact mul_le_mul_of_nonneg_left e1 C0.le
+  have e2 := mul_le_mul_of_nonneg_right hC (Real.exp_pos (v^2/C-1)).le
+  have sq : v^2≤(Real.exp ((v^2/C-8/5)/2))^2 := calc
+    _ ≤ Real.exp (-3/5)*Real.exp (v^2/C-1) := lin.trans e2
+    _ = Real.exp ((v^2/C-8/5)/2)^2 := by
+      rw [←Real.exp_add,←Real.exp_nat_mul]
+      push_cast
+      congr 1
+      ring
+  by_contra! h
+  have f := mul_pos (sub_pos.mpr h) (add_pos_of_nonneg_of_pos hv (Real.exp_pos _))
+  nlinarith only [sq,f]
+
+theorem product_discount {I : Type} (xs : List I) (degree : I→Nat) (v : I→ℝ)
+    (v0 : ∀i,0≤v i)
+    (weighted : (xs.map (fun i=>(degree i:ℝ)*(v i)^2)).sum≤
+      (27/50:ℝ)*(xs.map (fun i=>(degree i:ℝ))).sum) :
+    (xs.map (fun i=>(v i)^(degree i))).prod ≤
+      Real.exp (-(3/10:ℝ)*(xs.map (fun i=>(degree i:ℝ))).sum) := by
+  let C : ℝ := 27/50
+  let z := fun i=>(degree i:ℝ)*((v i)^2/C-8/5)/2
+  have each (i : I) : (v i)^(degree i)≤Real.exp (z i) := by
+    have e := pow_le_pow_left₀ (v0 i) (halfLogPoint (v i) (v0 i)) (degree i)
+    rw [←Real.exp_nat_mul] at e
+    have id : (degree i:ℝ)*(((v i)^2/(27/50:ℝ)-8/5)/2)=z i := by
+      unfold z C
+      ring
+    simpa only [id] using e
+  refine (product_le_exp_sum xs _ z (fun i=>pow_nonneg (v0 i) _) each).trans ?_
+  apply Real.exp_le_exp.mpr
+  have eq : (xs.map z).sum =
+      (1/(2*C))*(xs.map (fun i=>(degree i:ℝ)*(v i)^2)).sum+
+        (-(4/5:ℝ))*(xs.map (fun i=>(degree i:ℝ))).sum := by
+    have he (i : I) : z i=(1/(2*C))*((degree i:ℝ)*(v i)^2)+
+       (-(4/5:ℝ))*(degree i:ℝ) := by
+      dsimp only [z]
+      ring
+    rw [show z=(fun i=>(1/(2*C))*((degree i:ℝ)*(v i)^2)+
+      (-(4/5:ℝ))*(degree i:ℝ)) from funext he]
+    have hs := sum4 xs (fun i=>(degree i:ℝ)*(v i)^2) (fun i=>(degree i:ℝ))
+      (fun _=>0) (fun _=>0) (1/(2*C)) (-(4/5:ℝ)) 0 0 0
+    simpa only [zero_mul,add_zero,mul_zero] using hs
+  rw [eq]
+  dsimp only [C]
+  have e := mul_le_mul_of_nonneg_left weighted (show (0:ℝ)≤1/(2*(27/50)) by norm_num)
+  linarith only [e]
+
+#print axioms pointwise
+#print axioms weighted_second
+#print axioms exp_endpoint
+#print axioms product_discount
+
+end Cubic750YoungProduct

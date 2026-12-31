@@ -1,0 +1,174 @@
+import CubicPlain840SameMinorGlue
+import CubicPlain840RootScales
+import ConcreteLogEndpoint
+import Mathlib.Tactic
+
+/- Unrun Mathlib candidate. Only the threshold-dependent pieces of the
+   accepted 840 chain are changed here. No finite check is in scope. -/
+noncomputable section
+
+namespace CubicPlain840Geometry
+
+theorem first_cost750 (m : ℕ) (x E : ℝ) (G : Packet m x) (hx : x0<x)
+    (hm : 13300<m) (E0 : 0≤E) (Ecap : E≤(601/200:ℝ)/750) :
+    (1689/10000:ℝ)*6/(K m x:ℝ)*
+      ((129/10:ℝ)*E*((R x:ℝ)*(m:ℝ)+(S m:ℝ))+4*(S m:ℝ)*x)<13/2 := by
+  have x0pos : 0<x0 := by norm_num [x0]
+  have xpos := x0pos.trans hx
+  have c0pos : 0<c0 := by norm_num [c0]
+  have mp : (0:ℝ)<(m:ℝ) := by exact_mod_cast (by omega : 0<m)
+  have Kpos : (0:ℝ)<(K m x:ℝ) := by exact_mod_cast (by have e := G.largeK; omega : 0<K m x)
+  have mxK : (m:ℝ)*x≤c0*(K m x:ℝ) := by
+    simpa only [mul_comm] using (div_le_iff₀ c0pos).mp G.lowerK
+  have rp0 : 0≤rp := by norm_num [rp,r0,x0]
+  have sp0 : 0≤sp := by norm_num [sp,s0]
+  have a : (R x:ℝ)*(m:ℝ)≤rp*((m:ℝ)*x) := by
+    calc
+      _ ≤ (rp*x)*(m:ℝ) := mul_le_mul_of_nonneg_right G.upperR.le mp.le
+      _ = _ := by ring
+  have b : (S m:ℝ)≤(sp/x0)*((m:ℝ)*x) := by
+    have h : (1:ℝ)≤x/x0 := (le_div_iff₀ x0pos).mpr (by simpa using hx.le)
+    calc
+      _ ≤ sp*(m:ℝ) := G.upperS.le
+      _ ≤ (sp*(m:ℝ))*(x/x0) := by
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left h (mul_nonneg sp0 mp.le)
+      _ = _ := by ring
+  have bound1 : (R x:ℝ)*(m:ℝ)+(S m:ℝ)≤(rp+sp/x0)*(c0*(K m x:ℝ)) := calc
+    _ ≤ rp*((m:ℝ)*x)+(sp/x0)*((m:ℝ)*x) := add_le_add a b
+    _ = (rp+sp/x0)*((m:ℝ)*x) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left mxK (add_nonneg rp0 (div_nonneg sp0 x0pos.le))
+  have bound2 : (S m:ℝ)*x≤sp*(c0*(K m x:ℝ)) := calc
+    _ ≤ (sp*(m:ℝ))*x := mul_le_mul_of_nonneg_right G.upperS.le xpos.le
+    _ = sp*((m:ℝ)*x) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left mxK sp0
+  have kbound : (129/10:ℝ)*E*((R x:ℝ)*(m:ℝ)+(S m:ℝ))+4*(S m:ℝ)*x
+      ≤ ((129/10:ℝ)*((601/200:ℝ)/750)*(rp+sp/x0)+4*sp)*(c0*(K m x:ℝ)) := by
+    have e1 : 0≤((R x:ℝ)*(m:ℝ)+(S m:ℝ)) := by positivity
+    have e2 := mul_le_mul Ecap bound1 e1 (show (0:ℝ)≤(601/200:ℝ)/750 by norm_num)
+    have e3 := mul_le_mul_of_nonneg_left e2 (show 0≤(129/10:ℝ) by norm_num)
+    have e4 := mul_le_mul_of_nonneg_left bound2 (show 0≤(4:ℝ) by norm_num)
+    calc
+      _ = (129/10:ℝ)*(E*((R x:ℝ)*(m:ℝ)+(S m:ℝ)))+4*((S m:ℝ)*x) := by ring
+      _ ≤ (129/10:ℝ)*(((601/200:ℝ)/750)*((rp+sp/x0)*(c0*(K m x:ℝ))))+
+          4*(sp*(c0*(K m x:ℝ))) := add_le_add e3 e4
+      _ = _ := by ring
+  have kf : (0:ℝ)≤(1689/10000:ℝ)*6/(K m x:ℝ) := by positivity
+  refine (mul_le_mul_of_nonneg_left kbound kf).trans_lt ?_
+  have cancel : (1689/10000:ℝ)*6/(K m x:ℝ) *
+      (((129/10:ℝ)*((601/200:ℝ)/750)*(rp+sp/x0)+4*sp)*(c0*(K m x:ℝ))) =
+        (1689/10000:ℝ)*6*((129/10:ℝ)*((601/200:ℝ)/750)*(rp+sp/x0)+4*sp)*c0 := by
+    field_simp [Kpos.ne'] <;> ring
+  rw [cancel]
+  norm_num [rp,sp,r0,s0,x0,c0]
+
+#print axioms exact_parameter_geometry
+#print axioms first_cost
+
+
+#print axioms first_cost750
+end CubicPlain840Geometry
+
+namespace CubicPlain840SameMinorGlue
+
+theorem argument_debt750 (m : Nat) (x : ℝ) (hm : 13300<m)
+    (hx : CubicPlain840Geometry.x0<x) (G : CubicPlain840Geometry.Packet m x)
+    (E : ℝ) (E0 : 0≤E) (Ecap : E≤(601/200:ℝ)/750)
+    (D : Nat)
+    (Dcap : 10000*D<1689*(CubicPlain840Geometry.K m x*6)*6*CubicPlain840Geometry.S m) :
+    let K := CubicPlain840Geometry.K m x
+    let R := CubicPlain840Geometry.R x
+    let S := CubicPlain840Geometry.S m
+    2*(D:ℝ)*x+A K R S m E<((K:ℝ)*((6*K:Nat):ℝ)/2)*(13/2:ℝ) := by
+  let K := CubicPlain840Geometry.K m x
+  let R := CubicPlain840Geometry.R x
+  let S := CubicPlain840Geometry.S m
+  change 2*(D:ℝ)*x+A K R S m E<((K:ℝ)*((6*K:Nat):ℝ)/2)*(13/2:ℝ)
+  have x0 : 0<x := (by norm_num [CubicPlain840Geometry.x0] : 0<CubicPlain840Geometry.x0).trans hx
+  have kp : (0:ℝ)<(K:ℝ) := by exact_mod_cast (by have h:=G.largeK; change 11100<K at h; omega : 0<K)
+  have dC : ((10000*D:Nat):ℝ)<((1689*(K*6)*6*S:Nat):ℝ) := by exact_mod_cast Dcap
+  push_cast at dC
+  have db : (D:ℝ)≤(1689/10000:ℝ)*((K*6:Nat):ℝ)*6*(S:ℝ) := by
+    push_cast
+    nlinarith only [dC]
+  have dsc := mul_le_mul_of_nonneg_right db (show 0≤(2:ℝ)*x by positivity)
+  let cost := (1689/10000:ℝ)*6/(K:ℝ)*((129/10:ℝ)*E*((R:ℝ)*(m:ℝ)+(S:ℝ))+4*(S:ℝ)*x)
+  have costlt : cost<13/2 := CubicPlain840Geometry.first_cost750 m x E G hx hm E0 Ecap
+  have normK : (0:ℝ)<(K:ℝ)*((6*K:Nat):ℝ)/2 := by
+    push_cast
+    positivity
+  have rearrange : ((K:ℝ)*((6*K:Nat):ℝ)/2)*cost=
+    ((1689/10000:ℝ)*((K*6:Nat):ℝ)*6*(S:ℝ))*(2*x)+A K R S m E := by
+    unfold cost A
+    rw [scale_formula,scale_formula]
+    push_cast
+    field_simp [kp.ne'] <;> ring
+  calc
+    _ ≤ ((1689/10000:ℝ)*((K*6:Nat):ℝ)*6*(S:ℝ))*(2*x)+A K R S m E := by
+        nlinarith only [dsc]
+    _ = ((K:ℝ)*((6*K:Nat):ℝ)/2)*cost := rearrange.symm
+    _ < _ := mul_lt_mul_of_pos_left costlt normK
+
+
+#print axioms argument_debt750
+end CubicPlain840SameMinorGlue
+
+namespace CubicPlain840RootScales
+
+theorem actual_root_parameter750 {q : Nat} (roots : Roots q) :
+    750≤roots.t ∧ (331/50:ℝ)<Real.log (q:ℝ)/3 ∧ Real.log (q:ℝ)=3*Real.log roots.t := by
+  have id : Real.log (q:ℝ)=3*Real.log roots.t := by
+    rw [←roots.tCube,Real.log_pow]
+    norm_num
+  have base := CubicConcreteLogEndpoint.sample_q_log_lower750
+  have tlog := (Real.log_le_log (by norm_num : 0<(750:ℝ)) roots.tmin)
+  refine ⟨roots.tmin,?_,id⟩
+  rw [id]
+  linarith only [base,tlog]
+
+#print axioms actual_root_parameter750
+end CubicPlain840RootScales
+
+namespace CubicPlain840Terminal
+
+theorem terminal_contradiction750 (K P G D : Nat) (q f V A x : ℝ)
+    (K1 : 0<K) (q0 : 0<q) (f0 : 0<f) (V0 : 0<V)
+    (hdeg : 160000*P+2061276*K^2=G)
+    (qlog : Real.log q=3*x)
+    (hfac : Real.log f+1<((K:ℝ)*((6*K:Nat):ℝ)/2)*(21/10000:ℝ))
+    (hpoly : Real.log V<((K:ℝ)*((6*K:Nat):ℝ)/2)*(447003/100000:ℝ))
+    (hcost : 2*(D:ℝ)*x+A<((K:ℝ)*((6*K:Nat):ℝ)/2)*(13/2:ℝ))
+    (hn : (CubicPlain840RealLog.smallRadius^G)^3≤q^(2*D)*(cap f V P A)^3) : False := by
+  have Cr := CubicPlain840RealLog.smallRadius_greater_one
+  have logg := take_logs_uniform_triple (lt_trans zero_lt_one Cr) q0 f0 V0 hn
+  rw [CubicPlain840RealLog.log_smallRadius,qlog] at logg
+  have hb : ((K:ℝ)*((6*K:Nat):ℝ)/2)>0 := by
+    have k0 : (0:ℝ)<(K:ℝ) := by exact_mod_cast K1
+    have n0 : (0:ℝ)<((6*K:Nat):ℝ) := by
+      push_cast
+      positivity
+    positivity
+  let Z : ℝ := (K:ℝ)*((6*K:Nat):ℝ)/2
+  have hg := congrArg (fun n : Nat => (n:ℝ)) hdeg
+  push_cast at hg
+  have coeff : (G:ℝ)/160000-(P:ℝ)=Z*(2061276/480000:ℝ) := by
+    dsimp only [Z]
+    push_cast
+    nlinarith only [hg]
+  have le' : ((G:ℝ)/160000-(P:ℝ))*Real.log (129/10:ℝ)≤
+      (Real.log f+1)+Real.log V+(2*(D:ℝ)*x+A) := by
+    nlinarith only [logg]
+  rw [coeff,mul_assoc] at le'
+  have lo : (439223561/40000000:ℝ)<(2061276/480000:ℝ)*Real.log (129/10:ℝ) := by
+    have h := CubicPlain840RealLog.log_rho_lower
+    linarith only [h]
+  have hlow := mul_lt_mul_of_pos_left lo hb
+  change Z*(439223561/40000000:ℝ)<Z*((2061276/480000:ℝ)*Real.log (129/10:ℝ)) at hlow
+  change Real.log f+1<Z*(21/10000:ℝ) at hfac
+  change Real.log V<Z*(447003/100000:ℝ) at hpoly
+  change 2*(D:ℝ)*x+A<Z*(13/2:ℝ) at hcost
+  have Hz : (0:ℝ)<Z := hb
+  linarith only [hlow,le',hfac,hpoly,hcost,Hz]
+
+
+#print axioms terminal_contradiction750
+end CubicPlain840Terminal
