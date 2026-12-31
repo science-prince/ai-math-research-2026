@@ -29,7 +29,7 @@ def ishex(x,n):
 
 def validate_plan(p):
     assert p["repo"] == REPO and p["branch"] == "ci/deeper-mathlib-20261230"
-    assert p["parent"] == "95a25a61ce6d02955780c4426798b9ae2e7aaf60" and p["job"] == "cubic_590_normalization_v4"
+    assert p["parent"] == "39e2eefc388bbaac5480dade1d2ecb8a8ac5a54d" and p["job"] == "cubic_590_normalization_v4"
     assert (p["tier"],p["resource_class"],p["credits_per_minute"]) == ("Free","large",20)
     assert (p["max_job_wall_s"],p["max_credits"],p["outer_runner_s"],p["kill_grace_s"],p["cancel_at_s"]) == (240,80,214,2,225)
     assert p["lean_version"] == "4.33.1" and ishex(p["lean_release_sha256"],64)

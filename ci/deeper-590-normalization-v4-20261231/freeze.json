@@ -2,7 +2,7 @@
   "scope": "only repaired exact normalization adapter, no aggregate, no following C modules",
   "repo": "science-prince/ai-math-research-2026",
   "branch": "ci/deeper-mathlib-20261230",
-  "parent": "95a25a61ce6d02955780c4426798b9ae2e7aaf60",
+  "parent": "39e2eefc388bbaac5480dade1d2ecb8a8ac5a54d",
   "job": "cubic_590_normalization_v4",
   "tier": "Free",
   "resource_class": "large",
@@ -478,7 +478,8 @@
   "source_evidence": {
     "prior_actual_762": "b0f9863df53065e6fbedeef71eff21395ea36c53",
     "repair_archive": "b872cbe4a75968a8cb0766af1c3efbcd629e2114",
-    "actual_B1": "fbc83506ad037cbd9910da9fe887da07cabd950f"
+    "actual_B1": "fbc83506ad037cbd9910da9fe887da07cabd950f",
+    "runner_config_no_worker_763": "39e2eefc388bbaac5480dade1d2ecb8a8ac5a54d"
   },
   "prohibited": [
     "any direct download of 33 later sources or CubicVerifiedRoots",
