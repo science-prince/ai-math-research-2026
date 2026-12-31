@@ -1,0 +1,8 @@
+CubicPlain840Gamma.lean:31:27: error: Function expected at
+  inv_neg
+but this term has type
+  (-?m.311)⁻¹ = -?m.311⁻¹
+
+Note: Expected a function because this term is being applied to the argument
+  _
+'CubicPlain840Gamma.actual_m_threshold' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
