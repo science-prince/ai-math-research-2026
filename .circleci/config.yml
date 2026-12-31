@@ -14,7 +14,7 @@ jobs:
             mkdir -p ci/wider-short-20261230/verdicts
             set +e
             log=ci/wider-short-20261230/verdicts/outer-console.log
-            timeout --kill-after=8s 9m50s bash ci/wider-short-20261230/verify.sh >"$log" 2>&1 &
+            timeout --kill-after=8s 590s bash ci/wider-short-20261230/verify.sh >"$log" 2>&1 &
             run_pid=$!
             tail -n +1 --pid="$run_pid" -f "$log"
             wait "$run_pid"
