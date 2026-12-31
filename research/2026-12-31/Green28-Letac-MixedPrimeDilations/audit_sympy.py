@@ -31,3 +31,23 @@ v=0
 while disc%11==0: disc//=11; v+=1
 assert v>=77
 print("Disc v11 of product",v)
+
+assert s.expand(F).subs(x,-1)==8
+for q,D0,order in ((137,15,17),(353,20,102)):
+    assert s.n_order(q,103)==order and order%17==0 and (22*D0)%17!=0
+    assert pow(q,22*D0,103)!=1
+print("infinite-family fixed prime/order checks passed")
+F=P.subs(x,x**2)*Q.subs(x,x**7)
+for q,k in ((137,2),(281,7)):
+    rr=[s.Poly(G,x,modulus=q).factor_list()[1] for G in (P,Q)]
+    groups=[[tuple(int(f.nth(j))%q for j in range(f.degree()+1)) for f,e in grp] for grp in rr]
+    assert all(e==1 for G in rr for f,e in G)
+    t=int(s.n_order(q,14))
+    D=math.lcm(t,*(f.degree() for grp in rr for f,e in grp))
+    assert (D,k) in ((15,2),(12,7))
+    fq=s.Poly(F,x,modulus=q)
+    assert s.gcd(fq,fq.diff()).degree()==0
+    symbols=[pow(int(f.nth(0))*(-1)**f.degree(),(q-1)//k,q) for f,e in rr[k!=2]]
+    print(q,groups,t,D,symbols)
+print(sorted(i[0] for i in s.Poly(F,x).monoms()))
+assert all(t==1 for t in s.Poly(F,x).coeffs())

@@ -103,4 +103,30 @@ for q, rr in ROWS.items():
     assert pow(q,order,206)==1 and pow(q,DD,22*103)==1 and gcd(DD,k)==1
     assert DD==(255 if q==137 else 1020)
     print("cyclotomic extension squarefree, order, D",q,order,DD)
+# For the infinite family the proof in the paper uses only these fixed data.
+assert sum(c*(-1)**i for i,c in enumerate(F))==8
+for q,D0,t in ((137,15,17),(353,20,102)):
+    assert all(pow(q,j,103)!=1 for j in range(1,t))
+    assert pow(q,t,103)==1 and t%17==0 and (22*D0)%17!=0
+    assert pow(q,22*D0,103)!=1
+print("infinite-family fixed prime/order checks passed")
+# An additional overlap example: replace 11 by 7, not by a gap dilation.
+F7=mul(A,dilate(Q,7),10**6)
+supp7=(0,4,8,10,28,32,36,38,42,46,49,50,52,53,57,59)
+assert tuple(i for i,c in enumerate(F7) if c)==supp7 and sum(F7)==16
+f281=(((113,216,1),(189,243,66,1)),
+      ((47,1),(227,1),(241,1),(249,124,18,48,1)))
+for q,rr,ordq,D,k in ((137,ROWS[137],3,15,2),(281,f281,1,12,7)):
+    assert prime(q)
+    assert all(pow(q,j,14)!=1 for j in range(1,ordq)) and pow(q,ordq,14)==1
+    assert lcm(ordq, *(len(f)-1 for grp in rr for f in grp)) == D
+    for src,factors in zip((P,Q),rr):
+        assert reduce(lambda a,b:mul(a,b,q),factors,(1,)) == src
+        for f in factors: rabin(f,q)
+    assert gcd(k,D)==1 and (q-1)%k==0
+    df=trim((i*F7[i] for i in range(1,len(F7))),q)
+    assert pgcd(trim(F7,q),df,q)==(1,)
+    vals=tuple(pow((-1)**(len(f)-1)*f[0],(q-1)//k,q) for f in rr[k!=2])
+    assert vals == ((136,136,1) if q==137 else (59,165,1,59))
+    print("overlap F7 squarefree, D, norm symbols",q,D,vals)
 print("all exact finite-field audits passed")

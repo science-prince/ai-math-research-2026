@@ -10,6 +10,9 @@ cyclotomic extension squarefree, order, D 137 17 255
 factorizations and Rabin 353 (((85, 1), (54, 261, 80, 269, 1)), ((229, 1), (234, 1), (237, 322, 111, 58, 244, 1)))
 squarefree, D, norm symbols 353 20 (131, 256, 1)
 cyclotomic extension squarefree, order, D 353 102 1020
+infinite-family fixed prime/order checks passed
+overlap F7 squarefree, D, norm symbols 137 15 (136, 136, 1)
+overlap F7 squarefree, D, norm symbols 281 12 (59, 165, 1, 59)
 all exact finite-field audits passed
 
 $ python audit_sympy.py
@@ -26,3 +29,7 @@ support [0, 4, 8, 10, 44, 48, 52, 54, 66, 70, 74, 76, 77, 81, 85, 87]
 cyclotomic extension squarefree, order, D 137 17 255
 cyclotomic extension squarefree, order, D 353 102 1020
 Disc v11 of product 81
+infinite-family fixed prime/order checks passed
+137 [[(57, 1), (91, 1), (36, 129, 127, 1)], [(69, 1), (86, 1), (51, 36, 108, 126, 120, 1)]] 3 15 [136, 136, 1]
+281 [[(113, 216, 1), (189, 243, 66, 1)], [(47, 1), (227, 1), (241, 1), (249, 124, 18, 48, 1)]] 1 12 [59, 165, 1, 59]
+[0, 4, 8, 10, 28, 32, 36, 38, 42, 46, 49, 50, 52, 53, 57, 59]
