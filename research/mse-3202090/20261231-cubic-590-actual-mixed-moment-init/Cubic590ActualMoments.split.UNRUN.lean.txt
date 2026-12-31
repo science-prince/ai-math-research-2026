@@ -1,0 +1,214 @@
+import Cubic645MomentBase
+import Cubic590AbsoluteGrid
+
+namespace Cubic590ActualMoments
+open CubicMoment675ActualColumns CubicMoment675Full CubicMoment675Recurrence
+open Cubic590AbsoluteGrid
+
+def signedCoord (R S m : Nat) (p : Nat×Nat) : Int :=
+  (m:Int)*center R p.1+center S p.2
+def absoluteValue (R S m : Nat) (p : Nat×Nat) : Int :=
+  ((signedCoord R S m p).natAbs:Int)
+def width (R S m : Nat) : Int := ((R:Int)-1)*(m:Int)+((S:Int)-1)
+
+private theorem absCenter (n j : Nat) : (center n j).natAbs=absGrid n j := by
+  unfold center absGrid
+  congr 1
+  omega
+
+theorem local_abs_le (R S m : Nat) (p : Nat×Nat) :
+    absoluteValue R S m p≤(m:Int)*(absGrid R p.1:Int)+(absGrid S p.2:Int) := by
+  have h := Int.natAbs_add_le ((m:Int)*center R p.1) (center S p.2)
+  rw [Int.natAbs_mul,show ((m:Int)).natAbs=m by rfl,absCenter,absCenter] at h
+  unfold absoluteValue signedCoord
+  simpa only [Int.natCast_add,Int.natCast_mul] using Int.ofNat_le.mpr h
+
+private theorem sum_le_by_point {I : Type} (f g : I→Int) (xs : List I) (h : ∀ i, f i≤g i) :
+    (xs.map f).sum≤(xs.map g).sum := by
+  induction xs with
+  | nil => simp
+  | cons i xs ih => simpa only [List.map_cons,List.sum_cons] using Int.add_le_add (h i) ih
+
+private theorem filter_sum_le {I : Type} (f : I→Int) (g : I→Bool) (xs : List I)
+    (h : ∀ i,0≤f i) : ((xs.filter g).map f).sum≤(xs.map f).sum := by
+  induction xs with
+  | nil => simp
+  | cons i xs ih =>
+    cases H : g i
+    · simp only [List.filter_cons,H,Bool.false_eq_true,if_false,List.map_cons,List.sum_cons]
+      have t := h i
+      omega
+    · simp only [List.filter_cons,H,if_true,List.map_cons,List.sum_cons]
+      omega
+
+theorem selected_le_full {N R S : Nat} (cols : Fin N→Fin R×Fin S)
+    (inj : Function.Injective cols) (f : Nat×Nat→Int) (h : ∀ i,0≤f i) :
+    ((List.finRange N).map (fun j=>f (valCol cols j))).sum≤
+      ((gridPairs (List.range R) (List.range S)).map f).sum := by
+  have p := sum_perm_for_moments ((actual_cols_perm_filter cols inj).map f)
+  rw [actualCols,List.map_map] at p
+  change ((List.finRange N).map (fun j=>f (valCol cols j))).sum=_ at p
+  rw [p]
+  exact filter_sum_le f _ _ h
+
+private theorem map_const_plus (xs : List Nat) (a : Int) (g : Nat→Int) :
+    (xs.map (fun w=>a+g w)).sum=(xs.length:Int)*a+(xs.map g).sum := by
+  induction xs with
+  | nil => simp
+  | cons w xs ih =>
+    simp only [List.map_cons,List.sum_cons,List.length_cons,Int.natCast_succ,ih]
+    grind only
+
+private theorem sum_rect_additive (rs ws : List Nat) (f g : Nat→Int) :
+    ((gridPairs rs ws).map (fun p=> f p.1+g p.2)).sum=
+      (ws.length:Int)*(rs.map f).sum+(rs.length:Int)*(ws.map g).sum := by
+  induction rs with
+  | nil => simp [gridPairs]
+  | cons r rs ih =>
+    change (((ws.map (fun w=>(r,w))) ++ gridPairs rs ws).map
+      (fun p=>f p.1+g p.2)).sum=(ws.length:Int)*((r::rs).map f).sum+
+      (((r::rs).length:Nat):Int)*(ws.map g).sum
+    rw [List.map_append,List.sum_append,List.map_map]
+    change (ws.map (fun w=> f r+g w)).sum+_ = _
+    rw [map_const_plus,ih]
+    simp only [List.map_cons,List.sum_cons,List.length_cons,Int.natCast_succ]
+    grind only
+
+private theorem map_nat_cast_sum (f : Nat→Nat) (xs : List Nat) :
+    (xs.map (fun j=>(f j:Int))).sum=((xs.map f).sum:Int) := by
+  induction xs with
+  | nil => rfl
+  | cons i xs ih => simp only [List.map_cons,List.sum_cons,Int.natCast_add,ih]
+
+private theorem map_mul_sum (a : Int) (f : Nat→Int) (xs : List Nat) :
+    (xs.map (fun j=>a*f j)).sum=a*(xs.map f).sum := by
+  induction xs with
+  | nil => simp
+  | cons i xs ih => simp only [List.map_cons,List.sum_cons,ih]; grind only
+
+theorem full_abs_sum_bound (R S m : Nat) :
+    ((gridPairs (List.range R) (List.range S)).map (absoluteValue R S m)).sum≤
+      (S:Int)*((m:Int)*(absSum R:Int))+(R:Int)*(absSum S:Int) := by
+  have h := sum_le_by_point (absoluteValue R S m)
+    (fun p=>(m:Int)*(absGrid R p.1:Int)+(absGrid S p.2:Int))
+    (gridPairs (List.range R) (List.range S)) (local_abs_le R S m)
+  rw [sum_rect_additive (List.range R) (List.range S)
+    (fun i=>(m:Int)*(absGrid R i:Int)) (fun j=>(absGrid S j:Int)),
+    List.length_range,List.length_range,map_mul_sum,map_nat_cast_sum,map_nat_cast_sum] at h
+  exact h
+
+private theorem twice_abs_int (n : Nat) : 2*(absSum n:Int)≤(n:Int)*n := by
+  simpa only [Int.natCast_mul,show ((2:Nat):Int)=2 by rfl] using
+    (Int.ofNat_le.mpr (absolute_moment_two_sided n).2)
+
+theorem normalized_abs_int_bound {N R S : Nat} (m : Nat)
+    (cols : Fin N→Fin R×Fin S) (inj : Function.Injective cols)
+    (hR : 35≤R) (hS : 1≤S) :
+    68*((List.finRange N).map (fun i=>absoluteValue R S m (valCol cols i))).sum≤
+      (R:Int)*(S:Int)*(35*width R S m+33*((S:Int)-1)) := by
+  have nR : 0≤(R:Int) := Int.natCast_nonneg _
+  have nS : 0≤(S:Int) := Int.natCast_nonneg _
+  have nm : 0≤(m:Int) := Int.natCast_nonneg _
+  have sr : 34*(R:Int)≤35*((R:Int)-1) := by omega
+  have lr := Int.mul_le_mul_of_nonneg_left sr nR
+  have ar0 := Int.mul_le_mul_of_nonneg_left (twice_abs_int R) (by decide : (0:Int)≤34)
+  have ar : 68*(absSum R:Int)≤35*(R:Int)*((R:Int)-1) := by grind only
+  have lm := Int.mul_le_mul_of_nonneg_left ar (Int.mul_nonneg nS nm)
+  have br := twice_abs_int S
+  have bs : (absSum S:Int)≤(S:Int)*((S:Int)-1) := by
+    by_cases s1 : S=1
+    · subst S
+      decide
+    · have a : (S:Int)≤2*((S:Int)-1) := by omega
+      have b := Int.mul_le_mul_of_nonneg_left a nS
+      grind only
+  have ls := Int.mul_le_mul_of_nonneg_left bs (Int.mul_nonneg (by decide : (0:Int)≤68) nR)
+  have h := selected_le_full cols inj (absoluteValue R S m) (fun _=>Int.natCast_nonneg _)
+  have full := full_abs_sum_bound R S m
+  have F := Int.mul_le_mul_of_nonneg_left (Int.le_trans h full) (by decide : (0:Int)≤68)
+  unfold width
+  grind only
+
+theorem compare_square_35 (R S m : Int) (hR : 35≤R) (hS : 1≤S) (hSm : S≤m) :
+    34*(m*m*(R*R-1)+(S*S-1))≤
+      36*((R-1)*m+(S-1))*((R-1)*m+(S-1)) := by
+  let A := (R-1)*m
+  let B := S-1
+  have m0 : 0≤m := by omega
+  have B0 : 0≤B := by unfold B; omega
+  have ab : B≤A := by
+    have h := Int.mul_le_mul_of_nonneg_right (show 1≤R-1 by omega) m0
+    rw [Int.one_mul] at h
+    unfold A B
+    omega
+  have eR : 0≤(m*m)*((R-1)*(2*R-70)) :=
+    Int.mul_nonneg (Int.mul_nonneg m0 m0) (Int.mul_nonneg (by omega) (by omega))
+  have hS2 : 0≤(S-1)*(S-2) := by
+    by_cases h : S=1
+    · simp [h]
+    · exact Int.mul_nonneg (by omega) (by omega)
+  have eS : 0≤68*((S-1)*(S-2)) := Int.mul_nonneg (by decide) hS2
+  have eAB : 0≤B*(72*A-66*B) := Int.mul_nonneg B0 (by omega)
+  have decomp :
+      36*(A+B)*(A+B)-34*(m*m*(R*R-1)+(S*S-1)) =
+        (m*m)*((R-1)*(2*R-70))+68*((S-1)*(S-2))+B*(72*A-66*B) := by
+    unfold A B
+    grind only
+  change 34*(m*m*(R*R-1)+(S*S-1))≤36*(A+B)*(A+B)
+  omega
+
+
+private theorem sum_rect_general (rs ws : List Nat) (f : Nat×Nat→Int) :
+    ((gridPairs rs ws).map f).sum=
+      (rs.map (fun r=>(ws.map (fun w=>f (r,w))).sum)).sum := by
+  induction rs with
+  | nil => simp [gridPairs]
+  | cons r rs ih =>
+    change (((ws.map (fun w=>(r,w)))++gridPairs rs ws).map f).sum=_
+    rw [List.map_append,List.sum_append,List.map_map,ih]
+    simp only [List.map_cons,List.sum_cons,Function.comp_def]
+
+theorem normalized_square_int_bound {N R S : Nat} (m : Nat)
+    (cols : Fin N→Fin R×Fin S) (inj : Function.Injective cols)
+    (hR : 35≤R) (hS : 1≤S) (hSm : S≤m) :
+    102*((List.finRange N).map (fun i=>momentValue R S m (valCol cols i))).sum≤
+      36*(R:Int)*(S:Int)*(width R S m)^2 := by
+  have t := compare_square_35 (R:Int) (S:Int) (m:Int) (by omega) (by omega) (by omega)
+  have rs : 0≤(R:Int)*(S:Int) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+  have mult := Int.mul_le_mul_of_nonneg_left t rs
+  have rect := exact_rect_moment R S m
+  have sel := selected_le_full cols inj (momentValue R S m) (fun p=>by
+    change 0≤signedCoord R S m p*signedCoord R S m p
+    simpa only [Int.pow_succ,Int.pow_one,Int.pow_zero,Int.one_mul] using Int.sq_nonneg (signedCoord R S m p))
+  rw [sum_rect_general] at sel
+  change ((List.finRange N).map (fun i=>momentValue R S m (valCol cols i))).sum≤rectMoment R S m at sel
+  calc
+    _ ≤ 102*rectMoment R S m := Int.mul_le_mul_of_nonneg_left sel (by decide)
+    _ = ((R:Int)*(S:Int))*(34*((m:Int)*(m:Int)*((R:Int)*(R:Int)-1)+((S:Int)*(S:Int)-1))) := by
+      grind only
+    _ ≤ ((R:Int)*(S:Int))*(36*((R:Int)-1)*(m:Int)*width R S m +
+        36*((S:Int)-1)*width R S m) := by
+      unfold width
+      grind only
+    _ = _ := by unfold width; grind only
+
+theorem signed_coordinate_doubled_actual (R S m r w : Nat) :
+    signedCoord R S m (r,w)=2*(((r*m+w:Nat):Int))-width R S m := by
+  simp only [signedCoord,width,center,Prod.fst,Prod.snd,Int.natCast_add,Int.natCast_mul]
+  grind only
+
+theorem width_positive (R S m : Nat) (hr : 2≤R) (hs : 1≤S) (hm : 0<m) :
+    0<width R S m := by
+  have a : 0<((R:Int)-1)*(m:Int) := Int.mul_pos (by omega) (by omega)
+  unfold width
+  omega
+
+#print axioms signed_coordinate_doubled_actual
+#print axioms width_positive
+
+#print axioms normalized_square_int_bound
+
+#print axioms normalized_abs_int_bound
+#print axioms compare_square_35
+
+end Cubic590ActualMoments
