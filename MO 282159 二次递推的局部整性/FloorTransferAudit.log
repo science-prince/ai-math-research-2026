@@ -1,0 +1,314 @@
+Exact hosted JavaScript run, 2026-12-31 UTC. All CRT-selected seed representatives encountered an odd-divisor obstruction by the certified bound; the 2-part was intact at the first failure.
+
+{
+  "cases": 18,
+  "details": [
+    {
+      "p": 7,
+      "s": 0,
+      "A": 2,
+      "delta": 0,
+      "d": 0,
+      "c1": 2,
+      "dyadicDivisor": 1,
+      "primeSpecificBound": 7,
+      "failure": {
+        "update": 7,
+        "term": 8,
+        "oddPart": 7,
+        "powerOfTwoPart": 1,
+        "remainder": "4"
+      }
+    },
+    {
+      "p": 7,
+      "s": 0,
+      "A": 4,
+      "delta": 0,
+      "d": 7,
+      "c1": 32,
+      "dyadicDivisor": 8,
+      "primeSpecificBound": 7,
+      "failure": {
+        "update": 7,
+        "term": 8,
+        "oddPart": 7,
+        "powerOfTwoPart": 1,
+        "remainder": "4"
+      }
+    },
+    {
+      "p": 7,
+      "s": 0,
+      "A": 5,
+      "delta": 3,
+      "d": 3,
+      "c1": 12,
+      "dyadicDivisor": 4,
+      "primeSpecificBound": 7,
+      "failure": {
+        "update": 7,
+        "term": 8,
+        "oddPart": 7,
+        "powerOfTwoPart": 1,
+        "remainder": "4"
+      }
+    },
+    {
+      "p": 7,
+      "s": 0,
+      "A": 1,
+      "delta": 4,
+      "d": 4,
+      "c1": 8,
+      "dyadicDivisor": 8,
+      "primeSpecificBound": 7,
+      "failure": {
+        "update": 7,
+        "term": 8,
+        "oddPart": 7,
+        "powerOfTwoPart": 1,
+        "remainder": "4"
+      }
+    },
+    {
+      "p": 11,
+      "s": 0,
+      "A": 1,
+      "delta": 0,
+      "d": 0,
+      "c1": 1,
+      "dyadicDivisor": 1,
+      "primeSpecificBound": 11,
+      "failure": {
+        "update": 3,
+        "term": 4,
+        "oddPart": 3,
+        "powerOfTwoPart": 1,
+        "remainder": "1"
+      }
+    },
+    {
+      "p": 11,
+      "s": 0,
+      "A": 9,
+      "delta": 0,
+      "d": 11,
+      "c1": 64,
+      "dyadicDivisor": 16,
+      "primeSpecificBound": 11,
+      "failure": {
+        "update": 7,
+        "term": 8,
+        "oddPart": 7,
+        "powerOfTwoPart": 1,
+        "remainder": "4"
+      }
+    },
+    {
+      "p": 7,
+      "s": 1,
+      "A": 2,
+      "delta": 0,
+      "d": 0,
+      "c1": 14,
+      "dyadicDivisor": 1,
+      "primeSpecificBound": 56,
+      "failure": {
+        "update": 11,
+        "term": 12,
+        "oddPart": 11,
+        "powerOfTwoPart": 1,
+        "remainder": "3"
+      }
+    },
+    {
+      "p": 7,
+      "s": 1,
+      "A": 4,
+      "delta": 0,
+      "d": 49,
+      "c1": 1792,
+      "dyadicDivisor": 64,
+      "primeSpecificBound": 56,
+      "failure": {
+        "update": 17,
+        "term": 18,
+        "oddPart": 17,
+        "powerOfTwoPart": 1,
+        "remainder": "15"
+      }
+    },
+    {
+      "p": 7,
+      "s": 1,
+      "A": 5,
+      "delta": 3,
+      "d": 21,
+      "c1": 672,
+      "dyadicDivisor": 32,
+      "primeSpecificBound": 56,
+      "failure": {
+        "update": 29,
+        "term": 30,
+        "oddPart": 29,
+        "powerOfTwoPart": 1,
+        "remainder": "6"
+      }
+    },
+    {
+      "p": 7,
+      "s": 1,
+      "A": 1,
+      "delta": 4,
+      "d": 28,
+      "c1": 448,
+      "dyadicDivisor": 32,
+      "primeSpecificBound": 56,
+      "failure": {
+        "update": 5,
+        "term": 6,
+        "oddPart": 5,
+        "powerOfTwoPart": 1,
+        "remainder": "4"
+      }
+    },
+    {
+      "p": 11,
+      "s": 1,
+      "A": 1,
+      "delta": 0,
+      "d": 0,
+      "c1": 11,
+      "dyadicDivisor": 1,
+      "primeSpecificBound": 132,
+      "failure": {
+        "update": 7,
+        "term": 8,
+        "oddPart": 7,
+        "powerOfTwoPart": 1,
+        "remainder": "4"
+      }
+    },
+    {
+      "p": 11,
+      "s": 1,
+      "A": 9,
+      "delta": 0,
+      "d": 121,
+      "c1": 8448,
+      "dyadicDivisor": 128,
+      "primeSpecificBound": 132,
+      "failure": {
+        "update": 132,
+        "term": 133,
+        "oddPart": 33,
+        "powerOfTwoPart": 4,
+        "remainder": "36"
+      }
+    },
+    {
+      "p": 7,
+      "s": 2,
+      "A": 2,
+      "delta": 0,
+      "d": 0,
+      "c1": 98,
+      "dyadicDivisor": 1,
+      "primeSpecificBound": 399,
+      "failure": {
+        "update": 29,
+        "term": 30,
+        "oddPart": 29,
+        "powerOfTwoPart": 1,
+        "remainder": "5"
+      }
+    },
+    {
+      "p": 7,
+      "s": 2,
+      "A": 4,
+      "delta": 0,
+      "d": 343,
+      "c1": 100352,
+      "dyadicDivisor": 512,
+      "primeSpecificBound": 399,
+      "failure": {
+        "update": 43,
+        "term": 44,
+        "oddPart": 43,
+        "powerOfTwoPart": 1,
+        "remainder": "24"
+      }
+    },
+    {
+      "p": 7,
+      "s": 2,
+      "A": 5,
+      "delta": 3,
+      "d": 147,
+      "c1": 37632,
+      "dyadicDivisor": 256,
+      "primeSpecificBound": 399,
+      "failure": {
+        "update": 31,
+        "term": 32,
+        "oddPart": 31,
+        "powerOfTwoPart": 1,
+        "remainder": "12"
+      }
+    },
+    {
+      "p": 7,
+      "s": 2,
+      "A": 1,
+      "delta": 4,
+      "d": 196,
+      "c1": 25088,
+      "dyadicDivisor": 256,
+      "primeSpecificBound": 399,
+      "failure": {
+        "update": 19,
+        "term": 20,
+        "oddPart": 19,
+        "powerOfTwoPart": 1,
+        "remainder": "14"
+      }
+    },
+    {
+      "p": 11,
+      "s": 2,
+      "A": 1,
+      "delta": 0,
+      "d": 0,
+      "c1": 121,
+      "dyadicDivisor": 1,
+      "primeSpecificBound": 1463,
+      "failure": {
+        "update": 3,
+        "term": 4,
+        "oddPart": 3,
+        "powerOfTwoPart": 1,
+        "remainder": "1"
+      }
+    },
+    {
+      "p": 11,
+      "s": 2,
+      "A": 9,
+      "delta": 0,
+      "d": 1331,
+      "c1": 2478080,
+      "dyadicDivisor": 2048,
+      "primeSpecificBound": 1463,
+      "failure": {
+        "update": 73,
+        "term": 74,
+        "oddPart": 73,
+        "powerOfTwoPart": 1,
+        "remainder": "13"
+      }
+    }
+  ],
+  "milliseconds": 11
+}
