@@ -1,0 +1,27 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+f67c412853d9466d7967e6fe85e8254fda817a3227a057ec007082b1b536eba6  -
+'CubicEvenPrimitiveOrder.odd_proper_divisor_three_mul_le' depends on axioms: [propext, Quot.sound]
+'CubicEvenPrimitiveOrder.power_lt_of_exponent_third' depends on axioms: [propext, Quot.sound]
+'CubicEvenPrimitiveOrder.power_residue_reduces' depends on axioms: [propext]
+'CubicEvenPrimitiveOrder.exact_positive_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.period_dvd_p_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.aux_residue_when_dvd_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.odd_power_one_mod_five' depends on axioms: [propext, Quot.sound]
+'CubicEvenPrimitiveOrder.five_dvd_period_forces_base_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenPrimitiveOrder.odd_solution_negative_fixture' depends on axioms: [propext]
+'CubicEvenPrimitiveOrder.five_mask_strict_fixture' depends on axioms: [propext]
+<stdin>:233:16: warning: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CubicEvenOrderMasks.power_one_at_gcd_of_periods' depends on axioms: [propext, Quot.sound]
+'CubicEvenOrderMasks.gcd_only_needs_base_residue' depends on axioms: [propext, Quot.sound]
+'CubicEvenOrderMasks.orderAux_lookup_pos_index' depends on axioms: [propext, Quot.sound]
+'CubicEvenOrderMasks.gcd_index_is_odd_divisor' depends on axioms: [propext, Quot.sound]
+'CubicEvenOrderMasks.orderAuxMask_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicEvenOrderMasks.seventeen_strict_fixture' depends on axioms: [propext]
+'CubicEvenOrderMasks.lookup_requires_enabled_phase_fixture' does not depend on any axioms
+ELAPSED=4.264
+EXIT=0
