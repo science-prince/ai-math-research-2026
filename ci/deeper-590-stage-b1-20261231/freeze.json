@@ -2,7 +2,7 @@
   "scope": "Single public Free 590 Stage B1 only, requires fresh root approval; leaves 645³ complete bound unchanged.",
   "repository": "science-prince/ai-math-research-2026",
   "branch": "ci/deeper-mathlib-20261230",
-  "parent": "f7d1b8c1d9b9ffecfcad6868ae6a59d05ab6fec6",
+  "parent": "88291f741d7a155b69a0071d013456e1f3e1b57c",
   "plan": "Free",
   "resource_class": "large",
   "credit_rate_per_minute": 20,
@@ -295,7 +295,7 @@
     },
     {
       "module": "Cubic590TangentPotential",
-      "sha256": "fc70dc4209a10f5edf41589f38e73931b38021e598816e071e1d7fafa906ba3c",
+      "sha256": "e9f41b5a905d26bede4149d9c86d3835f6e28f4bbe093c5a1f49d396438f9ab6",
       "imports": [
         "Cubic590RealScalars",
         "Cubic590PortableTangent",
@@ -308,8 +308,8 @@
         "Cubic590TangentPotential.potential_at_index_pos",
         "Cubic590TangentPotential.potential_at_index"
       ],
-      "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
-      "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/B1/Cubic590TangentPotential.lean.txt",
+      "ref": "da0cdf9882e2edc8349ca6dc97f6abcfc71d845e",
+      "path": "research/mse-3202090/20261231-cubic-590-tangent-cast-repair-init/Cubic590TangentPotential.V2.CANDIDATE.lean.txt",
       "max_seconds": 24,
       "status": "new_concrete_unrun"
     },
