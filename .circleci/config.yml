@@ -1,25 +1,25 @@
 version: 2.1
 jobs:
-  cubic_645_scalar_tangent:
+  cubic_645_stage_a:
     docker:
       - image: cimg/python:3.12
     resource_class: large
     steps:
       - checkout
       - run:
-          name: Exact 645 RealScalars V2 and TangentPotential V3 only
+          name: "645 A only: TangentPotential V4, ErrorScale V2 and Geometry"
           no_output_timeout: 3m
           command: |
             set -o pipefail
-            d=ci/deeper-645-scalar-tangent-20261231/verdicts
+            d=ci/deeper-645-stage-a-20261231/verdicts
             mkdir -p "$d"
-            timeout --signal=TERM --kill-after=2s 205s bash ci/deeper-645-scalar-tangent-20261231/run.sh 2>&1 | tee "$d/whole.console.log"
+            timeout --signal=TERM --kill-after=2s 205s bash ci/deeper-645-stage-a-20261231/run.sh 2>&1 | tee "$d/whole.console.log"
       - store_artifacts:
-          path: ci/deeper-645-scalar-tangent-20261231/verdicts
+          path: ci/deeper-645-stage-a-20261231/verdicts
 workflows:
-  deeper-645-scalar-tangent-oneoff:
+  deeper-645-stage-a-oneoff:
     jobs:
-      - cubic_645_scalar_tangent:
+      - cubic_645_stage_a:
           filters:
             branches:
               only: ci/deeper-mathlib-20261230
