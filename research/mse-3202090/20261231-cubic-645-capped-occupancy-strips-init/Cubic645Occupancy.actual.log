@@ -1,0 +1,13 @@
+INPUT_SHA256=51e2c9fdc856a4609cc0dabd539c2135d996fed7d78fcf8e343472f869ff494b
+'Cubic645Quantile.floorPrefix_eq_rangeSum' depends on axioms: [propext]
+'Cubic645Quantile.floorPrefix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.floorPrefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.six_strip_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.prefixCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.prefix_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.deficit_succ' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.support_integral' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.twice_deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.cap_sum_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.cap_sum_ge_floorPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACTUAL_EXIT=0 NANOSEC=4289300407
