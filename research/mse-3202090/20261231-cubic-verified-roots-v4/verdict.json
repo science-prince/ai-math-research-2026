@@ -1,0 +1,20 @@
+{
+  "target": "mse-3202090.R1.H2.R3.H1",
+  "kind": "standalone_dependency_lean_replay",
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "exit": 0,
+  "elapsed_ns": 72211955278,
+  "source_bytes": 399231,
+  "source_lines": 9473,
+  "source_sha256": "1d99b86bf6301ec54966de1c09c4b15c691f72a422d457cdb27e3bb37a379778",
+  "stdout_stderr_bytes": 54103,
+  "stdout_stderr_sha256": "07abe91dae92870282d6c788d73e158542f49fd4943de573389024217052559b",
+  "audits": 479,
+  "axiom_free": 15,
+  "extra_axioms": [],
+  "sorryAx": false,
+  "joint_v2_checked": false,
+  "official_stock_checked": false,
+  "circleci_credits": 0
+}
