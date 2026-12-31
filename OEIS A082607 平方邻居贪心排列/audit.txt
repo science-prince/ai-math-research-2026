@@ -1,5 +1,5 @@
 Command: python3 audit.py (equivalent source via stdin), Dot Cloud Python 3
-Exit: 0; shell tool wall 0.527692411 s
+Exit: 0; shell tool wall 0.615986341 s
 
 center range 1..96, y range 1..30000: 2880000 direct tests, 1616 independently matched edges
 root-progression witness/cap checks=2873; (L,4L] row bounds=242
@@ -7,3 +7,5 @@ center pairs=4560; common vertices with multiplicity=336; determinant+gap checks
 finite affine/CRT witnesses=3600; independently expanded local-profile tests=9000
 exact audit trace SHA256 91d07ac06d1b1f2ac091e258014d1478163c6ec4fb3f4cd6d4126e5b419e5073
 PASS. No actual omitted term, sieve result, or surjectivity result tested.
+record prefix, two independent exact greedy enumerators: [1, 2, 5, 10, 17, 26, 37, 50, 65, 34]
+finite checks of simple-root ten-index windows=1275

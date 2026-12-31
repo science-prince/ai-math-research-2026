@@ -106,5 +106,49 @@ def main():
     print("exact audit trace SHA256",h.hexdigest())
     print("PASS. No actual omitted term, sieve result, or surjectivity result tested.")
 
+
+def record_prefix_audit():
+    def via_candidate():
+        a = [1]
+        while len(a) < 10:
+            v = a[-1]
+            for y in range(1,100):
+                s = isqrt(v*y-1)
+                if y not in a and s*s == v*y-1:
+                    a.append(y)
+                    break
+            else:
+                raise AssertionError("candidate cap exhausted")
+        return a
+    def via_square_root():
+        a = [1]
+        while len(a) < 10:
+            v = a[-1]
+            for s in range(300):
+                y, rem = divmod(s*s+1,v)
+                if not rem and y not in a:
+                    a.append(y)
+                    break
+            else:
+                raise AssertionError("square-root cap exhausted")
+        return a
+    a = via_candidate()
+    assert a == via_square_root() == [1,2,5,10,17,26,37,50,65,34]
+    modulus_rows = 0
+    for q in range(5,257):
+        for r in roots(q):
+            if r != min(roots(q)):
+                continue
+            c = (r*r+1)//q
+            assert 4*c <= q and c*q-r*r == 1
+            def value(j):
+                return q+2*r*j+c*j*j
+            for begin in range(25):
+                assert any(value(j)%5 == 0 and value(j)%25 != 0 for j in range(begin,begin+10))
+                modulus_rows += 1
+    print("record prefix, two independent exact greedy enumerators:",a)
+    print(f"finite checks of simple-root ten-index windows={modulus_rows}")
+
 if __name__ == "__main__":
     main()
+    record_prefix_audit()
