@@ -1,0 +1,46 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+6ff8eb2b23c04c24cbb05afc430de0f312792e3ce7cf5fc6ba50bf0f65b2af5a
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+time: 1ms
+time: 1ms
+time: 1ms
+time: 0ms
+time: 2ms
+time: 0ms
+time: 0ms
+'CubicJointPhaseWheel.localWord_keeps' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.readTable_exact' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.joint_good_bit' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.joint_periodic' depends on axioms: [propext]
+'CubicJointPhaseWheel.joint_transfer_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicJointPhaseWheel.t5Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.t7Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.t13Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.t37Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.pairPacketReady' depends on axioms: [propext]
+'CubicJointPhaseWheel.triplePacketReady' depends on axioms: [propext]
+'CubicJointPhaseWheel.quadPacketReady' depends on axioms: [propext]
+'CubicJointPhaseWheel.pair_tables_ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.triple_tables_ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.quad_tables_ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.pair_fixed_classes' does not depend on any axioms
+'CubicJointPhaseWheel.reachable_at_checked_period' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.pair65_no_even' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.pair_packet_direct' depends on axioms: [propext, Quot.sound]
+time: 3ms
+time: 2ms
+time: 5ms
+time: 4ms
+time: 2ms
+'CubicJointPhaseWheel.no_aux_modulus_equals_marked_q' does not depend on any axioms
+'CubicJointPhaseWheel.net_old_surviving_batch' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.jointQuad_word_0_128' depends on axioms: [propext]
+'CubicJointPhaseWheel.jointQuad_word_128_128' depends on axioms: [propext]
+'CubicJointPhaseWheel.jointQuad_word_256_256' depends on axioms: [propext]
+'CubicJointPhaseWheel.jointQuad_word_512_64' depends on axioms: [propext]
+ELAPSED=34.623
+EXIT=0

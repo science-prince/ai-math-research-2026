@@ -1,0 +1,27 @@
+{
+  "domain": {
+    "JInclusive": 576,
+    "JExclusive": 11180671
+  },
+  "join": "Lean stores j mod M; count input stores (25+24*j) mod M",
+  "closures": [
+    {
+      "n": "pair",
+      "classes": 2,
+      "literalClassSetMatches": true,
+      "notPreviouslyKilledInPacket": true
+    },
+    {
+      "n": "triple",
+      "classes": 122,
+      "literalClassSetMatches": true,
+      "notPreviouslyKilledInPacket": true
+    },
+    {
+      "n": "quad",
+      "classes": 854,
+      "literalClassSetMatches": true,
+      "notPreviouslyKilledInPacket": true
+    }
+  ]
+}
