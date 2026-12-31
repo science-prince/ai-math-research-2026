@@ -1,0 +1,53 @@
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicInitSharedPhase.dpow_eq' depends on axioms: [propext]
+'CubicInitSharedPhase.passes_equation' depends on axioms: [propext, Quot.sound]
+'CubicInitSharedPhase.power_period' depends on axioms: [propext]
+'CubicInitSharedPhase.pass_period' depends on axioms: [propext]
+'CubicInitSharedPhase.lift_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.witness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.low_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.high_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.modulus_equals_base_rejected' depends on axioms: [propext]
+'CubicInitSharedPhase.missing_witness_rejected' depends on axioms: [propext]
+'CubicInitPhaseRows.dpow_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.pass_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.witness_q_congr' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.bits_spec' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.sample_valid' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_bit' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.matches_m' depends on axioms: [propext, Quot.sound]
+'CubicPhaseCoset.claim_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.project_bit' depends on axioms: [propext, Quot.sound]
+'CubicPhaseCoset.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.sample_good' depends on axioms: [propext]
+'CubicPhaseCoset.two_phase_projections' depends on axioms: [propext]
+'CubicPhaseCoset.sample_all_twenties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.wrong_divisor_rejected' depends on axioms: [propext]
+'CubicPhaseCoset.wrong_order_rejected' depends on axioms: [propext]
+<stdin>:675:44: warning: This simp argument is unused:
+  Bool.and_eq_true_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [claimCheck, periodGuard, residueGuard, Nat.dvd_refl, and_assoc, and_comm, and_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicForbiddenGroupGuard.split_claim' depends on axioms: [propext, Quot.sound]
+'CubicForbiddenGroupGuard.all_with_shared_guard' does not depend on any axioms
+'CubicForbiddenGroupGuard.group_eq_expanded' depends on axioms: [propext, Quot.sound]
+'CubicForbiddenGroupGuard.grouped_clauses_eq' depends on axioms: [propext, Quot.sound]
+'CubicForbiddenGroupGuard.verify_group_eq' depends on axioms: [propext, Quot.sound]
+'CubicForbiddenGroupGuard.accepted_period37' does not depend on any axioms
+'CubicForbiddenGroupGuard.bad_short_period_rejected' does not depend on any axioms
+'CubicForbiddenGroupGuard.empty_group_accepted' does not depend on any axioms
+'CubicForbiddenGroupGuard.complete37' depends on axioms: [propext, Quot.sound]
+ELL=37 GROUPS=32 CLAIMS=81 DIRECT_NS=[2661465, 211558, 195066, 221276, 220177, 1803476, 214795] GROUPED_NS=[197492, 207880, 5744443, 158803, 138673, 136183, 166152]
+ELL=1873 GROUPS=133 CLAIMS=462 DIRECT_NS=[4808979, 3567154, 4563829, 4261131, 6068549, 2798088, 4130149] GROUPED_NS=[2284616, 4208434, 3192852, 1876302, 1706975, 3608127, 1538473]
