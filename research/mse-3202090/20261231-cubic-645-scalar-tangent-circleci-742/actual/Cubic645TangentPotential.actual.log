@@ -1,0 +1,114 @@
+Cubic645TangentPotential.lean:41:4: error: mod_cast has type
+  (0 : ℕ) < vNum r j
+but is expected to have type
+  (0 : ℝ) < V
+Cubic645TangentPotential.lean:52:4: error: linarith failed to find a contradiction
+r : Fin 3
+j : Fin 11
+v : ℝ
+v0 : 0 < v
+d : ℝ := ↑↑j / 10
+τ : ℝ := phaseMagnitude r
+V : ℝ := ↑(vNum r j)
+a : ℝ := ↑(aNum r j)
+J : ℝ := ↑↑j
+R : ℝ := ↑↑r
+u : ℝ := V / 1000
+B : ℝ := 1579 / 500 * τ + 2 * d / u
+vp : 0 < V
+up : 0 < u
+dp : 0 ≤ d
+LT : Real.log v ≤ Real.log u + v / u - 1
+La : Real.log u < -a / 1000000000
+hlog : 2 * d * Real.log v ≤ 2 * d * (-a / 1000000000 + v / u - 1)
+a✝ :
+  2 * d * (-a / 1000000000 - 1) + (1579 / 500 * τ + 2 * d / u) * v - 279 / 50 * v ^ 2 <
+    2 * d * Real.log v + 1579 / 500 * τ * v - 279 / 50 * v ^ 2
+⊢ False
+failed
+Cubic645TangentPotential.lean:54:4: error: linarith failed to find a contradiction
+r : Fin 3
+j : Fin 11
+v : ℝ
+v0 : 0 < v
+d : ℝ := ↑↑j / 10
+τ : ℝ := phaseMagnitude r
+V : ℝ := ↑(vNum r j)
+a : ℝ := ↑(aNum r j)
+J : ℝ := ↑↑j
+R : ℝ := ↑↑r
+u : ℝ := V / 1000
+B : ℝ := 1579 / 500 * τ + 2 * d / u
+vp : 0 < V
+up : 0 < u
+dp : 0 ≤ d
+LT : Real.log v ≤ Real.log u + v / u - 1
+La : Real.log u < -a / 1000000000
+hlog : 2 * d * Real.log v ≤ 2 * d * (-a / 1000000000 + v / u - 1)
+tangent : potential d τ v ≤ 2 * d * (-a / 1000000000 - 1) + B * v - 279 / 50 * v ^ 2
+a✝ : B ^ 2 / (4 * (279 / 50)) < B * v - 279 / 50 * v ^ 2
+⊢ False
+failed
+Cubic645TangentPotential.lean:90:32: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Cubic645TangentPotential.lean:90:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Cubic645TangentPotential.lean:97:4: error: Application type mismatch: The argument
+  potential (↑k / ↑K) (phaseMagnitude r) v
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  Type ?u.15
+of sort `Type (?u.15 + 1)` in the application
+  @InitialSeg (potential (↑k / ↑K) (phaseMagnitude r) v)
+Cubic645TangentPotential.lean:97:50: error: Function expected at
+  nterp
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  r
+
+Hint: The identifier `nterp` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Cubic645TangentPotential.lean:116:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑k / ↑K
+in the target expression
+  ?m.239 = (1 - θ) * potential (↑j / 10) (phaseMagnitude r) v + θ * potential (↑(j + 1) / 10) (phaseMagnitude r) v
+
+x✝ : Sort u_1
+nterp : x✝
+r : Fin 3
+K k : ℕ
+hk : k < K
+v : ℝ
+vp : 0 < v
+j : ℕ := Cubic645Barycentric.blockIndex K k
+θ : ℝ := Cubic645Barycentric.weight K k
+j10 : j < 10
+θH : 0 ≤ θ ∧ θ ≤ 1
+dim : ↑k / ↑K = (1 - θ) * (↑j / 10) + θ * (↑(j + 1) / 10)
+h0 : potential (↑j / 10) (phaseMagnitude r) v ≤ ↑(table r j) / 1000000
+h1 : potential (↑(j + 1) / 10) (phaseMagnitude r) v ≤ ↑(table r (j + 1)) / 1000000
+⊢ ?m.239 = (1 - θ) * potential (↑j / 10) (phaseMagnitude r) v + θ * potential (↑(j + 1) / 10) (phaseMagnitude r) v
+Cubic645TangentPotential.lean:126:4: error: Application type mismatch: The argument
+  potential (↑k / ↑K) (phaseMagnitude r) v
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  Type ?u.24
+of sort `Type (?u.24 + 1)` in the application
+  @InitialSeg (potential (↑k / ↑K) (phaseMagnitude r) v)
+Cubic645TangentPotential.lean:126:50: error: Function expected at
+  nterp
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  r
+
+Hint: The identifier `nterp` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+'Cubic645TangentPotential.potential_at_node' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Cubic645TangentPotential.lean:147:14: error(lean.unknownIdentifier): Unknown constant `potential_at_index_pos`
+Cubic645TangentPotential.lean:148:14: error(lean.unknownIdentifier): Unknown constant `potential_at_index`

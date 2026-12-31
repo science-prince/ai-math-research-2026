@@ -1,0 +1,59 @@
+{
+  "pipeline": 742,
+  "workflow": "83d2fd8c-5aa0-42c9-bf5b-3124638dc3e5",
+  "job": 58,
+  "conclusion": "Failed",
+  "duration_seconds_ui": 134,
+  "main_step_seconds_ui": 125,
+  "main_step_exit": 1,
+  "cache_s": 74.379304414,
+  "new_complete_modules": [
+    "Cubic645RealScalars"
+  ],
+  "failed_modules": [
+    "Cubic645TangentPotential"
+  ],
+  "candidate_645_full_chain": "NOT RUN",
+  "finite_range": "NOT RUN",
+  "official_stock": "NOT RUN",
+  "balance_org_used_before": 5205,
+  "balance_org_used_after": 5250,
+  "balance_org_free_after": 24750,
+  "balance_note": "organization snapshots, not a per-job invoice; change 45",
+  "push": {
+    "sha": "d0d412ff1af9883594377fcc9fe46855924ffb31",
+    "parent": "1823e8d457ec5830fd2406c64a8ad33c7005caa3",
+    "branch": "ci/deeper-mathlib-20261230",
+    "archive": "40b138bb86e82ddc6275ec811d1d48e249ebec7e",
+    "tree": "072390f6d00f9d20a2796a35b27ffcc48aa0abc6",
+    "files": [
+      {
+        "path": ".circleci/config.yml",
+        "sha256": "04a5f691f2382dd583db07a7a26f15adc3d5977a298a687bc8f844c56d921bc7",
+        "blob": "15937556995e79e8c3d97621b673b9781211d765"
+      },
+      {
+        "path": "ci/deeper-645-scalar-tangent-20261231/freeze.json",
+        "sha256": "0d2c5a513fb47b5463236aa4afb1e4b5f8331017d281021f93eba2c8162625dc",
+        "blob": "c2a012a7efbfb7a899d377aaaae267b33cdd676e"
+      },
+      {
+        "path": "ci/deeper-645-scalar-tangent-20261231/prepare.py",
+        "sha256": "73efa9e07c8e8e1295dbb96df58e8cc48bce433414868bd85e55bcf74be1dbed",
+        "blob": "7194b6c2822d2a2eec7cb2484e7c66f37a3e99d1"
+      },
+      {
+        "path": "ci/deeper-645-scalar-tangent-20261231/run.sh",
+        "sha256": "789fe0246e56d220fbb793517bf794277a3610a0b15aaa53ae1ef50890323156",
+        "blob": "6e927c7842dbf4f87f60b8904b6e3ed0aa53464f"
+      }
+    ],
+    "readyAt": "2026-12-31T09:31:25.153Z",
+    "trigger": false,
+    "startedAt": "2026-12-31T09:31:30.288Z",
+    "readbackAt": "2026-12-31T09:31:32.108Z",
+    "refActual": "d0d412ff1af9883594377fcc9fe46855924ffb31",
+    "triggerSuccess": true,
+    "error": false
+  }
+}
