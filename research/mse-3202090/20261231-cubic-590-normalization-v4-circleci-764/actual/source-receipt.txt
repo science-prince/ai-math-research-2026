@@ -1,0 +1,6 @@
+CI_HEAD=997b8e21dc92367c917b9fef327f9d5cf049eb96 CI_PARENT=39e2eefc388bbaac5480dade1d2ecb8a8ac5a54d CI_BRANCH=ci/deeper-mathlib-20261230
+06ba297d6890c17d952d4c60753e05f8608ae1ee713f48560bb8ef443f58cb43  /home/circleci/project/.circleci/config.yml
+493542ead4b8fb062cf9047b07d7ca332156bf57c60efbea9696ce61b1a65627  /home/circleci/project/ci/deeper-590-normalization-v4-20261231/freeze.json
+f186e59481dd7a725d5e02c9e51bd813c4ff7fa0f7f1260ed88a67e5927fbc42  /home/circleci/project/ci/deeper-590-normalization-v4-20261231/prepare.py
+4eeed3b0378ef151a2dbf8893e1889b57d08da27561337f6bed33a9373e51478  /home/circleci/project/ci/deeper-590-normalization-v4-20261231/run.sh
+PUBLIC_PROJECT_ONLY=1 NORMALIZATION_V4_ONLY=1 AGGREGATE_SOURCE_DOWNLOAD=0 LATER_C_SOURCE_DOWNLOAD=0 ACTUAL_STOCK_PROBLEM_CHECKER=0 FINITE_SWEEP=0 OFFICIAL_ACTION=0 PERSISTENT_CACHE=0

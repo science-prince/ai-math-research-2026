@@ -1,0 +1,9 @@
+# Real stock Lean 4.33.1 pass of 590 NormalizedBudget V4
+
+[CircleCI public #764/job70](https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/764/workflows/e1e48a2c-4d3c-4017-9607-8606e548cb75/jobs/70), exact runner 997b8e21dc92367c917b9fef327f9d5cf049eb96, 2m41s job /2m31s main step. Free usage 6,004→6,056 (+52), remaining 23,944. One approved scoped run; no repeat, no paid, private, persistent cache, finite sweep, or official operation.
+
+16 independent `.olean` outputs and 132 all-standard named audits. 15 prior prerequisites are replications. The sole new actual Mathlib module is `Cubic590NormalizedBudget` V4, source SHA-256 `68c92055d4c61266e6b1b3ffd48dfaafe89b52fd5c5a37841fc8791e725e9f9c`, EXIT0 6.582552981s, object 809,008 bytes, seven named audits all [propext, Classical.choice, Quot.sound]. The exact endpoint adapter, same selected centered coordinates, and actual normalized absolute and second moments/column penalty are checked. The isolated final declared target is `Cubic590NormalizedBudget.ordered_column_penalty`, **not** `q_upper_even_590`.
+
+No repository checkout, no 33 late C source inputs, and no root aggregate. Actual full 590 analytical work and the first 576 verified finite grid slots are separate; existing closed Lean bound remains `q<268336125`. The research paper cutoff `q<205379000` is not yet a full Lean result.
+
+All 32 verified provider text artifacts are present with matching SHA-256 values; 15 unchanged module raw outputs have exact matching new provider fingerprints. The direct provider console download with its original CRLF/ANSI wrapper is also preserved. The reconstructed ledger is checked against its exact provider SHA `271b3520342ecbe59c348255c676b525990c1e52e343055b6751af52a2a2246f`. All actual pass logs are separate from the isolated #763 config error.

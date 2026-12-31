@@ -1,0 +1,68 @@
+{
+  "state": "Success",
+  "pipeline": 764,
+  "job": 70,
+  "job_url": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/764/workflows/e1e48a2c-4d3c-4017-9607-8606e548cb75/jobs/70",
+  "trigger_clock_utc": "2026-12-31T14:17:23.452Z",
+  "repo": "science-prince/ai-math-research-2026",
+  "branch": "ci/deeper-mathlib-20261230",
+  "ci_head": "997b8e21dc92367c917b9fef327f9d5cf049eb96",
+  "ci_parent": "39e2eefc388bbaac5480dade1d2ecb8a8ac5a54d",
+  "freeze_archive": "16aa6159107078887f022c34ec2f4bda41adb962",
+  "job_display_seconds": 161,
+  "run_display_seconds": 151,
+  "credits": {
+    "plan": "Free",
+    "used_before": 6004,
+    "used_after": 6056,
+    "remaining": 23944,
+    "actual_delta": 52
+  },
+  "hard_budget": {
+    "total_seconds": 240,
+    "credits": 80,
+    "cancel_after_seconds": 225,
+    "canceled": false
+  },
+  "accepted_modules": 16,
+  "standard_audits": 132,
+  "sole_new_mathlib_module": {
+    "module": "Cubic590NormalizedBudget",
+    "exit": 0,
+    "timed_out": false,
+    "nanoseconds": 6582552981,
+    "raw_bytes": 2148,
+    "raw_sha256": "4ee04986940f0867d8e7d7fd5ae6070cbff4a4ce2eb5b603746c7b87c6cee676",
+    "olean_bytes": 809008,
+    "audit_lines": 7,
+    "audit_names": [
+      "Cubic590NormalizedBudget.per_row_normalized",
+      "Cubic590NormalizedBudget.actual_interp_sum",
+      "Cubic590NormalizedBudget.literal_centered_col_eq",
+      "Cubic590NormalizedBudget.vcol_one",
+      "Cubic590NormalizedBudget.vcol_square",
+      "Cubic590NormalizedBudget.ordered_column_moments",
+      "Cubic590NormalizedBudget.ordered_column_penalty"
+    ],
+    "missing_named_targets": [],
+    "command_count_matches": true,
+    "mismatch": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true,
+    "stage": "Normalization"
+  },
+  "source_sha256": "68c92055d4c61266e6b1b3ffd48dfaafe89b52fd5c5a37841fc8791e725e9f9c",
+  "later_c_sources_fetched": 0,
+  "aggregate_fetched_or_compiled": false,
+  "external_stock_checker": false,
+  "official": false,
+  "full_analytic_590": false,
+  "finite_grid_slots_before_after": 576,
+  "actual_terminal_download": {
+    "utf8_bytes": 19415,
+    "sha256": "360e7a514acb6fb1a3d8823fd402c518c99e7e7491f08b76fc18790925b9567e"
+  },
+  "whole_console_visible_artifact_sha256": "7c0241c138579790aabf8da878fd5a8d4d0543c74b7c7ffdb2a773bba1643742"
+}
