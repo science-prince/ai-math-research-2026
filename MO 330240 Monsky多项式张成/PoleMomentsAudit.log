@@ -1,0 +1,141 @@
+Exact hosted JavaScript execution of PoleMomentsAudit.js, 2026-12-31 UTC.
+Successful completion; original recurrence witnesses replayed by independently generated Lucas rows. No Lean or original stock run.
+
+{
+  "rowIndexCap": 14000,
+  "rawFirstMissingDegreeAtCap": 170,
+  "sourceRank": 13013,
+  "verifiedContiguousMomentDegrees": [
+    0,
+    745
+  ],
+  "verifiedExactMonomialWitnesses": 746,
+  "distinctLucasRowsChecked": 8545,
+  "LucasRowUses": 440990,
+  "largestUsedInputIndex": 13889,
+  "largestSourceMonomialDegree": 10937,
+  "powerCrossChecks": 514,
+  "frobeniusRescueDegrees": [
+    [
+      170,
+      685
+    ],
+    [
+      234,
+      941
+    ],
+    [
+      298,
+      1197
+    ],
+    [
+      378,
+      1517
+    ],
+    [
+      394,
+      1581
+    ],
+    [
+      410,
+      1645
+    ],
+    [
+      426,
+      1709
+    ],
+    [
+      430,
+      1725
+    ],
+    [
+      442,
+      1773
+    ],
+    [
+      458,
+      1837
+    ],
+    [
+      490,
+      1965
+    ],
+    [
+      538,
+      2157
+    ],
+    [
+      554,
+      2221
+    ],
+    [
+      558,
+      2237
+    ],
+    [
+      570,
+      2285
+    ],
+    [
+      586,
+      2349
+    ],
+    [
+      618,
+      2477
+    ],
+    [
+      622,
+      2493
+    ],
+    [
+      634,
+      2541
+    ],
+    [
+      650,
+      2605
+    ],
+    [
+      654,
+      2621
+    ],
+    [
+      670,
+      2685
+    ],
+    [
+      674,
+      2701
+    ],
+    [
+      678,
+      2717
+    ],
+    [
+      682,
+      10937
+    ],
+    [
+      683,
+      2737
+    ],
+    [
+      686,
+      2749
+    ],
+    [
+      690,
+      2765
+    ],
+    [
+      698,
+      2797
+    ],
+    [
+      714,
+      2861
+    ]
+  ],
+  "milliseconds": 6473
+}
