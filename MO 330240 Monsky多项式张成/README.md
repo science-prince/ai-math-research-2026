@@ -112,3 +112,5 @@ Separate continuation: [Band42.md](Band42.md) proves monic pivots for three infi
 [PoleSupport.md](PoleSupport.md) excludes arbitrary-degree rational annihilators with at most six distinct highest-order finite nonzero poles, by classifying the pair/triple incidence graphs and proving lifted cubic constraints. The exact replay is an independent finite audit, not a Lean result. Larger rational supports and the formal-series problem stay open.
 
 [PoleSeven.md](PoleSeven.md) strengthens the lower bound to **eight** highest-order finite nonzero poles. Two independent finite incidence/enumeration and linear algebra routes leave two conjugate linear branches, eliminated by an exact cubic-coefficient argument. This does not exclude all rational supports.
+
+[PoleEight.md](PoleEight.md) strengthens the bound to **nine** highest-order finite nonzero poles. Exactly 96 eight-point incidence orbits, representing 2,570,400 labeled patterns, are exhausted. Independent `GF(4)` and binary rank checks reject all 417,792 alternatives. The unbounded and formal-series questions remain open.

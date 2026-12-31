@@ -67,3 +67,5 @@ Reducing \(C(t)\) modulo \(t^3+t^2+\sigma t+\tau\) yields
 For example the quotient is \(t+\omega^2\), which also provides a direct check by multiplication; the characteristic-two polynomial identity was independently checked symbolically in both conjugate branches. Since \(C(t)=t/h^3\) at three distinct \(t\)'s, the displayed quadratic has quadratic and constant coefficients zero. These force \(\sigma=\omega,\ \tau=\omega\). But the linear coefficient then equals \(\omega+\omega^2+1=0\), contradicting \(1/h^3\ne0\). Thus neither branch comes from a weighted support.
 
 Combined with the earlier six-pole theorem this leaves no nonzero rational annihilator with at most seven distinct poles of maximal finite nonzero order. The finite certificate makes no claim about the family of shapes beyond support size seven.
+
+Continuation: [PoleEight.md](PoleEight.md) excludes size eight by a fully audited linear certificate, without a nonlinear terminal condition.
