@@ -1,0 +1,17 @@
+INPUT_SHA256=da92ab7f3043e00647cda54c3979a0fbac65bd9858a059178aee14aef94af058
+'Cubic645DiscreteRow.finiteSum_add' depends on axioms: [propext]
+'Cubic645DiscreteRow.finiteSum_blocks' depends on axioms: [propext]
+'Cubic645DiscreteRow.finiteSum_shift' depends on axioms: [propext, Quot.sound]
+'Cubic645DiscreteRow.midpoint_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_block' depends on axioms: [propext, Quot.sound]
+'Cubic645DiscreteRow.lerp_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.finiteSum_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_midpoint_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_midpoint_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645DiscreteRow.lerp_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TangentTable.node_antitone' depends on axioms: [propext]
+'Cubic645TangentTable.table_antitone' depends on axioms: [propext, Quot.sound]
+'Cubic645TangentTable.table_totals' depends on axioms: [propext, Quot.sound]
+'Cubic645TangentTable.per_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TangentTable.certified_645_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACTUAL_EXIT=0 NANOSEC=4500405354
