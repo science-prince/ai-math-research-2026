@@ -1,0 +1,5 @@
+Executable: exact short-interval-audit.js, hosted JavaScript V8, no external dependencies.
+Completed without exceptions. Elapsed 144ms.
+
+{"bands":45,"rows":465,"rootClasses":842,"literalRootIterations":939488,"neighbors":122441,"pairBounds":2445,"maxCommon":1}
+All comparisons exact; neither an omitted center nor the asymptotic statement is asserted by this audit.
