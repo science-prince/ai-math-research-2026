@@ -2,6 +2,10 @@
 
 **Scope:** mse-3202090.R1.H2.R3.H1, not the sibling H2 or the original all-exponent question. This is a paper argument plus independently replayed exact finite computations, not a stock Lean proof or official acceptance. The original full problem remains outside this proof.
 
+## December 31 formal status
+
+The [840 uniform-width analytic bound](../20261231-cubic-plain840-full-analytic/) has now passed actual pinned Lean end to end: for an even solution to the exact prime cubic equation, `q < 592,704,000`, with no auxiliary determinant or analytic hypotheses. This is a larger cutoff with a simpler formal argument than the stronger paper 675 bound. Only 512 initial q-grid slots have a complete Lean finite certificate; the independent first-billion dual arithmetic replay is separate. No official stock acceptance is claimed.
+
 ## Recommended minimal replay
 
 The [joint transport 675-radius argument](../20261230-joint-transport-675/JointTransport675.md) gives the current strict analytic bound **q < 307,546,875**. It uses the same selected determinant columns and replaces independent polynomial and exponential peaks by a joint bound. Its [two exact arithmetic replays](../20261230-joint-transport-675/README.md) are archived. The [integral-free discrete row bound and capacity simplification](../20261230-cubic-675-integral-free-potential/README.md) is an alternative for the same 675-radius argument, not a new cutoff or a complete Lean proof.
@@ -56,4 +60,4 @@ This is a disjoint total of 1,184,923,203 relevant primes and zero unresolved ca
 
 A contradiction to H1 yields the exact equation by the existing registered equivalence. The known odd branch handles odd m. An even m is in classes 2,4 modulo 6 and forces q=1 modulo 24; the direct determinant places q below 216000000000, and the full grid certificate covers every such q. More simply, the recommended joint transport bound places q strictly below 307,546,875, already covered by the portable first interval. Hence no permitted counterexample remains.
 
-The formal theorem and the new number-field/Taylor argument are not kernel checked together, and the large base computations were not executed in Lean. No official submission or acceptance is claimed. This archive distinguishes the mathematical proof from formal proof status and from the unresolved higher-exponent target.
+The later 840 analytic route is kernel checked end to end, but the exact registered theorem's large finite base computation and official packaging have not passed Lean together. No official submission or acceptance is claimed. This archive distinguishes the mathematical proof from formal proof status and from the unresolved higher-exponent target.

@@ -1,0 +1,104 @@
+{
+  "ConcreteRoots": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteRoots.lean",
+    "sha256": "1ddd6ce1d789cb11aeacc4f2146ec736e80efcfcb7c988ede053f742b2b07403"
+  },
+  "ConcreteTaylor": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteTaylor.lean",
+    "sha256": "cf85c1da04a8f41d35e35ca763958bd21a4f6ff5a8b23bad136d90ba8eb5d368"
+  },
+  "ConcreteLogEndpoint": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteLogEndpoint.lean",
+    "sha256": "efbf55cd55e87cb381e372a4dc0b6ab9899833e86fe17dd407b105d322338f6f"
+  },
+  "ConcreteMinorSandwich": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-concrete-joint-v3/ConcreteMinorSandwich.lean",
+    "sha256": "6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9"
+  },
+  "CubicPlain840Constants": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain-840/CubicPlain840Constants.lean",
+    "sha256": "10e99a12f121f17e4aaee791953f433b5671ff409c1ea1b4c016225047a6226e"
+  },
+  "CubicPlain840Geometry": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain840-adapters-second/CubicPlain840Geometry.lean",
+    "sha256": "2e936b1ea2caf0d153ed8bfc614437d48fcb9a60ee6cfa95be131cf1eed8eb03"
+  },
+  "CubicPlain840RealLog": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain840-adapters-second/CubicPlain840RealLog.lean",
+    "sha256": "ab23c6edb07367c343fd853552bcacae1771db6eeb097519f0b5059fb3760ba5"
+  },
+  "CubicPlain840Poly": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain840-adapters-first/CubicPlain840Poly.lean",
+    "sha256": "1ba69bcb638ace3ffb2d0994ef75db31b94deb4933ff9e766316c5708b643873"
+  },
+  "CubicVerifiedGammaFromRoots": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain840-adapters-first/CubicVerifiedGammaFromRoots.lean",
+    "sha256": "e8df01365e6ffcf4be993219d572a48020d0ceab9a07d31cf038db292a994a41"
+  },
+  "CubicPlain840Terminal": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain840-terminal-third/CubicPlain840Terminal.lean",
+    "sha256": "bfd91ec90289ea470736c1f86d11204685bfd074467489e3b6563a2e37e0d0f5"
+  },
+  "CubicPlain840ErrorScale": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain840-terminal-third/CubicPlain840ErrorScale.lean",
+    "sha256": "278e42bb7316b856134c8b79a59726e26a3d3c793bf42b2b9a668cd77a8da666"
+  },
+  "CubicPlain840Growth": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain840-terminal-third/CubicPlain840Growth.lean",
+    "sha256": "b1d108b0520fcc2b14ec608d1e42d4ef59abcc47242aa457fc6f0661c575eba0"
+  },
+  "CubicPlain840LogBounds": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain840-terminal-third/CubicPlain840LogBounds.lean",
+    "sha256": "065cc6094a66312f3b1991967ae8dc7569482dff5bca39d9d8e033b8983e3a84"
+  },
+  "CubicPlain840RootScales": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain840-assembly-fourth/CubicPlain840RootScales.lean",
+    "sha256": "b44c94f2f172e3e1688814affd55a62b455deef7ca09117f4b23533792c00586"
+  },
+  "CubicPlain840Weights": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain840-weight-gamma-fifth/CubicPlain840Weights.lean",
+    "sha256": "85a1f390805a1ef8cee45330d0a47b80280ea42692b6d43912e760e9569b7650"
+  },
+  "CubicPlain840Gamma": {
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-plain840-weight-gamma-fifth/CubicPlain840Gamma.lean",
+    "sha256": "cf580bf8e6b83afcc12da1de5096ccea97b2d855a035bfd1bfdc8fa1d29973bc"
+  },
+  "CubicVerifiedRoots": {
+    "sha256": "1d99b86bf6301ec54966de1c09c4b15c691f72a422d457cdb27e3bb37a379778",
+    "composer": {
+      "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+      "path": "research/mse-3202090/20261231-cubic-verified-roots-v4/compose_shared.py"
+    },
+    "archive_checkout": "1e4ab3e79a0850527b90daeceb2facf61c34e003",
+    "original": {
+      "ref": "3644e2e7805a0674a79c671bf085ed435f473ae1",
+      "path": "ci/deeper-mathlib-20261230/CubicVerifiedRoots.lean"
+    }
+  },
+  "CubicPlain840FullAnalytic": {
+    "path": "CubicPlain840FullAnalytic.lean",
+    "ref": "this archive",
+    "sha256": "2f1c3de694fe423b14b3a1628ab795072a7d20e0cf6505a30294277b227ab8b1"
+  },
+  "CubicPlain840SameMinorGlue": {
+    "path": "CubicPlain840SameMinorGlue.lean",
+    "ref": "this archive",
+    "sha256": "264f1246d7f078544419c011f66e0f7502461a3a8e17abb34d8e9b0532f22c51"
+  }
+}
