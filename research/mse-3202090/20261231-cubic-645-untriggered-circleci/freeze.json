@@ -1,0 +1,53 @@
+{
+  "repository": "science-prince/ai-math-research-2026",
+  "branch": "ci/deeper-mathlib-20261230",
+  "parent": "77c3df672a5eda5f768791ec3e98a6791def3d21",
+  "plan": "Free; no billing change; one pinned push only after approval",
+  "max_wall_s": 540,
+  "max_credits": 180,
+  "outer_runner_s": 500,
+  "compile_budget_s": 390,
+  "job": "cubic_645_modular_analytic",
+  "candidate_ref": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+  "candidate_dir": "research/mse-3202090/20261231-cubic-645-modular-analytic-draft",
+  "candidate_target": "Cubic645FullAnalytic.q_upper_even_645",
+  "candidate_manifest": {
+    "ref": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+    "path": "research/mse-3202090/20261231-cubic-645-modular-analytic-draft/stage-manifest.json",
+    "sha256": "e1693b09f7f4fde0bfeff5d73a4231b4c94fddc2dff962521954d10228dc3f95"
+  },
+  "module_replay": {
+    "ref": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+    "path": "research/mse-3202090/20261231-cubic-645-modular-analytic-draft/replay_modules.py",
+    "sha256": "d06b15a305b2057687a8454e544428719aad7607429ddcc9dde6105459241fdc"
+  },
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "lean_version": "4.33.1",
+  "lean_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+  "composer": {
+    "name": "Composer",
+    "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+    "path": "research/mse-3202090/20261231-cubic-verified-roots-v4/compose_shared.py",
+    "sha256": "1853ead130a8977f9d2ad3315db692732043b7a2eeda3403615a26d323713543"
+  },
+  "original": {
+    "name": "OriginalRoot",
+    "ref": "3644e2e7805a0674a79c671bf085ed435f473ae1",
+    "path": "ci/deeper-mathlib-20261230/CubicVerifiedRoots.lean",
+    "sha256": "142914e92ba5489f8b13722c1d5c26579b8ed862adc16c2fbcf5ac9f5b2150d6"
+  },
+  "archive_checkout": "1e4ab3e79a0850527b90daeceb2facf61c34e003",
+  "aggregate_sha256": "1d99b86bf6301ec54966de1c09c4b15c691f72a422d457cdb27e3bb37a379778",
+  "initial_module_order": [
+    "ConcreteTaylor",
+    "ConcreteLogEndpoint",
+    "Cubic645EndpointNumerics",
+    "Cubic645RealScalars",
+    "Cubic645TangentPotential",
+    "Cubic645ActualRowBudget"
+  ],
+  "artifact_scope": "raw logs and receipts only; no .olean, archives, credentials or persistent caches"
+}
