@@ -1,0 +1,33 @@
+2026-12-31 actual local finite-type and Init scalar replays (not full graph search).
+
+Python (python - < audit_types.py), EXIT=0
+1 -1 1 {'covers all active isolated labels': 1}
+1 0 1 {'covers all active isolated labels': 1}
+2 -1 5 {'unit-deficit singleton partner': 1, 'covers all active isolated labels': 4}
+2 0 5 {'unit-deficit singleton partner': 1, 'covers all active isolated labels': 4}
+2 1 5 {'unit-deficit singleton partner': 1, 'covers all active isolated labels': 4}
+3 -1 109 {'unit-deficit singleton partner': 41, 'intersection and singleton complement': 4, 'covers all active isolated labels': 64}
+3 0 109 {'unit-deficit singleton partner': 36, 'intersection and singleton complement': 8, 'all possible P-neighbors have the same singleton label': 1, 'covers all active isolated labels': 64}
+3 1 109 {'unit-deficit singleton partner': 36, 'all possible P-neighbors have the same singleton label': 1, 'intersection and singleton complement': 8, 'covers all active isolated labels': 64}
+3 2 109 {'unit-deficit singleton partner': 36, 'all possible P-neighbors have the same singleton label': 1, 'intersection and singleton complement': 8, 'covers all active isolated labels': 64}
+Every active-label family with |I*| <= 3 excluded by the stated rules.
+
+Node (node - < audit_types.js), EXIT=0
+{"k":1,"h":null,"total":1,"reduced":0,"doubles":0,"mixed":0}
+{"k":1,"h":0,"total":1,"reduced":0,"doubles":0,"mixed":0}
+{"k":2,"h":null,"total":5,"reduced":0,"doubles":0,"mixed":0}
+{"k":2,"h":0,"total":5,"reduced":0,"doubles":0,"mixed":0}
+{"k":2,"h":1,"total":5,"reduced":0,"doubles":0,"mixed":0}
+{"k":3,"h":null,"total":109,"reduced":4,"doubles":4,"mixed":0}
+{"k":3,"h":0,"total":109,"reduced":9,"doubles":0,"mixed":1}
+{"k":3,"h":1,"total":109,"reduced":9,"doubles":0,"mixed":1}
+{"k":3,"h":2,"total":109,"reduced":9,"doubles":0,"mixed":1}
+Direct type case-split audit passed.
+
+Lean (lean --stdin --threads=1 < SevenDeficientNumerics.lean), EXIT=0
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'SevenDeficientNumerics.exteriorBound' depends on axioms: [propext, Quot.sound]
+'SevenDeficientNumerics.unitPartnerImpossible' depends on axioms: [propext, Quot.sound]
+'SevenDeficientNumerics.complementImpossible' depends on axioms: [propext, Quot.sound]
+'SevenDeficientNumerics.almostAllPrivate' depends on axioms: [propext, Quot.sound]
+LEAN_WALL_SECONDS=1.825
