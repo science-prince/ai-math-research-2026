@@ -1,0 +1,112 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+41c1704bd4edc8b3a1045171885ce260ecb3a474b0eaeeea201eaf70b833171f
+'CubicTripleNonroot.ev_reduce' depends on axioms: [propext]
+'CubicTripleNonroot.ev_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.raw_mul_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.ev_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.ev_powFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.nonroot_at_frobenius_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.nonroot_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.residue_restore' depends on axioms: [propext, Quot.sound]
+'CubicTripleNonroot.checkList_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.fermat_expands' depends on axioms: [propext, Quot.sound]
+"TRIPLE-CHECK-37-12-MARKS"
+time: 3ms
+"TRIPLE-CHECK-1873-4-MARKS"
+time: 1ms
+"SHARED-FERMAT-TABLE-37"
+time: 0ms
+"DIRECT-SPARSE-37-12-MARKS"
+time: 1ms
+"DIRECT-SPARSE-1873-4-MARKS"
+time: 2ms
+'CubicTripleNonroot.zero_mark_rejects_every_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.certifiedMarkPacket37' does not depend on any axioms
+'CubicTripleNonroot.certifiedMarkPacket1873' does not depend on any axioms
+'CubicTripleNonroot.providedFermat37' does not depend on any axioms
+'CubicTripleNonroot.via_cert_ready37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.via_cert_ready1873_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.reachable_zero_all_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.bad_exponent_bits_fails_example' does not depend on any axioms
+'CubicTripleNonroot.oldImageReady37_actual' does not depend on any axioms
+'CubicTripleNonroot.oldImageReady1873_actual' does not depend on any axioms
+"ONE-SHARED-FERMAT-1873-KERNEL"
+time: 6ms
+<stdin>:384:34: warning: exponent 1873 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+"ONE-SHARED-FERMAT-37-KERNEL"
+time: 1ms
+'CubicTripleNonroot.sharedFermat_of_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.readyFermat1873' depends on axioms: [propext]
+'CubicTripleNonroot.ready1873_without_assumptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.readyFermat37' depends on axioms: [propext]
+'CubicTripleNonroot.ready37_also_via_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.proper_divisor_cut_missing_rejected' depends on axioms: [propext]
+'CubicTripleNonroot.weak_common_period_generator_rejected' depends on axioms: [propext]
+'CubicAllEvenQWheel.square_of_negOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.even_power_of_negOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.force_two_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.every_even_phase_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.kills_self_never' depends on axioms: [propext, Quot.sound]
+'CubicAllEvenQWheel.no_factor_reject' depends on axioms: [propext, Quot.sound]
+'CubicAllEvenQWheel.wheel_keeps_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+time: 1ms
+time: 9ms
+'CubicAllEvenQWheel.sixFlagsReady' depends on axioms: [propext]
+'CubicAllEvenQWheel.all_phase_early_count_on_old64' does not depend on any axioms
+'CubicAllEvenQWheel.old_one_coarse_residual_not_excluded' does not depend on any axioms
+'CubicAllEvenQWheel.no_zero_candidate_identities_removed' does not depend on any axioms
+<stdin>:556:55: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<stdin>:616:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  k ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i - k ≤ -1
+  h ≥ 0
+  g ≥ 0
+  g + i ≥ 0
+  f ≥ 0
+  e ≥ 0
+  e - f ≥ 1
+  e - g - i ≥ 1
+  d ≥ 2
+  d - h ≥ 1
+  d - j ≥ 1
+  c ≥ 1
+  c - g ≥ 1
+where
+ c := ↑m
+ d := ↑n
+ e := ↑m * ↑n
+ f := ↑(crtChoice m n a b u)
+ g := ↑x % ↑m
+ h := ↑x % ↑n
+ i := ↑m * ↑v
+ j := ↑(u * (b + n - a % n)) % ↑n
+ k := ↑m * ↑t
+<stdin>:645:60: error: Tactic `contradiction` failed
+
+U m a : Nat
+hm : 0 < m
+ha : a < m
+selected : List Nat := List.filter (fun x => x % m == a) (List.range U)
+repr : List Nat := List.map (fun v => a + m * v) (List.range (below U m a))
+⊢ selected.Sublist (List.range ?m.44)
+<stdin>:642:67: error: unsolved goals
+U m a : Nat
+hm : 0 < m
+ha : a < m
+selected : List Nat := List.filter (fun x => x % m == a) (List.range U)
+repr : List Nat := List.map (fun v => a + m * v) (List.range (below U m a))
+⊢ (List.filter (fun x => x % m == a) (List.range U)).length = below U m a
+'CubicWheelCRT.crtChoice_small_and_matches' depends on axioms: [propext, Quot.sound]
+'CubicWheelCRT.crtChoice_iff' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicWheelCRT.class_index_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicWheelCRT.class_prefix_count' depends on axioms: [sorryAx]
+EXIT=1
+ELAPSED=8.256
