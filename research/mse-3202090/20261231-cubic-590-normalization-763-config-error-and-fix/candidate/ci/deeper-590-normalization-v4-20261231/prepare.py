@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""One isolated 590 Normalization V4 run, with exact source and audit gates."""
+import concurrent.futures
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+from urllib.parse import quote
+
+if not __debug__:
+    raise RuntimeError("audit gate requires Python assertions enabled")
+
+ROOT = Path(__file__).resolve().parent
+REPO = "science-prince/ai-math-research-2026"
+AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+STAGES = ["PureNormalizationDependencies","Normalization"]
+TERMINAL = "Cubic590NormalizedBudget.ordered_column_penalty"
+CMD = re.compile(r"(?m)^[ \t]*#print[ \t]+axioms[ \t]+([^\s]+)[ \t]*$")
+AUDIT = re.compile(r"(?m)^'([^\r\n]+?)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms[.]?)[ \t]*$")
+IMPORT = re.compile(r"(?m)^import ([A-Za-z0-9_.]+)$")
+
+def ishex(x,n):
+    return re.fullmatch(f"[0-9a-f]{{{n}}}",x) is not None
+
+def validate_plan(p):
+    assert p["repo"] == REPO and p["branch"] == "ci/deeper-mathlib-20261230"
+    assert p["parent"] == "39e2eefc388bbaac5480dade1d2ecb8a8ac5a54d" and p["job"] == "cubic_590_normalization_v4"
+    assert (p["tier"],p["resource_class"],p["credits_per_minute"]) == ("Free","large",20)
+    assert (p["max_job_wall_s"],p["max_credits"],p["outer_runner_s"],p["kill_grace_s"],p["cancel_at_s"]) == (240,80,214,2,225)
+    assert p["lean_version"] == "4.33.1" and ishex(p["lean_release_sha256"],64)
+    assert (p["lean"],p["fc"],p["mathlib"],p["plausible"]) == ("819816b2e0a3bf405af45ae5c7af2491d8f5bee6","9097e2f90e66d2f6244209cb1c07f7120d17ec53","0df444a360eaa60ab8c11dca51a86af692955474","b7eb3304aeae834b12dda98993a37f6a41f6f0bb")
+    assert p["target"] == TERMINAL and set(p["allowed_axioms"]) == AXIOMS
+    assert [s["id"] for s in p["stages"]] == STAGES and [s["budget_s"] for s in p["stages"]] == [52,70]
+    assert [s["terminal_module"] for s in p["stages"]] == [None,"Cubic590NormalizedBudget"]
+    assert [len(s["modules"]) for s in p["stages"]] == [10,6]
+    assert [m["module"] for m in p["modules"]] == [n for s in p["stages"] for n in s["modules"]]
+    assert len(p["modules"]) == 16 and sum(m["count"] for m in p["modules"]) == p["expected_standard_audit_count"] == 132
+    assert all(m["evidence"]=="pass_762_required_rebuild" for m in p["modules"][:-1])
+    assert p["modules"][-1]["evidence"] == "normalization_V4_new"
+    new=p["modules"][-1]
+    assert new["module"] == "Cubic590NormalizedBudget" and new["sha256"] == "68c92055d4c61266e6b1b3ffd48dfaafe89b52fd5c5a37841fc8791e725e9f9c"
+    assert new["source"] == {"ref":"b872cbe4a75968a8cb0766af1c3efbcd629e2114","path":"research/mse-3202090/20261231-cubic-590-normalization-v4/Cubic590NormalizedBudget.V4.lean.txt"}
+    assert new["expected_names"] == ["Cubic590NormalizedBudget.per_row_normalized","Cubic590NormalizedBudget.actual_interp_sum","Cubic590NormalizedBudget.literal_centered_col_eq","Cubic590NormalizedBudget.vcol_one","Cubic590NormalizedBudget.vcol_square","Cubic590NormalizedBudget.ordered_column_moments","Cubic590NormalizedBudget.ordered_column_penalty"] and new["count"]==7 and new["expected_names"][-1]==TERMINAL
+    inherited={m["module"]:m for m in p["modules"]}
+    assert "CubicVerifiedRoots" not in inherited and "Cubic590RealJoint" not in inherited
+    assert inherited["Cubic590TangentPotential"]["sha256"] == "e9f41b5a905d26bede4149d9c86d3835f6e28f4bbe093c5a1f49d396438f9ab6"
+    seen, pure, external, internal = set(),set(),[],{}
+    for m in p["modules"]:
+        n,src=m["module"],m["source"]
+        assert n not in seen and re.fullmatch(r"[A-Za-z0-9_]+",n),n
+        assert ishex(m["sha256"],64) and 1 <= m["count"] <= 25
+        assert len(m["expected_names"]) == len(set(m["expected_names"])) == m["count"]
+        assert set(src) == {"ref","path"} and ishex(src["ref"],40)
+        assert all(seg not in ("",".","..") for seg in src["path"].split("/"))
+        assert src["path"].startswith("research/mse-3202090/") and 0 < m["max_s"] <= 38
+        is_pure=True
+        internal[n]=[]
+        for dep in m["imports"]:
+            if dep.startswith("Mathlib."):
+                if dep not in external:
+                    external.append(dep)
+                is_pure=False
+            elif dep=="Init" or dep.startswith(("Init.","Lean.")):
+                continue
+            else:
+                assert dep in seen,(n,dep)
+                internal[n].append(dep)
+                is_pure &= dep in pure
+        if is_pure:
+            pure.add(n)
+        seen.add(n)
+    assert external==p["cache_imports"] and len(external)==4
+    from functools import lru_cache
+    @lru_cache(None)
+    def closure(n):
+        return {n}.union(*(closure(dep) for dep in internal[n]))
+    assert pure==set(p["stages"][0]["modules"])
+    assert seen==closure("Cubic590NormalizedBudget")
+    assert seen-pure==set(p["stages"][1]["modules"])
+
+def exact_source(m,data):
+    got = hashlib.sha256(data).hexdigest()
+    assert got == m["sha256"], (m["module"],got,m["sha256"])
+    src = data.decode("utf-8")
+    assert IMPORT.findall(src) == m["imports"], (m["module"],"import mismatch")
+    names=CMD.findall(src)
+    assert len(names) == m["count"], (m["module"],"source audit count",len(names))
+    return names
+
+def get_source(m,dst):
+    s=m["source"]
+    url=f"https://raw.githubusercontent.com/{REPO}/{s['ref']}/{quote(s['path'],safe='/._-')}"
+    with urllib.request.urlopen(url,timeout=9) as r:
+        assert r.geturl() == url, "source redirect"
+        data=r.read(500001)
+    assert len(data) <= 500000
+    names=exact_source(m,data)
+    (dst/(m["module"]+".lean")).write_bytes(data)
+    print(f"FROZEN_SOURCE {m['module']} {m['sha256']} BYTES={len(data)} AUDIT_COMMANDS={len(names)}",flush=True)
+
+def sources(p,w):
+    s=w/"src"
+    s.mkdir()
+    w.joinpath("compiled").mkdir()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        futures=[pool.submit(get_source,m,s) for m in p["modules"]]
+        try:
+            for future in concurrent.futures.as_completed(futures):
+                future.result()
+        except BaseException:
+            for future in futures:
+                future.cancel()
+            raise
+    print(f"FROZEN_SOURCE_COUNT={len(p['modules'])} AUDIT_COMMAND_COUNT={p['expected_standard_audit_count']}",flush=True)
+
+def pins(p,fc,installed=False):
+    manifest=json.loads((fc/"lake-manifest.json").read_text(encoding="utf-8"))
+    packages={r["name"]:r["rev"] for r in manifest["packages"]}
+    assert packages["mathlib"] == p["mathlib"] and packages["plausible"] == p["plausible"]
+    if installed:
+        for name,rev in packages.items():
+            loc=fc/".lake"/"packages"/name
+            got=subprocess.check_output(["git","-C",str(loc),"rev-parse","HEAD"],text=True).strip()
+            assert got==rev,(name,rev,got)
+            print(f"PACKAGE {name} {got}",flush=True)
+
+def assess(raw,commands,required):
+    t=raw.decode("utf-8",errors="strict")
+    rows=AUDIT.findall(t)
+    names=[n for n,_ in rows]
+    ax={a.strip() for _,args in rows for a in args.split(",") if a.strip()}
+    mismatch=[dict(command=x,observed=y) for x,y in zip(commands,names)
+              if y!=x and not y.endswith("."+x)]
+    return dict(audit_lines=len(names), audit_names=names,
+                missing_named_targets=sorted(set(required)-set(names)),
+                command_count_matches=len(names)==len(commands), mismatch=mismatch,
+                duplicate=(len(set(names))!=len(names)),extra_axioms=sorted(ax-AXIOMS),
+                emitted_error=bool(re.search(r"\berror:|\bdeclaration uses ['\x60]sorry",t)))
+
+def gate(row):
+    return bool(row["exit"]==0 and row["olean_bytes"]>0 and row["command_count_matches"] and
+      not any(row[k] for k in ["missing_named_targets","mismatch","duplicate","extra_axioms","emitted_error"]))
+
+def run_one(m,s,o,logs,env,bound):
+    n=m["module"]
+    source=s/(n+".lean")
+    cmd=exact_source(m,source.read_bytes())
+    out,obj=logs/(n+".actual.log"),o/(n+".olean")
+    assert not obj.exists()
+    clock=time.monotonic_ns()
+    print(f"START_LEAN_MODULE={n} TIME_CAP={bound:.3f}s EXPECTED_AUDITS={len(cmd)}",flush=True)
+    did_timeout=False
+    with out.open("xb") as fh:
+        try:
+            rc=subprocess.run(["lean","--threads=1","-o",str(obj),source.name],cwd=s,env=env,
+                stdin=subprocess.DEVNULL,stdout=fh,stderr=subprocess.STDOUT,timeout=bound).returncode
+        except subprocess.TimeoutExpired:
+            rc,did_timeout=124,True
+    raw=out.read_bytes()
+    row=dict(module=n,exit=rc,timed_out=did_timeout,nanoseconds=time.monotonic_ns()-clock,
+        raw_bytes=len(raw),raw_sha256=hashlib.sha256(raw).hexdigest(),
+        olean_bytes=obj.stat().st_size if obj.is_file() else 0,
+        **assess(raw,cmd,m["expected_names"]))
+    row["accepted"]=gate(row)
+    return row
+
+def replay(p,w,logs,phase):
+    s,o=(w/"src").resolve(),(w/"compiled").resolve()
+    env=os.environ.copy()
+    lake_paths=env.get("LEAN_PATH","")
+    if phase=="pure":
+        assert not lake_paths
+    else:
+        assert lake_paths
+    env["LEAN_PATH"]=os.pathsep.join([str(o)]+[os.path.abspath(x) for x in lake_paths.split(os.pathsep) if x])
+    rows=[]
+    status=logs/"module-status.json"
+    if phase=="mathlib":
+        rows=json.loads(status.read_text(encoding="utf-8"))
+        assert [r["module"] for r in rows] == p["stages"][0]["modules"]
+        assert all(r["accepted"] and gate(r) for r in rows)
+        assert all((o/(r["module"]+".olean")).is_file() for r in rows)
+    ids=p["stages"][:1] if phase=="pure" else p["stages"][1:]
+    modules={m["module"]:m for m in p["modules"]}
+    for stage in ids:
+        deadline=time.monotonic()+stage["budget_s"]
+        for n in stage["modules"]:
+            m=modules[n]
+            accepted_names={r["module"] for r in rows if r["accepted"]}
+            for dependency in m["imports"]:
+                if dependency in modules:
+                    assert dependency in accepted_names and (o/(dependency+".olean")).is_file(), (n,dependency)
+            bound=min(m["max_s"],deadline-time.monotonic())
+            if bound<=0:
+                raise SystemExit(f"STOPPED_AT={n} STAGE={stage['id']} REASON=stage-wall-budget module_not_started=1")
+            row=run_one(m,s,o,logs,env,bound)
+            row["stage"]=stage["id"]
+            rows.append(row)
+            status.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+            # Full names are in module-status.json and raw module logs; console holds compact gate evidence.
+            print(json.dumps({k:v for k,v in row.items() if k!="audit_names"},ensure_ascii=False),flush=True)
+            if not row["accepted"]:
+                print((logs/(n+".actual.log")).read_text(encoding="utf-8",errors="replace"),end="",flush=True)
+                raise SystemExit(f"STOPPED_AT={n} STAGE={stage['id']} REASON=real-Lean-or-audit-gate no_following_module=1")
+        marker=dict(id=stage["id"],actual_pass=True,modules=stage["modules"],
+                    count=sum(len(r["audit_names"]) for r in rows if r["stage"]==stage["id"]))
+        print("ACTUAL_STAGE_ACCEPTED "+json.dumps(marker),flush=True)
+        (logs/("stage-"+stage["id"]+".json")).write_text(json.dumps(marker)+"\n",encoding="utf-8")
+    if phase=="pure":
+        print("NORMALIZATION_V4_INIT_DEPS=1; ten Init prerequisites accepted, no aggregate or Mathlib yet",flush=True)
+    else:
+        assert [r["module"] for r in rows] == [m["module"] for m in p["modules"]]
+        assert len(rows)==16 and all(r["accepted"] and gate(r) for r in rows)
+        assert all((o/(r["module"]+".olean")).is_file() and
+                   (o/(r["module"]+".olean")).stat().st_size == r["olean_bytes"] for r in rows)
+        assert sum(r["audit_lines"] for r in rows)==132
+        assert rows[-1]["audit_names"]==p["modules"][-1]["expected_names"] and rows[-1]["audit_names"][-1]==TERMINAL
+        print(f"ACTUAL_NORMALIZATION_V4=1 TARGET={TERMINAL} MODULES=16 STANDARD_AUDITS=132; module-only no analytic-closure/finite/H1/official-stock claim",flush=True)
+
+def main():
+    p=json.loads((ROOT/"freeze.json").read_text(encoding="utf-8"))
+    validate_plan(p)
+    op,*a=sys.argv[1:]
+    if op=="sources" and len(a)==1:
+        sources(p,Path(a[0]))
+    elif op=="value" and len(a)==1 and not isinstance(p[a[0]],(dict,list)):
+        print(p[a[0]])
+    elif op=="cache-args" and not a:
+        print("\n".join(p["cache_imports"]))
+    elif op=="pins" and len(a) in (1,2):
+        pins(p,Path(a[0]),len(a)==2 and a[1]=="actual")
+    elif op=="replay" and len(a)==3 and a[2] in ("pure","mathlib"):
+        replay(p,Path(a[0]).resolve(),Path(a[1]).resolve(),a[2])
+    else:
+        raise ValueError("unsupported command")
+
+if __name__=="__main__":
+    main()
