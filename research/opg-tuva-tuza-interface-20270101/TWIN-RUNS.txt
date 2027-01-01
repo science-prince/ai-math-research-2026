@@ -1,0 +1,60 @@
+Local runs only. Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+No stock checker or remote CI.
+
+JS from scratch, order 8 adjacent (EXIT0)
+{"s":2,"adjacent":true,"n":2,"allPaid":2,"maxCandidates":1,"coverCandidates":2,"dfsNodes":4,"failures":[],"clique":{"H":1,"D":1,"F":0,"cover":[[2,3]],"pack":[[0,1,2]],"checks":1,"work":2}}
+{"s":3,"adjacent":true,"n":4,"allPaid":4,"maxCandidates":1,"coverCandidates":4,"dfsNodes":11,"failures":[],"clique":{"H":7,"D":7,"F":0,"cover":[[3,4]],"pack":[[0,1,2],[0,3,4]],"checks":1,"work":3}}
+{"s":4,"adjacent":true,"n":11,"allPaid":11,"maxCandidates":1,"coverCandidates":11,"dfsNodes":45,"failures":[],"clique":{"H":63,"D":63,"F":0,"cover":[[4,5]],"pack":[[0,1,2],[0,3,4],[1,3,5],[2,4,5]],"checks":1,"work":8}}
+{"s":5,"adjacent":true,"n":34,"allPaid":34,"maxCandidates":1,"coverCandidates":34,"dfsNodes":182,"failures":[],"clique":{"H":1023,"D":1023,"F":0,"cover":[[5,6]],"pack":[[0,1,2],[0,3,4],[0,5,6],[1,3,5],[1,4,6],[2,3,6]],"checks":1,"work":7}}
+{"s":6,"adjacent":true,"n":156,"allPaid":156,"maxCandidates":1,"coverCandidates":156,"dfsNodes":1194,"failures":[],"clique":{"H":32767,"D":32767,"F":0,"cover":[[6,7]],"pack":[[0,1,2],[0,3,4],[0,5,6],[1,3,5],[1,4,7],[2,4,6],[2,5,7],[3,6,7]],"checks":1,"work":19}}
+{"s":7,"adjacent":true,"n":1044,"allPaid":1042,"maxCandidates":16,"coverCandidates":1067,"dfsNodes":11700,"failures":[],"clique":{"H":2097151,"D":2097151,"F":0,"cover":[[7,8]],"pack":[[0,1,2],[0,3,4],[0,5,6],[0,7,8],[1,3,5],[1,4,7],[1,6,8],[2,3,8],[3,6,7],[2,4,6],[2,5,7]],"checks":1,"work":12}}
+{"s":8,"adjacent":true,"n":12346,"allPaid":12288,"maxCandidates":1921,"coverCandidates":15674,"dfsNodes":201183,"failures":[],"clique":{"H":268435455,"D":268435328,"F":127,"cover":[[8,9],[0,8],[0,9]],"pack":[[0,8,9],[1,2,8],[3,4,8],[5,6,8],[1,3,5],[1,4,7],[1,6,9],[2,4,6],[3,6,7],[2,3,9],[2,5,7],[4,5,9]],"checks":3,"work":27}}
+elapsed=29.675 user=29.582
+
+JS from scratch, order 8 nonadjacent including sub-star candidates (EXIT0)
+{"s":2,"adjacent":false,"n":2,"allPaid":2,"maxCandidates":1,"coverCandidates":2,"dfsNodes":3,"failures":[],"clique":{"H":1,"D":1,"F":0,"cover":[],"pack":[[0,1,2]],"checks":1,"work":2}}
+{"s":3,"adjacent":false,"n":4,"allPaid":4,"maxCandidates":1,"coverCandidates":4,"dfsNodes":11,"failures":[],"clique":{"H":7,"D":7,"F":0,"cover":[],"pack":[[0,1,3],[0,2,4]],"checks":1,"work":4}}
+{"s":4,"adjacent":false,"n":11,"allPaid":11,"maxCandidates":1,"coverCandidates":11,"dfsNodes":44,"failures":[],"clique":{"H":63,"D":63,"F":0,"cover":[],"pack":[[0,1,4],[2,3,4],[0,2,5]],"checks":1,"work":4}}
+{"s":5,"adjacent":false,"n":34,"allPaid":34,"maxCandidates":1,"coverCandidates":34,"dfsNodes":202,"failures":[],"clique":{"H":1023,"D":1023,"F":0,"cover":[],"pack":[[0,1,5],[2,3,5],[0,2,4],[0,3,6],[1,2,6]],"checks":1,"work":7}}
+{"s":6,"adjacent":false,"n":156,"allPaid":155,"maxCandidates":10,"coverCandidates":165,"dfsNodes":1352,"failures":[],"clique":{"H":32767,"D":32767,"F":0,"cover":[],"pack":[[0,1,6],[2,3,6],[4,5,6],[0,2,4],[0,3,7],[1,3,5],[1,4,7],[2,5,7]],"checks":1,"work":18}}
+{"s":7,"adjacent":false,"n":1044,"allPaid":1037,"maxCandidates":147,"coverCandidates":1361,"dfsNodes":26436,"failures":[],"clique":{"H":2097151,"D":2097151,"F":0,"cover":[],"pack":[[0,1,7],[2,3,7],[4,5,7],[0,2,4],[0,3,6],[0,5,8],[1,3,5],[2,5,6],[1,2,8],[1,4,6],[3,4,8]],"checks":1,"work":24}}
+{"s":8,"adjacent":false,"n":12346,"allPaid":12277,"maxCandidates":736,"coverCandidates":17598,"dfsNodes":511963,"failures":[],"clique":{"H":268435455,"D":268435329,"F":126,"cover":[[0,8],[0,9]],"pack":[[0,1,8],[2,3,8],[4,5,8],[6,7,8],[1,2,4],[2,5,6],[2,7,9],[3,4,7],[1,5,7],[3,5,9],[1,3,6],[4,6,9]],"checks":11,"work":33}}
+elapsed=22.240 user=22.550
+
+JS from scratch, order 7 nonadjacent without sub-star optimization (EXIT0)
+{"s":2,"adjacent":false,"n":2,"allPaid":2,"maxCandidates":1,"coverCandidates":2,"dfsNodes":3,"failures":[],"clique":{"H":1,"D":1,"F":0,"cover":[],"pack":[[0,1,2]],"checks":1,"work":2}}
+{"s":3,"adjacent":false,"n":4,"allPaid":4,"maxCandidates":1,"coverCandidates":4,"dfsNodes":11,"failures":[],"clique":{"H":7,"D":7,"F":0,"cover":[],"pack":[[0,1,3],[0,2,4]],"checks":1,"work":4}}
+{"s":4,"adjacent":false,"n":11,"allPaid":11,"maxCandidates":1,"coverCandidates":11,"dfsNodes":44,"failures":[],"clique":{"H":63,"D":63,"F":0,"cover":[],"pack":[[0,1,4],[2,3,4],[0,2,5]],"checks":1,"work":4}}
+{"s":5,"adjacent":false,"n":34,"allPaid":34,"maxCandidates":1,"coverCandidates":34,"dfsNodes":202,"failures":[],"clique":{"H":1023,"D":1023,"F":0,"cover":[],"pack":[[0,1,5],[2,3,5],[0,2,4],[0,3,6],[1,2,6]],"checks":1,"work":7}}
+{"s":6,"adjacent":false,"n":156,"allPaid":155,"maxCandidates":10,"coverCandidates":165,"dfsNodes":1352,"failures":[],"clique":{"H":32767,"D":32767,"F":0,"cover":[],"pack":[[0,1,6],[2,3,6],[4,5,6],[0,2,4],[0,3,7],[1,3,5],[1,4,7],[2,5,7]],"checks":1,"work":18}}
+{"s":7,"adjacent":false,"n":1044,"allPaid":1037,"maxCandidates":80,"coverCandidates":1235,"dfsNodes":13370,"failures":[],"clique":{"H":2097151,"D":2097151,"F":0,"cover":[],"pack":[[0,1,7],[2,3,7],[4,5,7],[0,2,4],[0,3,6],[0,5,8],[1,3,5],[2,5,6],[1,2,8],[1,4,6],[3,4,8]],"checks":1,"work":24}}
+elapsed=0.751 user=0.873
+
+Independent Python / McKay graph8.g6, adjacent (EXIT0)
+N=8 adjacent=True inputs=12346 SHA256=546a249902101c97d3aa590f93e53366854bd0a6f405aa59bdb32d25c57f845a
+validated=12346 all_paid=12288 cover_candidates=13292 worst=97 search_nodes=230311
+elapsed=12.725 user=8.256
+
+Independent Python / McKay graph8.g6, nonadjacent (EXIT0)
+N=8 adjacent=False inputs=12346 SHA256=546a249902101c97d3aa590f93e53366854bd0a6f405aa59bdb32d25c57f845a
+validated=12346 all_paid=12277 cover_candidates=27086 worst=3376 search_nodes=635814
+elapsed=12.634 user=8.783
+
+Independent Python / McKay graph7.g6, nonadjacent (EXIT0)
+N=7 adjacent=False inputs=1044 SHA256=5a878f1a46606da4733df250bf9a412d6ae0b3c73c2112e25d66ba00ae565b56
+validated=1044 all_paid=1037 cover_candidates=1527 worst=122 search_nodes=18001
+elapsed=5.812 user=0.219
+
+Exact obstruction search (EXIT0)
+{"rows":[[5,9,1,27,27],[6,7,2,232,232],[7,5,2,121,124],[8,3,1,9,9],[9,1,-1,0,0]],"total":389,"dfs_nodes":392,"max_nodes":4}
+elapsed=0.617 user=0.444
+
+Lean Init (EXIT0)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'TwinTuzaAudit.resource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinTuzaAudit.allPackedEdgesCanBeRemoved' depends on axioms: [propext, Quot.sound]
+'TwinTuzaAudit.candidates' does not depend on any axioms
+'TwinTuzaAudit.onlyOneVertexSumRow' does not depend on any axioms
+'TwinTuzaAudit.finalRow' depends on axioms: [propext, Quot.sound]
+'TwinTuzaAudit.noCentralEdgeBound' depends on axioms: [propext, Quot.sound]
+elapsed=2.778 user=3.123
