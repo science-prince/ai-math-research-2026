@@ -1,0 +1,15 @@
+=== Z0/all-three-fibre core exhaustive ===
+EXIT=0
+{"stats":{"7":{"shapes":41,"completions":18,"k5":0,"nonFour":0,"nodeSearch":90},"8":{"shapes":143,"completions":133,"k5":0,"nonFour":0,"nodeSearch":828},"9":{"shapes":328,"completions":161,"k5":0,"nonFour":0,"nodeSearch":1154},"10":{"shapes":400,"completions":1571,"k5":0,"nonFour":0,"nodeSearch":12798},"11":{"shapes":367,"completions":654,"k5":0,"nonFour":0,"nodeSearch":5919},"12":{"shapes":191,"completions":42300,"k5":0,"nonFour":0,"nodeSearch":426458}},"bad":[],"shapeNumber":2011}
+elapsed=0.914 user=1.077
+
+=== Z1/one-four-fibre core exhaustive ===
+EXIT=0
+{"stats":{"7":{"shapes":48,"completions":17,"notGallai":0,"k5":0,"nonFour":0,"nodeSearch":68},"8":{"shapes":120,"completions":337,"notGallai":0,"k5":2,"nonFour":0,"nodeSearch":1801},"9":{"shapes":185,"completions":483,"notGallai":0,"k5":0,"nonFour":0,"nodeSearch":2996},"10":{"shapes":178,"completions":5165,"notGallai":0,"k5":16,"nonFour":0,"nodeSearch":36642},"11":{"shapes":124,"completions":7474,"notGallai":0,"k5":0,"nonFour":0,"nodeSearch":60490},"12":{"shapes":63,"completions":174480,"notGallai":0,"k5":0,"nonFour":0,"nodeSearch":1582420},"13":{"shapes":23,"completions":166880,"notGallai":0,"k5":0,"nonFour":0,"nodeSearch":1674086},"14":{"shapes":7,"completions":1116432,"notGallai":0,"k5":0,"nonFour":0,"nodeSearch":12333394}},"bad":[],"shapeNumber":832}
+elapsed=10.266 user=10.509
+
+=== Alternative low matchings and signature quotients ===
+EXIT=0
+{"stats":{"7":{"shapes":41,"completions":18,"k5":0,"nonFour":0,"nodeSearch":90},"8":{"shapes":143,"completions":133,"k5":0,"nonFour":0,"nodeSearch":858},"9":{"shapes":328,"completions":161,"k5":0,"nonFour":0,"nodeSearch":1169},"10":{"shapes":400,"completions":1571,"k5":0,"nonFour":0,"nodeSearch":12945},"11":{"shapes":367,"completions":654,"k5":0,"nonFour":0,"nodeSearch":5933},"12":{"shapes":191,"completions":42300,"k5":0,"nonFour":0,"nodeSearch":428605}},"bad":[],"shapeNumber":2011}
+{"stats":{"7":{"shapes":48,"completions":17,"k5":0,"nonFour":0,"nodeSearch":68},"8":{"shapes":120,"completions":337,"k5":2,"nonFour":0,"nodeSearch":1818},"9":{"shapes":185,"completions":483,"k5":0,"nonFour":0,"nodeSearch":3012},"10":{"shapes":178,"completions":5165,"k5":16,"nonFour":0,"nodeSearch":36616},"11":{"shapes":124,"completions":7474,"k5":0,"nonFour":0,"nodeSearch":60647},"12":{"shapes":63,"completions":174480,"k5":0,"nonFour":0,"nodeSearch":1581876},"13":{"shapes":23,"completions":166880,"k5":0,"nonFour":0,"nodeSearch":1673476},"14":{"shapes":7,"completions":1116432,"k5":0,"nonFour":0,"nodeSearch":12334780}},"bad":[],"shapeNumber":832}
+elapsed=7.266 user=7.882
