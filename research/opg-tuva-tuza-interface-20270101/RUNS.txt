@@ -1,0 +1,43 @@
+Pinned local Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6. No shared or external CI and no original checker invocation.
+
+python audit_split_k8.py  (EXIT 0)
+fixture 0 shadow-0 cover 12 packing 8
+fixture 1 shadow-1 cover 16 packing 9
+fixture 2 shadow-2 cover 19 packing 10
+fixture 3 shadow-3 cover 22 packing 11
+fixture 4 shadow-3 cover 21 packing 11
+fixture 5 small-star cover 24 packing 12
+fixture 6 mono-5 cover 19 packing 12
+fixture 7 wedge-5 cover 26 packing 13
+fixture 8 mono-6 cover 19 packing 13
+fixture 9 wedge-6 cover 28 packing 14
+fixture 10 star-7 cover 28 packing 14
+fixture 11 star-7 cover 28 packing 14
+literal witnesses 972 family [('mono-5', 1), ('mono-6', 2), ('shadow-0', 54), ('shadow-1', 32), ('shadow-2', 80), ('shadow-3', 129), ('small-star', 105), ('star-7', 449), ('wedge-5', 73), ('wedge-6', 47)] triangle incidences scanned 179831 largest certificate ratio (28, 14)
+elapsed=1.128 user=1.126
+
+
+node audit_interface.js  (EXIT 0)
+interface edges 1 profiles 2 unordered profile pairs 3 arithmetic-only failures 0
+interface edges 2 profiles 6 unordered profile pairs 21 arithmetic-only failures 0
+interface edges 3 profiles 38 unordered profile pairs 741 arithmetic-only failures 1
+interface edges 4 profiles 990 unordered profile pairs 490545 arithmetic-only failures 84
+literal glued graphs 521 exceptional profiles 21 triangles 6197 p counts {"0":39,"1":273,"2":175,"3":34}
+elapsed=2.392 user=2.516
+
+
+lean --stdin < TuzaInterfaceAudit.lean  (EXIT 0)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'TuzaInterfaceAudit.largeGainThree' depends on axioms: [propext, Quot.sound]
+'TuzaInterfaceAudit.positiveGainTwo' depends on axioms: [propext, Quot.sound]
+'TuzaInterfaceAudit.singletonDichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaInterfaceAudit.inducedPairVanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaInterfaceAudit.monoBranchCosts' depends on axioms: [propext, Quot.sound]
+'TuzaInterfaceAudit.replacementFive' does not depend on any axioms
+'TuzaInterfaceAudit.replacementSix' does not depend on any axioms
+'TuzaInterfaceAudit.packedStarSeven' does not depend on any axioms
+'TuzaInterfaceAudit.balancedTwoStar' depends on axioms: [propext, Quot.sound]
+'TuzaInterfaceAudit.fanoDistinct' does not depend on any axioms
+'TuzaInterfaceAudit.eightDistinct' does not depend on any axioms
+'TuzaInterfaceAudit.eightLeave' does not depend on any axioms
+elapsed=1.572 user=2.082
