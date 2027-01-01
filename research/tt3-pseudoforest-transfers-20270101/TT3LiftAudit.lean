@@ -77,6 +77,22 @@ def match3 (b : Nat) : Bool :=
 theorem hall3_table :
     ((List.range 512).all fun b => !(valid b && hitEach b) || match3 b) = true := by rfl
 
+theorem degree_parity_surplus (m b t e : Nat)
+    (baseline : 6*b + 9*m = 9*(m*m))
+    (edgecount : 6*t + 2*e + 3*m = 9*(m*m))
+    (odd_leave : 3*m ≤ 2*e) : 2*t ≤ 2*b + m := by omega
+
+def path2 (b : Nat) : Bool :=
+  let at' := fun i j =>
+    if i < j then Nat.testBit b (j * (j-1) / 2 + i)
+    else if i = j then false else !(Nat.testBit b (i * (i-1) / 2 + j))
+  (List.range 4).any fun a => (List.range 4).any fun u =>
+    (List.range 4).any fun v => a != v && at' a u && at' u v
+
+theorem four_tournament_has_path : ((List.range 64).all path2) = true := by rfl
+
+#print axioms degree_parity_surplus
+#print axioms four_tournament_has_path
 #print axioms latin_arc_collision
 #print axioms six_count
 #print axioms leave_target

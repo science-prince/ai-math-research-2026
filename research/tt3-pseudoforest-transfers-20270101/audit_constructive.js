@@ -281,4 +281,4 @@ if(require.main===module||!require.main){
  for(let m=1;m<=40;m++)for(const s of [...new Set([0,1,Math.floor(m/4),m%2?m:m/2])])for (let seed=0;seed<4;seed++){exactRuns++;exactT+=flipExact(m,s,seed);}
  console.log(JSON.stringify({exactRuns,exactT,balancedRuns:n,balancedTriples:W,allLabeledN6:netnum,sixWayLiftCount:120,sixWayLiftTriples:lit,flippedRuns:130,flippedTriples:fp,small8:tinyTwo()}));
 }
-module.exports={graph,balanced,audit,net,liftNet,top6};
+module.exports={graph,balanced,audit,net,liftNet,top6,equitable,preserveMatch,cOdd,es,rng,seeded,target,internal};

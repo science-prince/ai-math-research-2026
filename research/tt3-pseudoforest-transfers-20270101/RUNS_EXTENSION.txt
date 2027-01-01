@@ -1,0 +1,38 @@
+Order-nine exact canonical census and witness audit (EXIT 0):
+{"seed_n":1,"canonical_classes":1}
+{"seed_n":2,"canonical_classes":1}
+{"seed_n":3,"canonical_classes":2}
+{"seed_n":4,"canonical_classes":4}
+{"seed_n":5,"canonical_classes":12}
+{"seed_n":6,"canonical_classes":56}
+{"seed_n":7,"canonical_classes":456}
+{"seed_n":8,"canonical_classes":6880}
+{"seed_n":9,"canonical_classes":191536}
+{"tested":20000,"ham":20000,"other2fact":0,"failed":0,"nodes":645991}
+{"tested":40000,"ham":40000,"other2fact":0,"failed":0,"nodes":1288533}
+{"tested":60000,"ham":60000,"other2fact":0,"failed":0,"nodes":1914979}
+{"tested":80000,"ham":80000,"other2fact":0,"failed":0,"nodes":2533980}
+{"tested":100000,"ham":100000,"other2fact":0,"failed":0,"nodes":3160099}
+{"tested":120000,"ham":120000,"other2fact":0,"failed":0,"nodes":3795222}
+{"tested":140000,"ham":140000,"other2fact":0,"failed":0,"nodes":4397184}
+{"tested":160000,"ham":160000,"other2fact":0,"failed":0,"nodes":5005652}
+{"tested":180000,"ham":180000,"other2fact":0,"failed":0,"nodes":5576111}
+{"tested":191536,"ham":191536,"other2fact":0,"failed":0,"nodes":5927944,"shapes":{},"fail":[],"nonHam":[]}
+elapsed=24.450 user=23.870
+
+Order-nine lift examples (EXIT 0):
+{"liftedNine":126,"liftedNineTriples":193914}
+elapsed=0.756 user=0.972
+
+Parity-saturated even matching reversals (EXIT 0):
+{"wholeEvenSaturated":259,"tr":89340,"worstM4AllInternalOrientations":64}
+elapsed=1.114 user=1.366
+
+Pinned Lean Init audit (EXIT 0):
+'TT3LiftAudit.degree_parity_surplus' depends on axioms: [propext, Quot.sound]
+'TT3LiftAudit.four_tournament_has_path' depends on axioms: [propext]
+'TT3LiftAudit.latin_arc_collision' depends on axioms: [propext, Quot.sound]
+'TT3LiftAudit.six_count' depends on axioms: [propext, Quot.sound]
+'TT3LiftAudit.leave_target' depends on axioms: [propext, Quot.sound]
+'TT3LiftAudit.hall3_table' depends on axioms: [propext]
+elapsed=3.447 user=3.886
