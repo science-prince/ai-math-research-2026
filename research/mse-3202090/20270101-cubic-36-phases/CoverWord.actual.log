@@ -1,0 +1,6 @@
+'CubicBalancedCover.word_bit' depends on axioms: [propext, Quot.sound]
+'CubicBalancedCover.covered_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBalancedCover.survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBalancedCover.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBalancedCover.positive' depends on axioms: [propext]
+'CubicBalancedCover.missing' depends on axioms: [propext]

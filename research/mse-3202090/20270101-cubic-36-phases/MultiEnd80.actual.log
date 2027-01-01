@@ -1,0 +1,3 @@
+'MultiCoarse80.exactWordKeyLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiCoarse80.wholeGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiCoarse80.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
