@@ -1,0 +1,19 @@
+Exact enumeration restricted to a fixed Hamilton cycle carrying a fixed final green step and a forced red step from 0 to 1 by color symmetry. No use of full nonconsecutive reachability in rejection. Rejects only green-matching violations, an actual rainbow triangle, and a red/blue/green path reversing a cycle edge.
+
+Node exact incremental transitive-closure scan: EXIT 0
+n  visited  complete
+4  10  0
+5  166  0
+6  3652  0
+7  114302  0
+8  9360213  0
+
+Independent fresh-Warshall Python scan (different chord order): EXIT 0
+n  visited  complete
+4  10  0
+5  101  0
+6  2145  0
+7  89277  0
+
+An earlier exploratory HiGHS 2-relation model for one green edge is not needed by the theorem, not an independent proof of the full matching result, and is not included.
+No Lean, no stock, no Colab/CircleCI, no official PR.
