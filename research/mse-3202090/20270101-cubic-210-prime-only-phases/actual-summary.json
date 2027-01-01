@@ -1,0 +1,392 @@
+{
+  "accepted_modules": 104,
+  "audits": 901,
+  "coarse_mod360_closed": 30,
+  "covered_mod120": [
+    8,
+    20,
+    38,
+    56,
+    62,
+    76,
+    80,
+    86,
+    92,
+    104
+  ],
+  "external_literal_cube_comparisons": 26346814,
+  "mod120_min_exponent": 14,
+  "phase_count_closed": 210,
+  "phase_count_legal": 840,
+  "phase_count_new": 84,
+  "phase_count_remaining": 630,
+  "phases": {
+    "140": {
+      "check": {
+        "CUBIC_COMPARISONS": 763681,
+        "DIRECT": 775,
+        "E2520_CLASSES": 7,
+        "E360": 140,
+        "EXACT_PROSPECTS": 830,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 384,
+        "REFINED_PARENT_ROWS": 55,
+        "VERIFIED_KNOWN_TAIL": 1,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        140,
+        500,
+        860,
+        1220,
+        1580,
+        1940,
+        2300
+      ],
+      "independent_log_sha256": "f1b9a7ef619be5c66ad058d34f349c0414b8695b89bcb32393c728a48dd84888",
+      "producer_data_sha256": "7025425b9de2c14be098d82ff171a6455ebb6b41313f22770e166ee781cd91e7"
+    },
+    "158": {
+      "check": {
+        "CUBIC_COMPARISONS": 892255,
+        "DIRECT": 766,
+        "E2520_CLASSES": 7,
+        "E360": 158,
+        "EXACT_PROSPECTS": 828,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 433,
+        "REFINED_PARENT_ROWS": 62,
+        "VERIFIED_KNOWN_TAIL": 1,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        158,
+        518,
+        878,
+        1238,
+        1598,
+        1958,
+        2318
+      ],
+      "independent_log_sha256": "6a9fc625dd1120f97f937ad6e2a85103db8afd302817fc610c784178dfa79ae2",
+      "producer_data_sha256": "74d7d140ace4b2ef55f8e0e7148a3abb3d2981d4fdb8b6224ccf026140ff61a4"
+    },
+    "176": {
+      "check": {
+        "CUBIC_COMPARISONS": 938700,
+        "DIRECT": 766,
+        "E2520_CLASSES": 7,
+        "E360": 176,
+        "EXACT_PROSPECTS": 827,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 427,
+        "REFINED_PARENT_ROWS": 61,
+        "VERIFIED_KNOWN_TAIL": 0,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        176,
+        536,
+        896,
+        1256,
+        1616,
+        1976,
+        2336
+      ],
+      "independent_log_sha256": "74baac453692379d36a74b08a8034a274d01fe4ac501d991831f249a68506bb8",
+      "producer_data_sha256": "35e9501a968f75bc03ad17a3576a862ad79a393850f17600792bf97adc504122"
+    },
+    "196": {
+      "check": {
+        "CUBIC_COMPARISONS": 6610791,
+        "DIRECT": 4211,
+        "E2520_CLASSES": 7,
+        "E360": 196,
+        "EXACT_PROSPECTS": 4898,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 4786,
+        "REFINED_PARENT_ROWS": 687,
+        "VERIFIED_KNOWN_TAIL": 23,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        196,
+        556,
+        916,
+        1276,
+        1636,
+        1996,
+        2356
+      ],
+      "independent_log_sha256": "bfb1ed5e4aab0fb7844ebaf63c1581ae65e94ae6f4797b538d1e54458a97304b",
+      "producer_data_sha256": "872edad60ccad03ca78956cb66c23eb20df296b3ced181e62c3cd42ee9dd54ec"
+    },
+    "20": {
+      "check": {
+        "CUBIC_COMPARISONS": 822230,
+        "DIRECT": 765,
+        "E2520_CLASSES": 7,
+        "E360": 20,
+        "EXACT_PROSPECTS": 813,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 334,
+        "REFINED_PARENT_ROWS": 48,
+        "VERIFIED_KNOWN_TAIL": 2,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        20,
+        380,
+        740,
+        1100,
+        1460,
+        1820,
+        2180
+      ],
+      "independent_log_sha256": "437d241fc049a9662cdd96bd3c4228f4ac108faea1e81e3061729c4fc0d5a549",
+      "producer_data_sha256": "bfe4024387de390b3ba2053bc32160d20b71a7530b705b815c799e3b3058a0a5"
+    },
+    "278": {
+      "check": {
+        "CUBIC_COMPARISONS": 812688,
+        "DIRECT": 769,
+        "E2520_CLASSES": 7,
+        "E360": 278,
+        "EXACT_PROSPECTS": 829,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 419,
+        "REFINED_PARENT_ROWS": 60,
+        "VERIFIED_KNOWN_TAIL": 1,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        278,
+        638,
+        998,
+        1358,
+        1718,
+        2078,
+        2438
+      ],
+      "independent_log_sha256": "51646e29830f0b564006ecdd7c2fa14b071d08f707df68f88e119c87a4527a7c",
+      "producer_data_sha256": "dd51844ae936937a499eb4527072d22e4e2d8385298be13850ca9fb8a8708605"
+    },
+    "302": {
+      "check": {
+        "CUBIC_COMPARISONS": 973735,
+        "DIRECT": 732,
+        "E2520_CLASSES": 7,
+        "E360": 302,
+        "EXACT_PROSPECTS": 841,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 761,
+        "REFINED_PARENT_ROWS": 109,
+        "VERIFIED_KNOWN_TAIL": 2,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        302,
+        662,
+        1022,
+        1382,
+        1742,
+        2102,
+        2462
+      ],
+      "independent_log_sha256": "41261a8cd376051e7a464e92cbeb2e90940e8c43159ba18f1d6327d51ac300b9",
+      "producer_data_sha256": "f23aad34867978dc144561a957d0648c1159dfa79f0608c3576e66af4baa7ff3"
+    },
+    "316": {
+      "check": {
+        "CUBIC_COMPARISONS": 11040583,
+        "DIRECT": 6623,
+        "E2520_CLASSES": 7,
+        "E360": 316,
+        "EXACT_PROSPECTS": 7875,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 8715,
+        "REFINED_PARENT_ROWS": 1252,
+        "VERIFIED_KNOWN_TAIL": 49,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        316,
+        676,
+        1036,
+        1396,
+        1756,
+        2116,
+        2476
+      ],
+      "independent_log_sha256": "4e44092eee23ecfb00279ec36bf428c2b910c80655295a48ac3f30f6a465ba0d",
+      "producer_data_sha256": "53d3c6ad6dd55ca1d498626f51ad81a14ff067e4386fc0490a85d2bb3a2f1924"
+    },
+    "326": {
+      "check": {
+        "CUBIC_COMPARISONS": 758674,
+        "DIRECT": 781,
+        "E2520_CLASSES": 7,
+        "E360": 326,
+        "EXACT_PROSPECTS": 838,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 399,
+        "REFINED_PARENT_ROWS": 57,
+        "VERIFIED_KNOWN_TAIL": 0,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        326,
+        686,
+        1046,
+        1406,
+        1766,
+        2126,
+        2486
+      ],
+      "independent_log_sha256": "c62e8e611c4986add315379bc5db3a8b0632dd530c982b288930348a4c553587",
+      "producer_data_sha256": "c64fa73a19cf7eaf5010ae3961017ecdadcc83ac960ebd48f77c9a2d93950a2f"
+    },
+    "56": {
+      "check": {
+        "CUBIC_COMPARISONS": 1015365,
+        "DIRECT": 758,
+        "E2520_CLASSES": 7,
+        "E360": 56,
+        "EXACT_PROSPECTS": 835,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 538,
+        "REFINED_PARENT_ROWS": 77,
+        "VERIFIED_KNOWN_TAIL": 1,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        56,
+        416,
+        776,
+        1136,
+        1496,
+        1856,
+        2216
+      ],
+      "independent_log_sha256": "7dc51af28b49bc0f0c0daef7fbdaea380133ba13b64d10bbac41ebe3beacceb5",
+      "producer_data_sha256": "4dc8390c4b168be8e7840b529bd33a110b0ee42786f0f0a883d0493dc1e54cdc"
+    },
+    "62": {
+      "check": {
+        "CUBIC_COMPARISONS": 964626,
+        "DIRECT": 738,
+        "E2520_CLASSES": 7,
+        "E360": 62,
+        "EXACT_PROSPECTS": 836,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 681,
+        "REFINED_PARENT_ROWS": 98,
+        "VERIFIED_KNOWN_TAIL": 5,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        62,
+        422,
+        782,
+        1142,
+        1502,
+        1862,
+        2222
+      ],
+      "independent_log_sha256": "c41e6c4a21af26e5e568d59a178b3484c40aeb5c4a2aaa4bdd07e7b2df881112",
+      "producer_data_sha256": "941f28ad7e0af08d371243fbf0712ebd364cc3b8b58e3d4eecb53938fbb890c6"
+    },
+    "86": {
+      "check": {
+        "CUBIC_COMPARISONS": 753486,
+        "DIRECT": 790,
+        "E2520_CLASSES": 7,
+        "E360": 86,
+        "EXACT_PROSPECTS": 838,
+        "FACTORS": 0,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 336,
+        "REFINED_PARENT_ROWS": 48,
+        "VERIFIED_KNOWN_TAIL": 0,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        86,
+        446,
+        806,
+        1166,
+        1526,
+        1886,
+        2246
+      ],
+      "independent_log_sha256": "2b85d3d8d55bc0051fff0797ae9168dce1bd1c132d4c3d26a0594133c2ca82f6",
+      "producer_data_sha256": "242fee95f95e071e1c27e32a947bd4c0ee020a139b3c80c4fb40c5398d02eb19"
+    }
+  },
+  "pinned_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "pinned_lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "pinned_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "prior_certified_all_phase_prefix": 7040,
+  "prior_certified_all_phase_primes": 1889,
+  "producer": {
+    "groups": [
+      83,
+      82,
+      83,
+      83,
+      83,
+      82
+    ],
+    "marks": 7292,
+    "max_modulus": 4993,
+    "packet_counts": {
+      "140": 13,
+      "158": 13,
+      "176": 13,
+      "196": 77,
+      "20": 13,
+      "278": 13,
+      "302": 14,
+      "316": 124,
+      "326": 14,
+      "56": 14,
+      "62": 14,
+      "86": 14
+    },
+    "preverified_prime_mask": true,
+    "prospects": 21088,
+    "scope_mod360": [
+      20,
+      140,
+      86,
+      326,
+      158,
+      278,
+      56,
+      176,
+      62,
+      302,
+      196,
+      316
+    ],
+    "sources": 496
+  },
+  "remote_credits": 0,
+  "remote_jobs": 0,
+  "supporting_direct_verifier": {
+    "DirectCertificate.actual.log": "db8e6ad3b466a1af35df751d36100f6dc08c2d4ddbe212a81a4e1ca3650eb6ea",
+    "DirectCertificate.lean": "1656325dae0b19e46639bb5d2b996f988da69018cb42a435e68515b82aed3d77",
+    "DirectCertificate.olean": "0133738ada5b6e5929e6128436fd01a81d89a8a0730505f64100bd7563f2e933"
+  }
+}
