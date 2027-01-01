@@ -1,0 +1,13 @@
+Local read-only Dot cloud compute; no remote compute or Lean. Replay python3 check_near_blocks.py and node check_near_counts.js.
+
+Python Fraction and exhaustive block-state integrations; Exit 0.
+PASS exact constants: L = 32629/351232 gain = 433/94080
+PASS weighted cyclic coverage: 127 sizes
+PASS exact block marginals, local/global cost budgets: 56 graphs; 28 with added conflicts
+PASS exact exhaustive graph counts and disjoint block-state integrals: 44 graphs
+
+Node BigInt conditional transfer matrices with independent inclusion-exclusion of added conflicts; Exit 0.
+PASS independent exact BigInt trace/inclusion-exclusion: 576 graphs, 2146 pinned subsets, 291 chorded row graphs
+Covering more than prior two thresholds (relative to this ring): 45 graphs
+161 rows, half size 112 with twin weights 1/112 and 111/112; chords rows 0–80 and 1–81; positive gap
+
