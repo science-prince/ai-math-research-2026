@@ -1,0 +1,20 @@
+Verified in the local Python 3 and Node.js interpreters. No Lean/official checker or CI.
+
+Python check_construction.py (EXIT 0):
+all-three matching perturbations 270 291870
+one-interface exact (even) 267 302739
+one-interface exact (even, dense) 704 811936
+one-interface exact (odd) 321 355698
+unequal even maximum all seams 138 145935
+unequal strong drop only 270 282555
+unflipped unequal 270 282555
+all checks EXIT 0
+
+Node check_small_exact.js (EXIT 0):
+{
+  evenExact: 40,
+  oddExact: 340,
+  threeSeamObstructions: 64,
+  evenFullSeamAtSharpCap: { no: 0, yes: 16 }
+}
+independent exact checks EXIT 0

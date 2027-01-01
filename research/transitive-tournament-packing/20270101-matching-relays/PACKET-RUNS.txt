@@ -1,0 +1,9 @@
+Local Python and Node runs, no Lean or CI. EXIT 0.
+small packets: 12 templates, 698 distinct-within-packet triangles
+finite PBD literals: 2 full pair covers
+mixed large-packet constructions 324 2621777
+three-label constructions 576 912406
+large GDD numerical grid: 19890 order/packet combinations checked
+Python checks EXIT 0
+{ cases: 12, completions: 1328, fullPBDs: 2 }
+Node literal verification EXIT 0
