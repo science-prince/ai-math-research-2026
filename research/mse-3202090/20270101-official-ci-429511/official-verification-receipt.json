@@ -1,0 +1,85 @@
+{
+  "pr": {
+    "pr": 429511,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/429511",
+    "state": "open",
+    "merged": false,
+    "mergeable": false,
+    "merged_at": null,
+    "mergeCommit": null,
+    "head": "0b7c883724ff9e2454e6446b3d2a2ba46a5a1e55",
+    "files": 1,
+    "created": "2027-01-01T13:41:53Z",
+    "updated": "2027-01-01T13:41:53Z"
+  },
+  "workflow_run": 53146827780,
+  "artifact": 18404094772,
+  "jobs": [
+    {
+      "id": 164576852578,
+      "name": "check",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exactly one new file under proofs/, reductions/ or statements/",
+          "conclusion": "success"
+        },
+        {
+          "name": "Main's tools and data",
+          "conclusion": "success"
+        },
+        {
+          "name": "Already on main? (a duplicate is turned away before minutes of compiling)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Lint (before anything compiles)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Pinned formal-conjectures",
+          "conclusion": "success"
+        },
+        {
+          "name": "Saved Lean copy",
+          "conclusion": "success"
+        },
+        {
+          "name": "Lean toolchain and Mathlib cache",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compile and audit axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record PR number",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fail unless accepted",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164577614800,
+      "name": "no-verdict",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ]
+}
