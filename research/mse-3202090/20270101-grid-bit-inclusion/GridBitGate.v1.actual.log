@@ -1,0 +1,53 @@
+GridBitGate.lean:66:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q / 24 - 1 - J
+in the target expression
+  (e, qAt J j) ∈ ks
+
+case pos
+J w e j : Nat
+ks : List (Nat × Nat)
+h : (localTail J w e ks).testBit j = true
+hi :
+  j ∈
+    List.filterMap
+      (fun a =>
+        have j := a.snd / 24 - 1 - J;
+        if a.fst = e ∧ j < w ∧ qAt J j = a.snd then some j else none)
+      ks
+v q : Nat
+hk : (v, q) ∈ ks
+hh :
+  (have j := (v, q).snd / 24 - 1 - J;
+    if (v, q).fst = e ∧ j < w ∧ qAt J j = (v, q).snd then some j else none) =
+    some j
+H : v = e ∧ q / 24 - 1 - J < w ∧ qAt J (q / 24 - 1 - J) = q
+hidx : q / 24 - 1 - J = j
+⊢ (e, qAt J j) ∈ ks
+GridBitGate.lean:84:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Nat.testBit ?x 0
+in the target expression
+  (true && !(localTail J w e ks).testBit j) = Nat.testBit 0 j
+
+p m J w e j : Nat
+seeds : List CubicPeriodicComposite.FactorSeed
+T : PhaseTables
+ks : List (Nat × Nat)
+cover : Proved 2520 ks
+hj : j < w
+he : m % 2520 = e
+hp : NoFactors (qAt J j)
+hc : phaseCheck J w e seeds T ks = true
+H : p ^ 3 + qAt J j = qAt J j ^ m + p
+sb : (surviving J w e seeds T).testBit j = true
+z : (true && !(localTail J w e ks).testBit j) = Nat.testBit 0 j
+⊢ False
+'CubicGridBitGate.unmarked_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGridBitGate.cannot_phase_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGridBitGate.surviving_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGridBitGate.tail_bit_has_key' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicGridBitGate.phaseCheck_sound' depends on axioms: [propext, sorryAx]
+'CubicGridBitGate.blockCheck_sound' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicGridBitGate.keeps_real_key' depends on axioms: [propext]
+'CubicGridBitGate.missing_real_key_rejected' depends on axioms: [propext]
+'CubicGridBitGate.mislabelled_phase_rejected' depends on axioms: [propext]
+'CubicGridBitGate.mislabelled_location_rejected' depends on axioms: [propext]
