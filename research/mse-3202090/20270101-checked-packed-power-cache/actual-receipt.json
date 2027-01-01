@@ -1,0 +1,107 @@
+{
+  "pinned_lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "actual": [
+    {
+      "n": "PackedPower",
+      "dir": "synthetic",
+      "exit0": true,
+      "elapsed": 0.811925364,
+      "bytes": 300952,
+      "standard_only_audits": 6,
+      "source_sha256": "dfcd71662cb1ecee7e04ac36a10d0429b9eb58490fa417f9aa87f0101ac1cd72",
+      "raw_sha256": "ecefa08ed24c2d97530eb11f79e80ceba832e594596208aba985f37d2a21218b",
+      "olean_sha256": "3580b007dc7556eb04dd432b591641964f74a4c406b40c0b67e4e5c13c550777"
+    },
+    {
+      "n": "PackedFixture",
+      "dir": "synthetic",
+      "exit0": true,
+      "elapsed": 3.382902077,
+      "bytes": 201624,
+      "standard_only_audits": 38,
+      "source_sha256": "e90338042ea70f62b02c2d90b4a1195f8cfe26eceba7fb565a8cb1a4b1f0917b",
+      "raw_sha256": "20283dc414fbd48604c52229bad51c4392dbccf55dcc943afaf2a2d3dbdb9229",
+      "olean_sha256": "c29537945ac645002adeae7a761dd6bff2a1bac19bec12210427d172e2110c69"
+    },
+    {
+      "n": "PackedBench120w65536",
+      "dir": "synthetic",
+      "exit0": true,
+      "elapsed": 3.550960034,
+      "bytes": 12000,
+      "standard_only_audits": 1,
+      "source_sha256": "6898d1d5f6ea63ec071cf301198cbc475c1025559f25120d2ce0d266dd60e391",
+      "raw_sha256": "2355d29238666055d4e54ada80ce3a7135a4f48acac072e8d4d5f7bcb7d192a2",
+      "olean_sha256": "307b4eb117f69f77eeef4609f95664b4dcd8dd8d7cdd8c2fe14aa6d9baf5004e"
+    },
+    {
+      "n": "PackedBench2520w65536",
+      "dir": "synthetic",
+      "exit0": true,
+      "elapsed": 8.919111593,
+      "bytes": 13624,
+      "standard_only_audits": 1,
+      "source_sha256": "418bf97bc76d5cd67890ba76334dcd2a510cfa0e0a18ac24419eebdabd37fb52",
+      "raw_sha256": "870dd98ee673a60ee82d0095715e2b8d6e6a933055fe66848546eeea6f4432b9",
+      "olean_sha256": "d6a296bada3d3077e760164b39ece1703e20b875bc52beca6d5028d006e0104d"
+    },
+    {
+      "n": "PackedBench120w8554514",
+      "dir": "synthetic",
+      "exit0": true,
+      "elapsed": 1.930083463,
+      "bytes": 12000,
+      "standard_only_audits": 1,
+      "source_sha256": "452cc29825441b7f085bdf72420219cf4c011c28362fdf3518b0ca9c53521cda",
+      "raw_sha256": "734ac920f7fca08c38cf6470458d57ad4d67f9c76ad8364c925b5fe9b1b4471b",
+      "olean_sha256": "f54cbacd45b2cf715cb4a67c3dc4d20dc3994a790d38c40c2f1db2c935f357d1"
+    },
+    {
+      "n": "PackedBench2520w8554514",
+      "dir": "synthetic",
+      "exit0": true,
+      "elapsed": 4.465065659,
+      "bytes": 13352,
+      "standard_only_audits": 1,
+      "source_sha256": "89d1140f8616e93081a9ba4eb94e717b5bb77428dd48d62cb30cb051692ed40e",
+      "raw_sha256": "ac0570d90a055f49d8828d61952ba29feb6b0ed4fe806585de6ab7392be31c0b",
+      "olean_sha256": "3dfd4e3afcef2467ca01f0bd226a2251ef986c5d23d4ab5e3b0bd2bda742005e"
+    },
+    {
+      "n": "CoarsePacked",
+      "dir": "coarse-whole",
+      "exit0": true,
+      "elapsed": 1.336024811,
+      "bytes": 34896,
+      "standard_only_audits": 1,
+      "source_sha256": "85d0f917ffa18e398999a958b7b54bfa210eb0c83cf01610816b0f7a77e4357d",
+      "raw_sha256": "36f3381dce5ac857ed8ff6932074a73c28a31880cc56ee713aed231ea2d0f962",
+      "olean_sha256": "bc698275e0b72c3439a81efcde05368d914325cf850404837fe61d2b7ce429d7"
+    },
+    {
+      "n": "CoarsePackedData",
+      "dir": "coarse-whole",
+      "exit0": true,
+      "elapsed": 5.5125945,
+      "bytes": 297744,
+      "standard_only_audits": 48,
+      "source_sha256": "c16602010fbc265a19d2fb0568e7ff052e80f0da01d32e80da29ef9b5ab78eaa",
+      "raw_sha256": "0efedcb212fef687b62ac2bbf366bccc13f9508c89eeaba0ad450e10bbafa271",
+      "olean_sha256": "1ce2feee10e17907bf5f942e31a9a2de75e999d91334cd26b27b26f473d0a083"
+    },
+    {
+      "n": "CoarsePackedExact",
+      "dir": "coarse-whole",
+      "exit0": true,
+      "elapsed": 22.929665542,
+      "bytes": 8296,
+      "standard_only_audits": 1,
+      "source_sha256": "d2419bba7caea62c38bc4e6d97b5a1563801dc9bdc13a313abb096aeccc9bba2",
+      "raw_sha256": "b23dea69cc31c42799ea165c73b49b49191ed11f9e1dce5a7d4132aab0360020",
+      "olean_sha256": "39fc7d9283baa283a2f17222b2d850503a9ddb334b41d5eb4cffb63896e6c5da"
+    }
+  ],
+  "accepted_modules": 9,
+  "standard_only_audits": 98,
+  "full_width_exact_same_candidates": 2177
+}

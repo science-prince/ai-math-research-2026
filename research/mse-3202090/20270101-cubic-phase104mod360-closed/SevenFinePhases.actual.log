@@ -1,0 +1,5 @@
+'CubicSevenFinePhases.coarseCandidate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSevenFinePhases.fastBranch360_eq' depends on axioms: [propext, Quot.sound]
+'CubicSevenFinePhases.coarseEntry_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSevenFinePhases.checked360_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSevenFinePhases.coarse_phase_closed' depends on axioms: [propext, Classical.choice, Quot.sound]

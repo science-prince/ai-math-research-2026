@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+from pathlib import Path
+from math import isqrt
+from collections import defaultdict
+from functools import cache
+import json,time
+J,W,D,G=2944,8554514,360,7
+t0=time.monotonic()
+all_ps=[]
+for i in range(2,5001):
+    if all(i%p for p in all_ps if p*p<=i):all_ps.append(i)
+ps=[l for l in all_ps if l>=5]
+initial=[5,73,181,37,61,17,41,7,19,31,11,13,97,109,241,271,331,421,541,601,631,661,1129,2161]
+assert all(l in ps for l in initial)
+@cache
+def image(l):return {(x*x*x-x)%l for x in range(l)}
+@cache
+def witness(d,e,l,q):
+  a=q%l;s=pow(a,d,l)
+  h=1 if s==1 else 2 if s*s%l==1 else 3 if pow(s,3,l)==1 else 0
+  if not h:return (0,[])
+  zs=[(pow(a,e+d*i,l)-a)%l for i in range(h)]
+  return (h,zs) if all(y not in image(l) for y in zs) else (0,[])
+def spread(l,w):
+  n=l
+  while n<W+J%l:w|=w<<n;n*=2
+  return (w>>(J%l))&cap
+def mask(l,e):
+  z=0
+  for r in range(l):
+    q=(25+24*r)%l
+    if witness(D,e,l,q)[0]>0:z|=1<<r
+  return spread(l,z)
+def extract(w):
+  out=[]
+  for j,b in enumerate(w.to_bytes((W+7)//8,'little')):
+   while b:
+    z=b&-b;out.append(j*8+z.bit_length()-1);b^=z
+  return out
+cap=(1<<W)-1
+F=0; seeds=[]
+for l in ps:
+ if l>151:break
+ r=(-25*pow(24,-1,l))%l;seeds.append([l,r]);F|=spread(l,1<<r)
+candidates=[]
+for e in [2,4,8,32,38,76,80,92,104,128,182,206,248,260,296,320,332,344]:
+  b=F
+  for l in initial:b|=mask(l,e)
+  cnt=(cap^b).bit_count();candidates.append((cnt,e))
+  print(json.dumps(dict(e360=e,lane_candidates=cnt)),flush=True)
+cnt,E=min(candidates)
+b=F
+for l in initial:b|=mask(l,E)
+ks=extract(cap^b)
+assert len(ks)==cnt and max(ks)<W
+known={(int(q),int(e)) for j,q,e in (l.split() for l in Path('residual-independent.tsv').read_text().splitlines()[1:]) if int(j)>=J and int(e)%D==E}
+rules=[]; marks=defaultdict(set); checked=set(); direct=0; refined=0; factors=0
+for i in ks:
+ j=J+i;q=25+24*j
+ fac=next((d for d in range(157,isqrt(q)+1,2) if q%d==0),0)
+ if fac: rules.append([i,'factor',fac]);factors+=1;continue
+ for l in ps:
+  if l in initial:continue
+  h,data=witness(D,E,l,q)
+  if h:
+   rules.append([i,'direct',l,h]);marks[l].update(data);direct+=1
+   break
+ else:
+  rs=[]
+  for b in range(G):
+   e=E+D*b
+   if (q,e) in known:
+    checked.add((q,e));rs.append(['tail']);continue
+   for l in ps:
+    h,data=witness(D*G,e,l,q)
+    if h:rs.append(['witness',l,h]);marks[l].update(data);break
+   else:raise ValueError((q,e))
+  rules.append([i,'refined',rs]);refined+=1
+assert len(rules)==len(ks) and checked==known
+out=dict(J=J,W=W,D=D,refinement=G,phase=E,initial_moduli=initial,small_factor_seeds=seeds,
+ candidates=ks,rules=rules,marks=[(l,sorted(v)) for l,v in sorted(marks.items())])
+Path('whole_coarse_candidate.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
+print(json.dumps(dict(selected_phase360=E,whole_grid_candidates=len(ks),factors=factors,direct=direct,refined=refined,
+ prime_tail_classes=len(checked),moduli=len(marks),marks=sum(map(len,marks.values())),elapsed=time.monotonic()-t0)))
+

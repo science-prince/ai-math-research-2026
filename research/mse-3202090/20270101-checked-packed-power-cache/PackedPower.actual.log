@@ -1,0 +1,6 @@
+'CubicPackedPower.field_spec' depends on axioms: [propext, Quot.sound]
+'CubicPackedPower.indexed_eq' depends on axioms: [propext, Quot.sound]
+'CubicPackedPower.checkedSlot_eq' depends on axioms: [propext, Quot.sound]
+'CubicPackedPower.packedSeed_eq' depends on axioms: [propext, Quot.sound]
+'CubicPackedPower.packedMask_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPackedPower.packedListMask_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

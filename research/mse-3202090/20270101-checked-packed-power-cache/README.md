@@ -1,0 +1,7 @@
+# Verified packed recurrence cache for modular masks
+
+A packed literal table is validated once by its first power and every multiplication recurrence. The Lean proof establishes the decoded value for any in-range index, reduces future power lookups by the checked period, ties the packed image to the exact cubic image, and transfers the resulting fast period mask to the existing soundness theorem. This avoids reconstructing an Array every time an exponent changes.
+
+Actual Lean 4.33.1: PackedPower EXIT0 in 0.812 s, 6 standard audits. The same selected full-width benchmarks now took 1.930 s (direct 3.857 s) and 4.465 s (direct 13.914 s). Shared fixture verification was 3.383 s once. The stronger 24-modulus benchmark rechecked the **complete, identical list of 2,177 candidate offsets** in the coarse e=104 class, not a checksum: actual 22.930 s vs the direct 49.351 s run. Its separate one-time packed-table preparation passed in 5.513 s with 48 named audits; the packed candidate-membership bridge also passed. Total 9 objects/98 standard-only audits, no sorry or additional axioms. These are elapsed observations under local scheduling, not an extrapolated speed guarantee.
+
+The exact coarse selected class was already closed independently; this engineering replay does not add a new exponent class, q-prefix or full global coverage. No original stock checker, official PR or remote jobs. Both the developed sources and raw object/source/log receipts are archived.
