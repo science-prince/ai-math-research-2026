@@ -1,0 +1,26 @@
+# Local verification (2027-01-01, Beijing)
+
+python3 check_prime_moments.py
+  EXIT0. Exact small integer counts for (p,f) using binomial incidence,
+  fixed-block caps, mod-p orbit counts, and non-invariant (≤5 fixed point)
+  moments. The p=2,f=5 and p=2,f=7 candidates are excluded separately by
+  the exact tracing arguments in Paper.md. The order 41 candidate is
+  excluded separately by the two cyclic computations.
+
+node check_cyclic41.js
+  EXIT0. 18,278 cyclic 5-set orbits; 4,048 qualifying; eight unordered
+  complementary base pairs; exactly one affine class.
+  109,668 6-set orbits; 8,406 admissible exact-cover rows, 240 columns.
+  DLX full search UNSAT after 56,541 visits, by depth
+  [1, 605, 24444, 31490, 1, 0, 0, 0, 0, 0, 0, 0, 0].
+  Declared diagnostic limit 4,000,000 visits was not reached.
+
+python3 check_cyclic41.py
+  EXIT0. Different orbit canonicalization, equivalent affine derived pair,
+  same row/column totals, no duplicate row-incidence masks.
+  Uncapped bit-integer exact-cover search UNSAT after 56,578 visits:
+  [1, 605, 24444, 31526, 2, 0, 0, 0, 0, 0, 0, 0, 0].
+  Ties in orbit-column or row ordering differ, so search trees need not match.
+
+No outside solver, hosted CI, Lean kernel or official submission was used.
+
