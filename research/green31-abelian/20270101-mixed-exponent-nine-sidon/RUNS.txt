@@ -1,0 +1,16 @@
+# Exact local checks (2027-01-01 Beijing)
+
+python3 check_construction.py: EXIT0.
+  Polynomial-basis F_3 field arithmetic, explicit kernels/projections, image of
+  tripling, 7,040 seeded associativity checks, every unordered sum including
+  doubles in 11 cases. Total 212,607 pair sums, no within-case collision.
+  Cubic-branch checks include q=3,ℓ=3 and ℓ=6, and q=9,ℓ=3.
+
+node check_cyclic_coordinates.js: EXIT0.
+  Independent tower-field implementation and explicit conversion to ordinary
+  cyclic coordinates. Also 212,607 unordered sums over the same 11 group
+  types; every sum checked by coordinate-wise arithmetic modulo 9 or 3.
+  Example sizes: (q,ℓ,size) (3,3,18), (3,6,324), (9,3,405), (27,2,378).
+
+No external solver, hosted compute, Lean run, or official submission.
+
