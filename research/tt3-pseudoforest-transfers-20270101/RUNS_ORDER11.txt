@@ -1,0 +1,97 @@
+Order-eleven research certificate runs, 2027-01-01 (local Node.js and Python).
+
+=== Main canonical census ===
+EXIT=0
+{"n":2,"classes":1,"time_s":0.001}
+{"n":3,"classes":2,"time_s":0.002}
+{"n":4,"classes":4,"time_s":0.002}
+{"n":5,"classes":12,"time_s":0.005}
+{"n":6,"classes":56,"time_s":0.015}
+{"n":7,"classes":456,"time_s":0.144}
+{"n":8,"classes":6880,"time_s":0.498}
+{"n":9,"classes":191536,"time_s":11.254}
+{"code":127959556,"twin":127959556,"missing":3,"solves":3456,"pairs":[[464,464],[464,472],[472,472]]}
+{"code":127959813,"twin":43077632516,"missing":3,"solves":3312,"pairs":[[464,464],[464,472],[472,472]]}
+{"code":1008829450,"twin":36570169860,"missing":3,"solves":3168,"pairs":[[480,480],[480,496],[496,496]]}
+{"code":1008829704,"twin":9726624260,"missing":3,"solves":3312,"pairs":[[480,480],[480,496],[496,496]]}
+{"code":8969573381,"twin":25958617636,"missing":10,"solves":864,"pairs":[[336,336],[336,338],[336,344],[336,346],[338,338],[338,344],[338,346],[344,344],[344,346],[346,346]]}
+{"code":9726624517,"twin":43958502664,"missing":3,"solves":3168,"pairs":[[480,480],[480,488],[488,488]]}
+{"code":36570170117,"twin":43958502410,"missing":3,"solves":3024,"pairs":[[480,480],[480,488],[488,488]]}
+{"code":43077632773,"twin":43077632773,"missing":3,"solves":3168,"pairs":[[464,464],[464,472],[472,472]]}
+{"code":11477812656,"twin":50591762964,"missing":10,"solves":864,"pairs":[[352,352],[352,353],[352,368],[352,369],[353,353],[353,368],[353,369],[368,368],[368,369],[369,369]]}
+{"code":26642552105,"twin":65527658501,"missing":10,"solves":864,"pairs":[[424,424],[424,440],[424,488],[424,504],[440,440],[440,488],[440,504],[488,488],[488,504],[504,504]]}
+{"code":10672505866,"twin":37516051720,"missing":3,"solves":3024,"pairs":[[480,480],[480,496],[496,496]]}
+{"code":37516051466,"twin":37516051466,"missing":3,"solves":2880,"pairs":[[480,480],[480,496],[496,496]]}
+{"code":1327532744,"twin":60284375330,"missing":10,"solves":864,"pairs":[[400,400],[400,401],[400,408],[400,409],[401,401],[401,408],[401,409],[408,408],[408,409],[409,409]]}
+{"code":10672506120,"twin":10672506120,"missing":3,"solves":3168,"pairs":[[480,480],[480,496],[496,496]]}
+{"code":1157161475,"twin":35518882114,"missing":10,"solves":864,"pairs":[[392,392],[392,394],[392,396],[392,398],[394,394],[394,396],[394,398],[396,396],[396,398],[398,398]]}
+{"progress":20000,"failed":15,"seconds":4.693}
+{"progress":40000,"failed":15,"seconds":6.802}
+{"code":35549389637,"twin":43020742659,"missing":10,"solves":864,"pairs":[[368,368],[368,376],[368,496],[368,504],[376,376],[376,496],[376,504],[496,496],[496,504],[504,504]]}
+{"progress":60000,"failed":16,"seconds":9.159}
+{"code":51405589785,"twin":65970210160,"missing":10,"solves":864,"pairs":[[456,456],[456,472],[456,488],[456,504],[472,472],[472,488],[472,504],[488,488],[488,504],[504,504]]}
+
+{"progress":80000,"failed":17,"seconds":11.549}
+{"code":43075536608,"twin":60454900517,"missing":10,"solves":864,"pairs":[[448,448],[448,449],[448,456],[448,457],[449,449],[449,456],[449,457],[456,456],[456,457],[457,457]]}
+{"baseClasses":191536,"representatives":97144,"selfDual":2752,"passed":97126,"failed":18,"plainFailure":32,"examined":4263109,"numC":503875,"scans":502624641,"evidence":436945,"paired":25154039600,"totalPairs":25154039808,"missed":110,"maxExaminedOK":668,"largest":10,"result_sha256":"65bd67c76b070a7b1229df02f3341a4314b75f8d95ad1a08b30f6a7d030c29b0","census_s":13.562}
+elapsed=26.015 user=25.442
+
+=== Alternate seed and independent witness replay ===
+EXIT=0
+{"n":2,"classes":1,"time_s":0.001}
+{"n":3,"classes":2,"time_s":0.005}
+{"n":4,"classes":4,"time_s":0.005}
+{"n":5,"classes":12,"time_s":0.006}
+{"n":6,"classes":56,"time_s":0.012}
+{"n":7,"classes":456,"time_s":0.129}
+{"n":8,"classes":6880,"time_s":0.383}
+{"n":9,"classes":191536,"time_s":8.724}
+{"code":127959556,"twin":127959556,"missing":3,"solves":3456,"pairs":[[464,464],[464,472],[472,472]]}
+{"code":127959813,"twin":43077632516,"missing":3,"solves":3312,"pairs":[[464,464],[464,472],[472,472]]}
+{"code":1008829450,"twin":36570169860,"missing":3,"solves":3168,"pairs":[[480,480],[480,496],[496,496]]}
+{"code":1008829704,"twin":9726624260,"missing":3,"solves":3312,"pairs":[[480,480],[480,496],[496,496]]}
+{"code":8969573381,"twin":25958617636,"missing":10,"solves":864,"pairs":[[336,336],[336,338],[336,344],[336,346],[338,338],[338,344],[338,346],[344,344],[344,346],[346,346]]}
+{"code":9726624517,"twin":43958502664,"missing":3,"solves":3168,"pairs":[[480,480],[480,488],[488,488]]}
+{"code":36570170117,"twin":43958502410,"missing":3,"solves":3024,"pairs":[[480,480],[480,488],[488,488]]}
+{"code":43077632773,"twin":43077632773,"missing":3,"solves":3168,"pairs":[[464,464],[464,472],[472,472]]}
+{"code":11477812656,"twin":50591762964,"missing":10,"solves":864,"pairs":[[352,352],[352,353],[352,368],[352,369],[353,353],[353,368],[353,369],[368,368],[368,369],[369,369]]}
+{"code":26642552105,"twin":65527658501,"missing":10,"solves":864,"pairs":[[424,424],[424,440],[424,488],[424,504],[440,440],[440,488],[440,504],[488,488],[488,504],[504,504]]}
+{"code":10672505866,"twin":37516051720,"missing":3,"solves":3024,"pairs":[[480,480],[480,496],[496,496]]}
+{"code":37516051466,"twin":37516051466,"missing":3,"solves":2880,"pairs":[[480,480],[480,496],[496,496]]}
+{"code":1327532744,"twin":60284375330,"missing":10,"solves":864,"pairs":[[400,400],[400,401],[400,408],[400,409],[401,401],[401,408],[401,409],[408,408],[408,409],[409,409]]}
+{"code":10672506120,"twin":10672506120,"missing":3,"solves":3168,"pairs":[[480,480],[480,496],[496,496]]}
+{"code":1157161475,"twin":35518882114,"missing":10,"solves":864,"pairs":[[392,392],[392,394],[392,396],[392,398],[394,394],[394,396],[394,398],[396,396],[396,398],[398,398]]}
+{"progress":20000,"failed":15,"seconds":3.438}
+{"progress":40000,"failed":15,"seconds":6.263}
+{"code":35549389637,"twin":43020742659,"missing":10,"solves":864,"pairs":[[368,368],[368,376],[368,496],[368,504],[376,376],[376,496],[376,504],[496,496],[496,504],[504,504]]}
+{"progress":60000,"failed":16,"seconds":9.025}
+{"code":51405589785,"twin":65970210160,"missing":10,"solves":864,"pairs":[[456,456],[456,472],[456,488],[456,504],[472,472],[472,488],[472,504],[488,488],[488,504],[504,504]]}
+{"progress":80000,"failed":17,"seconds":11.719}
+{"code":43075536608,"twin":60454900517,"missing":10,"solves":864,"pairs":[[448,448],[448,449],[448,456],[448,457],[449,449],[449,456],[449,457],[456,456],[456,457],[457,457]]}
+{"baseClasses":191536,"representatives":97144,"selfDual":2752,"passed":97126,"failed":18,"plainFailure":32,"examined":4226604,"numC":506959,"scans":497462743,"evidence":439362,"paired":25154039600,"totalPairs":25154039808,"missed":110,"maxExaminedOK":424,"largest":10,"result_sha256":"07dcf4f67b3e2edf20a01a04a736a3b067996680056983533961e079a8a691ba","census_s":15.047,"witnessCycles":439362,"replayPairs":14971392,"wholeLiteral":58368,"replayedBases":114}
+elapsed=24.584 user=25.650
+
+=== Literal pivot exception solver (certificates in separate JSON) ===
+EXIT=0
+{"solved":110,"unresolved":[],"examined":308840,"valid":110,"bases":18,"bothDirections":220}
+elapsed=1.889 user=2.150
+
+=== Independent Python Burnside and literal checks ===
+EXIT=0
+{"burnside": [1, 1, 1, 2, 4, 12, 56, 456, 6880, 191536], "representative_certificates": 110, "full_class_pairs": 208, "arc_direction_checks": 220, "literal_tt3": 3300}
+elapsed=0.128
+
+=== Disconnected 2-factor fallback (same 110 residual pairs) ===
+EXIT=0
+{"arg":"fallback","classes":18,"templateCounts":{"9":2,"3+6":6,"3+3+3":12,"4+5":0},"cycleClasses":{"9":20160,"3+6":5040,"3+3+3":280},"ct":0,"checked":0,"remain":110,"V3":0,"V333":0}
+elapsed=12.982 user=8.932
+
+=== Six literally checked local Lean exception certificates ===
+EXIT=0
+'Order11Audit.exception_001' depends on axioms: [propext]
+'Order11Audit.exception_002' depends on axioms: [propext]
+'Order11Audit.exception_003' depends on axioms: [propext]
+'Order11Audit.exception_004' depends on axioms: [propext]
+'Order11Audit.exception_005' depends on axioms: [propext]
+'Order11Audit.exception_006' depends on axioms: [propext]
+elapsed=6.007 user=5.490
