@@ -15,7 +15,7 @@ function L(k){
  const matrix=(i,j)=>i===q?(j===q?q:(2*j)%q):j===q?(2*i)%q:i===j?q:(i+j)%q;
  return {matrix,diag:rng(q).map(i=>[i,(i+1)%q]).concat([[q,q]])};
 }
-function exactEven(m,s,seed,override){
+function exactEven(m,s,seed,override,details=false){
  A.ok(m%2===0 && m/2<s && s<=m);
  const k=m/2, t=s-k;
  const {G,V}=graph([m,m,m],seed), [X,B,C]=V;
@@ -103,7 +103,7 @@ function exactEven(m,s,seed,override){
  const H=audit(G,Q);
  A.equal(Q.length,target(3*m)+k);
  A.ok(H.cc.every(([a,b])=>a===2&&b===1)); // equality forces a perfect matching leave
- return Q.length;
+ return details?{Q,G,V,H}:Q.length;
 }
 if(require.main===module||!require.main){
  let cases=0,tr=0;
@@ -113,3 +113,5 @@ if(require.main===module||!require.main){
  for(let mask=0;mask<64;mask++){cases++;tr+=exactEven(4,4,713,mask);}
  console.log(JSON.stringify({wholeEvenSaturated:cases,tr,worstM4AllInternalOrientations:64}));
 }
+
+module.exports={exactEven};
