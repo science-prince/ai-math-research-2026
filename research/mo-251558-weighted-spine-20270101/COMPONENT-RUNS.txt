@@ -1,0 +1,19 @@
+$ python3 audit_component_owners.py
+constructive owner counts=283, independently exhaustive k<=10
+one-odd arbitrary interleavings=768; same-even-neighbor cases=255
+multi-odd forest certificates=384; singleton-root certificates=384; max spine size=163
+copies=1..64; up to 832 spine sites, 64 nonendpoint odd components, no immediate one-hub insertion
+EXIT=0
+$ node audit_component_flows.js
+{"oneOdd_slotMatching":672,"sameEven":217,"exactCompressed":227,"ham":1344}
+{"multiOdd_slotMatching":160}
+{"RadoForestCutAudits":2400,"pass":1285,"bad":1115}
+EXIT=0
+$ lean ComponentOwnerCounts.lean
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'ComponentOwners.auxiliary_path_spine_count' depends on axioms: [propext, Quot.sound]
+'ComponentOwners.auxiliary_cycle_spine_count' depends on axioms: [propext, Quot.sound]
+'ComponentOwners.toward_private_skip' depends on axioms: [propext, Quot.sound]
+'ComponentOwners.toward_shared_skip' depends on axioms: [propext, Quot.sound]
+'ComponentOwners.incident_ring_switch' depends on axioms: [propext, Quot.sound]
+EXIT=0

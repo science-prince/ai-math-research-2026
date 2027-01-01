@@ -1,0 +1,12 @@
+$ python3 audit_endpoint_closure.py
+literal all odd (two endpoint roots), one interior skip, gains [0, 3, 4, 6]
+literal single endpoint root, one interior skip, gains [0, 2, 3, 3, 4, 4]
+random conditioned full-cycle parity and no dummy use {0: 344, 1: 336, 2: 344}
+template m=3 gains [0, 2, 2, 4]
+all-odd endpoint-root family m=3..96, max spine sites 480, all hubs degree 3, no consecutive contacts
+EXIT=0
+$ node audit_endpoint_cuts.js
+{"fixture":"two root","original":{"best":[0,1,2,15,7,6,20,10,11,17,5,4,3,16,13,12,18,9,8,19,14],"cnt":1402}}
+{"fixture":"single endpoint root","n":14,"rows":[[0,2,6],[0,7,11],[3,9,12],[5,8,12],[1,10,13],[4,10,13]],"omit":3,"M":[[6,2],[11,7],[12,9],[8,5],[13,1],[10,4]],"qt":{"values":[0,2,3,3,4,4],"feasible":9},"exact":{"best":[0,1,2,14,6,5,17,12,11,15,7,8,9,16,3,4,19,10,18,13],"cnt":1207}}
+{"independentClosedCode":[278,268,258],"uniqueForcedClosurePaths":[1302,1332,970]}
+EXIT=0

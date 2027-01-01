@@ -1,0 +1,26 @@
+$ python3 audit_matchings.py
+{"fixture": "official13", "perfect_matchings": 4, "ham": 4, "gains": [0, 3, 4, 6], "max_other_pm": -3, "one": [0, 13, 2, 1, 15, 6, 7, 14, 9, 8, 17, 3, 4, 5, 16, 11, 10, 18, 12]}
+official13: zero closed sets, six unique cover labels, 13<16, isolated odd five-point component
+{"fixture": "adjacent_gaps10", "perfect_matchings": 5, "ham": 4, "gains": [0, 1, 2, 3], "max_other_pm": -1, "one": [0, 1, 12, 7, 8, 10, 2, 3, 4, 5, 6, 13, 9]}
+{"fixture": "disconnected_tie10", "perfect_matchings": 4, "ham": 2, "gains": [0, 3], "max_other_pm": 0, "one": [0, 12, 5, 6, 7, 8, 10, 1, 2, 3, 4, 13, 9]}
+1536 random compressed tests, strict=374, additional_odd_tie=113, ties=367
+EXIT=0
+
+$ node audit_cuts.js
+{"fixture":"official13","gains":[0,3,4,6],"pm":4,"maxOther":-3,"maxOriginal":19,"paths":1036,"example":[0,1,2,13,8,9,14,7,18,10,11,16,5,6,15,4,3,17,12]}
+{"fixture":"adjacent_gaps10","gains":[0,1,2,3],"pm":5,"maxOther":-1,"maxOriginal":14,"paths":98,"example":[0,11,3,2,1,12,7,8,10,4,5,6,13,9]}
+{"fixture":"disconnected_tie10","gains":[0,3],"pm":4,"maxOther":0,"maxOriginal":15,"paths":381,"example":[0,1,10,8,7,13,4,3,11,6,5,12,2,14,9]}
+{"randomCutAudits":512,"strict":123,"additionalOddTie":31,"ties":109}
+{"bassignments":9521,"checks":1600,"ownerEdges":19421,"fixedTwin":193,"mixed":1407}
+EXIT=0
+
+$ lean WeightedSpineBridges.lean
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'SpineParity.lift_delta' depends on axioms: [propext, Quot.sound]
+'SpineParity.weight_forces_gain' depends on axioms: [propext, Quot.sound]
+'SpineParity.safe_gap_budget' depends on axioms: [propext, Quot.sound]
+'SpineParity.odd_ties_force_positive' depends on axioms: [propext, Quot.sound]
+'SpineParity.one_pos_many_neg' depends on axioms: [propext, Quot.sound]
+'SpineParity.negative_perturbation' depends on axioms: [propext, Quot.sound]
+'SpineParity.twin_owner_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
