@@ -50,4 +50,4 @@ Independent Python enumerates perfect matchings by first free site and compresse
 
 At official main `1f8f8b2f6dc0ef36981f23a0631383daf45cdb56`, the exact root proof path was absent. The inspected four open related PRs modify reductions or proper leaves, not the root proof. The existence of certified hub pairs with appropriate gains under only the minimum-degree-three hypotheses remains open here; no original stock check or official submission is claimed.
 
-Follow-on: [a one-odd-component theorem and many-odd forest certificates for auxiliary contact paths and cycles](AuxiliaryComponents.md).
+Follow-on: [a one-odd-component theorem and many-odd forest certificates for auxiliary contact paths and cycles](AuxiliaryComponents.md), with [additional endpoint roots for all-odd incidence graphs](EndpointRoots.md).
