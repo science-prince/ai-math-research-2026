@@ -1,0 +1,11 @@
+'CubicSyntheticPeriods.fastCore_eq' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticPeriods.fastPow_eq' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticPeriods.image_eq_pass' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticPeriods.individual_witness' depends on axioms: [propext, Quot.sound]
+'CubicSyntheticPeriods.spread_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticPeriods.synthetic_mask_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSyntheticPeriods.big_numerical' does not depend on any axioms
+'CubicSyntheticPeriods.available_sample' depends on axioms: [propext]
+'CubicSyntheticPeriods.known_missing_coarse' depends on axioms: [propext]
+'CubicSyntheticPeriods.same_q_fine_hit' depends on axioms: [propext]
+'CubicSyntheticPeriods.division_modulus_guard' depends on axioms: [propext]

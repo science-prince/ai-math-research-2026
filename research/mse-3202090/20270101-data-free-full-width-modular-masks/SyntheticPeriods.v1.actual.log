@@ -1,0 +1,43 @@
+SyntheticPeriods.lean:31:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  n / 2 + n / 2 + 1
+in the target expression
+  q ^ (n / 2 + n / 2).succ % l = q ^ n % l
+
+case neg
+q l k : Nat
+ih : ∀ (n : Nat), n < 2 ^ k → fastCore q l k n = q ^ n % l
+n : Nat
+h : n < 2 ^ (k + 1)
+h2 : n / 2 < 2 ^ k
+ev : ¬n % 2 = 0
+⊢ q ^ (n / 2 + n / 2).succ % l = q ^ n % l
+SyntheticPeriods.lean:104:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  0 + ?n
+in the target expression
+  (25 + 24 * r) % l = qAt 0 r % l
+
+D J w e l p m j : Nat
+hm : m % D = e
+h :
+  (decide (J % l + j < l * 2 ^ CubicScopedCosetFinite.tileFuel w l) && (seedSynthetic D l e).testBit ((J + j) % l) &&
+      decide (j < w)) =
+    true
+sq : (seedSynthetic D l e).testBit ((J + j) % l) = true
+r : Nat
+hr : r ∈ List.filter (laneReject D l (cubicImage l) e) (List.range l)
+rr : r = (J + j) % l
+pick : laneReject D l (cubicImage l) e r = true
+y : Nat := qAt 0 r
+wy : witnessOK D y e 1 0 { ell := l, h := cycle D l y } = true
+⊢ (25 + 24 * r) % l = qAt 0 r % l
+'CubicSyntheticPeriods.fastCore_eq' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicSyntheticPeriods.fastPow_eq' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicSyntheticPeriods.image_eq_pass' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicSyntheticPeriods.individual_witness' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicSyntheticPeriods.spread_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicSyntheticPeriods.synthetic_mask_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicSyntheticPeriods.big_numerical' does not depend on any axioms
+'CubicSyntheticPeriods.available_sample' depends on axioms: [propext]
+'CubicSyntheticPeriods.known_missing_coarse' depends on axioms: [propext]
+'CubicSyntheticPeriods.same_q_fine_hit' depends on axioms: [propext]
+'CubicSyntheticPeriods.division_modulus_guard' depends on axioms: [propext]
