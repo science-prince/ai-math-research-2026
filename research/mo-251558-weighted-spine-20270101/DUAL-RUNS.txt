@@ -1,0 +1,19 @@
+$ python3 audit_dual_matchings.py
+{"exactPairedSiteOptima": 480, "tree": 186, "unicyclic": 71, "overfull": 223, "minimumOmissionMasks": 3658}
+{"minimumSkipIntersection": 352, "optTotal": 701, "fullTarget": 29, "withOverfull": 297}
+{"multiplicityThreeFixture": {"rows": [[1, 7, 11], [1, 9, 11], [1, 8, 11], [0, 3, 5], [5, 10, 12], [4, 6, 12], [0, 2, 4]], "pairs": [[1, [1, 9]], [2, [8, 11]], [3, [0, 3]], [4, [5, 10]], [5, [6, 12]], [6, [2, 4]]], "omit": 7, "closedCount": 5, "shift": 17823}, "gains": [0, 4, 5, 5], "witness": [0, 16, 3, 4, 19, 2, 1, 14, 9, 8, 15, 11, 10, 17, 5, 6, 18, 12]}
+EXIT=0
+$ node audit_dual_ranks.js
+{"literalOptima":416,"overfull":169,"equalityMasks":3190,"privateHubUniformMasks":454}
+{"independentRankSumAudits":224,"optTot":459,"full":9}
+{"literalSpine":13,"minimumDegree":3,"pathCount":2181,"best":[0,16,3,2,19,4,5,17,10,9,8,15,1,14,11,13,7,6,18,12]}
+EXIT=0
+$ lean DualSpineCounts.lean
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'DualSpine.sparse_skip_lower' depends on axioms: [propext, Quot.sound]
+'DualSpine.dense_skip_lower' depends on axioms: [propext, Quot.sound]
+'DualSpine.dense_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualSpine.sparse_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualSpine.dense_assignment_attains' depends on axioms: [propext, Quot.sound]
+'DualSpine.component_parity_rank' depends on axioms: [propext, Quot.sound]
+EXIT=0
