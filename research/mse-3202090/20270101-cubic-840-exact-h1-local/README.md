@@ -1,0 +1,7 @@
+# MSE-3202090 H1 · 840/840 exact fine phase checkpoint
+
+The exact official target is `mse-3202090.R1.H2.R3.H1`. The pre-existing original reductions are credited; the analytic upper bound is `q < 590^3`. This stage checks 36 new coarse classes modulo 360, so the previous 588 plus their seven-way fine refinements reach 840 of 840 legal residues modulo 2520, within the original H1 hypotheses, including `m ≥ 14` where needed. This stage closes the entire exact H1 proposition in the local pinned Lean toolchain. This is not the official single-file checker, a submission, or an official confirmation.
+
+`LastCombined.lean` binds the exact finite-to-original bridge and `Receipt840.lean` independently type-checks the result. `actual-receipt.json` reports names, axiom sets, source/log/object digests and independent C++ checks. Prime screening, residue-image caches and prior accepted proof stages are upstream prerequisites. No unchecked Python or C++ output is taken as a proof: the Lean kernel checks the concrete finite witnesses and coverage separately.
+
+Replay using the toolchain and source pins in `actual-summary.json`, all accepted upstream module directories in `LEAN_PATH`, and prime-mask raw artifacts in `../prime-screen/full`. Then run `LEAN=[pinned lean] bash replay.sh`; it fails on any unsuccessful proof. Recorded elapsed times are historical. Restore the previous 588-class archive before rebuilding this one. No new CI or Colab compute.
