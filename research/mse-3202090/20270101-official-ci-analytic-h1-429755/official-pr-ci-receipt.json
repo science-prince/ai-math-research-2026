@@ -1,0 +1,44 @@
+{
+  "pr": {
+    "number": 429755,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/429755",
+    "head": "87b0811ceddee711834e5dbcf8af070aa57d5358",
+    "source_blob": "f884e428a7c9c2651681faf49a40f9b82b37841d",
+    "author": "science-prince",
+    "base": "main",
+    "base_sha_at_submission": "f3a408d8be8296e8a54fb97bdd9cc49e6814d33a",
+    "path": "proofs/mse-3202090.R1.H2.R3.H1.R1.H1.lean",
+    "additions": 16511,
+    "deletions": 0,
+    "commit_count": 1,
+    "created_at": "2027-01-01T14:30:19Z",
+    "state_observed": "open",
+    "merged_at_observation": false
+  },
+  "official": {
+    "workflow": 53152318813,
+    "job": 164594060508,
+    "artifacts": [
+      {
+        "id": 18406867021,
+        "name": "verdict",
+        "expired": false,
+        "size": 1564
+      }
+    ],
+    "completed_steps": [
+      {
+        "name": "Compile and audit axioms",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Fail unless accepted",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "local_stock_source_archive": "9f71e430ad50f31758a5bdab60b8f7994536f288",
+  "scope": "Only the analytic child of reduction #429511. Finite H2 and the parent remain distinct."
+}
