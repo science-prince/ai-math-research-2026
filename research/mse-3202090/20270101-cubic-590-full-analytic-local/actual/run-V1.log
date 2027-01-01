@@ -1,0 +1,39 @@
+VERIFIED_EXISTING_PREFIX=22 AUDITS=634
+START_LEAN_MODULE=Cubic645GeometryAlgebra TIME_CAP=24.000s EXPECTED_AUDITS=3
+{"module": "Cubic645GeometryAlgebra", "exit": 0, "timed_out": false, "nanoseconds": 2116684354, "raw_bytes": 318, "raw_sha256": "971ace8cd4c6cd6b456e9bb8403d08a1fa2f47bcf53fb0af3dc820f381dcb3e3", "olean_bytes": 150784, "audit_lines": 3, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+START_LEAN_MODULE=Cubic645NormInterface TIME_CAP=24.000s EXPECTED_AUDITS=31
+{"module": "Cubic645NormInterface", "exit": 0, "timed_out": false, "nanoseconds": 6219094199, "raw_bytes": 3874, "raw_sha256": "45ea8f985920dd29fa8c8ac2debe3700cf2cfcab8617a5aa3967510515331d9e", "olean_bytes": 1634128, "audit_lines": 31, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+START_LEAN_MODULE=Cubic590NormWindow TIME_CAP=24.000s EXPECTED_AUDITS=5
+{"module": "Cubic590NormWindow", "exit": 0, "timed_out": false, "nanoseconds": 2477758576, "raw_bytes": 511, "raw_sha256": "564992e6b31086df4d1c94e616674209ce26c9512066c609f97a7f1d6e0d9099", "olean_bytes": 745664, "audit_lines": 5, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+START_LEAN_MODULE=Cubic590PermutationBounds TIME_CAP=24.000s EXPECTED_AUDITS=4
+{"module": "Cubic590PermutationBounds", "exit": 0, "timed_out": false, "nanoseconds": 1823123943, "raw_bytes": 391, "raw_sha256": "5ca2c1753c38bff009e74c2966aac7a0fd8718fd6dfb52d5a85b27bc77391500", "olean_bytes": 247672, "audit_lines": 4, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+START_LEAN_MODULE=Cubic590Weight TIME_CAP=24.000s EXPECTED_AUDITS=5
+{"module": "Cubic590Weight", "exit": 0, "timed_out": false, "nanoseconds": 2798178683, "raw_bytes": 503, "raw_sha256": "52a0f916ac2dc6d9e323421f3ca85e61ba3e4d1e3a3ca32f75549f19d99e358c", "olean_bytes": 382800, "audit_lines": 5, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+START_LEAN_MODULE=Cubic590WeightedCoefficient TIME_CAP=24.000s EXPECTED_AUDITS=3
+{"module": "Cubic590WeightedCoefficient", "exit": 0, "timed_out": false, "nanoseconds": 1071383803, "raw_bytes": 343, "raw_sha256": "e1ced1a85a573771739c26cb291f9d4ec6d752bb2dc0eaa17cd9b98ef6c00584", "olean_bytes": 67768, "audit_lines": 3, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+START_LEAN_MODULE=Cubic590WeightedMajorant TIME_CAP=24.000s EXPECTED_AUDITS=6
+{"module": "Cubic590WeightedMajorant", "exit": 0, "timed_out": false, "nanoseconds": 1976849620, "raw_bytes": 1239, "raw_sha256": "38226030b5ec3cce21c4bdab93217a15cd1b53f0691da6fe7783fe9d73b3481f", "olean_bytes": 262032, "audit_lines": 6, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+START_LEAN_MODULE=Cubic590JointArch TIME_CAP=24.000s EXPECTED_AUDITS=3
+{"module": "Cubic590JointArch", "exit": 0, "timed_out": false, "nanoseconds": 1630302500, "raw_bytes": 310, "raw_sha256": "61b1f8915a0f5afee27c1c0fcb31ef224cb2cae9e7f1313f1776fa04ddd129ee", "olean_bytes": 147528, "audit_lines": 3, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+START_LEAN_MODULE=Cubic590QuantileLaurentNorm TIME_CAP=24.000s EXPECTED_AUDITS=1
+{"module": "Cubic590QuantileLaurentNorm", "exit": 0, "timed_out": false, "nanoseconds": 1770856413, "raw_bytes": 121, "raw_sha256": "6f30399c18bdacd3b421b54945a35d27663308677bd709ed5e74cf3f5805f3db", "olean_bytes": 211528, "audit_lines": 1, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+START_LEAN_MODULE=Cubic590CenteredNorm TIME_CAP=24.000s EXPECTED_AUDITS=3
+{"module": "Cubic590CenteredNorm", "exit": 0, "timed_out": false, "nanoseconds": 1930921294, "raw_bytes": 337, "raw_sha256": "902069070f747818a6f6bbb490d48914e5650df12b09734d20da6ac1a9e1d3fc", "olean_bytes": 243464, "audit_lines": 3, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+START_LEAN_MODULE=Cubic590Radius TIME_CAP=24.000s EXPECTED_AUDITS=4
+{"module": "Cubic590Radius", "exit": 0, "timed_out": false, "nanoseconds": 4641986759, "raw_bytes": 381, "raw_sha256": "e0b9899b7759480b471b57443cf1e920822dc4f0d4239d00701b9d8edac63bad", "olean_bytes": 74568, "audit_lines": 4, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+START_LEAN_MODULE=Cubic590WeightedUpper TIME_CAP=38.000s EXPECTED_AUDITS=2
+{"module": "Cubic590WeightedUpper", "exit": 0, "timed_out": false, "nanoseconds": 5023530640, "raw_bytes": 399, "raw_sha256": "2f96555f1d1afde8343cb00cca35306b6686e1986aa664336ac7340731420456", "olean_bytes": 299152, "audit_lines": 2, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "SameMinorWeighted"}
+ACTUAL_LOCAL_CONTINUATION_STAGE=SameMinorWeighted
+START_LEAN_MODULE=CubicPlain840RealLog TIME_CAP=24.000s EXPECTED_AUDITS=9
+{"module": "CubicPlain840RealLog", "exit": 0, "timed_out": false, "nanoseconds": 7318902143, "raw_bytes": 896, "raw_sha256": "399a95956637f5d90d74bf418515144a5990d8d4c8fead3e2087339a18730be5", "olean_bytes": 622328, "audit_lines": 9, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Terminal"}
+START_LEAN_MODULE=Cubic590Growth TIME_CAP=38.000s EXPECTED_AUDITS=2
+{"module": "Cubic590Growth", "exit": 1, "timed_out": false, "nanoseconds": 6818556988, "raw_bytes": 510, "raw_sha256": "72638f87c54d0efdf6dd92357d800c347bd7bf4bd3cc25fd7d8e8aa11a5ac7d6", "olean_bytes": 0, "audit_lines": 2, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": ["sorryAx"], "emitted_error": true, "accepted": false, "stage": "Terminal"}
+Cubic590Growth.lean:202:70: error: Type mismatch
+  add_le_add_left debt ?m.593
+has type
+  1 + ?m.593 ≤ jointMass K * (2 / (5 * 9546 ^ 2)) + ?m.593
+but is expected to have type
+  jointMass K * (2 * (431 / 40) / 9546) + 1 ≤ jointMass K * (2 * (431 / 40) / 9546) + jointMass K * (2 / (5 * 9546 ^ 2))
+'Cubic590Growth.polynomial_normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Growth.log_factorial_small' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CONTINUATION_STOPPED_AT=Cubic590Growth REASON=actual-Lean-or-audit-gate

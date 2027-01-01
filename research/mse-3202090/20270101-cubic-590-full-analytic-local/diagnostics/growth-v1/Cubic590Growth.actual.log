@@ -1,0 +1,8 @@
+Cubic590Growth.lean:202:70: error: Type mismatch
+  add_le_add_left debt ?m.593
+has type
+  1 + ?m.593 ≤ jointMass K * (2 / (5 * 9546 ^ 2)) + ?m.593
+but is expected to have type
+  jointMass K * (2 * (431 / 40) / 9546) + 1 ≤ jointMass K * (2 * (431 / 40) / 9546) + jointMass K * (2 / (5 * 9546 ^ 2))
+'Cubic590Growth.polynomial_normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Growth.log_factorial_small' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,208 @@
+import Cubic590RealJoint
+import Cubic590RealScalars
+import CubicPlain840RealLog
+import Mathlib.Tactic
+
+/- Proposed real 590 growth adapter, reusing the verified generic
+   log-factorial tail and row-degree pushforward. -/
+noncomputable section
+namespace Cubic590Growth
+open CubicDeterminantConstants (fac)
+open CubicCanonicalArchCapacity (rowDegree canonical_rows canonical_total_degree)
+open Cubic590RealJoint
+
+private theorem fac_eq_factorial (n : Nat) : fac n=n.factorial := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [fac,Nat.factorial_succ,ih,Nat.mul_comm]
+
+theorem degree_pushforward {K L : ℕ} (hL : 0<L) (f : Nat→ℝ) :
+    ((List.finRange (K*L)).map (fun i=>f (rowDegree i))).sum=
+      (L:ℝ)*(CubicLogFactorial.nsum f K) := by
+  have h := ((canonical_rows (K:=K) hL).map (fun p : Nat×Nat=>f p.1)).sum_eq
+  change ((List.finRange (K*L)).map (fun i=>f (rowDegree i))).sum=
+      (L:ℝ)*(CubicLogFactorial.nsum f K)
+  have step (ks : List Nat) :
+      ((ks.flatMap (fun k=>(List.range L).map (fun j=>(k,j)))).map
+        (fun p : Nat×Nat=>f p.1)).sum=(L:ℝ)*(ks.map f).sum := by
+    induction ks with
+    | nil => simp
+    | cons k ks ih =>
+      rw [List.flatMap_cons,List.map_append,List.sum_append,ih]
+      simp only [List.map_map,Function.comp_def,List.map_const',List.length_range,List.sum_replicate,
+        nsmul_eq_mul,List.map_cons,List.sum_cons]
+      ring
+  have q := h.trans (step (List.range K))
+  simpa only [CubicLaurentWindow.rowPairs,List.map_map,Function.comp_def,CubicLogFactorial.nsum] using q
+
+private def weight (x : ℝ) (j : ℕ) : ℝ := x^j*(fac j:ℝ)⁻¹
+
+private theorem weight_pos (x : ℝ) (xp : 0<x) (j : Nat) : 0<weight x j := by
+  unfold weight
+  rw [fac_eq_factorial]
+  exact mul_pos (pow_pos xp _) (inv_pos.mpr (by exact_mod_cast Nat.factorial_pos j))
+
+private theorem weight_prod_pos (x : ℝ) (xp : 0<x) (js : List Nat) :
+    0<(js.map (weight x)).prod := by
+  induction js with
+  | nil => simp
+  | cons j js ih => simpa only [List.map_cons,List.prod_cons] using mul_pos (weight_pos x xp j) ih
+
+private theorem log_weight (x : ℝ) (xp : 0<x) (j : Nat) :
+    Real.log (weight x j)=(j:ℝ)*Real.log x-Real.log (j.factorial:ℝ) := by
+  have f : (0:ℝ)<(j.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos j
+  unfold weight
+  rw [fac_eq_factorial,Real.log_mul (pow_pos xp _).ne' (inv_pos.mpr f).ne',
+    Real.log_pow,Real.log_inv]
+  ring
+
+private theorem log_weight_prod (x : ℝ) (xp : 0<x) (js : List Nat) :
+    Real.log ((js.map (weight x)).prod)=
+      (js.sum:ℝ)*Real.log x-(js.map (fun j=>Real.log (j.factorial:ℝ))).sum := by
+  induction js with
+  | nil => simp
+  | cons j js ih =>
+    rw [List.map_cons,List.prod_cons,
+      Real.log_mul (weight_pos x xp j).ne' (weight_prod_pos x xp js).ne',log_weight x xp j,ih]
+    simp only [List.sum_cons,Nat.cast_add,List.map_cons]
+    ring
+
+def correctionBudget : ℝ := 3/2+(1833/200+1/2)/9546
+def polyBudget : ℝ := 14829/5000+correctionBudget
+def factorialBudget : ℝ := 2*(431/40)/9546+2/(5*9546^2)
+
+private theorem actual_factorial_correction (K : Nat) (hK : 9546≤ K) :
+    Real.log (K:ℝ)-correctionBudget <
+      (2*CubicLogFactorial.nsum (fun j=>Real.log (j.factorial:ℝ)) K)*
+        (((K:ℝ)*((K-1:Nat):ℝ))⁻¹) := by
+  have hn : K-1+1=K := by omega
+  have b := CubicLogFactorial.factorial_prefix_normalized Real.log Real.exp
+    CubicPlain840RealLog.realLogLaws CubicPlain840RealLog.realExpTermLaw (K-1) (by omega)
+  rw [hn] at b
+  have kR : (9546:ℝ)≤(K:ℝ) := by exact_mod_cast hK
+  have log0 : (1:ℝ)≤ Real.log (9546:ℝ) :=
+    CubicLogFactorial.log_ge_one_of_four Real.log CubicPlain840RealLog.realLogLaws 9546 (by norm_num)
+  have z := CubicLogFactorial.log_plus_inv_tail Real.log CubicPlain840RealLog.realLogLaws
+    (K:ℝ) 9546 (2:ℝ)⁻¹ (by norm_num) kR log0 (by norm_num)
+  have p := Cubic590RealScalars.real_log_k0_upper
+  have e : (Real.log (K:ℝ)+(2:ℝ)⁻¹)*(K:ℝ)⁻¹<correctionBudget-3/2 := by
+    refine z.trans_lt ?_
+    unfold correctionBudget
+    norm_num at p ⊢
+    linarith only [p]
+  have E : Real.log (K:ℝ)-correctionBudget <
+      Real.log (K:ℝ)-3*(2:ℝ)⁻¹-(Real.log (K:ℝ)+(2:ℝ)⁻¹)*(K:ℝ)⁻¹ := by
+    norm_num at e ⊢
+    linarith only [e]
+  simpa only [show ∀ j, CubicLogFactorial.fac j=j.factorial from by
+    intro j; induction j with
+    | zero => rfl
+    | succ j ih => simp [CubicLogFactorial.fac,Nat.factorial_succ,ih,Nat.mul_comm]]
+    using E.trans_le b
+
+theorem polynomial_normalized_bound (K : ℕ) (h : ℝ) (Kmin : 9546≤ K)
+    (width_pos : 0<h)
+    (width_exp : h/(K:ℝ)<Real.exp (14829/5000)) :
+    Real.log (baseWeight K h)<jointMass K*polyBudget := by
+  let x := h
+  let js := (List.finRange (K*5)).map (rowDegree (K:=K) (L:=5))
+  let F := CubicLogFactorial.nsum (fun j=>Real.log (j.factorial:ℝ)) K
+  have Kp : (0:ℝ)<(K:ℝ) := by exact_mod_cast (by omega : 0<K)
+  have Kone : 1≤ K := by omega
+  have Km1 : (0:ℝ)<((K-1:Nat):ℝ) := by exact_mod_cast (by omega : 0<K-1)
+  have hlog : Real.log (x/(K:ℝ))<14829/5000 :=
+    (Real.log_lt_iff_lt_exp (div_pos width_pos Kp)).mpr width_exp
+  rw [Real.log_div width_pos.ne' Kp.ne'] at hlog
+  have d : (((K-1):Nat):ℝ)=(K:ℝ)-1 := by rw [Nat.cast_sub Kone]; norm_num
+  have denom : (0:ℝ)<(K:ℝ)*((K-1:Nat):ℝ) := mul_pos Kp Km1
+  have factor := actual_factorial_correction K Kmin
+  have factor' : (Real.log (K:ℝ)-(correctionBudget:ℝ))*((K:ℝ)*((K-1:Nat):ℝ))<2*F := by
+    apply (lt_div_iff₀ denom).mp
+    simpa only [F,div_eq_mul_inv] using factor
+  have hg := congrArg (fun n : Nat=>(n:ℝ)) (canonical_total_degree (K:=K) (L:=5) (by omega) (by decide))
+  simp only [Nat.cast_mul,Nat.cast_ofNat] at hg
+  change (2:ℝ)*(js.sum:ℝ)=((K-1:Nat):ℝ)*((K:ℝ)*5) at hg
+  have he : (js.sum:ℝ)=(5/2:ℝ)*((K:ℝ)*((K-1:Nat):ℝ)) := by nlinarith only [hg]
+  have pfac : (js.sum:ℝ)*(Real.log (K:ℝ)-correctionBudget)<(5:ℝ)*F := calc
+    _ = (5/2:ℝ)*((Real.log (K:ℝ)-correctionBudget)*((K:ℝ)*((K-1:Nat):ℝ))) := by rw [he]; ring
+    _ < (5/2:ℝ)*(2*F) := mul_lt_mul_of_pos_left factor' (by norm_num)
+    _ = _ := by ring
+  have wpos : 0<(js.sum:ℝ) := by rw [he]; positivity
+  have wmax : (js.sum:ℝ)≤(K:ℝ)*((5*K:Nat):ℝ)/2 := by
+    rw [he,d]
+    push_cast
+    nlinarith only [Kp]
+  have wpoly : Real.log (baseWeight K h)=
+    (js.sum:ℝ)*Real.log x-(5:ℝ)*F := by
+    have e : baseWeight K h=(js.map (weight x)).prod := by
+      simp only [baseWeight,scalarWeight,x,js,weight,List.map_map,Function.comp_def]
+    rw [e,log_weight_prod x width_pos]
+    have le := degree_pushforward (K:=K) (L:=5) (by decide) (fun j=>Real.log (j.factorial:ℝ))
+    simpa only [js,F,List.map_map,Function.comp_def,Nat.cast_ofNat] using
+      congrArg (fun y : ℝ=>(js.sum:ℝ)*Real.log x-y) le
+  rw [wpoly]
+  have wMax : (js.sum:ℝ)≤jointMass K := by
+    unfold jointMass
+    simpa only [Nat.mul_comm] using wmax
+  calc
+    _ < (js.sum:ℝ)*(Real.log x-(Real.log (K:ℝ)-correctionBudget)) := by
+      nlinarith only [pfac]
+    _ = (js.sum:ℝ)*(Real.log x-Real.log (K:ℝ)+correctionBudget) := by ring
+    _ < (js.sum:ℝ)*polyBudget := by
+      apply mul_lt_mul_of_pos_left _ wpos
+      unfold polyBudget
+      linarith only [hlog]
+    _ ≤ jointMass K*polyBudget := mul_le_mul_of_nonneg_right wMax
+      (by norm_num [polyBudget,correctionBudget])
+
+private theorem factorial_pos (j : Nat) : 0<fac j := by
+  induction j with
+  | zero => decide
+  | succ j ih => exact Nat.mul_pos (by omega) ih
+
+private theorem factorial_le_bound (N j : Nat) (h : j≤ N) : fac j≤ N^j := by
+  induction j with
+  | zero => simp [fac]
+  | succ j ih =>
+    rw [fac,Nat.pow_succ']
+    exact Nat.mul_le_mul h (ih (by omega))
+
+theorem log_factorial_small (K : Nat) (hK : 9546≤K) :
+    Real.log (fac (K*5):ℝ)+1<jointMass K*factorialBudget := by
+  have K0 : (9546:ℝ)≤(K:ℝ) := by exact_mod_cast hK
+  have Kp : (0:ℝ)<(K:ℝ) := by linarith only [K0]
+  let N : ℝ := 5*(K:ℝ)
+  have Npos : 0<N := mul_pos (by norm_num) Kp
+  have F0 : (0:ℝ)<(fac (K*5):ℝ) := by exact_mod_cast factorial_pos (K*5)
+  have fb : (fac (K*5):ℝ)≤((K*5:Nat):ℝ)^(K*5) := by
+    exact_mod_cast factorial_le_bound (K*5) (K*5) le_rfl
+  have lf := Real.log_le_log F0 fb
+  rw [Real.log_pow] at lf
+  have lf' : Real.log (fac (K*5):ℝ)≤N*Real.log N := by
+    simpa only [N,Nat.cast_mul,Nat.cast_ofNat,mul_comm (K:ℝ) 5] using lf
+  have nLog : Real.log N<(431/40:ℝ)*(K:ℝ)/9546 := by
+    have t := Real.log_le_sub_one_of_pos (div_pos Npos (by norm_num : (0:ℝ)<47730))
+    rw [Real.log_div Npos.ne' (by norm_num : (47730:ℝ)≠0)] at t
+    have rho : (1:ℝ)≤(K:ℝ)/9546 := (le_div_iff₀ (by norm_num : (0:ℝ)<9546)).mpr
+      (by simpa only [one_mul] using K0)
+    dsimp only [N] at t
+    linarith only [t,rho,Cubic590RealScalars.real_log_rows_upper]
+  have Z : jointMass K=(K:ℝ)*N/2 := by
+    unfold jointMass N
+    push_cast
+    ring
+  have square : (9546:ℝ)^2≤(K:ℝ)^2 := by
+    simpa only [pow_two] using mul_le_mul K0 K0 (by norm_num : (0:ℝ)≤9546) Kp.le
+  have debt : (1:ℝ)≤jointMass K*(2/(5*9546^2):ℝ) := by
+    rw [Z]; dsimp only [N]; nlinarith only [square]
+  calc
+    _ ≤ N*Real.log N+1 := add_le_add_right lf' _
+    _ < N*((431/40:ℝ)*(K:ℝ)/9546)+1 := add_lt_add_right (mul_lt_mul_of_pos_left nLog Npos) _
+    _ = jointMass K*(2*(431/40)/9546)+1 := by rw [Z]; ring
+    _ ≤ jointMass K*(2*(431/40)/9546)+jointMass K*(2/(5*9546^2):ℝ) := add_le_add (le_refl _) debt
+    _ = _ := by unfold factorialBudget; ring
+
+#print axioms polynomial_normalized_bound
+#print axioms log_factorial_small
+
+end Cubic590Growth

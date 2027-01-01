@@ -1,0 +1,9 @@
+Cubic590GeometryBudget.lean:149:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Cubic590GeometryBudget.width_div_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.width_over_K_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.first_radius_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.density_and_column_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.error_secondG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.denominator_debt' depends on axioms: [propext, Classical.choice, Quot.sound]

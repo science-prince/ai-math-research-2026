@@ -1,0 +1,8 @@
+Cubic590GeometryBudget.lean:91:34: error: failed to prove positivity/nonnegativity/nonzeroness
+Cubic590GeometryBudget.lean:151:26: error: `ring_nf` made no progress on the goal
+'Cubic590GeometryBudget.width_div_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.width_over_K_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.first_radius_scale' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.density_and_column_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.error_secondG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.denominator_debt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

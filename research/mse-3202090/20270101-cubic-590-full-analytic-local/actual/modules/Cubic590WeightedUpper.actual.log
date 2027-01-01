@@ -1,0 +1,5 @@
+Cubic590WeightedUpper.lean:34:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Cubic590WeightedUpper.concrete_weighted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590WeightedUpper.concrete_joint_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]

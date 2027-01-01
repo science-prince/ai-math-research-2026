@@ -1,0 +1,5 @@
+'Cubic590Weight.scaled_two_layer_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Weight.scaled_two_layer_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Weight.distinct_pairs_gap590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Weight.distinct_pairs_not_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Weight.exact_gap_after_prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
