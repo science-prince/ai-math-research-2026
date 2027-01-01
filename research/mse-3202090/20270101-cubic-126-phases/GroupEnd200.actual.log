@@ -1,0 +1,3 @@
+'GroupCoarse200.exactWordKeyLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupCoarse200.wholeGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupCoarse200.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]

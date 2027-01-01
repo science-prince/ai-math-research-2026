@@ -1,0 +1,3 @@
+'CubicTriple120.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTriple120.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTriple120.lifted_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
