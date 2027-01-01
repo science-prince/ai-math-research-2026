@@ -50,4 +50,4 @@ Independent Python enumerates perfect matchings by first free site and compresse
 
 At official main `1f8f8b2f6dc0ef36981f23a0631383daf45cdb56`, the exact root proof path was absent. The inspected four open related PRs modify reductions or proper leaves, not the root proof. The existence of certified hub pairs with appropriate gains under only the minimum-degree-three hypotheses remains open here; no original stock check or official submission is claimed.
 
-Follow-ons: [one-odd and many-odd component forests](AuxiliaryComponents.md), [endpoint roots for all-odd graphs](EndpointRoots.md), and [higher-multiplicity dual contact matroids](DualOmissionMatroids.md).
+Follow-ons: [one-odd and many-odd component forests](AuxiliaryComponents.md), [endpoint roots for all-odd graphs](EndpointRoots.md), [higher-multiplicity dual contact matroids](DualOmissionMatroids.md), and [polynomial interlacement parity for tied switches](InterlacementTies.md).
