@@ -1,0 +1,4 @@
+'CubicSavedPrimeScreen.fromFactorBands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSavedPrimeScreen.screened_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSavedPrimeScreen.screened_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSavedPrimeScreen.littlePacked' depends on axioms: [propext]
