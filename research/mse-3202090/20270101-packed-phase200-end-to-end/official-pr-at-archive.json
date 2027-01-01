@@ -1,0 +1,22 @@
+{
+  "number": 429511,
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/429511",
+  "state": "open",
+  "merged": false,
+  "created_at": "2027-01-01T13:41:53Z",
+  "head": "0b7c883724ff9e2454e6446b3d2a2ba46a5a1e55",
+  "files": [
+    "reductions/mse-3202090.R1.H2.R3.H1.R1.lean"
+  ],
+  "additions": 296,
+  "deletions": 0,
+  "base": "main",
+  "local_stock_accepted_archive": "ce9e464fa8562a49f68f419935d0247f9cf1dd8a",
+  "runs": [
+    {
+      "name": "check-proof #429511",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ]
+}
