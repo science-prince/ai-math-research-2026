@@ -1,0 +1,31 @@
+# Local reproducibility, 2027-01-01 Beijing
+
+Both scripts ran from their source with EXIT0. The proof in Paper.md is independent
+of the trials; they are not extrapolated to the conjecture.
+
+python3 check_fibre.py
+  Conditional exact certificate extraction: six k values, 180 seeded proposals
+  each. 961 feasible two-layer restrictions on the split base total, of which
+  917 had duplicate representatives. Both layer cases, Steiner vertices, and
+  connected scaffolds with extra links were exercised for each k.
+  720 one-repeated-neighbor liftings passed, covering both original layers.
+  The explicit K4,7 witness, the subdivided K6 witness, and the four critical
+  order arithmetic values [16,36,29,22] passed. 
+  Per-k feasible/duplicate counts (167/138,166/155,158/157,153/151,160/159,157/157)
+  are printed along with active-fibre counts.
+
+node check_fibre.js
+  Independent literal edge-partition search for all four nonempty
+  split sizes of the complementary K6-to-K6 ordinary compositions
+  (within-size splits are isomorphic). Among 2,095,632 pairs of locally
+  valid assignments, 338,688 failed by a union forest cycle, and every
+  other 1,756,944 had a blue 3-core. Zero decompositions.
+  Additional 422 exact seeded small split checks found no failure with
+  two or three common neighbors.
+
+node check_fibre.js --extended
+  5,584 exact trials with two common neighbors and 5,606 with three,
+  on split outputs of 8–10 vertices from sampled saturated decompositions.
+  Zero counterexamples in this sample (not a general threshold theorem).
+
+No hosted CI, no authenticated compute, and no Lean/checker claim.
