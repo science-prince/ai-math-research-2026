@@ -1,0 +1,8 @@
+python check_blocks.py
+{'arithmeticD': 60001, 'dense_orders': 11, 'dense_graphs': 132, 'new_density_scope': 40, 'reverse_order_strictly_better': 16, 'additional_arc_order_instances': 78}
+
+python check_pivot_bound.py
+{'scalars': 19133, 'actual_pivots': 840, 'with_positive_crossings': 800}
+
+Both outputs completed with exit 0. The 40 extra-scope finite graph checks include samples below the asymptotic theorem's p cutoff and verify actual orders individually. The 19,133 scalar rows are arithmetic tests; 840 generated cases actually construct the apex neighborhoods and validate the formula. Small apex-order experiments enumerate every internal order and both outside placements. No Lean or external compute.
+
