@@ -1,0 +1,18 @@
+WidePhaseSplit.lean:7:3: error: unexpected token 'from'; expected identifier
+WidePhaseSplit.lean:18:48: error: unexpected token 'from'; expected term
+WidePhaseSplit.lean:34:61: error: unexpected token 'from'; expected ')' or term
+WidePhaseSplit.lean:43:12: error(lean.unknownIdentifier): Unknown identifier `from_mem`
+WidePhaseSplit.lean:41:33: error: unsolved goals
+p m J k j : Nat
+es : List Nat
+ss : List CubicPeriodicComposite.FactorSeed
+ps : List CheckedPeriod
+hj : j < 2 ^ k
+he : m % 120 ∈ es
+hp : NoFactors (qAt J j)
+empty : finish J k es ss ps = []
+H : p ^ 3 + qAt J j = qAt J j ^ m + p
+⊢ False
+WidePhaseSplit.lean:65:14: error(lean.unknownIdentifier): Unknown constant `from_mem`
+'CubicWidePhaseSplit.of_empty' depends on axioms: [propext, sorryAx]
+'CubicWidePhaseSplit.split_closed' depends on axioms: [propext, sorryAx, Quot.sound]
