@@ -1,0 +1,21 @@
+python check_restricted.py
+{'exhaustive_restricted': 18203, 'strict_dense_cases': 397, 'sampled_larger_restricted': 473, 'samples_using_minus_two': 1, 'exact_dp_endpoints': [(7, 2, 3), (9, 2, 3), (13, 4, 10), (15, 4, 10), (19, 6, 21)], 'worst_sample': ('3/7', (7, [1, 2]))}
+
+node check_orders.js
+{
+  reflectionVariants: 1853170,
+  numericCritical: 21675,
+  ordersWithKnownCompositeFactor: 237,
+  denseArithmetic: 82508,
+  coupledNearDenseCases: 148,
+  casesWithoutAnyHalfIntervalDilation: 148,
+  examples: [
+    [ 127, 41, 1, 1026, 2794 ],
+    [ 151, 49, 1, 1422, 3926 ],
+    [ 199, 65, 1, 2406, 6766 ],
+    [ 199, 64, 1, 2340, 6965 ]
+  ]
+}
+
+The denseArithmetic check enumerates exact scalar inequalities, not prime instances. The 148 near-dense graph instances include primes below 409, where the explicit order can still be verified even when the stated general density result does not apply. A subset is called unrestricted here if no unit multiplier puts all its generators in the designated half interval.
+
