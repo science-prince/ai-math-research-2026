@@ -1,0 +1,21 @@
+# Reproducible local checks
+
+Only checks that actually exited successfully are included here. No Lean, official checker, or CI was run for this stage.
+
+Python A126326_MAX_FACTORS=3 python3 -B check_cutoffs_and_products.py (EXIT 0):
+seed subset products (incl 1): 32768
+pair-index ceilings: [66, 500, 3591, 24904, 169229] differences by factor count: {1: (0, 66), 2: (8, 75), 3: (17, 84)}
+modular recurrence states: 28790180 raw first exact divisions: 53
+eligible first divisions: [0, 3, 53] more candidates: [0, 132, 56890] more exact divisions: [0, 0, 0]
+no product with <= 3 nonseed factors; Python EXIT0
+
+Node A126326_MAX_FACTORS=3 node check_scalar_recurrence.js (EXIT 0):
+{"r":3,"candidate_stream_residues":57580360,"raw_divisions":53,"checks":57022,"divisions":0,"seed_products":32768}
+independent scalar-recurrence checker EXIT0
+
+Python bounded-memory r=4: A126326_MAX_FACTORS=4 python3 -B check_cutoffs_and_products.py (EXIT 0):
+seed subset products (incl 1): 32768
+pair-index ceilings: [66, 500, 3591, 24904, 169229] differences by factor count: {1: (0, 66), 2: (8, 75), 3: (17, 84), 4: (25, 93)}
+modular recurrence states: 221352840 raw first exact divisions: 321
+eligible first divisions: [0, 3, 53, 321] more candidates: [0, 132, 56890, 400032] more exact divisions: [0, 0, 0, 0]
+no product with <= 4 nonseed factors; Python EXIT0
