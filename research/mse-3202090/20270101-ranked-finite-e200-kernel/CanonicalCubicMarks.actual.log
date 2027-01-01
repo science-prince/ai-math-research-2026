@@ -1,0 +1,3 @@
+'CubicCanonicalCubicMarks.image_of_member' depends on axioms: [propext, Quot.sound]
+'CubicCanonicalCubicMarks.readyCanonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalCubicMarks.readyLiteral' depends on axioms: [propext, Classical.choice, Quot.sound]
