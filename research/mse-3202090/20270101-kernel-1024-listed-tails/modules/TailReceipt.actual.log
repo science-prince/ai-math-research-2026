@@ -1,0 +1,3 @@
+CubicGlobalTails.all_listed_pairs_excluded (p q m : Nat) (hit : (m % 2520, q) ∈ tailKeys) : p ^ 3 + q ≠ q ^ m + p
+'tail_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'independent_tail_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]

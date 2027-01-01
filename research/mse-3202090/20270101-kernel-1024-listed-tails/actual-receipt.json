@@ -1,0 +1,1695 @@
+{
+  "actual_modules": 38,
+  "standard_only_audits": 207,
+  "exact_residual_pairs": 1024,
+  "distinct_q_lanes": 870,
+  "branches": 1732,
+  "lifts": 2359,
+  "marks": 1617,
+  "moduli": 178,
+  "numeric_input_sha256": "d0ed0d74b3e31ce031a0945dc8a1c525489e4bf82a29179bb7d13a1dc1a66ebf",
+  "finite_contiguous_lanes_unchanged": 1920,
+  "stock_checker": false,
+  "official_submission": false,
+  "rows": [
+    {
+      "module": "CompactTail",
+      "exit_code": 0,
+      "duration_s": 1.472345694,
+      "olean_bytes": 277968,
+      "olean_sha256": "cdeb7420403df5d15c50f70a7efc36a2e5fd363fb7ccf1adc4d83e9f981e51bb",
+      "source_sha256": "cb369851e0f5671218a03b7fa80c473f2beb3d45b178587783e210e3e37f279b",
+      "stdout_sha256": "9cca98f30635e48e482b3ca2a83ead32d336101a9f1b0fcbe680a06af0783dac",
+      "axioms": [
+        {
+          "name": "CubicCompactTail.witness_replay",
+          "allowed": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CubicCompactTail.branch_sound",
+          "allowed": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CubicCompactTail.packet_sound",
+          "allowed": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CubicCompactTail.packetList_sound",
+          "allowed": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CubicCompactTail.oldTail_ok",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicCompactTail.missing_middle_rejected",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicCompactTail.old_tail_transferred",
+          "allowed": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks00",
+      "exit_code": 0,
+      "duration_s": 21.729565344,
+      "olean_bytes": 72112,
+      "olean_sha256": "86734d7070e3ac977e52f1f95878e9d7f8b1d0bccdca5ae72941596f0186a6da",
+      "source_sha256": "28bd90f58d27a9428c2c576177147d13d4516573b1ec8e203fc0ef90f93daf2a",
+      "stdout_sha256": "67355c47b3fd6c730ba2a5b402ea3305340a932a4df968ae8430b8e89a97b95d",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok241",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok769",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1249",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok3001",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok4561",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5273",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5701",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5849",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6257",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6997",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks01",
+      "exit_code": 0,
+      "duration_s": 35.617803333,
+      "olean_bytes": 73808,
+      "olean_sha256": "871c9922200ce4de047d08841228ba7b040b4f81694b208a8714bee1edac159b",
+      "source_sha256": "d4a21a4b678e5eb2ad51ac9fbda51e12b38e5624b35de39782e18dfd1f1cb038",
+      "stdout_sha256": "0e624673fde31821aabb6606ecd45d189300451974f4430b17f6ec906d241d5f",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok251",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok757",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1459",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2377",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5023",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5233",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5711",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5857",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6277",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6961",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks02",
+      "exit_code": 0,
+      "duration_s": 36.994002209,
+      "olean_bytes": 68528,
+      "olean_sha256": "d9bda18e2572fe590d96371ac8f4ada2ea99956beca074680d21d7810481e0f0",
+      "source_sha256": "66098eeaf0ff8131d6d93985acc7ee5a01946bb6bbbc3857cc6cdd88ed0dd9b2",
+      "stdout_sha256": "7cdd3e810d942791e4aabbe60b4d08a5e208d4effd0869e356353dd5be664c71",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok977",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1153",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2753",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok4861",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5231",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5743",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5869",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6301",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6917",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks03",
+      "exit_code": 0,
+      "duration_s": 21.483149216,
+      "olean_bytes": 73736,
+      "olean_sha256": "3d2e3bd547e55bc58d677662f410cf34d7290aac90c6756e911ff6ef69143838",
+      "source_sha256": "6bc2a5a2f2b7610871f028b53f0cd03d2a948629542375e59c9ef58c2d78570b",
+      "stdout_sha256": "f438cc4efef31ec9ec9683e242e8e1ac8a7fc2de76797c6a12aa7d0caaeccbc0",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok113",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok577",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1801",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2251",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5077",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5113",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5801",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5861",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6311",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6911",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks04",
+      "exit_code": 0,
+      "duration_s": 20.885657648,
+      "olean_bytes": 73968,
+      "olean_sha256": "de05440f2c8a2f02096bef6d9501de61b3c5325f149c53cc31e6e964b47cf60e",
+      "source_sha256": "41e565ec26d002bdf54daf0fcf7aa899d307dd5ef25b12a29e494e830aec1a2b",
+      "stdout_sha256": "5db38a5ef149f9059b44ae41efed8325a784e714c11d94da86b824bda64dd8c1",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok101",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok881",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1201",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2801",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok4801",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5227",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5741",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5923",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6329",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6841",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks05",
+      "exit_code": 0,
+      "duration_s": 26.618772405,
+      "olean_bytes": 73152,
+      "olean_sha256": "52596fe1e5f68b8b7be197f9dbfa5f98037cf3d7471f5eb051170bdd41806dba",
+      "source_sha256": "97735da4cb0c4c07bbf1e86feaac312de5740f6c843049b27d353ca546136ea9",
+      "stdout_sha256": "80dfb9d2d62afd8eaaee3dfc3e5c43cd54f72d63f04abd0beb1e11c3d08b45fb",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok353",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok593",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1697",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2269",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5081",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5101",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5839",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5881",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6337",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6833",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks06",
+      "exit_code": 0,
+      "duration_s": 20.900989218,
+      "olean_bytes": 73560,
+      "olean_sha256": "ea05d8b6fe38781ce5eb4c0041c25316331689dc479b01f33b47230d4896fd07",
+      "source_sha256": "0454636b4140b8f4db66c2778a5c9909d62ebd446c6c2c08bdbce52ee489be8c",
+      "stdout_sha256": "34b48f3eb8fb139835ed6966f914972a87a4d2883e0277d17994e68c6394abee",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok17",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok929",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1361",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok3313",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok4051",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5347",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5527",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6133",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6343",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6763",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks07",
+      "exit_code": 0,
+      "duration_s": 23.468193321,
+      "olean_bytes": 73480,
+      "olean_sha256": "3ad5f812cb0ee8b470065b7633eade984f31deda0dddc321ffba14e0db906b23",
+      "source_sha256": "75697afb013928b27985cac3872e26df9cb295c1d29d51a2fc242061728dd481",
+      "stdout_sha256": "436c3d907408c0a8411cbbc6e34ac2b56f031a2668b4aab753f12d2e26c020b0",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok163",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok449",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2081",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok3361",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok3673",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5393",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5431",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6199",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6353",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6737",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks08",
+      "exit_code": 0,
+      "duration_s": 19.88883785,
+      "olean_bytes": 74824,
+      "olean_sha256": "32185dac84ebbc63070daa4f1e27eb07c346deead2db848137c8c2d145284fbe",
+      "source_sha256": "6c260ca3ceb1b7e47cde1a36305d7f1db0391adfc02b88129742abe0781297c3",
+      "stdout_sha256": "635407c81bf263224f695c6930c7923296fd6b9669913e0603d6814babb7041b",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok97",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok541",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2113",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok3457",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok3511",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5413",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5417",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6229",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6361",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6703",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks09",
+      "exit_code": 0,
+      "duration_s": 15.519286523,
+      "olean_bytes": 75152,
+      "olean_sha256": "db1bd9192769751d4a3ca7b9122bc09622bb72b440974c5f19518475912b0e37",
+      "source_sha256": "63f37df7e0e786cf9b6852fbb581fb8635f107544f9ed0ad67f529f2cdb4207a",
+      "stdout_sha256": "9db052a38cd3e2ff3bca94684596180ecae2e192c3a4f2f0b1bb3cf1ae2f4b3d",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok337",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok701",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1297",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2971",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok4591",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5351",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5441",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6217",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6373",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6691",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks10",
+      "exit_code": 0,
+      "duration_s": 25.330740706,
+      "olean_bytes": 68920,
+      "olean_sha256": "fa3ab3df02bde21bbb048f73ad88f85e754475c206acf4e6f19618e32a07edaa",
+      "source_sha256": "7bed5937ce892a579d877316a05925a1f2b332697f2ca6795d983a58f0a3ac9b",
+      "stdout_sha256": "9edc81ade2bfd5196445a91826428e0939d5f3ddf884cc1da23ed7d2b130d3d9",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok1009",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1051",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2689",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5011",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5237",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5581",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6113",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6421",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6689",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks11",
+      "exit_code": 0,
+      "duration_s": 14.472601023,
+      "olean_bytes": 71264,
+      "olean_sha256": "fdaa39c37ede8e07b4ae73b9b3f52c4a802484d08bad2a722e4546674e951a32",
+      "source_sha256": "6bf740f637b3ede1c89aa10cdff6649f702df78ec14b8081e18e586503048e83",
+      "stdout_sha256": "56867a636435c7b762d71430619ac3a99881228dcff644c2b0cfda853590ccac",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok257",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok751",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1301",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok3041",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok4481",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5281",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5569",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6121",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6427",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6679",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks12",
+      "exit_code": 0,
+      "duration_s": 19.050062786,
+      "olean_bytes": 72992,
+      "olean_sha256": "b382b8bc1fc0915175fb7f0e1240f347028c345ab9483dcf5e35b5ad1dd83135",
+      "source_sha256": "7330af8957b65f35c6126893ac5c8319a49a5dda2a5119d5f59e7bc41458d707",
+      "stdout_sha256": "16c1a7eafd13bdc3c052c5c9f0fdca57490534414adf6090d5d0e8c16839f952",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok193",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok433",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1999",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2161",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5059",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5167",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5657",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6067",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6469",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6661",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks13",
+      "exit_code": 0,
+      "duration_s": 19.612989294,
+      "olean_bytes": 70472,
+      "olean_sha256": "35f283eff8adbb394136a158a4160a3fb82c8587c2a8fd9b0abc9f8bbf526fc5",
+      "source_sha256": "adc3949136554fd114997053c831dcfc3eff529fe52770bca42eb13df782ec11",
+      "stdout_sha256": "91ae68462633855e238fe233b21a295e3f412e8951103c7c2978f83a3b7718d1",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok109",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok487",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2017",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2129",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5051",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5153",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5791",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5953",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6473",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6659",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks14",
+      "exit_code": 0,
+      "duration_s": 22.043713841,
+      "olean_bytes": 70296,
+      "olean_sha256": "5c89ebb3d67350f5e186aeee69a26086858f62b049fa701d92f5c92f1fcb9432",
+      "source_sha256": "125e149a84fbf6b4323cbe92225696a683ff65dbdcdf20ecf12823cebf617854",
+      "stdout_sha256": "da8a1615a23d01fc9d235caeeb6c167b350677c054c04550819ac3cae8d87bc2",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok271",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok673",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1621",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2273",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5009",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5209",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5641",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6091",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6481",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6637",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks15",
+      "exit_code": 0,
+      "duration_s": 13.006419949,
+      "olean_bytes": 72256,
+      "olean_sha256": "6bac6bc7b5d39561f118e862403317b2b8e24636fa56631c27c61190b0674f4c",
+      "source_sha256": "2d866b8de227030f9fd140e2af97d0d509c8d26b2c395dd49a511eb243bba997",
+      "stdout_sha256": "8f70334b576dfc36b70dae3b9dff5f57cefe06cd151a12744b01826903cb4801",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok401",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok601",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1601",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok3169",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok4129",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5381",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5437",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6211",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6491",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6581",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks16",
+      "exit_code": 0,
+      "duration_s": 25.385401208,
+      "olean_bytes": 73864,
+      "olean_sha256": "8ab988283ff82697f67783dac259250ac5bf0bb60ac230c5f7cb09ce38d0dcf6",
+      "source_sha256": "eb01646934e28cb1c5a5e6fe9697db51dacea17af9f1b6ba85e5c4e4eebe122e",
+      "stdout_sha256": "41e114ec1628515ad5fab9a939ea20a3a8749b328a9beec0bc8efb393da451a9",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok379",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok641",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1553",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok3137",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok4201",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5323",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5521",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6151",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6521",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6577",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarks17",
+      "exit_code": 0,
+      "duration_s": 21.250802253,
+      "olean_bytes": 70448,
+      "olean_sha256": "68f481129dac04848c4c681a8204ab108f3974c47fe3ebe343b9ebc159afb36a",
+      "source_sha256": "ac9ac063fd58c14c1f33cad0c4736da70a7bbc964172af2a442b0dc1197de0a6",
+      "stdout_sha256": "9fb8a8d1ba5e0d9a36fb2979128a47fa11090e415f342c140ba31168ec658f02",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.ok151",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok811",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok1217",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok2593",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5021",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5189",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok5647",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6079",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6553",
+          "allowed": [
+            "propext"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.ok6571",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailMarksJoin",
+      "exit_code": 0,
+      "duration_s": 0.76067807,
+      "olean_bytes": 258664,
+      "olean_sha256": "ef2434d8a761a8c5e11fd3c72da046ac807281d44ee4c338b3d93507a0e25372",
+      "source_sha256": "649ccd393979b8eef4c45c1c9884d51ad7923d17abb7daf1893aa189409fa63b",
+      "stdout_sha256": "b90fcb04237e58aade48a3786e9beb0551038e56fa96e6be0052299b47c724d9",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.mark_count",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket00",
+      "exit_code": 0,
+      "duration_s": 2.979616987,
+      "olean_bytes": 424488,
+      "olean_sha256": "74650bd4ba4adf06c4dc2823ad52b63c63bc0ddd72d195d49ff89ca66d33fcc3",
+      "source_sha256": "1b104472f5c86dcdc677531d4ba5169568be74c8395f06dfefee9e0c83613775",
+      "stdout_sha256": "7b6e8db042a0785fcf6911b83373e82b557f81d85f8f426c53135270f6399c5c",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets0_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket01",
+      "exit_code": 0,
+      "duration_s": 1.650439979,
+      "olean_bytes": 441624,
+      "olean_sha256": "72ddaee797d7bf7e4ff77e4052f0bd5f03b7340c89c6b9aaaa18b9aa824c6270",
+      "source_sha256": "1f026b5654e057e47ed669c5a6ee40fae4a772b77912cb45741ba907f52be0e8",
+      "stdout_sha256": "73ef80f04b1f5766154d1c17dd84da40b49c1fe615b6b4ed4dc1c30abe50047f",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets1_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket02",
+      "exit_code": 0,
+      "duration_s": 1.467323278,
+      "olean_bytes": 472424,
+      "olean_sha256": "36eedba8ccd3a44cdfc28d0a1ecc6b64a1be60060668eb730cc914bde60a3250",
+      "source_sha256": "ac2caaa9686bcc91023b13cf09c292742bf3b6e1fe71826c99665916bd8d7b57",
+      "stdout_sha256": "1c90014c4daf5db463b4fc73ae55f7063f4cbe41d85a97fba21c847459436f0d",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets2_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket03",
+      "exit_code": 0,
+      "duration_s": 1.792944039,
+      "olean_bytes": 433728,
+      "olean_sha256": "d5557a284b86a84a699c32cdb0213c8d564c4f0353b483ee3dcf49711e5b9d49",
+      "source_sha256": "f6469fb1006b0cd5567c7d67d585bcb98180ada5b92c822411c29aeafc83761b",
+      "stdout_sha256": "1abd2abbaab22d17c76adb3c9b848e91f45ebd1dac20992cf8f88fe76e96de80",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets3_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket04",
+      "exit_code": 0,
+      "duration_s": 2.994230394,
+      "olean_bytes": 450240,
+      "olean_sha256": "d4959f0824ecf061bea81a41e96511a37fdbe4c5d31c942c812409734f047f39",
+      "source_sha256": "73c878927a20dd2667ea61e50aece7ad5120f310be3c79f27703a57785190f2a",
+      "stdout_sha256": "9dfd02af783eabe29a2e8b4862907ba35185731998e0dd981ce6c02c06d9815c",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets4_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket05",
+      "exit_code": 0,
+      "duration_s": 1.577660647,
+      "olean_bytes": 456536,
+      "olean_sha256": "4a41ccec6f76c5114e6386331e5a0e6e5e367c6b0266c94952c4a11c2579e8af",
+      "source_sha256": "6c0bb7812d4c8a5ef3c65117012dc13037957faaf2e24e61792ef5afbdbf85e8",
+      "stdout_sha256": "f47bfb14b3277d7e39af1adb3166da1cf934128266b80c2b9e97d8368be20ed3",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets5_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket06",
+      "exit_code": 0,
+      "duration_s": 1.690589301,
+      "olean_bytes": 464928,
+      "olean_sha256": "6f1177341b4d040e9172179cfb397d8e91fef773461011e5f96e69cfc28da1f7",
+      "source_sha256": "69b3820aea46fc9a89b391cd633e4a062e69885a8bbece85a68d94dc0d9e2dde",
+      "stdout_sha256": "05fc3e1a912aa42e1f3764da915c9c628b239e3f94fbf02de736f8ed2fe9fbe6",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets6_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket07",
+      "exit_code": 0,
+      "duration_s": 3.106865667,
+      "olean_bytes": 450248,
+      "olean_sha256": "f1e777cc4a2c1ea48048bdf4e6c29efa18c952b7393eca197a66701ed82df12f",
+      "source_sha256": "f78beb6e3c8db03c760573ed420d7c2a95df6a7db38975232719017f93ab3bd4",
+      "stdout_sha256": "6612df715f70ac667f1cab355f00bd6cabc33f607e670b1f2120dc0aa313ea8f",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets7_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket08",
+      "exit_code": 0,
+      "duration_s": 2.241627166,
+      "olean_bytes": 423832,
+      "olean_sha256": "47fd864e6525f32304465399d35dc7fd9f5d2bda74a254c5def67c9627495209",
+      "source_sha256": "578e45459d3cd706270f7c577645a4fe6779e634e047f6050c8895d4a5101400",
+      "stdout_sha256": "28f3a9473f9baa7a57cf83ae22978f14627d30559feb540525586851ae24337c",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets8_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket09",
+      "exit_code": 0,
+      "duration_s": 2.950978666,
+      "olean_bytes": 466880,
+      "olean_sha256": "f25865e9ae7f0c829fbc6d2e7367f4e5fdf59bffedb2a3a502a1da9fe47f38ce",
+      "source_sha256": "9465705f7fb544185de2d0ad9548b4e8ddd5dd4325e3b7cf6ff414b3cfa4e2fd",
+      "stdout_sha256": "2937438024694bc3142c91fb8a39ca2b88a5aacc000a9c49f45d69dca6e8d52c",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets9_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket10",
+      "exit_code": 0,
+      "duration_s": 2.059279949,
+      "olean_bytes": 453920,
+      "olean_sha256": "6877658b4a39a03e00d1066b098a88e1bb0180d5055a7f9c9734adaef1e9f224",
+      "source_sha256": "c58c07fbcabca5ec587c41ca2a3a66e3c7b6127f05089227ea690fe44a9e6f83",
+      "stdout_sha256": "2ae5d76b9c23cb330d0f2ccc409a73d6b2599cb81b1087097aeb7394dd4ba42d",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets10_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket11",
+      "exit_code": 0,
+      "duration_s": 3.121778576,
+      "olean_bytes": 440792,
+      "olean_sha256": "97ca2b5402a8f5ac44e1b9d307a753a555cd9321de3122bbf073362f426b4b19",
+      "source_sha256": "c1bdf77c0d4aea11769c4d06699851b586a1b3270b7bd1a9dd105de761267a80",
+      "stdout_sha256": "474609cc9095eadc2425ba761d4e185356b6a8ffc90c948f1be5c5fe6f3a5ec0",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets11_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket12",
+      "exit_code": 0,
+      "duration_s": 1.252385159,
+      "olean_bytes": 440776,
+      "olean_sha256": "ebef91c74efb83e5d8786b287dcf70593b851cd3a1fd7ee7fff52195a50167c2",
+      "source_sha256": "b3133b67b1e6d5d3720f62195cefdb348d0cc537b083a6b625be50f463800913",
+      "stdout_sha256": "00e59799e10e5b8461216868711bed2b79c675cfc6f19bf3757251e8a1159a65",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets12_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket13",
+      "exit_code": 0,
+      "duration_s": 1.723875261,
+      "olean_bytes": 423472,
+      "olean_sha256": "50f82977ec7006c816dafbc25aa161e852b893587e121dbd3fd210cbb57e5989",
+      "source_sha256": "c2ee390a007bd2480bc9ca810197891a9182043ebd39614bdebca266ff382e27",
+      "stdout_sha256": "d1f4f1652eca67b15557e62b80a395ff06245587c90c99e0b35bead19e8714ab",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets13_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket14",
+      "exit_code": 0,
+      "duration_s": 2.273715583,
+      "olean_bytes": 436152,
+      "olean_sha256": "c7e87e883096491efeb71479829392b8ef5c44c5beeed0e2372f64ffb884706b",
+      "source_sha256": "15e109a43e10c96cb04c4cf19188402e2a88e6f04787d14a69691bf00b5b2f2a",
+      "stdout_sha256": "76b294478395e2a9e2f5912fb9265d1630cb1aa134712a72d408562b98b97485",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets14_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailPacket15",
+      "exit_code": 0,
+      "duration_s": 2.360340536,
+      "olean_bytes": 454024,
+      "olean_sha256": "bdb358e4c6869a7899aed9949ee4b3ff7bfc7453d8ddfe9e36e234405527946c",
+      "source_sha256": "4f4147bcd0351ec697da3a6c1ac0bd455f24a4b1e7aaa37d894e530b94ab46a5",
+      "stdout_sha256": "9a33814195c4ff9480d85edd416a04d9d1805c146d84d71c2fdf78cc0688f025",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.packets15_ok",
+          "allowed": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailAll",
+      "exit_code": 0,
+      "duration_s": 1.04424353,
+      "olean_bytes": 191128,
+      "olean_sha256": "2c1537827f6e82f456f3111f8dfca9c1c447a676ec109b637bc8a9f118f68841",
+      "source_sha256": "0f4f47007a9bcf84dcb91277e3229763fa45ef99b3e920b3875100bf2facc0db",
+      "stdout_sha256": "b52aa812946395f09ad6d121f8d6a35dfc7e6bfe5e4d070ed5a9b113a20c5fbc",
+      "axioms": [
+        {
+          "name": "CubicGlobalTails.checked_list_keys",
+          "allowed": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.verified_key_count",
+          "allowed": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CubicGlobalTails.all_listed_pairs_excluded",
+          "allowed": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TailReceipt",
+      "exit_code": 0,
+      "duration_s": 0.492599569,
+      "olean_bytes": 10744,
+      "olean_sha256": "eea66b0e204b1c9dc62b93624f4093cdbf2862bf10aab28b0a877d6b9ac91a98",
+      "source_sha256": "dd0902697b0eb335522de293554cb448f0eb84c6cdcd283a13ea30887249a60e",
+      "stdout_sha256": "3f4b7636ba631c82bb11dc8ce61189dc688f9981d0ee43538614612d63893f2f",
+      "axioms": [
+        {
+          "name": "tail_count",
+          "allowed": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "independent_tail_receipt",
+          "allowed": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ]
+}
