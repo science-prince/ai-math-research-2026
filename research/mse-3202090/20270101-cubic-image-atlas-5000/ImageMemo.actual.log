@@ -1,0 +1,4 @@
+'CubicImageMemo.hit' depends on axioms: [propext, Quot.sound]
+'CubicImageMemo.ready_from_disjoint' depends on axioms: [propext, Quot.sound]
+'CubicImageMemo.actually_empty' depends on axioms: [propext]
+'CubicImageMemo.genuine_value_rejected' depends on axioms: [propext]

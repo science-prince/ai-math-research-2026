@@ -1,0 +1,16 @@
+{
+  "accepted_modules": 29,
+  "audits": 790,
+  "control": {
+    "direct": 43.966098839,
+    "initial": 32.060997145,
+    "reuse": 1.721084554
+  },
+  "data_sha256": "cc5480ef5edcdd27106bb27ea8efadb2b54cebcabb3f1d6ebe2aa95c6be21a9a",
+  "engineering_only": true,
+  "exact_images": 667,
+  "independent_cubic_value_checks": 1548131,
+  "independent_log_sha256": "e3d14479d6f4f5074672031e4293912b9f7d50b582c4f6528c461e40be87c883",
+  "mark_count": 1032085,
+  "pinned_lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+}

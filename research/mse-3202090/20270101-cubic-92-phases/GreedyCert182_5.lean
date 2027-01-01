@@ -1,0 +1,16 @@
+import GreedyUnionMarks
+namespace GreedyCoarse182
+open CubicSevenFinePhases CubicOneWholePhase CubicGreedyCoarseMarks
+set_option maxRecDepth 45000
+set_option maxHeartbeats 42000000
+def ks25 : List Nat := [8086720, 8096223, 8101655, 8110650, 8122403, 8125423, 8130943, 8156528, 8159530, 8167395, 8179848, 8192248, 8195255, 8197985, 8209973, 8211925, 8217708, 8223895, 8229888, 8237245, 8246863, 8249970, 8250310, 8254993, 8257853, 8258658, 8260180, 8261150, 8264075, 8265178, 8265220, 8268303, 8283760, 8286868, 8287883, 8288075, 8289573, 8295533, 8297710, 8299800, 8308445, 8312908, 8317178, 8324828, 8325305, 8326148, 8332105, 8334093, 8342258, 8345443, 8348408, 8355275, 8362265, 8371123, 8378935, 8390765, 8400240, 8401685, 8421120, 8425523, 8430973, 8434693, 8436863, 8437080]
+def certs25 : List Decision360 := [.direct 10 1,.factor 9929,.factor 1609,.direct 57 1,.direct 1 1,.direct 230 1,.factor 727,.direct 49 1,.direct 4 1,.factor 12413,.factor 739,.direct 82 3,.direct 80 1,.direct 57 1,.direct 318 1,.direct 172 1,.direct 133 1,.factor 3571,.factor 1459,.direct 97 1,.factor 4999,.direct 72 1,.factor 2311,.factor 2557,.direct 1 1,.direct 46 1,.factor 5233,.refine7 #[.period 0 1,.period 3 1,.period 7 1,.period 32 1,.period 3 1,.period 0 1,.period 3 1],.direct 29 1,.factor 4211,.direct 202 1,.direct 146 1,.direct 10 1,.factor 773,.direct 24 1,.direct 46 1,.direct 14 1,.direct 172 1,.direct 88 1,.direct 30 1,.factor 1637,.factor 12473,.direct 136 2,.direct 15 1,.factor 6829,.direct 110 1,.factor 11699,.factor 1987,.direct 82 1,.direct 50 1,.factor 653,.factor 13003,.factor 8221,.factor 8753,.factor 12197,.refine7 #[.period 68 1,.period 0 1,.period 0 1,.period 268 1,.period 0 1,.period 3 1,.period 1 1],.direct 139 1,.direct 2 1,.refine7 #[.period 26 1,.period 7 1,.period 1 1,.period 3 1,.period 1 1,.period 7 1,.period 7 1],.refine7 #[.period 7 1,.period 0 1,.period 26 1,.period 3 1,.period 0 1,.period 1 1,.period 16 1],.direct 25 1,.direct 40 1,.direct 458 1,.factor 941]
+theorem packet25 : checked360 2944 182 unionMarks ks25 certs25=true := by decide +kernel
+def obj25 : CheckedCoarse 2944 182 := pack360 2944 182 unionMarks ks25 certs25 packet25
+#print axioms packet25
+def ks26 : List Nat := [8440210, 8447588, 8457363, 8463120, 8465703, 8466043, 8469543, 8470845, 8482440, 8483840, 8485913, 8487393, 8494740, 8503125, 8510503, 8521528, 8525490, 8525518, 8534863, 8536533, 8537495, 8540365]
+def certs26 : List Decision360 := [.direct 96 1,.direct 65 1,.refine7 #[.period 16 1,.period 6 2,.period 7 1,.period 0 1,.period 1 1,.period 1 1,.period 0 1],.direct 88 1,.direct 242 1,.refine7 #[.period 0 1,.period 1 1,.period 18 1,.period 0 1,.period 7 1,.period 7 1,.period 0 1],.direct 131 2,.factor 11027,.factor 4483,.direct 13 1,.direct 27 1,.direct 383 2,.direct 1 1,.direct 1 1,.direct 126 1,.direct 86 1,.direct 146 1,.factor 3727,.factor 11597,.factor 3803,.direct 183 1,.refine7 #[.period 3 1,.period 7 1,.period 1 1,.period 0 1,.period 32 1,.period 7 1,.period 3 1]]
+theorem packet26 : checked360 2944 182 unionMarks ks26 certs26=true := by decide +kernel
+def obj26 : CheckedCoarse 2944 182 := pack360 2944 182 unionMarks ks26 certs26 packet26
+#print axioms packet26
+end GreedyCoarse182

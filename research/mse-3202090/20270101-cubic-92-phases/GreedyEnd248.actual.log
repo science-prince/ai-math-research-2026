@@ -1,0 +1,3 @@
+'GreedyCoarse248.exactWordKeyLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyCoarse248.wholeGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyCoarse248.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
