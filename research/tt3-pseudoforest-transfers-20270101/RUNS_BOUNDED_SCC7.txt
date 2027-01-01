@@ -1,0 +1,11 @@
+=== 0 to 389 ===
+EXIT=0
+{"mode":"scc7","classes":1387,"representatives":739,"strongCounts":{"1":1,"2":0,"3":1,"4":1,"5":6,"6":35,"7":353},"range":[0,390]}
+{"tested":390,"passed":390,"maxCertificatesPerBase":236,"totalGeometry":65497,"totalCyclesSearched":121612,"maxLoopsForOnePair":29,"sha256":"5ad9203bf87d99ae9a60c3eb3d344291bf02331fa4620bf0a150cc8b0000ca97","fullyCoveredFamily":false}
+elapsed=34.921 user=37.911
+
+=== 390 to 738 ===
+EXIT=0
+{"mode":"scc7","classes":1387,"representatives":739,"strongCounts":{"1":1,"2":0,"3":1,"4":1,"5":6,"6":35,"7":353},"range":[390,739]}
+{"tested":349,"passed":349,"maxCertificatesPerBase":251,"totalGeometry":61653,"totalCyclesSearched":106806,"maxLoopsForOnePair":25,"sha256":"4dbe2281332e0dce22605100f4d454e4686658f3cef92518a900d33f37b603e2","fullyCoveredFamily":false}
+elapsed=22.207 user=23.476
