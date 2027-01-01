@@ -1,0 +1,32 @@
+Exact hosted JavaScript execution of PoleNormAudit.js, 2026-12-31 UTC. All assertions passed. Finite audit, not a simulation of a hypothetical global weighted kernel.
+
+{
+  "orderChecks": 510,
+  "fields": [
+    {
+      "q": 16,
+      "mod": 19,
+      "components": 8,
+      "fullTriples": 2,
+      "pairTests": 18,
+      "normalized": 0
+    },
+    {
+      "q": 64,
+      "mod": 67,
+      "components": 32,
+      "fullTriples": 10,
+      "pairTests": 90,
+      "normalized": 24
+    },
+    {
+      "q": 256,
+      "mod": 283,
+      "components": 129,
+      "fullTriples": 42,
+      "pairTests": 378,
+      "normalized": 72
+    }
+  ],
+  "milliseconds": 44
+}

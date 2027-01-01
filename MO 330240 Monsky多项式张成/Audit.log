@@ -1,0 +1,5 @@
+$ python3 TraceAudit.py
+{"columns": 321, "exact_decimation_vectors": 40, "max_degree": 640, "sha256": "b0f0044962fe2a2be7165ca20f86f81158aa9ac02630b487a859c32a03120f12"}
+$ python3 GraphAudit.py
+{"fields":"GF(2^m), 2<=m<=15","direct_all_pairs_m_max":8,"columns":["m","full_degree_vertices","unicyclic_components","multicyclic_components","largest_component","peeling_survivors"],"rows":[[2,0,0,0,2,0],[3,1,0,0,4,0],[4,2,0,0,6,0],[5,5,1,0,10,0],[6,10,0,0,10,0],[7,21,1,0,28,0],[8,42,1,0,32,0],[9,85,4,0,54,0],[10,170,1,0,20,0],[11,341,4,0,176,0],[12,682,5,0,144,0],[13,1365,11,0,338,0],[14,2730,8,0,504,0],[15,5461,57,0,840,0]]}
+Both scripts exited 0.

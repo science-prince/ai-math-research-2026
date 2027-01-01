@@ -1,0 +1,2211 @@
+Exact hosted JavaScript run of PoleEightAudit.js, 2026-12-31 UTC.
+Both independent incidence and rank routes passed. All linear branches rejected. Runtime is environment-specific.
+
+{
+  "levels": [
+    [
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      36,
+      847560
+    ],
+    [
+      3,
+      4,
+      0,
+      0
+    ],
+    [
+      4,
+      5,
+      53,
+      1587600
+    ],
+    [
+      5,
+      5,
+      0,
+      0
+    ],
+    [
+      6,
+      3,
+      6,
+      134400
+    ],
+    [
+      7,
+      1,
+      0,
+      0
+    ],
+    [
+      8,
+      1,
+      1,
+      840
+    ]
+  ],
+  "independence": {
+    "fixedFirstTripleCounts": {
+      "2": 40,
+      "4": 3000,
+      "6": 4680,
+      "8": 120
+    },
+    "orbitEvidence": [
+      [
+        2,
+        [
+          {
+            "part": "36,55",
+            "spanRank": 2,
+            "stabilizer": 144,
+            "fixedFirst": 10,
+            "pairRealizationsOnRepresentative": 759
+          },
+          {
+            "part": "48,55",
+            "spanRank": 2,
+            "stabilizer": 48,
+            "fixedFirst": 30,
+            "pairRealizationsOnRepresentative": 756
+          }
+        ]
+      ],
+      [
+        4,
+        [
+          {
+            "part": "2,43,50,54",
+            "spanRank": 4,
+            "stabilizer": 4,
+            "fixedFirst": 720,
+            "pairRealizationsOnRepresentative": 38
+          },
+          {
+            "part": "15,31,44,51",
+            "spanRank": 4,
+            "stabilizer": 8,
+            "fixedFirst": 360,
+            "pairRealizationsOnRepresentative": 37
+          },
+          {
+            "part": "5,43,50,54",
+            "spanRank": 4,
+            "stabilizer": 4,
+            "fixedFirst": 720,
+            "pairRealizationsOnRepresentative": 40
+          },
+          {
+            "part": "26,43,50,54",
+            "spanRank": 4,
+            "stabilizer": 4,
+            "fixedFirst": 720,
+            "pairRealizationsOnRepresentative": 37
+          },
+          {
+            "part": "32,44,51,52",
+            "spanRank": 4,
+            "stabilizer": 6,
+            "fixedFirst": 480,
+            "pairRealizationsOnRepresentative": 36
+          }
+        ]
+      ],
+      [
+        6,
+        [
+          {
+            "part": "0,13,32,45,50,52",
+            "spanRank": 6,
+            "stabilizer": 2,
+            "fixedFirst": 2160,
+            "pairRealizationsOnRepresentative": 3
+          },
+          {
+            "part": "4,10,29,41,49,53",
+            "spanRank": 6,
+            "stabilizer": 12,
+            "fixedFirst": 360,
+            "pairRealizationsOnRepresentative": 4
+          },
+          {
+            "part": "18,23,29,45,47,53",
+            "spanRank": 6,
+            "stabilizer": 2,
+            "fixedFirst": 2160,
+            "pairRealizationsOnRepresentative": 3
+          }
+        ]
+      ],
+      [
+        8,
+        [
+          {
+            "part": "0,11,18,27,32,41,44,51",
+            "spanRank": 8,
+            "stabilizer": 48,
+            "fixedFirst": 120,
+            "pairRealizationsOnRepresentative": 1
+          }
+        ]
+      ]
+    ]
+  },
+  "classes": 96,
+  "labeled": 2570400,
+  "testedBranches": 417792,
+  "table": [
+    {
+      "i": 0,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "15",
+        "16",
+        "25",
+        "37",
+        "46",
+        "47"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 1,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "15",
+        "16",
+        "27",
+        "37",
+        "45",
+        "46"
+      ],
+      "orbit": 5040,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 2,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "05",
+        "12",
+        "15",
+        "36",
+        "37",
+        "46",
+        "47"
+      ],
+      "orbit": 2520,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 3,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "05",
+        "12",
+        "16",
+        "35",
+        "37",
+        "46",
+        "47"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 4,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "05",
+        "13",
+        "16",
+        "25",
+        "37",
+        "46",
+        "47"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 5,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "05",
+        "13",
+        "16",
+        "26",
+        "37",
+        "45",
+        "47"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 6,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "05",
+        "13",
+        "16",
+        "27",
+        "37",
+        "45",
+        "46"
+      ],
+      "orbit": 10080,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 7,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "04",
+        "15",
+        "16",
+        "17",
+        "25",
+        "36",
+        "47"
+      ],
+      "orbit": 3360,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 8,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "05",
+        "12",
+        "15",
+        "16",
+        "37",
+        "46",
+        "47"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 9,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "05",
+        "12",
+        "16",
+        "17",
+        "35",
+        "46",
+        "47"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 10,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "05",
+        "12",
+        "16",
+        "17",
+        "36",
+        "45",
+        "47"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 11,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "05",
+        "14",
+        "16",
+        "17",
+        "25",
+        "36",
+        "47"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 12,
+      "triples": [
+        "234",
+        "567"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "05",
+        "14",
+        "16",
+        "17",
+        "26",
+        "37",
+        "45"
+      ],
+      "orbit": 10080,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 13,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "12",
+        "15",
+        "27",
+        "36",
+        "45",
+        "46"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 14,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "13",
+        "15",
+        "26",
+        "27",
+        "45",
+        "46"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 15,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "13",
+        "17",
+        "25",
+        "26",
+        "45",
+        "46"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 16,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "14",
+        "15",
+        "25",
+        "27",
+        "36",
+        "46"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 17,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "14",
+        "15",
+        "26",
+        "27",
+        "35",
+        "46"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 18,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "14",
+        "15",
+        "26",
+        "27",
+        "36",
+        "45"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 19,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "14",
+        "17",
+        "25",
+        "26",
+        "35",
+        "46"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 20,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "07",
+        "13",
+        "14",
+        "25",
+        "26",
+        "35",
+        "46"
+      ],
+      "orbit": 10080,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 21,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "07",
+        "13",
+        "15",
+        "23",
+        "26",
+        "45",
+        "46"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 22,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "07",
+        "13",
+        "15",
+        "24",
+        "26",
+        "35",
+        "46"
+      ],
+      "orbit": 10080,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 23,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "07",
+        "13",
+        "15",
+        "24",
+        "26",
+        "36",
+        "45"
+      ],
+      "orbit": 10080,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 24,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "04",
+        "13",
+        "15",
+        "25",
+        "26",
+        "27",
+        "46"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 25,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "04",
+        "15",
+        "16",
+        "23",
+        "25",
+        "27",
+        "46"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 26,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "04",
+        "15",
+        "17",
+        "23",
+        "25",
+        "26",
+        "46"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 27,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "05",
+        "13",
+        "15",
+        "24",
+        "26",
+        "27",
+        "46"
+      ],
+      "orbit": 10080,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 28,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "05",
+        "13",
+        "16",
+        "24",
+        "25",
+        "27",
+        "46"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 29,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "05",
+        "13",
+        "17",
+        "24",
+        "25",
+        "26",
+        "46"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 30,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "05",
+        "14",
+        "16",
+        "23",
+        "25",
+        "27",
+        "46"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 31,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "05",
+        "14",
+        "16",
+        "23",
+        "26",
+        "27",
+        "45"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 32,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "05",
+        "14",
+        "17",
+        "23",
+        "25",
+        "26",
+        "46"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 33,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "05",
+        "14",
+        "17",
+        "24",
+        "25",
+        "26",
+        "36"
+      ],
+      "orbit": 40320,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 34,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "03",
+        "04",
+        "05",
+        "13",
+        "14",
+        "16",
+        "25",
+        "26",
+        "27"
+      ],
+      "orbit": 10080,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 35,
+      "triples": [
+        "347",
+        "567"
+      ],
+      "pairs": [
+        "03",
+        "04",
+        "05",
+        "13",
+        "15",
+        "16",
+        "24",
+        "26",
+        "27"
+      ],
+      "orbit": 20160,
+      "testedBranches": 1024,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 36,
+      "triples": [
+        "014",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "12",
+        "17",
+        "36",
+        "45"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 37,
+      "triples": [
+        "014",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "15",
+        "16",
+        "27",
+        "34"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 38,
+      "triples": [
+        "014",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "16",
+        "17",
+        "23",
+        "45"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 39,
+      "triples": [
+        "014",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "05",
+        "12",
+        "17",
+        "34",
+        "36"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 40,
+      "triples": [
+        "014",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "05",
+        "13",
+        "16",
+        "27",
+        "34"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 41,
+      "triples": [
+        "014",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "05",
+        "13",
+        "17",
+        "24",
+        "36"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 42,
+      "triples": [
+        "014",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "05",
+        "16",
+        "17",
+        "23",
+        "34"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 43,
+      "triples": [
+        "014",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "06",
+        "13",
+        "17",
+        "23",
+        "45"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 44,
+      "triples": [
+        "014",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "06",
+        "15",
+        "17",
+        "23",
+        "34"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 45,
+      "triples": [
+        "014",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "07",
+        "13",
+        "16",
+        "23",
+        "45"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 46,
+      "triples": [
+        "014",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "07",
+        "15",
+        "16",
+        "23",
+        "34"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 47,
+      "triples": [
+        "045",
+        "146",
+        "257",
+        "367"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "13",
+        "23",
+        "47",
+        "56"
+      ],
+      "orbit": 5040,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 48,
+      "triples": [
+        "045",
+        "146",
+        "257",
+        "367"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "13",
+        "26",
+        "35",
+        "47"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 49,
+      "triples": [
+        "045",
+        "146",
+        "257",
+        "367"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "17",
+        "26",
+        "34",
+        "35"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 50,
+      "triples": [
+        "045",
+        "146",
+        "257",
+        "367"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "12",
+        "23",
+        "47",
+        "56"
+      ],
+      "orbit": 10080,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 51,
+      "triples": [
+        "045",
+        "146",
+        "257",
+        "367"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "12",
+        "26",
+        "35",
+        "47"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 52,
+      "triples": [
+        "045",
+        "146",
+        "257",
+        "367"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "15",
+        "23",
+        "26",
+        "47"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 53,
+      "triples": [
+        "045",
+        "146",
+        "257",
+        "367"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "17",
+        "23",
+        "24",
+        "56"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 54,
+      "triples": [
+        "045",
+        "146",
+        "257",
+        "367"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "17",
+        "24",
+        "26",
+        "35"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 55,
+      "triples": [
+        "045",
+        "146",
+        "257",
+        "367"
+      ],
+      "pairs": [
+        "01",
+        "06",
+        "17",
+        "23",
+        "24",
+        "35"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 56,
+      "triples": [
+        "045",
+        "146",
+        "257",
+        "367"
+      ],
+      "pairs": [
+        "03",
+        "06",
+        "12",
+        "17",
+        "24",
+        "35"
+      ],
+      "orbit": 10080,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 57,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "12",
+        "14",
+        "36",
+        "45"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 58,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "12",
+        "16",
+        "34",
+        "45"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 59,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "13",
+        "16",
+        "24",
+        "45"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 60,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "14",
+        "15",
+        "24",
+        "36"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 61,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "14",
+        "16",
+        "23",
+        "45"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 62,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "03",
+        "15",
+        "16",
+        "24",
+        "34"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 63,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "05",
+        "13",
+        "14",
+        "24",
+        "36"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 64,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "05",
+        "13",
+        "16",
+        "24",
+        "34"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 65,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "02",
+        "05",
+        "14",
+        "16",
+        "23",
+        "34"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 66,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "03",
+        "04",
+        "15",
+        "16",
+        "23",
+        "24"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 67,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "03",
+        "05",
+        "14",
+        "16",
+        "23",
+        "24"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 68,
+      "triples": [
+        "017",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "03",
+        "06",
+        "14",
+        "15",
+        "23",
+        "24"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 69,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "16",
+        "27",
+        "45"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 70,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "07",
+        "12",
+        "36",
+        "45"
+      ],
+      "orbit": 10080,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 71,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "07",
+        "15",
+        "24",
+        "36"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 72,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "05",
+        "16",
+        "24",
+        "27"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 73,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "06",
+        "12",
+        "27",
+        "45"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 74,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "06",
+        "15",
+        "24",
+        "27"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 75,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "01",
+        "05",
+        "06",
+        "17",
+        "23",
+        "24"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 76,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "01",
+        "05",
+        "07",
+        "12",
+        "24",
+        "36"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 77,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "01",
+        "05",
+        "07",
+        "16",
+        "23",
+        "24"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 78,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "03",
+        "04",
+        "05",
+        "12",
+        "16",
+        "27"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 79,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "03",
+        "05",
+        "07",
+        "12",
+        "16",
+        "24"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 80,
+      "triples": [
+        "134",
+        "256",
+        "357",
+        "467"
+      ],
+      "pairs": [
+        "03",
+        "06",
+        "07",
+        "12",
+        "15",
+        "24"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 81,
+      "triples": [
+        "147",
+        "257",
+        "367",
+        "456"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "15",
+        "26",
+        "34"
+      ],
+      "orbit": 13440,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 82,
+      "triples": [
+        "147",
+        "257",
+        "367",
+        "456"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "04",
+        "13",
+        "26",
+        "35"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 83,
+      "triples": [
+        "147",
+        "257",
+        "367",
+        "456"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "04",
+        "16",
+        "23",
+        "35"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 84,
+      "triples": [
+        "147",
+        "257",
+        "367",
+        "456"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "06",
+        "12",
+        "34",
+        "35"
+      ],
+      "orbit": 20160,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 85,
+      "triples": [
+        "147",
+        "257",
+        "367",
+        "456"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "06",
+        "13",
+        "24",
+        "35"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 86,
+      "triples": [
+        "147",
+        "257",
+        "367",
+        "456"
+      ],
+      "pairs": [
+        "01",
+        "04",
+        "05",
+        "13",
+        "23",
+        "26"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 87,
+      "triples": [
+        "147",
+        "257",
+        "367",
+        "456"
+      ],
+      "pairs": [
+        "01",
+        "05",
+        "06",
+        "12",
+        "23",
+        "34"
+      ],
+      "orbit": 40320,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 88,
+      "triples": [
+        "147",
+        "257",
+        "367",
+        "456"
+      ],
+      "pairs": [
+        "04",
+        "05",
+        "06",
+        "12",
+        "13",
+        "23"
+      ],
+      "orbit": 6720,
+      "testedBranches": 4096,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 89,
+      "triples": [
+        "012",
+        "036",
+        "147",
+        "267",
+        "357",
+        "456"
+      ],
+      "pairs": [
+        "04",
+        "13",
+        "25"
+      ],
+      "orbit": 20160,
+      "testedBranches": 16384,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 90,
+      "triples": [
+        "012",
+        "036",
+        "147",
+        "267",
+        "357",
+        "456"
+      ],
+      "pairs": [
+        "04",
+        "15",
+        "23"
+      ],
+      "orbit": 40320,
+      "testedBranches": 16384,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 91,
+      "triples": [
+        "016",
+        "027",
+        "137",
+        "246",
+        "356",
+        "457"
+      ],
+      "pairs": [
+        "03",
+        "14",
+        "25"
+      ],
+      "orbit": 10080,
+      "testedBranches": 16384,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 92,
+      "triples": [
+        "016",
+        "027",
+        "137",
+        "246",
+        "356",
+        "457"
+      ],
+      "pairs": [
+        "05",
+        "14",
+        "23"
+      ],
+      "orbit": 3360,
+      "testedBranches": 16384,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 93,
+      "triples": [
+        "056",
+        "125",
+        "137",
+        "267",
+        "346",
+        "457"
+      ],
+      "pairs": [
+        "01",
+        "03",
+        "24"
+      ],
+      "orbit": 20160,
+      "testedBranches": 16384,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 94,
+      "triples": [
+        "056",
+        "125",
+        "137",
+        "267",
+        "346",
+        "457"
+      ],
+      "pairs": [
+        "01",
+        "04",
+        "23"
+      ],
+      "orbit": 40320,
+      "testedBranches": 16384,
+      "surviving": 0,
+      "independentSurviving": 0
+    },
+    {
+      "i": 95,
+      "triples": [
+        "012",
+        "034",
+        "056",
+        "135",
+        "147",
+        "246",
+        "257",
+        "367"
+      ],
+      "pairs": [],
+      "orbit": 840,
+      "testedBranches": 65536,
+      "surviving": 0,
+      "independentSurviving": 0
+    }
+  ],
+  "milliseconds": 18772
+}

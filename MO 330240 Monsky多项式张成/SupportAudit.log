@@ -1,0 +1,19 @@
+Fixed MathOverflow 330240 support/onset stage; Python and Node on the local Linux environment. No Lean, CircleCI, Colab, stock or official submission.
+
+Python main proof-arithmetic run: EXIT 0, total 158.73 s.
+column_entries 525825; first_occurrence_checks 65536; periodic_upper_checks 100
+pair minima (bits, minimal antichain length, minimum disjoint unequal-label pair count)
+4 10 2
+16 105 114
+64 857 2291445906
+128 1864 12520839527194636119
+256 3881 373836007375965540158560222995525781266
+384 5895 11161660534604382160152241244472904644678472038620462832000
+generated_successor_vectors 2202382
+
+Independent Node BigInt replay: EXIT 0. Same minima; literal all words for each depth through 12 agree with antichain method. Exact 384-block minimum to the fifth power is strictly greater than 2^964.
+
+Python onset_distribution addendum replay: EXIT 0.
+For thresholds 4^0,...,4^7 among 65536 columns, counts 32768,12288,4096,1280,384,112,32,9.
+Maximum/mean exact finite-window identities pass for each 4^m, 1<=m<=8.
+For M=65536, sum of onsets 992749, unique maximum 43690.
