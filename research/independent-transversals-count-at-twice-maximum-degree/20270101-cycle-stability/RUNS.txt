@@ -1,0 +1,14 @@
+Local read-only Dot cloud compute; no Colab, CircleCI, GitHub Actions, or Lean run.
+
+Python 3 with Fraction and fraction-free Bareiss determinant; graph counts by exhaustive Cartesian enumeration.
+Exit 0.
+PASS determinant identities, equality and even/odd quantitative bounds: 405 exact rational fixtures
+PASS exhaustive transversal enumeration vs overlap bound: 210 explicit graphs
+
+Node.js with BigInt, cyclic continuants, and transfer-matrix trace via finite vector recurrence.
+Exit 0.
+PASS general rational continuants, even compression, odd signed-square and quantitative bounds: 2800
+PASS independent BigInt trace, overlap product, exact one-edge/one-row formulas and ring repair: 324 graphs; 38 nontrivial near-equality tests, max witnessed dist/(epsilon*d^2) 4.173913043478261
+
+Replay: python3 check_determinant.py; node check_cycle.js.
+The two standalone scripts validate integer/rational specializations, not a proof assistant certification.
