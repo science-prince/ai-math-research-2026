@@ -1,0 +1,3 @@
+'CubicPackedPhase200Cached.checkedSeeds' depends on axioms: [propext]
+'CubicPackedPhase200Cached.exactCachedTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPackedPhase200Cached.wholePhase' depends on axioms: [propext, Classical.choice, Quot.sound]
