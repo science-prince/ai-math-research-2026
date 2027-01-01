@@ -1,0 +1,6 @@
+'CubicHybridComposite.isolated_sound' depends on axioms: [propext, Quot.sound]
+'CubicHybridComposite.not_isolated_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicHybridComposite.hybridCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicHybridComposite.direct_factor_admits_real_correction' depends on axioms: [propext]
+'CubicHybridComposite.false_factor_refused' depends on axioms: [propext]
+'CubicHybridComposite.different_lane_refused' depends on axioms: [propext]

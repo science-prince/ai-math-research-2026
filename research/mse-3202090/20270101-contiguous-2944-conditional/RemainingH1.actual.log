@@ -1,0 +1,2 @@
+'CubicRemainingH1.prime_noFactors' depends on axioms: [propext]
+'CubicRemainingH1.exactH1_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

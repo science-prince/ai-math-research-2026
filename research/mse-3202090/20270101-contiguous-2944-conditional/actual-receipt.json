@@ -1,0 +1,105 @@
+{
+  "pinned_lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_archive_ids": [
+    {
+      "name": "A0",
+      "git_blob": "ed764f11a49e88d7025b72a4871b0c602da34a28",
+      "path": "research/mse-3202090/20261230-cubic-init-256-grid-lean/CubicInitCertified256.lean"
+    },
+    {
+      "name": "A256",
+      "git_blob": "9afe5527bae5ef5c0199d0b9ddf0601ae91021e4",
+      "path": "research/mse-3202090/20261230-cubic-init-next256-grid-lean/CubicInitSparseNext256.lean"
+    },
+    {
+      "name": "A512",
+      "git_blob": "a4a9cdb1edd2ae4a2752c9efb6b69eab5bbf2fba",
+      "path": "research/mse-3202090/20261231-cubic-init-next64-after512-lean/CubicInitSparseNext64After512.lean"
+    },
+    {
+      "name": "A576",
+      "git_blob": "f0ad3afee489a2537fac44196f82e71ac8ad3710",
+      "path": "research/mse-3202090/20270101-cubic-next64-after576/Next64After576.lean"
+    },
+    {
+      "name": "A640",
+      "git_blob": "fe8367a6523b00aabd789c362e64900fbeb2a307",
+      "path": "research/mse-3202090/20270101-cubic-next256-after640/Next256After640.lean"
+    }
+  ],
+  "first_certified": 2944,
+  "remaining": 8554514,
+  "source_basis_commit": "f5ca7d3b50ae9322fcc18fbc009433d8d94f7731",
+  "actual": [
+    {
+      "n": "PrefixA0",
+      "dir": "prefix-integration",
+      "source_sha256": "6a74e2807a784033d45db3f9f46ac8101903d9610fc3a8bee63d7443db22b9f8",
+      "raw_sha256": "bffbf41d41dea610a4815721540ccf75a3c689ee1c463b4608aa6562defc71bf",
+      "olean_sha256": "674ef8e6d7a57e042fe91999861c2ecb89a6513f5be203c0c1ca089c4cd6d036",
+      "olean_bytes": 3523352,
+      "standard_audits": 44,
+      "seconds": 43.998592736
+    },
+    {
+      "n": "PrefixA256",
+      "dir": "prefix-integration",
+      "source_sha256": "9894a17198bab368f94bc6e0bdb57292cd55f290e121a6a72100298499a02f4b",
+      "raw_sha256": "4bb0cc550ca9aacbf23422bbda59f7d63cc3212cd3e4317d539f74f53707944b",
+      "olean_sha256": "1c7f12fbf940c4ab7053b5e75ea731f59431f18060256d4f60bebb8878bd9ded",
+      "olean_bytes": 3099280,
+      "standard_audits": 38,
+      "seconds": 27.705493904
+    },
+    {
+      "n": "PrefixA512",
+      "dir": "prefix-integration",
+      "source_sha256": "d2a74ef72a5cfbb0b5ac20f9b2c2723160e72571f06c4e027940c5ff41f52b44",
+      "raw_sha256": "c000e0a1725356060ec2a7a60bbbdc9074c603fe11799fc5266e0e131f26116d",
+      "olean_sha256": "fefd5534ddf64d53e1897f5f83c50b2adb1664b3b1d48c8b7a4913e35a1527b6",
+      "olean_bytes": 2139992,
+      "standard_audits": 38,
+      "seconds": 11.953793819
+    },
+    {
+      "n": "PrefixA576",
+      "dir": "prefix-integration",
+      "source_sha256": "6c7a361fccc24cbf73a8a82fda4f832740637616952a30849e6f1be671059d0d",
+      "raw_sha256": "c2824493b9c9bbe9f98b13fa461c9fb5006976d787a1c52e74bf7584c88e6ea9",
+      "olean_sha256": "e0401c03a66192b1160391028cd9a993b494e8115a1f2d29d89d8b8a287f8490",
+      "olean_bytes": 2106424,
+      "standard_audits": 38,
+      "seconds": 11.871965801
+    },
+    {
+      "n": "PrefixA640",
+      "dir": "prefix-integration",
+      "source_sha256": "09cdd6e4edfb8b4862019531724d7b92005e55c5d2d727b4edfa8b5c0e66b99e",
+      "raw_sha256": "39b1639636d9d1394a3ea1ac911dfedc3e21cabc589764330dde6695d211bb0b",
+      "olean_sha256": "5e4d2c0312cf1754179830898432e80064a6eb42ebda73bb29fc6f2c82cdff1f",
+      "olean_bytes": 3166048,
+      "standard_audits": 39,
+      "seconds": 26.312279555
+    },
+    {
+      "n": "PrefixEntire2944",
+      "dir": "prefix-integration",
+      "source_sha256": "ae7ef974b6ff8abb5c6c2bd0ff243dc3d0aeccd7bb447a1bbeb093d4484a8fad",
+      "raw_sha256": "c8335c202836a54c4167807ae917906ba3d03da50e45de600600931bbe2f8674",
+      "olean_sha256": "4fb5b02f5356cfa009218563790b2ae3c7fdb477d58e278f6a6d6c5eb6bf9a4d",
+      "olean_bytes": 203472,
+      "standard_audits": 1,
+      "seconds": 1.086342353
+    },
+    {
+      "n": "RemainingH1",
+      "dir": "prefix-integration",
+      "source_sha256": "259e337622eba9b585668ce4187809719266a41909c7b843af7e2b202acadd6b",
+      "raw_sha256": "3333740a291ba9db8e79be29af3bdf07ea40865b35f675a76bf41f19299a178b",
+      "olean_sha256": "649a21488aae3c5fab8ed27f456b108ec41c20587da616ada1ff299d56d19cdc",
+      "olean_bytes": 44120,
+      "standard_audits": 2,
+      "seconds": 25.310255671
+    }
+  ]
+}
