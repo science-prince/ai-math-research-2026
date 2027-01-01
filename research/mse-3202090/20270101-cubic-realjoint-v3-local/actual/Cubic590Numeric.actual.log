@@ -1,0 +1,8 @@
+'Cubic590Numeric.exact_exp_node_upper' depends on axioms: [propext]
+'Cubic590Numeric.exact_all_tangent_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Numeric.exact_nodes_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Numeric.exact_root_shape_and_log_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Numeric.exact_log_lower_certs' does not depend on any axioms
+'Cubic590Numeric.exact_log_upper_certs' does not depend on any axioms
+'Cubic590Numeric.exact_log_w_upper_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Numeric.exact_terminal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

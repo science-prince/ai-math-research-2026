@@ -1,0 +1,13 @@
+Cubic590RealJoint.lean:79:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Cubic590RealJoint.lean:101:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Cubic590RealJoint.lean:101:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Cubic590RealJoint.tau_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.point_joint_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.exact_selected_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RealJoint.actual_joint_product' depends on axioms: [propext, Classical.choice, Quot.sound]

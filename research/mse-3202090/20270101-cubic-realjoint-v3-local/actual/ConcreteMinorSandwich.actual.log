@@ -1,0 +1,26 @@
+ConcreteMinorSandwich.lean:82:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ConcreteMinorSandwich.lean:257:35: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CubicCanonicalNorm.signedArrayValue, map_list_sum, map_list_prod, List.map_map, Function.comp_def,
+    map_mul, map_pow, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ConcreteMinorSandwich.lean:317:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CubicConcreteMinorSandwich.complexExpLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteMinorSandwich.partial_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteMinorSandwich.partial_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteMinorSandwich.actualTaylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteMinorSandwich.actualRealMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteMinorSandwich.correction_norm_matches_root_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicConcreteMinorSandwich.embedding_value_at_the_same_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteMinorSandwich.concrete_selected_minor_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteMinorSandwich.real_minor_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteMinorSandwich.concrete_choose_same_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
