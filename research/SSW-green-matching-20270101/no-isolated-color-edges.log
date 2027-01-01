@@ -1,0 +1,19 @@
+{"n":4,"nodes":13,"leaves":0,"rainbowReject":17,"backwardsReject":37,"reachedCandidates":0}
+{"n":5,"nodes":533,"leaves":0,"rainbowReject":939,"backwardsReject":1688,"reachedCandidates":0}
+{"n":6,"nodes":69503,"leaves":0,"rainbowReject":136748,"backwardsReject":210648,"reachedCandidates":0}
+{"n":7,"nodes":20906924,"leaves":0,"rainbowReject":45142836,"backwardsReject":59391422,"reachedCandidates":0}
+4 270 unsat 0.022
+5 542 unsat 0.024
+6 956 unsat 0.03
+7 1542 unsat 0.125
+8 2330 unsat 0.797
+9 3350 unsat 7.856
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'SSWIsolated.forbidden_green_return' does not depend on any axioms
+'SSWIsolated.adjacent_palette_swap' depends on axioms: [propext]
+'SSWIsolated.opposites_exclude' depends on axioms: [propext]
+'SSWIsolated.triple_forces_shared_edge' does not depend on any axioms
+'SSWIsolated.shared_edge_two_color_contradiction' does not depend on any axioms
+'SSWIsolated.actual_green_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SSWIsolated.color_arc_count' depends on axioms: [propext, Quot.sound]
+ALL EXIT=0
