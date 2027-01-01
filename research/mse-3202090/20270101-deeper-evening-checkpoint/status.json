@@ -1,0 +1,47 @@
+{
+  "official_parent": {
+    "number": 429511,
+    "merged_at": "2027-01-01T13:58:16Z",
+    "merge_sha": "aeb7bedf1e43d8334f89133b370a2d111e4da8e6"
+  },
+  "official_H1": {
+    "observed": "2027-01-01T14:50:44.908Z",
+    "number": 429755,
+    "state": "open",
+    "merged": false,
+    "merged_at": null,
+    "merge_sha": null
+  },
+  "official_H1_ci": {
+    "official_run": 53152318813,
+    "official_job": 164594060508,
+    "lines": [
+      "2027-01-01T14:35:13.7294449Z check times: lint=1.21 prepare=0.11 stage=0.39 build=20.81 lean=68.25 audit=0.05 total=90.83",
+      "2027-01-01T14:35:13.7594771Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "2027-01-01T14:35:14.7003071Z Artifact verdict.zip successfully finalized. Artifact ID 18406867021",
+      "2027-01-01T14:35:14.7003662Z Artifact verdict has been successfully uploaded! Final size is 1564 bytes. Artifact ID is 18406867021"
+    ],
+    "art": [
+      {
+        "id": 18406867021,
+        "name": "verdict",
+        "expired": false,
+        "size": 1564
+      }
+    ],
+    "pr": {
+      "number": 429755,
+      "author": "science-prince",
+      "head": "87b0811ceddee711834e5dbcf8af070aa57d5358",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "merge_sha": "ecc0c6416e86be3f487202e38bef89b18100d1da"
+    }
+  },
+  "whole_leaf_local_archive": "f9fad3eef3a51706474f04a85a2d43ecc613a7f4",
+  "finite_shared_checkpoint": "9edcd9254eeedd6f384fbed80924b4690459d83e",
+  "finite_H2_submitted": false,
+  "local_processes_remaining": 0,
+  "private_ci_jobs_started": 0
+}
