@@ -1,0 +1,13 @@
+OneWholePhase.lean:63:14: error: Application type mismatch: The argument
+  fastBranch_eq (qAt J j) e marks idx r
+has type
+  fastBranch (qAt J j) e marks idx r = branchOK 2520 (qAt J j) e 1 0 marks (some { index := idx, lifts := r })
+but is expected to have type
+  (entry J e j marks (Decision.period idx r) = true) = ?m.74
+in the application
+  Eq.mp (fastBranch_eq (qAt J j) e marks idx r)
+'CubicOneWholePhase.phaseCandidate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOneWholePhase.fastBranch_eq' depends on axioms: [propext, Quot.sound]
+'CubicOneWholePhase.entry_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicOneWholePhase.checked_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOneWholePhase.whole_phase_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
