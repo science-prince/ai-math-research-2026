@@ -1,0 +1,5 @@
+python check_pseudoforests.py
+{'checked': 5573, 'theorem_conditions': 4849, 'additional_constructive_only': 724, 'cyclic_missing': 2664, 'cyclic_even_dependencies': 1458, 'even_self_loops': 1044}
+
+The 1458 even dependency cycles include 1044 self-loops; these counters record exercised cases, not distinct input graphs or official verifications.
+
