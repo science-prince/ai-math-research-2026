@@ -4,14 +4,25 @@ This independent draft adds an exact formula for the last index below every
 dyadic value in the Booker–Alkan recursion, and exact period-three collars at
 both ends of the central band. Read [DYADIC_FRONTS.md](DYADIC_FRONTS.md) for the
 induction, prior-art boundaries, and sharp intermediate-value windows.
+In particular, every value one below a power of two occurs, with exact
+last index given by the front. The official band proof already gives
+the powers themselves and the values one above them.
+
+[WIDE_RIGHT_STRIPS.md](WIDE_RIGHT_STRIPS.md) proves a stronger description of a
+large right-hand strip: an exact compressed rank recursion and a sharp
+decay law with oscillation for the proportion of values one above that power.
+Its exact rank agrees with 123,332 independent finite prefix checks;
+compressed queries through level 550 are not direct sequence scans.
 
 The existing official dyadic-band theorem already gives the right endpoint and
 leading asymptotic growth; neither is claimed as a new result. Our latest
-checked scope is a paper theorem with a small seed certificate and matching
-independent integer prefix replays. The surjectivity question remains open;
+checked scope is a pair of paper theorems with a small seed certificate
+and matching independent integer prefix replays. The local Lean 4.33.1
+module only checks four abstract tag identities, not the sequence theorems. The surjectivity question remains open;
 this is not an official submission or a stock Lean acceptance.
 
 Reproduce with `python3 seed_dyadic.py`, `python3 audit_dyadic.py`,
-and `node replay_dyadic.js`. Raw stdout, elapsed timings and process exit
+`node replay_dyadic.js`, `python3 replay_wide_strip.py`, and
+`node rank_wide_strip.js`. Raw stdout, elapsed timings and process exit
 statuses are preserved. A full finite replay reaches 32 million terms,
 whereas the (k=7) diagnostic only replays the local collar.

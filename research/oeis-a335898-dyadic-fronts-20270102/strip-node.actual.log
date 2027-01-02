@@ -1,0 +1,19 @@
+direct k=2 v=4 W=7 high=5
+direct k=3 v=8 W=29 high=16
+direct k=4 v=16 W=233 high=110
+direct k=5 v=32 W=3729 high=1276
+direct k=6 v=64 W=119329 high=27671
+direct_rank_queries=123332
+compressed k=7 j=3 x=1.820816278457 H_bits=21 W_bits=23 normalized_density=1.078595458957
+compressed k=8 j=4 x=14.566530242562 H_bits=28 W_bits=30 normalized_density=0.720468059738
+compressed k=12 j=5 x=29.133060485241 H_bits=64 W_bits=68 normalized_density=0.700769510696
+compressed k=16 j=5 x=1.820816280327 H_bits=116 W_bits=122 normalized_density=1.017124612849
+compressed k=25 j=7 x=29.133060485241 H_bits=291 W_bits=302 normalized_density=0.690087342956
+compressed k=50 j=10 x=116.532241940964 H_bits=1203 W_bits=1227 normalized_density=0.669887496836
+compressed k=100 j=14 x=116.532241940964 H_bits=4901 W_bits=4952 normalized_density=0.669376698205
+compressed k=250 j=22 x=29.133060485241 H_bits=30993 W_bits=31127 normalized_density=0.686505421693
+compressed k=500 j=32 x=977543297.003913886848 H_bits=124478 W_bits=124752 normalized_density=0.666666667475
+compressed k=550 j=33 x=7458.063484221755 H_bits=150674 W_bits=150977 normalized_density=0.666669504104
+COMPRESSED_RANK_REPLAY_EXIT0
+time_s=1.071
+process_exit=0
