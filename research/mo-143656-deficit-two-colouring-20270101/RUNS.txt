@@ -1,0 +1,19 @@
+=== Node door families and literal colouring audit ===
+{"rows":[{"shape":[1,1],"sz":12,"levels":[13,13,6],"inner":36504,"good":36504,"cliques":0,"none":0,"example":null,"nodes":331272},{"shape":[1,2],"sz":12,"levels":[13,13,6],"inner":32856,"good":32856,"cliques":0,"none":0,"example":null,"nodes":299456},{"shape":[3,1],"sz":11,"levels":[7,13,6],"inner":4992,"good":4992,"cliques":0,"none":0,"example":null,"nodes":40472},{"shape":[3,3],"sz":10,"levels":[7,7,2],"inner":242,"good":242,"cliques":0,"none":0,"example":null,"nodes":1766}],"all":74594,"fails":0}
+
+=== Independent Python door families ===
+{"rows": [{"pattern": [1, 1], "vertices": 12, "coloured": 36504}, {"pattern": [1, 2], "vertices": 12, "coloured": 32856}, {"pattern": [3, 1], "vertices": 11, "coloured": 4992}, {"pattern": [3, 3], "vertices": 10, "coloured": 242}], "all": 74594}
+elapsed=2.459 user=2.420
+
+=== Literal parity example ===
+{"H":[[1,1,1],[1,2,2],[1,3,3],[2,1,2],[2,2,3],[2,3,1],[3,1,3],[3,2,1],[3,3,2],[3,3,3],[1,0,0],[2,0,0],[0,1,0],[0,2,0],[0,0,1],[0,0,2]],"matchingCount":101,"pairs":264,"lex":108,"zmin":0,"before":{"4":207,"5":54,"6":3},"after":{"4":108},"num4":207,"cliquenums":{"0":{"4":108},"1":{"4":69,"5":54},"2":{"4":24},"3":{"4":6,"6":3}},"proof":{"A":8288,"B":32900,"Z":0,"c":[1,2,-1,0,3,-1,-1,-1,1,0,0,1,2,-1,3,-1]},"bad":{"A":140,"B":273,"Z":3},"cliqueShapes":["5:2,4,4","5:3,3,4","5:3,4,4","6:4,4,4"]}
+
+=== Local Lean Init arithmetic checks (not the official theorem) ===
+EXIT=0
+'MatchingDeficitAudit.criticalSize' depends on axioms: [propext, Quot.sound]
+'MatchingDeficitAudit.degreeTwoMinimumSize' depends on axioms: [propext, Quot.sound]
+'MatchingDeficitAudit.doubleCodegreeForcesDeficit' depends on axioms: [propext, Quot.sound]
+'MatchingDeficitAudit.opposeOneExcludesPair' depends on axioms: [propext, Quot.sound]
+'MatchingDeficitAudit.zeroDoubleNoThirteen' depends on axioms: [propext, Quot.sound]
+'MatchingDeficitAudit.oneDoubleNoFifteen' depends on axioms: [propext, Quot.sound]
+elapsed=0.881 user=0.854
