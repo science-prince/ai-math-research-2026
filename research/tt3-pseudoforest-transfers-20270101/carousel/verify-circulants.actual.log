@@ -1,0 +1,21 @@
+n=7 masks=8 orbits=2 full=1 cyclic-leave-witnesses=2
+  invariant-complete=1 orbits, 6 masks; nonzero-invariant-cocycles=6 masks
+  literal TT3 rows=19 search-nodes=22 max-search-nodes=8 receipts_sha256=0b5ec1e0a37f5a35ca62e0c97d6c9f26fe346153b74a67157cc4097ce621a848
+n=13 masks=64 orbits=6 full=5 cyclic-leave-witnesses=5
+  invariant-complete=3 orbits, 36 masks; nonzero-invariant-cocycles=12 masks
+  literal TT3 rows=255 search-nodes=509 max-search-nodes=127 receipts_sha256=4f51785dc748355f5d652adb2c0901b044a12b2ffb323af6b972a5ba921c894f
+n=19 masks=512 orbits=30 full=29 cyclic-leave-witnesses=10
+  invariant-complete=28 orbits, 476 masks; nonzero-invariant-cocycles=18 masks
+  literal TT3 rows=2213 search-nodes=4384 max-search-nodes=798 receipts_sha256=20fda33d68bdb268c80b95c1fb214d46147e88022b008b3ac94af5eba7a6b234
+n=31 masks=32768 orbits=1096 full=1096 cyclic-leave-witnesses=0
+  invariant-complete=1095 orbits, 32738 masks; nonzero-invariant-cocycles=30 masks
+  literal TT3 rows=169880 search-nodes=978893 max-search-nodes=200163 receipts_sha256=34b4f90c5c123475ad6313eb25448613972cca107e0886b2a8041c863bcaba5e
+n=37 masks=262144 orbits=7286 full=7285 cyclic-leave-witnesses=33
+  invariant-complete=7284 orbits, 262072 masks; nonzero-invariant-cocycles=36 masks
+  literal TT3 rows=1624563 search-nodes=10242650 max-search-nodes=107484 receipts_sha256=9921801b4ec279a9c00365707f5c8e850cf2f0f65c3595897a1ccc37cf67d78d
+EXIT0 all literal coverage and multiplier orbits; no CAP accepted
+
+real	0m52.764s
+user	0m52.285s
+sys	0m0.378s
+EXIT=0

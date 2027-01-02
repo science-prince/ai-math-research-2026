@@ -1,0 +1,11 @@
+7 masks 8 multiplier_orbits 2 cyclic_masks 6 portfolio 1 literal_cases 2 literal_triangles 12
+13 masks 64 multiplier_orbits 6 cyclic_masks 36 portfolio 1 literal_cases 7 literal_triangles 177
+19 masks 512 multiplier_orbits 30 cyclic_masks 476 portfolio 4 literal_cases 11 literal_triangles 617
+31 masks 32768 multiplier_orbits 1096 cyclic_masks 32738 portfolio 18 literal_cases 1 literal_triangles 155
+37 masks 262144 multiplier_orbits 7286 cyclic_masks 262072 portfolio 32 literal_cases 34 literal_triangles 7515
+EXIT0 compact positive certificate, with analytic upper bounds as described
+
+real	0m5.794s
+user	0m5.729s
+sys	0m0.048s
+EXIT=0
