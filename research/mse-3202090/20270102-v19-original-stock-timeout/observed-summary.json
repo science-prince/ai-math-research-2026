@@ -1,0 +1,89 @@
+{
+  "accepted_actual_checker": false,
+  "actual": {
+    "elapsed_s": 1854.6220811240055,
+    "external_stop": null,
+    "min_available_kib": 1879660,
+    "passed": false,
+    "peak_sampled_subtree_rss_kib": 5998292,
+    "real_checker_exit": 1,
+    "verdict": "rejected"
+  },
+  "first_proof_stage_sample": {
+    "available_kib": 8438416,
+    "elapsed_s": 52.8,
+    "has_lean_child": false,
+    "lean_max_os_threads": 0,
+    "lean_sample_rss_anon_kib": 0,
+    "lean_sample_rss_file_kib": 0,
+    "proof_stage_started": true,
+    "sample_rss_kib": 117680
+  },
+  "max_observed_lean_os_threads": 22,
+  "max_sampled_lean_anonymous": {
+    "available_kib": 2006876,
+    "elapsed_s": 1396.11,
+    "has_lean_child": true,
+    "lean_max_os_threads": 22,
+    "lean_sample_rss_anon_kib": 5258696,
+    "lean_sample_rss_file_kib": 189692,
+    "proof_stage_started": true,
+    "sample_rss_kib": 5533484
+  },
+  "max_sampled_subtree": {
+    "available_kib": 8001212,
+    "elapsed_s": 74.05,
+    "has_lean_child": true,
+    "lean_max_os_threads": 4,
+    "lean_sample_rss_anon_kib": 168012,
+    "lean_sample_rss_file_kib": 5116352,
+    "proof_stage_started": true,
+    "sample_rss_kib": 5998292
+  },
+  "min_sampled_host_available": {
+    "available_kib": 1879660,
+    "elapsed_s": 1175.72,
+    "has_lean_child": true,
+    "lean_max_os_threads": 22,
+    "lean_sample_rss_anon_kib": 5202892,
+    "lean_sample_rss_file_kib": 140768,
+    "proof_stage_started": true,
+    "sample_rss_kib": 5428756
+  },
+  "original_phase_times_s": {
+    "audit": 0.11,
+    "build": 44.73,
+    "lean": 1801.55,
+    "lint": 4.36,
+    "prepare": 0.23,
+    "stage": 2.88,
+    "total": 1853.85
+  },
+  "source_and_tool_preflight": {
+    "candidate_bytes": 1781807,
+    "candidate_sha256": "1071285ed65aade48fd2a51b01667c81132ffa373fda2762753f89f29648e5cc",
+    "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "hashed_files": {
+      "data/catalog.json": "ca30a256211b55b95aa9cf93367ee09cb4f90c36",
+      "reductions/mse-3202090.R1.H2.R3.H1.R1.lean": "f34f8498bc1befe8d7e915c328fdbd1ad519579b",
+      "reductions/mse-3202090.R1.H2.R3.lean": "f95665cffb41a1df7339fb7e8b39c790b3473124",
+      "reductions/mse-3202090.R1.lean": "c5f46180f6e99562c6bc5b8a9bb2f40e3b4b2251",
+      "statements/mse-3202090.lean": "4512f1e969ffdbf4bca83c370dc80b0d61e24231",
+      "tools/check.sh": "d399e72ec239fd59ca92b7bc720d42580d471c12",
+      "tools/lint.py": "0b4b429aaa70dccf629d6c7b668659c8b2b2b995",
+      "tools/oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+      "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b"
+    },
+    "lean_threads": 1,
+    "official_internal_lean_timeout_s": 1800,
+    "staged_pin_snapshot": "a73783a8399b5db5994fca870eb5829a15dd45b0",
+    "verified_same_blobs_on_live_main": "ce2d78abcc4854ae8d10fc223193b5ab4625c390"
+  },
+  "stock_verdict": {
+    "exact_leaf": "mse-3202090.R1.H2.R3.H1.R1.H2",
+    "reason": "timeout: over 30 minutes",
+    "theorem": "OMA.solution",
+    "verdict": "rejected"
+  },
+  "verifier": "original unchanged tools/check.sh"
+}

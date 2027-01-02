@@ -1,0 +1,68 @@
+{
+  "V15": {
+    "actual": {
+      "elapsed_s": 984.7886407540063,
+      "external_stop": null,
+      "min_available_kib": 1204792,
+      "passed": false,
+      "peak_sampled_subtree_rss_kib": 7029464,
+      "real_checker_exit": 1,
+      "verdict": "rejected"
+    },
+    "max_sampled_anonymous": {
+      "available_kib": 1205948,
+      "elapsed_s": 982.77,
+      "has_lean_child": true,
+      "lean_max_os_threads": 21,
+      "lean_sample_rss_anon_kib": 6948664,
+      "lean_sample_rss_file_kib": 2696,
+      "proof_stage_started": true,
+      "sample_rss_kib": 7028984
+    },
+    "same_outer_second_sample": {
+      "available_kib": 1304780,
+      "elapsed_s": 969.6,
+      "has_lean_child": true,
+      "lean_max_os_threads": 21,
+      "lean_sample_rss_anon_kib": 6793872,
+      "lean_sample_rss_file_kib": 105732,
+      "proof_stage_started": true,
+      "sample_rss_kib": 6977436
+    },
+    "stock_reason": "does not compile (exit 137: killed)"
+  },
+  "V15_immutable": "ffe26deb40502c282438781c4c4443d2a609fd1e",
+  "V19": {
+    "actual": {
+      "elapsed_s": 1854.6220811240055,
+      "external_stop": null,
+      "min_available_kib": 1879660,
+      "passed": false,
+      "peak_sampled_subtree_rss_kib": 5998292,
+      "real_checker_exit": 1,
+      "verdict": "rejected"
+    },
+    "max_sampled_anonymous": {
+      "available_kib": 2006876,
+      "elapsed_s": 1396.11,
+      "has_lean_child": true,
+      "lean_max_os_threads": 22,
+      "lean_sample_rss_anon_kib": 5258696,
+      "lean_sample_rss_file_kib": 189692,
+      "proof_stage_started": true,
+      "sample_rss_kib": 5533484
+    },
+    "same_outer_second_sample": {
+      "available_kib": 2489496,
+      "elapsed_s": 969.57,
+      "has_lean_child": true,
+      "lean_max_os_threads": 22,
+      "lean_sample_rss_anon_kib": 4967672,
+      "lean_sample_rss_file_kib": 409128,
+      "proof_stage_started": true,
+      "sample_rss_kib": 5466560
+    },
+    "stock_reason": "timeout: over 30 minutes"
+  },
+  "scope": "two unchanged original local runs on different input revisions, compared by observer wall time; not an ordering comparison of corresponding windows, attribution of a kill, or runtime proof"
+}
