@@ -1,0 +1,18 @@
+checked C25:C4 group order 100
+checked Q8:C3 group order 24
+checked C2^3:C7 group order 56
+checked AΓL1(8) group order 168
+checked C2^7:C7 group order 896
+checked (C7:C3):C2 group order 42
+checked (C13:C3):C4 group order 156
+checked (C31:C5):C6 group order 930
+checked (C7:C2):C3 group order 42
+EXIT0 binary-power group elements 2414 exponents 101 fibres 413 strict fibres 261 equal cases 45
+non-Hall local Q8:C6 20 mixed centralizer compares 36
+non-Hall local nonsplit Q8×C3 over central C2 16 mixed centralizer compares 52
+EXIT0 coprime-element localization
+
+real	0m0.410s
+user	0m0.325s
+sys	0m0.169s
+ACTUAL_EXIT=0
