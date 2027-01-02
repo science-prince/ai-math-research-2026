@@ -1,0 +1,89 @@
+{
+  "concrete_input_file": "V21HalfDirect32.lean",
+  "concrete_input_source_sha256": "6a517d4272522f39002d7a0d3b2e2dada974516ecfe14e3de6cc7b9cae5ccccd",
+  "exact_checked_half_image_positions": 77330,
+  "identical_control_initial_imports": [
+    "import FastFoldStreamDraft",
+    "import V21HalfDirect32"
+  ],
+  "same_mark_words": 32,
+  "scoped_context": "actual production constructor copied into fully kernel-checked inherited-parent import",
+  "tests": {
+    "v25-exact-parent-stream-interface.j2.v1": {
+      "actual": {
+        "cpu_system_s": 7.03139,
+        "cpu_user_s": 9.734125,
+        "elapsed_s": 30.103998601000058,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 7729728,
+        "peak_rss_kib_sampled": 6196880,
+        "peak_rss_kib_wait": 6196560,
+        "rss_samples": 118,
+        "signal": null,
+        "source": "V25ExactParentStreamInterface.lean",
+        "timeout_s": 60
+      },
+      "exact_source_sha256": "2e4d69eb54e757f13eab9223f697c13177e88f655af73df6f430c1819ae89829",
+      "profiled_type_checking_s": null
+    },
+    "v25-same-direct32.j2.v1": {
+      "actual": {
+        "cpu_system_s": 2.30859,
+        "cpu_user_s": 29.602503,
+        "elapsed_s": 32.28477003599983,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 6012080,
+        "peak_rss_kib_sampled": 4194572,
+        "peak_rss_kib_wait": 4194432,
+        "rss_samples": 127,
+        "signal": null,
+        "source": "V25SameDirect32.lean",
+        "timeout_s": 100
+      },
+      "exact_source_sha256": "25f2f9d154bb0517e95e86c47c943782aeac37a28e22979e12227cfa98bd6096",
+      "profiled_type_checking_s": 28.5
+    },
+    "v25-same-legacy32.j2.v1": {
+      "actual": {
+        "cpu_system_s": 6.884538,
+        "cpu_user_s": 32.255718,
+        "elapsed_s": 41.99786049799877,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 5659064,
+        "peak_rss_kib_sampled": 4546204,
+        "peak_rss_kib_wait": 4546052,
+        "rss_samples": 167,
+        "signal": null,
+        "source": "V25SameLegacy32.lean",
+        "timeout_s": 100
+      },
+      "exact_source_sha256": "e7ef6dcc7eb956aaf3e5ba2b7cd7582d57a67f8f448d908aa36681657cba1652",
+      "profiled_type_checking_s": 35.4
+    },
+    "v25-same-stream32.j2.v1": {
+      "actual": {
+        "cpu_system_s": 4.805336,
+        "cpu_user_s": 24.274668,
+        "elapsed_s": 34.39454241799831,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 6467272,
+        "peak_rss_kib_sampled": 3121848,
+        "peak_rss_kib_wait": 3123844,
+        "rss_samples": 136,
+        "signal": null,
+        "source": "V25SameStream32.lean",
+        "timeout_s": 100
+      },
+      "exact_source_sha256": "8db876a596cce4a67404d40edc3367c91634201d1724ade336af4c695cb48672",
+      "profiled_type_checking_s": 20.6
+    }
+  }
+}
