@@ -1,0 +1,9 @@
+{"W":2,"maxGapMinusOne":1,"allResidueWheelLoss":1,"n0":8,"a0":23,"blocks":[[1,1,1]],"entry":0,"period":2,"cycleLoss":1,"slope":[1,2],"worstTerm":[1,2],"worstAt":9}
+{"W":6,"maxGapMinusOne":3,"allResidueWheelLoss":7,"n0":8,"a0":23,"blocks":[[5,1,7],[1,1,9]],"entry":1,"period":6,"cycleLoss":9,"slope":[3,2],"worstTerm":[2,1],"worstAt":14}
+{"W":30,"maxGapMinusOne":5,"allResidueWheelLoss":51,"n0":8,"a0":23,"blocks":[[23,13,55],[13,1,57],[1,13,63]],"entry":1,"period":60,"cycleLoss":120,"slope":[2,1],"worstTerm":[12,1],"worstAt":65}
+{"W":210,"maxGapMinusOne":9,"allResidueWheelLoss":461,"n0":8,"a0":23,"blocks":[[23,61,487],[61,113,473],[113,113,525]],"entry":2,"period":210,"cycleLoss":525,"slope":[5,2],"worstTerm":[221,2],"worstAt":363}
+{"W":2310,"maxGapMinusOne":13,"allResidueWheelLoss":5919,"n0":8,"a0":23,"blocks":[[23,2213,5895],[2213,1921,6067],[1921,1501,6195],[1501,1349,5927],[1349,1349,5775]],"entry":4,"period":2310,"cycleLoss":5775,"slope":[5,2],"worstTerm":[89,2],"worstAt":171}
+{"W":30030,"maxGapMinusOne":21,"allResidueWheelLoss":87299,"n0":8,"a0":23,"blocks":[[23,15739,89389],[15739,1231,89583],[1231,17099,89237],[17099,2701,89473],[2701,18383,89423],[18383,3863,89595],[3863,19771,89197],[19771,4733,90113],[4733,19771,90067]],"entry":7,"period":60060,"cycleLoss":180180,"slope":[3,1],"worstTerm":[5035,1],"worstAt":248893}
+{"W":510510,"maxGapMinusOne":25,"allResidueWheelLoss":1630539,"n0":8,"a0":23,"blocks":[[23,254809,1531999],[254809,510053,1531541],[510053,254809,1531519]],"entry":1,"period":1021020,"cycleLoss":3063060,"slope":[3,1],"worstTerm":[40,1],"worstAt":67}
+{"W":9699690,"maxGapMinusOne":33,"allResidueWheelLoss":33632153,"n0":8,"a0":23,"blocks":[[23,4849399,29099539],[4849399,9699233,29099081],[9699233,4849399,29099059]],"entry":1,"period":19399380,"cycleLoss":58198140,"slope":[3,1],"worstTerm":[25,1],"worstAt":37}
+ACTUAL_EXIT=0
