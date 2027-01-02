@@ -1,0 +1,8 @@
+two exact replay receipts match
+final 3824904624 max 92728 record_index 3824874446 missing 0 violations 0 longest_run 4 run_start 17 all_digest 12b99fc9109027e6
+first_witness_digest aa1822503546f580
+rows= 301 covered_values= 92407
+largest threshold ratio q=4 index=154 witness=15 threshold=21 H/q^2=21/16 delta/q=5/4
+largest linear coefficient q=43 index=1348826 witness=1848 threshold=2003 H/q^2=2003/1849 delta/q=154/43
+largest absolute delay q=227 index=1032401978 witness=51526 threshold=51991 H/q^2=51991/51529 delta/q=462/227
+endpoint (304, 3824904624, 92394, 92729)
