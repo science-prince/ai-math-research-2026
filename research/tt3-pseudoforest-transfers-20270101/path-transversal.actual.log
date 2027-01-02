@@ -1,0 +1,12 @@
+{"type":"10","n":10,"comparedToExistingTable":true,"orients":1024,"rootCases":1048576,"byGuarantee":[2,40,400,580,2,0],"robust3":582}
+{"type":"3+7","n":10,"comparedToExistingTable":true,"orients":1024,"rootCases":1048576,"byGuarantee":[0,0,224,784,16,0],"robust3":800}
+{"type":"4+6","n":10,"comparedToExistingTable":true,"orients":1024,"rootCases":1048576,"byGuarantee":[4,72,368,504,76,0],"robust3":580}
+{"type":"5+5","n":10,"comparedToExistingTable":true,"orients":1024,"rootCases":1048576,"byGuarantee":[0,0,400,480,144,0],"robust3":624}
+{"type":"3+3+4","n":10,"comparedToExistingTable":true,"orients":1024,"rootCases":1048576,"byGuarantee":[0,0,128,768,128,0],"robust3":896}
+{"type":"3+C5+P2","n":10,"comparedToExistingTable":false,"orients":512,"rootCases":524288,"byGuarantee":[0,0,320,192,0,0],"robust3":192}
+{"type":"P10","n":10,"comparedToExistingTable":false,"orients":512,"rootCases":524288,"byGuarantee":[2,54,296,160,0,0],"robust3":160}
+{"type":"P4+P3+P3","n":10,"comparedToExistingTable":false,"orients":128,"rootCases":131072,"byGuarantee":[8,40,56,24,0,0],"robust3":24}
+{"type":"3+3+3","n":9,"comparedToExistingTable":false,"orients":512,"rootCases":262144,"byGuarantee":[0,0,0,512,0],"robust3":512}
+{"type":"5+P5","n":10,"comparedToExistingTable":false,"orients":512,"rootCases":524288,"byGuarantee":[0,40,304,168,0,0],"robust3":168}
+{"cases":7208960,"orients":7296}
+ACTUAL_EXIT=0
