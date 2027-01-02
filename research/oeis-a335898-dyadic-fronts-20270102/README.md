@@ -19,6 +19,11 @@ law before the exact left front, with its own lattice normalization and
 [EXACT_LEFT_RANK.md](EXACT_LEFT_RANK.md) obtains exact random-access ranks
 on the almost-full trimmed left strip, with 59,061 direct prefix comparisons.
 
+[TWO_AWAY.md](TWO_AWAY.md) combines the strips using a two-grid nesting
+argument to show **every positive value two away from a power of two occurs**,
+with explicit occurrence windows. This adds (2^k-2) and (2^k+2);
+it does not show all positive values occur.
+
 The existing official dyadic-band theorem already gives the right endpoint and
 leading asymptotic growth; neither is claimed as a new result. Our latest
 checked scope is a set of paper results with a small seed certificate
