@@ -13,7 +13,11 @@ The official second-moment and first-successor reductions concern the
 open upper bound. We improve the **lower coefficient**, not the upper
 bound, and make no priority claim beyond the cited sources.
 
-## Result
+## Single-scale result
+
+[The multiscale refinement](MULTISCALE.md) gives a further improvement
+by summing the hole charge across all weight cutoffs. This file preserves
+the original single-scale proof and the shared interior-hole lemma.
 
 For every \(r\ge1\) and every \(N\ge1792\), the following holds:
 \[
