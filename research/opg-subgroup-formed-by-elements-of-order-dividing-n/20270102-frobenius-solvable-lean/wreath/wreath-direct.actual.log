@@ -1,0 +1,16 @@
+A5 wreath C2 order 7200 divisor_checks 54 fibers 99 strict 52 moved_partial_fibers 33 equality_exponents 2 equality_roots_total 7201
+A5 wreath C3 order 648000 divisor_checks 140 fibers 364 strict 138 moved_partial_fibers 134 equality_exponents 2 equality_roots_total 648001
+C2 permutational S3 order 48 divisor_checks 10 fibers 44 strict 8 moved_partial_fibers 10 equality_exponents 2 equality_roots_total 49
+S3 permutational S3 order 1296 divisor_checks 25 fibers 125 strict 23 moved_partial_fibers 55 equality_exponents 2 equality_roots_total 1297
+C3 wreath V4 order 324 divisor_checks 15 fibers 45 strict 12 moved_partial_fibers 6 equality_exponents 3 equality_roots_total 406
+C2 nonfaithful C4 order 32 divisor_checks 6 fibers 19 strict 4 moved_partial_fibers 2 equality_exponents 2 equality_roots_total 33
+C3 times A5 mixed C2 order 64800 divisor_checks 90 fibers 165 strict 88 moved_partial_fibers 51 equality_exponents 2 equality_roots_total 64801
+C2 times C3 mixed C6 order 648 divisor_checks 20 fibers 91 strict 16 moved_partial_fibers 25 equality_exponents 4 equality_roots_total 738
+A5 with a fixed coord C2 order 432000 divisor_checks 128 fibers 240 strict 126 moved_partial_fibers 67 equality_exponents 2 equality_roots_total 432001
+trivial coordinate set order 6 divisor_checks 4 fibers 14 strict 1 moved_partial_fibers 0 equality_exponents 3 equality_roots_total 10
+EXIT0 direct multiplication, fiber bounds, equality reconstruction and subgroup tests
+
+real	0m5.118s
+user	0m5.082s
+sys	0m0.013s
+ACTUAL_EXIT=0

@@ -1,0 +1,11 @@
+mixed faithful C6 648 divisors 20 fibers 91 equality_exponents [1, 8, 81, 648]
+nonfaithful C4 on C3 coordinates 108 divisors 12 fibers 28 equality_exponents [1, 2, 27, 54, 108]
+natural S3 on S3 coordinates 1296 divisors 25 fibers 125 equality_exponents [1, 1296]
+natural S3 on C3 coords 162 divisors 10 fibers 41 equality_exponents [1, 81, 162]
+regular C3 on C2 coordinates 24 divisors 8 fibers 16 equality_exponents [1, 8, 24]
+EXIT0 independent repeated-multiplication elements 2238 quotient-fibers 301 mixed arithmetic instances 6000
+
+real	0m7.178s
+user	0m7.081s
+sys	0m0.056s
+ACTUAL_EXIT=0
