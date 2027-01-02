@@ -43,3 +43,5 @@ Reproduce with `python3 seed_dyadic.py`, `python3 audit_dyadic.py`,
 `python3 replay_left_segments.py` and `node rank_wide_left.js` checks.
 Raw stdout, elapsed timings and process exit statuses are preserved. A full finite replay reaches 32 million terms,
 whereas the (k=7) diagnostic only replays the local collar.
+
+[Exact local Lean proof against the official sequence](local-exact/EXACT_LOCAL.md): both the exact last-low dyadic front and the principal plateau now kernel-check on pinned Booker–Alkan dependencies, with only standard axioms. The source identity and two actual receipts are included. This is not unchanged original stock acceptance, an official leaf proof, or a formalization of the entire two-away occurrence result.

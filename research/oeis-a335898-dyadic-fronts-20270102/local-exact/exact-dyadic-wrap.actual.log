@@ -1,0 +1,7 @@
+'A335898Dyadic.exact_left_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A335898Dyadic.principal_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m9.225s
+user	0m59.683s
+sys	0m7.495s
+ACTUAL_EXIT=0

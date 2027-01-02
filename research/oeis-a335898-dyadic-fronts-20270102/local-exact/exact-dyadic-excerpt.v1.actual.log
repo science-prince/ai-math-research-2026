@@ -1,0 +1,110 @@
+ExactDyadicExcerpt.lean:310:40: error: unexpected token ')'; expected term
+ExactDyadicExcerpt.lean:319:16: error: unexpected token ':='; expected term
+ExactDyadicExcerpt.lean:319:13: error: Application type mismatch: The argument
+  r
+has type
+  ℕ
+but is expected to have type
+  Graph ?m.19 ?m.20
+in the application
+  Graph.IsSpanningSubgraph r
+ExactDyadicExcerpt.lean:316:11: error: unsolved goals
+case rle
+k r s : ℕ
+hru : ∀ n ≤ r, OMA.S_oeis_a335898.a n ≤ 2 ^ k
+hrj : a (r + 1) = 2 ^ k + 1
+hsu : ∀ n ≤ s, OMA.S_oeis_a335898.a n ≤ 2 ^ k
+hsj : a (s + 1) = 2 ^ k + 1
+⊢ sorry ≤s sorry
+
+k r s : ℕ
+hru : ∀ n ≤ r, OMA.S_oeis_a335898.a n ≤ 2 ^ k
+hrj : a (r + 1) = 2 ^ k + 1
+hsu : ∀ n ≤ s, OMA.S_oeis_a335898.a n ≤ 2 ^ k
+hsj : a (s + 1) = 2 ^ k + 1
+rle : sorry ≤s sorry
+⊢ r = s
+ExactDyadicExcerpt.lean:351:42: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  l ≥ 0
+  j ≥ 0
+  i ≥ 5
+  2*i + j ≥ 2
+  2*i + j - l ≤ 3
+  h ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - g ≤ 0
+  f - h ≥ 1
+  e ≥ 0
+  3*e - f ≤ 0
+  4*e - f ≥ 2
+  d ≥ 0
+  d - 2*e ≤ -1
+  d - e ≥ 0
+  d - f ≤ 0
+  d - l ≥ 1
+  2*d - f ≤ 0
+  c ≥ 1
+  c - d ≤ 0
+  b ≥ 2
+where
+ b := ↑k
+ c := ↑P
+ d := ↑L
+ e := ↑2 ^ (k * (k + 1) / 2)
+ f := ↑r
+ g := ↑(2 * 2 ^ k) * ↑L
+ h := ↑(2 * 2 ^ k) * ↑P
+ i := ↑(a (r + 1))
+ j := ↑(2 * v) * ↑L
+ l := ↑(U - 1)
+ExactDyadicExcerpt.lean:352:34: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  l ≥ 0
+  j ≥ 0
+  i ≥ 5
+  i ≥ 1
+  2*i + j ≥ 2
+  2*i + j - l ≤ 2
+  h ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - g ≤ 0
+  f - h ≥ 1
+  e ≥ 0
+  3*e - f ≤ 0
+  4*e - f ≥ 2
+  d ≥ 0
+  d - 2*e ≤ -1
+  d - e ≥ 0
+  d - f ≤ 0
+  d - l ≥ 1
+  2*d - f ≤ 0
+  c ≥ 1
+  c - d ≤ 0
+  b ≥ 2
+where
+ b := ↑k
+ c := ↑P
+ d := ↑L
+ e := ↑2 ^ (k * (k + 1) / 2)
+ f := ↑r
+ g := ↑(2 * 2 ^ k) * ↑L
+ h := ↑(2 * 2 ^ k) * ↑P
+ i := ↑(a (r + 1))
+ j := ↑(2 * v) * ↑L
+ l := ↑(2 * v) * ↑(r + 1)
+ExactDyadicExcerpt.lean:436:23: error: Type mismatch
+  Nat.pow_le_pow_right (of_decide_eq_true (id (Eq.refl true))) margin2
+has type
+  2 ^ (2 * Left j + 3) ≤ 2 ^ Right j
+but is expected to have type
+  2 ≤ V j
+'A335898Dyadic.exact_left_front' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'A335898Dyadic.principal_plateau' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+real	2m26.215s
+user	1m34.991s
+sys	0m15.724s
+ACTUAL_EXIT=1
