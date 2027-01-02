@@ -1,0 +1,14 @@
+type checking took 50.3s
+'CubicExact136Records.allComputed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExact136Records.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.03ms
+	elaboration 19.4ms
+	fix level params 0.0175ms
+	instantiate metavars 0.0392ms
+	let-to-have transformation 0.0721ms
+	process pre-definitions 4.44ms
+	share common exprs 0.0464ms
+	tactic execution 47.1ms
+	type checking 50.3s
+	typeclass inference 1.25ms

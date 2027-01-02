@@ -1,0 +1,3 @@
+ line 11:    18 Killed                  timeout -k 5 "$limit" "$lean" -j 1 "${args[@]}" "$(basename -- "$source")" > "$here/$tag.actual.log" 2>&1
+WALL=773.546 USER=640.104 SYS=115.208
+EXIT=137
