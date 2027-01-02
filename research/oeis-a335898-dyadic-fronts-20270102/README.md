@@ -13,6 +13,9 @@ large right-hand strip: an exact compressed rank recursion and a sharp
 decay law with oscillation for the proportion of values one above that power.
 Its exact rank agrees with 123,332 independent finite prefix checks;
 compressed queries through level 550 are not direct sequence scans.
+[WIDE_LEFT_STRIPS.md](WIDE_LEFT_STRIPS.md) establishes the mirrored sparsity
+law before the exact left front, with its own lattice normalization and
+59,281 independent exact backward-prefix checks.
 
 The existing official dyadic-band theorem already gives the right endpoint and
 leading asymptotic growth; neither is claimed as a new result. Our latest
