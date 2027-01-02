@@ -1,0 +1,29 @@
+WideRightCore.lean:24:40: warning: This simp argument is unused:
+  hg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h0, h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WideRightCore.lean:24:43: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hg, h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WideRightCore.lean:24:46: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hg, h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'A335898WideRight.cool_disjoint' depends on axioms: [propext, Quot.sound]
+'A335898WideRight.cool_separated' depends on axioms: [propext, Quot.sound]
+'A335898WideRight.right_wide_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m3.078s
+user	0m2.706s
+sys	0m0.375s
+ACTUAL_EXIT=0
