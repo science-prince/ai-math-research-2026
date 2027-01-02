@@ -1,0 +1,3 @@
+'CubicPilotWindow.keyFilter_keeps' depends on axioms: [propext, Quot.sound]
+'CubicPilotWindow.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPilotWindow.useAll' depends on axioms: [propext, Quot.sound]

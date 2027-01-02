@@ -1,0 +1,16 @@
+type checking took 49.5s
+type checking took 93.9s
+'CubicV7Exact136Pilot.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.0637ms
+	elaboration 9.69ms
+	fix level params 0.0942ms
+	instantiate metavars 0.348ms
+	let-to-have transformation 0.0826ms
+	overlappingInstancesLinter 14.9ms
+	process pre-definitions 3.36ms
+	share common exprs 0.0949ms
+	tactic execution 2.16ms
+	tacticAnalysis 11.3ms
+	type checking 143s
+	typeclass inference 1.01ms
