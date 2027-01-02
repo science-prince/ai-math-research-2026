@@ -1,0 +1,61 @@
+N85 / MO143656, 2027-01-02. Free local executor only; no cloud CI.
+Finite fixture, independent complete search, small kernel gates; not the official R3.H2 proof.
+Lean toolchain from pinned local Formal Conjectures:
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+$ python3 verify_deficit4_chain.py
+relaxed block, 15 picks absent: 5085 forward visits; 5046 reverse visits
+14 picks positive control: 887 forward visits
+chain 1 blocks; 64 triples; exact defect 4 (matching upper bound from local finite search, attained by literal matchings); valid six colours
+chain 2 blocks; 128 triples; exact defect 8 (matching upper bound from local finite search, attained by literal matchings); valid six colours
+chain 3 blocks; 192 triples; exact defect 12 (matching upper bound from local finite search, attained by literal matchings); valid six colours
+chain 4 blocks; 256 triples; exact defect 16 (matching upper bound from local finite search, attained by literal matchings); valid six colours
+chain 8 blocks; 512 triples; exact defect 32 (matching upper bound from local finite search, attained by literal matchings); valid six colours
+chain 16 blocks; 1024 triples; exact defect 64 (matching upper bound from local finite search, attained by literal matchings); valid six colours
+chain 25 blocks; 1600 triples; exact defect 100 (matching upper bound from local finite search, attained by literal matchings); valid six colours
+ACTUAL_EXIT=0
+
+$ node verify_deficit4_chain.js
+relaxed 15-row UNSAT; independently enumerated 1624 MRV/Hall nodes
+independent connected chain 1 blocks 64 triples, defect 4 and literal six-colouring
+independent connected chain 2 blocks 128 triples, defect 8 and literal six-colouring
+independent connected chain 5 blocks 320 triples, defect 20 and literal six-colouring
+independent connected chain 9 blocks 576 triples, defect 36 and literal six-colouring
+independent connected chain 13 blocks 832 triples, defect 52 and literal six-colouring
+independent connected chain 21 blocks 1344 triples, defect 84 and literal six-colouring
+independent connected chain 34 blocks 2176 triples, defect 136 and literal six-colouring
+ACTUAL_EXIT=0
+
+$ lean DeficitFourBlock.lean
+'DeficitFourBlock.complete' depends on axioms: [propext, Quot.sound]
+'DeficitFourBlock.searchFifteen' does not depend on any axioms
+'DeficitFourBlock.noFifteen' depends on axioms: [propext, Quot.sound]
+ACTUAL_EXIT=0
+
+$ lean StrongBlockBridge.lean
+StrongBlockBridge.lean:76:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+StrongBlockBridge.lean:76:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+StrongBlockBridge.lean:54:0: warning: automatically included section variable(s) unused in theorem `StrongBlockBridge.stitch`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+StrongBlockBridge.lean:79:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'StrongBlockBridge.outside_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongBlockBridge.stitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACTUAL_EXIT=0
+Earlier bridge attempt failed due to missing imports and case labels; not counted.
+
+SHA256 of independent replay inputs and proofs:
+8e9f59643f2ce54861cb4936ad7051a4828d72246f05e12c7e81ec7e03e19721  DeficitFourBlock.lean
+0d250b88f1df88f054f856e1cb52437ff42d952618b39b955c8fc44d28f8cb23  StrongBlockBridge.lean
+0370459ddc9f66e16eff31f0762aebd21d36fd22533ad6c66534f509640c0213  deficit4_fixture.json
+be98ab70915fedb85002ef08237b0f8a4686d35dddf6727849902755a5cc851d  verify_deficit4_chain.py
+e2145324b4e777a98f0ce1f36d070e44e6a1dc9f54a942f303740e86db667a2a  verify_deficit4_chain.js

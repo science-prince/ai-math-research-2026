@@ -2,6 +2,8 @@
 
 **Research-stage result for N85 / MO143656.** The [original question](https://mathoverflow.net/questions/143656/colouring-a-graph-whose-edge-set-is-a-special-union-of-cliques) asks whether the line graph of a simple, 4-regular, 3-partite, 3-uniform hypergraph always admits six colours. We work within the matching-pair [R3 reduction](https://github.com/lefttosolve2/open-math-agents/pull/409543) of the [LeftToSolve target](https://lefttosolve.com/p/mo-143656), and do not re-claim that reduction or its already proved small step. **Stage 32 now closes every case with optimal total deficit exactly two** (all four values of the secondary minimum \(Z\)); see §6. This record still does **not** prove [R3.H2](https://lefttosolve.com/p/mo-143656.R3.H2), does not settle the main problem, and was not submitted to the official repository.
 
+A [2027-01-02 supplement](HEAVY_BLOCKS_AND_CHAIN.md) gives an all-deficit sufficient criterion and a connected family of exact optimal deficit `4t`. It does not settle arbitrary larger deficits.
+
 ## 1. An optimality order and a two-coordinate swap
 
 Let \(M,N\) be disjoint hyperedge matchings. Maximize \(|M|+|N|\), and among the maximizers minimize the number \(Z\) of hypergraph vertices covered by neither. Write the matching deficits \(\delta_M=k-|M|\), \(\delta_N=k-|N|\), \(d=\delta_M+\delta_N\). Each original fibre has four edges; a label has residual fibre size \(2+e\), where \(e\in\{0,1,2\}\) counts the two matchings that miss it. If \(Z_P\) labels in part \(P\) are missed by both, the number of labels missed by \(N\) but covered by \(M\) in \(P\) is \(s_N(P)=\delta_N-Z_P\), and vice versa. Each part has total \(e\) equal to \(d\).
