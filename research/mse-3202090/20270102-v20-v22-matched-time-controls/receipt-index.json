@@ -1,0 +1,277 @@
+{
+  "receipts": {
+    "v18_branch_verified": {
+      "actual": {
+        "cpu_system_s": 1.053447,
+        "cpu_user_s": 1.6131820000000001,
+        "elapsed_s": 2.530007854991709,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 8206808,
+        "peak_rss_kib_sampled": 1562940,
+        "peak_rss_kib_wait": 1573468,
+        "rss_samples": 10,
+        "signal": null,
+        "source": "ScalarFineHybrid.lean",
+        "timeout_s": 45
+      },
+      "source_bytes": 5808,
+      "source_sha256": "054e7d080ce617cdfd7d7ee5584ebd65f37a748b1c637290deaac0af57646168"
+    },
+    "v18_factor_first": {
+      "actual": {
+        "cpu_system_s": 5.382793,
+        "cpu_user_s": 45.81382,
+        "elapsed_s": 51.50340074500127,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 3687876,
+        "peak_rss_kib_sampled": 6128184,
+        "peak_rss_kib_wait": 6127880,
+        "rss_samples": 201,
+        "signal": null,
+        "source": "V18FactorFirstLate29.lean",
+        "timeout_s": 105
+      },
+      "source_bytes": 13820,
+      "source_sha256": "62e10594cabb14f789b7a059250965d9a37a0a797a4484339f5a98db0d3a7274"
+    },
+    "v18_fine_first": {
+      "actual": {
+        "cpu_system_s": 11.678321,
+        "cpu_user_s": 47.370203,
+        "elapsed_s": 59.773958168996614,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 3389608,
+        "peak_rss_kib_sampled": 6116556,
+        "peak_rss_kib_wait": 6116988,
+        "rss_samples": 236,
+        "signal": null,
+        "source": "V18FineFirstLate29.lean",
+        "timeout_s": 105
+      },
+      "source_bytes": 13818,
+      "source_sha256": "037d501f4de253347a7bf1d8d577aba62b38c376532a02bb34ac32ed9c299461"
+    },
+    "v18_old": {
+      "actual": {
+        "cpu_system_s": 4.5593,
+        "cpu_user_s": 25.869472,
+        "elapsed_s": 30.836561474003247,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 4949692,
+        "peak_rss_kib_sampled": 4843360,
+        "peak_rss_kib_wait": 4842824,
+        "rss_samples": 121,
+        "signal": null,
+        "source": "V15LateIndexed29.lean",
+        "timeout_s": 105
+      },
+      "source_bytes": 26536,
+      "source_sha256": "f5481982fb2c17c377496a60a3822f81618085eef43fad6fd84f081f93ae21ec"
+    },
+    "v18_point_base": {
+      "actual": {
+        "cpu_system_s": 1.094693,
+        "cpu_user_s": 2.136874,
+        "elapsed_s": 3.2886467710050056,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 8256412,
+        "peak_rss_kib_sampled": 1554540,
+        "peak_rss_kib_wait": 1565392,
+        "rss_samples": 12,
+        "signal": null,
+        "source": "PointFineBase.lean",
+        "timeout_s": 40
+      },
+      "source_bytes": 2858,
+      "source_sha256": "f15e611ee5bec0e665e6bceadba34aacfff2edb9aa9ba836b9af84809d9b2f24"
+    },
+    "v18_point_remainder": {
+      "actual": {
+        "cpu_system_s": 2.95864,
+        "cpu_user_s": 3.326177,
+        "elapsed_s": 6.029665005989955,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 8278172,
+        "peak_rss_kib_sampled": 1566500,
+        "peak_rss_kib_wait": 1573440,
+        "rss_samples": 23,
+        "signal": null,
+        "source": "PointFineRemainder.lean",
+        "timeout_s": 40
+      },
+      "source_bytes": 6669,
+      "source_sha256": "c5f9f45a940f2f57f82a2cc4a73bc8d199768b30bbb28c1a2ff7db047d8c816c"
+    },
+    "v20_width_new": {
+      "actual": {
+        "cpu_system_s": 13.070626,
+        "cpu_user_s": 64.744885,
+        "elapsed_s": 78.17614855100692,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 4744896,
+        "peak_rss_kib_sampled": 4673492,
+        "peak_rss_kib_wait": 4673692,
+        "rss_samples": 309,
+        "signal": null,
+        "source": "NarrowLate29and30Inline.lean",
+        "timeout_s": 120
+      },
+      "source_bytes": 39702,
+      "source_sha256": "0918502bfc2f5e5d984b228e2ed88ded1becf4807c1056930ed6d51dec70b5ec"
+    },
+    "v20_width_old": {
+      "actual": {
+        "cpu_system_s": 6.891625,
+        "cpu_user_s": 50.246619,
+        "elapsed_s": 56.43663720799668,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 4603980,
+        "peak_rss_kib_sampled": 4965456,
+        "peak_rss_kib_wait": 4965072,
+        "rss_samples": 224,
+        "signal": null,
+        "source": "AggregateLate29and30Inline.lean",
+        "timeout_s": 150
+      },
+      "source_bytes": 39708,
+      "source_sha256": "90c345940397663b5e617239b26e17a91b2a1c8f2b2b27d06c0820ddd25bc5e7"
+    },
+    "v21_equivalence": {
+      "actual": {
+        "cpu_system_s": 1.784435,
+        "cpu_user_s": 3.736308,
+        "elapsed_s": 5.277243416989222,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 8264588,
+        "peak_rss_kib_sampled": 1892428,
+        "peak_rss_kib_wait": 1901556,
+        "rss_samples": 21,
+        "signal": null,
+        "source": "FastHalfImageDraft.lean",
+        "timeout_s": 45
+      },
+      "source_bytes": 1982,
+      "source_sha256": "d6aa457b803c8d250a979044aba0354e83268ccb7f1c761a0e86a42be7eb20bd"
+    },
+    "v21_new": {
+      "actual": {
+        "cpu_system_s": 3.991372,
+        "cpu_user_s": 36.732265,
+        "elapsed_s": 40.744466257005115,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 6001280,
+        "peak_rss_kib_sampled": 4165808,
+        "peak_rss_kib_wait": 4165604,
+        "rss_samples": 161,
+        "signal": null,
+        "source": "V21HalfDirect32.lean",
+        "timeout_s": 95
+      },
+      "source_bytes": 20109,
+      "source_sha256": "6a517d4272522f39002d7a0d3b2e2dada974516ecfe14e3de6cc7b9cae5ccccd"
+    },
+    "v21_old": {
+      "actual": {
+        "cpu_system_s": 6.871311,
+        "cpu_user_s": 36.652999,
+        "elapsed_s": 43.533391780991224,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 5629252,
+        "peak_rss_kib_sampled": 4528172,
+        "peak_rss_kib_wait": 4527988,
+        "rss_samples": 173,
+        "signal": null,
+        "source": "V21HalfLegacy32.lean",
+        "timeout_s": 95
+      },
+      "source_bytes": 20110,
+      "source_sha256": "6072f627ea2c38d3a1e5d8a8f351216360e2642284be64c40d75f8730354e38e"
+    },
+    "v22_equivalence": {
+      "actual": {
+        "cpu_system_s": 0.883756,
+        "cpu_user_s": 2.213671,
+        "elapsed_s": 3.0134565159969497,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 8291888,
+        "peak_rss_kib_sampled": 1554284,
+        "peak_rss_kib_wait": 1566340,
+        "rss_samples": 11,
+        "signal": null,
+        "source": "FastShortCycleDraft.lean",
+        "timeout_s": 45
+      },
+      "source_bytes": 2906,
+      "source_sha256": "7295db694f060e13b84357c8882a830f3bdf912f0e47bd0e28e86439fe85e74d"
+    },
+    "v22_new": {
+      "actual": {
+        "cpu_system_s": 4.276658,
+        "cpu_user_s": 19.005113,
+        "elapsed_s": 23.44059055300022,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 7016696,
+        "peak_rss_kib_sampled": 2795448,
+        "peak_rss_kib_wait": 2795160,
+        "rss_samples": 91,
+        "signal": null,
+        "source": "V22ShortCycleShared.lean",
+        "timeout_s": 95
+      },
+      "source_bytes": 388,
+      "source_sha256": "ce1ffe490548bee02fbc6d2beec24d13cfcc2bc4962fd7f2b105323069e00748"
+    },
+    "v22_old": {
+      "actual": {
+        "cpu_system_s": 1.268349,
+        "cpu_user_s": 13.14386,
+        "elapsed_s": 14.57709691299533,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 6891776,
+        "peak_rss_kib_sampled": 2955968,
+        "peak_rss_kib_wait": 2955596,
+        "rss_samples": 57,
+        "signal": null,
+        "source": "V22ShortCycleLegacy.lean",
+        "timeout_s": 95
+      },
+      "source_bytes": 380,
+      "source_sha256": "bf3c220e2313e4ce29d18c3ce0641656c121db2de173ac0bd41ce3a310824297"
+    }
+  },
+  "scope": "bounded positive exact kernel diagnostics, timings do not establish full stock acceptance",
+  "scopes": {
+    "V18": "held-out late window 29, 120 phases, 1521 rows; literal identical tape and exact indexed tails",
+    "V20": "2 late windows, 120 phases in each, 3039 rows",
+    "V21": "32 folded atlas primes, 77330 image slots",
+    "V22": "72 concrete coarse/fine modes, 9524 marked cells"
+  }
+}
