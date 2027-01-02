@@ -1,0 +1,13 @@
+Original official main pin: 1ff63243fe25f305831abda95bab341afecd483e
+7647a224d1771dd71ad703c3a54fa5deea728962 statements/oeis-a066919.lean
+a61b4a7719c8021e5f9a59e543341aa7c5a83d4d reductions/oeis-a066919.R1.lean
+63ddedfcce98a807c3eab816019f1d0422bba099 reductions/oeis-a066919.R1.H1.R1.lean
+Pinned Formal Conjectures checkout: 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+Lean 4.33.1; use the Mathlib cache for that checkout.
+Actual local modules: SigmaSquarePell.lean and SigmaSquareFive.lean.
+The exact pinned staged source files retain their original bytes.
+The original statement file has a placeholder for its whole conjecture;
+the two explicitly audited new theorems use no sorryAx or any extra axioms.
+Run scope: standalone local Lean with the existing library context.
+Not an original checker result for the full problem or an official PR.
+The serial dependency log records successful exact R1 and R1.H1.R1 builds, then an unrelated source-path error for the first attempt to compile SigmaSquarePell. The separate Pell.actual.log is the successful retry; Five.actual.log verifies the joined theorem.

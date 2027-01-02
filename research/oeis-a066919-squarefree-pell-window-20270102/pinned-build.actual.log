@@ -1,0 +1,14 @@
+Starting independently bounded, serial local checks
+Sat Jan  2 09:04:15 UTC 2027
+BEGIN OMAReductions/R_oeis_a066919_R1.lean
+ACTUAL_EXIT=0 OMAReductions/R_oeis_a066919_R1.lean
+Sat Jan  2 09:05:20 UTC 2027
+BEGIN OMAReductions/R_oeis_a066919_R1_H1_R1.lean
+OMAReductions/R_oeis_a066919_R1_H1_R1.lean:126:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ACTUAL_EXIT=0 OMAReductions/R_oeis_a066919_R1_H1_R1.lean
+Sat Jan  2 09:06:20 UTC 2027
+BEGIN ../SigmaSquarePell.lean
+input file '/workspace/scratch/c679339a8c1a/wider-0102/n157/SigmaSquarePell.lean' must be contained in root directory (/workspace/scratch/c679339a8c1a/wider-0102/n157/pinned/)
+ACTUAL_EXIT=1 ../SigmaSquarePell.lean
