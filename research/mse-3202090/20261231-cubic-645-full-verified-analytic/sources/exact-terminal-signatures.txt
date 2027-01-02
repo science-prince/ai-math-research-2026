@@ -1,0 +1,9 @@
+BEFORE theorem q_upper_even (p q m : Nat)
+    (hp : p.Prime) (hq : q.Prime) (oq : Odd q) (qp : q<p)
+    (hm : 14≤m) (even : m%2=0) (eqn : p^3=q^m+(p-q)) :
+    q<592704000
+
+AFTER theorem q_upper_even_645 (p q m : Nat)
+    (hp : p.Prime) (hq : q.Prime) (oq : Odd q) (qp : q<p)
+    (hm : 14≤m) (even : m%2=0) (eqn : p^3=q^m+(p-q)) :
+    q<268336125

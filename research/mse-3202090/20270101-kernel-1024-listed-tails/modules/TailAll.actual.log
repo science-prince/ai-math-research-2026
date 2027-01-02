@@ -1,0 +1,3 @@
+'CubicGlobalTails.checked_list_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGlobalTails.verified_key_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGlobalTails.all_listed_pairs_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]

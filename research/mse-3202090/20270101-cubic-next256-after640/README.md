@@ -1,0 +1,7 @@
+# New exact exclusion for grid lanes 640–895
+
+For every (j<256), any (q=25+24(640+j)) with no nontrivial factorization, and every (m\bmod 6\in\{2,4\}), the theorem `next256_after640` proves (p^3+q\ne q^m+p). This new interval is disjoint from the old verified prefix. The lane endpoints are 15,385 and 21,505, including 77 prime lanes and 179 composites. Together with the prior contiguous prefix, this is **896 grid lanes and 285 prime lanes**; no claim beyond lane 895.
+
+The actual kernel checked 843 shared periodic witnesses in 442 phase rows, then exactly eight coarse prime/phase pairs remained. Explicit (g=3) and (g=5) tails prove rejection of each of their 28 fine exponent branches. The positive tails require shared power-period and cubic residue conditions; no unchecked exponent assumption. The independent Python check literally computes cubic images and modular powers and covers all 3,080 prime/phase pairs. It verifies the same exact ordering of coarse survivors as the Lean statement.
+
+Released Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, one thread, `lean --threads=1 --stdin < Next256After640.lean` EXIT0 in 24.845565074 s. There were 39 audit lines, four new named targets, no extra axioms. Source SHA-256 `7ec8512ff281691513b248440ab706c6dca3d1d6e65d9a38971c6150e31e25e3`; captured log SHA-256 `c37697619695b11ac01fbe2a34c66fe91c715ba12588d6716df51a5257acfe24`. Local verification only; no CircleCI, Colab, official checker, or official submission.

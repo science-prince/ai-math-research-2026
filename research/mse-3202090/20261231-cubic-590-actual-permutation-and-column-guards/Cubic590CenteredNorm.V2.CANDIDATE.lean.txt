@@ -1,0 +1,131 @@
+import Cubic590QuantileLaurentNorm
+
+/- Same *numericDet*, same selected columns; improved exactly centered norm. -/
+namespace CubicSameActualMinor
+
+open Lean.Grind Std CubicOrderCore CubicActualRootValues CubicCanonicalArchCapacity
+  CubicCanonicalNorm CubicExponentialCentering CubicActualSelectedMinor CubicFiniteMagnitude
+open CubicSyntheticRoots (numericDet pascalChoose)
+open CubicCompletePermutations (completePerms complete_perms_nonempty)
+open CubicNumericActualDet (completeChoices)
+open CubicPermutationMajorant (magnitude_int_cast)
+open CubicArchArgumentBridge (cast_nat_strict)
+
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F]
+theorem exact_same_minor_norm_590 {K R S : Nat} (hK : 0<K) (hL : 0<(5:Nat)) (hR : 0<R) (hS : 0<S)
+    (q s : Int) (U : C) (m : Nat) (cols : Fin (K*5)→Fin R×Fin S) (ci : Function.Injective cols)
+    (shape : (193:Int)*(R:Int)*(S:Int)<1000*(K:Int))
+    (x y z : F) (hci : Function.Injective fun v : Int=>(v:F))
+    (hq0 : (q:F)≠0) (hq : q%2=1) (hs : s=1∨s= -1)
+    (hx : x*x*x-x+(q:F)=0) (hy : y*y*y-y+(q:F)=0) (hz : z*z*z-z+(q:F)=0)
+    (hs1 : x+y+z=0) (hs2 : x*y+x*z+y*z= -1) (hs3 : x*y*z= -(q:F))
+    (nz : minorAt hL q s U m cols x≠0) :
+    ∃ D : Nat, ∃ N : Int, (500:Int)*(D:Int)<407*(5*(K:Int)*(S:Int)) ∧
+      minorAt hL q s U m cols y≠0 ∧ minorAt hL q s U m cols z≠0 ∧ 1≤N.natAbs ∧
+      ((q^(2*D):Int):F)*(minorAt hL q s U m cols x*minorAt hL q s U m cols y*
+        minorAt hL q s U m cols z)=(N:F) := by
+  simp only [equivalent_signed_minor_at hL q s U m cols] at nz ⊢
+  have h := actual_quantile_canonical_minor_norm_590 q s (pow q U 3) K R S (canonicalCoef m cols)
+    cols ci (completePerms (K*5)) (complete_perms_nonempty (K*5)) hK hR hS shape
+    x y z (alphaTwo q s x) (alphaTwo q s y) (alphaTwo q s z) hci hq hs hx hy hz hs1 hs2 hs3
+    (alpha_two_cross q s x hs hx hq0) (alpha_two_cross q s y hs hy hq0)
+    (alpha_two_cross q s z hs hz hq0)
+  exact h nz
+
+variable {E : Type} [Field E] [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E]
+
+/-- Real norm lower bound of the exact same minors, in multiplicative
+    form, with no real logarithm, integer-root oracle or class group. -/
+theorem same_minor_magnitude_lower_590 {K R S : Nat} (hK : 0<K) (hL : 0<(5:Nat)) (hR : 0<R) (hS : 0<S)
+    (q : Nat) (s : Int) (U : C) (m : Nat) (cols : Fin (K*5)→Fin R×Fin S) (ci : Function.Injective cols)
+    (shape : (193:Int)*(R:Int)*(S:Int)<1000*(K:Int))
+    (x y z : F) (hci : Function.Injective fun v : Int=>(v:F))
+    (hq0 : (q:F)≠0) (hq : (q:Int)%2=1) (hs : s=1∨s= -1)
+    (hx : x*x*x-x+(q:F)=0) (hy : y*y*y-y+(q:F)=0) (hz : z*z*z-z+(q:F)=0)
+    (hs1 : x+y+z=0) (hs2 : x*y+x*z+y*z= -1) (hs3 : x*y*z= -(q:F))
+    (nz : minorAt hL q s U m cols x≠0) (mag : F→E) (hm : Magnitude mag) :
+    ∃ D : Nat, 500*D<407*(5*K*S) ∧
+      minorAt hL q s U m cols y≠0 ∧ minorAt hL q s U m cols z≠0 ∧
+      1≤(q:E)^(2*D)*(mag (minorAt hL q s U m cols x)*mag (minorAt hL q s U m cols y)*
+        mag (minorAt hL q s U m cols z)) := by
+  have hqI : ((q:Int):F)≠0 := by simpa only [Ring.intCast_natCast] using hq0
+  have hxI : x*x*x-x+((q:Int):F)=0 := by simpa only [Ring.intCast_natCast] using hx
+  have hyI : y*y*y-y+((q:Int):F)=0 := by simpa only [Ring.intCast_natCast] using hy
+  have hzI : z*z*z-z+((q:Int):F)=0 := by simpa only [Ring.intCast_natCast] using hz
+  have hs3I : x*y*z= -((q:Int):F) := by simpa only [Ring.intCast_natCast] using hs3
+  obtain ⟨D,N,cap,yne,zne,nabs,e⟩ := exact_same_minor_norm_590 hK hL hR hS q s U m cols ci shape x y z hci hqI hq hs hxI hyI hzI hs1 hs2 hs3I nz
+  refine ⟨D,?_,yne,zne,?_⟩
+  · apply Int.ofNat_lt.mp
+    simp only [Int.natCast_mul]
+    change (500:Int)*(D:Int)<407*(5*(K:Int)*(S:Int))
+    exact cap
+  · have v := congrArg mag e
+    simp only [hm.multiply,Ring.intCast_pow,Ring.intCast_natCast,magnitude_pow mag hm,hm.naturals,
+      magnitude_int_cast mag hm] at v
+    rw [v,←Semiring.natCast_one]
+    rcases Nat.lt_or_eq_of_le nabs with h|h
+    · exact Preorder.le_of_lt (cast_nat_strict h)
+    · rw [h]
+      exact IsPreorder.le_refl _
+
+#print axioms exact_same_minor_norm_590
+#print axioms same_minor_magnitude_lower_590
+
+end CubicSameActualMinor
+
+
+namespace CubicClosedNormLink
+
+open Lean.Grind Std CubicSameActualMinor CubicCenterNormCancellation CubicActualRootValues
+  CubicExponentialCentering CubicFiniteMagnitude CubicCanonicalArchCapacity
+open CubicOrderCore (C norm)
+open CubicNumericActualDet (completeChoices)
+open CubicSyntheticRoots (numericDet)
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F E : Type} [Field F] [Field E] [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E]
+
+theorem same_centered_minor_norm_lower_590 {K R S : Nat}
+    (hK : 0<K) (hL : 0<(5:Nat)) (hR : 0<R) (hS : 0<S)
+    (q : Nat) (s : Int) (U : C) (m : Nat) (cols : Fin (K*5)→Fin R×Fin S) (ci : Function.Injective cols)
+    (shape : (193:Int)*(R:Int)*(S:Int)<1000*(K:Int))
+    (x y z : F) (hci : Function.Injective fun v : Int=>(v:F))
+    (hq0 : (q:F)≠0) (hq : (q:Int)%2=1) (hs : s=1∨s= -1)
+    (hx : x*x*x-x+(q:F)=0) (hy : y*y*y-y+(q:F)=0) (hz : z*z*z-z+(q:F)=0)
+    (hs1 : x+y+z=0) (hs2 : x*y+x*z+y*z= -1) (hs3 : x*y*z= -(q:F))
+    (hU : norm q U=1) (nz : minorAt hL q s U m cols x≠0)
+    (ell1 ell2 ell3 lam1 lam2 lam3 C : F)
+    (exp : F→F) (he : ExpLaws exp) (mag : F→E) (hm : Magnitude mag)
+    (two : (2:F)≠0) (hnat : Function.Injective fun t : Nat=>(t:F))
+    (l1 : exp ((m:F)*ell1-lam1)=alphaOne q U x)
+    (l2 : exp ((m:F)*ell2-lam2)=alphaOne q U y)
+    (l3 : exp ((m:F)*ell3-lam3)=alphaOne q U z)
+    (t1 : exp ell1=alphaTwo q s x)
+    (t2 : exp ell2=alphaTwo q s y)
+    (t3 : exp ell3=alphaTwo q s z) :
+    ∃ D : Nat,500*D<407*(5*K*S) ∧
+      1≤(q:E)^(2*D)*(mag (centeredAt hL exp ell1 lam1 C m cols)*
+        mag (centeredAt hL exp ell2 lam2 C m cols)*
+        mag (centeredAt hL exp ell3 lam3 C m cols)) := by
+  obtain ⟨D,cap,yne,zne,lower⟩ := same_minor_magnitude_lower_590 hK hL hR hS q s U m cols ci shape x y z hci hq0 hq hs hx hy hz hs1 hs2 hs3 nz mag hm
+  have hs3I : x*y*z= -((q:Int):F) := by simpa only [Ring.intCast_natCast] using hs3
+  have v1 := norm_alpha_one_values q U x y z hU hs1 hs2 hs3I
+  have hqI : ((q:Int):F)≠0 := by simpa only [Ring.intCast_natCast] using hq0
+  have v2 := norm_alpha_two_values q s x y z hs hs1 hs2 hs3I hqI
+  have mul1 : exp ((m:F)*ell1-lam1)*exp ((m:F)*ell2-lam2)*exp ((m:F)*ell3-lam3)=1 := by
+    rwa [l1,l2,l3]
+  have mul2 : exp ell1*exp ell2*exp ell3=1 := by rwa [t1,t2,t3]
+  have m1 := same_minor_exact_center_prefactor hL q s U m cols x ell1 lam1 C exp he two hnat l1 t1
+  have m2 := same_minor_exact_center_prefactor hL q s U m cols y ell2 lam2 C exp he two hnat l2 t2
+  have m3 := same_minor_exact_center_prefactor hL q s U m cols z ell3 lam3 C exp he two hnat l3 t3
+  have unit := triple_center_factors_mag_one 5 m (rTotal cols) (wTotal cols) hL two
+    ell1 ell2 ell3 lam1 lam2 lam3 exp he mul1 mul2 mag hm
+  have result := centered_norm_product _ _ _ _ _ _ _ _ _ mag hm m1 m2 m3 unit
+  rw [result] at lower
+  exact ⟨D,cap,lower⟩
+
+#print axioms same_centered_minor_norm_lower_590
+
+end CubicClosedNormLink

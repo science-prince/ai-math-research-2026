@@ -1,0 +1,17 @@
+CubicPlain840ErrorScale.lean:63:5: warning: Variable name `N0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _N0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CubicPlain840ErrorScale.lean:64:5: warning: Variable name `G0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _G0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CubicPlain840ErrorScale.log_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840ErrorScale.log_m_majorized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840ErrorScale.two_log_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840ErrorScale.scaled_log_error_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840ErrorScale.uniform_error_term' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+LEAN=4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+THREADS=1 STDIN_ONLY TIMEOUT_SECONDS=18 KILL_GRACE_SECONDS=2
+SOURCE_SHA256=4965e4b4aa8c80790df60975e3d9e25eba781843edd33e1e156d5f5bb73534e1
+--- BEGIN ACTUAL LEAN OUTPUT ---
+<stdin>:79:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTangent.clear_two`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:103:34: error: Application type mismatch: The argument
+  H
+has type
+  E
+of sort `Type` but is expected to have type
+  0 < ?m.173
+of sort `Prop` in the application
+  OrderedRing.mul_pos H
+'Cubic645SymbolicTangent.tangent_height_certified' depends on axioms: [propext, sorryAx]
+
+EXIT=1 WALL_NS=3319765109

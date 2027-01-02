@@ -1,0 +1,4 @@
+'Cubic645GrowthAlgebra.polynomial_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GrowthAlgebra.crude_factorial_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GrowthAlgebra.gamma_anchor_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0 WALL_NS=3215079351

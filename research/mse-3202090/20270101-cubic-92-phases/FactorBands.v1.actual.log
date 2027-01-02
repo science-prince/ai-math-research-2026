@@ -1,0 +1,30 @@
+FactorBands.lean:64:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (25 + 24 * ((0 + r) % s.d)) % s.d
+in the target expression
+  (25 + 24 * ((J + j) % g.modulus % s.d)) % s.d = 0
+
+J w j : Nat
+g : FactorBand
+b : ready g = true
+hit :
+  (decide (J % g.modulus + j < g.modulus * 2 ^ tileFuel w g.modulus) &&
+        (smallWord J g.modulus g.factors).testBit ((J + j) % g.modulus) &&
+      decide (j < w)) =
+    true
+a : (smallWord J g.modulus g.factors).testBit ((J + j) % g.modulus) = true
+r : Nat := (J + j) % g.modulus
+s : FactorSeed
+hS : s ∈ g.factors
+hl : 1 < s.d
+hu : s.d < qAt J 0
+hd : s.d ∣ 25 + 24 * r
+divisor : s.d ∣ g.modulus
+⊢ (25 + 24 * ((J + j) % g.modulus % s.d)) % s.d = 0
+'CubicFactorBands.atomic_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorBands.small_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorBands.band_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicFactorBands.blocks_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicFactorBands.grouped_keeps' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicFactorBands.grouped_closed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicFactorBands.validFixture' depends on axioms: [propext]
+'CubicFactorBands.invalidPeriodRejected' depends on axioms: [propext]

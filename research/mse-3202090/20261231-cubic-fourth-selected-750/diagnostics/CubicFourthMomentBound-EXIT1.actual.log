@@ -1,0 +1,30 @@
+'CubicMoment675Recurrence.progress_sq_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.progress_sq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.translated_centered_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:136:13: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_zero, Int.zero_add] at h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicFourthMoment.fourth_rec_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.fourth_rec_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.scaled_centered_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.exact_rect_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.translated_numeric_check' does not depend on any axioms
+'CubicFourthMoment.rectangle_numeric_check' does not depend on any axioms
+<stdin>:202:16: error(lean.invalidField): Invalid field `trans`: The environment does not contain `Int.NonNeg.trans`, so it is not possible to project the field `trans` from an expression
+  hs
+of type `(s - 0).NonNeg`
+<stdin>:201:78: error: unsolved goals
+s m : Int
+hs : 0 ≤ s
+h : s ≤ m
+⊢ cube s ≤ cube m
+'_private._stdin.0.CubicFourthMomentBound.cap_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.CubicFourthMomentBound.cap_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMomentBound.width_comparison' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'_private._stdin.0.CubicFourthMomentBound.cap_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMomentBound.rectangular_width_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicFourthMomentBound.normalized_rect_example' does not depend on any axioms

@@ -1,0 +1,12 @@
+{
+  "source": "https://output.circle-artifacts.com/output/job/555016b4-1fc8-463b-b828-d8e7a30f7b81/artifacts/0/ci/deeper-645-geometry-first-20261231/verdicts/modules/module-status.json",
+  "bytes": 57314,
+  "sha256": "b5e8eddfa199fbda194ef8994017017b287e371990e965f6fc3acd96bab2b74f",
+  "standaloneAccepted": 41,
+  "allNamedAudits": 707,
+  "extraAxioms": [],
+  "finalAudit": [
+    "Cubic645FullAnalytic.q_upper_even_645"
+  ],
+  "providerJob": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/757/workflows/be5219f7-3915-4097-a013-4834b211a2e6/jobs/64/artifacts"
+}

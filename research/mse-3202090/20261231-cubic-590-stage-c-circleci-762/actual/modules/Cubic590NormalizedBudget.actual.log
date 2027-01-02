@@ -1,0 +1,91 @@
+Cubic590NormalizedBudget.lean:53:74: error: unsolved goals
+r : Fin 3
+K : ℕ
+hk : 9546 < K
+d : ℝ := ↑(table r 0) - ↑(table r 20)
+d0 : 0 ≤ d
+KP : 0 < ↑K
+KL : 9546 ≤ ↑K
+D : 0 < 2 * ↑K * 1000000
+orig : 20 * rowTotal r K ≤ ↑K ^ 2 * trapNum r + 40 * ↑K * (table r 0 - table r 20)
+h : 20 * ↑(rowTotal r K) ≤ ↑K ^ 2 * ↑(trapNum r) + 40 * ↑K * d
+b0 : ↑(rowTotal r K) ≤ (↑K ^ 2 * ↑(trapNum r) + 40 * ↑K * d) / 20
+b1 : ↑(rowTotal r K) / (2 * ↑K * 1000000) ≤ ↑K * (↑(trapNum r) / 40000000) + d / 1000000
+hscale : 1 ≤ ↑K / 9546
+hdebt : d / 1000000 * 1 ≤ d / 1000000 * (↑K / 9546)
+L : table r 0 = upper r ⟨0, ⋯⟩
+U : table r 20 = upper r ⟨20, ⋯⟩
+⊢ ↑(trapNum r) / 40000000 + (↑(upper r 0) - ↑(upper r 20)) / (1000000 * 9546) =
+    ↑(trapNum r) / 40000000 + (↑(upper r ⟨0, ⋯⟩) - ↑(upper r ⟨20, ⋯⟩)) / (1000000 * 9546)
+Cubic590NormalizedBudget.lean:62:26: error: Type mismatch: After simplification, term
+  hdebt
+ has type
+  d / 1000000 ≤ d / 1000000 * (↑K / 9546)
+but is expected to have type
+  ?m.449 ≤ ↑K * (↑(trapNum r) / 40000000)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Cubic590NormalizedBudget.lean:63:13: error: unsolved goals
+r : Fin 3
+K : ℕ
+hk : 9546 < K
+d : ℝ := ↑(table r 0) - ↑(table r 20)
+d0 : 0 ≤ d
+KP : 0 < ↑K
+KL : 9546 ≤ ↑K
+D : 0 < 2 * ↑K * 1000000
+orig : 20 * rowTotal r K ≤ ↑K ^ 2 * trapNum r + 40 * ↑K * (table r 0 - table r 20)
+h : 20 * ↑(rowTotal r K) ≤ ↑K ^ 2 * ↑(trapNum r) + 40 * ↑K * d
+b0 : ↑(rowTotal r K) ≤ (↑K ^ 2 * ↑(trapNum r) + 40 * ↑K * d) / 20
+b1 : ↑(rowTotal r K) / (2 * ↑K * 1000000) ≤ ↑K * (↑(trapNum r) / 40000000) + d / 1000000
+hscale : 1 ≤ ↑K / 9546
+hdebt : d / 1000000 * 1 ≤ d / 1000000 * (↑K / 9546)
+re : ↑(rowUpper r) = ↑(trapNum r) / 40000000 + d / (1000000 * 9546)
+⊢ ↑K * ↑(trapNum r) * (1 / 40000000) + ↑K * d * (1 / 9546000000) = ?m.456
+Cubic590NormalizedBudget.lean:61:4: error: invalid 'calc' step, left-hand side is
+  ?m.449 + d / 1000000 * (↑K / 9546) : ℝ
+but is expected to be
+  ↑K * (↑(trapNum r) / 40000000) + d / 1000000 : ℝ
+Cubic590NormalizedBudget.lean:108:26: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Cubic590NormalizedBudget.lean:108:26: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Cubic590NormalizedBudget.lean:116:2: warning: Unused tactic linter: `change ((↑((cols i).1.val * m + (cols i).2.val) : ℝ) - halfWidth R S m) = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Cubic590NormalizedBudget.lean:137:26: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Cubic590NormalizedBudget.lean:137:26: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Cubic590NormalizedBudget.lean:166:29: error: `ring_nf` made no progress on the goal
+Cubic590NormalizedBudget.lean:195:4: error: 'change' tactic failed, pattern
+  102 * ↑(List.map V xs).sum ≤ 36 * ↑R * ↑S * ↑(width R S m) ^ 2
+is not definitionally equal to target
+  102 * ↑(List.map V xs).sum ≤ 36 * n * W ^ 2
+Cubic590NormalizedBudget.lean:210:65: error: Type mismatch: After simplification, term
+  h
+ has type
+  68 * ↑(List.map U xs).sum ≤ n * (W * 35 + d * 33)
+but is expected to have type
+  ?m.529 * 68 ≤ ?m.530
+Cubic590NormalizedBudget.lean:222:66: error: Type mismatch: After simplification, term
+  j
+ has type
+  102 * ↑(List.map V xs).sum ≤ W ^ 2 * (n * 36)
+but is expected to have type
+  ?m.630 * 102 ≤ ?m.631
+'Cubic590NormalizedBudget.per_row_normalized' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590NormalizedBudget.actual_interp_sum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590NormalizedBudget.literal_centered_col_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormalizedBudget.vcol_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormalizedBudget.vcol_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormalizedBudget.ordered_column_moments' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590NormalizedBudget.ordered_column_penalty' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

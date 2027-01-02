@@ -1,0 +1,181 @@
+READY_FOR_EXACT_SOURCE_STREAM
+SOURCE_SHA256=511927d88b3dc7441ef957c754b9defd77002b54369111e1d86af49484bca075 BYTES=430608
+LEAN=4.33.1 THREADS=1 STDIN_ONLY LOCAL_TIMEOUT=115s GRACE=2s
+<stdin>:8893:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.cast_two_embedding`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:8896:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.cast_three_embedding`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:8899:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.cast_four_embedding`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:8909:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.conj_eval_int`:
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CubicOrderCore.integral_unit_packet (p q s H : Int) (m : Nat) (hq : q ≠ 0) (he : p * p * p - p + q = q ^ m)
+  (hs : s = 1 ∨ s = -1) (hd : p - s = q * H) (hm : m % 2 = 0) :
+  ∃ z w,
+    CubicOrderCore.mul q { a := p, b := -1, c := 0 } z = CubicOrderCore.pow q { a := -s, b := 1, c := 0 } m ∧
+      CubicOrderCore.mul q z w = CubicOrderCore.scalar 1 ∧
+        CubicOrderCore.norm q z = 1 ∧
+          q ∣ CubicOrderCore.norm q (CubicOrderCore.sub z (CubicOrderCore.scalar s)) ∧
+            q ∣ CubicOrderCore.norm q (CubicOrderCore.sub w (CubicOrderCore.scalar s))
+CubicActualConjugates750.construct_cubic_packet {E F : Type} [Lean.Grind.Field E] [Lean.Grind.Field F] [LE E] [LT E]
+  [Std.LawfulOrderLT E] [Std.IsLinearOrder E] [Lean.Grind.OrderedRing E] (rad : CubicCardano750.RealRadicals) (q : Nat)
+  (q750 : 750 ^ 3 ≤ ↑q) (φ : E → F) (hf : CubicScalarEmbedding.Embedding φ) (conj : F → F) (mag : F → E)
+  (hm : CubicFiniteMagnitude.Magnitude mag) (J : F) (cx : CubicActualConjugates750.ComplexOps φ conj mag J) :
+  Nonempty (CubicActualConjugates750.CubicRoots q φ mag)
+CubicActualRankAndCoefficients.actual_laurent_minor_complete {F : Type} [Lean.Grind.Field F] [LE F] [LT F]
+  [Std.LawfulOrderLT F] [Std.IsLinearOrder F] [Lean.Grind.OrderedRing F] {K L : Nat} (hL : 0 < L) (a1 a2 u s : F)
+  (m R S2 : Nat) (two : 2 ≠ 0) (hnat : Function.Injective fun a => ↑a) (h1 : a1 ≠ 0) (hu : 1 < u) (hs : s = 1 ∨ s = -1)
+  (ratio : a2 * (u * (u - s)) = (u + s) * (u + s)) (hms : S2 ≤ m) (hcard : (K - 1) * L < R * S2) :
+  ∃ cols,
+    Function.Injective cols ∧
+      CubicSyntheticRoots.numericDet
+          (fun i j => CubicActualSelectedMinor.laurentEntry hL CubicSyntheticRoots.pascalChoose a1 a2 m i (cols j))
+          (CubicNumericActualDet.completeChoices F (K * L)) ≠
+        0
+CubicClosedNormLink.same_centered_minor_norm_lower {F E : Type} [Lean.Grind.Field F] [Lean.Grind.Field E] [LE E] [LT E]
+  [Std.LawfulOrderLT E] [Std.IsLinearOrder E] [Lean.Grind.OrderedRing E] {K L R S : Nat} (hK : 0 < K) (hL : 0 < L)
+  (hR : 0 < R) (hS : 0 < S) (q : Nat) (s : Int) (U : CubicOrderCore.C) (m : Nat) (cols : Fin (K * L) → Fin R × Fin S)
+  (ci : Function.Injective cols) (a b : Nat) (ha : 0 < a) (hb : 0 < b)
+  (shape : ↑b ^ 2 * (↑R * ↑S) < 36 * ↑a ^ 2 * (↑K * ↑L)) (x y z : F) (hci : Function.Injective fun v => ↑v)
+  (hq0 : ↑q ≠ 0) (hq : ↑q % 2 = 1) (hs : s = 1 ∨ s = -1) (hx : x * x * x - x + ↑q = 0) (hy : y * y * y - y + ↑q = 0)
+  (hz : z * z * z - z + ↑q = 0) (hs1 : x + y + z = 0) (hs2 : x * y + x * z + y * z = -1) (hs3 : x * y * z = -↑q)
+  (hU : CubicOrderCore.norm (↑q) U = 1) (nz : CubicSameActualMinor.minorAt hL (↑q) s U m cols x ≠ 0)
+  (ell1 ell2 ell3 lam1 lam2 lam3 C : F) (exp : F → F) (he : CubicExponentialCentering.ExpLaws exp) (mag : F → E)
+  (hm : CubicFiniteMagnitude.Magnitude mag) (two : 2 ≠ 0) (hnat : Function.Injective fun t => ↑t)
+  (l1 : exp (↑m * ell1 - lam1) = CubicActualRootValues.alphaOne (↑q) U x)
+  (l2 : exp (↑m * ell2 - lam2) = CubicActualRootValues.alphaOne (↑q) U y)
+  (l3 : exp (↑m * ell3 - lam3) = CubicActualRootValues.alphaOne (↑q) U z)
+  (t1 : exp ell1 = CubicActualRootValues.alphaTwo (↑q) s x) (t2 : exp ell2 = CubicActualRootValues.alphaTwo (↑q) s y)
+  (t3 : exp ell3 = CubicActualRootValues.alphaTwo (↑q) s z) :
+  ∃ D,
+    b * D < a * (K * L) * L * S ∧
+      1 ≤
+        ↑q ^ (2 * D) *
+          (mag (CubicClosedNormLink.centeredAt hL exp ell1 lam1 C m cols) *
+              mag (CubicClosedNormLink.centeredAt hL exp ell2 lam2 C m cols) *
+            mag (CubicClosedNormLink.centeredAt hL exp ell3 lam3 C m cols))
+CubicCanonicalArchMajorant.canonical_centered_arch_bound {F E : Type} [Lean.Grind.Field F] [Lean.Grind.Field E] [LE E]
+  [LT E] [Std.LawfulOrderLT E] [Std.IsLinearOrder E] [Lean.Grind.OrderedRing E] {K L R S : Nat} (hK : 0 < K)
+  (hL : 0 < L) (hR : 0 < R) (hS : 0 < S) (cols : Fin (K * L) → Fin R × Fin S) (hc : Function.Injective cols) (a b : Nat)
+  (ha : 0 < a) (hb : 0 < b) (shape : ↑b ^ 2 * (↑R * ↑S) < 36 * ↑a ^ 2 * (↑K * ↑L)) (mag : F → E)
+  (hm : CubicFiniteMagnitude.Magnitude mag) (exp : F → F) (he : CubicExponentialCentering.ExpLaws exp)
+  (hTaylor : CubicDeterminantLimit.TaylorHypothesis mag exp) (realExp : E → E)
+  (hr : CubicCanonicalArchMajorant.ScalarMajorant realExp) (m : Nat) (ell lam C : F) (two : 2 ≠ 0)
+  (hnat : Function.Injective fun v => ↑v) (q V : E) (hq : 1 < q) (V0 : 0 ≤ V)
+  (poly :
+    ∀ (p : CubicPermutationWindow.SignedPermutation (K * L)),
+      p ∈ CubicCompletePermutations.completePerms (K * L) →
+        (List.map
+              (fun i =>
+                mag (CubicCanonicalArchMajorant.centerW m C cols (p.fn i)) ^ CubicCanonicalArchCapacity.rowDegree i *
+                  (↑(CubicDeterminantConstants.fac (CubicCanonicalArchCapacity.rowDegree i)))⁻¹)
+              (List.finRange (K * L))).prod ≤
+          V) :
+  q ^ CubicActualMajorant.gapThreshold (K * L) *
+      mag
+        (CubicSyntheticRoots.numericDet (CubicExponentialCentering.centeredExpArray hL exp ell lam C 1 1 m cols)
+          (CubicNumericActualDet.completeChoices F (K * L))) ≤
+    ↑(CubicDeterminantConstants.fac (K * L)) *
+      (V * (q ^ 160000) ^ (List.map CubicCanonicalArchCapacity.rowDegree (List.finRange (K * L))).sum *
+          realExp
+            (q ^ 160000 *
+              (mag ell *
+                (↑m * CubicArchArgumentBridge.geometricG a b K L R + CubicArchArgumentBridge.geometricG a b K L S))) *
+        realExp (q ^ (82400 * (K * L)) * (mag lam * CubicArchArgumentBridge.geometricG a b K L R)))
+<stdin>:9428:28: warning: This simp argument is unused:
+  Int.natCast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phaseWeighted, phaseDelta, phaseTop, phaseBottom, List.map_cons, List.sum_cons, List.filter_cons,
+    h0] at step ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:9587:44: warning: This simp argument is unused:
+  Int.add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.sum_cons, Int.add_left_comm, Int.add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:9587:76: warning: This simp argument is unused:
+  Int.add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.sum_cons, Int.add_assoc, Int.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Cubic645Window.exponent_cast_is_quantile' depends on axioms: [propext]
+'Cubic645Window.actual_quantile_laurent_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCanonicalNorm.actual_quantile_canonical_minor_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:9863:4: error: Type mismatch: After simplification, term
+  cap
+ has type
+  @LT.lt Int Int.instLTInt (250 * ↑D) (247 * (6 * ↑K * ↑S))
+but is expected to have type
+  @LT.lt Int Int.instLTInt (↑250 * ↑D) (↑247 * (↑6 * ↑K * ↑S))
+'CubicSameActualMinor.exact_same_minor_norm_645' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSameActualMinor.same_minor_magnitude_lower_645' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CubicClosedNormLink.same_centered_minor_norm_lower_645' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+<stdin>:9955:54: error: unsolved goals
+K R S : Nat
+cols : Fin (K * 6) → Fin R × Fin S
+p : SignedPermutation (K * 6)
+h : ∀ (d : Int), 2 * d - 6 + 1 = 2 * d - 5
+⊢ (List.map (fun i => (2 * ↑(↑i % 6) - ↑6 + 1) * ↑↑(cols (p.fn i)).fst) (List.finRange (K * 6))).sum =
+    (List.map (fun i => (2 * ↑(↑i % 6) - 5) * ↑↑(cols (p.fn i)).fst) (List.finRange (K * 6))).sum
+<stdin>:9957:87: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [doubledCenter, actual_weighted_first, phaseWeighted, canonicalPhase, rowPhase]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:9984:4: error: Type mismatch: After simplification, term
+  z
+ has type
+  @LT.lt Int Int.instLTInt (1500 * ↑(doubledCenter 6 rowPhase (fun j => ↑(cols j).fst) p).natAbs)
+    (247 * (↑K * 6) * 6 * ↑R)
+but is expected to have type
+  @LT.lt Int Int.instLTInt (↑1500 * ↑(doubledCenter 6 rowPhase r p).natAbs) (↑247 * (↑K * ↑6) * ↑6 * ↑R)
+'Cubic645JointArch.doubledCenter_first_645' depends on axioms: [propext, sorryAx, Quot.sound]
+'Cubic645JointArch.quantile_phase_dot_first' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645JointArch.quantile_error_argument' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645JointArch.joint_centered_arch_645' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT=1 WALL_NS=104660114300

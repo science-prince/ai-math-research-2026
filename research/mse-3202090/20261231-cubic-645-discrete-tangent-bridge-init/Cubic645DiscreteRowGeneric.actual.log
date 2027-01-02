@@ -1,0 +1,6 @@
+INPUT_SHA256=f364b481150d6c20511fd3c8e4ee621b6b42a22161e4895af1c35dca44c8fd7f
+'Cubic645DiscreteRow.finiteSum_add' depends on axioms: [propext]
+'Cubic645DiscreteRow.finiteSum_blocks' depends on axioms: [propext]
+'Cubic645DiscreteRow.finiteSum_shift' depends on axioms: [propext, Quot.sound]
+'Cubic645DiscreteRow.midpoint_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACTUAL_EXIT=0 NANOSEC=2318111051

@@ -1,0 +1,12 @@
+[eval]:21
+ return [val,val.a(term.m(h).dby(q(113).m(one.s(h)))];
+                                                   ^
+Expected ',', got ']'
+
+SyntaxError: missing ) after argument list
+    at makeContextifyScript (node:internal/vm:194:14)
+    at compileScript (node:internal/process/execution:388:10)
+    at evalTypeScript (node:internal/process/execution:260:22)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.24.0

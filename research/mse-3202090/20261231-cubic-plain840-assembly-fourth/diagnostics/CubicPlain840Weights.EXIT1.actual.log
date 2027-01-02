@@ -1,0 +1,16 @@
+CubicPlain840Weights.lean:107:4: error: Type mismatch: After simplification, term
+  congrArg (fun y => ↑js.sum * Real.log x - y) le
+ has type
+  @Eq ℝ
+    (↑(List.map rowDegree (List.finRange (K * 6))).sum * Real.log x -
+      (List.map (fun i => Real.log ↑(rowDegree i).factorial) (List.finRange (K * 6))).sum)
+    (↑(List.map rowDegree (List.finRange (K * 6))).sum * Real.log x -
+      ↑6 * CubicLogFactorial.nsum (fun j => Real.log ↑j.factorial) K)
+but is expected to have type
+  @Eq ℝ
+    (↑(List.map rowDegree (List.finRange (K * 6))).sum * Real.log x -
+      (List.map (fun x => Real.log ↑(rowDegree x).factorial) (List.finRange (K * 6))).sum)
+    (↑(List.map rowDegree (List.finRange (K * 6))).sum * Real.log x -
+      6 * CubicLogFactorial.nsum (fun j => Real.log ↑j.factorial) K)
+'CubicPlain840Weights.degree_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Weights.polynomial_normalized_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

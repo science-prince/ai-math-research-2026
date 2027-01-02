@@ -1,0 +1,8 @@
+'CubicFactorBands.atomic_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorBands.small_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorBands.band_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorBands.blocks_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorBands.grouped_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorBands.grouped_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFactorBands.validFixture' depends on axioms: [propext]
+'CubicFactorBands.invalidPeriodRejected' depends on axioms: [propext]

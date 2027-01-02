@@ -1,0 +1,19 @@
+SOURCE_SHA256 58ccd14f7774a0b17d71bc9a2a0aebe258b86fab319d6f7c410297111aa2d75e 1013
+<stdin>:8:2: error: Type mismatch: After simplification, term
+  GG
+ has type
+  @LT.lt Int Int.instLTInt (100000000 * ↑R * ↑Strue) (102858837 * (↑K * 6))
+but is expected to have type
+  @LT.lt Int Int.instLTInt (100000000 * ↑R * ↑Strue) (102858837 * (↑K * ↑6))
+<stdin>:18:62: error(lean.unknownIdentifier): Unknown identifier `sub_neg_eq_add`
+<stdin>:18:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq Int (↑p + 1) (↑q * ↑J)
+but is expected to have type
+  @Eq Int (↑p - -1) (↑q * ↑J)
+'Cubic645SuffixCastFixtures.density_cast' depends on axioms: [sorryAx]
+'Cubic645SuffixCastFixtures.sign_natSub_cast' depends on axioms: [propext]
+'Cubic645SuffixCastFixtures.sign_natAdd_cast' depends on axioms: [sorryAx]
+'Cubic645SuffixCastFixtures.odd_nat_int_cast' depends on axioms: [propext, Quot.sound]
+EXIT 1 WALL_NS 1015287260

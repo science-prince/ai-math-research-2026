@@ -1,0 +1,3 @@
+'PrimeCoarse302.exactWordKeyLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCoarse302.wholeGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCoarse302.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]

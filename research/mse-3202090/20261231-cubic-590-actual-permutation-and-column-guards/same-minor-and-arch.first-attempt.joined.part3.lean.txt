@@ -1,0 +1,2036 @@
+ds with
+  | nil => exact List.nodup_nil
+  | cons p ds ih =>
+    obtain ⟨a,b⟩ := p
+    obtain ⟨nf,nt⟩ := List.nodup_cons.mp hn
+    have hd := ih nt
+    by_cases e : b=c
+    · subst b
+      simp only [layer,if_true]
+      exact List.nodup_cons.mpr ⟨fun h=>nf ((mem_layer c a ds).mp h),hd⟩
+    · simpa only [layer,e,if_false] using hd
+
+theorem layer_budgets (ds : List (Nat×Nat)) :
+    (layer 0 ds).length+(layer 1 ds).length≤ds.length ∧
+    (layer 0 ds).sum+(layer 1 ds).sum≤(ds.map Prod.fst).sum ∧
+    2*ds.length≤(ds.map Prod.snd).sum+2*(layer 0 ds).length+(layer 1 ds).length := by
+  induction ds with
+  | nil => decide
+  | cons p ds ih =>
+    obtain ⟨a,b⟩ := p
+    by_cases h0 : b=0
+    · subst b
+      simp only [layer,if_true,Nat.zero_ne_one,if_false,List.length_cons,
+        List.map_cons,List.sum_cons,Nat.zero_add]
+      omega
+    · by_cases h1 : b=1
+      · subst b
+        simp only [layer,if_true,Nat.one_ne_zero,if_false,List.length_cons,
+          List.map_cons,List.sum_cons]
+        omega
+      · simp only [layer,h0,h1,if_false,List.length_cons,List.map_cons,List.sum_cons]
+        omega
+
+theorem scaled_two_layer_identity (n h0 h1 : Int) :
+    2*(80000*(h0^2+h1^2)+82400*n*(h1+2*(n-h0-h1))-70591*n^2) =
+      (400*h0-303*n)^2+(400*h1-97*n)^2+87200*n*(n-h0-h1) := by
+  grind only
+
+theorem scaled_two_layer_weight (n h0 h1 d0 d1 d e : Int)
+    (hn : 0≤n) (hs : h0+h1≤n) (hd : d0+d1≤d) (he : h1+2*(n-h0-h1)≤e)
+    (h0d : h0^2≤2*d0+h0) (h1d : h1^2≤2*d1+h1) :
+    70591*n^2≤160000*d+82400*n*e+80000*n := by
+  have e0 := scaled_two_layer_identity n h0 h1
+  have sq1 := Int.sq_nonneg (400*h0-303*n)
+  have sq2 := Int.sq_nonneg (400*h1-97*n)
+  have rem : 0≤87200*n*(n-h0-h1) :=
+    Int.mul_nonneg (Int.mul_nonneg (by decide) hn) (by omega)
+  have bl : 70591*n^2≤80000*(h0^2+h1^2)+82400*n*(h1+2*(n-h0-h1)) := by omega
+  have w0 : h0^2+h1^2≤2*d+n := by omega
+  have w1 := Int.mul_le_mul_of_nonneg_left w0 (by decide : (0:Int)≤80000)
+  have w2 := Int.mul_le_mul_of_nonneg_left he
+    (Int.mul_nonneg (by decide : (0:Int)≤82400) hn)
+  have e1 : 80000*(2*d+n)=160000*d+80000*n := by grind only
+  rw [e1] at w1
+  omega
+
+/-- The weighted distinct-pair support gap, multiplied by 160000. -/
+theorem distinct_pairs_have_weight (ds : List (Nat×Nat)) (hn : ds.Nodup) :
+    70591*ds.length^2 ≤
+      160000*(ds.map Prod.fst).sum+82400*ds.length*(ds.map Prod.snd).sum+80000*ds.length := by
+  obtain ⟨hs,hd,he⟩ := layer_budgets ds
+  let n := ds.length
+  let r0 := (layer 0 ds).length
+  let r1 := (layer 1 ds).length
+  let d := (ds.map Prod.fst).sum
+  let e := (ds.map Prod.snd).sum
+  let d0 := (layer 0 ds).sum
+  let d1 := (layer 1 ds).sum
+  have h0 := distinct_orders_weight (layer 0 ds) (layer_nodup 0 ds hn)
+  have h1 := distinct_orders_weight (layer 1 ds) (layer_nodup 1 ds hn)
+  change r0+r1≤n at hs
+  change d0+d1≤d at hd
+  change 2*n≤e+2*r0+r1 at he
+  change 2*d0+r0≥r0*r0 at h0
+  change 2*d1+r1≥r1*r1 at h1
+  have z := scaled_two_layer_weight n r0 r1 d0 d1 d e (by omega) (by omega) (by omega)
+    (by omega)
+    (by rw [Int.pow_succ,Int.pow_one,←Int.natCast_mul]; omega)
+    (by rw [Int.pow_succ,Int.pow_one,←Int.natCast_mul]; omega)
+  change 70591*n^2≤160000*d+82400*n*e+80000*n
+  rw [←Int.ofNat_le]
+  simpa only [Int.natCast_add,Int.natCast_mul,Int.natCast_pow,show ((70591:Nat):Int)=70591 by rfl,
+    show ((160000:Nat):Int)=160000 by rfl,show ((82400:Nat):Int)=82400 by rfl,
+    show ((80000:Nat):Int)=80000 by rfl] using z
+
+
+section Coefficients
+
+variable {F J : Type} [Field F]
+attribute [local instance] Semiring.natCast
+
+def bivariateRowWeight (m a b : F) (k d c : Nat) : F :=
+  taylorRowWeight m a k d * (b^c*((fac c:F)⁻¹))
+
+def normalizedBivariateRows {n : Nat} (z r : J→F) (ds cs : List Nat) :
+    Fin n→J→F := fun i j => z j^(degAt ds i)*r j^(degAt cs i)
+
+def bivariateRows {n : Nat} (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : J→F) (ds cs : List Nat) : Fin n→J→F :=
+  scaleSeriesRows (fun i => bivariateRowWeight m (a i) (b i) (k i) (degAt ds i) (degAt cs i))
+    (normalizedBivariateRows z r ds cs)
+
+theorem pair_degree_sum {n D C : Nat} (ds cs : List Nat)
+    (hd : ds∈degreeCompositions n D) (hc : cs∈degreeCompositions n C)
+    (inj : Function.Injective (fun i : Fin n => (degAt ds i,degAt cs i))) :
+    70591*n^2≤160000*D+82400*n*C+80000*n := by
+  let ps := (List.finRange n).map (fun i =>(degAt ds i,degAt cs i))
+  have pd : ps.Nodup := by
+    rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+    exact (List.nodup_iff_pairwise_ne.mp (List.nodup_finRange n)).imp (fun h e=>h (inj e))
+  have b := distinct_pairs_have_weight ps pd
+  obtain ⟨dl,dv⟩ := (mem_degreeCompositions n D ds).mp hd
+  obtain ⟨cl,cv⟩ := (mem_degreeCompositions n C cs).mp hc
+  simpa only [ps,List.length_map,List.length_finRange,List.map_map,Function.comp_def,
+    degree_vector_list n ds dl,degree_vector_list n cs cl,dv,cv] using b
+
+theorem bivariate_term_zero {n D C : Nat} (det : (Fin n → J → F) → F)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : J→F) (ds cs : List Nat)
+    (hd : ds∈degreeCompositions n D) (hc : cs∈degreeCompositions n C)
+    (low : 160000*D+82400*n*C+80000*n<70591*n^2)
+    (alt : ∀ M : Fin n→J→F, ∀ i j, i≠j → (∀ t, M i t=M j t) → det M=0)
+    (scale : ∀ M : Fin n→J→F, ∀ w : Fin n→F,det M=0 → det (scaleSeriesRows w M)=0) :
+    det (bivariateRows m a b k z r ds cs)=0 := by
+  unfold bivariateRows
+  apply scale
+  apply Classical.byContradiction
+  intro hz
+  have inj : Function.Injective (fun i : Fin n =>(degAt ds i,degAt cs i)) := by
+    intro i j e
+    apply Classical.byContradiction
+    intro neq
+    apply hz
+    apply alt _ _ _ neq
+    intro t
+    have e0 : degAt ds i=degAt ds j := congrArg Prod.fst e
+    have e1 : degAt cs i=degAt cs j := congrArg Prod.snd e
+    simp only [normalizedBivariateRows,e0,e1]
+  exact Nat.not_lt_of_le (pair_degree_sum ds cs hd hc inj) low
+
+def finiteBivarCoefficient {n : Nat} (det : (Fin n→J→F)→F) (m : F)
+    (a b : Fin n→F) (k : Fin n→Nat) (z r : J→F) (D C : Nat) : F :=
+  ((degreeCompositions n D).map (fun ds =>
+    ((degreeCompositions n C).map (fun cs => det (bivariateRows m a b k z r ds cs))).sum)).sum
+
+theorem sum_of_zero_terms {I : Type} (xs : List I) (f : I→F) (h : ∀ i∈xs,f i=0) :
+    (xs.map f).sum=0 := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih =>
+    rw [List.map_cons,List.sum_cons,h a List.mem_cons_self,ih (fun i e=>h i (List.mem_cons_of_mem a e))]
+    exact Semiring.add_zero _
+
+/-- Actual finite bivariate Cauchy coefficient below the weighted gap. -/
+theorem finiteBivarCoefficient_zero {n : Nat} (det : (Fin n → J → F) → F)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : J→F) (D C : Nat)
+    (low : 160000*D+82400*n*C+80000*n<70591*n^2)
+    (alt : ∀ M : Fin n→J→F, ∀ i j, i≠j → (∀ t, M i t=M j t) → det M=0)
+    (scale : ∀ M : Fin n→J→F, ∀ w : Fin n→F,det M=0 → det (scaleSeriesRows w M)=0) :
+    finiteBivarCoefficient det m a b k z r D C=0 := by
+  unfold finiteBivarCoefficient
+  apply sum_of_zero_terms
+  intro ds hd
+  apply sum_of_zero_terms
+  intro cs hc
+  exact bivariate_term_zero det m a b k z r ds cs hd hc low alt scale
+
+end Coefficients
+
+def twentyBandGain : Rat :=
+  ((List.range 18).map (fun j =>
+    let h := j+2
+    ((natRat h/20-8/100)^2-3/100000)/(natRat (h+1)))).sum
+
+theorem exact_twenty_band_gain : twentyBandGain = (70699958039:Rat)/221707200000 := by
+  decide +kernel
+
+theorem twenty_band_gain_gt : (315:Rat)/1000<twentyBandGain := by
+  rw [exact_twenty_band_gain]
+  decide +kernel
+
+theorem exact_bivariate_sigma :
+    1-(1-(103:Rat)/200)^2/2=(70591:Rat)/80000 := by decide +kernel
+
+end CubicBivariateTaylor
+
+
+
+
+namespace CubicActualRankAndCoefficients
+
+open Lean.Grind Std CubicDeterminantElimination CubicDeterminantListLaws CubicNumericActualDet
+attribute [local instance] Lean.Grind.Semiring.natCast
+
+variable {F : Type} [Field F]
+
+theorem complete_numeric_det_zero_left_null (d : Nat) (M : Fin d→Fin d→F)
+    (two : (2:F)≠0)
+    (h : CubicSyntheticRoots.numericDet M (completeChoices F d)=0) :
+    ∃ v : Fin d→F, (∃ j,v j≠0) ∧
+      ∀ j,((List.finRange d).map (fun i=>v i*M i j)).sum=0 := by
+  rw [complete_numeric_det_eq] at h
+  exact determinant_zero_has_left_null M two h
+
+theorem actual_bivariate_complete_determinant_zero {n : Nat}
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F) (D C : Nat)
+    (two : (2:F)≠0)
+    (low : 160000*D+82400*n*C+80000*n<70591*n^2) :
+    CubicBivariateTaylor.finiteBivarCoefficient
+      (fun M=>CubicSyntheticRoots.numericDet M (completeChoices F n)) m a b k z r D C=0 := by
+  apply CubicBivariateTaylor.finiteBivarCoefficient_zero _ _ _ _ _ _ _ _ _ low
+  · intro M i j ne e
+    exact complete_numeric_det_equal_rows M i j ne two e
+  · intro M v hv
+    exact complete_numeric_det_row_scaled_zero v M hv
+
+variable [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F]
+
+/-- The literal Laurent/binomial array has a nonzero square minor for
+    the actual finite signed list. There are no abstract determinant-law
+    arguments. The ordered-real and grid/size bounds are still hypotheses. -/
+theorem actual_laurent_minor_complete {K L : Nat} (hL : 0<L) (a1 a2 u s : F)
+    (m R S2 : Nat)
+    (two : (2:F)≠0) (hnat : Function.Injective fun a : Nat=>(a:F))
+    (h1 : a1≠0) (hu : 1<u) (hs : s=1 ∨ s= -1)
+    (ratio : a2*(u*(u-s))=(u+s)*(u+s))
+    (hms : S2≤m) (hcard : (K-1)*L<R*S2) :
+    ∃ cols : Fin (K*L)→Fin R×Fin (S2+L-1), Function.Injective cols ∧
+      CubicSyntheticRoots.numericDet
+        (fun i j=>CubicActualSelectedMinor.laurentEntry hL CubicSyntheticRoots.pascalChoose a1 a2 m i (cols j))
+        (completeChoices F (K*L))≠0 := by
+  exact CubicActualSelectedMinor.actual_laurent_minor hL CubicSyntheticRoots.pascalChoose
+    (fun n=>by simp [CubicSyntheticRoots.pascalChoose])
+    (fun _=>rfl) (fun _ _=>rfl)
+    a1 a2 u s m R S2 (completeChoices F) hnat h1 hu hs ratio hms hcard
+    (fun d M h=>complete_numeric_det_zero_left_null d M two h)
+    (fun _ M v hn kn=>complete_numeric_det_right_null M v two hn kn)
+
+
+end CubicActualRankAndCoefficients
+
+namespace CubicTriangularDeterminant
+
+open Lean.Grind CubicDeterminantListLaws CubicDeterminantElimination CubicCompletePermutations
+
+variable {F : Type} [Field F]
+
+def sparseRowCombo {n : Nat} (M : Fin n→Fin n→F) (ts : List (Fin n×F)) (j : Fin n) : F :=
+  (ts.map (fun t=>t.2*M t.1 j)).sum
+
+theorem determinant_replace_sparse_row {n : Nat} (M : Fin n→Fin n→F) (i : Fin n)
+    (ts : List (Fin n×F)) :
+    listDet (replaceRow M i (sparseRowCombo M ts)) =
+      (ts.map (fun t=>t.2*listDet (replaceRow M i (M t.1)))).sum := by
+  unfold listDet
+  have e : ((enumPermLists n).map (rowWordTerm (replaceRow M i (sparseRowCombo M ts)))).sum =
+      ((enumPermLists n).map (fun xs=>(ts.map (fun t=>
+        (t.2*M t.1 ((xs[i.val]?).getD i))*rowResidual M i xs)).sum)).sum := by
+    apply congrArg (fun l : List F=>l.sum)
+    apply List.map_congr_left
+    intro xs _
+    rw [row_replace_factor]
+    exact (sum_map_mul_right _ _ _).symm
+  rw [e,sum_exchange]
+  apply congrArg (fun l:List F=>l.sum)
+  apply List.map_congr_left
+  intro t ht
+  rw [←sum_map_mul_left]
+  apply congrArg (fun l:List F=>l.sum)
+  apply List.map_congr_left
+  intro xs hx
+  rw [row_replace_factor]
+  grind only
+
+theorem determinant_add_sparse_others {n : Nat} (M : Fin n→Fin n→F) (i : Fin n)
+    (ts : List (Fin n×F)) (h2 : (2:F)≠0) (h : ∀ p∈ts,p.1≠i) :
+    listDet (replaceRow M i (fun j=>M i j+sparseRowCombo M ts j))=listDet M := by
+  rw [replace_row_add,determinant_replace_sparse_row]
+  have sm : (ts.map (fun t=>t.2*listDet (replaceRow M i (M t.1)))).sum=0 := by
+    apply sum_map_all_zero
+    intro p hp
+    have ep : ∀ j, replaceRow M i (M p.1) i j=replaceRow M i (M p.1) p.1 j := by
+      intro j
+      simp [replaceRow,h p hp]
+    rw [canonical_det_equal_row_zero _ _ _ (Ne.symm (h p hp)) h2 ep,Semiring.mul_zero]
+  have ident : replaceRow M i (M i)=M := by
+    funext j k
+    by_cases e : j=i
+    · subst j; simp [replaceRow]
+    · simp [replaceRow,e]
+  rw [sm,ident,Semiring.add_zero]
+
+def mixRows {n : Nat} (A B : Fin n→Fin n→F) (k : Nat) : Fin n→Fin n→F :=
+  fun i j=>if i.val<k then A i j else B i j
+
+/-- Unit lower-triangular replacement uses exactly the earlier old rows.
+    The proof changes rows from the greatest index to the least. -/
+theorem determinant_unit_triangular {n : Nat} (A B : Fin n→Fin n→F)
+    (h2 : (2:F)≠0)
+    (h : ∀ i,∃ ts : List (Fin n×F),(∀ t∈ts,t.1.val<i.val) ∧
+      ∀ j,B i j=A i j+sparseRowCombo A ts j) :
+    listDet B=listDet A := by
+  have proc (k : Nat) (hk : k≤n) : listDet (mixRows A B k)=listDet B := by
+    induction k with
+    | zero =>
+      have e : mixRows A B 0=B := by funext i j; simp [mixRows]
+      rw [e]
+    | succ k ih =>
+      let i : Fin n := ⟨k,by omega⟩
+      let M := mixRows A B (k+1)
+      obtain ⟨ts,orig,eq⟩ := h i
+      have im : ∀ j,M i j=A i j := by
+        intro j
+        simp [M,mixRows,i]
+      have prev : ∀ p∈ts,∀ j,M p.1 j=A p.1 j := by
+        intro p pp j
+        have z := orig p pp
+        change p.1.val<k at z
+        have z' : p.1.val<k+1 := by omega
+        simp [M,mixRows,z']
+      have c : ∀ j,sparseRowCombo A ts j=sparseRowCombo M ts j := by
+        intro j
+        unfold sparseRowCombo
+        apply congrArg (fun p : List F=>p.sum)
+        apply List.map_congr_left
+        intro p pp
+        rw [prev p pp]
+      have r : (B i : Fin n→F)=fun j=>M i j+sparseRowCombo M ts j := by
+        funext j
+        rw [eq,im,c]
+      have u : mixRows A B k=replaceRow M i (B i) := by
+        funext j t
+        by_cases g : j=i
+        · subst j
+          simp [mixRows,replaceRow,i]
+        · have z : j.val≠k := fun q=>g (Fin.ext q)
+          have zz : j.val<k+1 ↔ j.val<k := by omega
+          simp [M,mixRows,replaceRow,g,zz]
+      have det := determinant_add_sparse_others M i ts h2
+        (fun p pp e=>Nat.ne_of_lt (orig p pp) (congrArg Fin.val e))
+      have rev : listDet (mixRows A B k)=listDet M := by
+        rw [u,r,det]
+      exact rev.symm.trans (ih (by omega))
+  have e : mixRows A B n=A := by
+    funext i j
+    simp [mixRows,i.isLt]
+  have z := proc n (Nat.le_refl _)
+  rwa [e,eq_comm] at z
+
+
+end CubicTriangularDeterminant
+
+namespace CubicBinomialTriangularSpan
+open Lean.Grind CubicSyntheticRoots
+attribute [local instance] Semiring.natCast
+
+variable {F : Type} [Field F]
+
+theorem ev_append_zero (x : F) (p : List F) : ev x (p++[0])=ev x p := by
+  induction p with
+  | nil => simp only [List.nil_append,ev,Semiring.mul_zero,Semiring.add_zero]
+  | cons a p ih => simp only [List.cons_append,ev,ih]
+
+theorem ev_drop_zero_leading (x : F) (p : List F) (pn : p≠[]) (h : leading p=0) :
+    ev x p.dropLast=ev x p := by
+  have g : p.getLast pn=0 := by
+    simpa only [leading,List.getLast?_eq_some_getLast pn,Option.getD_some] using h
+  calc
+    _ = ev x (p.dropLast++[0]) := (ev_append_zero x _).symm
+    _ = _ := by rw [←g,List.dropLast_concat_getLast pn]
+
+theorem basis_spans_dense_polynomials (n : Nat) (p : List F) (pl : p.length=n)
+    (hn : Function.Injective fun a : Nat=>(a:F)) :
+    ∃ w : Fin n→F, ∀ x, ev x (binCombo n w)=ev x p := by
+  induction n generalizing p with
+  | zero =>
+    have z := List.length_eq_zero_iff.mp pl
+    subst p
+    exact ⟨Fin.elim0,fun _=>rfl⟩
+  | succ n ih =>
+    let bp := (binPoly n : List F)
+    let a := leading p * (leading bp)⁻¹
+    let q := dpadd p (dpscale (-a) bp)
+    have bl : bp.length=n+1 := binPoly_len n
+    have ql : q.length=n+1 := by simp only [q,len_dpadd,pl,dpscale,List.length_map,bl,Nat.max_self]
+    have bn : leading bp≠0 := binPoly_leading n hn
+    have aq : a*leading bp=leading p := by
+      unfold a
+      rw [Semiring.mul_assoc,Field.inv_mul_cancel bn,Semiring.mul_one]
+    have qz : leading q=0 := by
+      unfold q
+      rw [leading_dpadd_equal _ _ (by simp only [pl,dpscale,List.length_map,bl]),leading_dpscale]
+      grind only
+    have wne : q≠[] := by
+      intro z
+      simp [z] at ql
+    obtain ⟨w,hw⟩ := ih q.dropLast (by simp only [List.length_dropLast,ql,Nat.add_sub_cancel]) 
+    let c : Fin (n+1)→F := Fin.lastCases a w
+    refine ⟨c,?_⟩
+    intro x
+    have tail : (fun i : Fin n=>c i.castSucc)=w := by
+      funext i
+      simp [c]
+    have la : c (Fin.last n)=a := by simp [c]
+    rw [binCombo,ev_dpadd,ev_dpscale,tail,la,hw,ev_drop_zero_leading _ _ wne qz]
+    change ev x q+a*ev x bp=ev x p
+    unfold q
+    rw [ev_dpadd,ev_dpscale]
+    grind only
+
+def linPower (c : F) : Nat→List F
+  | 0 => [1]
+  | n+1 => dpmul [c,1] (linPower c n)
+
+theorem lin_power_length (c : F) (n : Nat) : (linPower c n).length=n+1 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    have ne : linPower c n≠[] := by intro e; simp [e] at ih
+    rw [linPower,len_dpmul _ _ (by simp) ne,ih]
+    simp; omega
+
+theorem lin_power_leading (c : F) (n : Nat) : leading (linPower c n)=1 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    have nz : linPower c n≠[] := by
+      intro z
+      have l := lin_power_length c n
+      simp [z] at l
+    rw [linPower,leading_dpmul _ _ (by simp) nz,ih]
+    change (1:F)*1=1
+    exact Semiring.one_mul _
+
+theorem lin_power_ev (c x : F) (n : Nat) : ev x (linPower c n)=(x+c)^n := by
+  induction n with
+  | zero => simp only [linPower,ev,Semiring.mul_zero,Semiring.add_zero,Semiring.pow_zero]
+  | succ n ih =>
+    rw [linPower,ev_dpmul,ih,Semiring.pow_succ]
+    simp only [ev,Semiring.mul_zero,Semiring.add_zero,Semiring.mul_one]
+    grind only
+
+theorem binPoly_leading_factorial (n : Nat) :
+    leading (binPoly n : List F)=((CubicDeterminantConstants.fac n:Nat):F)⁻¹ := by
+  induction n with
+  | zero =>
+    change (1:F)=((1:Nat):F)⁻¹
+    rw [Semiring.natCast_one,Field.inv_one]
+  | succ n ih =>
+    have p : (binPoly n : List F)≠[] := by
+      intro z
+      have l := (binPoly_len n : (binPoly n : List F).length=n+1)
+      simp [z] at l
+    rw [binPoly,leading_dpscale,leading_dpmul _ _ (by simp) p,ih,
+      CubicDeterminantConstants.fac,Semiring.natCast_mul,Field.inv_mul]
+    change _*((1:F)*_)=_
+    rw [Semiring.one_mul]
+
+def centeredMonomial (c : F) (k : Nat) : List F :=
+  dpscale (((CubicDeterminantConstants.fac k:Nat):F)⁻¹) (linPower (-c) k)
+
+theorem centered_monomial_evaluation (c x : F) (k : Nat) :
+    ev x (centeredMonomial c k)=((CubicDeterminantConstants.fac k:Nat):F)⁻¹*(x-c)^k := by
+  rw [centeredMonomial,ev_dpscale,lin_power_ev]
+  have e : x + (-c)=x-c := by grind only
+  rw [e]
+
+/-- The normalized shifted monomial and the actual binomial polynomial
+    differ by a combination of strictly smaller binomial basis members. -/
+theorem centered_monomial_triangular (c : F) (k : Nat)
+    (hn : Function.Injective fun a : Nat=>(a:F)) :
+    ∃ v : Fin k→F, ∀ x,ev x (centeredMonomial c k)=ev x (binPoly k)+ev x (binCombo k v) := by
+  let p := centeredMonomial c k
+  let b := (binPoly k:List F)
+  let d := dpadd p (dpscale (-1) b)
+  have pl : p.length=k+1 := by
+    simp only [p,centeredMonomial,dpscale,List.length_map,lin_power_length]
+  have bl : b.length=k+1 := binPoly_len k
+  have dl : d.length=k+1 := by simp only [d,len_dpadd,dpscale,List.length_map,pl,bl,Nat.max_self]
+  have plb : leading p=leading b := by
+    unfold p b centeredMonomial
+    rw [leading_dpscale,lin_power_leading,Semiring.mul_one,binPoly_leading_factorial]
+  have d0 : leading d=0 := by
+    unfold d
+    rw [leading_dpadd_equal _ _ (by simp only [dpscale,List.length_map,pl,bl]),leading_dpscale,plb]
+    grind only
+  have dne : d≠[] := by intro z; simp [z] at dl
+  obtain ⟨v,hv⟩ := basis_spans_dense_polynomials k d.dropLast
+    (by simp only [List.length_dropLast,dl,Nat.add_sub_cancel]) hn
+  refine ⟨v,?_⟩
+  intro x
+  rw [hv,ev_drop_zero_leading _ _ dne d0]
+  change ev x p=ev x b+ ev x d
+  unfold d
+  rw [ev_dpadd,ev_dpscale]
+  grind only
+
+end CubicBinomialTriangularSpan
+
+namespace CubicActualCentering
+
+open Lean.Grind Std CubicActualSelectedMinor CubicSyntheticRoots CubicBinomialTriangularSpan
+  CubicTriangularDeterminant CubicDeterminantListLaws CubicNumericActualDet
+
+attribute [local instance] Lean.Grind.Semiring.natCast
+
+variable {F : Type} [Field F]
+
+def centeredEntry {K L R S : Nat} (hL : 0<L) (a1 a2 C : F)
+    (m : Nat) (i : Fin (K*L)) (j : Fin R×Fin S) : F :=
+  (((CubicDeterminantConstants.fac (decodeRow hL i).1.val:Nat):F)⁻¹*
+    (((j.1.val*m+j.2.val:Nat):F)-C)^(decodeRow hL i).1.val)*
+    (a1^j.1.val*a2^j.2.val)^(decodeRow hL i).2.val
+
+theorem centered_minor_eq {K L R S : Nat} (hL : 0<L) (a1 a2 C : F) (m : Nat)
+    (cols : Fin (K*L)→Fin R×Fin S) (h2 : (2:F)≠0)
+    (hnat : Function.Injective fun a : Nat=>(a:F)) :
+    numericDet (fun i j=>centeredEntry hL a1 a2 C m i (cols j)) (completeChoices F (K*L)) =
+      numericDet (fun i j=>laurentEntry hL pascalChoose a1 a2 m i (cols j))
+        (completeChoices F (K*L)) := by
+  simp only [complete_numeric_det_eq]
+  apply determinant_unit_triangular _ _ h2
+  intro i
+  let k := (decodeRow hL i).1.val
+  let l := (decodeRow hL i).2
+  let prev (t : Fin k) : Fin (K*L) :=
+    encodeRow (⟨t.val,Nat.lt_trans t.isLt (decodeRow hL i).1.isLt⟩,l)
+  have earlier (t : Fin k) : (prev t).val<i.val := by
+    change t.val*L+l.val<i.val
+    have h := Nat.mul_lt_mul_of_pos_right t.isLt hL
+    have e : k*L+l.val=i.val := congrArg Fin.val (encode_decode hL i)
+    omega
+  obtain ⟨v,hv⟩ := centered_monomial_triangular C k hnat
+  refine ⟨(List.finRange k).map (fun t=>(prev t,v t)),?_,?_⟩
+  · intro t ht
+    obtain ⟨z,_,rfl⟩ := List.mem_map.mp ht
+    exact earlier z
+  intro j
+  let x := (cols j).1.val*m+(cols j).2.val
+  let W := (a1^(cols j).1.val*a2^(cols j).2.val)^l.val
+  have ev := hv (x:F)
+  simp only [centered_monomial_evaluation,ev_binCombo,binPoly_nat_eval _ _ hnat] at ev
+  have hs :
+      sparseRowCombo (fun i j=>laurentEntry hL pascalChoose a1 a2 m i (cols j))
+        ((List.finRange k).map (fun t=>(prev t,v t))) j =
+        ((List.finRange k).map (fun t=>v t*(pascalChoose x t.val:F))).sum*W := by
+    unfold sparseRowCombo
+    rw [←CubicDeterminantListLaws.sum_map_mul_right,List.map_map]
+    apply congrArg (fun p : List F=>p.sum)
+    apply List.map_congr_left
+    intro t ht
+    simp only [Function.comp_def,laurentEntry,prev,decode_encode]
+    change v t*((pascalChoose x t.val:F)*W)=v t*(pascalChoose x t.val:F)*W
+    exact (Semiring.mul_assoc _ _ _).symm
+  rw [hs]
+  change (((CubicDeterminantConstants.fac k:Nat):F)⁻¹*((x:F)-C)^k)*W =
+    (pascalChoose x k:F)*W+
+      ((List.finRange k).map (fun t=>v t*(pascalChoose x t.val:F))).sum*W
+  rw [ev,Semiring.right_distrib]
+
+variable [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F]
+
+/-- The selected minor remains nonzero when each binomial is replaced by
+    the shifted monomial of the same degree and leading coefficient. -/
+theorem actual_centered_laurent_minor {K L : Nat} (hL : 0<L) (a1 a2 u s C : F)
+    (m R S2 : Nat)
+    (two : (2:F)≠0) (hnat : Function.Injective fun a : Nat=>(a:F))
+    (h1 : a1≠0) (hu : 1<u) (hs : s=1 ∨ s= -1)
+    (ratio : a2*(u*(u-s))=(u+s)*(u+s))
+    (hms : S2≤m) (hcard : (K-1)*L<R*S2) :
+    ∃ cols : Fin (K*L)→Fin R×Fin (S2+L-1), Function.Injective cols ∧
+      numericDet (fun i j=>centeredEntry hL a1 a2 C m i (cols j))
+      (completeChoices F (K*L))≠0 := by
+  obtain ⟨cols,inj,ne⟩ := CubicActualRankAndCoefficients.actual_laurent_minor_complete
+    hL a1 a2 u s m R S2 two hnat h1 hu hs ratio hms hcard
+  exact ⟨cols,inj,by rwa [centered_minor_eq hL a1 a2 C m cols two hnat]⟩
+
+
+end CubicActualCentering
+
+namespace CubicExponentialCentering
+
+open Lean.Grind CubicActualSelectedMinor CubicSyntheticRoots CubicActualCentering
+  CubicNumericActualDet
+
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F]
+
+structure ExpLaws (exp : F→F) : Prop where
+  zero : exp 0=1
+  add : ∀ x y,exp (x+y)=exp x*exp y
+
+theorem pow_exp (exp : F→F) (he : ExpLaws exp) (a : F) (n : Nat) :
+    (exp a)^n=exp ((n:F)*a) := by
+  induction n with
+  | zero => rw [Semiring.pow_zero,Semiring.natCast_zero,Semiring.zero_mul,he.zero]
+  | succ n ih =>
+    rw [Semiring.pow_succ,ih,Semiring.natCast_succ,Semiring.right_distrib,Semiring.one_mul,he.add]
+
+theorem exp_sum {I : Type} (exp : F→F) (he : ExpLaws exp) (s : List I) (f : I→F) :
+    (s.map (fun i=>exp (f i))).prod=exp ((s.map f).sum) := by
+  induction s with
+  | nil => simp only [List.map_nil,List.prod_nil,List.sum_nil,he.zero]
+  | cons a as ih => simp only [List.map_cons,List.prod_cons,List.sum_cons,he.add,ih]
+
+theorem determinant_col_scale {n : Nat} (M : Fin n→Fin n→F) (v : Fin n→F)
+    (choices : List (SignedChoice F n)) :
+    numericDet (fun i j=>M i j*v j) choices=
+      numericDet M choices*((List.finRange n).map v).prod := by
+  unfold numericDet
+  rw [←CubicSyntheticRoots.sum_map_mul_right]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro p _
+  unfold numericChoice
+  rw [prod_map_mul]
+  grind only
+
+theorem determinant_row_scale {n : Nat} (M : Fin n→Fin n→F) (v : Fin n→F) :
+    numericDet (fun i j=>v i*M i j) (completeChoices F n)=
+      ((List.finRange n).map v).prod*numericDet M (completeChoices F n) := by
+  simp only [complete_numeric_det_eq]
+  exact CubicDeterminantListLaws.canonical_det_scale v M
+
+theorem scalar_int_sum {I : Type} (xs : List I) (f : I→Int) :
+    (((xs.map f).sum:Int):F)=(xs.map (fun i=>(f i:F))).sum := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.sum_nil,Ring.intCast_zero]
+  | cons a as ih => simp only [List.map_cons,List.sum_cons,Ring.intCast_add,ih]
+
+def phaseAvg (L : Nat) : F := ((L:F)-1)*(2:F)⁻¹
+
+def tau {K L : Nat} (hL : 0<L) (i : Fin (K*L)) : F :=
+  ((decodeRow hL i).2.val:F)-phaseAvg L
+
+theorem tau_total_zero {K L : Nat} (hL : 0<L) (two : (2:F)≠0) :
+    ((List.finRange (K*L)).map (tau hL : Fin (K*L)→F)).sum=0 := by
+  let k := fun i : Fin (K*L)=>i.val/L
+  let l := fun i : Fin (K*L)=>i.val%L
+  have ri : Function.Injective (fun i=>(k i,l i)) := by
+    intro i j e
+    have d := congrArg Prod.fst e
+    have m := congrArg Prod.snd e
+    have ii := Nat.mod_add_div i.val L
+    have jj := Nat.mod_add_div j.val L
+    change i.val/L=j.val/L at d
+    change i.val%L=j.val%L at m
+    rw [d,m,jj] at ii
+    exact Fin.ext ii.symm
+  have rows := CubicLaurentWindow.row_full_rect k l rfl ri
+    (fun i => (Nat.div_lt_iff_lt_mul hL).mpr i.isLt) (fun i => Nat.mod_lt _ hL)
+  let f := fun a : Nat×Nat => CubicCapacity.cent L a.2
+  have sumEq : ((List.finRange (K*L)).map (fun i=>CubicCapacity.cent L (l i))).sum=0 := by
+    change (List.map _ _).sum=0
+    have e : CubicCapacity.island (CubicLaurentWindow.rowPairs k l) f=0 := by
+      rw [CubicCapacity.island_perm _ rows]
+      rw [CubicLaurentWindow.rect_sum_second]
+      change (K:Int)*CubicCapacity.sumCent L=0
+      rw [(CubicCapacity.centered_sum_and_sq L).1,Int.mul_zero]
+    simpa only [CubicCapacity.island,CubicLaurentWindow.rowPairs,List.map_map,Function.comp_def,f] using e
+  have eq : (tau hL : Fin (K*L)→F) = fun i=>((CubicCapacity.cent L (l i):Int):F)*(2:F)⁻¹ := by
+    funext i
+    have z := Ring.intCast_add (α:=F) 1 1
+    change ((2:Int):F)=((1:Int):F)+((1:Int):F) at z
+    rw [Ring.intCast_one] at z
+    have iTwo : ((2:Int):F)=(2:F) := by grind only
+    simp only [tau,phaseAvg,CubicCapacity.cent,Ring.intCast_add,Ring.intCast_sub,Ring.intCast_mul,
+      Ring.intCast_natCast,Ring.intCast_one,iTwo]
+    change (l i:F)-((L:F)-1)*(2:F)⁻¹ =
+      ((2:F)*(l i:F)-(L:F)+1)*(2:F)⁻¹
+    have g := Field.mul_inv_cancel two
+    grind only
+  rw [eq,CubicDeterminantListLaws.sum_map_mul_right,←scalar_int_sum,sumEq,
+    Ring.intCast_zero,Semiring.zero_mul]
+
+def centeredExpArray {K L R S : Nat} (hL : 0<L) (exp : F→F)
+    (ell lam C Z Y : F) (m : Nat) (cols : Fin (K*L)→Fin R×Fin S) :
+    Fin (K*L)→Fin (K*L)→F :=
+  fun i j =>
+    (((CubicDeterminantConstants.fac (decodeRow hL i).1.val:Nat):F)⁻¹*
+      (Z*(((cols j).1.val*m+(cols j).2.val:Nat):F)-Z*C)^(decodeRow hL i).1.val)*
+    exp (Z*tau hL i*ell*(((cols j).1.val*m+(cols j).2.val:Nat):F)-Z*tau hL i*ell*C-
+      Y*tau hL i*((cols j).1.val:F)*lam)
+
+theorem exponential_entry_factor {K L R S : Nat} (hL : 0<L) (exp : F→F)
+    (he : ExpLaws exp) (ell lam C : F) (m : Nat)
+    (cols : Fin (K*L)→Fin R×Fin S) (i j : Fin (K*L)) :
+    centeredEntry hL (exp ((m:F)*ell-lam)) (exp ell) C m i (cols j)=
+      exp (tau hL i*C*ell)*
+      (centeredExpArray hL exp ell lam C 1 1 m cols i j*
+       exp (phaseAvg L*(((cols j).1.val:F)*((m:F)*ell-lam)+((cols j).2.val:F)*ell))) := by
+  unfold centeredExpArray centeredEntry
+  simp only [Semiring.one_mul]
+  simp only [pow_exp _ he,←he.add,Semiring.natCast_add,Semiring.natCast_mul]
+  have e : (tau hL i*C*ell+
+     (tau hL i*ell*(((cols j).1.val:F)*(m:F)+((cols j).2.val:F))-tau hL i*ell*C-
+      tau hL i*((cols j).1.val:F)*lam+
+      phaseAvg L*(((cols j).1.val:F)*((m:F)*ell-lam)+((cols j).2.val:F)*ell))) =
+      ((decodeRow hL i).2.val:F)*
+      (((cols j).1.val:F)*((m:F)*ell-lam)+((cols j).2.val:F)*ell) := by
+    unfold tau
+    grind only
+  have h := congrArg exp e
+  simp only [he.add] at h
+  grind only
+
+theorem centered_exponential_determinant {K L R S : Nat} (hL : 0<L) (exp : F→F)
+    (he : ExpLaws exp) (ell lam C : F) (m : Nat)
+    (cols : Fin (K*L)→Fin R×Fin S) (two : (2:F)≠0)
+    (hnat : Function.Injective fun a : Nat=>(a:F)) :
+    numericDet (fun i j=>laurentEntry hL pascalChoose (exp ((m:F)*ell-lam)) (exp ell) m i (cols j))
+      (completeChoices F (K*L)) =
+      exp (phaseAvg L*(((List.finRange (K*L)).map (fun j=>((cols j).1.val:F))).sum*
+              ((m:F)*ell-lam)+((List.finRange (K*L)).map (fun j=>((cols j).2.val:F))).sum*ell))*
+      numericDet (centeredExpArray hL exp ell lam C 1 1 m cols) (completeChoices F (K*L)) := by
+  rw [←centered_minor_eq hL _ _ C m cols two hnat]
+  simp only [exponential_entry_factor hL exp he]
+  rw [determinant_row_scale,determinant_col_scale,exp_sum _ he,exp_sum _ he]
+  rw [CubicDeterminantListLaws.sum_map_mul_right,CubicDeterminantListLaws.sum_map_mul_right,
+    tau_total_zero hL two,Semiring.zero_mul,Semiring.zero_mul,he.zero,Semiring.one_mul,
+    CubicDeterminantListLaws.sum_map_mul_left,CubicDeterminantListLaws.sum_map_add,
+    CubicDeterminantListLaws.sum_map_mul_right,CubicDeterminantListLaws.sum_map_mul_right,
+    CommSemiring.mul_comm]
+
+
+end CubicExponentialCentering
+
+set_option maxHeartbeats 1500000
+
+namespace CubicFactorialCauchy
+
+open Lean.Grind
+open CubicDeterminantConstants (fac)
+attribute [local instance] Lean.Grind.Semiring.natCast
+
+variable {F : Type} [Field F]
+
+def ecoef (a : F) (n : Nat) : F := a^n*(fac n:F)⁻¹
+
+def conv (a b : Nat→F) (D : Nat) : F :=
+  ((List.range (D+1)).map (fun i=>a i*b (D-i))).sum
+
+def shift (k : Nat) (f : Nat→F) (D : Nat) : F := if k≤D then f (D-k) else 0
+
+theorem ecoef_zero (a : F) : ecoef a 0=1 := by
+  simp only [ecoef,Semiring.pow_zero,fac,Semiring.natCast_one,Field.inv_one,Semiring.mul_one]
+
+theorem nat_cast_succ_nonzero (n : Nat) (hn : Function.Injective fun x : Nat=>(x:F)) :
+    ((n+1:Nat):F)≠0 := by
+  intro e
+  have h := hn (e.trans Semiring.natCast_zero.symm)
+  omega
+
+theorem ecoef_derivative (a : F) (n : Nat) (hn : Function.Injective fun x : Nat=>(x:F)) :
+    ((n+1:Nat):F)*ecoef a (n+1)=a*ecoef a n := by
+  have q := Field.mul_inv_cancel (nat_cast_succ_nonzero n hn)
+  rw [ecoef,ecoef,fac,Semiring.natCast_mul,Field.inv_mul,Semiring.pow_succ]
+  grind only
+
+theorem conv_succ_left_weight (a b : F) (n : Nat)
+    (hn : Function.Injective fun x : Nat=>(x:F)) :
+    ((List.range (n+1+1)).map (fun i : Nat=>(i:F)*ecoef a i*ecoef b (n+1-i))).sum =
+    a*conv (ecoef a) (ecoef b) n := by
+  rw [List.range_succ_eq_map]
+  simp only [List.map_cons,List.map_map,Function.comp_def, List.sum_cons,
+    Semiring.natCast_zero,Semiring.zero_mul,AddCommMonoid.zero_add]
+  unfold conv
+  rw [←CubicDeterminantListLaws.sum_map_mul_left]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro i _
+  have h : n+1-i.succ=n-i := by omega
+  rw [h]
+  change (((i+1:Nat):F)*ecoef a (i+1))*ecoef b (n-i)=_
+  rw [ecoef_derivative a i hn,Semiring.mul_assoc]
+
+theorem conv_succ_right_weight (a b : F) (n : Nat)
+    (hn : Function.Injective fun x : Nat=>(x:F)) :
+    ((List.range (n+1+1)).map (fun i=>((n+1-i:Nat):F)*ecoef a i*ecoef b (n+1-i))).sum =
+    b*conv (ecoef a) (ecoef b) n := by
+  rw [List.range_succ,CubicSyntheticRoots.field_list_sum_append]
+  simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Nat.sub_self,
+    Semiring.natCast_zero,Semiring.zero_mul,Semiring.add_zero]
+  unfold conv
+  rw [←CubicDeterminantListLaws.sum_map_mul_left]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro i hi
+  have e : n+1-i=(n-i)+1 := by have h := List.mem_range.mp hi; omega
+  rw [e]
+  have h := ecoef_derivative b (n-i) hn
+  grind only
+
+theorem conv_exp_eq (a b : F) (n : Nat)
+    (hn : Function.Injective fun x : Nat=>(x:F)) :
+    conv (ecoef a) (ecoef b) n=ecoef (a+b) n := by
+  induction n with
+  | zero =>
+    simp [conv,ecoef_zero,Semiring.mul_one,Semiring.add_zero]
+  | succ n ih =>
+    have spl : ((n+1:Nat):F)*conv (ecoef a) (ecoef b) (n+1) =
+        ((List.range (n+1+1)).map (fun i : Nat=>(i:F)*ecoef a i*ecoef b (n+1-i))).sum+
+        ((List.range (n+1+1)).map (fun i=>((n+1-i:Nat):F)*ecoef a i*ecoef b (n+1-i))).sum := by
+      unfold conv
+      rw [←CubicDeterminantListLaws.sum_map_mul_left,←CubicDeterminantListLaws.sum_map_add]
+      apply congrArg (fun l : List F=>l.sum)
+      apply List.map_congr_left
+      intro i hi
+      have e : i+(n+1-i)=n+1 := Nat.add_sub_of_le (Nat.le_of_lt_succ (List.mem_range.mp hi))
+      have ec := congrArg (fun x : Nat=>(x:F)) e
+      rw [Semiring.natCast_add] at ec
+      grind only
+    rw [conv_succ_left_weight a b n hn,conv_succ_right_weight a b n hn,ih] at spl
+    have ds := ecoef_derivative (a+b) n hn
+    have nz := nat_cast_succ_nonzero n hn
+    have hc := Field.inv_mul_cancel nz
+    grind only
+
+theorem shift_zero (f : Nat→F) : shift 0 f=f := by
+  funext n
+  simp [shift]
+
+theorem conv_shift_left (a b : Nat→F) (k D : Nat) :
+    conv (shift k a) b D=shift k (conv a b) D := by
+  induction k generalizing D with
+  | zero => rw [shift_zero,shift_zero]
+  | succ k ih =>
+    cases D with
+    | zero => simp [conv,shift,Semiring.zero_mul,Semiring.add_zero]
+    | succ D =>
+      unfold conv
+      rw [List.range_succ_eq_map]
+      simp only [List.map_cons,List.map_map,List.sum_cons,Function.comp_def]
+      have z : shift (k+1) a 0=0 := by simp [shift]
+      rw [z,Semiring.zero_mul,AddCommMonoid.zero_add]
+      have e : ((List.range (D+1)).map (fun x=>shift (k+1) a x.succ*b (D+1-x.succ))).sum =
+          conv (shift k a) b D := by
+        unfold conv
+        apply congrArg (fun l : List F=>l.sum)
+        apply List.map_congr_left
+        intro i hi
+        simp only [shift,Nat.succ_le_succ_iff,Nat.succ_sub_succ_eq_sub]
+      rw [e,ih]
+      simp only [shift,Nat.succ_le_succ_iff,Nat.succ_sub_succ_eq_sub,conv]
+
+theorem conv_shift_right (a b : Nat→F) (k D : Nat) :
+    conv a (shift k b) D=shift k (conv a b) D := by
+  induction k generalizing D with
+  | zero => rw [shift_zero,shift_zero]
+  | succ k ih =>
+    cases D with
+    | zero => simp [conv,shift,Semiring.mul_zero,Semiring.add_zero]
+    | succ D =>
+      unfold conv
+      rw [List.range_succ,CubicSyntheticRoots.field_list_sum_append]
+      simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Nat.sub_self]
+      have z : shift (k+1) b 0=0 := by simp [shift]
+      simp only [z,Semiring.mul_zero,Semiring.add_zero]
+      have e : ((List.range (D+1)).map (fun x=>a x*shift (k+1) b (D+1-x))).sum =
+          conv a (shift k b) D := by
+        unfold conv
+        apply congrArg (fun l : List F=>l.sum)
+        apply List.map_congr_left
+        intro i hi
+        have e : D+1-i=(D-i)+1 := by have h := List.mem_range.mp hi; omega
+        simp only [shift,e,Nat.succ_le_succ_iff,Nat.succ_sub_succ_eq_sub]
+      rw [e,ih]
+      simp only [shift,Nat.succ_le_succ_iff,Nat.succ_sub_succ_eq_sub,conv]
+
+theorem shift_add (k l : Nat) (a : Nat→F) (D : Nat) :
+    shift k (shift l a) D=shift (k+l) a D := by
+  unfold shift
+  by_cases h : k≤D
+  · by_cases h' : l≤D-k
+    · have c : k+l≤D := by omega
+      have e : D-k-l=D-(k+l) := by omega
+      simp only [h,h',c,e,if_true]
+    · have c : ¬ k+l≤D := by omega
+      simp only [h,h',c,if_true,if_false]
+  · have c : ¬ k+l≤D := by omega
+    simp only [h,c,if_false]
+
+theorem conv_shifted_exp (a b : F) (k l D : Nat)
+    (hn : Function.Injective fun x : Nat=>(x:F)) :
+    conv (shift k (ecoef a)) (shift l (ecoef b)) D=shift (k+l) (ecoef (a+b)) D := by
+  have e : conv (shift k (ecoef a)) (shift l (ecoef b)) =
+      shift k (shift l (conv (ecoef a) (ecoef b))) := by
+    funext j
+    rw [conv_shift_left]
+    apply congrArg (fun v=>shift k v j)
+    funext t
+    rw [conv_shift_right]
+  rw [e,shift_add]
+  apply congrArg (fun v=>shift (k+l) v D)
+  funext j
+  exact conv_exp_eq a b j hn
+
+
+end CubicFactorialCauchy
+
+namespace CubicCompositionCauchy
+
+open Lean.Grind CubicFactorialCauchy
+open CubicDeterminantConstants (degreeCompositions degAt)
+attribute [local instance] Lean.Grind.Semiring.natCast
+
+variable {F : Type} [Field F]
+
+def composition {n : Nat} (a : Fin n→Nat→F) (D : Nat) : F :=
+  ((degreeCompositions n D).map (fun ds=>
+    ((List.finRange n).map (fun i=>a i (degAt ds i))).prod)).sum
+
+theorem compose_succ {n : Nat} (a : Fin (n+1)→Nat→F) (D : Nat) :
+    composition a D=conv (a 0) (composition (fun i : Fin n=>a i.succ)) D := by
+  unfold composition conv
+  rw [degreeCompositions,CubicDeterminantPivot.field_sum_flatMap]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro t h
+  rw [←CubicDeterminantListLaws.sum_map_mul_left,List.map_map]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro ds hs
+  simp only [Function.comp_def,List.finRange_succ,List.map_cons,List.map_map,List.prod_cons]
+  rfl
+
+theorem compose_row_constant {n : Nat} (a : Fin n→Nat→F) (c : Fin n→F) (D : Nat) :
+    composition (fun i d=>c i*a i d) D=((List.finRange n).map c).prod*composition a D := by
+  unfold composition
+  simp only [CubicDeterminantListLaws.product_map_pair,←CubicDeterminantListLaws.sum_map_mul_left]
+
+theorem compose_shifted_exp {n : Nat} (a : Fin n→F) (k : Fin n→Nat) (D : Nat)
+    (hn : Function.Injective fun x : Nat=>(x:F)) :
+    composition (fun i=>shift (k i) (ecoef (a i))) D=
+      shift ((List.finRange n).map k).sum (ecoef ((List.finRange n).map a).sum) D := by
+  induction n generalizing D with
+  | zero =>
+    cases D with
+    | zero => simp [composition,degreeCompositions,shift,ecoef_zero,Semiring.add_zero]
+    | succ D =>
+      simp only [composition,degreeCompositions,Nat.succ_ne_zero,if_false,List.map_nil,List.sum_nil,
+        List.finRange_zero,shift_zero,ecoef,Semiring.pow_succ,Semiring.mul_zero,Semiring.zero_mul]
+  | succ n ih =>
+    simp only [List.finRange_succ,List.map_cons,List.map_map,Function.comp_def,List.sum_cons]
+    rw [compose_succ]
+    have e : composition (fun i : Fin n=>shift (k i.succ) (ecoef (a i.succ))) =
+        shift ((List.finRange n).map (fun i=>k i.succ)).sum
+          (ecoef ((List.finRange n).map (fun i=>a i.succ)).sum) := by
+      funext t
+      exact ih (fun i=>a i.succ) (fun i=>k i.succ) t
+    rw [e,conv_shifted_exp _ _ _ _ _ hn]
+
+theorem compose_exp {n : Nat} (a : Fin n→F) (D : Nat)
+    (hn : Function.Injective fun x : Nat=>(x:F)) :
+    composition (fun i=>ecoef (a i)) D=ecoef ((List.finRange n).map a).sum D := by
+  have t := compose_shifted_exp a (fun _=>0) D hn
+  have h : ((List.finRange n).map (fun _=>(0:Nat))).sum=0 := by
+    have g (l : List (Fin n)) : (l.map (fun _=>(0:Nat))).sum=0 := by
+      induction l with
+      | nil => rfl
+      | cons i is ih => simp [ih]
+    exact g _
+  simpa only [h,shift_zero] using t
+
+def bicomp {n : Nat} (a b : Fin n→Nat→F) (D C : Nat) : F :=
+  ((degreeCompositions n D).map (fun ds=>
+    ((degreeCompositions n C).map (fun cs=>
+      ((List.finRange n).map (fun i=>a i (degAt ds i)*b i (degAt cs i))).prod)).sum)).sum
+
+theorem bicomp_factor {n : Nat} (a b : Fin n→Nat→F) (D C : Nat) :
+    bicomp a b D C=composition a D*composition b C := by
+  unfold bicomp composition
+  rw [←CubicDeterminantListLaws.sum_map_mul_right]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro ds hd
+  rw [←CubicDeterminantListLaws.sum_map_mul_left]
+  simp only [CubicDeterminantListLaws.product_map_pair]
+
+theorem bicomp_row_constant {n : Nat} (a b : Fin n→Nat→F) (c : Fin n→F) (D C : Nat) :
+    bicomp (fun i d=>c i*a i d) b D C=((List.finRange n).map c).prod*bicomp a b D C := by
+  rw [bicomp_factor,bicomp_factor,compose_row_constant,Semiring.mul_assoc]
+
+
+end CubicCompositionCauchy
+
+namespace CubicActualCauchyCoefficient
+
+open Lean.Grind CubicFactorialCauchy CubicCompositionCauchy
+  CubicBivariateTaylor CubicSyntheticRoots CubicNumericActualDet CubicCompletePermutations
+  CubicExponentialCentering
+open CubicDeterminantConstants (fac degreeCompositions degAt taylorRowWeight)
+
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F]
+
+def rowPrefactor (m z : F) (k : Nat) : F := (m*z)^k*(fac k:F)⁻¹
+
+theorem cell_coefficient {n : Nat} (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (ds cs : List Nat) (i j : Fin n) :
+    bivariateRows m a b k z r ds cs i j =
+      (rowPrefactor m (z j) (k i)*shift (k i) (ecoef (a i*z j)) (degAt ds i))*
+        ecoef (b i*r j) (degAt cs i) := by
+  let d := degAt ds i
+  let c := degAt cs i
+  change bivariateRowWeight m (a i) (b i) (k i) d c*(z j^d*r j^c)=
+    (rowPrefactor m (z j) (k i)*shift (k i) (ecoef (a i*z j)) d)*ecoef (b i*r j) c
+  by_cases e : k i≤d
+  · simp only [bivariateRowWeight,taylorRowWeight,rowPrefactor,shift,ecoef,e,if_true,
+      CommSemiring.mul_pow]
+    have po : z j^d=z j^(k i)*z j^(d-k i) := by
+      rw [←Semiring.pow_add,Nat.add_sub_of_le e]
+    rw [po]
+    grind only
+  · simp only [bivariateRowWeight,taylorRowWeight,shift,e,if_false,
+      Semiring.mul_zero,Semiring.zero_mul]
+
+theorem numeric_det_complete_row_term {n : Nat} (M : Fin n→Fin n→F) :
+    numericDet M (completeChoices F n)=
+      ((completePerms n).map (fun p=>(p.sign:F)*
+        ((List.finRange n).map (fun i=>M i (p.fn i))).prod)).sum := by
+  simp only [numericDet,completeChoices,List.map_map,Function.comp_def,
+    CubicCanonicalNorm.column_choice_equals_row_choice]
+
+theorem perm_coefficient_merged {n : Nat} (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (D C : Nat) (p : CubicPermutationWindow.SignedPermutation n)
+    (hnat : Function.Injective fun x : Nat=>(x:F)) :
+    ((degreeCompositions n D).map (fun ds=>
+      ((degreeCompositions n C).map (fun cs=>
+        ((List.finRange n).map (fun i=>bivariateRows m a b k z r ds cs i (p.fn i))).prod)).sum)).sum =
+      ((List.finRange n).map (fun i=>rowPrefactor m (z (p.fn i)) (k i))).prod*
+      shift ((List.finRange n).map k).sum (ecoef ((List.finRange n).map (fun i=>a i*z (p.fn i))).sum) D*
+      ecoef ((List.finRange n).map (fun i=>b i*r (p.fn i))).sum C := by
+  simp only [cell_coefficient]
+  change bicomp (fun i d=>rowPrefactor m (z (p.fn i)) (k i)*shift (k i) (ecoef (a i*z (p.fn i))) d)
+    (fun i c=>ecoef (b i*r (p.fn i)) c) D C=_
+  rw [bicomp_row_constant,bicomp_factor,compose_shifted_exp _ _ _ hnat,compose_exp _ _ hnat,
+    ←Semiring.mul_assoc]
+
+def mergedCoefficient {n : Nat} (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (D C : Nat) : F :=
+  ((completePerms n).map (fun p=>(p.sign:F)*
+    (((List.finRange n).map (fun i=>rowPrefactor m (z (p.fn i)) (k i))).prod*
+      shift ((List.finRange n).map k).sum (ecoef ((List.finRange n).map (fun i=>a i*z (p.fn i))).sum) D*
+      ecoef ((List.finRange n).map (fun i=>b i*r (p.fn i))).sum C))).sum
+
+theorem finite_coeff_eq_merged {n : Nat} (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (D C : Nat) (hnat : Function.Injective fun x : Nat=>(x:F)) :
+    finiteBivarCoefficient (fun M=>numericDet M (completeChoices F n))
+      m a b k z r D C=mergedCoefficient m a b k z r D C := by
+  let f := fun ds cs (p : CubicPermutationWindow.SignedPermutation n)=>
+      ((List.finRange n).map (fun i=>bivariateRows m a b k z r ds cs i (p.fn i))).prod
+  let ps := completePerms n
+  let dd := degreeCompositions n D
+  let cc := degreeCompositions n C
+  simp only [finiteBivarCoefficient,numeric_det_complete_row_term]
+  change (dd.map (fun ds=>(cc.map (fun cs=>(ps.map (fun p=>(p.sign:F)*f ds cs p)).sum)).sum)).sum=_
+  have h : (dd.map (fun ds=>(cc.map (fun cs=>(ps.map (fun p=>(p.sign:F)*f ds cs p)).sum)).sum)).sum =
+      (dd.map (fun ds=>(ps.map (fun p=>(cc.map (fun cs=>(p.sign:F)*f ds cs p)).sum)).sum)).sum := by
+    apply congrArg (fun l : List F=>l.sum)
+    apply List.map_congr_left
+    intro ds _
+    exact CubicDeterminantListLaws.sum_exchange cc ps (fun cs p=>(p.sign:F)*f ds cs p)
+  rw [h,CubicDeterminantListLaws.sum_exchange]
+  unfold mergedCoefficient
+  change (ps.map (fun p=>(dd.map (fun ds=>(cc.map (fun cs=>(p.sign:F)*f ds cs p)).sum)).sum)).sum=_
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro p hp
+  simp only [CubicDeterminantListLaws.sum_map_mul_left]
+  rw [show (dd.map (fun ds=>(cc.map (fun cs=>f ds cs p)).sum)).sum = _ from
+    perm_coefficient_merged m a b k z r D C p hnat]
+
+theorem merged_coefficient_zero_below_gap {n : Nat} (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (D C : Nat) (hnat : Function.Injective fun x : Nat=>(x:F))
+    (two : (2:F)≠0) (low : 160000*D+82400*n*C+80000*n<70591*n^2) :
+    mergedCoefficient m a b k z r D C=0 := by
+  rw [←finite_coeff_eq_merged m a b k z r D C hnat]
+  exact CubicActualRankAndCoefficients.actual_bivariate_complete_determinant_zero
+    m a b k z r D C two low
+
+def exponentialMatrix {n : Nat} (exp : F→F) (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (Z Y : F) : Fin n→Fin n→F :=
+  fun i j=>(Z*(m*z j))^(k i)*(fac (k i):F)⁻¹*exp (Z*(a i*z j)+Y*(b i*r j))
+
+theorem actual_exponential_matrix {K L R S : Nat} (hL : 0<L) (exp : F→F)
+    (ell lam C Z Y : F) (m : Nat) (cols : Fin (K*L)→Fin R×Fin S) :
+    centeredExpArray hL exp ell lam C Z Y m cols =
+      exponentialMatrix exp 1 (fun i=>tau hL i*ell) (fun i=> -(tau hL i*lam))
+        (fun i=>(CubicActualSelectedMinor.decodeRow hL i).1.val)
+        (fun j=>(((cols j).1.val*m+(cols j).2.val:Nat):F)-C) (fun j=>((cols j).1.val:F)) Z Y := by
+  funext i j
+  simp only [centeredExpArray,exponentialMatrix,Semiring.one_mul]
+  let x := (((cols j).1.val*m+(cols j).2.val:Nat):F)
+  let k := (CubicActualSelectedMinor.decodeRow hL i).1.val
+  let t := (tau hL i : F)
+  have ea : Z*x-Z*C=Z*(x-C) := by grind only
+  have eb : Z*t*ell*x-Z*t*ell*C-Y*t*((cols j).1.val:F)*lam=
+      Z*(t*ell*(x-C))+Y*(-(t*lam)*((cols j).1.val:F)) := by grind only
+  change ((fac k:F)⁻¹*(Z*x-Z*C)^k)*exp (Z*t*ell*x-Z*t*ell*C-Y*t*((cols j).1.val:F)*lam)=
+    (Z*(x-C))^k*(fac k:F)⁻¹*exp (Z*(t*ell*(x-C))+Y*(-(t*lam)*((cols j).1.val:F)))
+  rw [ea,eb,CommSemiring.mul_comm ((fac k:F)⁻¹) ((Z*(x-C))^k)]
+
+theorem product_pow_sum {I : Type} (xs : List I) (x : F) (k : I→Nat) :
+    (xs.map (fun i=>x^(k i))).prod=x^(xs.map k).sum := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.prod_nil,List.sum_nil,Semiring.pow_zero]
+  | cons i is ih => simp only [List.map_cons,List.prod_cons,List.sum_cons,ih,Semiring.pow_add]
+
+theorem permutation_exponential_merge {n : Nat} (exp : F→F) (he : ExpLaws exp)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F) (Z Y : F)
+    (p : CubicPermutationWindow.SignedPermutation n) :
+    ((List.finRange n).map (fun i=>exponentialMatrix exp m a b k z r Z Y i (p.fn i))).prod =
+      (Z^((List.finRange n).map k).sum*
+        ((List.finRange n).map (fun i=>rowPrefactor m (z (p.fn i)) (k i))).prod)*
+      exp (Z*((List.finRange n).map (fun i=>a i*z (p.fn i))).sum+
+        Y*((List.finRange n).map (fun i=>b i*r (p.fn i))).sum) := by
+  have e : ((List.finRange n).map (fun i=>exponentialMatrix exp m a b k z r Z Y i (p.fn i))) =
+      ((List.finRange n).map (fun i=>(Z^(k i)*rowPrefactor m (z (p.fn i)) (k i))*
+        exp (Z*(a i*z (p.fn i))+Y*(b i*r (p.fn i))))) := by
+    apply List.map_congr_left
+    intro i hi
+    simp only [exponentialMatrix,CommSemiring.mul_pow,rowPrefactor,Semiring.mul_assoc]
+  rw [e,CubicDeterminantListLaws.product_map_pair,CubicDeterminantListLaws.product_map_pair,
+    product_pow_sum,exp_sum _ he,CubicDeterminantListLaws.sum_map_add,
+    CubicDeterminantListLaws.sum_map_mul_left,CubicDeterminantListLaws.sum_map_mul_left]
+
+
+theorem complete_exponential_determinant_value {n : Nat} (exp : F→F) (he : ExpLaws exp)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F) (Z Y : F) :
+    numericDet (exponentialMatrix exp m a b k z r Z Y) (completeChoices F n) =
+      ((completePerms n).map (fun p=>(p.sign:F)*
+        ((Z^((List.finRange n).map k).sum*
+          ((List.finRange n).map (fun i=>rowPrefactor m (z (p.fn i)) (k i))).prod)*
+        exp (Z*((List.finRange n).map (fun i=>a i*z (p.fn i))).sum+
+          Y*((List.finRange n).map (fun i=>b i*r (p.fn i))).sum)))).sum := by
+  rw [numeric_det_complete_row_term]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro p hp
+  rw [permutation_exponential_merge _ he]
+
+
+end CubicActualCauchyCoefficient
+
+namespace CubicFiniteMagnitude
+
+open Lean.Grind Std CubicFactorialCauchy
+open CubicDeterminantConstants (fac)
+attribute [local instance] Lean.Grind.Semiring.natCast
+
+variable {F E : Type} [Field F] [Field E] [LE E] [LT E] [LawfulOrderLT E]
+  [IsLinearOrder E] [OrderedRing E]
+
+structure Magnitude (mag : F→E) : Prop where
+  zero : mag 0=0
+  one : mag 1=1
+  nonnegative : ∀ z,0≤mag z
+  sum_le : ∀ z w,mag (z+w)≤mag z+mag w
+  multiply : ∀ z w,mag (z*w)=mag z*mag w
+  inverse : ∀ z,mag z⁻¹=(mag z)⁻¹
+  naturals : ∀ n : Nat,mag (n:F)=(n:E)
+
+omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem magnitude_pow (mag : F→E) (hm : Magnitude mag) (z : F) (n : Nat) :
+    mag (z^n)=(mag z)^n := by
+  induction n with
+  | zero => simp only [Semiring.pow_zero,hm.one]
+  | succ n ih => simp only [Semiring.pow_succ,hm.multiply,ih]
+
+omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem magnitude_ecoef (mag : F→E) (hm : Magnitude mag) (z : F) (n : Nat) :
+    mag (ecoef z n)=ecoef (mag z) n := by
+  simp only [ecoef,hm.multiply,hm.inverse,hm.naturals,magnitude_pow mag hm]
+
+omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem magnitude_shift_ecoef (mag : F→E) (hm : Magnitude mag) (z : F) (k d : Nat) :
+    mag (shift k (ecoef z) d)=shift k (ecoef (mag z)) d := by
+  by_cases h : k≤d <;> simp only [shift,h,if_true,if_false,hm.zero,magnitude_ecoef mag hm]
+
+omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem magnitude_prod {I : Type} (mag : F→E) (hm : Magnitude mag)
+    (xs : List I) (f : I→F) :
+    mag ((xs.map f).prod)=(xs.map (fun i=>mag (f i))).prod := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.prod_nil,hm.one]
+  | cons a xs ih => simp only [List.map_cons,List.prod_cons,hm.multiply,ih]
+
+omit [LawfulOrderLT E] in
+theorem sum_order {I : Type} (s : List I) (f g : I→E) (h : ∀ x∈s,f x≤g x) :
+    (s.map f).sum≤(s.map g).sum := by
+  induction s with
+  | nil => exact IsPreorder.le_refl _
+  | cons a s ih =>
+    simp only [List.map_cons,List.sum_cons]
+    exact OrderedAdd.add_le_add (h a List.mem_cons_self) (ih (fun x hx=>h x (List.mem_cons_of_mem a hx)))
+
+omit [LawfulOrderLT E] in
+theorem magnitude_sum {I : Type} (mag : F→E) (hm : Magnitude mag)
+    (xs : List I) (f : I→F) :
+    mag ((xs.map f).sum)≤(xs.map (fun i=>mag (f i))).sum := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.sum_nil,hm.zero]; exact IsPreorder.le_refl _
+  | cons a xs ih =>
+    simp only [List.map_cons,List.sum_cons]
+    exact IsPreorder.le_trans _ _ _ (hm.sum_le _ _) (OrderedAdd.add_le_add (IsPreorder.le_refl _) ih)
+
+theorem integer_power_mul {A : Type} [Field A] (x : A) (u v : Nat) :
+    x^(u*v)=(x^u)^v := by
+  induction v with
+  | zero => simp only [Nat.mul_zero,Semiring.pow_zero]
+  | succ v ih => rw [Nat.mul_succ,Semiring.pow_add,ih,Semiring.pow_succ]
+
+theorem pow_le_of_one_lt (x : E) (hx : 1<x) (u v : Nat) (h : u≤v) : x^u≤x^v := by
+  rcases Nat.lt_or_eq_of_le h with h|h
+  · exact Preorder.le_of_lt (CubicOrderedAlgebra.powers_strict_inc x hx u v h)
+  · subst v
+    exact IsPreorder.le_refl _
+
+def rectSum {A : Type} [Field A] (xs ys : List Nat) (f : Nat→Nat→A) : A :=
+  (xs.map (fun d=>(ys.map (f d)).sum)).sum
+
+omit [LawfulOrderLT E] in
+theorem rect_sum_order (xs ys : List Nat) (f g : Nat→Nat→E)
+    (h : ∀ d∈xs,∀ c∈ys,f d c≤g d c) :
+    rectSum xs ys f≤rectSum xs ys g := by
+  apply sum_order
+  intro d hd
+  exact sum_order ys _ _ (h d hd)
+
+omit [LawfulOrderLT E] in
+theorem magnitude_rect_sum (mag : F→E) (hm : Magnitude mag) (xs ys : List Nat)
+    (f : Nat→Nat→F) :
+    mag (rectSum xs ys f)≤rectSum xs ys (fun d c=>mag (f d c)) := by
+  unfold rectSum
+  apply IsPreorder.le_trans _ _ _ (magnitude_sum mag hm xs _)
+  apply sum_order
+  intro d hd
+  exact magnitude_sum mag hm ys (f d)
+
+theorem rect_sum_const_left {A : Type} [Field A] (xs ys : List Nat) (a : A)
+    (f : Nat→Nat→A) :
+    a*rectSum xs ys f=rectSum xs ys (fun d c=>a*f d c) := by
+  simp only [rectSum,CubicDeterminantListLaws.sum_map_mul_left]
+
+theorem rect_sum_exchange {A I : Type} [Field A] (xs ys : List Nat) (is : List I)
+    (f : Nat→Nat→I→A) :
+    rectSum xs ys (fun d c=>(is.map (f d c)).sum) =
+      (is.map (fun i=>rectSum xs ys (fun d c=>f d c i))).sum := by
+  unfold rectSum
+  have e : (xs.map (fun d=>(ys.map (fun c=>(is.map (f d c)).sum)).sum)).sum =
+      (xs.map (fun d=>(is.map (fun i=>(ys.map (fun c=>f d c i)).sum)).sum)).sum := by
+    apply congrArg (fun p : List A=>p.sum)
+    apply List.map_congr_left
+    intro d hd
+    exact CubicDeterminantListLaws.sum_exchange ys is (f d)
+  rw [e,CubicDeterminantListLaws.sum_exchange]
+
+/-- The single integer radius comparison: the exact finite weighted gap
+    gives a lower radius factor for every nonzero weight. -/
+theorem rect_norm_gap (mag : F→E) (hm : Magnitude mag) (xs ys : List Nat)
+    (f : Nat→Nat→F) (w : Nat→Nat→Nat) (scale : E) (s1 : 1<scale) (H : Nat)
+    (zero_low : ∀ d∈xs,∀ c∈ys,w d c<H→f d c=0) :
+    scale^H*mag (rectSum xs ys f)≤
+      rectSum xs ys (fun d c=>scale^(w d c)*mag (f d c)) := by
+  have hs : 0≤scale^H :=
+    Preorder.le_of_lt (CubicOrderedAlgebra.power_positive scale
+      (Preorder.lt_trans OrderedRing.zero_lt_one s1) H)
+  have h := OrderedRing.mul_le_mul_of_nonneg_left (magnitude_rect_sum mag hm xs ys f) hs
+  rw [rect_sum_const_left] at h
+  apply IsPreorder.le_trans _ _ _ h
+  apply rect_sum_order
+  intro d hd c hc
+  by_cases low : w d c<H
+  · simp only [zero_low d hd c hc low,hm.zero,Semiring.mul_zero]
+    exact IsPreorder.le_refl _
+  · exact OrderedRing.mul_le_mul_of_nonneg_right (pow_le_of_one_lt scale s1 H _ (by omega))
+      (hm.nonnegative _)
+
+
+end CubicFiniteMagnitude
+
+namespace CubicActualMajorant
+
+open Lean.Grind Std CubicFactorialCauchy CubicFiniteMagnitude CubicActualCauchyCoefficient
+open CubicCompletePermutations (completePerms)
+open CubicDeterminantConstants (fac)
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F E : Type} [Field F] [Field E] [LE E] [LT E] [LawfulOrderLT E]
+  [IsLinearOrder E] [OrderedRing E]
+
+def gapWeight (n d c : Nat) : Nat := 160000*d+82400*n*c
+def gapThreshold (n : Nat) : Nat := 70591*n^2-80000*n
+
+def partialExp (x : E) (D : Nat) : E := ((List.range (D+1)).map (ecoef x)).sum
+
+def exposedTerm {n : Nat} (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (p : CubicPermutationWindow.SignedPermutation n) (d c : Nat) : F :=
+  (p.sign:F)*
+    (((List.finRange n).map (fun i=>rowPrefactor m (z (p.fn i)) (k i))).prod*
+      shift ((List.finRange n).map k).sum (ecoef ((List.finRange n).map (fun i=>a i*z (p.fn i))).sum) d*
+      ecoef ((List.finRange n).map (fun i=>b i*r (p.fn i))).sum c)
+
+def prefNorm {n : Nat} (mag : F→E) (m : F) (k : Fin n→Nat) (z : Fin n→F)
+    (p : CubicPermutationWindow.SignedPermutation n) : E :=
+  mag (p.sign:F)*mag (((List.finRange n).map (fun i=>rowPrefactor m (z (p.fn i)) (k i))).prod)
+
+def argNorm {n : Nat} (mag : F→E) (a z : Fin n→F)
+    (p : CubicPermutationWindow.SignedPermutation n) : E :=
+  mag (((List.finRange n).map (fun i=>a i*z (p.fn i))).sum)
+
+omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem exp_coeff_scale (q x : E) (d : Nat) : q^d*ecoef x d=ecoef (q*x) d := by
+  rw [ecoef,ecoef,CommSemiring.mul_pow,Semiring.mul_assoc]
+
+omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem exp_shift_scale (q x : E) (P d : Nat) :
+    q^d*shift P (ecoef x) d=q^P*shift P (ecoef (q*x)) d := by
+  by_cases h : P≤d
+  · simp only [shift,h,if_true]
+    have e : q^d=q^P*q^(d-P) := by rw [←Semiring.pow_add,Nat.add_sub_of_le h]
+    rw [e,Semiring.mul_assoc,exp_coeff_scale]
+  · simp only [shift,h,if_false,Semiring.mul_zero]
+
+omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem sum_shift_ecoef (x : E) (P D : Nat) :
+    ((List.range (D+1)).map (shift P (ecoef x))).sum=shift P (partialExp x) D := by
+  have h := conv_shift_left (ecoef x) (fun _=>(1:E)) P D
+  have e : conv (ecoef x) (fun _=>(1:E))=partialExp x := by
+    funext t
+    simp only [conv,Semiring.mul_one,partialExp]
+  rw [e] at h
+  simpa only [conv,Semiring.mul_one] using h
+
+theorem power_nonnegative (x : E) (hx : 0≤x) (d : Nat) : 0≤x^d := by
+  induction d with
+  | zero => simpa only [Semiring.pow_zero] using (Preorder.le_of_lt (OrderedRing.zero_lt_one (R:=E)))
+  | succ d ih => rw [Semiring.pow_succ]; exact OrderedRing.mul_nonneg ih hx
+
+theorem coefficient_nonnegative (x : E) (hx : 0≤x) (d : Nat) : 0≤ecoef x d := by
+  exact OrderedRing.mul_nonneg (power_nonnegative x hx d)
+    (Field.IsOrdered.inv_nonneg_iff.mpr OrderedRing.natCast_nonneg)
+
+theorem partial_exp_nonnegative (x : E) (hx : 0≤x) (d : Nat) : 0≤partialExp x d := by
+  unfold partialExp
+  have z (s : List Nat) : 0≤(s.map (ecoef x)).sum := by
+    induction s with
+    | nil => exact IsPreorder.le_refl _
+    | cons a s ih =>
+      simp only [List.map_cons,List.sum_cons]
+      have h := OrderedAdd.add_le_add (coefficient_nonnegative x hx a) ih
+      simpa only [Semiring.add_zero] using h
+  exact z _
+
+omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem term_weight_exact {n : Nat} (mag : F→E) (hm : Magnitude mag)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F) (q : E)
+    (p : CubicPermutationWindow.SignedPermutation n) (d c : Nat) :
+    q^(gapWeight n d c)*mag (exposedTerm m a b k z r p d c) =
+      (prefNorm mag m k z p*(q^160000)^((List.finRange n).map k).sum*
+        shift ((List.finRange n).map k).sum (ecoef (q^160000*argNorm mag a z p)) d)*
+      ecoef (q^(82400*n)*argNorm mag b r p) c := by
+  simp only [gapWeight,Semiring.pow_add,integer_power_mul q 160000 d,
+    integer_power_mul q (82400*n) c,exposedTerm,hm.multiply,
+    magnitude_shift_ecoef mag hm,magnitude_ecoef mag hm]
+  let R := q^160000
+  let Y := q^(82400*n)
+  let P := ((List.finRange n).map k).sum
+  let A := argNorm mag a z p
+  let B := argNorm mag b r p
+  change R^d*Y^c*(mag (p.sign:F)*
+    (mag (((List.finRange n).map (fun i=>rowPrefactor m (z (p.fn i)) (k i))).prod)*
+      shift P (ecoef A) d*ecoef B c))=_
+  calc
+    _ = (prefNorm mag m k z p*(R^d*shift P (ecoef A) d))*(Y^c*ecoef B c) := by
+      unfold prefNorm
+      grind only
+    _ = _ := by rw [exp_shift_scale,exp_coeff_scale,←Semiring.mul_assoc (prefNorm mag m k z p) (R^P)]
+omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem rectangular_product (xs ys : List Nat) (a : E) (f g : Nat→E) :
+    rectSum xs ys (fun d c=>(a*f d)*g c)=
+      (a*(xs.map f).sum)*(ys.map g).sum := by
+  unfold rectSum
+  have h : (xs.map (fun d=>(ys.map (fun c=>(a*f d)*g c)).sum)).sum =
+      (xs.map (fun d=>(a*f d)*(ys.map g).sum)).sum := by
+    apply congrArg (fun l : List E=>l.sum)
+    apply List.map_congr_left
+    intro d hd
+    rw [CubicDeterminantListLaws.sum_map_mul_left]
+  rw [h,CubicDeterminantListLaws.sum_map_mul_right,CubicDeterminantListLaws.sum_map_mul_left]
+
+def actualPartialBound {n : Nat} (mag : F→E) (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (q : E) (D C : Nat) : E :=
+  ((completePerms n).map (fun p=>prefNorm mag m k z p*(q^160000)^((List.finRange n).map k).sum*
+    shift ((List.finRange n).map k).sum (partialExp (q^160000*argNorm mag a z p)) D*
+    partialExp (q^(82400*n)*argNorm mag b r p) C)).sum
+
+/-- Actual rectangular partial sums of the merged cubic coefficients are
+    majorized after multiplication by one integer power of the radius. -/
+theorem actual_weighted_partial_bound {n : Nat} (mag : F→E) (hm : Magnitude mag)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F)
+    (q : E) (hq : 1<q) (D C : Nat)
+    (hnat : Function.Injective fun x : Nat=>(x:F)) (two : (2:F)≠0) :
+    q^(gapThreshold n)*mag (rectSum (List.range (D+1)) (List.range (C+1))
+          (mergedCoefficient m a b k z r)) ≤
+      actualPartialBound mag m a b k z r q D C := by
+  let ds := List.range (D+1)
+  let cs := List.range (C+1)
+  let ps := completePerms n
+  let f := mergedCoefficient m a b k z r
+  have zeroL : ∀ d∈ds,∀ c∈cs,gapWeight n d c<gapThreshold n→f d c=0 := by
+    intro d hd c hc low
+    have low' : 160000*d+82400*n*c+80000*n<70591*n^2 := by
+      simp only [gapWeight,gapThreshold] at low
+      omega
+    exact merged_coefficient_zero_below_gap m a b k z r d c hnat two low'
+  have h := rect_norm_gap mag hm ds cs f (gapWeight n) q hq (gapThreshold n) zeroL
+  apply IsPreorder.le_trans _ _ _ h
+  have h2 : rectSum ds cs (fun d c=>q^(gapWeight n d c)*mag (f d c))≤
+      rectSum ds cs (fun d c=>(ps.map (fun p=>q^(gapWeight n d c)*mag (exposedTerm m a b k z r p d c))).sum) := by
+    apply rect_sum_order
+    intro d hd c hc
+    rw [CubicDeterminantListLaws.sum_map_mul_left]
+    apply OrderedRing.mul_le_mul_of_nonneg_left _ (Preorder.le_of_lt
+      (CubicOrderedAlgebra.power_positive q (Preorder.lt_trans OrderedRing.zero_lt_one hq) _))
+    exact magnitude_sum mag hm ps (fun p=>exposedTerm m a b k z r p d c)
+  apply IsPreorder.le_trans _ _ _ h2
+  rw [rect_sum_exchange]
+  unfold actualPartialBound
+  apply sum_order
+  intro p hp
+  simp only [term_weight_exact mag hm,rectangular_product,ds,cs,sum_shift_ecoef,partialExp]
+  exact IsPreorder.le_refl _
+
+omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem shift_partial_bound (x : E) (P D : Nat) (M : E) (hM : 0≤M)
+    (h : ∀ t,partialExp x t≤M) :
+    shift P (partialExp x) D≤M := by
+  unfold shift
+  by_cases e : P≤D
+  · simpa only [e,if_true] using h (D-P)
+  · simpa only [e,if_false] using hM
+
+/-- Uniform bounds for the two ordinary exponential tails give a
+    uniform bound independent of the rectangle endpoints. -/
+theorem bound_partial_by_majorants {n : Nat} (mag : F→E) (hm : Magnitude mag)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F)
+    (q : E) (hq : 1<q) (D C : Nat)
+    (M1 M2 : CubicPermutationWindow.SignedPermutation n→E)
+    (hM1 : ∀ p,0≤M1 p)
+    (h1 : ∀ p t,partialExp (q^160000*argNorm mag a z p) t≤M1 p)
+    (h2 : ∀ p t,partialExp (q^(82400*n)*argNorm mag b r p) t≤M2 p) :
+    actualPartialBound mag m a b k z r q D C≤
+      ((completePerms n).map (fun p=>prefNorm mag m k z p*(q^160000)^((List.finRange n).map k).sum*
+        M1 p*M2 p)).sum := by
+  unfold actualPartialBound
+  apply sum_order
+  intro p hp
+  have q0 := Preorder.le_of_lt (Preorder.lt_trans OrderedRing.zero_lt_one hq)
+  let v := prefNorm mag m k z p*(q^160000)^((List.finRange n).map k).sum
+  have v0 : 0≤v := OrderedRing.mul_nonneg (OrderedRing.mul_nonneg (hm.nonnegative _) (hm.nonnegative _))
+    (power_nonnegative _ (power_nonnegative _ q0 _) _)
+  refine IsPreorder.le_trans _ (v*M1 p*partialExp (q^(82400*n)*argNorm mag b r p) C) _ ?_ ?_
+  · exact OrderedRing.mul_le_mul_of_nonneg_right
+      (OrderedRing.mul_le_mul_of_nonneg_left (shift_partial_bound _ _ _ _ (hM1 p) (h1 p)) v0)
+      (partial_exp_nonnegative _ (OrderedRing.mul_nonneg (power_nonnegative _ q0 _) (hm.nonnegative _)) _)
+  · exact OrderedRing.mul_le_mul_of_nonneg_left (h2 p C) (OrderedRing.mul_nonneg v0 (hM1 p))
+
+
+end CubicActualMajorant
+
+namespace CubicMagnitudeLimit
+
+open Lean.Grind Std CubicFiniteMagnitude
+attribute [local instance] Lean.Grind.Semiring.natCast
+
+variable {F E : Type} [Field F] [Field E] [LE E] [LT E] [LawfulOrderLT E]
+  [IsLinearOrder E] [OrderedRing E]
+
+def Approaches (mag : F→E) (f : Nat→F) (x : F) : Prop :=
+  ∀ ε : E,0<ε→∃ N : Nat,∀ n≥N,mag (f n-x)<ε
+
+theorem mag_neg (mag : F→E) (hm : Magnitude mag) (x : F) : mag (-x)=mag x := by
+  have m := hm.multiply (-1) (-1)
+  have e : (-1:F)*(-1)=1 := by grind only
+  rw [e,hm.one] at m
+  have p := hm.nonnegative (-1)
+  have h1 := OrderedRing.zero_lt_one (R:=E)
+  have nz : mag (-1)+1≠0 := by grind only
+  have eq := Field.mul_inv_cancel nz
+  have c : mag (-1)=1 := by grind only
+  have t : -x=(-1:F)*x := by grind only
+  rw [t,hm.multiply,c,Semiring.one_mul]
+
+theorem mag_sub_reverse (mag : F→E) (hm : Magnitude mag) (x y : F) :
+    mag (x-y)=mag (y-x) := by
+  have z : x-y=-(y-x) := by grind only
+  rw [z,mag_neg mag hm]
+
+omit [LE E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem approaches_after_index_shift (mag : F→E) (f : Nat→F) (x : F) (P : Nat)
+    (h : Approaches mag f x) : Approaches mag (CubicFactorialCauchy.shift P f) x := by
+  intro ε he
+  obtain ⟨T,hT⟩ := h ε he
+  refine ⟨P+T,?_⟩
+  intro n hn
+  have p : P≤n := by omega
+  simpa only [CubicFactorialCauchy.shift,p,if_true] using hT (n-P) (by omega)
+
+omit [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem approaches_constant (mag : F→E) (hm : Magnitude mag) (x : F) :
+    Approaches mag (fun _=>x) x := by
+  intro ε he
+  refine ⟨0,?_⟩
+  intro n hn
+  have t : x-x=0 := by grind only
+  simpa only [t,hm.zero] using he
+
+theorem approaches_add (mag : F→E) (hm : Magnitude mag) (f g : Nat→F) (x y : F)
+    (hf : Approaches mag f x) (hg : Approaches mag g y) :
+    Approaches mag (fun n=>f n+g n) (x+y) := by
+  intro ε he
+  have two : (0:E)<2 := by have h := OrderedRing.zero_lt_one (R:=E); grind only
+  have u : (2:E)*2⁻¹=1 := Field.mul_inv_cancel (Preorder.ne_of_gt two)
+  let d := ε*(2:E)⁻¹
+  have d0 : 0<d := OrderedRing.mul_pos he (Field.IsOrdered.inv_pos_iff.mpr two)
+  have da : d+d=ε := by unfold d; grind only
+  obtain ⟨A,hA⟩ := hf d d0
+  obtain ⟨B,hB⟩ := hg d d0
+  refine ⟨max A B,?_⟩
+  intro n hn
+  have fa := hA n (Nat.le_trans (Nat.le_max_left A B) hn)
+  have gb := hB n (Nat.le_trans (Nat.le_max_right A B) hn)
+  have r : f n+g n-(x+y)=(f n-x)+(g n-y) := by grind only
+  rw [r,←da]
+  exact Preorder.lt_of_le_of_lt (hm.sum_le _ _) (OrderedAdd.add_lt_add fa gb)
+
+omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem perturbation_ball (mag : F→E) (hm : Magnitude mag) (x z : F) :
+    mag z≤mag x+mag (z-x) := by
+  have e : z=x+(z-x) := by grind only
+  have h := hm.sum_le x (z-x)
+  simpa only [←e] using h
+
+theorem approaches_mul (mag : F→E) (hm : Magnitude mag) (f g : Nat→F) (x y : F)
+    (hf : Approaches mag f x) (hg : Approaches mag g y) :
+    Approaches mag (fun n=>f n*g n) (x*y) := by
+  intro ε he
+  have one := OrderedRing.zero_lt_one (R:=E)
+  let B1 := 2+mag x
+  let B2 := 1+mag y
+  have b1 : 0<B1 := by
+    have hx := hm.nonnegative x
+    unfold B1
+    grind only
+  have b2 : 0<B2 := by
+    have hy := hm.nonnegative y
+    unfold B2
+    grind only
+  have b0 : 0<B1+B2 := by grind only
+  have bli := Field.mul_inv_cancel (Preorder.ne_of_gt b0)
+  let d := ε*(B1+B2)⁻¹
+  have d0 : 0<d := OrderedRing.mul_pos he (Field.IsOrdered.inv_pos_iff.mpr b0)
+  have db : B1*d+B2*d=ε := by unfold d; grind only
+  obtain ⟨T,hT⟩ := hf 1 one
+  obtain ⟨U,hU⟩ := hf d d0
+  obtain ⟨V,hV⟩ := hg d d0
+  refine ⟨max T (max U V),?_⟩
+  intro n hn
+  have hb := hT n (by omega)
+  have hu := hU n (by omega)
+  have hv := hV n (by omega)
+  have bx : mag (f n)≤B1 := by
+    have u := perturbation_ball mag hm x (f n)
+    unfold B1
+    grind only
+  have by' : mag y≤B2 := by unfold B2; grind only
+  have e : f n*g n-x*y=f n*(g n-y)+(f n-x)*y := by grind only
+  have a := hm.sum_le (f n*(g n-y)) ((f n-x)*y)
+  rw [hm.multiply,hm.multiply] at a
+  have d1 := OrderedRing.mul_le_mul_of_nonneg_right bx (hm.nonnegative (g n-y))
+  have d2 := OrderedRing.mul_le_mul_of_nonneg_left by' (hm.nonnegative (f n-x))
+  have da1 := OrderedRing.mul_lt_mul_of_pos_left hv b1
+  have da2 := OrderedRing.mul_lt_mul_of_pos_right hu b2
+  rw [CommSemiring.mul_comm d B2] at da2
+  rw [e,←db]
+  exact Preorder.lt_of_le_of_lt
+    (IsPreorder.le_trans _ _ _ a (OrderedAdd.add_le_add d1 d2)) (OrderedAdd.add_lt_add da1 da2)
+
+theorem approaches_sum {I : Type} (mag : F→E) (hm : Magnitude mag) (xs : List I)
+    (f : I→Nat→F) (x : I→F) (h : ∀ i∈xs,Approaches mag (f i) (x i)) :
+    Approaches mag (fun n=>(xs.map (fun i=>f i n)).sum) (xs.map x).sum := by
+  induction xs with
+  | nil => exact approaches_constant mag hm 0
+  | cons a xs ih =>
+    simp only [List.map_cons,List.sum_cons]
+    exact approaches_add mag hm (f a) _ (x a) _ (h a List.mem_cons_self)
+      (ih (fun i hi=>h i (List.mem_cons_of_mem a hi)))
+
+theorem norm_upper_of_approaches (mag : F→E) (hm : Magnitude mag) (f : Nat→F) (x : F)
+    (lim : Approaches mag f x) (a M : E) (a0 : 0<a) (h : ∀ n,a*mag (f n)≤M) :
+    a*mag x≤M := by
+  apply Classical.byContradiction
+  intro bad
+  have gap : 0<a*mag x-M := by grind only
+  let ε := (a*mag x-M)*a⁻¹
+  have ε0 : 0<ε := OrderedRing.mul_pos gap (Field.IsOrdered.inv_pos_iff.mpr a0)
+  have aε : a*ε=a*mag x-M := by
+    unfold ε
+    have c := Field.mul_inv_cancel (Preorder.ne_of_gt a0)
+    grind only
+  obtain ⟨T,hT⟩ := lim ε ε0
+  have ht := hT T (Nat.le_refl _)
+  have hx := perturbation_ball mag hm (f T) x
+  rw [mag_sub_reverse mag hm x (f T)] at hx
+  have ha := OrderedRing.mul_le_mul_of_nonneg_left hx (Preorder.le_of_lt a0)
+  have he := OrderedRing.mul_lt_mul_of_pos_left ht a0
+  have hT' := h T
+  grind only
+
+
+end CubicMagnitudeLimit
+
+namespace CubicDeterminantLimit
+
+open Lean.Grind Std CubicFiniteMagnitude CubicMagnitudeLimit CubicActualMajorant
+  CubicActualCauchyCoefficient CubicExponentialCentering
+open CubicCompletePermutations (completePerms)
+open CubicNumericActualDet (completeChoices)
+open CubicSyntheticRoots (numericDet)
+open CubicFactorialCauchy (shift ecoef)
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F E : Type} [Field F] [Field E] [LE E] [LT E] [LawfulOrderLT E]
+  [IsLinearOrder E] [OrderedRing E]
+
+def prefValue {n : Nat} (m : F) (k : Fin n→Nat) (z : Fin n→F)
+    (p : CubicPermutationWindow.SignedPermutation n) : F :=
+  (p.sign:F)*((List.finRange n).map (fun i=>rowPrefactor m (z (p.fn i)) (k i))).prod
+
+def argValue {n : Nat} (a z : Fin n→F) (p : CubicPermutationWindow.SignedPermutation n) : F :=
+  ((List.finRange n).map (fun i=>a i*z (p.fn i))).sum
+
+theorem merged_rectangular_value {n : Nat}
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F) (D C : Nat) :
+    rectSum (List.range (D+1)) (List.range (C+1)) (mergedCoefficient m a b k z r) =
+      ((completePerms n).map (fun p=>prefValue m k z p*
+        shift ((List.finRange n).map k).sum (partialExp (argValue a z p)) D*
+        partialExp (argValue b r p) C)).sum := by
+  unfold mergedCoefficient
+  rw [rect_sum_exchange]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro p hp
+  simp only [argValue,prefValue,←Semiring.mul_assoc,rectangular_product,sum_shift_ecoef,partialExp]
+
+def TaylorHypothesis (mag : F→E) (exp : F→F) : Prop :=
+  ∀ z : F,Approaches mag (partialExp z) (exp z)
+
+theorem actual_determinant_taylor_limit {n : Nat}
+    (mag : F→E) (hm : Magnitude mag) (exp : F→F) (he : ExpLaws exp)
+    (hTaylor : TaylorHypothesis mag exp)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F) :
+    Approaches mag (fun D=>rectSum (List.range (D+1)) (List.range (D+1))
+      (mergedCoefficient m a b k z r))
+      (numericDet (exponentialMatrix exp m a b k z r 1 1) (completeChoices F n)) := by
+  have v : numericDet (exponentialMatrix exp m a b k z r 1 1) (completeChoices F n) =
+      ((completePerms n).map (fun p=>prefValue m k z p*exp (argValue a z p)*exp (argValue b r p))).sum := by
+    rw [complete_exponential_determinant_value exp he]
+    simp only [Semiring.one_pow,Semiring.one_mul,prefValue,argValue,he.add,Semiring.mul_assoc]
+  rw [v]
+  simp only [merged_rectangular_value]
+  apply approaches_sum mag hm
+  intro p hp
+  apply approaches_mul mag hm
+  · apply approaches_mul mag hm
+    · exact approaches_constant mag hm _
+    · exact approaches_after_index_shift mag _ _ _ (hTaylor _)
+  · exact hTaylor _
+
+/-- The gap and all finite reordering are already checked; this theorem
+    consumes just the ordinary univariate Taylor limit for the field
+    exponential and upper majorants for the two real partial sums. -/
+theorem actual_determinant_weighted_majorant {n : Nat}
+    (mag : F→E) (hm : Magnitude mag) (exp : F→F) (he : ExpLaws exp)
+    (hTaylor : TaylorHypothesis mag exp)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F)
+    (q : E) (hq : 1<q) (two : (2:F)≠0) (hnat : Function.Injective fun v : Nat=>(v:F))
+    (M1 M2 : CubicPermutationWindow.SignedPermutation n→E)
+    (hM1 : ∀ p,0≤M1 p)
+    (h1 : ∀ p t,partialExp (q^160000*argNorm mag a z p) t≤M1 p)
+    (h2 : ∀ p t,partialExp (q^(82400*n)*argNorm mag b r p) t≤M2 p) :
+    q^(gapThreshold n)*mag (numericDet (exponentialMatrix exp m a b k z r 1 1) (completeChoices F n))≤
+      ((completePerms n).map (fun p=>prefNorm mag m k z p*(q^160000)^((List.finRange n).map k).sum*
+        M1 p*M2 p)).sum := by
+  have lim := actual_determinant_taylor_limit mag hm exp he hTaylor m a b k z r
+  refine norm_upper_of_approaches mag hm _ _ lim _ _
+    (CubicOrderedAlgebra.power_positive q (Preorder.lt_trans OrderedRing.zero_lt_one hq) _) ?_
+  intro n'
+  exact IsPreorder.le_trans _ _ _
+    (actual_weighted_partial_bound mag hm m a b k z r q hq n' n' hnat two)
+    (bound_partial_by_majorants mag hm m a b k z r q hq n' n' M1 M2 hM1 h1 h2)
+
+
+end CubicDeterminantLimit
+
+namespace CubicCanonicalArchCapacity
+
+open Lean.Grind Std CubicLaurentWindow CubicPermutationWindow CubicCapacity
+
+def rowDegree {K L : Nat} (i : Fin (K*L)) : Nat := i.val/L
+def rowPhase {K L : Nat} (i : Fin (K*L)) : Nat := i.val%L
+
+theorem canonical_rows {K L : Nat} (hL : 0<L) :
+    (rowPairs (rowDegree (K:=K) (L:=L)) rowPhase).Perm (rect K L) := by
+  have ri : Function.Injective (fun i : Fin (K*L)=>(rowDegree i,rowPhase i)) := by
+    intro i j e
+    have d := congrArg Prod.fst e
+    have m := congrArg Prod.snd e
+    have a := Nat.mod_add_div i.val L
+    have b := Nat.mod_add_div j.val L
+    change i.val/L=j.val/L at d
+    change i.val%L=j.val%L at m
+    rw [d,m,b] at a
+    exact Fin.ext a.symm
+  exact row_full_rect rowDegree rowPhase rfl ri
+    (fun i => (Nat.div_lt_iff_lt_mul hL).mpr i.isLt) (fun i => Nat.mod_lt _ hL)
+
+theorem swap_grid_nodup {K L R S : Nat} (cols : Fin (K*L)→Fin R×Fin S)
+    (hc : Function.Injective cols) (wIsSecond : Bool) :
+    (colPairs (fun j=>if wIsSecond then (cols j).1.val else (cols j).2.val)
+      (fun j=>if wIsSecond then (cols j).2.val else (cols j).1.val)).Nodup := by
+  cases wIsSecond
+  · apply pair_list_nodup
+    intro i j e
+    exact hc (Prod.ext (Fin.ext (congrArg Prod.snd e)) (Fin.ext (congrArg Prod.fst e)))
+  · apply pair_list_nodup
+    intro i j e
+    exact hc (Prod.ext (Fin.ext (congrArg Prod.fst e)) (Fin.ext (congrArg Prod.snd e)))
+
+theorem signed_square_nat_abs (d : Int) : (d.natAbs:Int)^2=d^2 := by
+  rcases Int.natAbs_eq d with h|h
+  · rw [←h]
+  · have e : d^2=(-((d.natAbs:Int)))^2 := congrArg (fun z:Int=>z^2) h
+    rw [e]
+    grind only
+
+theorem column_capacity_coordinate {K L R S : Nat} (cols : Fin (K*L)→Fin R×Fin S)
+    (hc : Function.Injective cols) (p : SignedPermutation (K*L))
+    (a b : Nat) (ha : 0<a) (hb : 0<b) (hK : 0<K) (hL : 0<L) (hR : 0<R) (hS : 0<S)
+    (shape : (b:Int)^2*((R:Int)*(S:Int))<36*(a:Int)^2*((K:Int)*(L:Int))) :
+    b*(doubledCenter L rowPhase (fun j=>(cols j).1.val) p).natAbs < a*(K*L)*L*R ∧
+    b*(doubledCenter L rowPhase (fun j=>(cols j).2.val) p).natAbs < a*(K*L)*L*S := by
+  let r := fun j : Fin (K*L)=>(cols j).1.val
+  let w := fun j : Fin (K*L)=>(cols j).2.val
+  have rows := canonical_rows (K:=K) hL
+  have sndPart {U V : Nat} (r w : Fin (K*L)→Nat) (hU : 0<U) (hV : 0<V)
+      (h : (b:Int)^2*((U:Int)*(V:Int))<36*(a:Int)^2*((K:Int)*(L:Int)))
+      (nd : (colPairs r w).Nodup) (hr : ∀ i,r i<U) (hw : ∀ i,w i<V) :
+      b*(doubledCenter L rowPhase w p).natAbs < a*(K*L)*L*V := by
+    let d := doubledCenter L rowPhase w p
+    have cs := exact_laurent_centered_capacity rowDegree rowPhase r w p rows nd
+      (pair_list_subset_rect r w U V hr hw)
+    have hsq : 36*(d.natAbs:Int)^2≤((K:Int)*(L:Int))*((L:Int)^2-1)*(U:Int)*(V:Int)*((V:Int)^2-1) := by
+      rw [signed_square_nat_abs d]
+      unfold rowVal colVal at cs
+      have e : ((K:Int)*(L:Int))*((L:Int)^2-1)*(U:Int)*(V:Int)*((V:Int)^2-1)=
+          ((K:Int)*(L:Int)*((L:Int)^2-1))*((U:Int)*(V:Int)*((V:Int)^2-1)) := by grind only
+      rw [e]
+      exact cs
+    have T := capacity_ratio_bound (d.natAbs:Int) ((K:Int)*(L:Int)) (L:Int) U V a b (by omega)
+      (Int.mul_pos (by omega) (by omega)) (by omega) (by omega) (by omega) (by omega) (by omega) hsq h
+    apply Int.ofNat_lt.mp
+    simpa only [Int.natCast_mul] using T
+  have shapeSwap : (b:Int)^2*((S:Int)*(R:Int))<36*(a:Int)^2*((K:Int)*(L:Int)) := by
+    rwa [Int.mul_comm (S:Int) (R:Int)]
+  exact ⟨sndPart w r hS hR shapeSwap (swap_grid_nodup cols hc false)
+      (fun j=>(cols j).2.isLt) (fun j=>(cols j).1.isLt),
+    sndPart r w hR hS shape (swap_grid_nodup cols hc true)
+      (fun j=>(cols j).1.isLt) (fun j=>(cols j).2.isLt)⟩
+
+theorem rect_sum_first (K L : Nat) :
+    island (rect K L) (fun p=>(p.1:Int))=(L:Int)*island (List.range K) (fun k=>(k:Int)) := by
+  have H (s : List Nat) :
+      island (s.flatMap (fun k=>(List.range L).map (fun j=>(k,j)))) (fun p=>(p.1:Int)) =
+      (L:Int)*island s (fun k=>(k:Int)) := by
+    induction s with
+    | nil => simp [island]
+    | cons k s ih =>
+      unfold island at ih ⊢
+      rw [List.flatMap_cons,List.map_append,List.sum_append_int,ih]
+      simp only [List.map_map,Function.comp_def,List.map_cons,List.sum_cons]
+      have e := island_const (List.range L) (k:Int)
+      simp only [island,List.length_range] at e
+      rw [e,Int.mul_add]
+  exact H (List.range K)
+
+theorem twice_range_index_sum (K : Nat) :
+    2*island (List.range K) (fun k=>(k:Int))=(K:Int)*((K:Int)-1) := by
+  induction K with
+  | zero => decide
+  | succ K ih =>
+    unfold island at ih ⊢
+    rw [List.range_succ,List.map_append,List.sum_append_int]
+    simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Int.add_zero,
+      Int.natCast_add,Int.natCast_one]
+    grind only
+
+theorem canonical_total_degree {K L : Nat} (hK : 0<K) (hL : 0<L) :
+    2*((List.finRange (K*L)).map (rowDegree (K:=K) (L:=L))).sum=(K-1)*(K*L) := by
+  let z := ((List.finRange (K*L)).map (rowDegree (K:=K) (L:=L))).sum
+  have e : (z:Int)=(L:Int)*island (List.range K) (fun k=>(k:Int)) := by
+    dsimp only [z]
+    rw [int_cast_nat_sum,List.map_map]
+    have h := (island_perm (fun (q : Nat×Nat)=>(q.1:Int)) (canonical_rows (K:=K) hL)).trans
+      (rect_sum_first K L)
+    simpa only [island,rowPairs,List.map_map,Function.comp_def] using h
+  have fact := twice_range_index_sum K
+  have f : 2*(z:Int)=((K:Int)-1)*((K:Int)*(L:Int)) := by rw [e]; grind only
+  have hcast : ((2*z:Nat):Int)=(((K-1)*(K*L):Nat):Int) := by
+    simp only [Int.natCast_mul]
+    change 2*(z:Int)=((K-1:Nat):Int)*((K:Int)*(L:Int))
+    rw [Int.ofNat_sub (by omega : 1≤K)]
+    exact f
+  exact Int.ofNat.inj hcast
+
+
+end CubicCanonicalArchCapacity
+
+namespace CubicPermutationMajorant
+
+open Lean.Grind Std CubicCompletePermutations CubicFiniteMagnitude CubicMagnitudeLimit
+open CubicDeterminantConstants (fac)
+open CubicActualCauchyCoefficient (rowPrefactor)
+open CubicActualMajorant (prefNorm)
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+theorem count_enumerate {I : Type} (xs : List I) : (enumerate xs).length=fac xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih =>
+    rw [enumerate,List.length_flatMap]
+    have l : ((enumerate xs).map
+        (fun t=>((List.range (t.length+1)).map (fun i=>t.insertIdx i a)).length)) =
+        (enumerate xs).map (fun _=>xs.length+1) := by
+      apply List.map_congr_left
+      intro t ht
+      rw [List.length_map,List.length_range,((enum_mem_perm xs t).mp ht).length_eq]
+    have s (l : List (List I)) : (l.map (fun _=>xs.length+1)).sum=(xs.length+1)*l.length := by
+      induction l with
+      | nil => simp
+      | cons t ts ih => simp only [List.map_cons,List.sum_cons,ih,List.length_cons,Nat.mul_succ]; omega
+    rw [l,s,ih,List.length_cons,fac]
+
+theorem complete_count (n : Nat) : (completePerms n).length=fac n := by
+  rw [completePerms,List.length_map,List.length_attach,enumPermLists,count_enumerate,List.length_finRange]
+
+variable {F E : Type} [Field F] [Field E] [LE E] [LT E] [LawfulOrderLT E]
+  [IsLinearOrder E] [OrderedRing E]
+
+theorem magnitude_int_cast (mag : F→E) (hm : Magnitude mag) (z : Int) :
+    mag (z:F)=(z.natAbs:E) := by
+  rcases Int.natAbs_eq z with h|h
+  · have e := congrArg (fun x : Int=>(x:F)) h
+    rw [Ring.intCast_natCast] at e
+    rw [e,hm.naturals]
+  · have e := congrArg (fun x : Int=>(x:F)) h
+    rw [Ring.intCast_neg,Ring.intCast_natCast] at e
+    rw [e,mag_neg mag hm,hm.naturals]
+
+theorem actual_perm_sign_magnitude {n : Nat} (mag : F→E) (hm : Magnitude mag)
+    (p : CubicPermutationWindow.SignedPermutation n) (hp : p∈completePerms n) :
+    mag (p.sign:F)=1 := by
+  unfold completePerms at hp
+  obtain ⟨w,hw,rfl⟩ := List.mem_map.mp hp
+  change mag (((-1:Int)^inversions w.val:Int):F)=1
+  rw [Ring.intCast_pow,Ring.intCast_neg,Ring.intCast_one,magnitude_pow mag hm,mag_neg mag hm,hm.one,
+    Semiring.one_pow]
+
+theorem pref_norm_product {n : Nat} (mag : F→E) (hm : Magnitude mag) (m : F)
+    (k : Fin n→Nat) (z : Fin n→F) (p : CubicPermutationWindow.SignedPermutation n)
+    (hp : p∈completePerms n) :
+    prefNorm mag m k z p=
+      ((List.finRange n).map (fun i=>
+        (mag (m*z (p.fn i)))^(k i)*(fac (k i):E)⁻¹)).prod := by
+  rw [prefNorm,actual_perm_sign_magnitude mag hm p hp,Semiring.one_mul,magnitude_prod mag hm]
+  simp only [rowPrefactor,hm.multiply,magnitude_pow mag hm,hm.inverse,hm.naturals]
+
+omit [LawfulOrderLT E] in
+theorem perm_sum_uniform {n : Nat} (f : CubicPermutationWindow.SignedPermutation n→E) (V : E)
+    (h : ∀ p∈completePerms n,f p≤V) :
+    ((completePerms n).map f).sum≤(fac n:E)*V := by
+  have t := sum_order (completePerms n) f (fun _=>V) h
+  have e (xs : List (CubicPermutationWindow.SignedPermutation n)) :
+      (xs.map (fun _=>V)).sum=(xs.length:E)*V := by
+    induction xs with
+    | nil => simp only [List.map_nil,List.sum_nil,List.length_nil,Semiring.natCast_zero,Semiring.zero_mul]
+    | cons a xs ih =>
+      simp only [List.map_cons,List.sum_cons,ih,List.length_cons,Semiring.natCast_succ]
+      grind only
+  rwa [e,complete_count] at t
+
+
+end CubicPermutationMajorant
+
+namespace CubicArchArgumentBridge
+
+open Lean.Grind Std CubicCanonicalArchCapacity CubicExponentialCentering CubicPermutationWindow
+  CubicFiniteMagnitude CubicMagnitudeLimit CubicPermutationMajorant CubicDeterminantLimit
+open CubicActualMajorant (argNorm)
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F]
+
+theorem tau_as_integer {K L : Nat} (hL : 0<L) (i : Fin (K*L)) (two : (2:F)≠0) :
+    tau hL i=((CubicCapacity.cent L (rowPhase i):Int):F)*(2:F)⁻¹ := by
+  have z := Ring.intCast_add (α:=F) 1 1
+  change ((2:Int):F)=((1:Int):F)+((1:Int):F) at z
+  rw [Ring.intCast_one] at z
+  have iTwo : ((2:Int):F)=(2:F) := by grind only
+  simp only [tau,phaseAvg,CubicCapacity.cent,Ring.intCast_add,Ring.intCast_sub,Ring.intCast_mul,
+    Ring.intCast_natCast,Ring.intCast_one,iTwo]
+  change (rowPhase i:F)-((L:F)-1)*(2:F)⁻¹ =
+    ((2:F)*(rowPhase i:F)-(L:F)+1)*(2:F)⁻¹
+  have g := Field.mul_inv_cancel two
+  grind only
+
+def phaseDot {K L : Nat} (hL : 0<L) (v : Fin (K*L)→Nat) (p : SignedPermutation (K*L)) : F :=
+  ((List.finRange (K*L)).map (fun i=>tau hL i*(v (p.fn i):F))).sum
+
+theorem phase_dot_as_integer {K L : Nat} (hL : 0<L) (v : Fin (K*L)→Nat)
+    (p : SignedPermutation (K*L)) (two : (2:F)≠0) :
+    (phaseDot hL v p:F)=((doubledCenter L rowPhase v p:Int):F)*(2:F)⁻¹ := by
+  unfold phaseDot doubledCenter
+  rw [scalar_int_sum,←CubicDeterminantListLaws.sum_map_mul_right]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro i hi
+  rw [tau_as_integer hL i two,Ring.intCast_mul,Ring.intCast_natCast]
+  change (((CubicCapacity.cent L (rowPhase i):Int):F)*(2:F)⁻¹)*(v (p.fn i):F)=
+    (((CubicCapacity.cent L (rowPhase i):Int):F)*(v (p.fn i):F))*(2:F)⁻¹
+  grind only
+
+def columnZ {K L : Nat} (r w : Fin (K*L)→Nat) (m : Nat) (C : F) (j : Fin (K*L)) : F :=
+  ((r j*m+w j:Nat):F)-C
+
+theorem main_arg_center {K L : Nat} (hL : 0<L) (r w : Fin (K*L)→Nat) (m : Nat) (C ell : F)
+    (p : SignedPermutation (K*L)) (two : (2:F)≠0) :
+    argValue (fun i=>tau hL i*ell) (columnZ r w m C) p =
+      ((m:F)*phaseDot hL r p+phaseDot hL w p)*ell := by
+  have eq : (fun i=>tau hL i*ell*columnZ r w m C (p.fn i)) =
+      fun i=>((m:F)*(tau hL i*(r (p.fn i):F))+tau hL i*(w (p.fn i):F)+(-C)*tau hL i)*ell := by
+    funext i
+    simp only [columnZ,Semiring.natCast_add,Semiring.natCast_mul]
+    grind only
+  unfold argValue phaseDot
+  rw [eq]
+  simp only [CubicDeterminantListLaws.sum_map_mul_right,CubicDeterminantListLaws.sum_map_add,
+    CubicDeterminantListLaws.sum_map_mul_left,tau_total_zero hL two,Semiring.mul_zero,Semiring.add_zero]
+
+theorem error_arg_center {K L : Nat} (hL : 0<L) (r : Fin (K*L)→Nat) (lam : F)
+    (p : SignedPermutation (K*L)) :
+    argValue (fun i=> -(tau hL i*lam)) (fun j=>(r j:F)) p = phaseDot hL r p*(-lam) := by
+  have eq : (fun i=> -(tau hL i*lam)*(r (p.fn i):F))=
+      fun i=>(tau hL i*(r (p.fn i):F))*(-lam) := by funext i; grind only
+  unfold argValue phaseDot
+  rw [eq,CubicDeterminantListLaws.sum_map_mul_right]
+
+variable {E : Type} [Field E] [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E]
+
+theorem cast_nat_strict {a b : Nat} (h : a<b) : (a:E)<(b:E) := by
+  have e : (a+1)+(b-(a+1))=b := Nat.add_sub_of_le h
+  have t := congrArg (fun j : Nat=>(j:E)) e
+  simp only [Semiring.natCast_add,Semiring.natCast_one] at t
+  have u := OrderedRing.natCast_nonneg (R:=E) (a:=b-(a+1))
+  have one := OrderedRing.zero_lt_one (R:=E)
+  grind only
+
+def geometricG (a b K L T : Nat) : E :=
+  ((a:E)*(b:E)⁻¹)*((K*L:Nat):E)*(L:E)*(T:E)*(2:E)⁻¹
+
+omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in
+theorem mag_two (mag : F→E) (hm : Magnitude mag) : mag (2:F)=(2:E) := by
+  have h := hm.naturals (1+1)
+  simp only [Semiring.natCast_add,Semiring.natCast_one] at h
+  have f : (2:F)=1+1 := by grind only
+  have e : (2:E)=1+1 := by grind only
+  rw [f,e]
+  exact h
+
+theorem mag_phase_dot_bound {K L : Nat} (mag : F→E) (hm : Magnitude mag)
+    (hL : 0<L) (v : Fin (K*L)→Nat) (p : SignedPermutation (K*L)) (two : (2:F)≠0)
+    (a b T : Nat) (hb : 0<b)
+    (hCap : b*(doubledCenter L rowPhase v p).natAbs<a*(K*L)*L*T) :
+    mag (phaseDot hL v p) < geometricG a b K L T := by
+  rw [phase_dot_as_integer hL v p two,hm.multiply,magnitude_int_cast mag hm,hm.inverse,mag_two mag hm]
+  unfold geometricG
+  have bpos : (0:E)<(b:E) := by
+    have h : ((0:Nat):E)<(b:E) := cast_nat_strict hb
+    rwa [Semiring.natCast_zero] at h
+  have invB := Field.mul_inv_cancel (Preorder.ne_of_gt bpos)
+  have h0 : 0<(2:E) := by have h := OrderedRing.zero_lt_one (R:=E); grind only
+  have calcB : (b:E)*(((a:E)*(b:E)⁻¹)*((K*L:Nat):E)*(L:E)*(T:E))=
+      (a:E)*((K*L:Nat):E)*(L:E)*(T:E) := by grind only
+  have hs : (b:E)*((doubledCenter L rowPhase v p).natAbs:E)<
+      (a:E)*((K*L:Nat):E)*(L:E)*(T:E) := by
+    have h : ((b*(doubledCenter L rowPhase v p).natAbs:Nat):E)<((a*(K*L)*L*T:Nat):E) :=
+      cast_nat_strict hCap
+    simp only [Semiring.natCast_mul] at h ⊢
+    exact h
+  rw [←calcB] at hs
+  exact OrderedRing.mul_lt_mul_of_pos_right
+    ((Field.IsOrdered.mul_lt_mul_iff_of_pos_left bpos).mp hs)
+    (Field.IsOrdered.inv_pos_iff.mpr h0)
+
+theorem actual_argument_capacity {K L R S : Nat} (mag : F→E) (hm : Magnitude mag)
+    (hK : 0<K) (hL : 0<L) (hR : 0<R) (hS : 0<S)
+    (cols : Fin (K*L)→Fin R×Fin S) (hc : Function.Injective cols) (p : SignedPermutation (K*L))
+    (a b : Nat) (ha : 0<a) (hb : 0<b)
+    (shape : (b:Int)^2*((R:Int)*(S:Int))<36*(a:Int)^2*((K:Int)*(L:Int)))
+    (m : Nat) (C ell lam : F) (two : (2:F)≠0) :
+    let r := fun j : Fin (K*L)=>(cols j).1.val
+    let w := fun j : Fin (K*L)=>(cols j).2.val
+    argNorm mag (fun i=>tau hL i*ell) (columnZ r w m C) p≤
+      mag ell*((m:E)*geometricG a b K L R+geometricG a b K L S) ∧
+    argNorm mag (fun i=> -(tau hL i*lam)) (fun j=>(r j:F)) p≤mag lam*geometricG a b K L R := by
+  dsimp
+  let r := fun j : Fin (K*L)=>(cols j).1.val
+  let w := fun j : Fin (K*L)=>(cols j).2.val
+  have caps := column_capacity_coordinate cols hc p a b ha hb hK hL hR hS shape
+  have Rcap := mag_phase_dot_bound mag hm hL r p two a b R hb caps.1
+  have Scap := mag_phase_dot_bound mag hm hL w p two a b S hb caps.2
+  change mag (argValue (fun i=>tau hL i*ell) (columnZ r w m C) p)≤_ ∧
+    mag (argV

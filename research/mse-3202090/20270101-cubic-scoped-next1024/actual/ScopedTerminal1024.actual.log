@@ -1,0 +1,3 @@
+time: 4ms
+'CubicScoped1024.all_tails_verified' depends on axioms: [propext, Quot.sound]
+'CubicScoped1024.next1024_after896' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,36 @@
+import Cubic590RealScalars
+import Mathlib.Tactic
+
+noncomputable section
+namespace Cubic590Radius
+
+def smallRadius : ℝ := Real.exp (Real.log (279/20:ℝ)/1600)
+
+theorem smallRadius_greater_one : 1<smallRadius := by
+  unfold smallRadius
+  apply Real.one_lt_exp_iff.mpr
+  apply div_pos (Real.log_pos (by norm_num)) (by norm_num)
+
+theorem log_smallRadius : Real.log smallRadius=Real.log (279/20:ℝ)/1600 :=
+  Real.log_exp _
+
+theorem smallRadius_first : smallRadius^1600=(279/20:ℝ) := by
+  unfold smallRadius
+  rw [←Real.exp_nat_mul]
+  have h : (1600:ℝ)*(Real.log (279/20:ℝ)/1600)=Real.log (279/20:ℝ) := by ring
+  push_cast
+  rw [h,Real.exp_log (by norm_num)]
+
+theorem smallRadius_second (N : Nat) :
+    smallRadius^(880*N)=Real.exp ((11/20:ℝ)*(N:ℝ)*Real.log (279/20:ℝ)) := by
+  unfold smallRadius
+  rw [←Real.exp_nat_mul]
+  push_cast
+  congr 1
+  ring
+
+#print axioms smallRadius_greater_one
+#print axioms log_smallRadius
+#print axioms smallRadius_first
+#print axioms smallRadius_second
+end Cubic590Radius

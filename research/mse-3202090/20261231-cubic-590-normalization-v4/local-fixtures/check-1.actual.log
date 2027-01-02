@@ -1,0 +1,62 @@
+83c9a1ceef7f69951e4b2dde6a554a2616df40d0f9dd8765e629bd76e146e940  -
+<stdin>:459:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTaylor.cast_sum`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:465:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTaylor.sum_scale`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:471:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTaylor.inv_pow_cancel`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:970:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?b⁻¹
+in the target expression
+  0 ≤ ?m.73
+
+E : Type
+inst✝⁵ : Field E
+inst✝⁴ : LE E
+inst✝³ : LT E
+inst✝² : LawfulOrderLT E
+inst✝¹ : IsLinearOrder E
+inst✝ : OrderedRing E
+a d k : E
+d0 : 0 ≤ d
+k0 : 1 ≤ k / 9546
+⊢ 0 ≤ ?m.73
+<stdin>:981:0: warning: automatically included section variable(s) unused in theorem `Cubic590NormalizationLocalV4.exact_column_regroup`:
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cubic590NormalizationLocalV4.actual_row_upper_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormalizationLocalV4.typed_row_add' depends on axioms: [sorryAx]
+'Cubic590NormalizationLocalV4.exact_width_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590NormalizationLocalV4.exact_column_regroup' does not depend on any axioms
+'Cubic590NormalizationLocalV4.typed_positive_divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=1 NANOSECONDS=12172975654

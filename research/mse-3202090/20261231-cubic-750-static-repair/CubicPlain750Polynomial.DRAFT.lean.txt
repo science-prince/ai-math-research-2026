@@ -1,0 +1,153 @@
+import Cubic750RealMoments
+import Cubic750YoungProduct
+import CubicPlain840Poly
+import CubicPlain840SameMinorGlue
+import CubicPlain750ConditionalAnalytic
+import Mathlib.Tactic
+
+/- Unrun final application of the integer moment and Young-product modules.
+   This draft has no finite certificate and makes no acceptance claim. -/
+noncomputable section
+namespace CubicPlain750Polynomial
+
+open CubicCanonicalArchCapacity (rowDegree)
+open CubicDeterminantConstants (fac)
+open CubicCanonicalArchMajorant (centerW)
+open CubicPermutationWindow (SignedPermutation)
+open CubicPlain840Poly (halfWidth ctr)
+open CubicPlain840SameMinorGlue (P)
+open Cubic750RealMoments (normalized)
+
+private theorem prod_mul {I : Type} (xs : List I) (f g : I→ℝ) :
+    (xs.map (fun i=>f i*g i)).prod=(xs.map f).prod*(xs.map g).prod := by
+  induction xs with
+  | nil => simp
+  | cons a as ih =>
+    simp only [List.map_cons,List.prod_cons,ih]
+    ring
+
+private theorem sum_scale {I : Type} (xs : List I) (f : I→ℝ) (c : ℝ) :
+    (xs.map (fun i=>c*f i)).sum=c*(xs.map f).sum := by
+  induction xs with
+  | nil => simp
+  | cons a as ih => simp only [List.map_cons,List.sum_cons,ih,mul_add]
+
+theorem half_width_pos (R S m : Nat) (hR : 44≤R) (hS : 1≤S) (hSm : S≤m) :
+    0<halfWidth R S m := by
+  have hm : 0<(R-1)*m := Nat.mul_pos (by omega) (by omega)
+  have hw : 0<CubicPlain840Poly.width R S m := by
+    unfold CubicPlain840Poly.width
+    omega
+  exact div_pos (by exact_mod_cast hw) (by norm_num)
+
+private theorem centered_norm (K R S m : Nat) (cols : Fin (K*6)→Fin R×Fin S)
+    (v : SignedPermutation (K*6)) (j : Fin (K*6))
+    (hR : 1≤R) (hS : 1≤S) (hw : 0<halfWidth R S m) :
+    ‖centerW m (ctr R S m) cols (v.fn j)‖ =
+      halfWidth R S m*normalized m (fun i=>cols (v.fn i)) j := by
+  let a := (cols (v.fn j)).1.val
+  let b := (cols (v.fn j)).2.val
+  let n : Nat := a*m+b
+  let H := halfWidth R S m
+  have hwIdentity : (CubicFourthMomentBound.width R S m:ℝ)=2*H := by
+    have eq : CubicFourthMomentBound.width R S m=
+        (CubicPlain840Poly.width R S m:Int) := by
+      simp only [CubicFourthMomentBound.width,CubicPlain840Poly.width,
+        Int.natCast_add,Int.natCast_mul,Int.natCast_sub hR,Int.natCast_sub hS,Int.natCast_one]
+    rw [eq,Int.cast_natCast]
+    unfold H halfWidth
+    ring
+  have first : ‖centerW m (ctr R S m) cols (v.fn j)‖=|(n:ℝ)-H| := by
+    change ‖(n:ℂ)-Complex.ofReal H‖=|(n:ℝ)-H|
+    rw [←Complex.ofReal_natCast n,←Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs]
+  have coord : Cubic750RealMoments.Zreal m (fun i=>cols (v.fn i)) j=2*((n:ℝ)-H) := by
+    change ((CubicSelectedFourthMoment.zInt R S m (a,b):Int):ℝ)=2*((n:ℝ)-H)
+    simp only [CubicSelectedFourthMoment.zInt,CubicMoment675Recurrence.center,Int.one_mul,
+      Int.cast_add,Int.cast_sub,Int.cast_mul,Int.cast_natCast,Int.cast_ofNat]
+    unfold n H halfWidth CubicPlain840Poly.width
+    push_cast [Nat.cast_sub hR,Nat.cast_sub hS]
+    ring
+  rw [first,normalized,coord,hwIdentity,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2)]
+  change |(n:ℝ)-H|=H*(2*|(n:ℝ)-H|/(2*H))
+  field_simp [show H≠0 from hw.ne'] <;> ring
+
+theorem polynomial_adapter (K R S m : Nat) (hk : 11100<K) (hR : 44≤R)
+    (hS : 1≤S) (hSm : S≤m) (ratio : (10000:Int)*(R:Int)*(S:Int)≤10284*(K*6:Nat))
+    (cols : Fin (K*6)→Fin R×Fin S) (hinj : Function.Injective cols)
+    (v : SignedPermutation (K*6)) :
+    ((List.finRange (K*6)).map (fun i=>
+        ‖centerW m (ctr R S m) cols (v.fn i)‖^(rowDegree i)*
+          (fac (rowDegree i):ℝ)⁻¹)).prod
+      ≤CubicPlain840Poly.bound (K:=K) (L:=6) R S m*Real.exp (-(3/10:ℝ)*(P K:ℝ)) := by
+  let xs := List.finRange (K*6)
+  let k : Fin (K*6)→Nat := rowDegree
+  let c := fun i=>cols (v.fn i)
+  let w := normalized m c
+  let u := fun i : Fin (K*6)=>(k i:ℝ)/((K:ℝ)-1)
+  let H := halfWidth R S m
+  have hK : 0<K := by omega
+  have d0 : 0<(K:ℝ)-1 := by have e : (1:ℝ)<K := by exact_mod_cast (show 1<K by omega); linarith
+  have hw : 0<H := half_width_pos R S m hR hS hSm
+  have Wi : (0:Int)<CubicFourthMomentBound.width R S m := by
+    have r : (0:Int)<(R:Int)-1 := by omega
+    have m0 : (0:Int)<m := by omega
+    have hs : (0:Int)≤(S:Int)-1 := by omega
+    have p := Int.mul_pos r m0
+    unfold CubicFourthMomentBound.width
+    omega
+  have Wr : (0:ℝ)<(CubicFourthMomentBound.width R S m:ℝ) := by exact_mod_cast Wi
+  have hw0 i : 0≤w i := div_nonneg (abs_nonneg _) Wr.le
+  have castN : (0:Int)<(K*6:Nat) := by exact_mod_cast Nat.mul_pos hK (by decide : 0<6)
+  have density : (100:Int)*(R:Int)*(S:Int)≤103*(K*6:Nat) := by
+    push_cast at castN ratio ⊢
+    nlinarith only [ratio,castN]
+  have col := Cubic750RealMoments.column_moments m c (hinj.comp v.inj)
+    (Nat.mul_pos hK (by decide)) hR hS hSm ratio density
+  have rows := Cubic750RealMoments.row_moments K hk
+  have m2 : (xs.map (fun i=>(w i)^2)).sum≤(9/25:ℝ)*(xs.length:ℝ) := by
+    simpa only [xs,w,List.length_finRange] using col.1
+  have m4 : (xs.map (fun i=>((w i)^2)^2)).sum≤(113/500:ℝ)*(xs.length:ℝ) := by
+    simpa only [xs,w,List.length_finRange,←pow_mul] using col.2
+  have combined := Cubic750YoungProduct.weighted_second xs u (fun i=>(w i)^2) rows.1 rows.2 m2 m4
+  have term (i : Fin (K*6)) : 2*u i*(w i)^2=(2/((K:ℝ)-1))*((k i:ℝ)*(w i)^2) := by
+    unfold u
+    ring
+  simp only [term,sum_scale,List.length_finRange] at combined
+  have sc := (div_le_iff₀ d0).mp (show
+    (2*(xs.map (fun i=>(k i:ℝ)*(w i)^2)).sum)/((K:ℝ)-1)≤
+      (27/50:ℝ)*((K*6:Nat):ℝ) by
+      simpa only [div_mul_eq_mul_div₀] using combined)
+  have rowCast : (xs.map (fun i=>(k i:ℝ))).sum=(P K:ℝ) := by
+    simp only [P,xs,k,Nat.cast_list_sum,List.map_map,Function.comp_def]
+  have dg : (2:ℝ)*(P K:ℝ)=((K-1:Nat):ℝ)*((K*6:Nat):ℝ) := by
+    exact_mod_cast (CubicCanonicalArchCapacity.canonical_total_degree (K:=K) (L:=6) hK (by decide))
+  rw [Nat.cast_sub (by omega : 1≤K),Nat.cast_one] at dg
+  have wsum : (xs.map (fun i=>(k i:ℝ)*(w i)^2)).sum≤(27/50:ℝ)*(xs.map (fun i=>(k i:ℝ))).sum := by
+    rw [rowCast]
+    nlinarith only [sc,dg]
+  have disc := Cubic750YoungProduct.product_discount xs k w hw0 wsum
+  rw [rowCast] at disc
+  let f := fun i => H^(k i)*(fac (k i):ℝ)⁻¹
+  have fact (i : Fin (K*6)) :
+      ‖centerW m (ctr R S m) cols (v.fn i)‖^(rowDegree i)*(fac (rowDegree i):ℝ)⁻¹=f i*(w i)^(k i) := by
+    have h := centered_norm K R S m cols v i (by omega) hS hw
+    change ‖centerW m (ctr R S m) cols (v.fn i)‖^(k i)*(fac (k i):ℝ)⁻¹ =
+      (H^(k i)*(fac (k i):ℝ)⁻¹)*(w i)^(k i)
+    rw [h,mul_pow]
+    ring
+  simp only [fact,prod_mul]
+  change CubicPlain840Poly.bound (K:=K) (L:=6) R S m*(xs.map (fun i=>(w i)^(k i))).prod≤_
+  exact mul_le_mul_of_nonneg_left disc CubicPlain840Poly.bound_nonneg
+
+theorem q_upper_even_750 (p q m : Nat)
+    (hp : p.Prime) (hq : q.Prime) (oq : Odd q) (qp : q<p)
+    (hm : 14≤m) (even : m%2=0) (eqn : p^3=q^m+(p-q)) : q<421875000 := by
+  exact CubicPlain750ConditionalAnalytic.q_upper_even_with_poly_adapter
+    (fun K R S m hk hR hS hSm ratio cols hinj v _=>
+      polynomial_adapter K R S m hk hR hS hSm ratio cols hinj v)
+    p q m hp hq oq qp hm even eqn
+
+#print axioms polynomial_adapter
+#print axioms q_upper_even_750
+
+end CubicPlain750Polynomial

@@ -1,0 +1,194 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+48131d5d7d9d87d0634f88c9984e312d8acacbc70e7a5e712fdcb42e4a908fd9
+'CubicTripleNonroot.ev_reduce' depends on axioms: [propext]
+'CubicTripleNonroot.ev_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.raw_mul_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.ev_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.ev_powFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.nonroot_at_frobenius_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.nonroot_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.residue_restore' depends on axioms: [propext, Quot.sound]
+'CubicTripleNonroot.checkList_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.fermat_expands' depends on axioms: [propext, Quot.sound]
+"TRIPLE-CHECK-37-12-MARKS"
+time: 2ms
+"TRIPLE-CHECK-1873-4-MARKS"
+time: 1ms
+"SHARED-FERMAT-TABLE-37"
+time: 0ms
+"DIRECT-SPARSE-37-12-MARKS"
+time: 2ms
+"DIRECT-SPARSE-1873-4-MARKS"
+time: 1ms
+'CubicTripleNonroot.zero_mark_rejects_every_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.certifiedMarkPacket37' does not depend on any axioms
+'CubicTripleNonroot.certifiedMarkPacket1873' does not depend on any axioms
+'CubicTripleNonroot.providedFermat37' does not depend on any axioms
+'CubicTripleNonroot.via_cert_ready37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.via_cert_ready1873_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.reachable_zero_all_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.bad_exponent_bits_fails_example' does not depend on any axioms
+'CubicTripleNonroot.oldImageReady37_actual' does not depend on any axioms
+'CubicTripleNonroot.oldImageReady1873_actual' does not depend on any axioms
+"ONE-SHARED-FERMAT-1873-KERNEL"
+time: 5ms
+<stdin>:384:34: warning: exponent 1873 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+"ONE-SHARED-FERMAT-37-KERNEL"
+time: 1ms
+'CubicTripleNonroot.sharedFermat_of_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.readyFermat1873' depends on axioms: [propext]
+'CubicTripleNonroot.ready1873_without_assumptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.readyFermat37' depends on axioms: [propext]
+'CubicTripleNonroot.ready37_also_via_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.proper_divisor_cut_missing_rejected' depends on axioms: [propext]
+'CubicTripleNonroot.weak_common_period_generator_rejected' depends on axioms: [propext]
+'CubicAllEvenQWheel.square_of_negOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.even_power_of_negOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.force_two_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.every_even_phase_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.kills_self_never' depends on axioms: [propext, Quot.sound]
+'CubicAllEvenQWheel.no_factor_reject' depends on axioms: [propext, Quot.sound]
+'CubicAllEvenQWheel.wheel_keeps_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+time: 3ms
+time: 5ms
+'CubicAllEvenQWheel.sixFlagsReady' depends on axioms: [propext]
+'CubicAllEvenQWheel.all_phase_early_count_on_old64' does not depend on any axioms
+'CubicAllEvenQWheel.old_one_coarse_residual_not_excluded' does not depend on any axioms
+'CubicAllEvenQWheel.no_zero_candidate_identities_removed' does not depend on any axioms
+<stdin>:556:55: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CubicWheelCRT.crtChoice_small_and_matches' depends on axioms: [propext, Quot.sound]
+'CubicWheelCRT.crtChoice_iff' depends on axioms: [propext, Quot.sound]
+'CubicWheelCRT.class_index_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicWheelCRT.class_prefix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicWheelCRT.class_segment_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.odd_period_has_allowed_phase' depends on axioms: [propext, Quot.sound]
+time: 0ms
+time: 6ms
+'CubicAllEvenQWheel.subMod_restore' depends on axioms: [propext, Quot.sound]
+'CubicAllEvenQWheel.period_reduction_checked' depends on axioms: [propext]
+'CubicAllEvenQWheel.every_registered_phase_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.allEvenWheel_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.extraThreeReady' depends on axioms: [propext]
+'CubicAllEvenQWheel.strong_early_prunes_on_same64' does not depend on any axioms
+'CubicAllEvenQWheel.exceptional_old_coarse_still_not_cut' does not depend on any axioms
+'CubicAllEvenQWheel.cube_gap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.no_multiple_three_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.all_even_solutions_in_registered_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllEvenQWheel.all_even_solutions_q_grid' depends on axioms: [propext, Quot.sound]
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+time: 1ms
+time: 1ms
+time: 1ms
+time: 2ms
+time: 2ms
+'CubicAllPhasePackedWheel.phaseReady_reassociate' depends on axioms: [propext]
+'CubicAllPhasePackedWheel.individual_flag_ready' depends on axioms: [propext, Quot.sound]
+'CubicAllPhasePackedWheel.packetWord_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllPhasePackedWheel.masterSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAllPhasePackedWheel.certifiedPackets199' depends on axioms: [propext]
+'CubicAllPhasePackedWheel.exact_flag_count' does not depend on any axioms
+'CubicAllPhasePackedWheel.mask199_excludes_original_even_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicAllPhasePackedWheel.exact_word_0_128' depends on axioms: [propext]
+'CubicAllPhasePackedWheel.exact_word_256_256' depends on axioms: [propext]
+'CubicAllPhasePackedWheel.exact_word_512_64' depends on axioms: [propext]
+'CubicAllPhasePackedWheel.old64_kept_primes_exactly_six_after_global' depends on axioms: [propext]
+<stdin>:1299:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  joint P.tables (25 + 24 * v)
+in the target expression
+  (joint P.tables (25 + 24 * id v)).testBit (m % 120) = true
+
+P : JoinPacket
+p m J w fuel j : Nat
+tables : P.tables.all tableReady = true
+ok : packetReady P = true
+B :
+  (decide (J % P.modulus + j < P.modulus * 2 ^ fuel) && (bitsOf id P.killed).testBit ((J + j) % P.modulus) &&
+      decide (j < w)) =
+    true
+hm : m % 6 = 2 ∨ m % 6 = 4
+H : p ^ 3 + (25 + 24 * (J + j)) = (25 + 24 * (J + j)) ^ m + p
+PD : (P.tables.all fun t => decide (t.ell ∣ P.modulus)) = true
+PP : (P.killed.all fun j => decide (j < P.modulus) && joint P.tables (25 + 24 * j) == 0) = true
+bit : (bitsOf id P.killed).testBit ((J + j) % P.modulus) = true
+v : Nat
+G : (joint P.tables (25 + 24 * id v)).testBit (m % 120) = true
+hv : v ∈ P.killed
+EV : id v = (J + j) % P.modulus
+E : (25 + 24 * (J + j)) % P.modulus = (25 + 24 * id v) % P.modulus
+EQ : joint P.tables (25 + 24 * (J + j)) = joint P.tables (25 + 24 * id v)
+Z : joint P.tables (25 + 24 * v) = 0
+⊢ False
+time: 0ms
+time: 1ms
+time: 1ms
+time: 2ms
+time: 0ms
+time: 1ms
+time: 1ms
+<stdin>:1336:60: error: Tactic `decide` proved that the proposition
+  pairPacket.killed = [2, 48]
+is false
+<stdin>:1346:23: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  t = t13 ∨ t ∈ []
+
+case inr
+p m j : Nat
+h : j % 65 ∈ pairPacket.killed
+hm : m % 6 = 2 ∨ m % 6 = 4
+E : p ^ 3 + (25 + 24 * j) = (25 + 24 * j) ^ m + p
+hq : (joint pairPacket.tables (25 + 24 * j)).testBit (m % 120) = true
+H :
+  (pairPacket.killed.all fun j => decide (j < pairPacket.modulus) && joint pairPacket.tables (25 + 24 * j) == 0) = true
+S : joint pairPacket.tables (25 + 24 * (j % 65)) = 0
+t : TruthTable
+h✝ : t = t13 ∨ t ∈ []
+⊢ t.ell ∣ 65
+<stdin>:1349:2: error: Tactic `contradiction` failed
+
+p m j : Nat
+h : j % 65 ∈ pairPacket.killed
+hm : m % 6 = 2 ∨ m % 6 = 4
+E : p ^ 3 + (25 + 24 * j) = (25 + 24 * j) ^ m + p
+hq : Nat.testBit 0 (m % 120) = true
+H :
+  (pairPacket.killed.all fun j => decide (j < pairPacket.modulus) && joint pairPacket.tables (25 + 24 * j) == 0) = true
+S : joint pairPacket.tables (25 + 24 * (j % 65)) = 0
+K : joint pairPacket.tables (25 + 24 * j) = joint pairPacket.tables (25 + 24 * (j % 65))
+⊢ False
+<stdin>:1345:40: warning: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairPacket, List.mem_cons] at ht
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicJointPhaseWheel.localWord_keeps' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.readTable_exact' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.joint_good_bit' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.joint_periodic' depends on axioms: [propext]
+'CubicJointPhaseWheel.joint_transfer_sound' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicJointPhaseWheel.t5Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.t7Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.t13Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.t37Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.pairPacketReady' depends on axioms: [propext]
+'CubicJointPhaseWheel.triplePacketReady' depends on axioms: [propext]
+'CubicJointPhaseWheel.quadPacketReady' depends on axioms: [propext]
+'CubicJointPhaseWheel.pair_tables_ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.triple_tables_ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.quad_tables_ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.pair_fixed_classes' depends on axioms: [sorryAx]
+'CubicJointPhaseWheel.pair_packet_direct' depends on axioms: [sorryAx]
+ELAPSED=34.599
+EXIT=1

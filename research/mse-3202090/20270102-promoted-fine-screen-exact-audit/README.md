@@ -1,0 +1,14 @@
+# Exact finite cubic grid audit after promotion and trial-product filtering
+
+**Verified offline finite arithmetic plus a local Lean implication. No full-grid Lean or original stock acceptance.** Exact target: `mse-3202090.R1.H2.R3.H1.R1.H2`.
+
+1. The actual Lean command for `CubicPromoted.fineMask_sound` and `retained` returned **EXIT0 / 4.087 s**, peak sampled **502,788 KiB**, with standard axioms only. The proof eliminates a lane under fine modular tests only when **all seven** refinements of its modulo-360 class reject it. It cannot discard an actual solution. A proposed full-ranged trial product is used to remove composites after the modular filter, not as an assumption about primes.
+2. An independent integer audit covered **all 120 exponent phases** in **118.904 s**, with **zero disagreements** between regenerated masks/product checks and the independent prime grid and old per-lane witness order. It checked **503,606** raw lanes surviving the promoted masks; **452,560** were composite and **51,046** remained. The matched V6 starting layout has **312,040** encoded rows, including checked composite flags and the fixed prefix; 284,609 is a distinct earlier stage. The raw counted prime grid across all phases starts from the same 1,419,031 grid primes; the 51,046 count includes repeats across exponent phases, not 51,046 distinct primes.
+3. The new source is one draft proof for the exact target. The actual original **lint-only** gate passed (1,491,642 bytes against the exact 1,894,400-byte limit); there are 120 windows and 858 numerical packets within this one file, not separate submitted leaves. No full original checker was run on this draft.
+4. The separate preceding V6 same-parent helper diagnostic reached its local 340 s bound with no compiler output or accepted result. Its raw timing/resource result is retained here; this was not a full original-verifier run and is not a result for V7.
+
+Reproduction:
+- `full-numeric-and-lean-implication.tar.gz` contains the full ordered 120-phase residual arrays, 1,024 promoted exact mask descriptions and phase references, numeric auditor, abstract Lean implication and reconstruction scripts. SHA-256 `28927a18107bbad07d87e3528dfd7f48e762d65376f80f528f40fadc326eac8e`.
+- Nested ordered-row file `v7-exact-rows.json.gz` SHA-256 `0b9d39fcf7af274a28f84062126cad3c3b24d472e0f53c02b1eba5703bdadf42`.
+- `exact-v7-draft.lean.xz` contains byte-for-byte the linted draft. XZ SHA-256 `df5f9efb728b469f2387a854f2729ccdf1fd9391f8d7d46996c56d70ea9624fb`; Lean bytes after `xz -dk`, SHA-256 `cef608708e3a5a6475e5d8f4d46d5821dfa2075f543a74f7ea2b05bccaeb0633`.
+- Scope fixtures: e104 reduced 1,240→181 rows, e136 9,343→1,090, e200 885→230, e250 2,518→468, e316 9,185→1,097. These are actual numerical row counts, not compilation timings or claims of an official solution.

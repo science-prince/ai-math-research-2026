@@ -1,0 +1,15 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ca1f3454fb0e9d90c0c180084841f13eeba44d0ec938541db47df8714a58bcf2  -
+'Cubic645GeometryBudgetSymbolic.numerator_denominator_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Cubic645GeometryBudgetSymbolic.safe_small_reciprocal_denominator' does not depend on any axioms
+'Cubic645GeometryBudgetSymbolic.full_cutoff_nat_power' does not depend on any axioms
+'Cubic645GeometryBudgetSymbolic.sum_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudgetSymbolic.width_symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudgetSymbolic.small_factors_pos' does not depend on any axioms
+'Cubic645GeometryBudgetSymbolic.cast_count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudgetSymbolic.positive_exact_nat_alias' does not depend on any axioms
+'Cubic645GeometryBudgetSymbolic.exact_alias_width_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=1.418
+EXIT=0

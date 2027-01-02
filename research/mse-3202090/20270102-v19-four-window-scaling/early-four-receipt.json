@@ -1,0 +1,32 @@
+{
+  "actual": {
+    "cpu_system_s": 11.710371,
+    "cpu_user_s": 124.389216,
+    "elapsed_s": 136.98398065799847,
+    "exit": 0,
+    "external_stop": null,
+    "local_diagnostic_threads": 2,
+    "min_machine_avail_kib": 4558004,
+    "peak_rss_kib_sampled": 4839812,
+    "peak_rss_kib_wait": 4839376,
+    "rss_samples": 542,
+    "signal": null,
+    "source": "InlineEarly4.lean",
+    "timeout_s": 180
+  },
+  "scope": {
+    "bytes": 71012,
+    "end": 1048576,
+    "file": "InlineEarly4.lean",
+    "phases_per_window": 120,
+    "rows": 6994,
+    "sha256": "7dee053e55bca30e5d8328472a7e4ad1ca47dd24bb2a15a23e0f97e8f6789811",
+    "start": 0,
+    "windows": [
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+}

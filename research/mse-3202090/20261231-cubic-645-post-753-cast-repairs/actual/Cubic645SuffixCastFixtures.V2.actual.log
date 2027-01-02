@@ -1,0 +1,8 @@
+FIXTURE 1058 8d5bbde7c547d35cd84d929e5fed921c1d5fd04536068607ba50be5988d0b868
+FULL_V1 9635 a54df28db08224e58970c74e5c1d383a94fa545e6aad57afd643c9c99a608623
+FULL_V2_INTCAST_UNRUN 9685 4ece86b8c43f25ddf468ae6d63e1caf52c034507af3ca7fdf6522198542eff03
+'Cubic645SuffixCastFixtures.density_cast' does not depend on any axioms
+'Cubic645SuffixCastFixtures.sign_natSub_cast' depends on axioms: [propext]
+'Cubic645SuffixCastFixtures.sign_natAdd_cast' depends on axioms: [propext]
+'Cubic645SuffixCastFixtures.odd_nat_int_cast' depends on axioms: [propext, Quot.sound]
+EXIT 0 WALL_NS 796375412

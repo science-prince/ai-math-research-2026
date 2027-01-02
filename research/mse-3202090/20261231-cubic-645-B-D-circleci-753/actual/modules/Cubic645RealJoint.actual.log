@@ -1,0 +1,14 @@
+Cubic645RealJoint.lean:81:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑|?n|
+in the target expression
+  |↑(CubicCapacity.cent 6 (rowPhase i))| * ‖2‖⁻¹ = phaseMagnitude (phaseClass (rowPhase i))
+
+K : ℕ
+hL : 0 < 6
+i : Fin (K * 6)
+h : (2 * ↑↑⟨↑i % 6, ⋯⟩ - 5).natAbs = 2 * ↑(phaseClass ↑⟨↑i % 6, ⋯⟩) + 1
+cent : (CubicCapacity.cent 6 (rowPhase i)).natAbs = 2 * ↑(phaseClass (↑i % 6)) + 1
+⊢ |↑(CubicCapacity.cent 6 (rowPhase i))| * ‖2‖⁻¹ = phaseMagnitude (phaseClass (rowPhase i))
+'Cubic645RealJoint.tau_norm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealJoint.point_joint_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645RealJoint.actual_joint_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

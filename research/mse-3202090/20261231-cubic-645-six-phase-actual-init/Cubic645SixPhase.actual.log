@@ -1,0 +1,34 @@
+INPUT_SHA256=aa0a961b4792f8bfe27bb91e0be4d1fe84085832ee36d744217fc4692ce67053
+'Cubic645Quantile.floorPrefix_eq_rangeSum' depends on axioms: [propext]
+'Cubic645Quantile.floorPrefix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.floorPrefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.six_strip_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.prefixCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.prefix_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.deficit_succ' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.support_integral' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.twice_deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.cap_sum_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.cap_sum_ge_floorPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.fst_count_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.injected_projection_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.reflect_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.reflect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.strip_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.actual_strip_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:451:28: warning: This simp argument is unused:
+  Int.natCast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phaseWeighted, phaseDelta, phaseTop, phaseBottom, List.map_cons, List.sum_cons, List.filter_cons,
+    h0] at step ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Cubic645SixPhase.six_phase_count' depends on axioms: [propext, Quot.sound]
+'Cubic645SixPhase.six_phase_fin_count' depends on axioms: [propext, Quot.sound]
+'Cubic645SixPhase.six_phase_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SixPhase.canonical_top_count' depends on axioms: [propext, Quot.sound]
+'Cubic645SixPhase.canonical_bottom_count' depends on axioms: [propext, Quot.sound]
+'Cubic645SixPhase.actual_six_phase_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SixPhase.actual_six_phase_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACTUAL_EXIT=0 NANOSEC=8687518914

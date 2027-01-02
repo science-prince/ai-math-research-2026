@@ -1,0 +1,8 @@
+SOURCE_SHA256 fc72956df6b6bb2d7be8f41d0bf516217f4e6b7903b2c2e64419896e2b2b1959 1773
+'Cubic645GeometryBudgetSymbolic.safe_small_reciprocal_denominator' does not depend on any axioms
+'Cubic645GeometryBudgetSymbolic.full_cutoff_nat_power' does not depend on any axioms
+'Cubic645GeometryBudgetSymbolic.sum_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudgetSymbolic.width_symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudgetSymbolic.small_factors_pos' does not depend on any axioms
+'Cubic645GeometryBudgetSymbolic.cast_count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 WALL_NS 1371824267

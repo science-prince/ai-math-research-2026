@@ -1,0 +1,5 @@
+'CubicOneWholePhase.phaseCandidate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOneWholePhase.fastBranch_eq' depends on axioms: [propext, Quot.sound]
+'CubicOneWholePhase.entry_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOneWholePhase.checked_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicOneWholePhase.whole_phase_closed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,30 @@
+--- Cubic590RealJoint.V2.lean
++++ Cubic590RealJoint.V3.lean
+@@ -166,20 +166,20 @@
+     have re : (rowMean:ℝ)+(Q0:ℝ)*((ca:ℝ)*(E0:ℝ)+(cb:ℝ)*(D0:ℝ))=J := by
+       simp only [J,rowMean,mixedJ,Rat.cast_add,Rat.cast_mul,Rat.cast_div,Rat.cast_ofNat]
+     have b : (xs.map (rowI (K:=K))).sum+
+-        (ca:ℝ)*(xs.map v).sum+(cb:ℝ)*(xs.map (fun i=>(v i)^2)).sum≤
++        ((ca:ℝ)*(xs.map v).sum+(cb:ℝ)*(xs.map (fun i=>(v i)^2)).sum)≤
+         ((K*5:Nat):ℝ)*J := by
+       calc
+-        _ = (xs.map (rowI (K:=K))).sum+
+-            ((ca:ℝ)*(xs.map v).sum+(cb:ℝ)*(xs.map (fun i=>(v i)^2)).sum) := by ring
+         _ ≤ ((K*5:Nat):ℝ)*(rowMean:ℝ)+
+             ((K*5:Nat):ℝ)*((Q0:ℝ)*((ca:ℝ)*(E0:ℝ)+(cb:ℝ)*(D0:ℝ))) := add_le_add rB cB
+-        _ = _ := by rw [←re]; ring
++        _ = ((K*5:Nat):ℝ)*J := by rw [←re]; ring
+     dsimp only [B,colPenalty]
+     rw [sum_scale,sum_additive,sum_additive,sum_scale,sum_scale]
+-    unfold jointMass
++    have scale_nonneg : (0:ℝ)≤(K:ℝ)/2 := by positivity
+     calc
+-      _ ≤ ((K:ℝ)/2)*(((K*5:Nat):ℝ)*J) := mul_le_mul_of_nonneg_left b (by positivity)
+-      _ = _ := by ring
++      ((K:ℝ)/2)*((xs.map (rowI (K:=K))).sum+
++          ((ca:ℝ)*(xs.map v).sum+(cb:ℝ)*(xs.map (fun i=>(v i)^2)).sum))
++        ≤ ((K:ℝ)/2)*(((K*5:Nat):ℝ)*J) := mul_le_mul_of_nonneg_left b scale_nonneg
++      _ = jointMass K*J := by unfold jointMass; ring
+   rw [pv]
+   change _ ≤ (xs.map g).prod*Real.exp (jointMass K*J)
+   exact Cubic645JointAlgebra.joint_of_products (F:=ℝ) real_exp_laws xs f g E B _ _

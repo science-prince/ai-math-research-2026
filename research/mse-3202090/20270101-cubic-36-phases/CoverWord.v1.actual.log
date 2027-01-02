@@ -1,0 +1,38 @@
+CoverWord.lean:15:16: error(lean.unknownIdentifier): Unknown identifier `bitsOf`
+CoverWord.lean:22:43: error(lean.unknownIdentifier): Unknown identifier `bits_spec`
+CoverWord.lean:22:8: warning: declaration uses `sorry`
+CoverWord.lean:22:8: warning: declaration uses `sorry`
+CoverWord.lean:51:2: error: 'change' tactic failed, pattern
+  (live &&& unmarked w keys.word).testBit i = false
+is not definitionally equal to target
+  (live &&& unmarked w keys.word).testBit i = Nat.testBit 0 i
+CoverWord.lean:85:5: error: Tactic `decide` failed for proposition
+  covered 152 12 (ShiftKeys.join 4 (ShiftKeys.leaf [3]) (ShiftKeys.leaf [0, 3])) = true
+because its `Decidable` instance
+  instDecidableEqBool (covered 152 12 (ShiftKeys.join 4 (ShiftKeys.leaf [3]) (ShiftKeys.leaf [0, 3]))) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match covered 152 12 (ShiftKeys.join 4 (ShiftKeys.leaf [3]) (ShiftKeys.leaf [0, 3])), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+CoverWord.lean:88:5: error: Tactic `decide` failed for proposition
+  covered 152 12 (ShiftKeys.join 4 (ShiftKeys.leaf [3]) (ShiftKeys.leaf [0, 2])) = false
+because its `Decidable` instance
+  instDecidableEqBool (covered 152 12 (ShiftKeys.join 4 (ShiftKeys.leaf [3]) (ShiftKeys.leaf [0, 2]))) false
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match covered 152 12 (ShiftKeys.join 4 (ShiftKeys.leaf [3]) (ShiftKeys.leaf [0, 2])), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+'CubicBalancedCover.word_bit' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicBalancedCover.covered_mem' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicBalancedCover.survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicBalancedCover.closed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicBalancedCover.positive' depends on axioms: [propext, sorryAx]
+'CubicBalancedCover.missing' depends on axioms: [propext, sorryAx]

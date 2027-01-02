@@ -1,0 +1,31 @@
+{
+  "pipeline": 759,
+  "workflow": "c548dd21-3108-411e-8b56-a2d01f51b4e8",
+  "job": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/759/workflows/c548dd21-3108-411e-8b56-a2d01f51b4e8/jobs/66",
+  "jobNumber": 66,
+  "status": "success",
+  "outerWall": "2m12s",
+  "mainWall": "2m6s",
+  "runnerCommit": "f7d1b8c1d9b9ffecfcad6868ae6a59d05ab6fec6",
+  "ciParent": "6566484ff6dacf8245984461419ebf6014713b69",
+  "trigger": "one separately approved nonforce fast-forward of width repair",
+  "loggedBudget": {
+    "tier": "Free",
+    "organization": "science-prince",
+    "maxSeconds": 180,
+    "maxCredits": 60,
+    "usedBefore": 5806,
+    "usedAfter": 5851,
+    "orgDelta": 45,
+    "remaining": 24149,
+    "monthlyLimit": 30000
+  },
+  "actualActor": "stock Lean 4.33.1",
+  "moduleCount": 7,
+  "standardAuditCount": 71,
+  "newCompleteModule": "Cubic590RealScalars",
+  "newCompleteAuditCount": 11,
+  "full590": false,
+  "finiteCoverageAdded": 0,
+  "officialStock": false
+}

@@ -1,0 +1,18 @@
+SOURCE_SHA256 8b1b507c9d63a243ed969c11785fd769bf1ce3eba3f6ccffcbbc532129ba00f9 1297
+<stdin>:26:45: error: Type mismatch
+  n
+has type
+  Nat
+but is expected to have type
+  F
+<stdin>:26:60: error: Type mismatch
+  n * 6
+has type
+  Nat
+but is expected to have type
+  F
+'Cubic645GeometryBudgetSymbolic.sum_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudgetSymbolic.width_symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudgetSymbolic.small_factors_pos' does not depend on any axioms
+'Cubic645GeometryBudgetSymbolic.cast_count_pos' depends on axioms: [sorryAx]
+EXIT 1 WALL_NS 1825655398

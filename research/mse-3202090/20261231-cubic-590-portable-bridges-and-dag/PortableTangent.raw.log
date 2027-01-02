@@ -1,0 +1,8 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0d720c8bf177267e307218d5bce91abb71d8d0bf9ae3dd3ccc6584e163a2d288  -
+'Cubic590PortableTangent.log_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590PortableTangent.quadratic_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590PortableTangent.clipped_parabolic_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590PortableTangent.joint_row_clipped_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED_SEC=2
+EXIT=0

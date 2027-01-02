@@ -1,0 +1,23 @@
+import Init
+namespace Cubic590CanonicalCoordinatesFixture
+open Lean.Grind
+attribute [local instance] Lean.Grind.Semiring.natCast
+variable {F : Type} [Field F]
+
+def columnZ {K L : Nat} (r w : Fin (K*L)→Nat) (m : Nat) (C : F) (j : Fin (K*L)) : F :=
+  ((r j*m+w j:Nat):F)-C
+
+def centerW {K L R S : Nat} (m : Nat) (C : F) (cols : Fin (K*L)→Fin R×Fin S)
+    (j : Fin (K*L)) : F :=
+  columnZ (fun j=>(cols j).1.val) (fun j=>(cols j).2.val) m C j
+
+def centeredCol {N R S : Nat} (m : Nat) (C : F)
+    (cols : Fin N→Fin R×Fin S) (i : Fin N) : F :=
+  (((cols i).1.val*m+(cols i).2.val:Nat):F)-C
+
+theorem actual_inherited_center_is_literal {K R S : Nat} (m : Nat) (C : F)
+    (cols : Fin (K*5)→Fin R×Fin S) (i : Fin (K*5)) :
+    centerW m C cols i=centeredCol m C cols i := rfl
+
+#print axioms actual_inherited_center_is_literal
+end Cubic590CanonicalCoordinatesFixture

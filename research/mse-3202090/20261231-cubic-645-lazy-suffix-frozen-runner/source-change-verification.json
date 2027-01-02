@@ -1,0 +1,43 @@
+{
+  "frozen_source_changes": [
+    {
+      "module": "Cubic645RealJoint",
+      "baseline": "c688605b46960110c58ad510b4f05af72ab2be95bc213f1c9f9cf996aa05b366",
+      "revision": "56260011fe6f3cbb42ebf263c2938f68e7dd0a1e430abb8fe2c51cf6acde7b6b",
+      "proof_statements_changed": false
+    },
+    {
+      "module": "Cubic645FullAnalytic",
+      "baseline": "a54df28db08224e58970c74e5c1d383a94fa545e6aad57afd643c9c99a608623",
+      "revision": "4ece86b8c43f25ddf468ae6d63e1caf52c034507af3ca7fdf6522198542eff03",
+      "proof_statements_changed": false
+    }
+  ],
+  "same_as_previous_individual_or_aggregate_source_count": 39,
+  "readback": [
+    [
+      "Cubic645RealJoint",
+      true,
+      true,
+      "56260011fe6f3cbb42ebf263c2938f68e7dd0a1e430abb8fe2c51cf6acde7b6b"
+    ],
+    [
+      "Cubic645FullAnalytic",
+      true,
+      true,
+      "4ece86b8c43f25ddf468ae6d63e1caf52c034507af3ca7fdf6522198542eff03"
+    ]
+  ],
+  "live_branch_readonly": {
+    "state": "identical",
+    "parent": "0d501f6a4f7ca319d3975b870ef57841fd893897"
+  },
+  "budget_contract": {
+    "compute": "Free Gen1 large x86",
+    "internal_cap_seconds": 443,
+    "grace_seconds": 2,
+    "cancel_at_provider_elapsed_seconds": 460,
+    "hard_total_seconds": 480,
+    "hard_credits": 160
+  }
+}

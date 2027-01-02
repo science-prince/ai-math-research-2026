@@ -1,0 +1,29 @@
+CubicPlain840Terminal.lean:70:2: error: linarith failed to find a contradiction
+K P G D : ℕ
+q f V A x : ℝ
+K1 : 0 < K
+q0 : 0 < q
+f0 : 0 < f
+V0 : 0 < V
+hdeg : 160000 * P + 2061276 * K ^ 2 = G
+qlog : Real.log q = 3 * x
+hn : (CubicPlain840RealLog.smallRadius ^ G) ^ 3 ≤ q ^ (2 * D) * cap f V P A ^ 3
+Cr : 1 < CubicPlain840RealLog.smallRadius
+logg :
+  ↑G * (Real.log (129 / 10) / 160000) ≤
+    2 * ↑D / 3 * (3 * x) + Real.log f + Real.log V + ↑P * Real.log (129 / 10) + A + 1
+hb : ↑K * ↑(6 * K) / 2 > 0
+Z : ℝ := ↑K * ↑(6 * K) / 2
+hg : 160000 * ↑P + 2061276 * ↑K ^ 2 = ↑G
+coeff : ↑G / 160000 - ↑P = Z * (2061276 / 480000)
+le' : Z * (2061276 / 480000 * Real.log (129 / 10)) ≤ Real.log f + 1 + Real.log V + (2 * ↑D * x + A)
+lo : 439223561 / 40000000 < 2061276 / 480000 * Real.log (129 / 10)
+hlow : Z * (439223561 / 40000000) < ↑K * ↑(6 * K) / 2 * (2061276 / 480000 * Real.log (129 / 10))
+hfac : Real.log f + 1 < Z * (21 / 10000)
+hpoly : Real.log V < Z * (477 / 100)
+hcost : 2 * ↑D * x + A < Z * (3099 / 500)
+Hz : 0 < Z
+⊢ False
+failed
+'CubicPlain840Terminal.take_logs_uniform_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840Terminal.terminal_contradiction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

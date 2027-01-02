@@ -1,0 +1,118 @@
+PUBLIC_DECLARATIONS=7 unchanged after intended lexical whitespace
+TARGET_AXIOM_COMMANDS=3 unchanged; source has no admission markers
+TOKEN_COLLISIONS_REMOVED=2; verified ordered-field node replaced defective local Mathlib proof
+PINNED_MATHLIB_INTERFACES=Real.log_mul,Real.log_le_sub_one_of_pos,Field.toGrindField
+EXACT_PORTABLE_BODY=true in both genuine passing local replay sources
+V4_MATHLIB_STATUS=UNRUN: this static check does not elaborate it
+6a1ace9873bd75fed2cf0983f5fe7d37e673bd41bc62421252858af88315665d Cubic645TangentPotential.V4.UNRUN.lean.txt
+02c8362a9638de7815b93ac87f4d7fc60eaf642d692eb6a80584c09713773ba5 Cubic645PortablePotential.lean
+9cab6eb91fe19dc704fd9abb788b395863e3fe7379871774aed331a5ea65d914 Cubic645PortablePotential.slim.replay.lean
+e8ff310e7151dc09cbf10380b38f0b9f6243157429826237efd91a55c59b7079 Cubic645PortablePotential.full.replay.lean
+3539edd47fac3778ca792b988b41654e34901efcdc609e719343500854298ca5 Cubic645QuadraticTransport.lean
+BEGIN_EXACT_DIFF
+--- V3-FAILED
++++ V4-UNRUN
+@@ -1,11 +1,12 @@
+ import Cubic645RealScalars
+ import Cubic645SymbolicTangent
+ import Cubic645Barycentric
++import Cubic645PortablePotential
+ import Mathlib.Tactic
+ 
+-/- V3: unrun Mathlib bridge from the exact 33-node table to every actual row.
+-   The interpolated quantity is affine in d for a fixed displacement;
+-   no sSup, convex-analysis import, or numerical log oracle is needed. -/
++/- V4: only the Mathlib bridge remains unrun. The entire normalized anchor
++   inequality (including cast, affine comparison, and square) is in the
++   separately checked ordered-field Cubic645PortablePotential module. -/
+ noncomputable section
+ namespace Cubic645TangentPotential
+ 
+@@ -17,52 +18,22 @@
+ def interp (r : Fin 3) (K k : Nat) : ℝ :=
+   (lerp (2*K) (table r) (20*k):ℝ)/((2*(K:ℝ))*1000000)
+ 
+-private theorem log_tangent {u v : ℝ} (u0 : 0<u) (v0 : 0<v) :
+-    Real.log v≤Real.log u+v/u-1 := by
+-  have h := Real.log_le_sub_one_of_pos (div_pos v0 u0)
+-  rw [Real.log_div v0.ne' u0.ne'] at h
+-  linarith only [h]
++private theorem real_log_laws : Cubic645PortablePotential.LogLaws (E:=ℝ) Real.log :=
++  ⟨fun _ _ ap bp => Real.log_mul ap.ne' bp.ne', fun _ ap => Real.log_le_sub_one_of_pos ap⟩
+ 
+ theorem node_zero_nonnegative : ∀ r : Fin 3, 0≤node r 0 := by
+   decide +kernel
+ 
+ theorem potential_at_node (r : Fin 3) (j : Fin 11) {v : ℝ} (v0 : 0<v) :
+     potential ((j.val:ℝ)/10) (phaseMagnitude r) v≤(node r j:ℝ)/1000000 := by
+-  let d : ℝ := (j.val:ℝ)/10
+-  let τ := phaseMagnitude r
+-  let V : ℝ := (vNum r j:ℝ)
+-  let a : ℝ := (aNum r j:ℝ)
+-  let J : ℝ := (j.val:ℝ)
+-  let R : ℝ := (r.val:ℝ)
+-  let u : ℝ := V/1000
+-  let B : ℝ := (1579/500:ℝ)*τ+2*d/u
+-  change potential d τ v≤(node r j:ℝ)/1000000
+-  have vp : 0<V := by
+-    exact_mod_cast (node_positive r j).2.2.1
+-  have up : 0<u := by dsimp only [u]; positivity
+-  have dp : 0≤d := by dsimp only [d]; positivity
+-  have LT := log_tangent up v0
+-  have La := Cubic645RealScalars.log_node_upper r j
+-  change Real.log u< -a/1000000000 at La
+-  have hlog : 2*d*Real.log v≤2*d*((-a/1000000000)+v/u-1) :=
+-    mul_le_mul_of_nonneg_left (by linarith only [LT,La]) (by positivity)
+-  have tangent : potential d τ v≤2*d*((-a/1000000000)-1)+
+-      B*v-(279/50:ℝ)*v^2 := by
+-    unfold potential B
+-    nlinarith only [hlog]
+-  have sq : B*v-(279/50:ℝ)*v^2≤B^2/(4*(279/50:ℝ)) := by
+-    nlinarith only [sq_nonneg (2*(279/50:ℝ)*v-B)]
+-  have b : potential d τ v≤2*d*((-a/1000000000)-1)+B^2/(4*(279/50:ℝ)) :=
+-    tangent.trans (by linarith only [sq])
+-  have hEq : 2*d*((-a/1000000000)-1)+B^2/(4*(279/50:ℝ))=
+-      Cubic645SymbolicTangent.tangentHeight (E:=ℝ) r j := by
+-    unfold Cubic645SymbolicTangent.tangentHeight tangentShift
+-    push_cast
+-    dsimp only [B,d,a,τ,phaseMagnitude,u,V]
+-    field_simp [ne_of_gt (show (0:ℝ)<(vNum r j:ℝ) from vp)] <;> ring
+-  refine b.trans (le_of_lt ?_)
+-  rw [hEq,div_eq_mul_inv]
+-  exact Cubic645SymbolicTangent.tangent_height_certified r j
++  have h : Real.log (Cubic645PortablePotential.vpoint (E:=ℝ) r j) ≤
++      -(aNum r j:ℝ)*(1000000000:ℝ)⁻¹ := by
++    simpa only [Cubic645PortablePotential.vpoint,div_eq_mul_inv] using
++      (Cubic645RealScalars.log_node_upper r j).le
++  simpa only [potential,phaseMagnitude,Cubic645PortablePotential.potential,
++    Cubic645PortablePotential.dpoint,Cubic645PortablePotential.phase,
++    Cubic645PortablePotential.Aco,Cubic645PortablePotential.Cco,div_eq_mul_inv] using
++    Cubic645PortablePotential.potential_at_node (E:=ℝ) Real.log real_log_laws r j h v v0
+ 
+ private theorem table_at_node (r : Fin 3) (j : Nat) (hj : j≤10) :
+     table r j=node r ⟨j,by omega⟩ := by
+@@ -94,7 +65,7 @@
+ 
+ theorem potential_at_index_pos (r : Fin 3) {K k : Nat} (hk : k<K)
+     {v : ℝ} (vp : 0<v) :
+-    potential ((k:ℝ)/(K:ℝ)) (phaseMagnitude r) v≤interp r K k := by
++    potential ((k:ℝ)/(K:ℝ)) (phaseMagnitude r) v ≤ interp r K k := by
+   let j := Cubic645Barycentric.blockIndex K k
+   let θ : ℝ := Cubic645Barycentric.weight (F:=ℝ) K k
+   have j10 : j<10 := (Cubic645Barycentric.canonical_interp_indices K k hk).1
+@@ -117,13 +88,12 @@
+       unfold potential
+       ring
+     _ ≤ (1-θ)*((table r j:ℝ)/1000000)+θ*((table r (j+1):ℝ)/1000000) :=
+-      add_le_add (mul_le_mul_of_nonneg_left h0 (by linarith only [θH.2]))
+-        (mul_le_mul_of_nonneg_left h1 θH.1)
++      Cubic645Barycentric.affine_monotone (F:=ℝ) θH.1 θH.2 h0 h1
+     _ = _ := (interp_as_mixture r hk).symm
+ 
+ theorem potential_at_index (r : Fin 3) {K k : Nat} (hk : k<K)
+     {v : ℝ} (v0 : 0≤v) (hzero : v=0→k=0) :
+-    potential ((k:ℝ)/(K:ℝ)) (phaseMagnitude r) v≤interp r K k := by
++    potential ((k:ℝ)/(K:ℝ)) (phaseMagnitude r) v ≤ interp r K k := by
+   rcases eq_or_lt_of_le v0 with e|hp
+   · subst v
+     have e := hzero rfl

@@ -1,0 +1,186 @@
+{
+  "accepted_modules": 47,
+  "audits": 492,
+  "coarse_mod360_closed": 18,
+  "covered_mod120": [
+    8,
+    80,
+    92,
+    104
+  ],
+  "external_literal_cube_comparisons": 4493956,
+  "mod120_min_exponent": 14,
+  "phase_count_closed": 126,
+  "phase_count_legal": 840,
+  "phase_count_new": 34,
+  "phase_count_remaining": 714,
+  "phases": {
+    "200": {
+      "check": {
+        "CUBIC_COMPARISONS": 758723,
+        "DIRECT": 702,
+        "E2520_CLASSES": 7,
+        "E360": 200,
+        "EXACT_PROSPECTS": 1228,
+        "FACTORS": 477,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 342,
+        "REFINED_PARENT_ROWS": 49,
+        "VERIFIED_KNOWN_TAIL": 1,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        200,
+        560,
+        920,
+        1280,
+        1640,
+        2000,
+        2360
+      ],
+      "independent_log_sha256": "b4af55f3d069774258fd44f52522a4d44c51282d4ae5f657e5337900c3375d37",
+      "producer_data_sha256": "b6c59a241619a5c118c3fc06ac6e86f81250bb1d4897c9c73399cd260b0a7755"
+    },
+    "212": {
+      "check": {
+        "CUBIC_COMPARISONS": 1323695,
+        "DIRECT": 1246,
+        "E2520_CLASSES": 7,
+        "E360": 212,
+        "EXACT_PROSPECTS": 2108,
+        "FACTORS": 758,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 727,
+        "REFINED_PARENT_ROWS": 104,
+        "VERIFIED_KNOWN_TAIL": 1,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        212,
+        572,
+        932,
+        1292,
+        1652,
+        2012,
+        2372
+      ],
+      "independent_log_sha256": "ba386f8745c26522e8f491427d44012237eb2b36ca8f10ef5fbc22fa52c65f0d",
+      "producer_data_sha256": "9c6ed2847bb671793ae1b69219348b892afde4bafaf18a75ce1aee901b67a118"
+    },
+    "224": {
+      "check": {
+        "CUBIC_COMPARISONS": 465453,
+        "DIRECT": 644,
+        "E2520_CLASSES": 7,
+        "E360": 224,
+        "EXACT_PROSPECTS": 1084,
+        "FACTORS": 408,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 223,
+        "REFINED_PARENT_ROWS": 32,
+        "VERIFIED_KNOWN_TAIL": 1,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        224,
+        584,
+        944,
+        1304,
+        1664,
+        2024,
+        2384
+      ],
+      "independent_log_sha256": "e94eb7afdaa8a1893ae06707ba66567d3e71ddbb2e8a90c72db5970942657c12",
+      "producer_data_sha256": "2d58b66b474322501d71de22aeb8a71f710f73b6697a796d5f4c042f43741a82"
+    },
+    "320": {
+      "check": {
+        "CUBIC_COMPARISONS": 696668,
+        "DIRECT": 648,
+        "E2520_CLASSES": 7,
+        "E360": 320,
+        "EXACT_PROSPECTS": 1113,
+        "FACTORS": 410,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 384,
+        "REFINED_PARENT_ROWS": 55,
+        "VERIFIED_KNOWN_TAIL": 1,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        320,
+        680,
+        1040,
+        1400,
+        1760,
+        2120,
+        2480
+      ],
+      "independent_log_sha256": "3d5920d989155d5fd4f77b513712c45139a6be30313e4f11ab592fc8964bc07a",
+      "producer_data_sha256": "100050573c05be9a4e01fa87878c8d26fb05890f48ddc9aa25d3ecba72add402"
+    },
+    "8": {
+      "check": {
+        "CUBIC_COMPARISONS": 1249417,
+        "DIRECT": 1072,
+        "E2520_CLASSES": 7,
+        "E360": 8,
+        "EXACT_PROSPECTS": 1925,
+        "FACTORS": 739,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 794,
+        "REFINED_PARENT_ROWS": 114,
+        "VERIFIED_KNOWN_TAIL": 4,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        8,
+        368,
+        728,
+        1088,
+        1448,
+        1808,
+        2168
+      ],
+      "independent_log_sha256": "275326c8da7c5876a8e7a54718fe5f7e02778fa7ae687a6107b6064de42ab9dc",
+      "producer_data_sha256": "06f2043565d52964780606cc050c795555ac2dc9b98b6a0e8b616c6f896c1b68"
+    }
+  },
+  "pinned_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "pinned_lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "pinned_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "prior_certified_all_phase_prefix": 7040,
+  "prior_certified_all_phase_primes": 1889,
+  "producer": {
+    "factor_groups": 49,
+    "factor_seed_count": 108,
+    "groups": [
+      57,
+      57,
+      56,
+      57,
+      57,
+      57
+    ],
+    "marks": 2478,
+    "max_modulus": 4951,
+    "packet_counts": {
+      "200": 20,
+      "212": 33,
+      "224": 17,
+      "320": 18,
+      "8": 31
+    },
+    "prospects": 7458,
+    "scope_mod360": [
+      224,
+      212,
+      200,
+      320,
+      8
+    ],
+    "sources": 341
+  },
+  "remote_credits": 0,
+  "remote_jobs": 0
+}

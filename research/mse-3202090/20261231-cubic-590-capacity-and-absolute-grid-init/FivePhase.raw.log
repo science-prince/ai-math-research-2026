@@ -1,0 +1,13 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+d2ef95a59f22884c86dbd9a26a861156a68c175949f8053270f7a2006c3a10f1  -
+'Cubic590FivePhase.five_strip_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590FivePhase.fixed_shape_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590FivePhase.five_phase_count' depends on axioms: [propext, Quot.sound]
+'Cubic590FivePhase.five_phase_fin_count' depends on axioms: [propext, Quot.sound]
+'Cubic590FivePhase.five_phase_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590FivePhase.canonical_top_count' depends on axioms: [propext, Quot.sound]
+'Cubic590FivePhase.canonical_bottom_count' depends on axioms: [propext, Quot.sound]
+'Cubic590FivePhase.actual_five_phase_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590FivePhase.actual_five_phase_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED_SEC=6
+EXIT=0

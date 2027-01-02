@@ -1,0 +1,8 @@
+set_option maxRecDepth 3072 in
+theorem real_log_w_half_upper :
+    Real.log ((Cubic590Numeric.wNum:ℝ)/(Cubic590Numeric.wDen:ℝ))<14829/5000 := by
+  have wp : 0<Cubic590Numeric.wNum := by decide +kernel
+  have dp : 0<Cubic590Numeric.wDen := by decide +kernel
+  exact Cubic645RealScalars.log_lt_from_lower 14829 5000
+    Cubic590Numeric.wNum Cubic590Numeric.wDen (by decide) wp dp
+    Cubic590Numeric.exact_log_w_upper_cert.2

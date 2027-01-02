@@ -1,0 +1,3 @@
+'CubicWidePhaseSplit.from_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicWidePhaseSplit.of_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicWidePhaseSplit.split_closed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'MultiCoarse206.exactWordKeyLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiCoarse206.wholeGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiCoarse206.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]

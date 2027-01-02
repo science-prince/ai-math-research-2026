@@ -1,0 +1,126 @@
+import Cubic645RealJoint
+import Cubic645GeometryAlgebra
+import Cubic645JointArch
+import Cubic645CenteredNorm
+import CubicPlain840RealLog
+import Mathlib.Tactic
+
+/- V2 UNRUN real/complex Taylor and same-minor geometry. The final three-factor
+   norm inequality is already checked as pure ordered-field algebra. -/
+noncomputable section
+namespace Cubic645WeightedUpper
+
+open Cubic645NormalizedBudget Cubic645RealJoint
+open CubicClosedNormLink (centeredAt same_centered_minor_norm_lower_645)
+open CubicPlain840RealLog (smallRadius smallRadius_greater_one smallRadius_first)
+open CubicDeterminantConstants (fac)
+open CubicActualMajorant (gapThreshold)
+open CubicCanonicalArchCapacity (rowDegree)
+open CubicArchArgumentBridge (geometricG)
+open CubicConcreteMinorSandwich
+open CubicSameActualMinor (minorAt)
+open CubicOrderCore (C)
+
+def P (K : Nat) : Nat := ((List.finRange (K*6)).map (rowDegree (K:=K) (L:=6))).sum
+
+def secondG (K R : Nat) : ℝ := geometricG 247 1500 K 6 R
+
+def commonCap (K : Nat) (h : ℝ) : ℝ :=
+  (fac (K*6):ℝ)*baseWeight K h*(129/10:ℝ)^(P K)*Real.exp (jointMass K*J+1)
+
+theorem secondG_formula (K R : Nat) :
+    secondG K R=(247/500:ℝ)*((K*6:Nat):ℝ)*(R:ℝ) := by
+  unfold secondG geometricG
+  norm_num [div_eq_mul_inv] <;> ring
+
+theorem commonCap_nonnegative (K : Nat) (h : ℝ) (hh : 0<h) :
+    0≤ commonCap K h := by
+  have bp := baseWeight_pos K h hh
+  unfold commonCap
+  positivity
+
+theorem concrete_weighted_upper {K R S : Nat}
+    (hK : 9851<K) (hL : 0<(6:Nat)) (hR : 43≤ R) (hS : 1≤ S)
+    (m : Nat) (hSm : S≤ m)
+    (cols : Fin (K*6)→Fin R×Fin S) (inj : Function.Injective cols)
+    (shape : (768:Int)*(R:Int)*(S:Int)<4750*(K:Int))
+    (density : (100000000:Int)*(R:Int)*(S:Int)<102858837*(((K*6:Nat):Int)))
+    (ell lam : ℂ)
+    (scale : (129/10:ℝ)*‖ell‖*halfWidth R S m≤((K:ℝ)/2)*(1579/500:ℝ))
+    (smallErr : smallRadius^(82400*(K*6))*(‖lam‖*secondG K R)≤1) :
+    smallRadius^(gapThreshold (K*6))*‖centeredAt hL Complex.exp ell lam (ctr R S m) m cols‖≤
+      commonCap K (halfWidth R S m) := by
+  let h := halfWidth R S m
+  have h0 : 0<h := halfWidth_positive R S m hR hS (by omega)
+  have B0 : 0≤ budget K h := mul_nonneg (baseWeight_pos K h h0).le (Real.exp_pos _).le
+  have U := Cubic645JointArch.joint_centered_arch_645
+    (by omega : 0<K) hL (by omega : 0<R) (by omega : 0<S) cols inj shape
+    (fun z : ℂ=>‖z‖) CubicConcreteRoots.complexMagnitude Complex.exp complexExpLaws
+    actualTaylor Real.exp actualRealMajorant m ell lam (ctr R S m)
+    (by norm_num) (fun i j e=>Nat.cast_injective (show (i:ℂ)=(j:ℂ) from e))
+    smallRadius (budget K h) smallRadius_greater_one B0 (by
+      intro p hp
+      rw [smallRadius_first]
+      exact actual_joint_product hK hL hR hS m hSm cols inj density ell
+        (129/10:ℝ) (by norm_num) scale p hp)
+  rw [smallRadius_first] at U
+  change smallRadius^(gapThreshold (K*6))*‖centeredAt hL Complex.exp ell lam (ctr R S m) m cols‖≤
+    (fac (K*6):ℝ)*(budget K h*(129/10:ℝ)^(P K)*
+      Real.exp (smallRadius^(82400*(K*6))*(‖lam‖*secondG K R))) at U
+  have es := Real.exp_le_exp.mpr smallErr
+  have mh : 0≤(fac (K*6):ℝ)*budget K h*(129/10:ℝ)^(P K) := by positivity
+  refine U.trans ?_
+  calc
+    _ = ((fac (K*6):ℝ)*budget K h*(129/10:ℝ)^(P K))*
+      Real.exp (smallRadius^(82400*(K*6))*(‖lam‖*secondG K R)) := by ring
+    _ ≤ ((fac (K*6):ℝ)*budget K h*(129/10:ℝ)^(P K))*Real.exp 1 :=
+      mul_le_mul_of_nonneg_left es mh
+    _ = _ := by unfold commonCap budget; rw [Real.exp_add]; ring
+
+/-- Same exact selected three *centered determinants* supply both the
+    integral norm and the new joint upper factors. No re-selection or
+    one-sided numerical norm data is assumed. -/
+theorem concrete_joint_sandwich {K R S : Nat}
+    (hK : 9851<K) (hL : 0<(6:Nat)) (hR : 43≤ R) (hS : 1≤ S)
+    (m : Nat) (hSm : S≤ m)
+    (cols : Fin (K*6)→Fin R×Fin S) (inj : Function.Injective cols)
+    (shape : (768:Int)*(R:Int)*(S:Int)<4750*(K:Int))
+    (density : (100000000:Int)*(R:Int)*(S:Int)<102858837*(((K*6:Nat):Int)))
+    (q : Nat) (s : Int) (U : C) (q0 : 0<q) (qodd : (q:Int)%2=1)
+    (sign : s=1∨s= -1) (x y z : ℂ)
+    (rx : x*x*x-x+(q:ℂ)=0) (ry : y*y*y-y+(q:ℂ)=0) (rz : z*z*z-z+(q:ℂ)=0)
+    (v1 : x+y+z=0) (v2 : x*y+x*z+y*z= -1) (v3 : x*y*z= -(q:ℂ))
+    (normU : CubicOrderCore.norm q U=1) (nz : minorAt hL q s U m cols x≠0)
+    (ell lam : ℂ→ℂ)
+    (L1 : ∀ w, w=x∨w=y∨w=z→
+        Complex.exp ((m:ℂ)*ell w-lam w)=CubicActualRootValues.alphaOne q U w)
+    (L2 : ∀ w, w=x∨w=y∨w=z→Complex.exp (ell w)=CubicActualRootValues.alphaTwo q s w)
+    (scale : ∀ w, w=x∨w=y∨w=z→
+      (129/10:ℝ)*‖ell w‖*halfWidth R S m≤((K:ℝ)/2)*(1579/500:ℝ))
+    (smallErr : ∀ w, w=x∨w=y∨w=z→smallRadius^(82400*(K*6))*(‖lam w‖*secondG K R)≤1) :
+    ∃ D : Nat, 250*D<247*(6*K*S) ∧
+      (smallRadius^(gapThreshold (K*6)))^3≤(q:ℝ)^(2*D)*commonCap K (halfWidth R S m)^3 := by
+  have xp : x=x∨x=y∨x=z := Or.inl rfl
+  have yp : y=x∨y=y∨y=z := Or.inr (Or.inl rfl)
+  have zp : z=x∨z=y∨z=z := Or.inr (Or.inr rfl)
+  obtain ⟨D,Dcap,normL⟩ := same_centered_minor_norm_lower_645
+    (by omega : 0<K) hL (by omega : 0<R) (by omega : 0<S) q s U m cols inj shape
+    x y z (fun i j e=>Int.cast_injective (show (i:ℂ)=(j:ℂ) from e)) (by exact_mod_cast q0.ne')
+    qodd sign rx ry rz v1 v2 v3 normU nz (ell x) (ell y) (ell z) (lam x) (lam y) (lam z)
+    (ctr R S m) Complex.exp complexExpLaws (fun w : ℂ=>‖w‖) CubicConcreteRoots.complexMagnitude
+    (by norm_num) (fun i j e=>Nat.cast_injective (show (i:ℂ)=(j:ℂ) from e))
+    (L1 x xp) (L1 y yp) (L1 z zp) (L2 x xp) (L2 y yp) (L2 z zp)
+  have up (w : ℂ) (hw : w=x∨w=y∨w=z) :=
+    concrete_weighted_upper hK hL hR hS m hSm cols inj shape density (ell w) (lam w)
+      (scale w hw) (smallErr w hw)
+  have r0 : 0≤ smallRadius^(gapThreshold (K*6)) :=
+    pow_nonneg (zero_le_one.trans smallRadius_greater_one.le) _
+  have qR : (0:ℝ)≤(q:ℝ) := Nat.cast_nonneg _
+  have hC := commonCap_nonnegative K (halfWidth R S m) (halfWidth_positive R S m hR hS (by omega))
+  exact ⟨D,Dcap,Cubic645GeometryAlgebra.triple_norm_sandwich (F:=ℝ) _ _ _ _ _ _ r0 (pow_nonneg qR _) hC
+    (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) normL (up x xp) (up y yp) (up z zp)⟩
+
+#print axioms concrete_weighted_upper
+#print axioms concrete_joint_sandwich
+
+end Cubic645WeightedUpper

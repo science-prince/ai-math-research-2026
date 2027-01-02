@@ -1,0 +1,429 @@
+LEAN=4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+THREADS=1 STDIN_ONLY TIMEOUT_SECONDS=18 KILL_GRACE_SECONDS=2
+SOURCE_SHA256=a3024dfbe9cf3f3e8e4392a0dd5b2fb898ab2f94f38e1a46feb204c0923a76b4
+--- BEGIN ACTUAL LEAN OUTPUT ---
+Warning: truncated output (original token count: 10281)
+Total output lines: 618
+
+<stdin>:79:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645SymbolicTangent.clear_two`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:116:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+<stdin>:125:4: error: `grind` failed
+case grind.2
+E : Type
+inst : Field E
+inst_1 : LE E
+inst_2 : LT E
+inst_3 : LawfulOrderLT E
+inst_4 : IsLinearOrder E
+inst_5 : OrderedRing E
+r : Fin 3
+j : Fin 11
+A : E := 5000000000
+B : E := 558 * ↑(vNum r j) ^ 2
+H : E := 1000000
+X : E := -↑↑j * (↑(aNum r j) + 1000000000)
+Y : E := 25 * ↑(tangentShift r j) ^ 2
+Z : E := ↑(node r j)
+a0 : 0 < A
+h0 : 0 < H
+vp : 0 < ↑(vNum r j)
+B0 : 0 < B
+HB0 : 0 < H * B
+den : 0 < A * (H * B)
+Hcancel : H⁻¹ * H = 1
+hh : tangentHeight r j = X * A⁻¹ + Y * (H * B)⁻¹
+lhs : tangentHeight r j * (A * (H * B)) = ↑(tangentNumeratorLeft r j)
+q : Z * H⁻¹ * (A * (H * B)) = Z * A * B * (H⁻¹ * H)
+h :
+  ¬IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) =
+      IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2
+h_1 : ¬1000000 * (558 * ↑(vNum r j) ^ 2) = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] LawfulOrderLT E
+    [prop] IsLinearOrder E
+    [prop] OrderedRing E
+    [prop] 0 < 5000000000
+    [prop] 0 < 1000000
+    [prop] 0 < ↑(vNum r j)
+    [prop] 0 < 558 * ↑(vNum r j) ^ 2
+    [prop] 0 < 1000000 * (558 * ↑(vNum r j) ^ 2)
+    [prop] 0 < 5000000000 * (1000000 * (558 * ↑(vNum r j) ^ 2))
+    [prop] 1000000⁻¹ * 1000000 = 1
+    [prop] 1000000 * 1000000⁻¹ = 1
+    [prop] tangentHeight r j =
+          -↑↑j * (↑(aNum r j) + 1000000000) * 5000000000⁻¹ +
+            25 * ↑(tangentShift r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹
+    [prop] if 1000000 * (558 * ↑(vNum r j) ^ 2) = 0 then (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ = 0
+        else 1000000 * (558 * ↑(vNum r j) ^ 2) * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ = 1
+    [prop] 5000000000 * 5000000000⁻¹ = 1
+    [prop] tangentHeight r j * (5000000000 * (1000000 * (558 * ↑(vNum r j) ^ 2))) =
+          IntCast.intCast (tangentNumeratorLeft r j)
+    [prop] IntCast.intCast (node r j) * 1000000⁻¹ * (5000000000 * (1000000 * (558 * ↑(vNum r j) ^ 2))) =
+          IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) * (1000000⁻¹ * 1000000)
+    [prop] ¬IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) =
+            IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2
+    [prop] 0 ≤ ↑(vNum r j)
+    [prop] 0 ≤ ↑(vNum r j)
+    [prop] ¬1000000 * (558 * ↑(vNum r j) ^ 2) = 0
+  [eqc] True propositions
+    [prop] IsLinearOrder E
+    [prop] IsPreorder E
+    [prop] 1000000 * (558 * ↑(vNum r j) ^ 2) * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ = 1
+    [prop] LawfulOrderLT E
+    [prop] 0 ≤ ↑(vNum r j)
+    [prop] 0 < ↑(vNum r j)
+    [prop] 0 < 1000000
+    [prop] 0 < 5000000000
+    [prop] 0 < 558 * ↑(vNum r j) ^ 2
+    [prop] 0 < 1000000 * (558 * ↑(vNum r j) ^ 2)
+    [prop] 0 < 5000000000 * (1000000 * (558 * ↑(vNum r j) ^ 2))
+    [prop] OrderedRing E
+    [prop] if 1000000 * (558 * ↑(vNum r j) ^ 2) = 0 then (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ = 0
+        else 1000000 * (558 * ↑(vNum r j) ^ 2) * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ = 1
+  [eqc] False propositions
+    [prop] 1000000 * (558 * ↑(vNum r j) ^ 2) = 0
+    [prop] IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) =
+          IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2
+  [eqc] Equivalence classes
+    [eqc] {1,
+        1000000⁻¹ * 1000000,
+        1000000 * 1000000⁻¹,
+        5000000000 * 5000000000⁻¹,
+        1000000 * (558 * ↑(vNum r j) ^ 2) * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹,
+        (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+            IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2) *
+          (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+              IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹}
+    [eqc] {tangentHeight r j,
+        -↑↑j * (↑(aNum r j) + 1000000000) * 5000000000⁻¹ +
+          25 * ↑(tangentShift r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹}
+    [eqc] {IntCast.intCast (node r j) * 1000000⁻¹ * (5000000000 * (1000000 * (558 * ↑(vNum r j) ^ 2))),
+        IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) * (1000000⁻¹ * 1000000)}
+      [eqc] {IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2)}
+    [eqc] others
+      [eqc] {IntCast.intCast (tangentNumeratorLeft r j),
+          tangentHeight r j * (5000000000 * (1000000 * (558 * ↑(vNum r j) ^ 2)))}
+  [cases] Case analyses
+    [cases] [2/2]: if 1000000 * (558 * ↑(vNum r j) ^ 2) = 0 then (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ = 0
+        else 1000000 * (558 * ↑(vNum r j) ^ 2) * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ = 1
+      [cases] source: Initial goal
+  [cutsat] Assignment satisfying linear constraints
+    [assign] aNum r j := 5
+    [assign] tangentNumeratorLeft r j := 7
+    [assign] tangentShift r j := 6
+    [assign] vNum r j := 3
+    [assign] node r j := 8
+  [linarith] Linarith assignment for `E`
+    [assign] A := 2
+    [assign] B := 3
+    [assign] H := 4
+    [assign] X := 5
+    [assign] Y := 6
+    [assign] Z := 7
+    [assign] 「IntCast.intCast (tangentNumeratorLeft r j)」 := 0
+    [assign] 「IntCast.intCast (node r j)」 := 44
+    [assign] tangentHeight r j := 0
+    [assign] 「↑(tangentShift r j) ^ 2」 := 33
+    [assign] 「↑(vNum r j) ^ 2」 := 1
+    [assign] 「OfNat.ofNat (vNum r j) ^ 2」 := 47
+  [ring] Ring `E`
+    [basis] Basis
+      [_] 1690522737399 *
+                          (tangentHeight r j ^ 5 * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 10 *
+                            (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                                IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                        -19531250 *
+                          (5000000000⁻¹ ^ 9 * IntCast.intCast (tangentNumeratorLeft r j) ^ 5 *
+                              IntCast.intCast (node r j) *
+                            (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                                IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                      15148053202500000000 * (5000000000⁻¹ ^ 2 * tangentHeight r j ^ 5 * OfNat.ofNat (vNum r j) ^ 8) +
+                    19531250000000 *
+                      (5000000000⁻¹ ^ 9 * tangentHeight r j * IntCast.intCast (tangentNumeratorLeft r j) ^ 4) +
+                  2179687500000 *
+                    (5000000000⁻¹ ^ 7 * tangentHeight r j ^ 2 * IntCast.intCast (tangentNumeratorLeft r j) ^ 3 *
+                      OfNat.ofNat (vNum r j) ^ 2) +
+                243253125000 *
+                  (5000000000⁻¹ ^ 5 * tangentHeight r j ^ 3 * IntCast.intCast (tangentNumeratorLeft r j) ^ 2 *
+                    OfNat.ofNat (vNum r j) ^ 4) +
+              27147048750 *
+                (5000000000⁻¹ ^ 3 * tangentHeight r j ^ 4 * IntCast.intCast (tangentNumeratorLeft r j) *
+                  OfNat.ofNat (vNum r j) ^ 6) =
+            0
+      [_] 12118442562 *
+                        (tangentHeight r j ^ 4 * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 8 *
+                          (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                              IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                      -15625 *
+                        (5000000000⁻¹ ^ 7 * IntCast.intCast (tangentNumeratorLeft r j) ^ 4 *
+                            IntCast.intCast (node r j) *
+                          (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                              IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                    15625000000 *
+                      (5000000000⁻¹ ^ 7 * tangentHeight r j * IntCast.intCast (tangentNumeratorLeft r j) ^ 3) +
+                  1743750000 *
+                    (5000000000⁻¹ ^ 5 * tangentHeight r j ^ 2 * IntCast.intCast (tangentNumeratorLeft r j) ^ 2 *
+                      OfNat.ofNat (vNum r j) ^ 2) +
+                194602500 *
+                  (5000000000⁻¹ ^ 3 * tangentHeight r j ^ 3 * IntCast.intCast (tangentNumeratorLeft r j) *
+                    OfNat.ofNat (vNum r j) ^ 4) +
+              21717639 * (5000000000⁻¹ * tangentHeight r j ^ 4 * OfNat.ofNat (vNum r j) ^ 6) =
+            0
+      [_] 279 * (↑(vNum r j) ^ 8 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ ^ 4) +
+                        -62500 *
+                          (↑(vNum r j) ^ 6 * IntCast.intCast (node r j) ^ 3 *
+                            (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                                  IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ ^
+                              3) +
+                      62500 *
+                        (↑(vNum r j) ^ 4 * IntCast.intCast (node r j) ^ 3 * OfNat.ofNat (vNum r j) ^ 2 *
+                          (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                                IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ ^
+                            3) +
+                    62500 *
+                      (↑(vNum r j) ^ 2 * IntCast.intCast (node r j) ^ 3 * OfNat.ofNat (vNum r j) ^ 4 *
+                        (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                              IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ ^
+                          3) +
+                  -62500 *
+                    (IntCast.intCast (node r j) ^ 3 * OfNat.ofNat (vNum r j) ^ 6 *
+                      (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                            IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ ^
+                        3) +
+                25 *
+                  (↑(vNum r j) ^ 4 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ * IntCast.intCast (node r j) ^ 2 *
+                      OfNat.ofNat (vNum r j) ^ 2 *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                          IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ ^
+                      2) +
+              -25 *
+                (↑(vNum r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ * IntCast.intCast (node r j) ^ 2 *
+                    OfNat.ofNat (vNum r j) ^ 4 *
+                  (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ ^
+                    2) =
+            0
+      [_] 1395000 *
+                          ((1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ ^ 3 * IntCast.intCast (node r j) *
+                              OfNat.ofNat (vNum r j) ^ 6 *
+                            (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                                IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                        279 * (↑(vNum r j) ^ 6 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ ^ 4) +
+                      279 * (↑(vNum r j) ^ 4 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ ^ 4 * OfNat.ofNat (vNum r j) ^ 2) +
+                    279 * (↑(vNum r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ ^ 4 * OfNat.ofNat (vNum r j) ^ 4) +
+                  -62500 *
+                    (↑(vNum r j) ^ 4 * IntCast.intCast (node r j) ^ 3 *
+                      (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                            IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ ^
+                        3) +
+                62500 *
+                  (IntCast.intCast (node r j) ^ 3 * OfNat.ofNat (vNum r j) ^ 4 *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                          IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ ^
+                      3) +
+              25 *
+                (↑(vNum r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ * IntCast.i…3681 tokens truncated…ntShift r j) ^ 2 * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                    IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ =
+            0
+      [_] 111600 * (↑(vNum r j) ^ 4 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ ^ 2) +
+                -1 *
+                  (↑(vNum r j) ^ 2 * IntCast.intCast (node r j) *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+              IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                    IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ =
+            0
+      [_] 25000000 * (↑(vNum r j) ^ 2 * ↑(tangentShift r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ ^ 2) +
+                    -1 *
+                      (↑(vNum r j) ^ 2 * ↑(aNum r j) * ↑↑j * IntCast.intCast (node r j) *
+                        (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                            IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                  ↑(aNum r j) * ↑↑j * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ +
+                -200000 * (↑(vNum r j) ^ 2 * ↑↑j * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹) +
+              -1000000 * (↑(vNum r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ * tangentHeight r j) =
+            0
+      [_] 279 *
+                  (↑(vNum r j) ^ 2 * ↑(tangentShift r j) ^ 2 * IntCast.intCast (node r j) *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                -279 *
+                  (↑(tangentShift r j) ^ 2 * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+              -2500000000 * (5000000000⁻¹ ^ 2 * ↑(tangentShift r j) ^ 2) =
+            0
+      [_] 279 *
+                      (↑(aNum r j) * ↑↑j * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                        (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                            IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                    279000000000 *
+                      (↑↑j * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                        (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                            IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                  1395000000000 *
+                    (tangentHeight r j * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                      (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                          IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                62500000000 * (5000000000⁻¹ * ↑(tangentShift r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹) +
+              -62500 *
+                (↑(tangentShift r j) ^ 2 * IntCast.intCast (node r j) *
+                  (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                      IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) =
+            0
+      [_] 279 *
+                  ((1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ * tangentHeight r j * IntCast.intCast (node r j) *
+                      OfNat.ofNat (vNum r j) ^ 2 *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                2500000000 * (5000000000⁻¹ ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ * tangentHeight r j) +
+              -2500 *
+                (5000000000⁻¹ * tangentHeight r j * IntCast.intCast (node r j) *
+                  (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                      IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) =
+            0
+      [_] 279 * (↑(vNum r j) ^ 2 * ↑(tangentShift r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹) +
+              -2500 * (5000000000⁻¹ * ↑(tangentShift r j) ^ 2) =
+            0
+      [_] 279 * (↑(vNum r j) ^ 2 * ↑(tangentShift r j) ^ 2 * tangentHeight r j) +
+              -2500 * (5000000000⁻¹ ^ 2 * ↑(tangentShift r j) ^ 2 * IntCast.intCast (tangentNumeratorLeft r j)) =
+            0
+      [_] 1000000 * (↑(vNum r j) ^ 2 * 5000000000⁻¹ * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ * tangentHeight r j) +
+                -1 *
+                  (↑(vNum r j) ^ 2 * tangentHeight r j * IntCast.intCast (node r j) *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+              tangentHeight r j * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                    IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ =
+            0
+      [_] 279 *
+                  (↑(vNum r j) ^ 2 * tangentHeight r j * IntCast.intCast (node r j) *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                -279 *
+                  (tangentHeight r j * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+              -2500000000 * (5000000000⁻¹ ^ 2 * tangentHeight r j) =
+            0
+      [_] ↑(vNum r j) ^ 2 * IntCast.intCast (tangentNumeratorLeft r j) * IntCast.intCast (node r j) *
+                  (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                      IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹ +
+                -1 *
+                  (IntCast.intCast (tangentNumeratorLeft r j) * IntCast.intCast (node r j) *
+                      OfNat.ofNat (vNum r j) ^ 2 *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+              -1000000 * (↑(vNum r j) ^ 2 * tangentHeight r j) =
+            0
+      [_] 2500 *
+                  (5000000000⁻¹ ^ 2 * IntCast.intCast (tangentNumeratorLeft r j) * IntCast.intCast (node r j) *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                -279 *
+                  (tangentHeight r j * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+              -2500000000 * (5000000000⁻¹ ^ 2 * tangentHeight r j) =
+            0
+      [_] 558000000 *
+                  ((1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                111600 * (↑(vNum r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ ^ 2) +
+              -1 *
+                (IntCast.intCast (node r j) *
+                  (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                      IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) =
+            0
+      [_] 558000000 *
+                  (tangentHeight r j * IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                -1 *
+                  (5000000000⁻¹ * IntCast.intCast (tangentNumeratorLeft r j) * IntCast.intCast (node r j) *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+              1000000 * (5000000000⁻¹ * tangentHeight r j) =
+            0
+      [_] 279 * (↑(vNum r j) ^ 2 * ↑(aNum r j) * ↑↑j) + 279000000000 * (↑(vNum r j) ^ 2 * ↑↑j) +
+                1395000000000 * (↑(vNum r j) ^ 2 * tangentHeight r j) +
+              -62500 * ↑(tangentShift r j) ^ 2 =
+            0
+      [_] 279 * (↑(vNum r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ * tangentHeight r j) +
+              -2500 * (5000000000⁻¹ * tangentHeight r j) =
+            0
+      [_] 279 * (↑(vNum r j) ^ 2 * tangentHeight r j ^ 2) +
+              -2500 * (5000000000⁻¹ ^ 2 * tangentHeight r j * IntCast.intCast (tangentNumeratorLeft r j)) =
+            0
+      [_] 5000 *
+                  (↑(vNum r j) ^ 2 * IntCast.intCast (node r j) *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+                -5000 *
+                  (IntCast.intCast (node r j) * OfNat.ofNat (vNum r j) ^ 2 *
+                    (IntCast.intCast (node r j) * 5000000000 * (558 * ↑(vNum r j) ^ 2) -
+                        IntCast.intCast (node r j) * 5000000000 * 558 * OfNat.ofNat (vNum r j) ^ 2)⁻¹) +
+              -1 * (↑(vNum r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹) =
+            0
+      [_] ↑(aNum r j) * ↑↑j * 5000000000⁻¹ + -25 * (↑(tangentShift r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹) +
+                1000000000 * (↑↑j * 5000000000⁻¹) +
+              tangentHeight r j =
+            0
+      [_] 558000000 * (↑(vNum r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹) + -1 = 0
+      [_] 125000000000 * (↑(tangentShift r j) ^ 2 * (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹) + -1 * (↑(aNum r j) * ↑↑j) +
+                -1000000000 * ↑↑j +
+              -5000000000 * tangentHeight r j =
+            0
+      [_] 2790000000000000000 * (↑(vNum r j) ^ 2 * tangentHeight r j) +
+              -1 * IntCast.intCast (tangentNumeratorLeft r j) =
+            0
+      [_] 625000000000000000000 * (↑(tangentShift r j) ^ 2 * tangentHeight r j) +
+                  -1 * (↑(aNum r j) * ↑↑j * IntCast.intCast (tangentNumeratorLeft r j)) +
+                -1000000000 * (↑↑j * IntCast.intCast (tangentNumeratorLeft r j)) +
+              -5000000000 * (tangentHeight r j * IntCast.intCast (tangentNumeratorLeft r j)) =
+            0
+      [_] (1000000 * (558 * ↑(vNum r j) ^ 2))⁻¹ * IntCast.intCast (tangentNumeratorLeft r j) +
+              -5000000000 * tangentHeight r j =
+            0
+      [_] 1000000 * 1000000⁻¹ + -1 = 0
+      [_] 5000000000 * 5000000000⁻¹ + -1 = 0
+[grind] Issues
+  [issue] ring term with unexpected instance
+        OfNat.ofNat (vNum r j)
+<stdin>:113:83: warning: This simp argument is unused:
+  Ring.intCast_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ring.intCast_add, Ring.intCast_mul, Ring.intCast_pow, Ring.intCast_neg, Ring.intCast_ofNat,
+    Semiring.natCast_eq_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:122:49: warning: This simp argument is unused:
+  Ring.intCast_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ring.intCast_mul, Ring.intCast_pow, Ring.intCast_ofNat, Semiring.natCast_eq_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Cubic645SymbolicTangent.tangent_height_certified' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+EXIT=1 WALL_NS=3645887068

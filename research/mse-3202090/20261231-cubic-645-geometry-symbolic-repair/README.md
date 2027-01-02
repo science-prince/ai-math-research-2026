@@ -1,0 +1,15 @@
+# Symbolic width and positivity repair for GeometryBudget (Mathlib rerun not done)
+
+[The actual #755 first failure](https://github.com/science-prince/ai-math-research-2026/tree/9d49e74a63fd744da350f48b3e38eb8a7173803d/research/mse-3202090/20261231-cubic-645-growth-first-circleci-755) has maximum recursion depth at GeometryBudget L59 (ratio identity) and L61 (positive denominator), and failure to prove strict positivity from the casted N at L126. The file `Cubic645GeometryBudget.V3.UNRUN.lean.txt` is the exact candidate replacement SHA **0036f76a6eb9ebd5afb83fcd89149085c6f028cafc3054f1174a1cf2f9b7916e** (see machine digest below). It changes only those proof paths plus two logically local symbolic helpers. It does not increase maxRecDepth, remove checks, change statements/imports/constants, or change any of the existing five named audits. The already-successful expLowerDen line was left unchanged.
+
+- The first identity is symbolic, not a large calculation. For an abstract ordered field and positive d,
+  (7909/2000)·(53/8+(n/d)/(6469/1000)) = 7909·(53d·6469+8n·1000)/(2000·8d·6469).
+  Also prove symbolic sum of two fractions with positive denominators, use it for sp=sNum/sDen, and normalize just the natural-to-real casts. In the real candidate no big n or d is unfolded by norm_num.
+- The actual denominator factors are separately positive in Nat: sDen=5000·12045 and wDen=8·sDen·6469. Their multiplication by 2000 is positive by explicit Nat.mul_pos, then cast to real.
+- Strict positivity of N=((K·6:Nat):ℝ) is passed from existing 0<(K:ℝ) using mul_pos and an explicit cast normalization, not inferred by bare positivity.
+
+Actual stock 4.33.1, single-thread: 4 retained test pairs, including two honest fixture failures (the generic cast instance must be brought into scope, and the generic cast of 6 is not definitionally the numeral). Final transport fixture EXIT0 in 1.196441080 s, **7 standard named audits**, including the width numerator/denominator with the same literal Nat cast shape and explicit cast-6 transport. The exact pure proof helpers are identically transplanted into the candidate. These are not an acceptance of the real Mathlib GeometryBudget module.
+
+Downstream preflight: **Terminal** already exposes both positive cast factors in Z before positivity; no large Nat reduction there. **RootScales** has potentially heavy norm_num comparisons involving 645^13, for which a checked optional small-denominator bound is 8000≤645^13, but no original RootScales failure has been reproduced. **Gamma** uses explicit pow_pos and positive factors for root/norm operations; q≥128 also uses a 645³ comparison, not a known failure. **Full** uses norm_num on 645³; the pure Nat equality 645³=268336125 was independently checked, but no original numeric failure has been reproduced. No optional hardening in RootScales/Gamma/Full is merged into this candidate. Earlier exact Full V2 Int-cast repair remains unchanged in the next plan.
+
+No new cloud run, finite slot or H1 submission. Whole accepted Lean analytic cutoff remains 840³.

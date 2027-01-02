@@ -1,0 +1,55 @@
+{
+  "status": "V3 candidate; concrete Mathlib RealJoint unrun",
+  "prior_v2_source_sha256": "bbfba18f25755c5d2d2a12a1c9999aad73eba1bdf0c4724364ec3ca4cf2ea019",
+  "v3_source_sha256": "ba271c6d66b531e602508d5125ecfb481daf3b30730d1c4fdd7884d2269d566e",
+  "prior_765_archive": "66add63a7a3700a5dd9a0be549a0dde0d4157698",
+  "exact_same_module_statements_and_audits": true,
+  "scope": "Psmall grouping and typed calc only",
+  "local": {
+    "negative_original_shape_does_not_typecheck": true,
+    "first": {
+      "sha256": "10b6dddb060b792a9a4de7bce3800d116ed8e6d5e4aed258ad68492a2b8a7a66",
+      "exit": 1
+    },
+    "corrected": {
+      "sha256": "794ed012689229d63f8faa53f91933aca1c3367828b011c8449ad5c86a96f139",
+      "exit": 0,
+      "actual_nano": 989498098,
+      "standard_audits": 2
+    }
+  },
+  "next_if_newly_authorized": {
+    "requires_public_free": true,
+    "ci_parent": "171508dd5fda558bf65af3bd87fde343f576c505",
+    "modules": [
+      "Cubic645EndpointNumerics",
+      "Cubic645SymbolicTaylor",
+      "Cubic590Numeric",
+      "Cubic590PortableTangent",
+      "Cubic590Barycentric",
+      "Cubic590DiscreteTangentRows",
+      "Cubic645MomentBase",
+      "Cubic590AbsoluteGrid",
+      "Cubic590ActualMoments",
+      "Cubic590ColumnWidth",
+      "ConcreteLogEndpoint",
+      "ConcreteTaylor",
+      "Cubic645RealScalars",
+      "Cubic590RealScalars",
+      "Cubic590TangentPotential",
+      "Cubic590NormalizedBudget",
+      "Cubic645JointAlgebra",
+      "Cubic590JointAlgebra",
+      "CubicVerifiedRoots",
+      "ConcreteRoots",
+      "ConcreteMinorSandwich",
+      "Cubic590RealJoint"
+    ],
+    "independent_count": 22,
+    "expected_audits": 634,
+    "no_27_later_modules": true,
+    "estimated_job_seconds": "230–260",
+    "actual_prior_job_seconds": 241,
+    "actual_prior_credits": 74
+  }
+}

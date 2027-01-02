@@ -1,0 +1,78 @@
+{
+  "baseline_v19_same_windows_same_diagnostic_thread_settings": {
+    "cpu_system_s": 60.031638,
+    "cpu_user_s": 989.748032,
+    "elapsed_s": 1016.6422330890055,
+    "exit": 0,
+    "external_stop": null,
+    "local_diagnostic_threads": 2,
+    "min_machine_avail_kib": 2598312,
+    "peak_rss_kib_sampled": 5828980,
+    "peak_rss_kib_wait": 5834340,
+    "rss_samples": 4044,
+    "signal": null,
+    "source": "V19ExactParentTwoWindows.lean",
+    "timeout_s": 1100
+  },
+  "both_standard_typed_endpoints": true,
+  "candidate_diagnostic_manifest": {
+    "candidate_source_sha256": "6264c677e003f3335fdb97e7b985c68b7787406c238f5fc1645fc279ae690799",
+    "complete_production_prefix_sha256": "da5cede56c7490e97d66c36fbdd964d44146bf68b6cc2662117199d8bd561d34",
+    "diagnostic_source_bytes": 1400581,
+    "full_context_diagnostic_sha256": "205136cbfd985e6354afd352d348c121367023bed2823c7776bf20177ad485f4",
+    "interface_source_sha256": "2e4d69eb54e757f13eab9223f697c13177e88f655af73df6f430c1819ae89829",
+    "prefix_bytes": 1373065,
+    "scope": "prepared local exact-parent integration, not a stock verifier or a verdict",
+    "scopes": [
+      {
+        "phases": 120,
+        "rows": 1798,
+        "source_sha256": "21efe3e4cea9f37beb24624c6ec74a8970b3d49028a4f7dcd044deb4448f1388",
+        "width": 262144,
+        "window": 0
+      },
+      {
+        "phases": 120,
+        "rows": 1521,
+        "source_sha256": "7e8bdd819427b324869c58596169598a3762292bae473a12e3a76268ff7ff36d",
+        "width": 262144,
+        "window": 29
+      }
+    ]
+  },
+  "exact_parent_blob": "f34f8498bc1befe8d7e915c328fdbd1ad519579b",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "folded_input_independent_numeric_only": {
+    "all_half_image_cells": 945885,
+    "available_result": "direct and legacy residues match and every exact folded mark has no hit on those cells",
+    "exact_same_input_triples": 650,
+    "half_image_cells_by_role": {
+      "m": 653093,
+      "ready": 292792
+    },
+    "marks_by_role": {
+      "m": 544,
+      "ready": 106
+    },
+    "scope": "independent exact numeric replay only; not a Lean, guard, or original stock verdict",
+    "v19_sha256": "1071285ed65aade48fd2a51b01667c81132ffa373fda2762753f89f29648e5cc",
+    "v25_sha256": "6264c677e003f3335fdb97e7b985c68b7787406c238f5fc1645fc279ae690799",
+    "wall_s": 1.4006403690000298
+  },
+  "scope": "exact inherited-parent full production prefix and exact production initial/held-out selected windows, not unchanged stock checker",
+  "v25": {
+    "cpu_system_s": 43.254748,
+    "cpu_user_s": 795.127513,
+    "elapsed_s": 769.0873541549954,
+    "exit": 0,
+    "external_stop": null,
+    "local_diagnostic_threads": 2,
+    "min_machine_avail_kib": 2589080,
+    "peak_rss_kib_sampled": 6356580,
+    "peak_rss_kib_wait": 6356736,
+    "rss_samples": 3061,
+    "signal": null,
+    "source": "V25ExactParentTwoWindows.lean",
+    "timeout_s": 1100
+  }
+}

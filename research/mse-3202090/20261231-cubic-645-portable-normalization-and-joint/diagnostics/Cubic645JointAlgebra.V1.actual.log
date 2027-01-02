@@ -1,0 +1,89 @@
+<stdin>:20:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645JointAlgebra.zero_pow`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:25:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645JointAlgebra.exp_nat_mul`:
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:46:7: error: unknown tactic
+<stdin>:44:25: error: unsolved goals
+F : Type
+inst✝⁵ : Field F
+inst✝⁴ : LE F
+inst✝³ : LT F
+inst✝² : LawfulOrderLT F
+inst✝¹ : IsLinearOrder F
+inst✝ : OrderedRing F
+exp ln : F → F
+L : ExpLaws exp ln
+K k : Nat
+a h v τ I w A C : F
+Kp : 0 < K
+hp : 0 ≤ h
+vp : 0 ≤ v
+tp : 0 ≤ τ
+wp : 0 ≤ w
+scale : a * h ≤ ↑K * 2⁻¹ * A
+potential : (v = 0 → k = 0) → 2 * (↑k * (↑K)⁻¹) * ln v + A * τ * v - C * v ^ 2 ≤ I
+D : F := ↑K * 2⁻¹
+basep : 0 ≤ h ^ k * w
+bad : ¬(v = 0 ∧ k ≠ 0)
+ev : v = 0
+⊢ k = 0
+<stdin>:44:2: error: unsolved goals
+case neg
+F : Type
+inst✝⁵ : Field F
+inst✝⁴ : LE F
+inst✝³ : LT F
+inst✝² : LawfulOrderLT F
+inst✝¹ : IsLinearOrder F
+inst✝ : OrderedRing F
+exp ln : F → F
+L : ExpLaws exp ln
+K k : Nat
+a h v τ I w A C : F
+Kp : 0 < K
+hp : 0 ≤ h
+vp : 0 ≤ v
+tp : 0 ≤ τ
+wp : 0 ≤ w
+scale : a * h ≤ ↑K * 2⁻¹ * A
+potential : (v = 0 → k = 0) → 2 * (↑k * (↑K)⁻¹) * ln v + A * τ * v - C * v ^ 2 ≤ I
+D : F := ↑K * 2⁻¹
+basep : 0 ≤ h ^ k * w
+bad : ¬(v = 0 ∧ k ≠ 0)
+no : v = 0 → k = 0
+⊢ (h * v) ^ k * w * exp (a * h * τ * v) ≤ h ^ k * w * exp (D * (I + C * v ^ 2))
+<stdin>:103:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645JointAlgebra.product_split`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:109:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645JointAlgebra.exp_sum`:
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cubic645JointAlgebra.point_joint_factor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645JointAlgebra.joint_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=1 WALL_NS=1334829493

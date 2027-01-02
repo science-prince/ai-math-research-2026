@@ -1,0 +1,5 @@
+time: 0ms
+time: 1ms
+'CubicFrobenius.prime6301' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFrobenius.fast6301' depends on axioms: [propext]
+'CubicFrobenius.ready6301' depends on axioms: [propext, Classical.choice, Quot.sound]

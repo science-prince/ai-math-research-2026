@@ -1,0 +1,8 @@
+Cubic590Growth.lean:200:39: error: Type mismatch
+  add_lt_add_right (mul_lt_mul_of_pos_left nLog Npos) ?m.493
+has type
+  ?m.493 + N * Real.log N < ?m.493 + N * (431 / 40 * ↑K / 9546)
+but is expected to have type
+  N * Real.log N + 1 < N * (431 / 40 * ↑K / 9546) + 1
+'Cubic590Growth.polynomial_normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Growth.log_factorial_small' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,103 @@
+[
+  {
+    "module": "ConcreteTaylor",
+    "exit": 0,
+    "seconds": 5.377195,
+    "audit_lines": 7,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "ConcreteLogEndpoint",
+    "exit": 0,
+    "seconds": 3.673362,
+    "audit_lines": 4,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic645EndpointNumerics",
+    "exit": 0,
+    "seconds": 3.823098,
+    "audit_lines": 25,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic645SymbolicTaylor",
+    "exit": 0,
+    "seconds": 1.166793,
+    "audit_lines": 2,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic645RealScalars",
+    "exit": 0,
+    "seconds": 4.725565,
+    "audit_lines": 14,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic645SymbolicTangent",
+    "exit": 0,
+    "seconds": 1.066847,
+    "audit_lines": 1,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic645Barycentric",
+    "exit": 0,
+    "seconds": 1.317292,
+    "audit_lines": 5,
+    "missing": [],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [],
+    "emitted_error": false,
+    "accepted": true
+  },
+  {
+    "module": "Cubic645TangentPotential",
+    "exit": 1,
+    "seconds": 5.476889,
+    "audit_lines": 1,
+    "missing": [
+      "Cubic645TangentPotential.potential_at_index",
+      "Cubic645TangentPotential.potential_at_index_pos"
+    ],
+    "unexpected": [],
+    "duplicate": false,
+    "extra_axioms": [
+      "sorryAx"
+    ],
+    "emitted_error": true,
+    "accepted": false
+  }
+]

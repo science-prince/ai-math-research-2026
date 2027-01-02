@@ -1,0 +1,10 @@
+ScreenJoin.lean:30:73: error: Application type mismatch: The argument
+  cover
+has type
+  w ≤ B * n
+but is expected to have type
+  w ≤ n * B
+in the application
+  Nat.lt_of_lt_of_le hj cover
+'CubicScreenJoin.atPart' depends on axioms: [propext, Quot.sound]
+'CubicScreenJoin.screenedUnion' depends on axioms: [propext, sorryAx, Quot.sound]

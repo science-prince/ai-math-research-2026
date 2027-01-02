@@ -1,0 +1,12 @@
+'CubicInitSharedPhase.dpow_eq' depends on axioms: [propext]
+'CubicInitSharedPhase.passes_equation' depends on axioms: [propext, Quot.sound]
+'CubicInitSharedPhase.power_period' depends on axioms: [propext]
+'CubicInitSharedPhase.pass_period' depends on axioms: [propext]
+'CubicInitSharedPhase.lift_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.witness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.low_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.high_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.modulus_equals_base_rejected' depends on axioms: [propext]
+'CubicInitSharedPhase.missing_witness_rejected' depends on axioms: [propext]
+TOOL_EXIT=0 NANOSEC=654299630

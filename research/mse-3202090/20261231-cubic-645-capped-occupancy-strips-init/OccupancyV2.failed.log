@@ -1,0 +1,25 @@
+INPUT_SHA256=c972486d352a19bcd5fe6d7c3d8d9893632b427d121b572cabc013c2bfbdcd76
+'Cubic645Quantile.floorPrefix_eq_rangeSum' depends on axioms: [propext]
+'Cubic645Quantile.floorPrefix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.floorPrefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.six_strip_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:149:4: error: Type mismatch
+  ih
+has type
+  (List.map (fun x => 0 - x) xs).sum = 0
+but is expected to have type
+  (List.map (fun x => 0) xs).sum = 0
+<stdin>:185:4: error: Type mismatch: After simplification, term
+  Int.ofNat_le.mpr (twice_deficit_bound xs (xs.length / s) s cap)
+ has type
+  @LE.le Int Int.instLEInt (↑2 * ↑(deficit (xs.length / s) xs)) (↑s * ↑(xs.length / s) * (↑(xs.length / s) + 1))
+but is expected to have type
+  @LE.le Int Int.instLEInt (2 * ↑(deficit (xs.length / s) xs)) (↑s * ↑(xs.length / s) * (↑(xs.length / s) + 1))
+'Cubic645Occupancy.prefixCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.prefix_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.deficit_succ' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.support_integral' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.twice_deficit_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645Occupancy.cap_sum_corrected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645Occupancy.cap_sum_ge_floorPrefix' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ACTUAL_EXIT=1 NANOSEC=2788514801

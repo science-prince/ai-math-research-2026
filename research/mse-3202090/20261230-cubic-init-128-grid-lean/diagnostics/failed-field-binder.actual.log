@@ -1,0 +1,47 @@
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicInitSharedPhase.dpow_eq' depends on axioms: [propext]
+'CubicInitSharedPhase.passes_equation' depends on axioms: [propext, Quot.sound]
+'CubicInitSharedPhase.power_period' depends on axioms: [propext]
+'CubicInitSharedPhase.pass_period' depends on axioms: [propext]
+'CubicInitSharedPhase.lift_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.witness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.low_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.high_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.modulus_equals_base_rejected' depends on axioms: [propext]
+'CubicInitSharedPhase.missing_witness_rejected' depends on axioms: [propext]
+'CubicInitPhaseRows.dpow_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.pass_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.witness_q_congr' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.bits_spec' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.sample_valid' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_bit' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:384:33: error(lean.invalidField): Invalid field notation: Type of
+  a
+is not known; cannot resolve field `g`
+
+Hint: Consider replacing the field projection `.g` with a call to the function `CoverCert.g`.
+<stdin>:384:37: error(lean.invalidField): Invalid field notation: Type of
+  a
+is not known; cannot resolve field `ws`
+
+Hint: Consider replacing the field projection `.ws` with a call to the function `CoverCert.ws`.
+<stdin>:406:19: error(lean.unknownIdentifier): Unknown identifier `checkCover_mem`
+<stdin>:406:9: error: Tactic `rcases` failed: `x✝ : ?m.55` is not an inductive datatype
+'CubicInitPhaseBlock.factor_sound' depends on axioms: [propext]
+'CubicInitPhaseBlock.candidates_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:411:14: error(lean.unknownIdentifier): Unknown constant `checkCover_mem`
+'CubicInitPhaseBlock.phaseBlock_excludes' depends on axioms: [propext, sorryAx]
+time: 1ms
+time: 2ms
+'CubicInitPhaseBlock.ready128' depends on axioms: [propext]
+'CubicInitPhaseBlock.checked128' depends on axioms: [propext]
+'CubicInitPhaseBlock.first128' depends on axioms: [propext, sorryAx]
+TOOL_EXIT=1 NANOSEC=14651617344

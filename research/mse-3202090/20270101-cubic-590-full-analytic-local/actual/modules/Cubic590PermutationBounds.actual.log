@@ -1,0 +1,4 @@
+'Cubic590Window.exponent_cast_is_quantile' depends on axioms: [propext]
+'Cubic590Window.actual_quantile_laurent_window_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Window.doubledCenter_first_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Window.actual_first_doubled_budget_590' depends on axioms: [propext, Classical.choice, Quot.sound]

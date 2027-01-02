@@ -1,0 +1,13 @@
+type checking took 27.8s
+'CubicActualSelectedKeys136.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.0149ms
+	elaboration 1.08ms
+	fix level params 0.00882ms
+	instantiate metavars 0.0879ms
+	let-to-have transformation 0.0147ms
+	process pre-definitions 0.208ms
+	share common exprs 0.0392ms
+	tactic execution 2.25ms
+	type checking 27.8s
+	typeclass inference 1.42ms

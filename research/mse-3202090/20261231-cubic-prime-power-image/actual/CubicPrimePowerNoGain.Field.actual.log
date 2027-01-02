@@ -1,0 +1,5 @@
+SHA256 fb907e2fd8946cc7720d08d03ac7280ded7b14c5939e78d208edd5d378c59766 1356
+'CubicPrimePowerNoGain.cubic_second_root_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPrimePowerNoGain.cubic_second_slope_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPrimePowerNoGain.nonzero_simple_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 WALL_NS 4034945486

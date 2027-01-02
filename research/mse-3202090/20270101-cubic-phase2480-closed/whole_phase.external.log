@@ -1,0 +1,16 @@
+{"e": 2, "candidates": 1267}
+{"e": 4, "candidates": 3749}
+{"e": 8, "candidates": 1113}
+{"e": 34, "candidates": 4248}
+{"e": 106, "candidates": 11420}
+{"e": 448, "candidates": 4966}
+{"e": 526, "candidates": 9371}
+{"e": 736, "candidates": 12578}
+{"e": 1222, "candidates": 5446}
+{"e": 1576, "candidates": 22807}
+{"e": 1928, "candidates": 2117}
+{"e": 2122, "candidates": 6600}
+{"e": 2290, "candidates": 5105}
+{"e": 2480, "candidates": 1031}
+SELECTED=2480 CANDIDATES=1031
+{'actual_e': 2480, 'candidates': 1031, 'explicit_composites': 507, 'terminal_primes': 0, 'aux_moduli': 38, 'distinct_marks': 118, 'local_witnesses': 524, 'runner_s': 3.5455696590006482}

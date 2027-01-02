@@ -1,0 +1,200 @@
+CASE arith SHA256 78f83e499bfca19cd6b1c8940ebe055bc5fb17422d93f6fcc1a52b54e9ebb18d 10164
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicArithTile.arithTile_bound' depends on axioms: [propext]
+'CubicArithTile.arithTile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.shiftedArith_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.shiftedArith_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+attribute application took 0.00347ms
+typeclass inference of OfNat took 0.359ms
+typeclass inference of OfNat took 0.0544ms
+typeclass inference of OfNat took 0.0368ms
+typeclass inference of OfNat took 0.0319ms
+typeclass inference of OfNat took 0.211ms
+typeclass inference of OfNat took 0.0606ms
+typeclass inference of OfNat took 0.0466ms
+typeclass inference of OfNat took 0.038ms
+typeclass inference of OfNat took 0.2ms
+typeclass inference of HMod took 0.196ms
+typeclass inference of HMod took 0.21ms
+typeclass inference of OfNat took 0.0477ms
+typeclass inference of OfNat took 0.033ms
+instantiate metavars took 0.00687ms
+instantiate metavars took 0.000299ms
+let-to-have transformation took 0.0061ms
+attribute application took 0.00258ms
+attribute application took 0.000804ms
+typeclass inference of Decidable took 0.191ms
+typeclass inference of Decidable took 0.0101ms
+type checking took 6.36ms
+tactic execution of Lean.Parser.Tactic.decide took 0.989ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0257ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0248ms
+instantiate metavars took 0.00265ms
+instantiate metavars took 0.000317ms
+instantiate metavars took 0.000203ms
+instantiate metavars took 0.0002ms
+instantiate metavars took 0.000187ms
+share common exprs took 0.0229ms
+fix level params took 0.00654ms
+let-to-have transformation took 0.00415ms
+attribute application took 0.00318ms
+attribute application took 0.000819ms
+process pre-definitions took 0.132ms
+elaboration took 0.335ms
+type checking took 0.103ms
+'CubicArithTile.scaleSynthetic65' does not depend on any axioms
+attribute application took 0.00406ms
+typeclass inference of OfNat took 0.0977ms
+typeclass inference of OfNat took 0.0477ms
+typeclass inference of OfNat took 0.0356ms
+typeclass inference of OfNat took 0.0353ms
+typeclass inference of OfNat took 0.0736ms
+typeclass inference of OfNat took 0.0389ms
+typeclass inference of OfNat took 0.0403ms
+typeclass inference of OfNat took 0.0328ms
+typeclass inference of OfNat took 0.0305ms
+typeclass inference of HMod took 1.6ms
+typeclass inference of HMod took 0.201ms
+typeclass inference of OfNat took 0.105ms
+typeclass inference of OfNat took 0.0765ms
+instantiate metavars took 0.00645ms
+instantiate metavars took 0.000301ms
+let-to-have transformation took 0.00583ms
+attribute application took 0.00292ms
+attribute application took 0.000896ms
+typeclass inference of Decidable took 0.166ms
+typeclass inference of Decidable took 0.00643ms
+type checking took 0.552ms
+tactic execution of Lean.Parser.Tactic.decide took 0.313ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.019ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0147ms
+instantiate metavars took 0.00214ms
+instantiate metavars took 0.000346ms
+instantiate metavars took 0.000232ms
+instantiate metavars took 0.00027ms
+instantiate metavars took 0.000177ms
+share common exprs took 0.0312ms
+fix level params took 0.00639ms
+let-to-have transformation took 0.00405ms
+attribute application took 0.0031ms
+attribute application took 0.000767ms
+process pre-definitions took 0.104ms
+elaboration took 0.237ms
+type checking took 0.108ms
+'CubicArithTile.scaleSyntheticQuad' does not depend on any axioms
+cumulative profiling times:
+	attribute application 0.0202ms
+	elaboration 0.572ms
+	fix level params 0.0126ms
+	instantiate metavars 0.0189ms
+	let-to-have transformation 0.0193ms
+	process pre-definitions 0.236ms
+	share common exprs 0.0537ms
+	tactic execution 1.38ms
+	type checking 7.12ms
+	typeclass inference 4.31ms
+ELAPSED 1.168908 EXIT 0
+CASE original SHA256 5e8c32c04475d52dffc904124fa388abfbcbb5ce345708a523143cae290ccbe5 10184
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicArithTile.arithTile_bound' depends on axioms: [propext]
+'CubicArithTile.arithTile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.shiftedArith_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.shiftedArith_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+attribute application took 0.00289ms
+typeclass inference of OfNat took 0.093ms
+typeclass inference of OfNat took 0.11ms
+typeclass inference of OfNat took 0.0405ms
+typeclass inference of OfNat took 0.0306ms
+typeclass inference of OfNat took 0.0951ms
+typeclass inference of OfNat took 0.0435ms
+typeclass inference of OfNat took 0.049ms
+typeclass inference of OfNat took 0.0375ms
+typeclass inference of OfNat took 0.0774ms
+typeclass inference of HMod took 0.179ms
+typeclass inference of HMod took 0.625ms
+typeclass inference of OfNat took 0.0653ms
+typeclass inference of OfNat took 0.0347ms
+instantiate metavars took 0.00654ms
+instantiate metavars took 0.000307ms
+let-to-have transformation took 0.00594ms
+attribute application took 0.0021ms
+attribute application took 0.000651ms
+typeclass inference of Decidable took 0.19ms
+typeclass inference of Decidable took 0.006ms
+type checking took 18.4ms
+tactic execution of Lean.Parser.Tactic.decide took 0.883ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0274ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0295ms
+instantiate metavars took 0.00275ms
+instantiate metavars took 0.000333ms
+instantiate metavars took 0.000242ms
+instantiate metavars took 0.000184ms
+instantiate metavars took 0.000182ms
+share common exprs took 0.0303ms
+fix level params took 1.02ms
+let-to-have transformation took 0.0052ms
+attribute application took 0.00387ms
+attribute application took 0.000815ms
+process pre-definitions took 0.137ms
+elaboration took 0.357ms
+type checking took 0.104ms
+'CubicArithTile.scaleSynthetic65' depends on axioms: [propext]
+attribute application took 0.00404ms
+typeclass inference of OfNat took 0.24ms
+typeclass inference of OfNat took 0.0669ms
+typeclass inference of OfNat took 0.0362ms
+typeclass inference of OfNat took 0.0306ms
+typeclass inference of OfNat took 0.121ms
+typeclass inference of OfNat took 0.0494ms
+typeclass inference of OfNat took 0.0423ms
+typeclass inference of OfNat took 0.0341ms
+typeclass inference of OfNat took 0.0311ms
+typeclass inference of HMod took 0.228ms
+typeclass inference of HMod took 0.163ms
+typeclass inference of OfNat took 0.043ms
+typeclass inference of OfNat took 0.0336ms
+instantiate metavars took 0.00695ms
+instantiate metavars took 0.00262ms
+let-to-have transformation took 0.00811ms
+attribute application took 0.00262ms
+attribute application took 0.00072ms
+typeclass inference of Decidable took 0.781ms
+typeclass inference of Decidable took 0.00692ms
+type checking took 0.663ms
+tactic execution of Lean.Parser.Tactic.decide took 0.248ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0234ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0191ms
+instantiate metavars took 0.00208ms
+instantiate metavars took 0.000319ms
+instantiate metavars took 0.000231ms
+instantiate metavars took 0.000203ms
+instantiate metavars took 0.000179ms
+share common exprs took 0.0265ms
+fix level params took 0.00652ms
+let-to-have transformation took 0.00423ms
+attribute application took 0.00304ms
+attribute application took 0.0008ms
+process pre-definitions took 0.0995ms
+elaboration took 0.252ms
+type checking took 0.114ms
+'CubicArithTile.scaleSyntheticQuad' depends on axioms: [propext]
+cumulative profiling times:
+	attribute application 0.0194ms
+	elaboration 0.609ms
+	fix level params 1.03ms
+	instantiate metavars 0.02ms
+	let-to-have transformation 0.0224ms
+	process pre-definitions 0.235ms
+	share common exprs 0.0563ms
+	tactic execution 1.23ms
+	type checking 19.3ms
+	typeclass inference 3.58ms
+ELAPSED 1.112072 EXIT 0

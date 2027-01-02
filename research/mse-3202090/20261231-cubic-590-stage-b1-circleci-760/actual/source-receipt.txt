@@ -1,0 +1,6 @@
+CI_HEAD=88291f741d7a155b69a0071d013456e1f3e1b57c CI_PARENT=f7d1b8c1d9b9ffecfcad6868ae6a59d05ab6fec6 CI_BRANCH=ci/deeper-mathlib-20261230
+b03019dc508e79b6559583e65eaf305088fff531d33d9767dd0b55c6b8e45a42  /home/circleci/project/.circleci/config.yml
+18373f6bb235e5ca6b21429973d4c872d690cfec170a8a3177949e3795372f20  /home/circleci/project/ci/deeper-590-stage-b1-20261231/freeze.json
+179759fd4ccf62d9684da25c59179aff7b1472d7eec443f85176b85f7d2e72e6  /home/circleci/project/ci/deeper-590-stage-b1-20261231/prepare.py
+400698e8d045e4b1bcea2b262cc3d9cdb21e2245f93e77ceab9046fb9bf248c2  /home/circleci/project/ci/deeper-590-stage-b1-20261231/run.sh
+PUBLIC_PROJECT_ONLY=1 EXACT_STAGE_B1=1 DOWNSTREAM_C=0 SHARED_AGGREGATE=0 FINITE_SWEEP=0 OFFICIAL_STOCK_RUN=0 PERSISTENT_CACHE=0

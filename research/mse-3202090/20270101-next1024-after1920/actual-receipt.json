@@ -1,0 +1,118 @@
+{
+  "new_interval": [
+    1920,
+    2944
+  ],
+  "prime_in_new": 282,
+  "new_span": 1024,
+  "all_contiguous_lanes": 2944,
+  "all_prime_lanes": 852,
+  "grid_cap": 8557458,
+  "unproved_lanes": 8554514,
+  "last_q": 70657,
+  "checked_modules": 9,
+  "standard_audits": 95,
+  "union_moduli": 86,
+  "union_groups": 411,
+  "remaining_local_pairs": [
+    [
+      2169,
+      52081,
+      1928
+    ]
+  ],
+  "independently_check_prime": true,
+  "independently_check_tsv": true,
+  "receipt": [
+    {
+      "module": "GridRefineSparse",
+      "exit_code": 0,
+      "seconds": 0.799106002,
+      "bytes": 128664,
+      "audits": 4,
+      "source_sha256": "a4232f1cc52ae8a13136dc57777609708b48e5cabfd686399b1e91c294557810",
+      "raw_sha256": "2d7d4ae0b9887cab285189fa79186d66ffa0ffecad7727fd9b56e329fd2d4ead",
+      "object_sha256": "639f88946e30faf004a0ffa51ac287b4211adab241ba081b144f9eee9d753e7f"
+    },
+    {
+      "module": "PostPack0",
+      "exit_code": 0,
+      "seconds": 6.892242474,
+      "bytes": 580984,
+      "audits": 17,
+      "source_sha256": "d16f41ffc98a225ffbcc22ab7237ad93ba9195859221c841b12086c9a0fd12e8",
+      "raw_sha256": "47b632a66de2ad4a62b8f26baa75ba7c38e627a5aaa8c9fdc97a149f4784d4e6",
+      "object_sha256": "6aa0de7da848ea6221bd1f54197ce7a80ed0f2a96075af69135a8983303af4d0"
+    },
+    {
+      "module": "PostPack1",
+      "exit_code": 0,
+      "seconds": 9.596560796,
+      "bytes": 502536,
+      "audits": 18,
+      "source_sha256": "d3d895b29536d8b5f2c45a4186b8d10bbb1b32f22461c07d39d0ce24ded01c05",
+      "raw_sha256": "e3bc6ad5f32d0d3783846ceedcbbefc356e089136bcbb49a2ca90486013d2a2b",
+      "object_sha256": "8303fec633ab7ea9eeb0b666cb3a980f097589996f6a9dd6701199951e377ada"
+    },
+    {
+      "module": "PostPack2",
+      "exit_code": 0,
+      "seconds": 9.85853305,
+      "bytes": 1108816,
+      "audits": 17,
+      "source_sha256": "47f586a4aa926c08dd13170795066fd8d8730dd488b5ae2501b810c2831e6c48",
+      "raw_sha256": "b3293cf329bdda41bcd5a7bd014e816817716b9330af31629d938677d1d3edac",
+      "object_sha256": "73e20cdee88602c08f47e5881e74a659ad47f7afded8ad10bf4639805428ea2e"
+    },
+    {
+      "module": "PostPack3",
+      "exit_code": 0,
+      "seconds": 12.530325708,
+      "bytes": 300632,
+      "audits": 17,
+      "source_sha256": "b9c7435ba490ab691e87094e1fe0c564e87d542e7c206cfc74ce1f6192ce8cb1",
+      "raw_sha256": "79d098faa6359defda45509365d04cab88439ddc753f7f09438cda6922a29d7a",
+      "object_sha256": "1a81efa01f053e2325f8f9f5a9f8792de993506f630d9e42f4f45fd955563388"
+    },
+    {
+      "module": "PostPack4",
+      "exit_code": 0,
+      "seconds": 10.929401661,
+      "bytes": 446712,
+      "audits": 17,
+      "source_sha256": "5de11e0ef7434879c400c52578b23e166db3e9235eb33cd4eca0fb6da327e619",
+      "raw_sha256": "490816a30d80ef78f3c77e486db9dfe7faba34a8a078b394adf68f9ef7a5a9d2",
+      "object_sha256": "5c53ffdbcc4432de83a1eb7cb7a355b175ae98b1b57b0b46ff732524b9f1ea27"
+    },
+    {
+      "module": "PostCandidates",
+      "exit_code": 0,
+      "seconds": 25.161997866,
+      "bytes": 325840,
+      "audits": 1,
+      "source_sha256": "ccbb4e750482252a657ae1e7119aab4e21490e0cd2780cb569cf9700b3f8fbec",
+      "raw_sha256": "e7506c7c12bd383c666ceb552e2f0ef9aaeb50a9da2fc4d51405ed335a6aeabc",
+      "object_sha256": "c30182b958650d8b92ddcb858fd8ddd2e4ad38af34b9964135d3fe26d4a3ad8a"
+    },
+    {
+      "module": "PostTerminal",
+      "exit_code": 0,
+      "seconds": 0.664892586,
+      "bytes": 75184,
+      "audits": 2,
+      "source_sha256": "567fe5b654e95dbd21197a34923f84f232505559bf344482b0a9b057b603d289",
+      "raw_sha256": "0a735d5ad46448dc5a7cf61cab53129bf2bc1366cc96de04edb8ff602a58a560",
+      "object_sha256": "335c0d9611081cd9bec101849453e1c69fb1fbb53bb8578aa262d234fc0aeccd"
+    },
+    {
+      "module": "PostReceipt",
+      "exit_code": 0,
+      "seconds": 1.135786235,
+      "bytes": 77344,
+      "audits": 2,
+      "source_sha256": "6711be1dd832098bc195eb397700e5088d4fa51748d9a62dd2de2c21ada1b870",
+      "raw_sha256": "79af6a7f14ccb52848c284c30d4a5268d6b84901cde31f8d705974255aa4d24a",
+      "object_sha256": "65d0466e6d78b882a59969f9aebe55bea1cfdd531af82695d6aa12c2ce9dd166"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+independent_images.v1.cpp: In function ‘int main()’:
+independent_images.v1.cpp:11:8: error: ‘int64_t’ is not a member of ‘std’; did you mean ‘int64_t’?
+   11 |   std::int64_t inputs=0,marked=0;
+      |        ^~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/sys/types.h:155,
+                 from /usr/include/stdlib.h:514,
+                 from /usr/include/c++/14/cstdlib:79,
+                 from /usr/include/c++/14/ext/string_conversions.h:43,
+                 from /usr/include/c++/14/bits/basic_string.h:4154,
+                 from /usr/include/c++/14/string:54,
+                 from /usr/include/c++/14/bits/locale_classes.h:40,
+                 from /usr/include/c++/14/bits/ios_base.h:41,
+                 from /usr/include/c++/14/ios:44,
+                 from /usr/include/c++/14/istream:40,
+                 from /usr/include/c++/14/fstream:40,
+                 from independent_images.v1.cpp:2:
+/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:27:19: note: ‘int64_t’ declared here
+   27 | typedef __int64_t int64_t;
+      |                   ^~~~~~~
+independent_images.v1.cpp:19:29: error: ‘inputs’ was not declared in this scope; did you mean ‘puts’?
+   19 |       f=(f+3LL*a*(a+1))%l;++inputs;
+      |                             ^~~~~~
+      |                             puts
+independent_images.v1.cpp:25:43: error: ‘marked’ was not declared in this scope
+   25 |       assert(bit==(idx<l&&residues[idx]));marked+=bit;
+      |                                           ^~~~~~
+independent_images.v1.cpp:31:45: error: ‘inputs’ was not declared in this scope; did you mean ‘puts’?
+   31 |   std::cout<<"MODULI="<<primes<<" INPUTS="<<inputs<<" PRESENT_VALUES="<<marked<<" MISMATCH=0\n";
+      |                                             ^~~~~~
+      |                                             puts
+independent_images.v1.cpp:31:73: error: ‘marked’ was not declared in this scope
+   31 |   std::cout<<"MODULI="<<primes<<" INPUTS="<<inputs<<" PRESENT_VALUES="<<marked<<" MISMATCH=0\n";
+      |                                                                         ^~~~~~

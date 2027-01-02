@@ -1,0 +1,22 @@
+PhaseDecompIsolation.lean:28:28: warning: This simp argument is unused:
+  Int.natCast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phaseWeighted, phaseDelta, phaseTop, phaseBottom, List.map_cons, List.sum_cons, List.filter_cons,
+    h0] at step ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PhaseDecompIsolation.lean:29:41: warning: Unused tactic linter: `linarith only [step]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhaseDecompIsolation.lean:29:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'PhaseDecompIsolationSix.six_phase_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseDecompIsolation.lean:60:41: warning: Unused tactic linter: `linarith only [step]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhaseDecompIsolation.lean:60:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'PhaseDecompIsolationFive.five_phase_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]

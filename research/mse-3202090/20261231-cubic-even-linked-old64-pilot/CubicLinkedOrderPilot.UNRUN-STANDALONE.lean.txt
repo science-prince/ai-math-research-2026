@@ -1,0 +1,78 @@
+import CubicPhaseRefinedNext64
+import CubicEvenOrderMasks
+
+namespace CubicLinkedOrderPilot
+open CubicInitSparsePhaseBlock CubicInitPhaseBlock CubicInitPhaseRows
+open CubicEvenOrderMasks
+
+/-- Replacing m by the positive representative of (m-1) mod L plus 1
+    preserves the order mask when both auxiliary moduli divide L. -/
+theorem orderMask_phase_transport {r q m f L : Nat} (row : Nat → Nat → Bool)
+    (hr : r∣L) (hf : f∣L) :
+    orderAuxMask r q m f row=orderAuxMask r q ((m-1)%L+1) f row := by
+  have R : ((m-1)%L)%r=(m-1)%r := Nat.mod_mod_of_dvd _ hr
+  have F : ((m-1)%L)%f=(m-1)%f := Nat.mod_mod_of_dvd _ hf
+  have G : ((m-1)%L).gcd f=(m-1).gcd f := by
+    calc
+      ((m-1)%L).gcd f = f.gcd ((m-1)%L) := Nat.gcd_comm _ _
+      _ = f.gcd (((m-1)%L)%f) := (gcd_only_needs_base_residue _ _).symm
+      _ = f.gcd ((m-1)%f) := by rw [F]
+      _ = f.gcd (m-1) := gcd_only_needs_base_residue _ _
+      _ = (m-1).gcd f := Nat.gcd_comm _ _
+  simp only [orderAuxMask,Nat.add_sub_cancel,R,G]
+
+theorem old_and_order_mask_keeps {p m J k j r f L : Nat}
+    (factors : Array Nat) (rows : Array (List PhaseRow)) (lookup : Nat → Nat → Bool)
+    (hj : j<2^k) (hm : m%6=2∨m%6=4) (hp : NoFactors (qAt J j))
+    (ok : groupsOK 120 rows=true) (eqn : p^3+qAt J j=(qAt J j)^m+p)
+    (hq : 1<qAt J j) (hqp : qAt J j<p) (hcop : p.gcd (qAt J j)=1)
+    (hfermat : (qAt J j)^(p-1)%p=1)
+    (hr : 1<r) (hf : 0<f) (hrL : r∣L) (hfL : f∣L)
+    (ready : ((qAt J j)%r)^f%r=1)
+    (rowReady : ∀ a, a∣f → a%2=1 → lookup ((qAt J j)%r) a=((((qAt J j)%r)^a%r)==1)) :
+    (m%120,j)∈sparseCandidates J k factors rows ∧
+    orderAuxMask r (qAt J j) ((m-1)%L+1) f lookup=true := by
+  have hm2 : 2≤m := by rcases hm with H|H <;> omega
+  have he : m%2=0 := by rcases hm with H|H <;> omega
+  have Hpp : p≤p^3 := by simpa using Nat.pow_le_pow_right (by omega : 0<p) (show 1≤3 by decide)
+  have Hqq : qAt J j≤(qAt J j)^m := by
+    simpa using Nat.pow_le_pow_right (by omega : 0<qAt J j) (show 1≤m by omega)
+  have subEq : p^3-p=(qAt J j)^m-qAt J j := by omega
+  refine ⟨sparse_candidate_mem p m J k j factors rows hj hm hp ok eqn,?_⟩
+  rw [← orderMask_phase_transport lookup hrL hfL]
+  exact orderAuxMask_sound lookup hq hqp hm2 he hcop subEq hfermat hr hf ready rowReady
+
+def old64 := sparseCandidates 512 6 factorsNext64After512 rowsNext64After512
+def raw64 := exponentPhases.flatMap fun e => ((List.range 64).filter fun j =>
+  (primeBits 512 64 factorsNext64After512).testBit j).map (fun j => (e,j))
+def keep (r f : Nat) (x : Nat×Nat) : Bool :=
+  orderAuxMask r (qAt 512 x.2) x.1 f (fun a n => (a^n%r)==1)
+def lifted64 := old64.flatMap fun (e,j) => (List.range 91).map fun i => (e+120*i,j)
+
+#time theorem oldCoarseExact : old64=[(106,22)] := by decide +kernel
+theorem sample_periods_ready :
+    ((12841:Nat)%7)^6%7=1 ∧ ((12841:Nat)%13)^12%13=1 := by decide
+
+#time theorem exact_pre_tail_counts :
+    (raw64.length, (raw64.filter (fun x => !keep 5 4 x)).length,
+       old64.length, (old64.filter (fun x => !keep 5 4 x)).length)=(880,136,1,0) := by
+  rw [oldCoarseExact]
+  decide +kernel
+
+#time theorem unchanged_old_coarse_lifts_new_counts :
+    (lifted64.length,
+     (lifted64.filter (fun x => !keep 7 6 x)).length,
+     (lifted64.filter (fun x => !keep 13 12 x)).length,
+     (lifted64.filter (fun x => !keep 7 6 x && !keep 13 12 x)).length,
+     (lifted64.filter (fun x => keep 7 6 x && keep 13 12 x)).length)=(91,13,7,1,72) := by
+  unfold lifted64
+  rw [oldCoarseExact]
+  decide +kernel
+end CubicLinkedOrderPilot
+
+#print axioms CubicLinkedOrderPilot.orderMask_phase_transport
+#print axioms CubicLinkedOrderPilot.old_and_order_mask_keeps
+#print axioms CubicLinkedOrderPilot.oldCoarseExact
+#print axioms CubicLinkedOrderPilot.sample_periods_ready
+#print axioms CubicLinkedOrderPilot.exact_pre_tail_counts
+#print axioms CubicLinkedOrderPilot.unchanged_old_coarse_lifts_new_counts

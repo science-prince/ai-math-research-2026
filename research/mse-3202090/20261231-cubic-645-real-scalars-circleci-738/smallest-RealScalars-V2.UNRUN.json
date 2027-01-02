@@ -1,0 +1,79 @@
+{
+  "status": "UNRUN Mathlib test plan. Do not trigger from this record.",
+  "existing_refs_only": true,
+  "modules": [
+    [
+      "ConcreteTaylor",
+      {
+        "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+        "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteTaylor.lean",
+        "status": "unchanged 840 source in sealed manifest",
+        "imports": [
+          "Mathlib.Analysis.Complex.Exponential",
+          "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+          "Mathlib.Tactic"
+        ],
+        "sha256": "cf85c1da04a8f41d35e35ca763958bd21a4f6ff5a8b23bad136d90ba8eb5d368",
+        "min_audits": 7,
+        "max_seconds": 45
+      }
+    ],
+    [
+      "ConcreteLogEndpoint",
+      {
+        "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+        "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteLogEndpoint.lean",
+        "status": "unchanged 840 source in sealed manifest",
+        "imports": [
+          "Mathlib.Analysis.Complex.Exponential",
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "Mathlib.Tactic"
+        ],
+        "sha256": "efbf55cd55e87cb381e372a4dc0b6ab9899833e86fe17dd407b105d322338f6f",
+        "min_audits": 4,
+        "max_seconds": 45
+      }
+    ],
+    [
+      "Cubic645EndpointNumerics",
+      {
+        "ref": "734e008afeb62d8367c6533b5a32441ddfc33390",
+        "path": "research/mse-3202090/20261231-cubic-645-threshold-roots-and-scalars-init/Cubic645EndpointNumerics.replay.lean",
+        "status": "pure Init checked",
+        "imports": [
+          "Init"
+        ],
+        "min_audits": 25,
+        "max_seconds": 45,
+        "sha256": "56e310f1eca401c5566ac4f6bccdae9dce135c0e5599a971c59c8a21c31a1656"
+      }
+    ],
+    [
+      "Cubic645SymbolicTaylor",
+      {
+        "file": "Cubic645SymbolicTaylor.lean",
+        "sha256": "d7f917f539d274f50531946f7726e50132243cb60e02c75ab9ac44fb2bac560a",
+        "init_replay_sha256": "58b276a5e25bb5c10f77b1f7af63ed9fdfb01487bcd913f0becf944074e825e3",
+        "audits": 2,
+        "actual_init_status": "EXIT0"
+      }
+    ],
+    [
+      "Cubic645RealScalars",
+      {
+        "file": "Cubic645RealScalars.V2.UNRUN.lean.txt",
+        "sha256": "5b1c23df9f130ae225a98fe33a879cce5656351fb730c0be932648c52f2132bb",
+        "audits": 14,
+        "actual_mathlib_status": "UNRUN"
+      }
+    ]
+  ],
+  "expected_target": "Cubic645RealScalars.log_node_upper",
+  "expected_no_extra_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "skipped": "Cubic645TangentPotential and the rest of the analytic chain, all finite coverage and official checker",
+  "notes": "Rename this archive's V2 .lean.txt to Cubic645RealScalars.lean in the staging directory; exact bytes only. Stop at first failure. No job is authorized by this manifest."
+}

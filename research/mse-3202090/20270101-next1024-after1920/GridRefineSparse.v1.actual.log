@@ -1,0 +1,38 @@
+GridRefineSparse.lean:15:15: error: unexpected token 'match'; expected rcasesPat
+GridRefineSparse.lean:57:33: error: don't know how to synthesize placeholder for argument `fuel`
+context:
+J k p m j : Nat
+seeds : List CubicPeriodicComposite.FactorSeed
+ps : List CheckedPeriod
+hj : j < 2 ^ k
+hm : m % 6 = 2 ∨ m % 6 = 4
+hp : NoFactors (qAt J j)
+H : p ^ 3 + qAt J j = qAt J j ^ m + p
+a : (m % 120, j) ∈ CubicScopedCosetFinite.candidates J k seeds ps
+⊢ Nat → Nat
+GridRefineSparse.lean:57:4: error: don't know how to synthesize placeholder for argument `rs`
+context:
+J k p m j : Nat
+seeds : List CubicPeriodicComposite.FactorSeed
+ps : List CheckedPeriod
+hj : j < 2 ^ k
+hm : m % 6 = 2 ∨ m % 6 = 4
+hp : NoFactors (qAt J j)
+H : p ^ 3 + qAt J j = qAt J j ^ m + p
+a : (m % 120, j) ∈ CubicScopedCosetFinite.candidates J k seeds ps
+⊢ List Row
+GridRefineSparse.lean:56:7: error: failed to infer `have` declaration type
+GridRefineSparse.lean:54:46: error: unsolved goals
+J k p m j : Nat
+seeds : List CubicPeriodicComposite.FactorSeed
+ps : List CheckedPeriod
+hj : j < 2 ^ k
+hm : m % 6 = 2 ∨ m % 6 = 4
+hp : NoFactors (qAt J j)
+H : p ^ 3 + qAt J j = qAt J j ^ m + p
+a : (m % 120, j) ∈ CubicScopedCosetFinite.candidates J k seeds ps
+⊢ (m % 2520, j) ∈ lastCandidates J k seeds ps
+'CubicGridRefineSparse.pointReject_sound' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicGridRefineSparse.refine_keeps' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicGridRefineSparse.lastCandidates_keeps' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicGridRefineSparse.verified_block' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

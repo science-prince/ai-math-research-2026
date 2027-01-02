@@ -1,0 +1,27 @@
+[
+  {
+    "name": "A0",
+    "git_blob": "ed764f11a49e88d7025b72a4871b0c602da34a28",
+    "path": "research/mse-3202090/20261230-cubic-init-256-grid-lean/CubicInitCertified256.lean"
+  },
+  {
+    "name": "A256",
+    "git_blob": "9afe5527bae5ef5c0199d0b9ddf0601ae91021e4",
+    "path": "research/mse-3202090/20261230-cubic-init-next256-grid-lean/CubicInitSparseNext256.lean"
+  },
+  {
+    "name": "A512",
+    "git_blob": "a4a9cdb1edd2ae4a2752c9efb6b69eab5bbf2fba",
+    "path": "research/mse-3202090/20261231-cubic-init-next64-after512-lean/CubicInitSparseNext64After512.lean"
+  },
+  {
+    "name": "A576",
+    "git_blob": "f0ad3afee489a2537fac44196f82e71ac8ad3710",
+    "path": "research/mse-3202090/20270101-cubic-next64-after576/Next64After576.lean"
+  },
+  {
+    "name": "A640",
+    "git_blob": "fe8367a6523b00aabd789c362e64900fbeb2a307",
+    "path": "research/mse-3202090/20270101-cubic-next256-after640/Next256After640.lean"
+  }
+]

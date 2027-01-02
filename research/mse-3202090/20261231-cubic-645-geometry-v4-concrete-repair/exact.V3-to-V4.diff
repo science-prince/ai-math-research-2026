@@ -1,0 +1,92 @@
+--- GeometryBudget.V3.FAILED
++++ GeometryBudget.V4.UNRUN
+@@ -4,27 +4,24 @@
+ import Cubic645GeometryAlgebra
+ import Mathlib.Tactic
+ 
+-/- V2 UNRUN Mathlib geometry; pure exact second-radius and denominator arithmetic is checked. -/
++/- V4 UNRUN Mathlib geometry after #756; no downstream proof changes. -/
+ noncomputable section
+ namespace Cubic645GeometryBudgetSymbolic
+-open Lean.Grind Std
+-attribute [local instance] Lean.Grind.Semiring.natCast
+-variable {F : Type} [Lean.Grind.Field F] [LE F] [LT F] [Std.LawfulOrderLT F]
+-  [Std.IsLinearOrder F] [Lean.Grind.OrderedRing F]
+ 
+-theorem sum_frac (a b c d : F) (bp : 0 < b) (dp : 0 < d) :
+-    a/b+c/d=(a*d+b*c)/(b*d) := by
+-  have hb := Lean.Grind.Field.inv_mul_cancel (Lean.Grind.Preorder.ne_of_gt bp)
+-  have hd := Lean.Grind.Field.inv_mul_cancel (Lean.Grind.Preorder.ne_of_gt dp)
+-  simp only [Lean.Grind.Field.div_eq_mul_inv,Lean.Grind.Field.inv_mul]
+-  grind only
++private theorem sum_frac (a b c d : ℝ) (bp : 0 < b) (dp : 0 < d) :
++    a/b+c/d=(a*d+c*b)/(b*d) := by
++  have hb : b ≠ 0 := ne_of_gt bp
++  have hd : d ≠ 0 := ne_of_gt dp
++  field_simp [hb, hd] <;> ring
+ 
+-theorem width_symbolic (n d : F) (dp : 0<d) :
+-    (7909/2000:F)*((53/8:F)+(n/d)/(6469/1000:F)) =
+-      ((7909:F)*(53*d*6469+8*n*1000))/(2000*(8*d*6469)) := by
+-  have hd := Lean.Grind.Field.inv_mul_cancel (Lean.Grind.Preorder.ne_of_gt dp)
+-  simp only [Lean.Grind.Field.div_eq_mul_inv,Lean.Grind.Field.inv_mul,Lean.Grind.Field.inv_inv]
+-  grind only
++private theorem width_symbolic_nat (n d : Nat) (dp : 0 < d) :
++    (7909/2000:ℝ)*((53/8:ℝ)+((n:ℝ)/(d:ℝ))/(6469/1000:ℝ)) =
++      ((7909*(53*d*6469+8*n*1000):Nat):ℝ)/
++        ((2000*(8*d*6469):Nat):ℝ) := by
++  have hdpos : (0:ℝ)<(d:ℝ) := by exact_mod_cast dp
++  have hd : (d:ℝ) ≠ 0 := ne_of_gt hdpos
++  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat]
++  field_simp [hd] <;> ring
+ 
+ end Cubic645GeometryBudgetSymbolic
+ 
+@@ -75,36 +72,38 @@
+     _ ≤ ((r0+sp/x0)*(c0*(K m x:ℝ)))/2 := div_le_div_of_nonneg_right wa (by norm_num)
+     _ = _ := by ring
+ 
++set_option maxRecDepth 2048 in
+ theorem width_over_K_exp (m : Nat) (x : ℝ) (hm : 12045<m) (hx : x0<x) (G : Packet m x) :
+     halfWidth (R x) (S m) m/(K m x:ℝ)<Real.exp (3269/1000) := by
+   have h := width_div_K m x hm hx G
+   have sdN : 0<sDen := by
+     unfold sDen
+     exact Nat.mul_pos (by decide) (by decide)
+-  have sd : (0:ℝ)<(sDen:ℝ) := by exact_mod_cast sdN
+   have sEq : sp=(sNum:ℝ)/(sDen:ℝ) := by
+     unfold sp s0 sNum sDen
+     simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat]
+     exact Cubic645GeometryBudgetSymbolic.sum_frac (573:ℝ) 5000 6 12045 (by norm_num) (by norm_num)
+   have scale : ((7909:ℝ)/1000)/2=(7909:ℝ)/2000 := by norm_num
+-  have e : widthCap=((7909*wNum:Nat):ℝ)/((2000*wDen:Nat):ℝ) := by
++  let wN : Nat := 7909*wNum
++  let wD : Nat := 2000*wDen
++  have e : widthCap=(wN:ℝ)/(wD:ℝ) := by
+     unfold widthCap c0 r0 x0
+     rw [sEq,scale]
+-    simp only [wNum,wDen,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
+-    exact Cubic645GeometryBudgetSymbolic.width_symbolic (sNum:ℝ) (sDen:ℝ) sd
++    exact Cubic645GeometryBudgetSymbolic.width_symbolic_nat sNum sDen sdN
+   have wdN : 0<wDen := by
+     unfold wDen
+     exact Nat.mul_pos (Nat.mul_pos (by decide) sdN) (by decide)
+-  have den : (0:ℝ)<((2000*wDen:Nat):ℝ) := by
+-    exact_mod_cast Nat.mul_pos (by decide : 0<(2000:Nat)) wdN
++  have hwd : 0<wD := Nat.mul_pos (by decide : 0<(2000:Nat)) wdN
++  have den : (0:ℝ)<(wD:ℝ) := by exact_mod_cast hwd
+   have denE : (0:ℝ)<(expLowerDen 1000 25:ℝ) := by
+     norm_num [expLowerDen,Cubic645TangentNumerics.fact]
+   have raw : widthCap<(expLowerNum 3269 1000 25:ℝ)/(expLowerDen 1000 25:ℝ) := by
+     rw [e]
+     apply (div_lt_div_iff₀ den denE).mpr
+     have E := exact_645_log_upper_certs.2.2.2.2.2.2.2
+-    exact_mod_cast (by simpa only [Nat.mul_comm] using E :
+-      7909*wNum*expLowerDen 1000 25 < expLowerNum 3269 1000 25*(2000*wDen))
++    have D : wN*expLowerDen 1000 25 < expLowerNum 3269 1000 25*wD := by
++      simpa only [wN,wD,Nat.mul_comm] using E
++    exact_mod_cast D
+   exact h.trans_lt (raw.trans_le (Cubic645RealScalars.exp_lower_num 3269 1000 (by decide)))
+ 
+ theorem first_radius_scale (m : Nat) (x t : ℝ) (hm : 12045<m) (hx : x0<x)
+

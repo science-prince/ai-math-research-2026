@@ -1,0 +1,27 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a5e11e59422a542e669ae0c0ccad788354ef295598786ecc12afa126a5d6b369  -
+<stdin>:139:39: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.zero_add, Int.mul_zero] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:150:33: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:616:4: error: Type mismatch: After simplification, term
+  Int.sq_nonneg (signedCoord R S m p)
+ has type
+  0 ≤ signedCoord R S m p ^ 0 * signedCoord R S m p * signedCoord R S m p
+but is expected to have type
+  0 ≤ signedCoord R S m p * signedCoord R S m p
+'Cubic590ActualMoments.normalized_square_int_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590ActualMoments.normalized_abs_int_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590ActualMoments.compare_square_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED_SEC=5
+EXIT=1

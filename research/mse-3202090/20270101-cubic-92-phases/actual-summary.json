@@ -1,0 +1,268 @@
+{
+  "accepted_modules": 102,
+  "audits": 842,
+  "external_literal_cube_comparisons": 15589641,
+  "phase_count_closed": 92,
+  "phase_count_legal": 840,
+  "phase_count_new": 56,
+  "phase_count_remaining": 748,
+  "phases": {
+    "128": {
+      "check": {
+        "CUBIC_COMPARISONS": 1582686,
+        "DIRECT": 1499,
+        "E2520_CLASSES": 7,
+        "E360": 128,
+        "EXACT_PROSPECTS": 2580,
+        "FACTORS": 946,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 942,
+        "REFINED_PARENT_ROWS": 135,
+        "VERIFIED_KNOWN_TAIL": 3,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        128,
+        488,
+        848,
+        1208,
+        1568,
+        1928,
+        2288
+      ],
+      "independent_log_sha256": "52f98627da83e4ca30072c2afe624191ae550c32f761b3045c5ae3967cdf2d62",
+      "producer_data_sha256": "796d1e157f46d127d54fb06d8e315971a879ecb8897ca40838442f6035b08e4c"
+    },
+    "182": {
+      "check": {
+        "CUBIC_COMPARISONS": 1121418,
+        "DIRECT": 984,
+        "E2520_CLASSES": 7,
+        "E360": 182,
+        "EXACT_PROSPECTS": 1686,
+        "FACTORS": 617,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 591,
+        "REFINED_PARENT_ROWS": 85,
+        "VERIFIED_KNOWN_TAIL": 4,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        182,
+        542,
+        902,
+        1262,
+        1622,
+        1982,
+        2342
+      ],
+      "independent_log_sha256": "f0f894dd2bbf5419ad8459115ec8220d0fbe3d89e18e6f5650813cb12a6ae293",
+      "producer_data_sha256": "8b92e2bee0c326b5cb9b060e9d2a6e0abf92ea4e61392bbc45f72cba455e4772"
+    },
+    "248": {
+      "check": {
+        "CUBIC_COMPARISONS": 1336914,
+        "DIRECT": 1236,
+        "E2520_CLASSES": 7,
+        "E360": 248,
+        "EXACT_PROSPECTS": 2157,
+        "FACTORS": 822,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 690,
+        "REFINED_PARENT_ROWS": 99,
+        "VERIFIED_KNOWN_TAIL": 3,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        248,
+        608,
+        968,
+        1328,
+        1688,
+        2048,
+        2408
+      ],
+      "independent_log_sha256": "5084a77fd407aee85c06c2cc9e34412b3e6123c25f318fcdea65f0e29643a5d1",
+      "producer_data_sha256": "6409b0e1d19e1fb134512096f4c1917ba1e0717b2410ea464b2a863b95d59192"
+    },
+    "296": {
+      "check": {
+        "CUBIC_COMPARISONS": 1050232,
+        "DIRECT": 872,
+        "E2520_CLASSES": 7,
+        "E360": 296,
+        "EXACT_PROSPECTS": 1577,
+        "FACTORS": 617,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 616,
+        "REFINED_PARENT_ROWS": 88,
+        "VERIFIED_KNOWN_TAIL": 0,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        296,
+        656,
+        1016,
+        1376,
+        1736,
+        2096,
+        2456
+      ],
+      "independent_log_sha256": "668a86c87982ab20a38e9de9cdbde6542594c91d43abcca52c9091144a5628e3",
+      "producer_data_sha256": "4af5ff7ee4f70ff75cf9e261a387b62155013b83801f884db9b00cd85ec2fe4a"
+    },
+    "332": {
+      "check": {
+        "CUBIC_COMPARISONS": 1207709,
+        "DIRECT": 1025,
+        "E2520_CLASSES": 7,
+        "E360": 332,
+        "EXACT_PROSPECTS": 1816,
+        "FACTORS": 686,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 733,
+        "REFINED_PARENT_ROWS": 105,
+        "VERIFIED_KNOWN_TAIL": 2,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        332,
+        692,
+        1052,
+        1412,
+        1772,
+        2132,
+        2492
+      ],
+      "independent_log_sha256": "bb0d4a7fa37001005133f72fed6324603db5af9535b19a8ffb8e41950284a7ec",
+      "producer_data_sha256": "4e8f21b3a72a3ccb141154240adafa8e29f54e51904964a93fd959facd646deb"
+    },
+    "38": {
+      "check": {
+        "CUBIC_COMPARISONS": 1049395,
+        "DIRECT": 911,
+        "E2520_CLASSES": 7,
+        "E360": 38,
+        "EXACT_PROSPECTS": 1607,
+        "FACTORS": 617,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 552,
+        "REFINED_PARENT_ROWS": 79,
+        "VERIFIED_KNOWN_TAIL": 1,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        38,
+        398,
+        758,
+        1118,
+        1478,
+        1838,
+        2198
+      ],
+      "independent_log_sha256": "e182c2d3850825aa6b7d9b7f4697a1b80b5a747ae088a61916d181ae190b99c3",
+      "producer_data_sha256": "416d9816f8d09c74786933aa34e9d32cb118f6d8cd12b2b92fc71c8146e6ffbf"
+    },
+    "76": {
+      "check": {
+        "CUBIC_COMPARISONS": 6882528,
+        "DIRECT": 3908,
+        "E2520_CLASSES": 7,
+        "E360": 76,
+        "EXACT_PROSPECTS": 7405,
+        "FACTORS": 2715,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 5446,
+        "REFINED_PARENT_ROWS": 782,
+        "VERIFIED_KNOWN_TAIL": 28,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        76,
+        436,
+        796,
+        1156,
+        1516,
+        1876,
+        2236
+      ],
+      "independent_log_sha256": "f28f0c2e0e0d11274711c0a5e1c9c438a8ea5f435a1c9bb971de51ac05e3a13c",
+      "producer_data_sha256": "fa86d6a5c44c6efc81778aaf21710c118e955275690fb9aef94f7b7de5dedd94"
+    },
+    "92": {
+      "check": {
+        "CUBIC_COMPARISONS": 1358759,
+        "DIRECT": 1132,
+        "E2520_CLASSES": 7,
+        "E360": 92,
+        "EXACT_PROSPECTS": 1995,
+        "FACTORS": 755,
+        "MISMATCH": 0,
+        "REFINED_MODULAR": 756,
+        "REFINED_PARENT_ROWS": 108,
+        "VERIFIED_KNOWN_TAIL": 0,
+        "WIDTH": 8554514
+      },
+      "fine_phases": [
+        92,
+        452,
+        812,
+        1172,
+        1532,
+        1892,
+        2252
+      ],
+      "independent_log_sha256": "f9da78d755b67b9485c58c12bac2b5722d7943b25d542f43f50afb1c93bf0fd5",
+      "producer_data_sha256": "31104b3326e72958793a3521c10c815e03d5cc5a3a770e72049a40539ba0966a"
+    }
+  },
+  "pinned_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "pinned_lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "pinned_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "prior_certified_all_phase_prefix": 7040,
+  "prior_certified_all_phase_primes": 1889,
+  "producer": {
+    "factor_groups": 49,
+    "factor_seed_count": 108,
+    "groups": [
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      38,
+      38,
+      39,
+      39,
+      39
+    ],
+    "marks": 5540,
+    "max_modulus": 4999,
+    "packet_counts": {
+      "128": 41,
+      "182": 27,
+      "248": 34,
+      "296": 25,
+      "332": 29,
+      "38": 26,
+      "76": 116,
+      "92": 32
+    },
+    "prospects": 20823,
+    "scope_mod360": [
+      38,
+      296,
+      128,
+      332,
+      92,
+      182,
+      248,
+      76
+    ],
+    "sources": 466
+  },
+  "remote_credits": 0,
+  "remote_jobs": 0
+}

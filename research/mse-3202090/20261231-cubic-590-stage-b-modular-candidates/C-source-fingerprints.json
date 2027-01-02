@@ -1,0 +1,142 @@
+{
+  "Cubic590NormalizedBudget": {
+    "module": "Cubic590NormalizedBudget",
+    "sha256": "42b3d1727517a7703ebf539e306b8efbdfeb5fa1eb6ea0ce8150348acc599663",
+    "imports": [
+      "Cubic590TangentPotential",
+      "Cubic590ColumnWidth",
+      "ConcreteMinorSandwich",
+      "Mathlib.Tactic"
+    ],
+    "audits": [
+      "Cubic590NormalizedBudget.per_row_normalized",
+      "Cubic590NormalizedBudget.actual_interp_sum",
+      "Cubic590NormalizedBudget.literal_centered_col_eq",
+      "Cubic590NormalizedBudget.vcol_one",
+      "Cubic590NormalizedBudget.vcol_square",
+      "Cubic590NormalizedBudget.ordered_column_moments",
+      "Cubic590NormalizedBudget.ordered_column_penalty"
+    ]
+  },
+  "Cubic590RealJoint": {
+    "module": "Cubic590RealJoint",
+    "sha256": "41adc74ab23e47f278a252455022d21b08635dee726952bb75ac6403bbf45b5b",
+    "imports": [
+      "Cubic590NormalizedBudget",
+      "Cubic590JointAlgebra",
+      "ConcreteMinorSandwich",
+      "Mathlib.Tactic"
+    ],
+    "audits": [
+      "Cubic590RealJoint.tau_norm",
+      "Cubic590RealJoint.point_joint_factor",
+      "Cubic590RealJoint.actual_joint_product"
+    ]
+  },
+  "Cubic590WeightedUpper": {
+    "module": "Cubic590WeightedUpper",
+    "sha256": "4463711a7f23117d4e89ad14c8cb34061c8e6bb0228fa6b4554159a3255ed51f",
+    "imports": [
+      "Cubic590RealJoint",
+      "Cubic645GeometryAlgebra",
+      "Cubic590JointArch",
+      "Cubic590CenteredNorm",
+      "Cubic590Radius",
+      "Mathlib.Tactic"
+    ],
+    "audits": [
+      "Cubic590WeightedUpper.concrete_weighted_upper",
+      "Cubic590WeightedUpper.concrete_joint_sandwich"
+    ]
+  },
+  "Cubic590RootScales": {
+    "module": "Cubic590RootScales",
+    "sha256": "788910f4d37c6bd24ab8d475094b88d0550e0bddf844a921683dd4a30185da1d",
+    "imports": [
+      "CubicThresholdConjugates",
+      "Cubic590RealScalars",
+      "CubicPlain840LogBounds",
+      "CubicPlain840RealLog",
+      "Mathlib.Tactic"
+    ],
+    "audits": [
+      "Cubic590RootScales.actual_roots_590",
+      "Cubic590RootScales.actual_root_parameter",
+      "Cubic590RootScales.root_inverse_scale",
+      "Cubic590RootScales.exact_small_ell_bound",
+      "Cubic590RootScales.exact_root_upper_logs"
+    ]
+  },
+  "Cubic590Gamma": {
+    "module": "Cubic590Gamma",
+    "sha256": "4dac35ef37a04ed07559f286ccdc271afe47abbc63c6f777a5fe3d990b7ab765",
+    "imports": [
+      "Cubic590RootScales",
+      "Cubic645GammaNorm",
+      "Cubic645RealScalars",
+      "CubicVerifiedGammaFromRoots",
+      "Mathlib.Tactic"
+    ],
+    "audits": [
+      "Cubic590Gamma.actual_m_threshold"
+    ]
+  },
+  "Cubic590GeometryBudget": {
+    "module": "Cubic590GeometryBudget",
+    "sha256": "fceced7c1edc9f1c95f366551f9527fe5b46457753e36a82cc16ca9710146634",
+    "imports": [
+      "Cubic590Geometry",
+      "Cubic590WeightedUpper",
+      "Cubic590RealScalars",
+      "Mathlib.Tactic"
+    ],
+    "audits": [
+      "Cubic590GeometryBudget.width_div_K",
+      "Cubic590GeometryBudget.width_over_K_exp",
+      "Cubic590GeometryBudget.first_radius_scale",
+      "Cubic590GeometryBudget.density_and_column_shape",
+      "Cubic590GeometryBudget.error_secondG",
+      "Cubic590GeometryBudget.denominator_debt"
+    ]
+  },
+  "Cubic590Growth": {
+    "module": "Cubic590Growth",
+    "sha256": "dd68b083bb12c4fb6d578322965abedb1a914d512259027668c49e7079b389ad",
+    "imports": [
+      "Cubic590RealJoint",
+      "Cubic590RealScalars",
+      "CubicPlain840RealLog",
+      "Mathlib.Tactic"
+    ],
+    "audits": [
+      "Cubic590Growth.polynomial_normalized_bound",
+      "Cubic590Growth.log_factorial_small"
+    ]
+  },
+  "Cubic590Terminal": {
+    "module": "Cubic590Terminal",
+    "sha256": "8e877c93011fd3f00f401e5dcc3e95cf105aac121255209cc0747e60b30f58b4",
+    "imports": [
+      "Cubic590Growth",
+      "Cubic590GeometryBudget",
+      "Mathlib.Tactic"
+    ],
+    "audits": [
+      "Cubic590Terminal.terminal_contradiction"
+    ]
+  },
+  "Cubic590FullAnalytic": {
+    "module": "Cubic590FullAnalytic",
+    "sha256": "638f80474ef24adebb1343d45dd911bbf2fc73fd6838fa2db28ad520214fa7f9",
+    "imports": [
+      "Cubic590Gamma",
+      "Cubic590GeometryBudget",
+      "Cubic590ErrorScale",
+      "Cubic590Terminal",
+      "Mathlib.Tactic"
+    ],
+    "audits": [
+      "Cubic590FullAnalytic.q_upper_even_590"
+    ]
+  }
+}

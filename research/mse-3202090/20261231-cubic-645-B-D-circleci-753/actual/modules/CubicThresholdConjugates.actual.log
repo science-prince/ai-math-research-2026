@@ -1,0 +1,3 @@
+'CubicThresholdConjugates.positive_scales_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicThresholdConjugates.construct_threshold_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicThresholdConjugates.packet_645' depends on axioms: [propext, Classical.choice, Quot.sound]

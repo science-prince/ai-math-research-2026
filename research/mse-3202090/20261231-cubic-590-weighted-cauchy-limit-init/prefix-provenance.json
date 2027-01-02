@@ -1,0 +1,136 @@
+{
+  "oldPrefixRevision": "1e4ab3e79a0850527b90daeceb2facf61c34e003",
+  "exactTestSHA": "e762b51f3650bd557b7222f777f41e9ef04ffe53c99feb07dd7dfa5c66ec9cb2",
+  "prefixDigests": [
+    [
+      196983,
+      "01c895c549893322cd22951a82b1c3f9bff219bbefca7acfe5611e34e6ad4e80"
+    ],
+    [
+      217778,
+      "d31d1ba8719e2acb6b4558e155d906adad60ba633261e97f0df1084e1b94a320"
+    ],
+    [
+      237499,
+      "b3be2cdd1549afdcb4750ccf404a048963c0939940d47a111f3a27ce3e4f01c6"
+    ],
+    [
+      263507,
+      "5cc28abf510f07d30d9bfdf59e17f5c50ae131cfd5b99f5fb18cfbd1dd10a433"
+    ]
+  ],
+  "files": [
+    {
+      "path": "research/mse-3202090/20261230-cubic-laurent-permutation-window/CubicLaurentPermutationWindow.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-laurent-binomial-rank-lean/CubicLaurentBinomialRankLean.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-canonical-norm-lean/CubicCanonicalNorm.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-complete-determinant-rank-lean/CubicCompletePermutations.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-complete-determinant-rank-lean/CubicDeterminantListLaws.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-complete-determinant-rank-lean/CubicDeterminantColumnLaws.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-complete-determinant-rank-lean/CubicNumericActualDet.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-complete-determinant-rank-lean/CubicDeterminantPivot.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-complete-determinant-rank-lean/CubicDeterminantElimination.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-complete-determinant-rank-lean/CubicActualRankAndCoefficients.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-rank-select-lean-core/CubicRankSelectLean.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-ordered-rank-integration/CubicOrderedAlgebra.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-ordered-rank-integration/CubicOrderedRankAdapter.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-actual-selected-minor/CubicActualSelectedMinor.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-actual-taylor-rows/CubicActualTaylorRows.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-bivariate-taylor-lean/CubicBivariateTaylor.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-exponential-centering-lean/CubicTriangularDeterminant.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-exponential-centering-lean/CubicBinomialTriangularSpan.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-exponential-centering-lean/CubicActualCentering.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-exponential-centering-lean/CubicExponentialCentering.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-actual-cauchy-coefficient-lean/CubicFactorialCauchy.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-actual-cauchy-coefficient-lean/CubicCompositionCauchy.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-actual-cauchy-coefficient-lean/CubicActualCauchyCoefficient.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-determinant-weighted-limit-lean/CubicFiniteMagnitude.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-determinant-weighted-limit-lean/CubicActualMajorant.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-determinant-weighted-limit-lean/CubicMagnitudeLimit.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    },
+    {
+      "path": "research/mse-3202090/20261230-cubic-determinant-weighted-limit-lean/CubicDeterminantLimit.lean",
+      "ref": "1e4ab3e79a0850527b90daeceb2facf61c34e003"
+    }
+  ],
+  "capSeconds": 60,
+  "exit": 0,
+  "elapsedSeconds": 45.089221,
+  "rawSHA": "a176a61e37d791e3f1488dc51bd069fab4e45acfd6ee5e0133218c32fac6f8df"
+}

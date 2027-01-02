@@ -1,0 +1,183 @@
+<stdin>:14:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645NormalizationAlgebra.cast_sum`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:19:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic645NormalizationAlgebra.scaled_sum`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:42:46: error: unsolved goals
+F : Type
+inst✝⁵ : Field F
+inst✝⁴ : LE F
+inst✝³ : LT F
+inst✝² : LawfulOrderLT F
+inst✝¹ : IsLinearOrder F
+inst✝ : OrderedRing F
+K : Nat
+xs : List Int
+Kp : 0 < K
+h : xs.sum < 7231320 * ↑K * ↑K
+D : F := 2 * ↑K * 1000000
+kp : 0 < ↑K
+hd : 0 < D
+ic : D⁻¹ * D = 1
+c : 1000000⁻¹ * 1000000 = 1
+v : ↑xs.sum < ↑(7231320 * ↑K * ↑K)
+⊢ ↑(OfNat.ofNat 7231320) = 7231320
+<stdin>:44:17: warning: This simp argument is unused:
+  Ring.intCast_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Semiring.natCast_eq_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:88:37: error: unsolved goals
+F : Type
+inst✝⁵ : Field F
+inst✝⁴ : LE F
+inst✝³ : LT F
+inst✝² : LawfulOrderLT F
+inst✝¹ : IsLinearOrder F
+inst✝ : OrderedRing F
+K : Nat
+xs : List Int
+W : Int
+Wp : 0 < W
+h : 279 * 1000000 * xs.sum < 2004278 * 50 * ↑(K * 6) * W ^ 2
+S : F := ↑W ^ 2
+D : F := 50 * 1000000 * S
+w : 0 < ↑W
+sp : 0 < S
+Dp : 0 < D
+invS : S⁻¹ * S = 1
+inv50 : 50⁻¹ * 50 = 1
+invN : 1000000⁻¹ * 1000000 = 1
+l : 279 * 50⁻¹ * (↑xs.sum * S⁻¹) * D = 279 * 1000000 * ↑xs.sum
+r : 2004278 * 1000000⁻¹ * ↑(K * 6) * D = 2004278 * 50 * ↑(K * 6) * S
+H : ↑(279 * 1000000 * xs.sum) < ↑(2004278 * 50 * ↑(K * 6) * W ^ 2)
+⊢ ↑(OfNat.ofNat 279) = 279
+<stdin>:91:45: error: unsolved goals
+F : Type
+inst✝⁵ : Field F
+inst✝⁴ : LE F
+inst✝³ : LT F
+inst✝² : LawfulOrderLT F
+inst✝¹ : IsLinearOrder F
+inst✝ : OrderedRing F
+K : Nat
+xs : List Int
+W : Int
+Wp : 0 < W
+h : 279 * 1000000 * xs.sum < 2004278 * 50 * ↑(K * 6) * W ^ 2
+S : F := ↑W ^ 2
+D : F := 50 * 1000000 * S
+w : 0 < ↑W
+sp : 0 < S
+Dp : 0 < D
+invS : S⁻¹ * S = 1
+inv50 : 50⁻¹ * 50 = 1
+invN : 1000000⁻¹ * 1000000 = 1
+l : 279 * 50⁻¹ * (↑xs.sum * S⁻¹) * D = 279 * 1000000 * ↑xs.sum
+r : 2004278 * 1000000⁻¹ * ↑(K * 6) * D = 2004278 * 50 * ↑(K * 6) * S
+H : ↑(279 * 1000000 * xs.sum) < ↑(2004278 * 50 * ↑(K * 6) * W ^ 2)
+n1 : ↑279 = 279
+⊢ ↑(OfNat.ofNat 1000000) = 1000000
+<stdin>:94:45: error: unsolved goals
+F : Type
+inst✝⁵ : Field F
+inst✝⁴ : LE F
+inst✝³ : LT F
+inst✝² : LawfulOrderLT F
+inst✝¹ : IsLinearOrder F
+inst✝ : OrderedRing F
+K : Nat
+xs : List Int
+W : Int
+Wp : 0 < W
+h : 279 * 1000000 * xs.sum < 2004278 * 50 * ↑(K * 6) * W ^ 2
+S : F := ↑W ^ 2
+D : F := 50 * 1000000 * S
+w : 0 < ↑W
+sp : 0 < S
+Dp : 0 < D
+invS : S⁻¹ * S = 1
+inv50 : 50⁻¹ * 50 = 1
+invN : 1000000⁻¹ * 1000000 = 1
+l : 279 * 50⁻¹ * (↑xs.sum * S⁻¹) * D = 279 * 1000000 * ↑xs.sum
+r : 2004278 * 1000000⁻¹ * ↑(K * 6) * D = 2004278 * 50 * ↑(K * 6) * S
+H : ↑(279 * 1000000 * xs.sum) < ↑(2004278 * 50 * ↑(K * 6) * W ^ 2)
+n1 : ↑279 = 279
+n2 : ↑1000000 = 1000000
+⊢ ↑(OfNat.ofNat 2004278) = 2004278
+<stdin>:97:35: error: unsolved goals
+F : Type
+inst✝⁵ : Field F
+inst✝⁴ : LE F
+inst✝³ : LT F
+inst✝² : LawfulOrderLT F
+inst✝¹ : IsLinearOrder F
+inst✝ : OrderedRing F
+K : Nat
+xs : List Int
+W : Int
+Wp : 0 < W
+h : 279 * 1000000 * xs.sum < 2004278 * 50 * ↑(K * 6) * W ^ 2
+S : F := ↑W ^ 2
+D : F := 50 * 1000000 * S
+w : 0 < ↑W
+sp : 0 < S
+Dp : 0 < D
+invS : S⁻¹ * S = 1
+inv50 : 50⁻¹ * 50 = 1
+invN : 1000000⁻¹ * 1000000 = 1
+l : 279 * 50⁻¹ * (↑xs.sum * S⁻¹) * D = 279 * 1000000 * ↑xs.sum
+r : 2004278 * 1000000⁻¹ * ↑(K * 6) * D = 2004278 * 50 * ↑(K * 6) * S
+H : ↑(279 * 1000000 * xs.sum) < ↑(2004278 * 50 * ↑(K * 6) * W ^ 2)
+n1 : ↑279 = 279
+n2 : ↑1000000 = 1000000
+n3 : ↑2004278 = 2004278
+⊢ ↑(OfNat.ofNat 50) = 50
+<stdin>:90:15: warning: This simp argument is unused:
+  Ring.intCast_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Semiring.natCast_eq_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:93:15: warning: This simp argument is unused:
+  Ring.intCast_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Semiring.natCast_eq_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:96:15: warning: This simp argument is unused:
+  Ring.intCast_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Semiring.natCast_eq_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:99:15: warning: This simp argument is unused:
+  Ring.intCast_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Semiring.natCast_eq_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Cubic645NormalizationAlgebra.rows_from_integer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645NormalizationAlgebra.columns_from_integer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT=1 WALL_NS=1864593505

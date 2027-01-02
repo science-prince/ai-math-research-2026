@@ -1,0 +1,32 @@
+[
+  {
+    "module": "ConcreteTaylor",
+    "exit": 0,
+    "seconds": 4.926506,
+    "audit_lines": 7,
+    "extra_axioms": []
+  },
+  {
+    "module": "ConcreteLogEndpoint",
+    "exit": 0,
+    "seconds": 3.572862,
+    "audit_lines": 4,
+    "extra_axioms": []
+  },
+  {
+    "module": "Cubic645EndpointNumerics",
+    "exit": 0,
+    "seconds": 3.572784,
+    "audit_lines": 25,
+    "extra_axioms": []
+  },
+  {
+    "module": "Cubic645RealScalars",
+    "exit": 1,
+    "seconds": 4.925827,
+    "audit_lines": 14,
+    "extra_axioms": [
+      "sorryAx"
+    ]
+  }
+]

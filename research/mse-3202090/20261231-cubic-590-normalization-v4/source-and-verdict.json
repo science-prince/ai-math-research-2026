@@ -1,0 +1,84 @@
+{
+  "status": "Concrete candidate only; full Mathlib V4 not run",
+  "candidate_sha256": "68c92055d4c61266e6b1b3ffd48dfaafe89b52fd5c5a37841fc8791e725e9f9c",
+  "v3_sha256": "4da0654a3208c41e36b2e16a5fa9a8b6a5dd1b3763395d85dbfa3ae650effd3a",
+  "prior_B1_tangent_unchanged_sha256": "e9f41b5a905d26bede4149d9c86d3835f6e28f4bbe093c5a1f49d396438f9ab6",
+  "old_ci_result": "b0f9863df53065e6fbedeef71eff21395ea36c53",
+  "original_declaration_headers_preserved": 21,
+  "expected_unchanged_name_audits": 7,
+  "local_prefix_pinned_files": [
+    {
+      "module": "Cubic645EndpointNumerics",
+      "sha256": "56e310f1eca401c5566ac4f6bccdae9dce135c0e5599a971c59c8a21c31a1656"
+    },
+    {
+      "module": "Cubic645SymbolicTaylor",
+      "sha256": "d7f917f539d274f50531946f7726e50132243cb60e02c75ab9ac44fb2bac560a"
+    },
+    {
+      "module": "Cubic590Numeric",
+      "sha256": "677768a46e282671a65b6678de2250dbacf776349da6df1c31b5e54bee63df49"
+    },
+    {
+      "module": "Cubic590Barycentric",
+      "sha256": "ba571f1de7d8938c61a924561c7aa4a8142b59f585db80723b0864ef79050895"
+    },
+    {
+      "module": "Cubic590DiscreteTangentRows",
+      "sha256": "050b1ef13010ebd397108dd1d3cf54023e7eefc5180803e52ceeefa97045b080"
+    }
+  ],
+  "local_runs": [
+    {
+      "suffix": 1,
+      "bounded_seconds": 25,
+      "exit": 1,
+      "input_sha256": "83c9a1ceef7f69951e4b2dde6a554a2616df40d0f9dd8765e629bd76e146e940",
+      "wall_ns": 12172975654
+    },
+    {
+      "suffix": 2,
+      "bounded_seconds": 25,
+      "exit": 1,
+      "input_sha256": "eac0485de04be4f6b25cb2adce15715e95438075277c93a5ae7d781589474c65",
+      "wall_ns": 10988385846
+    },
+    {
+      "suffix": 3,
+      "bounded_seconds": 25,
+      "exit": 0,
+      "input_sha256": "6fe5cbd28b1cfe045a5334953d14954b6703b4318cd9b247f6369ddcd331e178",
+      "wall_ns": 11200362701
+    }
+  ],
+  "prospective_isolated_closure": {
+    "modules": [
+      "Cubic645EndpointNumerics",
+      "Cubic645SymbolicTaylor",
+      "Cubic590Numeric",
+      "Cubic590PortableTangent",
+      "Cubic590Barycentric",
+      "Cubic590DiscreteTangentRows",
+      "Cubic645MomentBase",
+      "Cubic590AbsoluteGrid",
+      "Cubic590ActualMoments",
+      "Cubic590ColumnWidth",
+      "ConcreteLogEndpoint",
+      "ConcreteTaylor",
+      "Cubic645RealScalars",
+      "Cubic590RealScalars",
+      "Cubic590TangentPotential",
+      "Cubic590NormalizedBudget"
+    ],
+    "planned_audits": 132,
+    "mathlib_cache_roots": [
+      "Mathlib.Analysis.Complex.Exponential",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds"
+    ],
+    "no_aggregate": true,
+    "measured_earlier_C_guard_job_seconds": 163,
+    "measured_earlier_guard_credits": 51
+  }
+}

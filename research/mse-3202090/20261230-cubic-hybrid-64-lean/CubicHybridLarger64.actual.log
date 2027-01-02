@@ -1,0 +1,22 @@
+time: 5ms
+time: 7ms
+time: 3ms
+'CubicHybridLarger.direct_local_eq' depends on axioms: [propext, Quot.sound]
+'CubicHybridLarger.direct_dfs_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicHybridLarger.direct_hybrid_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+time: 68ms
+time: 20ms
+time: 16ms
+time: 19ms
+time: 14ms
+time: 11ms
+'CubicHybridLarger.nonprime_witness_sound' depends on axioms: [propext, Quot.sound]
+'CubicHybridLarger.seeded_mask_sound' depends on axioms: [propext, Quot.sound]
+'CubicHybridLarger.seeded_prefix_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicHybridLarger.seeded_hybrid_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicHybridLarger.masks64' depends on axioms: [propext]
+'CubicHybridLarger.ready64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicHybridLarger.seeds64' does not depend on any axioms
+'CubicHybridLarger.closed64' depends on axioms: [propext]
+'CubicHybridLarger.hybrid_first_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean_elapsed=20.801 seconds

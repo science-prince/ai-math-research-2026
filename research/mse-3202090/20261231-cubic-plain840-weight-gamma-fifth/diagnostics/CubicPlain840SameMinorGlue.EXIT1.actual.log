@@ -1,0 +1,20 @@
+CubicPlain840SameMinorGlue.lean:44:4: error: Application type mismatch: The argument
+  mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right he cg)
+    (have this := ?m.146;
+    this)
+has type
+  129 / 10 * (‖ellAt s w‖ * (↑m * Gscale K R + Gscale K S)) ≤ 129 / 10 * (E * (↑m * Gscale K R + Gscale K S))
+but is expected to have type
+  129 / 10 * (‖ellAt s w‖ * (↑m * Gscale K R + Gscale K S)) ≤ A K R S m E
+in the application
+  Real.exp_le_exp.mpr
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right he cg)
+      (have this := ?m.146;
+      this))
+CubicPlain840SameMinorGlue.lean:95:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CubicPlain840SameMinorGlue.scale_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840SameMinorGlue.upper_at_uniform' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicPlain840SameMinorGlue.argument_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840SameMinorGlue.error_Gscale' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,17 @@
+CubicPlain840SameMinorGlue.lean:44:67: error: unsolved goals
+K R S m : ℕ
+p q s : ℤ
+w : ℂ
+V E : ℝ
+V0 : 0 ≤ V
+he : ‖ellAt s w‖ ≤ E
+hl : smallRadius ^ (82400 * (K * 6)) * (‖lambdaAt p q m w‖ * Gscale K R) ≤ 1
+cg : 0 ≤ ↑m * Gscale K R + Gscale K S
+⊢ 0 ≤ ?m.121
+CubicPlain840SameMinorGlue.lean:95:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CubicPlain840SameMinorGlue.scale_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840SameMinorGlue.upper_at_uniform' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicPlain840SameMinorGlue.argument_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840SameMinorGlue.error_Gscale' depends on axioms: [propext, Classical.choice, Quot.sound]

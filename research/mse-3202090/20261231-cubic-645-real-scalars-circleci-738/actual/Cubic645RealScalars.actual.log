@@ -1,0 +1,148 @@
+Cubic645RealScalars.lean:32:2: error: Type mismatch
+  ee
+has type
+  ↑(fact 14 * 14 / i.factorial) * ↑i.factorial = ↑(fact 14 * 14)
+but is expected to have type
+  ↑(fact 14 * 14 / fact i) * ↑i.factorial = ↑(fact 14 * 14)
+Cubic645RealScalars.lean:41:2: error: Type mismatch
+  ee
+has type
+  ↑(fact 25 / i.factorial) * ↑i.factorial = ↑(fact 25)
+but is expected to have type
+  ↑(fact 25 / fact i) * ↑i.factorial = ↑(fact 25)
+Cubic645RealScalars.lean:48:25: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Cubic645RealScalars.lean:48:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Cubic645RealScalars.lean:73:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * (?b / ?c)
+in the target expression
+  ∑ i ∈ range 14, (↑a / ↑tDen) ^ i / ↑i.factorial * ↑expDen +
+      (↑a / ↑tDen) ^ 14 * (↑14 + 1) / (↑(Nat.factorial 14) * ↑14) * ↑expDen =
+    ↑(expNum a)
+
+a : ℕ
+d0 : ↑tDen ≠ 0
+t0 : ↑(fact 14 * 14) ≠ 0
+term : ∀ i ∈ range 14, (↑a / ↑tDen) ^ i / ↑i.factorial * ↑expDen = ↑a ^ i * ↑tDen ^ (14 - i) * ↑(fact 14 * 14 / fact i)
+tail : (↑a / ↑tDen) ^ 14 * (↑14 + 1) / (↑(Nat.factorial 14) * ↑14) * ↑expDen = 15 * ↑a ^ 14
+⊢ ∑ i ∈ range 14, (↑a / ↑tDen) ^ i / ↑i.factorial * ↑expDen +
+      (↑a / ↑tDen) ^ 14 * (↑14 + 1) / (↑(Nat.factorial 14) * ↑14) * ↑expDen =
+    ↑(expNum a)
+Cubic645RealScalars.lean:117:2: error: Tactic `apply` failed: could not unify the conclusion of `sum_congr rfl`
+  Finset.sum ?m.60 ?m.57 = Finset.sum ?m.60 ?m.58
+with the goal
+  ∑ x ∈ range 26, (↑a / ↑d) ^ x / ↑x.factorial * (↑d ^ 25 * ↑(fact 25)) =
+    ↑(∑ i ∈ range (25 + 1), a ^ i * d ^ (25 - i) * (fact 25 / fact i))
+
+Note: The full type of `sum_congr rfl` is
+  (∀ x ∈ ?m.60, ?m.57 x = ?m.58 x) → Finset.sum ?m.60 ?m.57 = Finset.sum ?m.60 ?m.58
+
+a d : ℕ
+dh : 0 < d
+dp : 0 < ↑d
+⊢ ∑ x ∈ range 26, (↑a / ↑d) ^ x / ↑x.factorial * (↑d ^ 25 * ↑(fact 25)) =
+    ↑(∑ i ∈ range (25 + 1), a ^ i * d ^ (25 - i) * (fact 25 / fact i))
+Cubic645RealScalars.lean:116:13: warning: This simp argument is unused:
+  Nat.cast_list_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_map, Function.comp_def, Nat.cast_mul, Nat.cast_pow, range_sum_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Cubic645RealScalars.lean:116:31: warning: This simp argument is unused:
+  List.map_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_list_sum, Function.comp_def, Nat.cast_mul, Nat.cast_pow, range_sum_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Cubic645RealScalars.lean:116:44: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_list_sum, List.map_map, Nat.cast_mul, Nat.cast_pow, range_sum_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Cubic645RealScalars.lean:135:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  6469000000 / 1000000000
+in the target expression
+  Real.exp (↑6469000000 / 1000000000) ≤ (↑(expNum 6469000000) / ↑expDen) ^ 8
+
+U : Real.exp (↑6469000000 / 1000000000) ≤ (↑(expNum 6469000000) / ↑expDen) ^ 8
+⊢ Real.exp (6469 / 1000) < 645
+Cubic645RealScalars.lean:144:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2557000000 / 1000000000
+in the target expression
+  Real.exp (↑2557000000 / 1000000000) ≤ (↑(expNum 2557000000) / ↑expDen) ^ 8
+
+U : Real.exp (↑2557000000 / 1000000000) ≤ (↑(expNum 2557000000) / ↑expDen) ^ 8
+⊢ Real.exp (2557 / 1000) < 129 / 10
+Cubic645RealScalars.lean:168:2: error: Type mismatch: After simplification, term
+  log_lt_from_lower 7 10 2 1 (of_decide_eq_true (id (Eq.refl true))) (of_decide_eq_true (id (Eq.refl true)))
+    (of_decide_eq_true (id (Eq.refl true)))
+    (Eq.mpr (id (congrArg (LT.lt (2 * expLowerDen 10 25)) (Nat.one_mul (expLowerNum 7 10 25))))
+      exact_645_log_upper_certs.left)
+ has type
+  Real.log (2 / ↑1) < 7 / 10
+but is expected to have type
+  Real.log 2 < 7 / 10
+Cubic645RealScalars.lean:173:2: error: Type mismatch: After simplification, term
+  log_lt_from_lower 925 100 10370 1 (of_decide_eq_true (id (Eq.refl true))) (of_decide_eq_true (id (Eq.refl true)))
+    (of_decide_eq_true (id (Eq.refl true)))
+    (Eq.mpr (id (congrArg (LT.lt (10370 * expLowerDen 100 25)) (Nat.one_mul (expLowerNum 925 100 25))))
+      exact_645_log_upper_certs.right.left)
+ has type
+  Real.log (10370 / ↑1) < 925 / 100
+but is expected to have type
+  Real.log 10370 < 925 / 100
+Cubic645RealScalars.lean:178:2: error: Type mismatch: After simplification, term
+  log_lt_from_lower 1105 100 62220 1 (of_decide_eq_true (id (Eq.refl true))) (of_decide_eq_true (id (Eq.refl true)))
+    (of_decide_eq_true (id (Eq.refl true)))
+    (Eq.mpr (id (congrArg (LT.lt (62220 * expLowerDen 100 25)) (Nat.one_mul (expLowerNum 1105 100 25))))
+      exact_645_log_upper_certs.right.right.left)
+ has type
+  Real.log (62220 / ↑1) < 1105 / 100
+but is expected to have type
+  Real.log 62220 < 1105 / 100
+Cubic645RealScalars.lean:183:2: error: Type mismatch: After simplification, term
+  log_lt_from_lower 498113 50000 12045 1 (of_decide_eq_true (id (Eq.refl true))) (of_decide_eq_true (id (Eq.refl true)))
+    (of_decide_eq_true (id (Eq.refl true)))
+    (Eq.mpr (id (congrArg (LT.lt (12045 * expLowerDen 50000 25)) (Nat.one_mul (expLowerNum 498113 50000 25))))
+      exact_645_log_upper_certs.right.right.right.left)
+ has type
+  Real.log (12045 / ↑1) < 498113 / 50000
+but is expected to have type
+  Real.log 12045 < 498113 / 50000
+Cubic645RealScalars.lean:188:2: error: Type mismatch: After simplification, term
+  log_lt_from_lower 2 1 6469 1000 (of_decide_eq_true (id (Eq.refl true))) (of_decide_eq_true (id (Eq.refl true)))
+    (of_decide_eq_true (id (Eq.refl true))) exact_645_log_upper_certs.right.right.right.right.left
+ has type
+  Real.log (6469 / 1000) < 2 / ↑1
+but is expected to have type
+  Real.log (6469 / 1000) < 2
+Cubic645RealScalars.lean:193:2: error: Type mismatch: After simplification, term
+  log_lt_from_lower 3 1 20 1 (of_decide_eq_true (id (Eq.refl true))) (of_decide_eq_true (id (Eq.refl true)))
+    (of_decide_eq_true (id (Eq.refl true)))
+    (Eq.mpr (id (congrArg (LT.lt (20 * expLowerDen 1 25)) (Nat.one_mul (expLowerNum 3 1 25))))
+      exact_645_log_upper_certs.right.right.right.right.right.left)
+ has type
+  Real.log (20 / ↑1) < 3 / ↑1
+but is expected to have type
+  Real.log 20 < 3
+'Cubic645RealScalars.upper14_clear' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.exp_upper_num' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.log_node_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.exp_lower_num' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.log_645_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.log_rho_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.log_lt_from_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.log_two_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.log_10370_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.log_62220_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.log_12045_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.log_x0_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.log_twenty_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645RealScalars.log_rho_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

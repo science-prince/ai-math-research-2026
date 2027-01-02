@@ -1,0 +1,49 @@
+{
+  "actual": {
+    "cpu_system_s": 60.031638,
+    "cpu_user_s": 989.748032,
+    "elapsed_s": 1016.6422330890055,
+    "exit": 0,
+    "external_stop": null,
+    "local_diagnostic_threads": 2,
+    "min_machine_avail_kib": 2598312,
+    "peak_rss_kib_sampled": 5828980,
+    "peak_rss_kib_wait": 5834340,
+    "rss_samples": 4044,
+    "signal": null,
+    "source": "V19ExactParentTwoWindows.lean",
+    "timeout_s": 1100
+  },
+  "both_standard_typed_endpoints": true,
+  "exact_cached_official_parent_blob": "f34f8498bc1befe8d7e915c328fdbd1ad519579b",
+  "formal_conjectures_git_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "input": {
+    "bytes": 1393922,
+    "candidate_original_lint_sha256": "1071285ed65aade48fd2a51b01667c81132ffa373fda2762753f89f29648e5cc",
+    "scope": "same-parent production-prefix and selected-window diagnostic only, no original stock verdict",
+    "sha256": "96dc23662d296ad5205ed8e22275750a10c768e230cb758ebbcc1d1d790f84f6",
+    "source": "V19ExactParentTwoWindows.lean",
+    "unchanged_production_prefix_bytes": 1366405,
+    "unchanged_production_prefix_sha256": "c8b6044832c3668defbcfc15d1b3be5c56501b3ed416b58719ec3300453f9ca9",
+    "windows": [
+      {
+        "phases": 120,
+        "rows": 1798,
+        "start": 0,
+        "width": 262144,
+        "window": 0,
+        "window_source_sha256": "21efe3e4cea9f37beb24624c6ec74a8970b3d49028a4f7dcd044deb4448f1388"
+      },
+      {
+        "phases": 120,
+        "rows": 1521,
+        "start": 7602176,
+        "width": 262144,
+        "window": 29,
+        "window_source_sha256": "7e8bdd819427b324869c58596169598a3762292bae473a12e3a76268ff7ff36d"
+      }
+    ]
+  },
+  "official_main_preflight": "a73783a8399b5db5994fca870eb5829a15dd45b0",
+  "scope": "typed kernel pass with standard axioms"
+}

@@ -1,0 +1,10 @@
+# First exact 840 adapter checks
+
+These are results of a pinned local Lean 4.33.1 and Mathlib verification batch for the [plain 840 path](../20261231-cubic-plain-840/), not full cubic-leaf Lean verification. The [actual joint v3 proof](../20261231-cubic-concrete-joint-v3/) is unchanged.
+
+* `CubicPlain840Poly.lean`: actual exit **0**, 7.664653785 seconds, 3 standard-only audits. It proves the coordinate norm bound and uniform product majorant for the literal centered matrix, for every column map and signed permutation. Thus the unconditional `V` input of the concrete joint proof needs no column-distribution counting or moment argument.
+* `CubicVerifiedGammaFromRoots.lean`: actual exit **0**, 9.082708352 seconds, 16 standard-only audits. Four unmodified namespaces from the older independently checked root assembly now typecheck when importing the actual v4 aggregate. This includes the symbolic positive/inverse unit, common norm and exact `m>13300` threshold bridge with its displayed root/log/endpoint hypotheses. The new result is compatibility with v4, not 16 new mathematical theorems.
+* `diagnostics/CubicPlain840Geometry.first.actual.log`: actual exit **1**, 14.374730501 seconds. The four failures are a Nat-cast-of-one elaboration, two additive orientation mismatches, and one product arrangement. No complete geometry module passed in this run.
+* `diagnostics/CubicPlain840RealLog.first.actual.log`: actual exit **1**, 7.344679279 seconds. `Real.pow_div_factorial_le_exp` needs an explicit real argument. The audit printed `sorryAx` in recovery-dependent declarations, not accepted proofs.
+
+All other repeated dependencies are existing results, not counted again. The exact source/log checksums in `verdicts.json` were independently verified. This run uses the same original pinned local `lake env lean --threads=2 -o <Module>.olean <Module>.lean` procedure as v3 with `CubicVerifiedRoots` v4 on its module path. No CircleCI, Colab, or upstream stock checking was started. The actual finite Lean range is still the two disjoint 256-slot blocks.

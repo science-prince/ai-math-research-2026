@@ -1,0 +1,3 @@
+'Cubic645GeometryAlgebra.second_from_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryAlgebra.denominator_from_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryAlgebra.triple_norm_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]

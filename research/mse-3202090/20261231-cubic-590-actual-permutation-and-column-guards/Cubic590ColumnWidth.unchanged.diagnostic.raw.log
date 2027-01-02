@@ -1,0 +1,51 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+BYTES=25942
+e2ed153dbe6805c1fd831214c79a1f94730680f2f45806d3f9d7deecf645ec55  -
+<stdin>:139:39: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.zero_add, Int.mul_zero] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:150:33: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:630:38: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [signedCoord, width, center, Prod.snd, Int.natCast_add, Int.natCast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:630:47: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [signedCoord, width, center, Prod.fst, Int.natCast_add, Int.natCast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:669:2: error: Function expected at
+  integer_coordinate_abs_le_width R S m ?m.6 ?m.7 ?m.8 ?m.12
+but this term has type
+  absoluteValue R S m (?m.6, ?m.7) ≤ width R S m
+
+Note: Expected a function because this term is being applied to the argument
+  (cols i).2.isLt
+<stdin>:669:46: error: Application type mismatch: The argument
+  (cols i).fst.isLt
+has type
+  ↑(cols i).fst < R
+but is expected to have type
+  ?m.7 < S
+in the application
+  integer_coordinate_abs_le_width R S m ?m.6 ?m.7 ?m.8 (cols i).fst.isLt
+'Cubic590ColumnWidth.integer_coordinate_abs_le_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590ColumnWidth.selected_coordinate_abs_le_width' depends on axioms: [sorryAx]
+'Cubic590ColumnWidth.width_floor_34' depends on axioms: [propext, Quot.sound]
+ELAPSED_NANOSEC=8838254342
+ACTUAL_EXIT=1

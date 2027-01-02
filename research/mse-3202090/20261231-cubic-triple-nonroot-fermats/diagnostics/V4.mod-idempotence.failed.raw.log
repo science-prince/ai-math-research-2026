@@ -1,0 +1,70 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+f3f13f3a18337c215d15614e8a12a1e3a9b8d360ac2149e8cf6f633154cd5005  -
+'CubicTripleNonroot.ev_reduce' depends on axioms: [propext]
+'CubicTripleNonroot.ev_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.raw_mul_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.ev_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.ev_powFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.nonroot_at_frobenius_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.nonroot_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.residue_restore' depends on axioms: [propext, Quot.sound]
+'CubicTripleNonroot.checkList_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.fermat_expands' depends on axioms: [propext, Quot.sound]
+"TRIPLE-CHECK-37-12-MARKS"
+time: 1ms
+"TRIPLE-CHECK-1873-4-MARKS"
+time: 4ms
+"SHARED-FERMAT-TABLE-37"
+time: 2ms
+"DIRECT-SPARSE-37-12-MARKS"
+time: 2ms
+"DIRECT-SPARSE-1873-4-MARKS"
+time: 4ms
+'CubicTripleNonroot.zero_mark_rejects_every_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.certifiedMarkPacket37' does not depend on any axioms
+'CubicTripleNonroot.certifiedMarkPacket1873' does not depend on any axioms
+'CubicTripleNonroot.providedFermat37' does not depend on any axioms
+'CubicTripleNonroot.via_cert_ready37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.via_cert_ready1873_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.reachable_zero_all_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.bad_exponent_bits_fails_example' does not depend on any axioms
+'CubicTripleNonroot.oldImageReady37_actual' does not depend on any axioms
+'CubicTripleNonroot.oldImageReady1873_actual' does not depend on any axioms
+<stdin>:379:17: error: unsolved goals
+r gen : Nat
+cuts : List Nat
+H : sharedFermatReady r gen cuts = true
+x : Nat
+A : (decide (1 < r) && gen ^ (r - 1) % r == 1) = true
+B : (coverProperDivisors (r - 1) cuts && cuts.all fun u => !gen ^ u % r == 1) = true
+L : decide (1 < r) = true
+P0 : (gen ^ (r - 1) % r == 1) = true
+CV : coverProperDivisors (r - 1) cuts = true
+CT : (cuts.all fun u => !gen ^ u % r == 1) = true
+hr : 1 < r
+period : gen ^ (r - 1) % r = 1
+pr : ∀ (n : Nat), 0 < n → n < r - 1 → gen ^ n % r ≠ 1
+a : Nat := x % r
+ar : a < r
+z : ¬a = 0
+j : Nat
+left✝ : j < r - 1
+E : gen ^ j % r = a
+hF : a ^ (r - 1) % r = 1
+K : x ^ (r - 1) % r = 1
+nEq : (r - 1).succ = r
+⊢ x % r % r = x % r
+"ONE-SHARED-FERMAT-1873-KERNEL"
+time: 5ms
+<stdin>:384:34: warning: exponent 1873 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+"ONE-SHARED-FERMAT-37-KERNEL"
+time: 4ms
+'CubicTripleNonroot.sharedFermat_of_ready' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicTripleNonroot.readyFermat1873' depends on axioms: [propext]
+'CubicTripleNonroot.ready1873_without_assumptions' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicTripleNonroot.readyFermat37' depends on axioms: [propext]
+'CubicTripleNonroot.ready37_also_via_group' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicTripleNonroot.proper_divisor_cut_missing_rejected' depends on axioms: [propext]
+'CubicTripleNonroot.weak_common_period_generator_rejected' depends on axioms: [propext]
+EXIT=1
+ELAPSED=5.968

@@ -1,0 +1,185 @@
+DeeperH2V4FirstError.lean:245:9: error: ambiguous term, use fully qualified name, possible interpretations [CubicInitSharedPhase.pass, @MonadWriter.pass]
+DeeperH2V4FirstError.lean:554:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+DeeperH2V4FirstError.lean:761:2: warning: Unused tactic linter: `change (!(marks.expand ell).contains (subtractMod (a ^ 3) a ell)) = true` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+DeeperH2V4FirstError.lean:884:22: warning: Unused tactic linter: `change j < half + half` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+DeeperH2V4FirstError.lean:955:4: warning: Unused tactic linter: `change decide (m % 120 % 6 = 2 ∨ m % 120 % 6 = 4) = true` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+DeeperH2V4FirstError.lean:970:2: warning: Unused tactic linter: `change
+  (!(factorOK (qAt J j) (factors.getD j 0)) && !((badMask J w (m % 120) rows).testBit j)) = true` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+DeeperH2V4FirstError.lean:1102:4: warning: Unused tactic linter: `change decide (m % 120 % 6 = 2 ∨ m % 120 % 6 = 4) = true` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+DeeperH2V4FirstError.lean:1454:13: error: typeclass instance problem is stuck
+  OfNat (Matroid ?m.5) 1
+
+Note: Lean will not try to resolve this typeclass instance problem because the first type argument to `OfNat` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  Matroid ?m.5
+due to the absence of the instance above
+DeeperH2V4FirstError.lean:1459:6: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1459:13: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1459:24: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1461:42: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1461:49: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1461:62: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1462:12: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1461:77: error: unsolved goals
+CheckedCache : Sort u_1
+c : CheckedCache
+⊢ sorry ^ (sorry - 1) % sorry = 1
+DeeperH2V4FirstError.lean:1467:21: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1467:36: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1467:42: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1468:12: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1467:58: error: unsolved goals
+CheckedCache : Sort u_1
+c : CheckedCache
+a : ℕ
+⊢ indexed c a = grab sorry (tab sorry sorry) a
+DeeperH2V4FirstError.lean:1475:31: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1476:17: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1478:7: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1482:20: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1482:43: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1482:49: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1482:72: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1483:36: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1482:86: error: unsolved goals
+CheckedCache : Sort u_1
+D e a h r : ℕ
+c : CheckedCache
+⊢ (decide (0 < h) && a * (D * h) % (sorry - 1) == 0 && qAt 0 r % sorry == grab sorry (tab sorry sorry) a &&
+      (List.range h).all fun k => !sorry) =
+    (decide (0 < h) && a * (D * h) % (sorry - 1) == 0 && qAt 0 r % sorry == grab sorry (tab sorry sorry) a &&
+      (List.range h).all fun k =>
+        !(cubicImage sorry).testBit
+            (subtractMod (grab sorry (tab sorry sorry) (a * (e + D * k))) (grab sorry (tab sorry sorry) a) sorry))
+DeeperH2V4FirstError.lean:1483:13: warning: declaration uses `sorry`
+DeeperH2V4FirstError.lean:1486:26: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1488:19: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1488:29: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1489:39: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1492:33: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1492:45: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1492:51: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1493:22: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1493:45: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1493:51: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1493:62: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1494:45: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1494:73: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1492:60: error: unsolved goals
+CheckedCache : Sort u_1
+D e : ℕ
+c : CheckedCache
+z : (decide (1 < sorry) && fastPow sorry sorry (sorry - 1) == 1) = true
+⊢ bitsOf id
+      (List.filterMap
+        (fun a =>
+          have q := indexed c a;
+          have r := llane sorry sorry q;
+          if checkedSlot D e a (shortOrder D sorry a) r c = true then some r else none)
+        (List.range (sorry - 1))) =
+    if (decide (1 < sorry) && fastPow sorry sorry (sorry - 1) == 1) = true then
+      have T := tab sorry sorry;
+      have I := cubicImage sorry;
+      bitsOf id
+        (List.filterMap
+          (fun a =>
+            have q := grab sorry T a;
+            have r := llane sorry sorry q;
+            if tableCheck D sorry e a (shortOrder D sorry a) r T I = true then some r else none)
+          (List.range (sorry - 1)))
+    else 0
+DeeperH2V4FirstError.lean:1500:10: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1500:74: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1505:32: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1505:42: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1505:48: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  c
+has type `CheckedCache` which does not have the necessary form.
+DeeperH2V4FirstError.lean:1506:14: warning: declaration uses `sorry`
+'CubicPackedPower.packedListMask_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

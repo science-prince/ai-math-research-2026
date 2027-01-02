@@ -1,0 +1,11 @@
+Cubic645SymbolicTangent.lean:23:8: warning: automatically included section variable(s) unused in theorem `_private.Cubic645SymbolicTangent.0.Cubic645SymbolicTangent.clear_two`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cubic645SymbolicTangent.tangent_height_certified' depends on axioms: [propext, Classical.choice, Quot.sound]

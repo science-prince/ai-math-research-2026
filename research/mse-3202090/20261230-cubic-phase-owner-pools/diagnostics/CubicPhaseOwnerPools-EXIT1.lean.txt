@@ -1,0 +1,153 @@
+import Init
+set_option maxHeartbeats 320000
+namespace CubicPhaseOwnerPools
+
+structure Bucket (A : Type) where
+  owners : List Nat
+  keys : List A
+
+def oneKey {A : Type} [BEq A] (rows : List (Nat×A)) (key : A) : Bucket A :=
+  ⟨(rows.filter (fun p=>p.2==key)).map Prod.fst,[key]⟩
+
+/-- Reuse the exact same key (modulus, seed, fuel) for every owner phase. -/
+def dictionary {A : Type} [BEq A] (rows : List (Nat×A)) : List (Bucket A) :=
+  (rows.map Prod.snd).eraseDups.map (oneKey rows)
+
+def oneOwners {A : Type} (bs : List (Bucket A)) (es : List Nat) : Bucket A :=
+  ⟨es,(bs.filter (fun b=>b.owners==es)).flatMap Bucket.keys⟩
+
+/-- Accumulate keys with identical owner lists before expanding the phases. -/
+def pools {A : Type} (bs : List (Bucket A)) : List (Bucket A) :=
+  (bs.map Bucket.owners).eraseDups.map (oneOwners bs)
+
+def present {A : Type} (bs : List (Bucket A)) (e : Nat) (x : A) : Prop :=
+  ∃ b∈bs, e∈b.owners ∧ x∈b.keys
+
+theorem dictionary_present {A : Type} [BEq A] [LawfulBEq A]
+    (rows : List (Nat×A)) (e : Nat) (x : A) :
+    present (dictionary rows) e x ↔ (e,x)∈rows := by
+  constructor
+  · intro H
+    obtain ⟨b,hb,he,hx⟩ := H
+    obtain ⟨k,_,rfl⟩ := List.mem_map.mp hb
+    change x∈[k] at hx
+    have E : x=k := List.mem_singleton.mp hx
+    subst k
+    change e∈(rows.filter (fun p=>p.2==x)).map Prod.fst at he
+    obtain ⟨p,hp,ep⟩ := List.mem_map.mp he
+    obtain ⟨hp,hpx⟩ := List.mem_filter.mp hp
+    have hpx' := beq_iff_eq.mp hpx
+    have eq : p=(e,x) := Prod.ext ep hpx'
+    exact eq ▸ hp
+  · intro hx
+    have hkey : x∈(rows.map Prod.snd).eraseDups :=
+      List.mem_eraseDups.mpr (List.mem_map.mpr ⟨(e,x),hx,rfl⟩)
+    refine ⟨oneKey rows x,List.mem_map.mpr ⟨x,hkey,rfl⟩,?_,by simp [oneKey]⟩
+    exact List.mem_map.mpr ⟨(e,x),List.mem_filter.mpr ⟨hx,beq_self_eq_true x⟩,rfl⟩
+
+theorem pools_present {A : Type} (bs : List (Bucket A)) (e : Nat) (x : A) :
+    present (pools bs) e x ↔ present bs e x := by
+  constructor
+  · intro H
+    obtain ⟨b,hb,he,hx⟩ := H
+    obtain ⟨es,_,rfl⟩ := List.mem_map.mp hb
+    change x∈(bs.filter (fun p=>p.owners==es)).flatMap Bucket.keys at hx
+    obtain ⟨l,hl,hx⟩ := List.mem_flatMap.mp hx
+    obtain ⟨hl,hh⟩ := List.mem_filter.mp hl
+    have hh' := beq_iff_eq.mp hh
+    exact ⟨l,hl,by simpa only [hh'] using he,hx⟩
+  · intro H
+    obtain ⟨b,hb,he,hx⟩ := H
+    have ho : b.owners∈(bs.map Bucket.owners).eraseDups :=
+      List.mem_eraseDups.mpr (List.mem_map.mpr ⟨b,hb,rfl⟩)
+    refine ⟨oneOwners bs b.owners,List.mem_map.mpr ⟨b.owners,ho,rfl⟩,he,?_⟩
+    exact List.mem_flatMap.mpr ⟨b,List.mem_filter.mpr ⟨hb,beq_self_eq_true _⟩,hx⟩
+
+def orFold {A : Type} (xs : List A) (f : A→Nat) : Nat :=
+  xs.foldr (fun x M => f x ||| M) 0
+
+theorem orFold_bit {A : Type} (xs : List A) (f : A→Nat) (j : Nat) :
+    (orFold xs f).testBit j=true ↔ ∃ a∈xs,(f a).testBit j=true := by
+  induction xs with
+  | nil => simp [orFold]
+  | cons x xs ih =>
+    change (f x ||| orFold xs f).testBit j=true ↔
+       ∃ a∈x::xs,(f a).testBit j=true
+    rw [Nat.testBit_or,Bool.or_eq_true_iff,ih]
+    constructor
+    · rintro (h|⟨a,ha,h⟩)
+      · exact ⟨x,List.mem_cons_self ..,h⟩
+      · exact ⟨a,List.mem_cons_of_mem _ ha,h⟩
+    · rintro ⟨a,ha,h⟩
+      rcases List.mem_cons.mp ha with rfl|hm
+      · exact Or.inl h
+      · exact Or.inr ⟨a,hm,h⟩
+
+def committedMask {A : Type} (f : A→Nat) (rows : List (Nat×A)) (e : Nat) : Nat :=
+  orFold (rows.filter (fun p=>p.1==e)) (fun p=>f p.2)
+
+/-- Materialize each bucket's combined word before expanding its owners. -/
+def groupedWords {A : Type} (f : A→Nat) (bs : List (Bucket A)) : List (List Nat×Nat) :=
+  bs.map (fun b=>(b.owners,orFold b.keys f))
+
+def rowWord (ws : List (List Nat×Nat)) (e : Nat) : Nat :=
+  orFold (ws.filter (fun w=>w.1.contains e)) Prod.snd
+
+theorem committed_bit {A : Type} (f : A→Nat) (rows : List (Nat×A)) (e j : Nat) :
+    (committedMask f rows e).testBit j=true ↔
+      ∃ x, (e,x)∈rows ∧ (f x).testBit j=true := by
+  unfold committedMask
+  rw [orFold_bit]
+  constructor
+  · rintro ⟨⟨q,x⟩,hm,ht⟩
+    obtain ⟨h,qeq⟩ := List.mem_filter.mp hm
+    have z : q=e := beq_iff_eq.mp qeq
+    exact ⟨x,z ▸ h,ht⟩
+  · rintro ⟨x,hx,ht⟩
+    exact ⟨(e,x),List.mem_filter.mpr ⟨hx,beq_self_eq_true _⟩,ht⟩
+
+theorem rowWord_bit {A : Type} (f : A→Nat) (bs : List (Bucket A)) (e j : Nat) :
+    (rowWord (groupedWords f bs) e).testBit j=true ↔
+      ∃ x, present bs e x ∧ (f x).testBit j=true := by
+  unfold rowWord
+  rw [orFold_bit]
+  constructor
+  · rintro ⟨w,hw,ht⟩
+    obtain ⟨hh,he⟩ := List.mem_filter.mp hw
+    obtain ⟨b,hb,rfl⟩ := List.mem_map.mp hh
+    obtain ⟨x,hx,ht⟩ := (orFold_bit b.keys f j).mp ht
+    exact ⟨x,⟨b,hb,List.contains_iff_mem.mp he,hx⟩,ht⟩
+  · rintro ⟨x,⟨b,hb,he,hx⟩,ht⟩
+    refine ⟨(b.owners,orFold b.keys f),List.mem_filter.mpr ⟨?_,?_⟩,?_⟩
+    · exact List.mem_map.mpr ⟨b,hb,rfl⟩
+    · exact List.contains_iff_mem.mpr he
+    · exact (orFold_bit b.keys f j).mpr ⟨x,hx,ht⟩
+
+private theorem bool_eq_of_one (a b : Bool) (h : a=true↔b=true) : a=b := by
+  cases a <;> cases b <;> simp_all
+
+theorem exact_pooled_word {A : Type} [BEq A] [LawfulBEq A]
+    (f : A→Nat) (rows : List (Nat×A)) (e : Nat) :
+    rowWord (groupedWords f (pools (dictionary rows))) e = committedMask f rows e := by
+  apply Nat.eq_of_testBit_eq
+  intro j
+  apply bool_eq_of_one
+  rw [rowWord_bit,committed_bit]
+  simp only [pools_present,dictionary_present]
+
+def exampleRows : List (Nat×Nat) :=
+  [(0,2),(1,2),(2,5),(0,5),(1,5),(0,7),(1,7),(2,0),(2,5)]
+
+theorem concrete_duplicate_case :
+    let words := groupedWords (fun j=>1<<<j) (pools (dictionary exampleRows))
+    rowWord words 0=164 ∧ rowWord words 1=164 ∧ rowWord words 2=33 ∧ rowWord words 3=0 := by
+  decide +kernel
+
+#print axioms dictionary_present
+#print axioms pools_present
+#print axioms orFold_bit
+#print axioms committed_bit
+#print axioms rowWord_bit
+#print axioms exact_pooled_word
+#print axioms concrete_duplicate_case
+end CubicPhaseOwnerPools

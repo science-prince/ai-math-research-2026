@@ -1,0 +1,72 @@
+'CubicMoment675Recurrence.progress_sq_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.progress_sq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.translated_centered_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.compare_full_rect_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.bound_selected_with_rect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.exact_boundary_sharp' does not depend on any axioms
+/tmp/tmp.aUEreOpgOw/src/Cubic750IntegerMoments.lean:139:39: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.zero_add, Int.mul_zero] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.aUEreOpgOw/src/Cubic750IntegerMoments.lean:150:33: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicMoment675Full.exact_rect_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Full.selected_rect_moment_le' depends on axioms: [propext, Quot.sound]
+'CubicMoment675Full.t675_selected_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Full.actual_simple_rect' does not depend on any axioms
+'CubicMoment675Full.actual_simple_filtered_rect' depends on axioms: [propext, Quot.sound]
+'CubicMoment675ActualColumns.grid_nodup' depends on axioms: [propext, Quot.sound]
+'CubicMoment675ActualColumns.valCol_inj' does not depend on any axioms
+'CubicMoment675ActualColumns.actual_cols_perm_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Cubic750IntegerMoments.0.CubicMoment675ActualColumns.sum_grid_filter' depends on axioms: [propext]
+'CubicMoment675ActualColumns.actual_injective_cols_moment_675' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMoment675Normalized.normalized_integer_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Normalized.normalized_injective_columns_675' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/tmp.aUEreOpgOw/src/Cubic750IntegerMoments.lean:460:13: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_zero, Int.zero_add] at h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicFourthMoment.fourth_rec_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.fourth_rec_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.scaled_centered_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.exact_rect_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.translated_numeric_check' does not depend on any axioms
+'CubicFourthMoment.rectangle_numeric_check' does not depend on any axioms
+'_private.Cubic750IntegerMoments.0.CubicFourthMomentBound.cap_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Cubic750IntegerMoments.0.CubicFourthMomentBound.cap_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicFourthMomentBound.width_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Cubic750IntegerMoments.0.CubicFourthMomentBound.cap_large' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicFourthMomentBound.rectangular_width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMomentBound.normalized_rect_example' does not depend on any axioms
+/tmp/tmp.aUEreOpgOw/src/Cubic750IntegerMoments.lean:675:28: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicSelectedFourthMoment.selected_le_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSelectedFourthMoment.actual_cols_normalized_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750CenteredRows.translated_center_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750CenteredRows.centered_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750CenteredRows.centered_second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cubic750IntegerMoments ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=4641719520

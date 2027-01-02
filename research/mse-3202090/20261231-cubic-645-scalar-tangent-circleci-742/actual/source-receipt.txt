@@ -1,0 +1,6 @@
+CI_HEAD=d0d412ff1af9883594377fcc9fe46855924ffb31 CI_PARENT=1823e8d457ec5830fd2406c64a8ad33c7005caa3 CI_BRANCH=ci/deeper-mathlib-20261230
+04a5f691f2382dd583db07a7a26f15adc3d5977a298a687bc8f844c56d921bc7  /home/circleci/project/.circleci/config.yml
+0d2c5a513fb47b5463236aa4afb1e4b5f8331017d281021f93eba2c8162625dc  /home/circleci/project/ci/deeper-645-scalar-tangent-20261231/freeze.json
+73efa9e07c8e8e1295dbb96df58e8cc48bce433414868bd85e55bcf74be1dbed  /home/circleci/project/ci/deeper-645-scalar-tangent-20261231/prepare.py
+789fe0246e56d220fbb793517bf794277a3610a0b15aaa53ae1ef50890323156  /home/circleci/project/ci/deeper-645-scalar-tangent-20261231/run.sh
+PUBLIC_PROJECT_ONLY=1 SHARED_AGGREGATE=0 FINITE_SWEEP=0 OFFICIAL_STOCK_RUN=0 PERSISTENT_CACHE=0

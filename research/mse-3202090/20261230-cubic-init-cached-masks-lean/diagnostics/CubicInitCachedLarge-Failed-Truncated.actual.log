@@ -1,0 +1,509 @@
+Warning: truncated output (original token count: 15302)
+Total output lines: 902
+
+/bin/bash: line 900:     6 Done                    printf %s 'import Init
+
+namespace CubicPhaseTile
+
+def widthMask (w : Nat) : Nat := 2^w-1
+
+def tile (ell pattern : Nat) : Nat → Nat
+  | 0 => pattern &&& widthMask ell
+  | k+1 =>
+     let u := tile ell pattern k
+     u ||| (u <<< (ell * 2^k))
+
+theorem tile_spec (ell pattern k j : Nat) :
+    (tile ell pattern k).testBit j =
+      (decide (j < ell * 2^k) && pattern.testBit (j%ell)) := by
+  induction k generalizing j with
+  | zero =>
+      by_cases hj : j<ell
+      · simp [tile,widthMask,hj,Nat.mod_eq_of_lt hj]
+      · simp [tile,widthMask,hj]
+  | succ k ih =>
+      let f := ell*2^k
+      change (tile ell pattern k ||| (tile ell pattern k <<< f)).testBit j = _
+      have hc : ell*2^(k+1)=f+f := by
+        change ell*2^(k+1)=ell*2^k+ell*2^k
+        rw [Nat.pow_succ,←Nat.mul_assoc,Nat.mul_two]
+      rw [Nat.testBit_or,Nat.testBit_shiftLeft,ih j,ih (j-f),hc]
+      change ((decide (j<f) && pattern.testBit (j%ell)) ||
+        (decide (f≤j) && (decide (j-f<f) && pattern.testBit ((j-f)%ell)))) =
+        (decide (j<f+f) && pattern.testBit (j%ell))
+      by_cases hj : j<f
+      · have hf := Nat.not_le_of_lt hj
+        have hs := Nat.lt_of_lt_of_le hj (Nat.le_add_right f f)
+        simp [hj,hf,hs]
+      · have hf := Nat.le_of_not_lt hj
+        have hs := Nat.sub_lt_iff_lt_add (b:=f) (c:=f) hf
+        have hr : (j-f)%ell=j%ell := by
+          calc
+           (j-f)%ell = ((j-f)+ell*2^k)%ell :=
+             (Nat.add_mul_mod_self_left _ _ _).symm
+           _ = j%ell := by
+             change ((j-f)+f)%ell=j%ell
+             rw [Nat.sub_add_cancel hf]
+        simp [hj,hf,hs,hr]
+
+def shifted (ell pattern k J w : Nat) : Nat :=
+  ((tile ell pattern k) >>> (J%ell)) &&& widthMask w
+
+theorem shifted_spec (ell pattern k J w j : Nat) :
+    (shifted ell pattern k J w).testBit j =
+      ((decide (J%ell+j<ell*2^k) && pattern.testBit ((J+j)%ell)) &&
+       decide (j<w)) := by
+  simp only [shifted,widthMask,Nat.testBit_and,Nat.testBit_shiftRight,
+    Nat.testBit_two_pow_sub_one,tile_spec,Nat.mod_add_mod]
+
+theorem grid_mod_period (A B J j ell : Nat) :
+    (A+B*(J+j))%ell=(A+B*((J+j)%ell))%ell := by
+  let M := (J+j)%ell
+  let Q := (J+j)/ell
+  have decomp : J+j=M+ell*Q := (Nat.mod_add_div (J+j) ell).symm
+  calc
+    _ = ((A+B*M)+ell*(B*Q))%ell := by
+      rw [decomp,Nat.mul_add,←Nat.add_assoc,Nat.mul_left_comm B ell]
+    _ = _ := Nat.add_mul_mod_self_left _ _ _
+
+theorem one_factor_mask (ell r k J w j : Nat)
+    (root : (25+24*r)%ell=0)
+    (hit : (shifted ell (2^r) k J w).testBit j=true) :
+    ell ∣ (25+24*(J+j)) := by
+  rw [shifted_spec] at hit
+  have h := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp hit).1).2
+  have hr : r=(J+j)%ell := by
+    rw [Nat.testBit_two_pow] at h
+    exact of_decide_eq_true h
+  apply Nat.dvd_of_mod_eq_zero
+  rw [grid_mod_period,←hr,root]
+
+theorem shifted_first_word :
+    shifted 5 5 2 3 16=0x5294 := by decide +kernel
+
+#print axioms tile_spec
+#print axioms shifted_spec
+#print axioms grid_mod_period
+#print axioms one_factor_mask
+#print axioms shifted_first_word
+
+end CubicPhaseTile
+
+
+namespace CubicInitSharedPhase
+
+def dpow (q ell m : Nat) : Nat := ((q%ell)^m)%ell
+theorem dpow_eq (q ell m : Nat) : dpow q ell m=q^m%ell :=
+  (Nat.pow_mod q m ell).symm
+
+def pass (q ell m : Nat) : Bool :=
+  let r := dpow q ell m
+  (List.range ell).any (fun a=>decide ((a^3+q%ell)%ell=(r+a)%ell))
+
+theorem passes_equation (p q ell m : Nat) (h0 : 0<ell)
+    (H : p^3+q=q^m+p) : pass q ell m=true := by
+  unfold pass
+  apply List.any_eq_true.mpr
+  refine ⟨p%ell,List.mem_range.mpr (Nat.mod_lt _ h0),?_⟩
+  apply decide_eq_true
+  rw [dpow_eq]
+  calc
+    (((p%ell)^3+q%ell)%ell) =
+      (((p%ell)^3)%ell+q%ell)%ell :=
+      (Nat.mod_add_mod ((p%ell)^3) ell (q%ell)).symm
+    _ = (p^3+q)%ell := by
+      rw [←Nat.pow_mod p 3 ell,←Nat.add_mod]
+    _ = (q^m+p)%ell := congrArg (fun x : Nat=>x%ell) H
+    _ = _ := Nat.add_mod _ _ _
+
+theorem power_period (q ell d m : Nat) (hl : 1<ell)
+    (hp : q^d%ell=1) : q^m%ell=q^(m%d)%ell := by
+  calc
+    _ = q^(m%d+d*(m/d))%ell :=
+      congrArg (fun k : Nat=>q^k%ell) (Nat.mod_add_div m d).symm
+    _ = (q^(m%d)*(q^d)^(m/d))%ell := by rw [Nat.pow_add,Nat.pow_mul]
+    _ = _ := by
+      rw [Nat.mul_mod,Nat.pow_mod (q^d) (m/d) ell,hp,Nat.one_pow,
+        Nat.mod_eq_of_lt hl,Nat.mul_one,Nat.mod_mod]
+
+theorem pass_period (q ell d m : Nat) (hl : 1<ell)
+    (hp : q^d%ell=1) : pass q ell m=pass q ell (m%d) := by
+  have h : dpow q ell m=dpow q ell (m%d) := by
+    rw [dpow_eq,dpow_eq,power_period q ell d m hl hp]
+  unfold pass
+  rw [h]
+
+def goodLift (D q e ell j : Nat) : Bool := pass q ell (e+D*j)
+
+theorem lift_kept (p q m D e ell h : Nat)
+    (he : m%D=e) (hl : 1<ell)
+    (hp : q^(D*h)%ell=1)
+    (H : p^3+q=q^m+p) :
+    goodLift D q e ell (m/D%h)=true := by
+  have raw := passes_equation p q ell m (Nat.zero_lt_of_lt hl) H
+  rw [pass_period q ell (D*h) m hl hp] at raw
+  have ex : e+D*(m/D%h)=m%(D*h) := by
+    rw [←he]
+    exact (Nat.mod_mul (x:=m) (a:=D) (b:=h)).symm
+  unfold goodLift
+  rwa [ex]
+
+structure Witness where
+  ell : Nat
+  h : Nat
+
+def witnessOK (D q e g j : Nat) (w : Witness) : Bool :=
+  (decide (1<w.ell ∧ 0<w.h ∧ g∣w.h) &&
+    (dpow q w.ell (D*w.h)==1)) &&
+  (List.range (w.h/g)).all (fun r => !(goodLift D q e w.ell (j+g*r)))
+
+def coverOK (D q e g : Nat) (ws : Array Witness) : Bool :=
+  decide (0<g) && (List.range g).all (fun j=>witnessOK D q e g j (ws.getD j ⟨0,0⟩))
+
+theorem witness_sound (p q m D e g j : Nat) (w : Witness)
+    (he : m%D=e) (hg : 0<g) (hj : m/D%g=j)
+    (ok : witnessOK D q e g j w=true) : p^3+q≠q^m+p := by
+  intro H
+  obtain ⟨ready,reject⟩ := Bool.and_eq_true_iff.mp ok
+  obtain ⟨props,period⟩ := Bool.and_eq_true_iff.mp ready
+  have ⟨hl,hh,hd⟩ : 1<w.ell ∧ 0<w.h ∧ g∣w.h := of_decide_eq_true props
+  have hper : q^(D*w.h)%w.ell=1 := by
+    have hv : dpow q w.ell (D*w.h)=1 := beq_iff_eq.mp period
+    rwa [dpow_eq] at hv
+  let k := m/D%w.h
+  have hk : k<w.h := Nat.mod_lt _ hh
+  have hkg : k%g=j := (Nat.mod_mod_of_dvd _ hd).trans hj
+  have hr : k/g<w.h/g := by
+    apply (Nat.div_lt_iff_lt_mul hg).mpr
+    rwa [Nat.div_mul_cancel hd]
+  have form : j+g*(k/g)=k := by rw [←hkg]; exact Nat.mod_add_div k g
+  have bk := lift_kept p q m D e w.ell w.h he hl hper H
+  have r0 := (List.all_eq_true.mp reject) (k/g) (List.mem_range.mpr hr)
+  rw [form,bk] at r0
+  exact Bool.false_ne_true r0
+
+theorem cover_sound (p q m D e g : Nat) (ws : Array Witness)
+    (he : m%D=e) (ok : coverOK D q e g ws=true) : p^3+q≠q^m+p := by
+  obtain ⟨hgB,all⟩ := Bool.and_eq_true_iff.mp ok
+  have hg : 0<g := of_decide_eq_true hgB
+  let j := m/D%g
+  have jm : j∈List.range g := List.mem_range.mpr (Nat.mod_lt _ hg)
+  exact witness_sound p q m D e g j _ he hg rfl ((List.all_eq_true.mp all) j jm)
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 1500000
+theorem low_mixed : coverOK 120 4993 82 2 #[⟨97,4⟩,⟨17,2⟩]=true := by decide +kernel
+theorem high_mixed : coverOK 120 307546417 32 3 #[⟨109,9⟩,⟨19,3⟩,⟨37,3⟩]=true := by decide +kernel
+theorem modulus_equals_base_rejected :
+    coverOK 120 73 4 3 #[⟨73,3⟩,⟨73,3⟩,⟨2161,3⟩]=false := by decide +kernel
+theorem missing_witness_rejected :
+    coverOK 120 307523137 16 3 #[⟨19,3⟩,⟨37,3⟩]=false := by decide +kernel
+
+#print axioms dpow_eq
+#print axioms passes_equation
+#print axioms power_period
+#print axioms pass_period
+#print axioms lift_kept
+#print axioms witness_sound
+#print axioms cover_sound
+#print axioms low_mixed
+#print axioms high_mixed
+#print axioms modulus_equals_base_rejected
+#print axioms missing_witness_rejected
+end CubicInitSharedPhase
+
+
+namespace CubicInitPhaseRows
+open CubicPhaseTile CubicInitSharedPhase
+
+theorem dpow_q_congr (q q'\'' ell m : Nat) (h : q%ell=q'\''%ell) :
+    dpow q ell m=dpow q'\'' ell m := by
+  unfold dpow
+  rw [h]
+
+theorem pass_q_congr (q q'\'' ell m : Nat) (h : q%ell=q'\''%ell) :
+    pass q ell m=pass q'\'' ell m := by
+  unfold pass
+  rw [dpow_q_congr _ _ _ _ h,h]
+
+theorem witness_q_congr (D q q'\'' e g j : Nat) (w : Witness)
+    (h : q%w.ell=q'\''%w.ell) :
+    witnessOK D q e g j w=witnessOK D q'\'' e g j w := by
+  unfold witnessOK goodLift
+  simp only [dpow_q_congr _ _ _ _ h,pass_q_congr _ _ _ _ h]
+
+def bitsOf (f : Nat→Nat) (xs : List Nat) : Nat :=
+  xs.foldr (fun a w=>2^(f a) ||| w) 0
+
+theorem bits_spec (f : Nat→Nat) (xs : List Nat) (j : Nat) :
+    (bitsOf f xs).testBit j=true ↔ ∃ a, a∈xs ∧ f a=j := by
+  induction xs with
+  | nil => simp [bitsOf]
+  | cons a xs ih =>
+    change ((2^(f a)) ||| bitsOf f xs).testBit j=true ↔ _
+    rw [Nat.testBit_or,Bool.or_eq_true_iff,Nat.testBit_two_pow,decide_eq_true_iff,ih]
+    constructor
+    · rintro (h|⟨b,hb,z⟩)
+      · exact ⟨a,List.mem_cons_self,h⟩
+      · exact ⟨b,List.mem_cons_of_mem a hb,z⟩
+    · rintro ⟨b,hb,z⟩
+      rcases List.mem_cons.mp hb with h|h
+      · exact Or.inl (h ▸ z)
+      · exact Or.inr ⟨b,h,z⟩
+
+structure PhaseRow where
+  e : Nat
+  ell : Nat
+  fuel : Nat
+  lanes : List (Nat×Nat)
+
+def rowSeed (r : PhaseRow) : Nat := bitsOf id (r.lanes.map Prod.fst)
+def rowGood (D : Nat) (r : PhaseRow) : Bool :=
+  r.lanes.all (fun v=>witnessOK D (25+24*v.1) r.e 1 0 ⟨r.ell,v.2⟩)
+def rowMask (J w : Nat) (r : PhaseRow) : Nat :=
+  shifted r.ell (rowSeed r) r.fuel J w
+
+theorem row_sound (p m D J w j : Nat) (r : PhaseRow) (hm : m%D=r.e)
+    (good : rowGood D r=true) (hit : (rowMask J w r).testBit j=true) :
+    p^3+(25+24*(J+j))≠(25+24*(J+j))^m+p := by
+  unfold rowMask at hit
+  rw [shifted_spec] at hit
+  have h := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp hit).1).2
+  obtain ⟨a,ha,ae⟩ := (bits_spec id (r.lanes.map Prod.fst) ((J+j)%r.ell)).mp h
+  obtain ⟨v,vMem,ev⟩ := List.mem_map.mp ha
+  have vLane : v.1=(J+j)%r.ell := ev.trans ae
+  have qe : (25+24*(J+j))%r.ell=(25+24*v.1)%r.ell := by
+    rw [grid_mod_period,←vLane]
+  have goodAt := (List.all_eq_true.mp good) v vMem
+  have win := (witness_q_congr D (25+24*(J+j)) (25+24*v.1)
+    r.e 1 0 ⟨r.ell,v.2⟩ qe).trans goodAt
+  exact witness_sound p (25+24*(J+j)) m D r.e 1 0
+    ⟨r.ell,v.2⟩ hm (by decide) (Nat.mod_one _) win
+
+def badMask (J w e : Nat) (rows : List PhaseRow) : Nat :=
+  rows.foldr (fun r mask=>if r.e=e then rowMask J w r ||| mask else mask) 0
+def tableGood (D : Nat) (rows : List PhaseRow) : Bool := rows.all (rowGood D)
+
+theorem table_sound (p m D J w j : Nat) (rows : List PhaseRow)
+    (good : tableGood D rows=true) (hit : (badMask J w (m%D) rows).testBit j=true) :
+    p^3+(25+24*(J+j))≠(25+24*(J+j))^m+p := by
+  induction rows with
+  | nil => simp [badMask] at hit
+  | cons r rs ih =>
+    have ⟨ok,rest⟩ := Bool.and_eq_true_iff.mp good
+    by_cases hr : r.e=m%D
+    · change (if r.e=m%D then rowMask J w r ||| badMask J w (m%D) rs
+        else badMask J w (m%D) rs).testBit j=true at hit
+      rw [if_pos hr,Nat.testBit_or] at hit
+      rcases Bool.or_eq_true_iff.mp hit with h|h
+      · exact row_sound p m D J w j r hr.symm ok h
+      · exact ih rest h
+    · apply ih rest
+      simpa [badMask,hr] using hit
+
+def sample : PhaseRow := ⟨2,7,4,[(3,1)]⟩
+theorem sample_valid : tableGood 120 [sample]=true := by decide +kernel
+theorem sample_bit : (badMask 0 64 2 [sample]).testBit 3=true := by decide +kernel
+theorem sample_excludes (p m : Nat) (hm : m%120=2) : p^3+97≠97^m+p := by
+  apply table_sound p m 120 0 64 3 [sample] sample_valid
+  rw [hm]
+  exact sample_bit
+
+#print axioms dpow_q_congr
+#print axioms pass_q_congr
+#print axioms witness_q_congr
+#print axioms bits_spec
+#print axioms row_sound
+#print axioms table_sound
+#print axioms sample_valid
+#print axioms sample_bit
+#print axioms sample_excludes
+end CubicInitPhaseRows
+
+
+namespace CubicInitCachedImage
+open CubicInitSharedPhase CubicInitPhaseRows
+
+def subtractMod (a b l : Nat) : Nat := (a%l+l-b%l)%l
+
+theorem subtractMod_add (a b l : Nat) (hl : 0<l) :
+    (subtractMod a b l+b)%l=a%l := by
+  unfold subtractMod
+  rw [Nat.mod_add_mod, ←Nat.add_mod_mod]
+  have h : b%l ≤ a%l+l := by
+    have := Nat.mod_lt b hl
+    omega
+  rw [Nat.sub_add_cancel h, Nat.add_mod_right,Nat.mod_mod]
+
+theorem subtractMod_add_aux (a b c l : Nat) (hl : 0<l) :
+    (subtractMod a b l+(b+c))%l=(a+c)%l := by
+  rw [←Nat.add_assoc, ←Nat.mod_add_mod, subtractMod_add a b l hl, Nat.mod_add_mod]
+
+theorem add_cancel_lt (a b c l : Nat) (ha : a<l) (hb : b<l)
+    (h : (a+c)%l=(b+c)%l) : a=b := by
+  have ht : (a+c%l)%l=(b+c%l)%l := by simpa only [Nat.add_mod_mod] using h
+  have ht2 := congrArg (fun n : Nat => (n+(l-c%l))%l) ht
+  have he : c%l+(l-c%l)=l := by
+    have hc : c%l≤l := Nat.le_of_lt (Nat.mod_lt c (Nat.zero_lt_of_lt ha))
+    omega
+  simp only [Nat.mod_add_mod,Nat.add_assoc,he,Nat.add_mod_right] at ht2
+  simpa only [Nat.mod_eq_of_lt ha,Nat.mod_eq_of_lt hb] using ht2
+
+theorem subtractMod_cross (a b c d l : Nat) (hl : 0<l) :
+    subtractMod a b l=subtractMod c d l ↔ (a+d)%l=(c+b)%l := by
+  constructor
+  · intro e
+    rw [←subtractMod_add_aux a b d l hl, ←subtractMod_add_aux c d b l hl,e,Nat.add_comm b d]
+  · intro e
+    apply add_cancel_lt _ _ (b+d) l (Nat.mod_lt _ hl) (Nat.mod_lt _ hl)
+    calc
+      _ = (a+d)%l := subtractMod_add_aux a b d l hl
+      _ = (c+b)%l := e
+      _ = (subtractMod c d l+(d+b))%l := (subtractMod_add_aux c d b l hl).symm
+      _ = _ := congrArg (fun x : Nat => (subtractMod c d l+x)%l) (Nat.add_comm d b)
+
+
+def exactMask (ell : Nat) : Nat :=
+  bitsOf (fun u=>subtractMod (u^3) u ell) (List.range ell)
+
+def fastPass (q ell m word : Nat) : Bool :=
+  word.testBit (subtractMod (dpow q ell m) q ell)
+
+theorem fastPass_true_iff (q ell m : Nat) (hl : 0<ell) :
+    fastPass q ell m (exactMask ell)=true ↔ pass q ell m=true := by
+  unfold fastPass exactMask pass
+  rw [bits_spec,List.any_eq_true]
+  constructor
+  · rintro ⟨a,ha,h⟩
+    refine ⟨a,ha,?_⟩
+    apply decide_eq_true
+    have e := (subtractMod_cross (a^3) a (dpow q ell m) q ell hl).mp h
+    simpa only [Nat.add_mod_mod] using e
+  · rintro ⟨a,ha,h⟩
+    have e := of_decide_eq_true h
+    refine ⟨a,ha, (subtractMod_cross (a^3) a (dpow q ell m) q ell hl).mpr ?_⟩
+    simpa only [Nat.add_mod_mod] using e
+
+theorem fastPass_eq (q ell m word : Nat) (hl : 0<ell) (h : word=exactMask ell) :
+    fastPass q ell m word=pass q ell m := by
+  rw [h]
+  exact Bool.eq_iff_iff.mpr (fastPass_true_iff q ell m hl)
+
+def cachedWitnessOK (D q e g j : Nat) (w : Witness) (word : Nat) : Bool :=
+  (decide (1<w.ell ∧ 0<w.h ∧ g∣w.h) &&
+    (dpow q w.ell (D*w.h)==1)) &&
+  (List.range (w.h/g)).all
+    (fun r => !(fastPass q w.ell (e+D*(j+g*r)) word))
+
+theorem cachedWitness_eq (D q e g j : Nat) (w : Witness) (word : Nat)
+    (hl : 0<w.ell) (h : word=exactMask w.ell) :
+    cachedWitnessOK D q e g j w word=witnessOK D q e g j w := by
+  unfold cachedWitnessOK witnessOK goodLift
+  simp only [fastPass_eq _ _ _ _ hl h]
+
+structure Entry where
+  modulus : Nat
+  bits : Nat
+
+structure CachedWitness where
+  idx : Nat
+  h : Nat
+
+def cacheOK (tbl : List Entry) : Bool :=
+  tbl.all (fun v…7802 tokens truncated…09,3,[(22,1)]⟩,⟨106,421,1,[(115,1)]⟩,⟨106,43,4,[(10,1)]⟩,⟨106,101,3,[(9,1)]⟩],[],
+  [],[],[⟨110,5,7,[(1,1),(3,1)]⟩,⟨110,19,5,[(4,1)]⟩,⟨110,7,7,[(0,1),(3,1),(4,1)]⟩,⟨110,13,6,[(1,1),(2,1),(3,1),(4,1)]⟩,⟨110,11,6,[(1,1),(3,1),(6,1),(8,1)]⟩,⟨110,17,5,[(1,1),(5,1),(6,1),(7,2),(8,1),(15,2)]⟩,⟨110,37,4,[(2,1)]⟩,⟨110,31,5,[(18,1),(27,1)]⟩,⟨110,29,5,[(20,1)]⟩,⟨110,61,4,[(7,1),(22,1)]⟩,⟨110,73,3,[(50,3),(65,1)]⟩],[],[⟨112,5,7,[(1,1),(2,1)]⟩,⟨112,17,5,[(1,1),(6,1),(8,1),(14,1)]⟩,⟨112,41,4,[(3,1),(7,1),(10,1),(12,1),(31,1)]⟩,⟨112,11,6,[(7,1)]⟩,⟨112,7,7,[(3,1)]⟩,⟨112,211,2,[(107,1)]⟩,⟨112,31,5,[(1,1),(5,1),(7,1),(11,1),(22,1)]⟩,⟨112,353,1,[(195,1)]⟩,⟨112,37,4,[(35,1)]⟩,⟨112,13,6,[(5,1),(10,1)]⟩,⟨112,29,5,[(19,1)]⟩,⟨112,109,3,[(69,1),(94,1)]⟩,⟨112,281,2,[(87,1),(206,1)]⟩,⟨112,241,2,[(14,1),(185,2),(231,2)]⟩,⟨112,73,3,[(23,1)]⟩,⟨112,61,4,[(26,1)]⟩,⟨112,433,1,[(8,3)]⟩,⟨112,97,3,[(19,1)]⟩,⟨112,43,4,[(24,1)]⟩],[],[],[],[⟨116,5,7,[(1,1),(2,1)]⟩,⟨116,7,7,[(0,1),(3,1),(4,1)]⟩,⟨116,61,4,[(2,1),(35,1)]⟩,⟨116,13,6,[(1,1),(4,1),(9,1),(10,1)]⟩,⟨116,17,5,[(4,1),(6,1),(8,1),(14,1)]⟩,⟨116,31,5,[(1,1),(4,1),(12,1)]⟩,⟨116,73,3,[(68,1)]⟩,⟨116,11,6,[(2,1),(5,1)]⟩,⟨116,41,4,[(6,1),(24,1)]⟩,⟨116,19,5,[(1,1),(4,1)]⟩,⟨116,29,5,[(19,1)]⟩,⟨116,151,2,[(93,1)]⟩,⟨116,43,4,[(24,1)]⟩],[],[⟨118,5,7,[(1,1),(3,1)]⟩,⟨118,17,5,[(1,1),(5,1),(6,1),(7,2),(8,1),(14,1),(15,2)]⟩,⟨118,13,6,[(2,1),(7,1)]⟩,⟨118,31,5,[(2,1),(11,1),(14,1),(22,1),(26,1)]⟩,⟨118,7,7,[(3,1)]⟩,⟨118,11,6,[(8,1)]⟩,⟨118,37,4,[(2,1),(3,1)]⟩,⟨118,61,4,[(7,1),(12,1),(33,1),(50,1),(58,1)]⟩,⟨118,29,5,[(20,1)]⟩,⟨118,181,2,[(106,1)]⟩,⟨118,101,3,[(86,1)]⟩,⟨118,41,4,[(10,1),(12,1),(17,1),(22,1),(35,1)]⟩,⟨118,331,2,[(140,1)]⟩,⟨118,151,2,[(54,1)]⟩,⟨118,241,2,[(96,1)]⟩,⟨118,109,3,[(8,1)]⟩,⟨118,43,4,[(10,1)]⟩],[]]
+
+def factorsNext512 : Array Nat := #[
+  7,13,47,5,0,0,0,7,5,11,0,0,
+  0,5,7,19,0,0,5,113,11,7,0,5,
+  0,37,17,13,5,0,0,11,103,5,19,7,
+  0,43,5,0,13,0,7,5,29,59,0,0,
+  5,7,0,0,71,5,31,0,7,0,5,0,
+  17,23,37,5,11,0,13,0,5,61,7,107,
+  19,5,73,11,67,7,5,13,43,53,0,5,
+  7,31,11,0,5,0,41,7,13,5,17,0,
+  47,11,5,37,0,0,29,5,59,7,83,23,
+  5,0,19,17,7,5,101,0,31,0,5,7,
+  0,0,0,5,0,0,7,0,5,19,11,13,
+  113,5,53,103,37,0,5,0,7,11,79,5,
+  13,17,0,7,5,0,0,0,11,5,7,0,
+  0,13,5,127,29,7,17,5,0,0,43,19,
+  5,0,13,0,41,5,11,7,23,0,5,17,
+  0,0,7,5,0,11,19,53,5,7,47,61,
+  0,5,71,0,7,0,5,23,109,0,131,5,
+  0,19,0,11,5,13,7,0,0,5,0,101,
+  0,7,5,0,73,79,13,5,7,0,0,0,
+  5,11,17,7,0,5,0,13,0,47,5,0,
+  11,0,0,5,0,7,0,17,5,0,0,11,
+  7,5,41,0,0,0,5,7,0,13,11,5,
+  17,71,7,97,5,137,0,31,83,5,13,0,
+  29,67,5,0,7,17,0,5,11,107,127,7,
+  5,0,0,23,139,5,7,11,0,0,5,0,
+  13,7,31,5,0,29,11,0,5,109,0,0,
+  0,5,23,7,101,11,5,19,0,37,7,5,
+  0,0,13,0,5,7,0,47,17,5,29,0,
+  7,23,5,11,59,103,0,5,67,0,53,0,
+  5,17,7,89,13,5,0,83,0,7,5,0,
+  23,11,0,5,7,13,17,0,5,0,0,7,
+  11,5,61,0,19,41,5,79,0,43,0,5,
+  0,7,0,0,5,0,0,13,7,5,11,19,
+  0,0,5,7,17,0,0,5,13,11,7,71,
+  5,0,0,67,149,5,19,0,11,13,5,0,
+  7,29,0,5,43,47,31,7,5,23,13,139,
+  37,5,7,61,0,151,5,73,89,7,0,5,
+  103,0,0,0,5,11,29,17,19,5,0,7,
+  13,31,5,41,11,97,7,5,131,0,0,43,
+  5,7,0,11,47,5,0,23,7,0,5,29,
+  0,0,11,5,0,17,0,0,5,0,7,0,
+  0,5,0,13,61,7,5,107,41,0,17,5,
+  7,53,37,0,5,19,43,7]
+
+def tailNext512 : List CoverCert := [
+  ⟨3,#[⟨73,3⟩,⟨73,3⟩,⟨2161,3⟩]⟩,⟨3,#[⟨37,3⟩,⟨19,3⟩,⟨37,3⟩]⟩,⟨7,#[⟨43,7⟩,⟨71,7⟩,⟨211,7⟩,⟨113,7⟩,⟨113,7⟩,⟨701,7⟩,⟨617,7⟩]⟩,⟨5,#[⟨1201,5⟩,⟨101,5⟩,⟨1201,5⟩,⟨401,5⟩,⟨401,5⟩]⟩,⟨3,#[⟨73,3⟩,⟨181,3⟩,⟨73,3⟩]⟩,⟨11,#[⟨991,11⟩,⟨89,11⟩,⟨67,11⟩,⟨23,11⟩,⟨89,11⟩,⟨67,11⟩,⟨89,11⟩,⟨67,11⟩,⟨67,11⟩,⟨23,11⟩,⟨67,11⟩]⟩,⟨5,#[⟨151,5⟩,⟨1201,5⟩,⟨1201,5⟩,⟨101,5⟩,⟨151,5⟩]⟩,⟨7,#[⟨43,7⟩,⟨71,7⟩,⟨421,7⟩,⟨3361,7⟩,⟨43,7⟩,⟨211,7⟩,⟨43,7⟩]⟩,⟨7,#[⟨71,7⟩,⟨43,7⟩,⟨43,7⟩,⟨43,7⟩,⟨281,7⟩,⟨211,7⟩,⟨71,7⟩]⟩,⟨5,#[⟨601,5⟩,⟨151,5⟩,⟨1201,5⟩,⟨151,5⟩,⟨101,5⟩]⟩,⟨3,#[⟨37,3⟩,⟨19,3⟩,⟨37,3⟩]⟩,⟨3,#[⟨181,3⟩,⟨73,3⟩,⟨73,3⟩]⟩,
+  ⟨3,#[⟨19,3⟩,⟨271,3⟩,⟨19,3⟩]⟩,⟨5,#[⟨401,5⟩,⟨401,5⟩,⟨101,5⟩,⟨101,5⟩,⟨101,5⟩]⟩,⟨3,#[⟨271,3⟩,⟨73,3⟩,⟨181,3⟩]⟩,⟨3,#[⟨2521,3⟩,⟨19,3⟩,⟨19,3⟩]⟩,⟨5,#[⟨101,5⟩,⟨1801,5⟩,⟨151,5⟩,⟨151,5⟩,⟨101,5⟩]⟩,⟨7,#[⟨211,7⟩,⟨71,7⟩,⟨71,7⟩,⟨43,7⟩,⟨43,7⟩,⟨113,7⟩,⟨281,7⟩]⟩,⟨3,#[⟨181,3⟩,⟨397,3⟩,⟨19,3⟩]⟩,⟨2,#[⟨2129,2⟩,⟨241,2⟩]⟩,⟨7,#[⟨71,7⟩,⟨29,7⟩,⟨43,7⟩,⟨71,7⟩,⟨29,7⟩,⟨2857,7⟩,⟨43,7⟩]⟩,⟨2,#[⟨17,2⟩,⟨241,2⟩]⟩,⟨3,#[⟨19,3⟩,⟨181,3⟩,⟨19,3⟩]⟩,⟨7,#[⟨281,7⟩,⟨421,7⟩,⟨281,7⟩,⟨43,7⟩,⟨617,7⟩,⟨4621,7⟩,⟨43,7⟩]⟩,
+  ⟨3,#[⟨37,3⟩,⟨1873,6⟩,⟨19,3⟩]⟩,⟨3,#[⟨2161,3⟩,⟨37,3⟩,⟨73,3⟩]⟩,⟨3,#[⟨19,3⟩,⟨2521,3⟩,⟨19,3⟩]⟩,⟨2,#[⟨241,2⟩,⟨2129,2⟩]⟩,⟨3,#[⟨397,3⟩,⟨19,3⟩,⟨271,3⟩]⟩]
+def cacheNext512 : List CubicInitCachedImage.Entry := [
+  ⟨5,0x13⟩,⟨7,0x5b⟩,⟨11,0x667⟩,⟨13,0xded⟩,⟨17,0x12fd3⟩,⟨19,0x7666f⟩,⟨29,0xbd6daf5⟩,⟨31,0x2f9e79f5⟩,⟨37,0x15fb9277eb⟩,⟨41,0xde65fe99ed⟩,⟨43,0x5edc76e3b7b⟩,⟨61,0x19e6edb5eb6dd9e7⟩,
+  ⟨71,0x1fbd5bbcc33ddabdf9⟩,⟨73,0xfff04edf33edc83ffd⟩,⟨89,0x1dadf3b9fd3032fe773ed6f⟩,⟨97,0x1ec9ff798f93cf27c67bfe4df⟩,⟨101,0x1cf367e617fabf57fa19f9b3cf⟩,⟨109,0x17f7ec76a77751e2bbb95b8dfbfb⟩,⟨131,0x1fb79dabdb177d6d6b6bee8dbd5b9edf9⟩,⟨137,0x1eeafe7acf3e3c83fcff04f1f3cd79fd5df⟩,⟨151,0x126d67f7f3af55db9eff79dbaaf5cfefe6b649⟩,⟨181,0x1ffa74fd19eacbf3fcb6d761badb4ff3f4d5e62fcb97ff⟩,⟨211,0x4bd7febf6e19db4bede977fba0f05dfee97b7d2db9876fd7febd3⟩,⟨241,0x1ff7dcafe365ef4f7cef4daec2ce3d7af1cd0dd6cbdcfbcbde9b1fd4efbff⟩,
+  ⟨281,0x1eb6a4faf7fc7effbced75d7709ee1646eefddd89a1de43baebadcf7fdf8ffbd7c95b5f⟩,⟨331,0x3ff757fff976bb6c34c7fb812f7997ffb67cef0bd0bd0f73e6dffe99ef481dfe32c36dd6e9fffeaeffd⟩,⟨353,0xe9296ae77db977f9fd9bbf7ea8a6a7afbbcebefc7cf4bcf8fdf5cf77d7959455fbf766fe7fba76fb9d5a525d⟩,⟨397,0xfd26f7b7b357c1f2efdeefdd93f8bf2fbb77cb14e47d8bdfbf7ef46f89ca34fbb77d3f47f26efddefdd3e0fab37b7bd92fd⟩,⟨401,0x1be1b76fcfe997cadea58fffef7ff9e9ae368ab71fe49d5aedfedd6ae49fe3b545b1d65e7ffbdfffc695ed4fa65fcfdbb61f7⟩,⟨419,0x4ff77bd2f5c3afeb1d8f75fee637fff0fed0fbf50f107ebb9bdd6bbd9dd7e08f0afdf0b7f0fffec677faef1b8d7f5c3af4bdeeff3⟩,⟨421,0x15ebf7fa7d4bcb3b93c677cf6dfbf96fbf09e22e5a7ebf3a5fcfbf7cfe973f5f969d11e43f7da7f7edbcfb98f27734f4af97fbf5eb⟩,⟨433,0x17c6ff6e1797a67ba9cdb8299cecff2f7bd86df3ff9fb5ff4feeecccdddfcbfeb7e7ff3ed86f7bd3fcdce65076ce577997a7a1dbfd8fb⟩,⟨521,0x17ecfca1f0f9a75e76c1d77bfbfb2ebff7fbe83ffb7485f7ad75ca3ccd6ed6ffe49ffdaddaccf14ebad7be84bb7ff05f7fbff5d37f7f7bae0db9eb967c3e14fcdfb⟩,⟨661,0x1b9ac9fd353cfafff9d9dffb17d7ee6fd5783acb5f7ff65e5b3b6a7994cbef9fdbbdfbde73de4d6a27333915ac9ef39ef7ef76fe7df4ca6795b7369e9bffbeb4d707aafd9dfafa37fee6e7ffd7cf2b2fe4d677⟩,⟨1201,0x1fb7472797ffb79b8fc6e6fadbaf4efba6dcbd7de593afea46e62cfec47aff9b5fbf4362f7db8f71ecbb6ebebf75fff0d9d74fbfbe7fec77fbcfff93d89bf3a5d4ac717cdbe6bc579f91e7ff9e27e7a8f59f6cfa38d4ae973f646f27ffcf7fb8dff9f7f7cbae6c3ffebbf5f5db74de3bc76fbd1b0bf7eb67fd788dfcd19d895fd7269efaf4ed977dcbd76d7d9d8fc767b7ffa7938bb7f⟩,⟨1873,0x1387fbabfd8d1db7cfcfbbfd71fffeef92e62abf65df2230d6e9afb73efff26779a7d7adfff66177ff23e635fcf9e751ebadefdd9d7bb9d3b4ceded7ad66ffef6dfffdbdb53f0b87f5b15c633339367da0f22bd9db9057bbf787a709ffd6f0fbfed1bbf6f3fbded28f333bfffdadbfcb57fdf679f679be79beffab4ff6d6ffff7333c52def7f3dbf762dff7c3daffe439787bf77a8276e6f513c16f9b2733318ea36bf8743f2b6f6fffedbdffd9ad7adedccb72e777ae6efded75e2b9e7cfeb19f13ffba19bffed7af967b993ffdf3b7d65dac3113ee9bf5519d27ddfffe3aff77cfcfb6e2c6ff577f873⟩,
+  ⟨2161,0x1fdb57f6ff0bff6fbf91f7be65e89effb681bebbffeebff135e7fb3db1fd8b967fcd246bdf8f8e3ffd73afe0f91bceb37bdb97fca77cef7d925ba53bddab8cfc9b761f9ef9ff379fbe37f767ae7ee2eff7fbfefb1bdbdeb69fb36fd476d40cfe45f7ebf42fb90a99df3ebdf96dc1dfb2fc9ff76d4bb3ba559ffd726782f5b97cdd6de67a7d8cf5cebcc6f9799edaecfa76bd07993affe6a977374adbbfe4fd37ee0eda7ef5f3ee654277d0bf5fbe89fcc0adb8afdb37e5b5ef6f637dff7fbfdd1df9d79bbfb1f7e7b3fe7de7e1bb64fcc756ef72976926fbdcfb94ffa76f7b35cf627c1fd73afff1c7c7ef5892cff9a746fe36f37f9eb23ff5dfff75f605b7fde45e99f7be27f7dbff43fdbfab6ff⟩,⟨2281,0xdee75bced7e7fee1fa72ebf921c3fe8110d6c5b79cceedcf957f80e8fedfbdeb8f539ea6dfddebbfefdacd5cc1eefef52feac6efbeb8cf3fe476abccf373579fe7b7de797eeddfee176e82b7d67fa85c2c9beff5bffbbbabf56e7fdffefff81f5df3f9fba77eae48b32375ffbdfd3a4fff7dd7098fff2bfdc1ef564ab3bbbcdedeee85dfbbf5ffaf939beaf9b773033bb67d5f6727d7febf77ee85ddedecf7773549abde0eff53ffc643aefbffc972fef7febb133449d5fb977e7f3eebe07ffdffeff9dabf57777ff6bfdf64d0e857f9afb505dba1dfeeddfa79efb79fe7ab3b3ccf55b89ff3cc75f7dd8d5fd2bdfdde0ceacd6fdff75eefed95e72bc75ef7edfc5c07faa7ceddcce7b68dac2205ff0e127f5d397e1dff9fadcf6b9ded⟩,⟨3121,0x7fe36f9ad7f5aff7d737ffcadaff4bfec73e6a9f30c5edfbf9ffccf576efb7a17aeeda73acbf75b543e77ffddf8ccb76af3edf3b9ea79dd9f1bbe5f7a6bf37feadf8faf50ce1fb57ecbf3a4bb07573252e3749c11fe6d2faf7838bb7599ffff6d4767eb2ee9f65737b3fcbb8fb6ef5b68f6fc843f973a3bf72a27ff95ffa6f573ebdf9abbdfecef64b5fe3cff2ffc363bff9fefdfc9ffe96dc569f79b74eb693e318ffbf3edfe9bbc677a21beeda93ff5fad7dc682ca17fff7afff3fb7ceed8bfff38fc73fff46ddcfb7f3ffd7bfffa14d058efad7ebff256ddf6117b98f765fedf3f7fc631f25b5cbb67be5a8eda5ffe4fefdfe7ff71b0ffd3fcf1feb49bdcdfef7567ef5f3abd97fea7ff9153bf7173a7f084fdbc5b6bddb7c774ff37b3a9be5dd35f9b8adbfffe66bb74707bd7d2d9fe20e4bb1d2933ab8374973f4dfab7e1cc2bd7c7ed5ffb3f597be9f763e6ee795e773edf3d5bb4cc7eefffb9f0ab6bbf4d7396ddd7a17b7ddbabccffe7f7ede8c33e559f38dff4bfd6d4fffb3afbfd6bfad67db1ff9⟩,⟨3301,0xfe1d7e7672ef697befd75fffbdfef2833baf5ff96863e9bf5dedbe53a7bf7fc96797decffdffff5d9bf79cee2a7e9cdd2ffc5efe4af7ef976574ffcf1fee3f8fc4fb76fe9f97d8fbb4cbe9bed8ea5cd07c7fccec668cf8bbb2efff60fcf6779fad6cef9dcdd9fff24cd3b8dced9d2b36ffff78abebdbb83934eef7fdff6a52f59c8ff5f3ff9bbf6ab49fb49063f8f40ef7a46f667ef4fbafbffea12bd6ae5fcadb7fdf3bb6ccab3ce633a7b7c379ff1df69ecde2fb6bff8fb95927f9f8bfcbfefce43fd47aff91f3a1eccff8f77f3fbbc7fccde173e27fd78aff09cfdff4ff47e7f926a77c7ff5b7d1ecde5bee3fe7b0fb797319cf354cdb773effb6d4fe9d5af5215fff7d77cbdf99bd897bdc0bc7f1824b7e4b55bf767ff3ebfc4e6bd295bfeffbddcb270776f5f547bfffdb352e6dcec772cc93ffe6ecee7dcdad7e7b9bcfc1bffdd37747cc598dccff8f82ce95c6df65f4cb77c6fa7e5fdbb7c8fc7f1dfe3cffcba9ba7dfbd49fde8ffd2ece5f951dce7bf66ebfffeffcdefa79a4ffbf79729f6deebf65f185a7febd773053dfef7ffebafdf7a5bdd39b9fae1fd⟩,⟨4561,0x1bb98473998af9bfb35ef7eaf59bfda5eeeffbebb8b0f8e24f9e3b6c574bcbff67f3ebc9ed8cd2cd7adffb5ffff5fb691efb5ffcfe3746bdbea7fefdfc54e7aaefb4d37fcefd3577febdef7f7b9f7e537d6daf77fbbc5fbebbfcbdefa7fd27fdfb7fedbef6b755daa655ee5c5f52fdcff7e7dd8bd6a3ad5a48fffdddfb35ef7bb90fffb4db91af79fbcffc4dba4d6dacfdbe3fcde3ae752ef53effcfbdb6cab25fb5e12deebb7dedb8fca56cebeefcd202df97f76e5dee1e2ed7f16dbb364c2f7d37fd7e41b453affddffdfc2b9a46f70dffbd524feafb12feffd2faddd6ce05556d54ae9ed30f9fa997bd37275f86ef3fdfeffe8772effcdffab879f3bfe6544dfdeece4fefffed15fad2b27e25f9eaccae3f5c76eb7ef38b6a54f273ff393ca95b473dfb5db8ebf1d4cd5e7e91f9352d7ea2dfffdfc9cddefec8a99ff73e78757fecffdd3b85ffdfeff3dd87eb93b2f7a657e7c32de5d4aadaaa81cdaeed7d2ffdfd237d5fc92af7fec3bd896750feffeeffd728b609faffb2fbd0c9b376da3fadd1e1dee9dbbfa7ed012cfddf5cda94fc76defb75ded21eb7e9354db6f7cffdf2bdd2b9d71ecff1f6fcd6dac976c8ffcf7e7bd6276cb7ffc2777bdeb37eeefffc496ad715af46ef9fbfcefd2be8e9dea9956eabb5bdf6dffb7eff92ff97def4ff75f7e8f77fbbd6dafb29fbe77bfbdef5ffbab2fdcffb2cb7dd579ca8fefdff95f6f58bb1fcffeb7de25b7ebfffeb7fed7acd2cc6de4f5f3f9bff4f4ba8db71e7c91c7c34775f7fddde96ff66bd5fbdeb37f67d46673886777⟩]
+def cacheKeysNext512 : Array (List Nat) := #[
+  [],[],[0,5,1,2,3,8,4,7,9,17,13,16],[],[0,2,11,1,13,4,7,9,21,3,20,10],[],[],[],[0,1,11,3,21,2,8,4,5,9,6,23,7,10],[],[0,7,3,4,2,1,9,21,11,17,16,30,6,13,23,10],[],
+  [],[],[0,5,1,2,3,7,8,13,4,11],[],[0,4,11,1,7,13,26,8,3,2,17,9,33,6,20,21,16,10],[],[],[],[0,1,2,3,4,8,7,9,11,6,13],[],[0,4,3,2,9,7,1,13,6,8,20,38,29,11,17,19],[],
+  [],[],[0,5,1,3,7,4,28,8,2,9,6,11,15,16,20],[],[0,4,11,1,7,2,13,8,3,9,23,25,6,20,15,10],[],[],[],[0,1,7,2,3,13,4,8,27,5,11,9,21,17,10],[],[0,9,2,1,13,4,7,11,3,21,17,10],[],
+  [],[],[0,5,1,3,4,2,8,15,6,9,13,7,39],[],[0,2,4,1,7,13,6,3,11,9,24,8,21,31,20,15,10],[],[],[],[0,1,7,2,3,4,25,9,11,13],[],[0,4,2,7,1,3,8,9,23,29,6,18,20,13,17,19,21,40,10,16],[],
+  [],[],[0,5,1,3,2,8,7,4,11,21,6,13],[],[0,4,9,2,1,22,7,8,3,24,23,17,12,13,15,36,11,25],[],[],[],[0,1,11,3,13,4,7,2,5,35,6,9,20],[],[0,11,3,4,7,16,1,13,2,8,28,30,25,20,14,6,9,34,21,10],[],
+  [],[],[0,5,1,2,3,4,8,7,6,9,17,16,13],[],[0,2,11,1,13,21,9,7,4,8,3,20,10],[],[],[],[0,1,11,3,4,2,8,13,9,6,23,15,7],[],[0,7,3,4,2,1,9,6,11,17,8,13,10,21],[],
+  [],[],[0,5,1,2,3,7,8,21,4,11,13],[],[0,4,11,1,7,13,8,9,3,2,35,15,6,20,16,10],[],[],[],[0,1,2,3,7,8,4,9,35,11,6,20,13],[],[0,11,3,2,9,7,1,32,4,8,20,29,17,13,34,23],[],
+  [],[],[0,5,1,3,7,4,8,2,9,6,11,16,20],[],[0,4,11,1,7,26,2,13,8,6,3,17,9,23,25,20,31,37,15,10],[],[],[],[0,1,7,2,3,4,8,15,9,11,5,12,21,17,13],[],[0,4,2,1,7,11,3,17,10],[],
+  [],[],[0,5,1,3,8,2,9,13,4,21,11,6,39,7],[],[0,2,4,1,13,7,3,11,9,15,6,20,10],[],[],[],[0,1,7,2,3,21,35,25,9,4,20,11,13],[],[0,11,2,4,7,1,9,3,8,23,29,6,20,17,30,10,16],[],
+  [],[],[0,5,1,3,2,4,8,7,6,11,13],[],[0,4,9,2,1,22,7,26,8,3,6,17,24,23,13,11,31,15,10],[],[],[],[0,1,11,3,4,7,13,2,9,5,6,20,10],[],[0,4,3,7,1,2,8,11,6,21,16,9,25,20,23,17,10],[]]
+
+set_option maxRecDepth 18000
+set_option maxHeartbeats 6000000
+#time theorem validatedCacheNext512 : cacheOK cacheNext512=true := by decide +kernel
+
+#time theorem checkedCachedRowsNext512 :
+    groupedFastOK cacheNext512 120 rowsNext512 cacheKeysNext512=true := by decide +kernel
+
+theorem readyNext512 : groupsOK 120 rowsNext512=true :=
+  groupedFast_sound cacheNext512 120 rowsNext512 cacheKeysNext512 validatedCacheNext512 checkedCachedRowsNext512
+
+#time theorem checkedNext512 :
+    checkCover 512 (sparseCandidates 512 9 factorsNext512 rowsNext512) tailNext512=true := by
+  decide +kernel
+
+theorem next512 (p m j : Nat) (hj : j<512) (hp : NoFactors (25+24*(512+j)))
+    (hm : m%6=2∨m%6=4) : p^3+(25+24*(512+j))≠(25+24*(512+j))^m+p := by
+  exact sparseBlock_excludes p m 512 9 j factorsNext512 rowsNext512 tailNext512 hj hm hp
+    readyNext512 checkedNext512
+
+#print axioms validatedCacheNext512
+#print axioms checkedCachedRowsNext512
+#print axioms readyNext512
+#print axioms checkedNext512
+#print axioms next512
+end CubicInitSparsePhaseBlock
+'
+         7 Killed                  | timeout -k 3s 70s ./lts-research-recovery/toolchain/lean-4.33.1-linux/bin/lean --stdin
+TOOL_EXIT=137 NANOSEC=16440411576

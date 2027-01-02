@@ -1,0 +1,2117 @@
+alue (fun i=> -(tau hL i*lam)) (fun j=>(r j:F)) p)≤_
+  rw [main_arg_center hL r w m C ell p two,error_arg_center hL r lam p,
+    hm.multiply,hm.multiply,mag_neg mag hm]
+  constructor
+  · have h := hm.sum_le ((m:F)*phaseDot hL r p) (phaseDot hL w p)
+    rw [hm.multiply,hm.naturals] at h
+    have u := OrderedRing.mul_le_mul_of_nonneg_left (Preorder.le_of_lt Rcap)
+      (OrderedRing.natCast_nonneg (R:=E) (a:=m))
+    have v := IsPreorder.le_trans _ _ _ h (OrderedAdd.add_le_add u (Preorder.le_of_lt Scap))
+    rw [CommSemiring.mul_comm (mag ell)]
+    exact OrderedRing.mul_le_mul_of_nonneg_right v (hm.nonnegative ell)
+  · rw [CommSemiring.mul_comm (mag lam)]
+    exact OrderedRing.mul_le_mul_of_nonneg_right (Preorder.le_of_lt Rcap) (hm.nonnegative lam)
+
+
+end CubicArchArgumentBridge
+
+namespace CubicCanonicalArchMajorant
+
+open Lean.Grind Std CubicCanonicalArchCapacity CubicArchArgumentBridge CubicFiniteMagnitude
+  CubicExponentialCentering CubicActualCauchyCoefficient CubicDeterminantLimit
+  CubicActualMajorant CubicPermutationMajorant
+open CubicDeterminantConstants (fac)
+open CubicCompletePermutations (completePerms)
+open CubicNumericActualDet (completeChoices)
+open CubicSyntheticRoots (numericDet)
+
+attribute [local instance] Lean.Grind.Semiring.natCast
+
+variable {F E : Type} [Field F] [Field E] [LE E] [LT E] [LawfulOrderLT E]
+  [IsLinearOrder E] [OrderedRing E]
+
+structure ScalarMajorant (realExpo : E→E) : Prop where
+  nonnegative : ∀ x,0≤realExpo x
+  monotone : ∀ x y,x≤y→realExpo x≤realExpo y
+  taylor_upper : ∀ x,0≤x→∀ n,partialExp x n≤realExpo x
+
+def centerW {K L R S : Nat} (m : Nat) (C : F) (cols : Fin (K*L)→Fin R×Fin S)
+    (j : Fin (K*L)) : F :=
+  columnZ (fun j=>(cols j).1.val) (fun j=>(cols j).2.val) m C j
+
+/-- Claimed norm bound is for the literal centered array, with the
+    exact signed permutation count and exact two geometric capacities.
+    The only per-permutation bound still provided is the polynomial
+    weight (the column distribution step). -/
+theorem canonical_centered_arch_bound {K L R S : Nat} (hK : 0<K) (hL : 0<L) (hR : 0<R) (hS : 0<S)
+    (cols : Fin (K*L)→Fin R×Fin S) (hc : Function.Injective cols)
+    (a b : Nat) (ha : 0<a) (hb : 0<b)
+    (shape : (b:Int)^2*((R:Int)*(S:Int))<36*(a:Int)^2*((K:Int)*(L:Int)))
+    (mag : F→E) (hm : Magnitude mag) (exp : F→F) (he : ExpLaws exp)
+    (hTaylor : TaylorHypothesis mag exp) (realExp : E→E) (hr : ScalarMajorant realExp)
+    (m : Nat) (ell lam C : F) (two : (2:F)≠0)
+    (hnat : Function.Injective fun v : Nat=>(v:F))
+    (q V : E) (hq : 1<q) (V0 : 0≤V)
+    (poly : ∀ p∈completePerms (K*L),
+      ((List.finRange (K*L)).map (fun i=>
+        (mag (centerW m C cols (p.fn i)))^(rowDegree i)*(fac (rowDegree i):E)⁻¹)).prod≤V) :
+    q^(gapThreshold (K*L))*mag (numericDet (centeredExpArray hL exp ell lam C 1 1 m cols)
+        (completeChoices F (K*L))) ≤
+      (fac (K*L):E)*(V*(q^160000)^((List.finRange (K*L)).map rowDegree).sum*
+        realExp (q^160000*(mag ell*((m:E)*geometricG a b K L R+geometricG a b K L S)))*
+        realExp (q^(82400*(K*L))*(mag lam*geometricG a b K L R))) := by
+  let rho := q^160000
+  let y0 := q^(82400*(K*L))
+  let P := ((List.finRange (K*L)).map rowDegree).sum
+  let A := fun i : Fin (K*L)=>tau hL i*ell
+  let B := fun i : Fin (K*L)=> -(tau hL i*lam)
+  let r := fun j : Fin (K*L)=>(cols j).1.val
+  let zr := centerW m C cols
+  let G1 : E := geometricG a b K L R
+  let G2 : E := geometricG a b K L S
+  let pm := mag ell*((m:E)*G1+G2)
+  let qm := mag lam*G1
+  let M1 := fun p=>realExp (rho*argNorm mag A zr p)
+  let M2 := fun p=>realExp (y0*argNorm mag B (fun j=>(r j:F)) p)
+  have q0 : 0≤q := Preorder.le_of_lt (Preorder.lt_trans OrderedRing.zero_lt_one hq)
+  have rho0 : 0≤rho := power_nonnegative _ q0 _
+  have y00 : 0≤y0 := power_nonnegative _ q0 _
+  have hM1 : ∀ p,0≤M1 p := fun p=>hr.nonnegative _
+  have hM2 : ∀ p,0≤M2 p := fun p=>hr.nonnegative _
+  have h1 (p) (t : Nat) :
+      partialExp (rho*argNorm mag A zr p) t≤M1 p :=
+    hr.taylor_upper _ (OrderedRing.mul_nonneg rho0 (hm.nonnegative _)) t
+  have h2 (p) (t : Nat) :
+      partialExp (y0*argNorm mag B (fun j=>(r j:F)) p) t≤M2 p :=
+    hr.taylor_upper _ (OrderedRing.mul_nonneg y00 (hm.nonnegative _)) t
+  rw [actual_exponential_matrix hL exp]
+  have h := actual_determinant_weighted_majorant mag hm exp he hTaylor
+    1 A B rowDegree zr (fun j=>(r j:F)) q hq two hnat M1 M2 hM1 h1 h2
+  refine IsPreorder.le_trans _ _ _ h ?_
+  change ((completePerms (K*L)).map (fun p=>prefNorm mag 1 rowDegree zr p*rho^P*M1 p*M2 p)).sum≤
+    (fac (K*L):E)*(V*rho^P*realExp (rho*pm)*realExp (y0*qm))
+  apply perm_sum_uniform
+  intro p hp
+  have cap := actual_argument_capacity mag hm hK hL hR hS cols hc p a b ha hb shape m C ell lam two
+  have mp : M1 p≤realExp (rho*pm) :=
+    hr.monotone _ _ (OrderedRing.mul_le_mul_of_nonneg_left cap.1 rho0)
+  have mq : M2 p≤realExp (y0*qm) :=
+    hr.monotone _ _ (OrderedRing.mul_le_mul_of_nonneg_left cap.2 y00)
+  have pv : prefNorm mag 1 rowDegree zr p≤V := by
+    rw [pref_norm_product mag hm 1 rowDegree zr p hp]
+    simpa only [Semiring.one_mul,zr] using poly p hp
+  have P0 := power_nonnegative rho rho0 P
+  have U0 := OrderedRing.mul_nonneg V0 P0
+  calc
+    _ ≤ V*rho^P*M1 p*M2 p := OrderedRing.mul_le_mul_of_nonneg_right
+      (OrderedRing.mul_le_mul_of_nonneg_right (OrderedRing.mul_le_mul_of_nonneg_right pv P0) (hM1 p))
+      (hM2 p)
+    _ ≤ V*rho^P*realExp (rho*pm)*M2 p := OrderedRing.mul_le_mul_of_nonneg_right
+      (OrderedRing.mul_le_mul_of_nonneg_left mp U0) (hM2 p)
+    _ ≤ _ := OrderedRing.mul_le_mul_of_nonneg_left mq (OrderedRing.mul_nonneg U0 (hr.nonnegative _))
+
+
+end CubicCanonicalArchMajorant
+
+namespace CubicBivariate750ExactLean
+
+open CubicDeterminantConstants (expLo expHi)
+
+def t0 : Rat := 750
+def x0 : Rat := 331/50
+def m0 : Rat := 13300
+def K0 : Rat := 11100
+def L : Rat := 6
+def delta : Rat := 601/200
+def rho : Rat := 129/10
+def mu : Rat := 103/200
+def c0 : Rat := 3953/500
+def r0 : Rat := 53/8
+def s0 : Rat := 22911/200000
+def g : Rat := 1689/10000
+def rPlus : Rat := r0+1/x0
+def sPlus : Rat := s0+L/m0
+def Q0 : Rat := rPlus*sPlus*c0/L
+def logGamma0 : Rat := 889/50
+def logRho0 : Rat := 2557/1000
+def scaleSlack : Rat := 3951/500
+def sigma : Rat := 1-(1-mu)^2/2
+def expCost : Rat := g*L*c0*(rPlus*rho*delta/t0+sPlus*(4+rho*delta/t0/x0))
+
+theorem root_and_first_log_endpoints :
+    expHi 331 50<t0 ∧
+    1<(1000002:Rat)/1000000*(1-1/t0^2) ∧
+    1+1/(3*t0^2)<(1000001:Rat)/1000000 ∧
+    ((1000002:Rat)/1000000)/t0<1/749 ∧
+    3*((1000002:Rat)/1000000)/(1-1/749)<delta := by decide +kernel
+
+theorem lambda_and_gamma_endpoints :
+    3*((1000001:Rat)/1000000)/(1-((1000001:Rat)/1000000)/t0^13)<4 ∧
+    2<t0^15 ∧
+    5/t0^13<1/1000 ∧
+    expHi 889 50<t0^3/8 ∧
+    m0<(3*logGamma0-1/1000)*t0/delta := by decide +kernel
+
+theorem actual_rank_and_ceiling_endpoints :
+    L/c0<r0*s0 ∧ 1<Q0 ∧ Q0<(6*g)^2 ∧ rPlus<7 ∧ sPlus<1 ∧
+    K0<m0*x0/c0 ∧ L/c0+L/(m0*x0)<1 := by decide +kernel
+
+theorem band_and_mu_endpoints :
+    Q0-1+2*sPlus*c0/(L*x0)<8/100 ∧
+    1/(4*(K0-1))<3/100000 ∧
+    315/1000<CubicBivariateTaylor.twentyBandGain ∧
+    1/3<mu ∧ mu<1 ∧ sigma=70591/80000 := by decide +kernel
+
+theorem two_log_radius_endpoints :
+    scaleSlack/(mu*L)=1317/515 ∧
+    rho<expLo 1317 515 ∧ expHi 2557 1000<rho ∧
+    ((67:Rat)/10)/m0 < 1-scaleSlack/c0 ∧ 5*g*L*7/2<20 := by decide +kernel
+
+theorem unbounded_error_endpoints :
+    20<expLo 3 1 ∧ m0<expLo 10 1 ∧ 10<(38/25)*x0 ∧ x0<expLo 2 1 ∧ 4<x0 ∧
+    scaleSlack+3+(2-(67/10)+(38/25))*x0<0 := by decide +kernel
+
+theorem determinant_growth_endpoints :
+    K0<expLo 47 5 ∧ (47/5)+(1/2)<(1/1000)*K0 ∧
+    c0/2*(r0+sPlus/x0)<expLo 3269 1000 ∧ L*K0<expLo 56 5 ∧
+    2*(56/5)/K0+2/(L*K0^2)<21/10000 := by decide +kernel
+
+theorem final_normalized_constants :
+    expCost<13/2 ∧
+    (21/10000)+(477/100)-(315/1000)+(13/2)<(sigma*L-1)*logRho0 ∧
+    (sigma*L-1)*logRho0=(439223561:Rat)/40000000 := by decide +kernel
+
+theorem exact_cube_cutoff : 750^3=421875000 := by decide +kernel
+
+
+theorem exact_six_phase_exponent_gap (K : Nat) (hK : 0<K) :
+    160000*((List.finRange (K*6)).map CubicCanonicalArchCapacity.rowDegree).sum+
+      2061276*K^2=CubicActualMajorant.gapThreshold (K*6) := by
+  let P := ((List.finRange (K*6)).map CubicCanonicalArchCapacity.rowDegree).sum
+  have hp : 2*P=(K-1)*(K*6) :=
+    CubicCanonicalArchCapacity.canonical_total_degree hK (by decide : 0<6)
+  have ep : 160000*P=80000*((K-1)*(K*6)) := by omega
+  have hsub : (K-1).succ=K := by omega
+  have sum : (K-1)*(K*6)+(K*6)=K*(K*6) := by rw [←Nat.succ_mul,hsub]
+  have t : 160000*P+2061276*K^2+80000*(K*6)=70591*(K*6)^2 := by
+    rw [ep]
+    calc
+      _ = 80000*((K-1)*(K*6)+(K*6))+2061276*K^2 := by grind only
+      _ = _ := by rw [sum]; grind only
+  change 160000*P+2061276*K^2=70591*(K*6)^2-80000*(K*6)
+  rw [←t,Nat.add_sub_cancel]
+
+
+end CubicBivariate750ExactLean
+
+
+namespace CubicOrderCore
+
+structure C where
+  a : Int
+  b : Int
+  c : Int
+
+def scalar (n : Int) : C := ⟨n, 0, 0⟩
+
+def add (z w : C) : C := ⟨z.a + w.a, z.b + w.b, z.c + w.c⟩
+
+def sub (z w : C) : C := ⟨z.a - w.a, z.b - w.b, z.c - w.c⟩
+
+def mul (q : Int) (z w : C) : C :=
+  ⟨z.a*w.a - q*(z.b*w.c + z.c*w.b),
+   z.a*w.b + z.b*w.a + z.b*w.c + z.c*w.b - q*z.c*w.c,
+   z.a*w.c + z.b*w.b + z.c*w.a + z.c*w.c⟩
+
+inductive I where | i0 | i1 | i2
+
+def matrix (q : Int) (z : C) : I → I → Int
+  | .i0, .i0 => z.a
+  | .i0, .i1 => -q*z.c
+  | .i0, .i2 => -q*z.b
+  | .i1, .i0 => z.b
+  | .i1, .i1 => z.a + z.c
+  | .i1, .i2 => z.b - q*z.c
+  | .i2, .i0 => z.c
+  | .i2, .i1 => z.b
+  | .i2, .i2 => z.a + z.c
+
+def matrixMul (A B : I → I → Int) (i j : I) : Int :=
+  A i .i0 * B .i0 j + A i .i1 * B .i1 j + A i .i2 * B .i2 j
+
+def norm (q : Int) (z : C) : Int :=
+  z.a * ((z.a+z.c)*(z.a+z.c) - (z.b-q*z.c)*z.b)
+  + q*z.c*(z.b*(z.a+z.c) - (z.b-q*z.c)*z.c)
+  - q*z.b*(z.b*z.b - (z.a+z.c)*z.c)
+
+def adjFirst (q : Int) (z : C) : C :=
+  ⟨(z.a+z.c)*(z.a+z.c) - (z.b-q*z.c)*z.b,
+   (z.b-q*z.c)*z.c - z.b*(z.a+z.c),
+   z.b*z.b - (z.a+z.c)*z.c⟩
+
+theorem eq_fields {x y : C} (ha : x.a=y.a) (hb : x.b=y.b) (hc : x.c=y.c) :
+    x=y := by
+  cases x
+  cases y
+  congr <;> assumption
+
+theorem mul_assoc (q : Int) (x y z : C) :
+    mul q (mul q x y) z = mul q x (mul q y z) := by
+  apply eq_fields <;> simp only [mul] <;> grind
+
+theorem mul_comm (q : Int) (x y : C) : mul q x y=mul q y x := by
+  apply eq_fields <;> simp only [mul] <;> grind
+
+theorem matrix_mul (q : Int) (x y : C) (i j : I) :
+    matrix q (mul q x y) i j = matrixMul (matrix q x) (matrix q y) i j := by
+  cases i <;> cases j <;> simp only [matrix,matrixMul,mul] <;> grind
+
+theorem norm_mul (q : Int) (x y : C) :
+    norm q (mul q x y) = norm q x * norm q y := by
+  simp only [norm,mul]
+  grind
+
+theorem adjugate_check (q : Int) (z : C) :
+    mul q z (adjFirst q z) = scalar (norm q z) := by
+  apply eq_fields <;> simp only [adjFirst,norm,mul,scalar] <;> grind
+
+theorem norm_dvd_of_const_dvd (q : Int) (z : C) (h : q ∣ z.a) : q ∣ norm q z := by
+  obtain ⟨d, hd⟩ := h
+  refine ⟨d*((z.a+z.c)*(z.a+z.c) - (z.b-q*z.c)*z.b)
+   + z.c*(z.b*(z.a+z.c) - (z.b-q*z.c)*z.c)
+   - z.b*(z.b*z.b - (z.a+z.c)*z.c), ?_⟩
+  simp only [norm]
+  grind
+
+theorem residue_mul (q : Int) (x y : C) :
+    q ∣ (mul q x y).a-x.a*y.a := by
+  refine ⟨-(x.b*y.c+x.c*y.b), ?_⟩
+  simp only [mul]
+  grind
+
+theorem cubic_factor (p q : Int) :
+    mul q ⟨p,-1,0⟩ ⟨p*p-1,p,1⟩ = scalar (p*p*p-p+q) := by
+  apply eq_fields <;> simp only [mul,scalar] <;> grind
+
+theorem norm_beta_sign (q s : Int) (h : s=1 ∨ s = -1) :
+    norm q ⟨s,1,0⟩ = -q := by
+  rcases h with h|h <;> rw [h] <;> simp only [norm] <;> grind
+
+theorem norm_common_denominator (q s : Int) (hs : s=1 ∨ s = -1) :
+    norm q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) = q*q := by
+  rw [norm_mul, norm_beta_sign q s hs]
+  simp only [norm]
+  grind
+
+
+
+def pow (q : Int) (z : C) : Nat → C
+  | 0 => scalar 1
+  | n+1 => mul q z (pow q z n)
+
+theorem mul_add (q : Int) (x y z : C) :
+    mul q x (add y z) = add (mul q x y) (mul q x z) := by
+  apply eq_fields <;> simp only [mul,add] <;> grind
+
+theorem mul_sub_left (q : Int) (x y z : C) :
+    mul q (sub x y) z = sub (mul q x z) (mul q y z) := by
+  apply eq_fields <;> simp only [mul,sub] <;> grind
+
+theorem mul_sub_right (q : Int) (x y z : C) :
+    mul q x (sub y z) = sub (mul q x y) (mul q x z) := by
+  apply eq_fields <;> simp only [mul,sub] <;> grind
+
+theorem mul_left_comm (q : Int) (x y z : C) :
+    mul q x (mul q y z) = mul q y (mul q x z) := by
+  rw [← mul_assoc, mul_comm q x y, mul_assoc]
+
+theorem scalar_mul_scalar (q a b : Int) :
+    mul q (scalar a) (scalar b) = scalar (a*b) := by
+  apply eq_fields <;> simp [mul,scalar]
+
+theorem mul_scalar_zero (q : Int) (x : C) :
+    mul q x (scalar 0) = scalar 0 := by
+  apply eq_fields <;> simp [mul,scalar]
+
+theorem sub_self_zero (x : C) : sub x x = scalar 0 := by
+  apply eq_fields <;> simp [sub,scalar]
+
+theorem add_sub_telescope (x y z : C) :
+    add (sub x y) (sub y z) = sub x z := by
+  apply eq_fields <;> simp only [sub,add] <;> grind
+
+theorem sub_sub_cancel (x y : C) : sub x (sub x y)=y := by
+  apply eq_fields <;> simp only [sub] <;> grind
+
+theorem pow_scalar (q a : Int) (n : Nat) :
+    pow q (scalar a) n = scalar (a^n) := by
+  induction n with
+  | zero => simp [pow]
+  | succ n ih =>
+    rw [pow, ih, scalar_mul_scalar, Int.pow_succ]
+    have e : a * a^n = a^n * a := Int.mul_comm _ _
+    rw [e]
+
+theorem norm_pow (q : Int) (x : C) (n : Nat) :
+    norm q (pow q x n) = norm q x ^ n := by
+  induction n with
+  | zero => simp [pow,norm,scalar]
+  | succ n ih =>
+    rw [pow, norm_mul,ih,Int.pow_succ,Int.mul_comm]
+
+theorem difference_of_powers (q : Int) (x y : C) (n : Nat) :
+    ∃ w : C, mul q (sub x y) w = sub (pow q x n) (pow q y n) := by
+  induction n with
+  | zero =>
+    refine ⟨scalar 0, ?_⟩
+    rw [mul_scalar_zero]
+    simp [pow,sub_self_zero]
+  | succ n ih =>
+    obtain ⟨w, hw⟩ := ih
+    refine ⟨add (pow q x n) (mul q y w), ?_⟩
+    rw [mul_add, mul_sub_left, mul_left_comm q (sub x y) y w, hw, mul_sub_right]
+    exact add_sub_telescope _ _ _
+
+theorem int_mul_pow (a b : Int) (m : Nat) : (a*b)^m = a^m*b^m := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [Int.pow_succ, ih, Int.pow_succ, Int.pow_succ]
+    grind
+
+theorem integral_unit_equation (p q s H : Int) (m : Nat)
+    (he : p*p*p-p+q = q^m) (hs : p-s=q*H) :
+    ∃ z : C, mul q ⟨p,-1,0⟩ z = pow q ⟨-s,1,0⟩ m := by
+  obtain ⟨w, hw⟩ := difference_of_powers q (scalar (p-s)) ⟨-s,1,0⟩ m
+  have d : sub (scalar (p-s)) ⟨-s,1,0⟩ = ⟨p,-1,0⟩ := by
+    apply eq_fields <;> simp [sub,scalar]
+  rw [d, pow_scalar] at hw
+  refine ⟨sub (mul q (scalar (H^m)) ⟨p*p-1,p,1⟩) w, ?_⟩
+  rw [mul_sub_right, mul_left_comm, cubic_factor, he, scalar_mul_scalar, hw]
+  have hpow : H^m*q^m = (p-s)^m := by
+    rw [hs, int_mul_pow, Int.mul_comm]
+  rw [hpow, sub_sub_cancel]
+
+theorem norm_p_minus_beta (p q : Int) :
+    norm q ⟨p,-1,0⟩ = p*p*p-p+q := by
+  simp only [norm]
+  grind
+
+theorem neg_pow_even (q : Int) (m : Nat) (hm : m%2=0) :
+    (-q)^m = q^m := by
+  let j := m/2
+  have h : m=2*j := by unfold j; omega
+  have h2 : (-q)^(2:Nat)=q^2 := by grind
+  calc
+    (-q)^m = (-q)^(2*j) := congrArg (fun n : Nat => (-q)^n) h
+    _ = ((-q)^2)^j := Int.pow_mul
+    _ = (q^2)^j := congrArg (fun y : Int => y^j) h2
+    _ = q^(2*j) := Int.pow_mul.symm
+    _ = q^m := congrArg (fun n : Nat => q^n) h.symm
+
+theorem norm_integral_unit (p q s : Int) (m : Nat) (z : C)
+    (hq : q≠0) (he : p*p*p-p+q = q^m) (hs : s=1 ∨ s = -1)
+    (hm : m%2=0) (hz : mul q ⟨p,-1,0⟩ z = pow q ⟨-s,1,0⟩ m) :
+    norm q z=1 := by
+  have hs' : -s=1 ∨ -s = -1 := by rcases hs with h|h <;> omega
+  have h := congrArg (norm q) hz
+  rw [norm_mul,norm_p_minus_beta,he,norm_pow,norm_beta_sign q (-s) hs',neg_pow_even q m hm] at h
+  have hn : q^m ≠ 0 := Int.pow_ne_zero hq
+  apply Int.eq_of_mul_eq_mul_left hn
+  simpa using h
+
+
+
+theorem residue_pow (q : Int) (x : C) (m : Nat) :
+    q ∣ (pow q x m).a - x.a^m := by
+  induction m with
+  | zero => simp [pow, scalar]
+  | succ m ih =>
+    rw [pow, Int.pow_succ]
+    have s := residue_mul q x (pow q x m)
+    have t := Int.dvd_mul_of_dvd_right (b := x.a) ih
+    have e : (mul q x (pow q x m)).a-x.a^m*x.a =
+        ((mul q x (pow q x m)).a-x.a*(pow q x m).a) +
+        x.a*((pow q x m).a-x.a^m) := by grind
+    rw [e]
+    exact Int.dvd_add s t
+
+theorem residue_cancel_sign (q s a z : Int) (hs : s=1 ∨ s = -1)
+    (hsa : q ∣ a-s) (haz : q ∣ a*z-1) : q ∣ z-s := by
+  have h1 := Int.dvd_mul_of_dvd_left (c := z) hsa
+  have h2 := Int.dvd_sub haz h1
+  have eq2 : (a*z-1)-(a-s)*z=s*z-1 := by grind
+  rw [eq2] at h2
+  have h3 := Int.dvd_mul_of_dvd_right (b := s) h2
+  have eq3 : s*(s*z-1)=z-s := by rcases hs with h|h <;> rw [h] <;> grind
+  exact eq3 ▸ h3
+
+theorem residue_integral_unit (p q s : Int) (m : Nat) (z : C)
+    (hs : s=1 ∨ s = -1) (hd : q ∣ p-s) (hm : m%2=0)
+    (hz : mul q ⟨p,-1,0⟩ z = pow q ⟨-s,1,0⟩ m) : q ∣ z.a-s := by
+  have h1 := residue_mul q ⟨p,-1,0⟩ z
+  rw [hz] at h1
+  change q ∣ (pow q ⟨-s,1,0⟩ m).a-p*z.a at h1
+  have h2 := residue_pow q ⟨-s,1,0⟩ m
+  change q ∣ (pow q ⟨-s,1,0⟩ m).a-(-s)^m at h2
+  have signPow : (-s)^m=1 := by
+    rw [neg_pow_even s m hm]
+    rcases hs with h|h
+    · rw [h]; exact Int.one_pow
+    · rw [h,neg_pow_even 1 m hm]; exact Int.one_pow
+  rw [signPow] at h2
+  have h3 := Int.dvd_sub h2 h1
+  have eq3 : ((pow q ⟨-s,1,0⟩ m).a-1) -
+      ((pow q ⟨-s,1,0⟩ m).a-p*z.a) = p*z.a-1 := by grind
+  rw [eq3] at h3
+  exact residue_cancel_sign q s p z.a hs hd h3
+
+theorem residue_of_inverse (q s : Int) (z w : C) (hs : s=1 ∨ s = -1)
+    (hz : q ∣ z.a-s) (hzw : mul q z w = scalar 1) : q ∣ w.a-s := by
+  have d := residue_mul q z w
+  rw [hzw] at d
+  change q ∣ 1-z.a*w.a at d
+  have eq : 0-(1-z.a*w.a)=z.a*w.a-1 := by grind
+  have d0 : q ∣ (0:Int) := Int.dvd_zero _
+  have d1 := Int.dvd_sub d0 d
+  rw [eq] at d1
+  exact residue_cancel_sign q s z.a w.a hs hz d1
+
+theorem norm_unit_shift_dvd (q s : Int) (z : C) (h : q ∣ z.a-s) :
+    q ∣ norm q (sub z (scalar s)) := by
+  exact norm_dvd_of_const_dvd q (sub z (scalar s)) h
+
+
+
+theorem integral_unit_packet (p q s H : Int) (m : Nat)
+    (hq : q≠0) (he : p*p*p-p+q = q^m) (hs : s=1 ∨ s= -1)
+    (hd : p-s=q*H) (hm : m%2=0) :
+    ∃ z w : C, mul q ⟨p,-1,0⟩ z = pow q ⟨-s,1,0⟩ m ∧
+      mul q z w = scalar 1 ∧ norm q z=1 ∧
+      q ∣ norm q (sub z (scalar s)) ∧ q ∣ norm q (sub w (scalar s)) := by
+  obtain ⟨z,hz⟩ := integral_unit_equation p q s H m he hd
+  have n := norm_integral_unit p q s m z hq he hs hm hz
+  let w := adjFirst q z
+  have zw : mul q z w = scalar 1 := by
+    unfold w
+    rw [adjugate_check,n]
+  have zr := residue_integral_unit p q s m z hs ⟨H,hd⟩ hm hz
+  have wr := residue_of_inverse q s z w hs zr zw
+  exact ⟨z,w,hz,zw,n,norm_unit_shift_dvd q s z zr,norm_unit_shift_dvd q s w wr⟩
+
+theorem norm_cleared_denominator (q s : Int) (z : C) (D : Nat)
+    (hs : s=1 ∨ s= -1) :
+    norm q (mul q (pow q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) D) z)
+      = q^(2*D) * norm q z := by
+  rw [norm_mul,norm_pow,norm_common_denominator q s hs,Int.pow_mul]
+  have h : q*q=q^2 := by grind
+  rw [h]
+
+
+end CubicOrderCore
+
+namespace CubicOrderCore
+section ConjugateBridge
+
+variable {F : Type} [Lean.Grind.CommRing F]
+attribute [local instance] Lean.Grind.Ring.intCast
+
+def evalAt (a b c x : F) : F := a+b*x+c*x*x
+
+def symmNorm (a b c s1 s2 s3 : F) : F :=
+  a*a*a
+  +a*a*(b*s1+c*(s1*s1-2*s2))
+  +a*(b*b*s2+b*c*(s1*s2-3*s3)+c*c*(s2*s2-2*s1*s3))
+  +s3*(b*b*b+b*b*c*s1+b*c*c*s2+c*c*c*s3)
+
+theorem product_eval_symmetric (a b c x y z : F) :
+    evalAt a b c x * evalAt a b c y * evalAt a b c z =
+      symmNorm a b c (x+y+z) (x*y+x*z+y*z) (x*y*z) := by
+  unfold evalAt symmNorm
+  grind only
+
+def normFormula (q a b c : F) : F :=
+  a*((a+c)*(a+c)-(b-q*c)*b)
+  +q*c*(b*(a+c)-(b-q*c)*c)
+  -q*b*(b*b-(a+c)*c)
+
+theorem product_eval_cubic (q a b c x y z : F)
+    (h1 : x+y+z=0) (h2 : x*y+x*z+y*z= -1) (h3 : x*y*z= -q) :
+    evalAt a b c x * evalAt a b c y * evalAt a b c z = normFormula q a b c := by
+  rw [product_eval_symmetric,h1,h2,h3]
+  unfold symmNorm normFormula
+  grind only
+
+theorem eval_mul_generic (q a b c d e f x : F) (h : x*x*x-x+q=0) :
+    evalAt (a*d-q*(b*f+c*e)) (a*e+b*d+b*f+c*e-q*c*f)
+      (a*f+b*e+c*d+c*f) x = evalAt a b c x * evalAt d e f x := by
+  have G :
+      evalAt (a*d-q*(b*f+c*e)) (a*e+b*d+b*f+c*e-q*c*f)
+        (a*f+b*e+c*d+c*f) x - evalAt a b c x * evalAt d e f x
+        = -(b*f+c*e+c*f*x)*(x*x*x-x+q) := by unfold evalAt; grind only
+  rw [h,Lean.Grind.Semiring.mul_zero] at G
+  grind only
+
+def evalInt (z : C) (x : F) : F :=
+  evalAt (z.a:F) (z.b:F) (z.c:F) x
+
+theorem evalInt_mul (q : Int) (z w : C) (x : F) (h : x*x*x-x+(q:F)=0) :
+    evalInt (mul q z w) x=evalInt z x * evalInt w x := by
+  simp only [evalInt,mul,Lean.Grind.Ring.intCast_sub,Lean.Grind.Ring.intCast_mul,
+    Lean.Grind.Ring.intCast_add]
+  exact eval_mul_generic _ _ _ _ _ _ _ _ h
+
+theorem evalInt_norm (q : Int) (a : C) (x y z : F)
+    (h1 : x+y+z=0) (h2 : x*y+x*z+y*z= -1) (h3 : x*y*z= -(q:F)) :
+    evalInt a x * evalInt a y * evalInt a z = (norm q a : F) := by
+  simp only [evalInt,norm,Lean.Grind.Ring.intCast_sub,Lean.Grind.Ring.intCast_mul,
+    Lean.Grind.Ring.intCast_add]
+  exact product_eval_cubic _ _ _ _ _ _ _ h1 h2 h3
+
+theorem explicit_cubic_symmetric (q u v w : F)
+    (hc : u*u*u-u=q) (hs : v+w=u) (hp : v*w=u*u-1) :
+    (-u)+v+w=0 ∧ (-u)*v+(-u)*w+v*w= -1 ∧ (-u)*v*w= -q := by
+  grind only
+
+/-- If the same cleared element is evaluated at three roots, its integer
+    norm is the product of the three cleared values. -/
+theorem cleared_minor_norm_product (q s : Int) (D : Nat) (a : C) (x y z d1 d2 d3 : F)
+    (hs : s=1 ∨ s= -1)
+    (h1 : x+y+z=0) (h2 : x*y+x*z+y*z= -1) (h3 : x*y*z= -(q:F))
+    (hx : evalInt (pow q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) D) x*d1=evalInt a x)
+    (hy : evalInt (pow q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) D) y*d2=evalInt a y)
+    (hz : evalInt (pow q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) D) z*d3=evalInt a z) :
+    ((q ^ (2*D) : Int):F)*(d1*d2*d3)=(norm q a:F) := by
+  let den := pow q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) D
+  have dn : norm q den=q^(2*D) := by
+    change norm q (pow q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) D)=q^(2*D)
+    rw [norm_pow,norm_common_denominator q s hs,Int.pow_mul]
+    have sq : q*q=q^2 := by grind only
+    rw [sq]
+  have Hden := evalInt_norm q den x y z h1 h2 h3
+  rw [dn] at Hden
+  rw [←Hden,←evalInt_norm q a x y z h1 h2 h3,←hx,←hy,←hz]
+  change _ = evalInt den x*d1*(evalInt den y*d2)*(evalInt den z*d3)
+  grind only
+
+end ConjugateBridge
+
+section FieldBridge
+
+variable {F : Type} [Lean.Grind.Field F]
+attribute [local instance] Lean.Grind.Ring.intCast
+
+theorem quadratic_three_roots_zero (a b c x y z : F)
+    (hxy : x≠y) (hxz : x≠z) (hyz : y≠z)
+    (hx : evalAt a b c x=0) (hy : evalAt a b c y=0) (hz : evalAt a b c z=0) :
+    a=0 ∧ b=0 ∧ c=0 := by
+  unfold evalAt at hx hy hz
+  have p1 : (x-y)*(b+c*(x+y))=0 := by grind only
+  have p2 : (x-z)*(b+c*(x+z))=0 := by grind only
+  have e1 : b+c*(x+y)=0 := by
+    rcases Lean.Grind.Field.of_mul_eq_zero p1 with h|h
+    · exact False.elim (hxy (by grind only))
+    · exact h
+  have e2 : b+c*(x+z)=0 := by
+    rcases Lean.Grind.Field.of_mul_eq_zero p2 with h|h
+    · exact False.elim (hxz (by grind only))
+    · exact h
+  have p3 : c*(y-z)=0 := by grind only
+  rcases Lean.Grind.Field.of_mul_eq_zero p3 with h|h
+  · grind only
+  · exact False.elim (hyz (by grind only))
+
+theorem norm_num_nonzero_natAbs (q : Int) (a : C) (t v : F)
+    (hf : t*v=(norm q a:F)) (ht : t≠0) (hv : v≠0) :
+    1≤(norm q a).natAbs := by
+  apply Nat.succ_le_of_lt
+  apply Int.natAbs_pos.mpr
+  intro h
+  rw [h,Lean.Grind.Ring.intCast_zero] at hf
+  exact (Lean.Grind.Field.of_mul_eq_zero hf).elim ht hv
+
+end FieldBridge
+
+theorem odd_cubic_ratio_forces_even (q a b : Int) (hq : q%2=1)
+    (h : a*a*a-a*(b*b)=q*(b*b*b)) : a%2=0 ∧ b%2=0 := by
+  have p := congrArg (fun z : Int => z%2) h
+  have ac : (a*a*a)%2=(((a%2)*(a%2))%2)*(a%2)%2 := by
+    rw [Int.mul_emod (a*a) a,Int.mul_emod a a]
+  have bc : (b*b*b)%2=(((b%2)*(b%2))%2)*(b%2)%2 := by
+    rw [Int.mul_emod (b*b) b,Int.mul_emod b b]
+  change (a*a*a-a*(b*b))%2=(q*(b*b*b))%2 at p
+  rw [Int.sub_emod,ac,Int.mul_emod a (b*b),Int.mul_emod b b,Int.mul_emod q (b*b*b),bc,hq] at p
+  have ar : a%2=0 ∨ a%2=1 := by omega
+  have br : b%2=0 ∨ b%2=1 := by omega
+  rcases ar with ea|ea <;> rcases br with eb|eb <;> simp [ea,eb] at p ⊢
+
+/-- A rational root is excluded by homogeneous parity and descent, not by
+    assuming the rational root theorem or using a number-field package. -/
+theorem no_odd_cubic_rational_ratio (q a b : Int) (hq : q%2=1) (hb : b≠0) :
+    a*a*a-a*(b*b)≠q*(b*b*b) := by
+  have aux (n : Nat) : ∀ a b : Int, 0<b.natAbs → b.natAbs=n →
+        a*a*a-a*(b*b)=q*(b*b*b) → False := by
+    induction n using Nat.strongRecOn with
+    | ind n ih =>
+      intro a b bp hn eq
+      obtain ⟨ea,eb⟩ := odd_cubic_ratio_forces_even q a b hq eq
+      let A := a/2
+      let B := b/2
+      have hA : 2*A=a := by dsimp [A]; omega
+      have hB : 2*B=b := by dsimp [B]; omega
+      have hn' : 2*B.natAbs=n := by
+        rw [←hn,←hB,Int.natAbs_mul]
+        rfl
+      have ep := eq
+      rw [←hA,←hB] at ep
+      have eq' : A*A*A-A*(B*B)=q*(B*B*B) := by grind only
+      exact ih B.natAbs (by omega) A B (by omega) rfl eq'
+  intro eq
+  exact aux b.natAbs a b (Int.natAbs_pos.mpr hb) rfl eq
+
+section RootEvalInjective
+
+variable {F : Type} [Lean.Grind.CommRing F]
+attribute [local instance] Lean.Grind.Ring.intCast
+
+theorem no_int_linear_relation_at_odd_cubic_root (q a b : Int) (x : F)
+    (hci : Function.Injective fun a : Int => (a:F))
+    (hq : q%2=1) (hb : b≠0) (hx : x*x*x-x+(q:F)=0) :
+    (a:F)+(b:F)*x≠0 := by
+  intro hl
+  have eq : (a:F)*(a:F)*(a:F)-(a:F)*((b:F)*(b:F)) =
+      (q:F)*((b:F)*(b:F)*(b:F)) := by
+    have hh : ((b:F)*x)*((b:F)*x)*((b:F)*x) -
+        ((b:F)*x)*((b:F)*(b:F))+(q:F)*((b:F)*(b:F)*(b:F))=0 := by
+      grind only
+    have hr : (b:F)*x= -(a:F) := by grind only
+    rw [hr] at hh
+    grind only
+  apply no_odd_cubic_rational_ratio q a b hq hb
+  apply hci
+  simpa only [Lean.Grind.Ring.intCast_sub,Lean.Grind.Ring.intCast_mul] using eq
+
+/-- For every root, quadratic coefficient evaluation has trivial kernel
+    directly. This is stronger than joint injectivity at all three roots. -/
+theorem evalInt_zero_at_odd_cubic_root (q : Int) (z : C) (x : F)
+    (hci : Function.Injective fun a : Int => (a:F))
+    (hq : q%2=1) (hx : x*x*x-x+(q:F)=0)
+    (he : evalInt z x=0) : z=scalar 0 := by
+  by_cases hc : z.c=0
+  · have hl : (z.a:F)+(z.b:F)*x=0 := by
+      simpa only [evalInt,evalAt,hc,Lean.Grind.Ring.intCast_zero,
+        Lean.Grind.Semiring.zero_mul,Lean.Grind.Semiring.add_zero] using he
+    by_cases hb : z.b=0
+    · have ha : z.a=0 := hci (by
+        simpa only [hb,Lean.Grind.Ring.intCast_zero,Lean.Grind.Semiring.zero_mul,
+          Lean.Grind.Semiring.add_zero] using hl)
+      exact eq_fields ha hb hc
+    · exact False.elim (no_int_linear_relation_at_odd_cubic_root q z.a z.b x hci hq hb hx hl)
+  · let L := z.b*z.b-z.a*z.c-z.c*z.c
+    let M := z.a*z.b+z.c*z.c*q
+    have hf : (M:F)+(L:F)*x=0 := by
+      have hid : (z.c:F)*(z.c:F)*(x*x*x-x+(q:F))-
+          ((z.c:F)*x-(z.b:F))*evalInt z x=(M:F)+(L:F)*x := by
+        simp only [M,L,evalInt,evalAt,Lean.Grind.Ring.intCast_add,
+          Lean.Grind.Ring.intCast_sub,Lean.Grind.Ring.intCast_mul]
+        grind only
+      rw [hx,he] at hid
+      grind only
+    by_cases hL : L=0
+    · have hM : M=0 := hci (by
+        simpa only [hL,Lean.Grind.Ring.intCast_zero,Lean.Grind.Semiring.zero_mul,
+          Lean.Grind.Semiring.add_zero] using hf)
+      have sat : z.b*z.b*z.b-z.b*(z.c*z.c)=(-q)*(z.c*z.c*z.c) := by
+        have e : z.b*L+z.c*M =
+            z.b*z.b*z.b-z.b*(z.c*z.c)+q*(z.c*z.c*z.c) := by
+          simp only [L,M]
+          grind only
+        rw [hL,hM] at e
+        grind only
+      exact False.elim (no_odd_cubic_rational_ratio (-q) z.b z.c (by simpa using hq) hc sat)
+    · exact False.elim (no_int_linear_relation_at_odd_cubic_root q M L x hci hq hL hx hf)
+
+theorem evalInt_odd_cubic_injective (q : Int) (x : F)
+    (hci : Function.Injective fun a : Int => (a:F))
+    (hq : q%2=1) (hx : x*x*x-x+(q:F)=0) :
+    Function.Injective (fun z : C => evalInt z x) := by
+  intro a b h
+  change evalInt a x=evalInt b x at h
+  have e : evalInt (sub a b) x=0 := by
+    have s : evalInt (sub a b) x=evalInt a x-evalInt b x := by
+      simp only [evalInt,evalAt,sub,Lean.Grind.Ring.intCast_sub]
+      grind only
+    rw [s,h]
+    grind only
+  have a0 := evalInt_zero_at_odd_cubic_root q (sub a b) x hci hq hx e
+  apply eq_fields
+  · have w := congrArg C.a a0
+    change a.a-b.a=0 at w
+    omega
+  · have w := congrArg C.b a0
+    change a.b-b.b=0 at w
+    omega
+  · have w := congrArg C.c a0
+    change a.c-b.c=0 at w
+    omega
+
+end RootEvalInjective
+
+section SameClearedMinor
+
+variable {F : Type} [Lean.Grind.Field F]
+attribute [local instance] Lean.Grind.Ring.intCast
+
+theorem evalInt_scalar_zero (x : F) : evalInt (scalar 0) x=0 := by
+  simp only [evalInt,scalar,evalAt,Lean.Grind.Ring.intCast_zero,
+    Lean.Grind.Semiring.zero_mul,Lean.Grind.Semiring.add_zero]
+
+/-- A nonzero first evaluation of one cleared minor forces the other two
+    evaluations nonzero and gives the nonzero integer numerator. -/
+theorem one_minor_all_conjugates (q s : Int) (D : Nat) (a : C) (x y z d1 d2 d3 : F)
+    (hci : Function.Injective fun a : Int => (a:F))
+    (hq : q%2=1) (hs : s=1 ∨ s= -1)
+    (hx0 : x*x*x-x+(q:F)=0) (hy0 : y*y*y-y+(q:F)=0) (hz0 : z*z*z-z+(q:F)=0)
+    (h1 : x+y+z=0) (h2 : x*y+x*z+y*z= -1) (h3 : x*y*z= -(q:F))
+    (hx : evalInt (pow q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) D) x*d1=evalInt a x)
+    (hy : evalInt (pow q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) D) y*d2=evalInt a y)
+    (hz : evalInt (pow q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) D) z*d3=evalInt a z)
+    (h01 : d1≠0) :
+    d2≠0 ∧ d3≠0 ∧ 1≤(norm q a).natAbs ∧
+      ((q ^ (2*D) : Int):F)*(d1*d2*d3)=(norm q a:F) := by
+  let B := pow q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) D
+  have hqn : q≠0 := by omega
+  have eqB : norm q B=q^(2*D) := by
+    change norm q (pow q (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) D)=q^(2*D)
+    rw [norm_pow,norm_common_denominator q s hs,Int.pow_mul]
+    have sq : q*q=q^2 := by grind only
+    rw [sq]
+  have hB0 : evalInt B x≠0 := by
+    intro h
+    have e := evalInt_zero_at_odd_cubic_root q B x hci hq hx0 h
+    rw [e] at eqB
+    have t : norm q (scalar 0)=0 := by simp [norm,scalar]
+    rw [t] at eqB
+    exact Int.pow_ne_zero hqn eqB.symm
+  have ha : a≠scalar 0 := by
+    intro h
+    rw [h,evalInt_scalar_zero] at hx
+    exact (Lean.Grind.Field.of_mul_eq_zero hx).elim hB0 h01
+  have h02 : d2≠0 := by
+    intro h
+    rw [h,Lean.Grind.Semiring.mul_zero] at hy
+    exact ha (evalInt_zero_at_odd_cubic_root q a y hci hq hy0 hy.symm)
+  have h03 : d3≠0 := by
+    intro h
+    rw [h,Lean.Grind.Semiring.mul_zero] at hz
+    exact ha (evalInt_zero_at_odd_cubic_root q a z hci hq hz0 hz.symm)
+  have eq := cleared_minor_norm_product q s D a x y z d1 d2 d3 hs h1 h2 h3 hx hy hz
+  refine ⟨h02,h03,norm_num_nonzero_natAbs q a _ _ eq ?_ ?_,eq⟩
+  · intro e
+    exact Int.pow_ne_zero hqn (hci (e.trans (Lean.Grind.Ring.intCast_zero).symm))
+  · intro e
+    rcases Lean.Grind.Field.of_mul_eq_zero e with f|f
+    · exact (Lean.Grind.Field.of_mul_eq_zero f).elim h01 h02
+    · exact h03 f
+
+end SameClearedMinor
+
+structure MinorTerm where
+  coeff : Int
+  uexp : Nat
+  aexp : Nat
+
+def clearTerm (q : Int) (U A B : C) (nmin D : Nat) (t : MinorTerm) : C :=
+  mul q (mul q (mul q (scalar t.coeff) (pow q U t.uexp))
+    (pow q A (t.aexp-nmin))) (pow q B (D-(t.aexp-nmin)))
+
+def clearTermList (q : Int) (U A B : C) (nmin D : Nat) : List MinorTerm → C
+  | [] => scalar 0
+  | t::ts => add (clearTerm q U A B nmin D t) (clearTermList q U A B nmin D ts)
+
+section ClearList
+
+variable {F : Type} [Lean.Grind.CommRing F]
+attribute [local instance] Lean.Grind.Ring.intCast
+
+theorem evalInt_add (z w : C) (x : F) : evalInt (add z w) x=evalInt z x+evalInt w x := by
+  simp only [evalInt,evalAt,add,Lean.Grind.Ring.intCast_add]
+  grind only
+
+theorem evalInt_scalar (a : Int) (x : F) : evalInt (scalar a) x=(a:F) := by
+  simp only [evalInt,evalAt,scalar,Lean.Grind.Ring.intCast_zero,
+    Lean.Grind.Semiring.zero_mul,Lean.Grind.Semiring.add_zero]
+
+theorem evalInt_pow (q : Int) (z : C) (x : F) (hx : x*x*x-x+(q:F)=0) (n : Nat) :
+    evalInt (pow q z n) x=(evalInt z x)^n := by
+  induction n with
+  | zero => simp only [pow,evalInt_scalar,Lean.Grind.Ring.intCast_one,Lean.Grind.Semiring.pow_zero]
+  | succ n ih =>
+    rw [pow,evalInt_mul q _ _ _ hx,ih,Lean.Grind.Semiring.pow_succ]
+    grind only
+
+def termValue (U alpha : F) (t : MinorTerm) : F :=
+  (t.coeff:F)*U^t.uexp*alpha^t.aexp
+
+def termValueList (U alpha : F) : List MinorTerm → F
+  | [] => 0
+  | t::ts => termValue U alpha t+termValueList U alpha ts
+
+theorem clearTerm_eval (q : Int) (U A B : C) (x alpha : F) (nmin D : Nat) (t : MinorTerm)
+    (hx : x*x*x-x+(q:F)=0) (hr : alpha*evalInt B x=evalInt A x)
+    (hl : nmin≤t.aexp) (hh : t.aexp≤nmin+D) :
+    (evalInt B x)^D*termValue (evalInt U x) alpha t =
+      alpha^nmin*evalInt (clearTerm q U A B nmin D t) x := by
+  simp only [termValue,clearTerm,evalInt_mul q _ _ _ hx,evalInt_pow q _ _ hx,evalInt_scalar]
+  let d := t.aexp-nmin
+  have ea : alpha^t.aexp=alpha^nmin*alpha^d := by
+    rw [←Lean.Grind.Semiring.pow_add]
+    have e : nmin+d=t.aexp := by dsimp [d]; omega
+    rw [e]
+  have eb : (evalInt B x)^D=(evalInt B x)^d*(evalInt B x)^(D-d) := by
+    rw [←Lean.Grind.Semiring.pow_add]
+    have e : d+(D-d)=D := by dsimp [d]; omega
+    rw [e]
+  have er : alpha^d*(evalInt B x)^d=(evalInt A x)^d := by
+    rw [←Lean.Grind.CommSemiring.mul_pow,hr]
+  rw [ea,eb]
+  change _ = alpha^nmin*((t.coeff:F)*(evalInt U x)^t.uexp*(evalInt A x)^d*(evalInt B x)^(D-d))
+  rw [←er]
+  grind only
+
+/-- The same numerator C is computed without referring to the evaluation
+    point x or to the associated ratio alpha. -/
+theorem clearTermList_evaluation (q : Int) (U A B : C) (x alpha : F) (nmin D : Nat)
+    (terms : List MinorTerm) (hx : x*x*x-x+(q:F)=0) (hr : alpha*evalInt B x=evalInt A x)
+    (hR : ∀ t∈terms, nmin≤t.aexp ∧ t.aexp≤nmin+D) :
+    (evalInt B x)^D*termValueList (evalInt U x) alpha terms =
+      alpha^nmin*evalInt (clearTermList q U A B nmin D terms) x := by
+  induction terms with
+  | nil => simp only [termValueList,clearTermList,evalInt_scalar,Lean.Grind.Ring.intCast_zero,Lean.Grind.Semiring.mul_zero]
+  | cons t ts ih =>
+    have ⟨hl,hh⟩ := hR t List.mem_cons_self
+    simp only [termValueList,clearTermList,evalInt_add,Lean.Grind.Semiring.left_distrib]
+    rw [clearTerm_eval q U A B x alpha nmin D t hx hr hl hh,
+      ih (fun u hu => hR u (List.mem_cons_of_mem t hu))]
+
+end ClearList
+
+section ClearScaled
+
+variable {F : Type} [Lean.Grind.Field F]
+attribute [local instance] Lean.Grind.Ring.intCast
+
+theorem clearTermList_normalized (q : Int) (U A B : C) (x alpha d : F) (nmin D : Nat)
+    (terms : List MinorTerm) (hx : x*x*x-x+(q:F)=0) (hr : alpha*evalInt B x=evalInt A x)
+    (hA : alpha≠0) (hR : ∀ t∈terms, nmin≤t.aexp ∧ t.aexp≤nmin+D)
+    (hd : termValueList (evalInt U x) alpha terms=alpha^nmin*d) :
+    evalInt (pow q B D) x*d=evalInt (clearTermList q U A B nmin D terms) x := by
+  have e := clearTermList_evaluation q U A B x alpha nmin D terms hx hr hR
+  rw [hd] at e
+  rw [evalInt_pow q B x hx D]
+  have eq : alpha^nmin*((evalInt B x)^D*d-
+      evalInt (clearTermList q U A B nmin D terms) x)=0 := by grind only
+  rcases Lean.Grind.Field.of_mul_eq_zero eq with ha|ha
+  · exact False.elim (hA (Lean.Grind.Field.of_pow_eq_zero _ _ ha))
+  · grind only
+
+end ClearScaled
+
+
+def combineTerms (a b : MinorTerm) : MinorTerm :=
+  ⟨a.coeff*b.coeff,a.uexp+b.uexp,a.aexp+b.aexp⟩
+
+def productTerm : List MinorTerm → MinorTerm
+  | [] => ⟨1,0,0⟩
+  | a::as => combineTerms a (productTerm as)
+
+section DeterminantMonomialNorm
+
+variable {F : Type} [Lean.Grind.Field F]
+attribute [local instance] Lean.Grind.Ring.intCast
+
+theorem termValue_mul (U alpha : F) (a b : MinorTerm) :
+    termValue U alpha (combineTerms a b)=termValue U alpha a*termValue U alpha b := by
+  simp only [termValue,combineTerms,Lean.Grind.Ring.intCast_mul,Lean.Grind.Semiring.pow_add]
+  grind only
+
+theorem termValue_product (U alpha : F) (terms : List MinorTerm) :
+    termValue U alpha (productTerm terms) = (terms.map (termValue U alpha)).prod := by
+  induction terms with
+  | nil =>
+    simp only [termValue,productTerm,List.map_nil,List.prod_nil,Lean.Grind.Ring.intCast_one,
+      Lean.Grind.Semiring.pow_zero,Lean.Grind.Semiring.mul_one]
+  | cons t ts ih =>
+    change termValue U alpha (combineTerms t (productTerm ts)) =
+      termValue U alpha t*(ts.map (termValue U alpha)).prod
+    rw [termValue_mul,ih]
+
+/-- For a finite list of the actual determinant expansion's monomials, this
+    arithmetic theorem constructs one integral numerator and compares the
+    product of the original, unnormalized values at all three roots. -/
+theorem determinant_monomial_norm (q s : Int) (U : C) (nmin D : Nat)
+    (terms : List MinorTerm) (x y z ax ay az dx dy dz : F)
+    (hci : Function.Injective fun a : Int => (a:F))
+    (hq : q%2=1) (hs : s=1 ∨ s= -1)
+    (hx : x*x*x-x+(q:F)=0) (hy : y*y*y-y+(q:F)=0) (hz : z*z*z-z+(q:F)=0)
+    (h1 : x+y+z=0) (h2 : x*y+x*z+y*z= -1) (h3 : x*y*z= -(q:F))
+    (hR : ∀ t∈terms, nmin≤t.aexp ∧ t.aexp≤nmin+D)
+    (hra : ax*evalInt (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) x=evalInt (pow q ⟨-s,1,0⟩ 2) x)
+    (hrb : ay*evalInt (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) y=evalInt (pow q ⟨-s,1,0⟩ 2) y)
+    (hrc : az*evalInt (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) z=evalInt (pow q ⟨-s,1,0⟩ 2) z)
+    (ha : termValueList (evalInt U x) ax terms=ax^nmin*dx)
+    (hb : termValueList (evalInt U y) ay terms=ay^nmin*dy)
+    (hc : termValueList (evalInt U z) az terms=az^nmin*dz)
+    (hne : dx≠0) :
+    let a := clearTermList q U (pow q ⟨-s,1,0⟩ 2) (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) nmin D terms
+    dy≠0 ∧ dz≠0 ∧ 1≤(norm q a).natAbs ∧
+      ((q^(2*D):Int):F)*
+        (termValueList (evalInt U x) ax terms * termValueList (evalInt U y) ay terms *
+          termValueList (evalInt U z) az terms)=(norm q a:F) := by
+  let A := pow q ⟨-s,1,0⟩ 2
+  let B := mul q ⟨0,1,0⟩ ⟨s,1,0⟩
+  let a := clearTermList q U A B nmin D terms
+  have hqn : q≠0 := by omega
+  have ss : -s=1 ∨ -s= -1 := by rcases hs with h|h <;> rw [h] <;> decide
+  have NA : norm q A=q*q := by
+    change norm q (pow q ⟨-s,1,0⟩ 2)=q*q
+    rw [norm_pow,norm_beta_sign q (-s) ss]
+    grind only
+  have NB : norm q B=q*q := norm_common_denominator q s hs
+  have A0 (t : F) (ht : t*t*t-t+(q:F)=0) : evalInt A t≠0 := by
+    intro hh
+    have e := evalInt_zero_at_odd_cubic_root q A t hci hq ht hh
+    rw [e] at NA
+    have nz : norm q (scalar 0)=0 := by simp [norm,scalar]
+    rw [nz] at NA
+    exact Int.mul_ne_zero hqn hqn NA.symm
+  have pn (t alpha : F) (ht : t*t*t-t+(q:F)=0)
+      (h : alpha*evalInt B t=evalInt A t) : alpha≠0 := by
+    intro he
+    rw [he,Lean.Grind.Semiring.zero_mul] at h
+    exact A0 t ht h.symm
+  have c1 := clearTermList_normalized q U A B x ax dx nmin D terms hx hra (pn x ax hx hra) hR ha
+  have c2 := clearTermList_normalized q U A B y ay dy nmin D terms hy hrb (pn y ay hy hrb) hR hb
+  have c3 := clearTermList_normalized q U A B z az dz nmin D terms hz hrc (pn z az hz hrc) hR hc
+  have cp := one_minor_all_conjugates q s D a x y z dx dy dz hci hq hs hx hy hz h1 h2 h3 c1 c2 c3 hne
+  obtain ⟨nz2,nz3,normAbs,normEq⟩ := cp
+  have ap := evalInt_norm q A x y z h1 h2 h3
+  have bp := evalInt_norm q B x y z h1 h2 h3
+  rw [NA] at ap
+  rw [NB] at bp
+  change ax*evalInt B x=evalInt A x at hra
+  change ay*evalInt B y=evalInt A y at hrb
+  change az*evalInt B z=evalInt A z at hrc
+  have e : (ax*ay*az)*((q*q:Int):F) = ((q*q:Int):F) := by
+    calc
+      _ = (ax*ay*az)*(evalInt B x*evalInt B y*evalInt B z) :=
+        congrArg (fun k : F => (ax*ay*az)*k) bp.symm
+      _ = (ax*evalInt B x)*(ay*evalInt B y)*(az*evalInt B z) := by grind only
+      _ = _ := by rw [hra,hrb,hrc,ap]
+  have f : (ax*ay*az-1)*((q*q:Int):F)=0 := by grind only
+  have alphaNorm : ax*ay*az=1 := by
+    rcases Lean.Grind.Field.of_mul_eq_zero f with h|h
+    · grind only
+    · exact False.elim (Int.mul_ne_zero hqn hqn
+        (hci (h.trans (Lean.Grind.Ring.intCast_zero).symm)))
+  have alphaPow : ax^nmin*ay^nmin*az^nmin=1 := by
+    rw [←Lean.Grind.CommSemiring.mul_pow,←Lean.Grind.CommSemiring.mul_pow,alphaNorm,
+      Lean.Grind.Semiring.one_pow]
+  have raw : termValueList (evalInt U x) ax terms*termValueList (evalInt U y) ay terms*
+      termValueList (evalInt U z) az terms=dx*dy*dz := by
+    rw [ha,hb,hc]
+    calc
+      _ = (ax^nmin*ay^nmin*az^nmin)*(dx*dy*dz) := by grind only
+      _ = _ := by rw [alphaPow,Lean.Grind.Semiring.one_mul]
+  refine ⟨nz2,nz3,normAbs,?_⟩
+  rw [raw]
+  exact normEq
+
+end DeterminantMonomialNorm
+
+
+end CubicOrderCore
+
+namespace CubicCanonicalNorm
+
+open Lean.Grind
+attribute [local instance] Lean.Grind.Ring.intCast
+
+def toNormTerm (t : CubicPermutationWindow.MinorTerm) : CubicOrderCore.MinorTerm :=
+  ⟨t.coeff,t.uexp,t.aexp⟩
+
+section FieldBridge
+
+variable {F : Type} [Field F]
+
+theorem converted_term_sum (U alpha : F) (ts : List CubicPermutationWindow.MinorTerm) :
+    CubicOrderCore.termValueList U alpha (ts.map toNormTerm) =
+      (ts.map (CubicPermutationWindow.monomialValue U alpha)).sum := by
+  induction ts with
+  | nil => rfl
+  | cons t ts ih =>
+    simp only [List.map_cons,List.sum_cons,CubicOrderCore.termValueList,CubicOrderCore.termValue,
+      CubicPermutationWindow.monomialValue,toNormTerm,ih]
+
+def signedArrayValue {n : Nat} (coef : Fin n→Fin n→Int) (ell r w : Fin n→Nat)
+    (U alpha : F) (ps : List (CubicPermutationWindow.SignedPermutation n)) : F :=
+  (ps.map (fun p => (p.sign:F)*((List.finRange n).map (fun i =>
+    (coef i (p.fn i):F)*U^(ell i*r (p.fn i))*alpha^(ell i*w (p.fn i)))).prod)).sum
+
+theorem value_is_converted_monomial_sum {n : Nat} (coef : Fin n→Fin n→Int)
+    (ell r w : Fin n→Nat) (U alpha : F) (ps : List (CubicPermutationWindow.SignedPermutation n)) :
+    CubicOrderCore.termValueList U alpha
+      ((ps.map (CubicPermutationWindow.permutationTerm coef ell r w)).map toNormTerm) =
+      signedArrayValue coef ell r w U alpha ps := by
+  rw [converted_term_sum,CubicPermutationWindow.signed_permutation_sum_value]
+  rfl
+
+theorem pow_nonzero_of_nonzero (z : F) (h : z≠0) (n : Nat) : z^n≠0 := by
+  induction n with
+  | zero =>
+    simp only [Semiring.pow_zero]
+    exact Ne.symm Field.zero_ne_one
+  | succ n ih =>
+    rw [Semiring.pow_succ]
+    intro h0
+    rcases Field.of_mul_eq_zero h0 with e|e
+    · exact ih e
+    · exact h e
+
+/-- Exact denominator identity for the literal signed expansion on any
+    injective canonical rectangle restriction. The list of signed
+    permutations is supplied, not identified with Mathlib.det here. -/
+theorem actual_canonical_minor_norm (q s : Int) (U : CubicOrderCore.C)
+    (K L R S : Nat) (coef : Fin (K*L)→Fin (K*L)→Int)
+    (capacityDen capacityNum : Int) (cols : Fin (K*L)→Fin R×Fin S)
+    (ci : Function.Injective cols)
+    (ps : List (CubicPermutationWindow.SignedPermutation (K*L))) (psne : ps≠[])
+    (hK : 0<K) (hL : 0<L) (hR : 0<R) (hS : 0<S)
+    (hA : 0<capacityNum) (hB : 0<capacityDen)
+    (shape : capacityDen^2*((R:Int)*(S:Int))<36*capacityNum^2*((K:Int)*(L:Int)))
+    (x y z ax ay az : F) (hci : Function.Injective fun a : Int=>(a:F))
+    (hq : q%2=1) (hs : s=1 ∨ s= -1)
+    (hx : x*x*x-x+(q:F)=0) (hy : y*y*y-y+(q:F)=0) (hz : z*z*z-z+(q:F)=0)
+    (h1 : x+y+z=0) (h2 : x*y+x*z+y*z= -1) (h3 : x*y*z= -(q:F))
+    (hra : ax*CubicOrderCore.evalInt (CubicOrderCore.mul q ⟨0,1,0⟩ ⟨s,1,0⟩) x=
+      CubicOrderCore.evalInt (CubicOrderCore.pow q ⟨-s,1,0⟩ 2) x)
+    (hrb : ay*CubicOrderCore.evalInt (CubicOrderCore.mul q ⟨0,1,0⟩ ⟨s,1,0⟩) y=
+      CubicOrderCore.evalInt (CubicOrderCore.pow q ⟨-s,1,0⟩ 2) y)
+    (hrc : az*CubicOrderCore.evalInt (CubicOrderCore.mul q ⟨0,1,0⟩ ⟨s,1,0⟩) z=
+      CubicOrderCore.evalInt (CubicOrderCore.pow q ⟨-s,1,0⟩ 2) z) :
+    let e := fun i : Fin (K*L)=>i.val%L
+    let r := fun j : Fin (K*L)=>(cols j).1.val
+    let w := fun j : Fin (K*L)=>(cols j).2.val
+    let dx := signedArrayValue coef e r w (CubicOrderCore.evalInt U x) ax ps
+    let dy := signedArrayValue coef e r w (CubicOrderCore.evalInt U y) ay ps
+    let dz := signedArrayValue coef e r w (CubicOrderCore.evalInt U z) az ps
+    dx≠0 → ∃ D : Nat, ∃ N : Int,
+      capacityDen*(D:Int)<capacityNum*((K:Int)*(L:Int))*(L:Int)*(S:Int) ∧
+      dy≠0 ∧ dz≠0 ∧ 1≤N.natAbs ∧ ((q^(2*D):Int):F)*(dx*dy*dz)=(N:F) := by
+  let e := fun i : Fin (K*L)=>i.val%L
+  let r := fun j : Fin (K*L)=>(cols j).1.val
+  let w := fun j : Fin (K*L)=>(cols j).2.val
+  let dx := signedArrayValue coef e r w (CubicOrderCore.evalInt U x) ax ps
+  let dy := signedArrayValue coef e r w (CubicOrderCore.evalInt U y) ay ps
+  let dz := signedArrayValue coef e r w (CubicOrderCore.evalInt U z) az ps
+  change dx≠0 → ∃ D : Nat, ∃ N : Int,
+    capacityDen*(D:Int)<capacityNum*((K:Int)*(L:Int))*(L:Int)*(S:Int) ∧
+    dy≠0 ∧ dz≠0 ∧ 1≤N.natAbs ∧ ((q^(2*D):Int):F)*(dx*dy*dz)=(N:F)
+  intro dxne
+  have cap := CubicLaurentWindow.canonical_laurent_exponent_window K L R S coef
+    capacityNum capacityDen cols ci ps psne hK hL hR hS hA hB shape
+  obtain ⟨nmin,D,bd,hw⟩ := cap
+  let terms := (ps.map (CubicPermutationWindow.permutationTerm coef e r w)).map toNormTerm
+  have tr : ∀ t∈terms,nmin≤t.aexp ∧ t.aexp≤nmin+D := by
+    intro t mem
+    obtain ⟨k,km,rfl⟩ := List.mem_map.mp mem
+    exact hw k km
+  let A := CubicOrderCore.pow q ⟨-s,1,0⟩ 2
+  have sa : -s=1 ∨ -s= -1 := by rcases hs with hh|hh <;> rw [hh] <;> decide
+  have na : CubicOrderCore.norm q A=q*q := by
+    unfold A
+    rw [CubicOrderCore.norm_pow,CubicOrderCore.norm_beta_sign q (-s) sa]
+    grind only
+  have np := CubicOrderCore.evalInt_norm q A x y z h1 h2 h3
+  rw [na] at np
+  have qn : q≠0 := by omega
+  have rab : ((q*q:Int):F)≠0 := fun z=>Int.mul_ne_zero qn qn (hci
+    (z.trans (Ring.intCast_zero).symm))
+  have ap : CubicOrderCore.evalInt A x≠0 ∧ CubicOrderCore.evalInt A y≠0 ∧
+      CubicOrderCore.evalInt A z≠0 := by
+    constructor
+    · intro ha
+      rw [ha,Semiring.zero_mul,Semiring.zero_mul] at np
+      exact rab np.symm
+    · constructor
+      · intro hb
+        rw [hb,Semiring.mul_zero,Semiring.zero_mul] at np
+        exact rab np.symm
+      · intro hc
+        rw [hc,Semiring.mul_zero] at np
+        exact rab np.symm
+  have bx : ax≠0 := by
+    intro hh
+    rw [hh,Semiring.zero_mul] at hra
+    exact ap.1 hra.symm
+  have byy : ay≠0 := by
+    intro hh
+    rw [hh,Semiring.zero_mul] at hrb
+    exact ap.2.1 hrb.symm
+  have bz : az≠0 := by
+    intro hh
+    rw [hh,Semiring.zero_mul] at hrc
+    exact ap.2.2 hrc.symm
+  let tx := (ax^nmin)⁻¹*dx
+  let ty := (ay^nmin)⁻¹*dy
+  let tz := (az^nmin)⁻¹*dz
+  have xv := value_is_converted_monomial_sum coef e r w (CubicOrderCore.evalInt U x) ax ps
+  have yv := value_is_converted_monomial_sum coef e r w (CubicOrderCore.evalInt U y) ay ps
+  have zv := value_is_converted_monomial_sum coef e r w (CubicOrderCore.evalInt U z) az ps
+  change CubicOrderCore.termValueList (CubicOrderCore.evalInt U x) ax terms=dx at xv
+  change CubicOrderCore.termValueList (CubicOrderCore.evalInt U y) ay terms=dy at yv
+  change CubicOrderCore.termValueList (CubicOrderCore.evalInt U z) az terms=dz at zv
+  have cx : ax^nmin*tx=dx := by
+    unfold tx
+    rw [←Semiring.mul_assoc,Field.mul_inv_cancel (pow_nonzero_of_nonzero ax bx _),Semiring.one_mul]
+  have cy : ay^nmin*ty=dy := by
+    unfold ty
+    rw [←Semiring.mul_assoc,Field.mul_inv_cancel (pow_nonzero_of_nonzero ay byy _),Semiring.one_mul]
+  have cz : az^nmin*tz=dz := by
+    unfold tz
+    rw [←Semiring.mul_assoc,Field.mul_inv_cancel (pow_nonzero_of_nonzero az bz _),Semiring.one_mul]
+  have nz : tx≠0 := by
+    intro t0
+    rw [t0,Semiring.mul_zero] at cx
+    exact dxne cx.symm
+  obtain ⟨nz2,nz3,nn,ne⟩ := CubicOrderCore.determinant_monomial_norm q s U nmin D terms
+    x y z ax ay az tx ty tz hci hq hs hx hy hz h1 h2 h3 tr hra hrb hrc
+    (xv.trans cx.symm) (yv.trans cy.symm) (zv.trans cz.symm) nz
+  refine ⟨D,_,bd,?_,?_,nn,?_⟩
+  · intro zero
+    change dy=0 at zero
+    rw [zero] at cy
+    exact nz2 ((Field.of_mul_eq_zero cy).resolve_left (pow_nonzero_of_nonzero ay byy _))
+  · intro zero
+    change dz=0 at zero
+    rw [zero] at cz
+    exact nz3 ((Field.of_mul_eq_zero cz).resolve_left (pow_nonzero_of_nonzero az bz _))
+  · rw [xv,yv,zv] at ne
+    exact ne
+
+end FieldBridge
+
+
+
+section DeterminantOrientation
+
+variable {F : Type} [Field F]
+
+theorem numeric_det_equals_canonical_expansion {n : Nat} (coef : Fin n→Fin n→Int)
+    (ell r w : Fin n→Nat) (U alpha : F) (ps : List (CubicPermutationWindow.SignedPermutation n)) :
+    CubicSyntheticRoots.numericDet (rawLaurentArray coef ell r w U alpha) (ps.map castSignedChoice)=
+      signedArrayValue coef ell r w U alpha ps := by
+  simp only [CubicSyntheticRoots.numericDet,signedArrayValue,List.map_map,Function.comp_def,
+    column_choice_equals_row_choice,rawLaurentArray]
+
+end DeterminantOrientation
+end CubicCanonicalNorm
+
+
+namespace CubicActualRootValues
+
+open Lean.Grind CubicOrderCore CubicFiniteMagnitude
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F]
+
+theorem eval_int_linear (a : Int) (x : F) : evalInt ⟨a,1,0⟩ x=(a:F)+x := by
+  simp only [evalInt,evalAt,Ring.intCast_one,Ring.intCast_zero,
+    Semiring.one_mul,Semiring.zero_mul,Semiring.add_zero]
+
+theorem eval_int_p_minus (p : Int) (x : F) : evalInt ⟨p,-1,0⟩ x=(p:F)-x := by
+  simp only [evalInt,evalAt,Ring.intCast_neg,Ring.intCast_one,Ring.intCast_zero,
+    Semiring.zero_mul,Semiring.add_zero]
+  grind only
+
+theorem inverse_nat_power (x : F) (n : Nat) : (x⁻¹)^n=(x^n)⁻¹ := by
+  induction n with
+  | zero => simp only [Semiring.pow_zero,Field.inv_one]
+  | succ n ih => simp only [Semiring.pow_succ,Field.inv_mul,ih]
+
+def alphaOne (q : Int) (U : C) (x : F) : F := evalInt (pow q U 3) x
+def alphaTwo (q s : Int) (x : F) : F := (x-(s:F))^3*(-(q:F))⁻¹
+def alphaError (p q : Int) (m : Nat) (x : F) : F := ((p:F)-x)^3*((q:F)^m)⁻¹
+
+theorem alpha_two_cross (q s : Int) (x : F)
+    (hs : s=1∨s= -1) (hx : x*x*x-x+(q:F)=0) (hq : (q:F)≠0) :
+    alphaTwo q s x*evalInt (mul q ⟨0,1,0⟩ ⟨s,1,0⟩) x=evalInt (pow q ⟨-s,1,0⟩ 2) x := by
+  have ss : (s:F)^2=1 := by
+    rcases hs with e|e
+    · rw [e,Ring.intCast_one,Semiring.one_pow]
+    · rw [e,Ring.intCast_neg,Ring.intCast_one]
+      grind only
+  have xsign : ((-s:Int):F)+x=x-(s:F) := by rw [Ring.intCast_neg]; grind only
+  rw [evalInt_mul _ _ _ _ hx,evalInt_pow _ _ _ hx,eval_int_linear,eval_int_linear,
+    eval_int_linear, Ring.intCast_zero,AddCommMonoid.zero_add,xsign]
+  have prod : (x-(s:F))*(x*((s:F)+x))= -(q:F) := by grind only
+  have em : ((-(q:F))⁻¹)*(-(q:F))=1 := Field.inv_mul_cancel (by intro e; apply hq; grind only)
+  unfold alphaTwo
+  calc
+    _ = (x-(s:F))^2*(((-(q:F))⁻¹)*((x-(s:F))*(x*((s:F)+x)))) := by grind only
+    _ = _ := by rw [prod,em,Semiring.mul_one]
+
+theorem unit_at_root (q p s : Int) (m : Nat) (U : C) (x : F)
+    (hx : x*x*x-x+(q:F)=0)
+    (hu : mul q ⟨p,-1,0⟩ U=pow q ⟨-s,1,0⟩ m) :
+    (((p:F)-x)*evalInt U x)=(x-(s:F))^m := by
+  rw [←eval_int_p_minus p x,←evalInt_mul _ _ _ _ hx,hu,evalInt_pow _ _ _ hx,eval_int_linear,
+    Ring.intCast_neg]
+  have e : -(s:F)+x=x-(s:F) := by grind only
+  rw [e]
+
+theorem unit_quotient_at_root (q p s : Int) (m : Nat) (U : C) (x : F)
+    (hx : x*x*x-x+(q:F)=0) (hn : (p:F)-x≠0)
+    (hu : mul q ⟨p,-1,0⟩ U=pow q ⟨-s,1,0⟩ m) :
+    evalInt U x=(x-(s:F))^m*((p:F)-x)⁻¹ := by
+  have h := unit_at_root q p s m U x hx hu
+  have c := Field.mul_inv_cancel hn
+  grind only
+
+theorem norm_alpha_one_values (q : Int) (U : C) (x y z : F)
+    (hU : norm q U=1)
+    (h1 : x+y+z=0) (h2 : x*y+x*z+y*z= -1) (h3 : x*y*z= -(q:F)) :
+    alphaOne q U x*alphaOne q U y*alphaOne q U z=1 := by
+  have p := evalInt_norm q (pow q U 3) x y z h1 h2 h3
+  rw [norm_pow,hU,Int.one_pow,Ring.intCast_one] at p
+  exact p
+
+theorem norm_alpha_two_values (q s : Int) (x y z : F) (hs : s=1∨s= -1)
+    (h1 : x+y+z=0) (h2 : x*y+x*z+y*z= -1) (h3 : x*y*z= -(q:F))
+    (hq : (q:F)≠0) :
+    alphaTwo q s x*alphaTwo q s y*alphaTwo q s z=1 := by
+  have ss : -s=1∨ -s= -1 := by rcases hs with e|e <;> rw [e] <;> decide
+  have p := evalInt_norm q ⟨-s,1,0⟩ x y z h1 h2 h3
+  rw [norm_beta_sign q (-s) ss,Ring.intCast_neg,eval_int_linear,eval_int_linear,eval_int_linear,
+    Ring.intCast_neg] at p
+  have e : ∀ u : F, -(s:F)+u=u-(s:F) := by intro u; grind only
+  simp only [e] at p
+  have hx : (-(q:F))*( -(q:F))⁻¹=1 := Field.mul_inv_cancel (by intro h; apply hq; grind only)
+  unfold alphaTwo
+  calc
+    _ = ((x-(s:F))*(y-(s:F))*(z-(s:F)))^3*((-(q:F))⁻¹)^3 := by
+      simp only [CommSemiring.mul_pow]
+      grind only
+    _ = _ := by rw [←CommSemiring.mul_pow,p,hx,Semiring.one_pow]
+
+theorem ratio_connects_alpha_one (p q s : Int) (m : Nat) (U : C) (x : F)
+    (hx : x*x*x-x+(q:F)=0) (hm : m%2=0)
+    (hu : mul q ⟨p,-1,0⟩ U=pow q ⟨-s,1,0⟩ m) :
+    alphaOne q U x*alphaError p q m x=(alphaTwo q s x)^m := by
+  have powS := congrArg (fun t:F=>t^3) (unit_at_root q p s m U x hx hu)
+  rw [CommSemiring.mul_pow] at powS
+  have sign := congrArg (fun t : Int=>(t:F)) (neg_pow_even q m hm)
+  rw [Ring.intCast_pow,Ring.intCast_neg,Ring.intCast_pow] at sign
+  unfold alphaOne alphaError alphaTwo
+  rw [evalInt_pow _ _ _ hx,CommSemiring.mul_pow,inverse_nat_power,sign]
+  have e : ((x-(s:F))^m)^3=((x-(s:F))^3)^m := by
+    rw [←integer_power_mul,←integer_power_mul,Nat.mul_comm m 3]
+  rw [←e,←powS]
+  grind only
+
+theorem real_alpha_ratio_cross (q s : Int) (u : F)
+    (h : (-u)*(-u)*(-u)-(-u)+(q:F)=0) (hs : s=1∨s= -1) (hq : (q:F)≠0) :
+    alphaTwo q s (-u)*(u*(u-(s:F)))=(u+(s:F))*(u+(s:F)) := by
+  have e := alpha_two_cross q s (-u) hs h hq
+  rw [evalInt_mul _ _ _ _ h,evalInt_pow _ _ _ h,eval_int_linear,eval_int_linear,eval_int_linear,
+    Ring.intCast_zero,AddCommMonoid.zero_add,Ring.intCast_neg] at e
+  grind only
+
+theorem no_ideal_unit_with_values (p q s H : Int) (m : Nat)
+    (hq : q≠0) (he : p*p*p-p+q=q^m) (hs : s=1∨s= -1)
+    (hd : p-s=q*H) (hm : m%2=0) :
+    ∃ U V : C, mul q U V=scalar 1 ∧ norm q U=1 ∧ norm q V=1 ∧
+      (q∣ norm q (sub U (scalar s))) ∧ (q∣ norm q (sub V (scalar s))) ∧
+      ∀ x : F, x*x*x-x+(q:F)=0 →
+        (((p:F)-x)*evalInt U x=(x-(s:F))^m) ∧
+        evalInt U x*evalInt V x=1 ∧
+        alphaOne q U x*alphaError p q m x=(alphaTwo q s x)^m := by
+  obtain ⟨U,V, hu,huv,nU,rU,rV⟩ := integral_unit_packet p q s H m hq he hs hd hm
+  have z := congrArg (norm q) huv
+  rw [norm_mul,nU,Int.one_mul] at z
+  have nV : norm q V=1 := by simpa [norm,scalar] using z
+  refine ⟨U,V,huv,nU,nV,rU,rV,?_⟩
+  intro x hx
+  have qv := congrArg (fun v=>evalInt v x) huv
+  rw [evalInt_mul _ _ _ _ hx,evalInt_scalar,Ring.intCast_one] at qv
+  exact ⟨unit_at_root q p s m U x hx hu,qv,ratio_connects_alpha_one p q s m U x hx hm hu⟩
+
+
+end CubicActualRootValues
+
+
+
+namespace CubicSameActualMinor
+
+open Lean.Grind Std CubicOrderCore CubicActualRootValues CubicCanonicalArchCapacity
+  CubicCanonicalNorm CubicExponentialCentering CubicActualSelectedMinor CubicFiniteMagnitude
+open CubicSyntheticRoots (numericDet pascalChoose)
+open CubicCompletePermutations (completePerms complete_perms_nonempty)
+open CubicNumericActualDet (completeChoices)
+open CubicPermutationMajorant (magnitude_int_cast)
+open CubicArchArgumentBridge (cast_nat_strict)
+
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F]
+
+def canonicalCoef {K L R S : Nat} (m : Nat) (cols : Fin (K*L)→Fin R×Fin S)
+    (i j : Fin (K*L)) : Int :=
+  (pascalChoose ((cols j).1.val*m+(cols j).2.val) (rowDegree i):Int)
+
+noncomputable def minorAt {K L R S : Nat} (hL : 0<L) (q s : Int) (U : C)
+    (m : Nat) (cols : Fin (K*L)→Fin R×Fin S) (x : F) : F :=
+  numericDet (fun i j=>laurentEntry hL pascalChoose (alphaOne q U x) (alphaTwo q s x) m i (cols j))
+    (completeChoices F (K*L))
+
+theorem literal_entry_in_raw_expansion {K L R S : Nat}
+    (hL : 0<L) (m : Nat) (cols : Fin (K*L)→Fin R×Fin S) (A B : F) (i j : Fin (K*L)) :
+    laurentEntry hL pascalChoose A B m i (cols j) =
+      rawLaurentArray (canonicalCoef m cols) rowPhase (fun j=>(cols j).1.val) (fun j=>(cols j).2.val)
+        A B i j := by
+  simp only [laurentEntry,rawLaurentArray,canonicalCoef,decodeRow,rowDegree,rowPhase,Ring.intCast_natCast,
+    CommSemiring.mul_pow]
+  rw [←integer_power_mul,←integer_power_mul,Nat.mul_comm (cols j).1.val (i.val%L),
+    Nat.mul_comm (cols j).2.val (i.val%L),Semiring.mul_assoc]
+
+theorem equivalent_signed_minor_at {K L R S : Nat} (hL : 0<L) (q s : Int) (U : C)
+    (m : Nat) (cols : Fin (K*L)→Fin R×Fin S) (x : F) :
+    minorAt hL q s U m cols x =
+      signedArrayValue (canonicalCoef m cols) rowPhase (fun j=>(cols j).1.val) (fun j=>(cols j).2.val)
+        (alphaOne q U x) (alphaTwo q s x) (completePerms (K*L)) := by
+  unfold minorAt
+  simp only [literal_entry_in_raw_expansion hL m cols]
+  exact numeric_det_equals_canonical_expansion (canonicalCoef m cols) rowPhase
+    (fun j=>(cols j).1.val) (fun j=>(cols j).2.val) (alphaOne q U x) (alphaTwo q s x)
+    (completePerms (K*L))
+
+/-- The three values are now identified with the actual determinant,
+    for the same selected columns and the complete signed list. -/
+theorem exact_same_minor_norm {K L R S : Nat} (hK : 0<K) (hL : 0<L) (hR : 0<R) (hS : 0<S)
+    (q s : Int) (U : C) (m : Nat) (cols : Fin (K*L)→Fin R×Fin S) (ci : Function.Injective cols)
+    (a b : Int) (ha : 0<a) (hb : 0<b)
+    (shape : b^2*((R:Int)*(S:Int))<36*a^2*((K:Int)*(L:Int)))
+    (x y z : F) (hci : Function.Injective fun v : Int=>(v:F))
+    (hq0 : (q:F)≠0) (hq : q%2=1) (hs : s=1∨s= -1)
+    (hx : x*x*x-x+(q:F)=0) (hy : y*y*y-y+(q:F)=0) (hz : z*z*z-z+(q:F)=0)
+    (hs1 : x+y+z=0) (hs2 : x*y+x*z+y*z= -1) (hs3 : x*y*z= -(q:F))
+    (nz : minorAt hL q s U m cols x≠0) :
+    ∃ D : Nat, ∃ N : Int, b*(D:Int)<a*((K:Int)*(L:Int))*(L:Int)*(S:Int) ∧
+      minorAt hL q s U m cols y≠0 ∧ minorAt hL q s U m cols z≠0 ∧ 1≤N.natAbs ∧
+      ((q^(2*D):Int):F)*(minorAt hL q s U m cols x*minorAt hL q s U m cols y*
+        minorAt hL q s U m cols z)=(N:F) := by
+  simp only [equivalent_signed_minor_at hL q s U m cols] at nz ⊢
+  have h := actual_canonical_minor_norm q s (pow q U 3) K L R S (canonicalCoef m cols) b a
+    cols ci (completePerms (K*L)) (complete_perms_nonempty (K*L)) hK hL hR hS ha hb shape
+    x y z (alphaTwo q s x) (alphaTwo q s y) (alphaTwo q s z) hci hq hs hx hy hz hs1 hs2 hs3
+    (alpha_two_cross q s x hs hx hq0) (alpha_two_cross q s y hs hy hq0)
+    (alpha_two_cross q s z hs hz hq0)
+  exact h nz
+
+variable {E : Type} [Field E] [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E]
+
+/-- Real norm lower bound of the exact same minors, in multiplicative
+    form, with no real logarithm, integer-root oracle or class group. -/
+theorem same_minor_magnitude_lower {K L R S : Nat} (hK : 0<K) (hL : 0<L) (hR : 0<R) (hS : 0<S)
+    (q : Nat) (s : Int) (U : C) (m : Nat) (cols : Fin (K*L)→Fin R×Fin S) (ci : Function.Injective cols)
+    (a b : Nat) (ha : 0<a) (hb : 0<b)
+    (shape : (b:Int)^2*((R:Int)*(S:Int))<36*(a:Int)^2*((K:Int)*(L:Int)))
+    (x y z : F) (hci : Function.Injective fun v : Int=>(v:F))
+    (hq0 : (q:F)≠0) (hq : (q:Int)%2=1) (hs : s=1∨s= -1)
+    (hx : x*x*x-x+(q:F)=0) (hy : y*y*y-y+(q:F)=0) (hz : z*z*z-z+(q:F)=0)
+    (hs1 : x+y+z=0) (hs2 : x*y+x*z+y*z= -1) (hs3 : x*y*z= -(q:F))
+    (nz : minorAt hL q s U m cols x≠0) (mag : F→E) (hm : Magnitude mag) :
+    ∃ D : Nat, b*D<a*(K*L)*L*S ∧
+      minorAt hL q s U m cols y≠0 ∧ minorAt hL q s U m cols z≠0 ∧
+      1≤(q:E)^(2*D)*(mag (minorAt hL q s U m cols x)*mag (minorAt hL q s U m cols y)*
+        mag (minorAt hL q s U m cols z)) := by
+  have hqI : ((q:Int):F)≠0 := by simpa only [Ring.intCast_natCast] using hq0
+  have hxI : x*x*x-x+((q:Int):F)=0 := by simpa only [Ring.intCast_natCast] using hx
+  have hyI : y*y*y-y+((q:Int):F)=0 := by simpa only [Ring.intCast_natCast] using hy
+  have hzI : z*z*z-z+((q:Int):F)=0 := by simpa only [Ring.intCast_natCast] using hz
+  have hs3I : x*y*z= -((q:Int):F) := by simpa only [Ring.intCast_natCast] using hs3
+  obtain ⟨D,N,cap,yne,zne,nabs,e⟩ := exact_same_minor_norm hK hL hR hS q s U m cols ci a b
+    (by omega) (by omega) shape x y z hci hqI hq hs hxI hyI hzI hs1 hs2 hs3I nz
+  refine ⟨D,?_,yne,zne,?_⟩
+  · apply Int.ofNat_lt.mp
+    simpa only [Int.natCast_mul] using cap
+  · have v := congrArg mag e
+    simp only [hm.multiply,Ring.intCast_pow,Ring.intCast_natCast,magnitude_pow mag hm,hm.naturals,
+      magnitude_int_cast mag hm] at v
+    rw [v,←Semiring.natCast_one]
+    rcases Nat.lt_or_eq_of_le nabs with h|h
+    · exact Preorder.le_of_lt (cast_nat_strict h)
+    · rw [h]
+      exact IsPreorder.le_refl _
+
+
+end CubicSameActualMinor
+
+
+
+namespace CubicCenterNormCancellation
+
+open Lean.Grind Std CubicExponentialCentering CubicFiniteMagnitude
+attribute [local instance] Lean.Grind.Semiring.natCast
+
+variable {F : Type} [Field F]
+
+def columnCenter (L m Rsum Wsum : Nat) (ell lam : F) : F :=
+  phaseAvg L*((Rsum:F)*((m:F)*ell-lam)+(Wsum:F)*ell)
+
+theorem squared_center_factor (L m Rsum Wsum : Nat) (hL : 0<L) (ell lam : F)
+    (exp : F→F) (he : ExpLaws exp) (two : (2:F)≠0) :
+    (exp (columnCenter L m Rsum Wsum ell lam))^2=
+      (exp ((m:F)*ell-lam))^((L-1)*Rsum)*(exp ell)^((L-1)*Wsum) := by
+  rw [pow_exp exp he,pow_exp exp he,pow_exp exp he,←he.add]
+  apply congrArg exp
+  have d : (2:F)*phaseAvg L=(L:F)-1 := by
+    unfold phaseAvg
+    have inv := Field.mul_inv_cancel two
+    grind only
+  have castSub : ((L-1:Nat):F)=(L:F)-1 := by
+    have l : L-1+1=L := by omega
+    have t := congrArg (fun k : Nat=>(k:F)) l
+    rw [Semiring.natCast_add,Semiring.natCast_one] at t
+    grind only
+  simp only [Semiring.natCast_mul,castSub,Semiring.natCast_eq_ofNat 2]
+  unfold columnCenter
+  grind only
+
+theorem three_centers_square (L m Rsum Wsum : Nat) (hL : 0<L) (two : (2:F)≠0)
+    (ell1 ell2 ell3 lam1 lam2 lam3 : F)
+    (exp : F→F) (he : ExpLaws exp)
+    (h1 : exp ((m:F)*ell1-lam1)*exp ((m:F)*ell2-lam2)*exp ((m:F)*ell3-lam3)=1)
+    (h2 : exp ell1*exp ell2*exp ell3=1) :
+    (exp (columnCenter L m Rsum Wsum ell1 lam1)*
+      exp (columnCenter L m Rsum Wsum ell2 lam2)*
+      exp (columnCenter L m Rsum Wsum ell3 lam3))^2=1 := by
+  simp only [CommSemiring.mul_pow,squared_center_factor L m Rsum Wsum hL _ _ exp he two]
+  let n := (L-1)*Rsum
+  let t := (L-1)*Wsum
+  have e : ((exp ((m:F)*ell1-lam1)*exp ((m:F)*ell2-lam2)*exp ((m:F)*ell3-lam3))^n)*
+    ((exp ell1*exp ell2*exp ell3)^t)=1 := by rw [h1,h2,Semiring.one_pow,Semiring.one_pow,Semiring.one_mul]
+  simp only [CommSemiring.mul_pow] at e
+  dsimp only [n,t] at e
+  grind only
+
+variable {E : Type} [Field E] [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E]
+
+theorem mag_square_one (mag : F→E) (hm : Magnitude mag) (z : F) (h : z^2=1) :
+    mag z=1 := by
+  have t := congrArg mag h
+  rw [magnitude_pow mag hm,hm.one] at t
+  have p := hm.nonnegative z
+  have one := OrderedRing.zero_lt_one (R:=E)
+  have c : mag z+1≠0 := by grind only
+  have f := Field.mul_inv_cancel c
+  grind only
+
+theorem triple_center_factors_mag_one (L m Rsum Wsum : Nat) (hL : 0<L) (two : (2:F)≠0)
+    (ell1 ell2 ell3 lam1 lam2 lam3 : F)
+    (exp : F→F) (he : ExpLaws exp)
+    (h1 : exp ((m:F)*ell1-lam1)*exp ((m:F)*ell2-lam2)*exp ((m:F)*ell3-lam3)=1)
+    (h2 : exp ell1*exp ell2*exp ell3=1) (mag : F→E) (hm : Magnitude mag) :
+    mag (exp (columnCenter L m Rsum Wsum ell1 lam1))*
+      mag (exp (columnCenter L m Rsum Wsum ell2 lam2))*
+      mag (exp (columnCenter L m Rsum Wsum ell3 lam3))=1 := by
+  have e := mag_square_one mag hm _ (three_centers_square L m Rsum Wsum hL two _ _ _ _ _ _ exp he h1 h2)
+  simpa only [hm.multiply] using e
+
+theorem centered_norm_product
+    (d1 d2 d3 f1 f2 f3 c1 c2 c3 : F) (mag : F→E) (hm : Magnitude mag)
+    (h1 : d1=c1*f1) (h2 : d2=c2*f2) (h3 : d3=c3*f3)
+    (h : mag c1*mag c2*mag c3=1) :
+    mag d1*mag d2*mag d3=mag f1*mag f2*mag f3 := by
+  rw [h1,h2,h3,hm.multiply,hm.multiply,hm.multiply]
+  grind only
+
+
+end CubicCenterNormCancellation
+
+
+
+namespace CubicConcreteLogAlgebra
+
+open Lean.Grind CubicActualRootValues CubicOrderCore CubicExponentialCentering
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+variable {F : Type} [Field F]
+
+theorem exp_value_nonzero (exp : F→F) (he : ExpLaws exp) (u : F) : exp u≠0 := by
+  have e : u+(-u)=0 := by grind only
+  have h := he.add u (-u)
+  rw [e,he.zero] at h
+  intro z
+  rw [z,Semiring.zero_mul] at h
+  exact Field.zero_ne_one h.symm
+
+theorem exp_minus (exp : F→F) (he : ExpLaws exp) (u : F) : exp (-u)=(exp u)⁻¹ := by
+  have e : u+(-u)=0 := by grind only
+  have h := he.add u (-u)
+  rw [e,he.zero] at h
+  have c := Field.mul_inv_cancel (exp_value_nonzero exp he u)
+  grind only
+
+theorem exp_diff (exp : F→F) (he : ExpLaws exp) (u v : F) : exp (u-v)=exp u*(exp v)⁻¹ := by
+  have e : u-v=u+(-v) := by grind only
+  rw [e,he.add,exp_minus exp he]
+
+def smallEll (log : F→F) (s x : F) : F :=
+  2*log (1-s*x⁻¹)-log (1+s*x⁻¹)
+
+def smallLambda (log : F→F) (p x correction : F) : F :=
+  3*log (1-x*p⁻¹)+correction
+
+theorem explode_small_ell (exp log : F→F) (he : ExpLaws exp) (s x : F)
+    (hl1 : exp (log (1-s*x⁻¹))=1-s*x⁻¹)
+    (hl2 : exp (log (1+s*x⁻¹))=1+s*x⁻¹) :
+    exp (smallEll log s x)=(1-s*x⁻¹)^2*(1+s*x⁻¹)⁻¹ := by
+  unfold smallEll
+  rw [exp_diff exp he,Semiring.ofNat_eq_natCast 2,←pow_exp exp he,hl1,hl2]
+
+theorem root_shifts_nonzero (q s : Int) (x : F) (hq : (q:F)≠0)
+    (hs : s=1∨s= -1) (hx : x*x*x-x+(q:F)=0) :
+    x≠0 ∧ x-(s:F)≠0 ∧ x+(s:F)≠0 := by
+  have ss : (s:F)*(s:F)=1 := by
+    rcases hs with e|e
+    · rw [e,Ring.intCast_one,Semiring.one_mul]
+    · rw [e,Ring.intCast_neg,Ring.intCast_one]
+      grind only
+  refine ⟨?_,?_,?_⟩
+  · intro e
+    rw [e] at hx
+    exact hq (by grind only)
+  · intro e
+    have ex : x=(s:F) := by grind only
+    rw [ex] at hx
+    exact hq (by grind only)
+  · intro e
+    have ex : x= -(s:F) := by grind only
+    rw [ex] at hx
+    exact hq (by grind only)
+
+theorem log_unit_second_equals_alpha (q s : Int) (x : F)
+    (hq : (q:F)≠0) (hs : s=1∨s= -1) (hx : x*x*x-x+(q:F)=0)
+    (exp log : F→F) (he : ExpLaws exp)
+    (hl1 : exp (log (1-(s:F)*x⁻¹))=1-(s:F)*x⁻¹)
+    (hl2 : exp (log (1+(s:F)*x⁻¹))=1+(s:F)*x⁻¹) :
+    exp (smallEll log (s:F) x)=alphaTwo q s x := by
+  obtain ⟨x0,xm,xp⟩ := root_shifts_nonzero q s x hq hs hx
+  have X := Field.mul_inv_cancel x0
+  have e := alpha_two_cross q s x hs hx hq
+  rw [evalInt_mul _ _ _ _ hx,evalInt_pow _ _ _ hx,eval_int_linear,eval_int_linear,eval_int_linear,
+    Ring.intCast_zero,AddCommMonoid.zero_add,Ring.intCast_neg] at e
+  have cross : alphaTwo q s x*(x*(x+(s:F)))=(x-(s:F))^2 := by
+    have hpp : (s:F)+x=x+(s:F) := by grind only
+    have hmp : -(s:F)+x=x-(s:F) := by grind only
+    rwa [hpp,hmp] at e
+  have h1 : (1-(s:F)*x⁻¹)*x=x-(s:F) := by grind only
+  have h2 : (1+(s:F)*x⁻¹)*x=x+(s:F) := by grind only
+  have lm : 1+(s:F)*x⁻¹≠0 := by
+    intro z
+    rw [z,Semiring.zero_mul] at h2
+    exact xp h2.symm
+  have L := Field.mul_inv_cancel lm
+  rw [explode_small_ell exp log he _ _ hl1 hl2]
+  have m : (1-(s:F)*x⁻¹)^2*(1+(s:F)*x⁻¹)⁻¹*(x*(x+(s:F)))=(x-(s:F))^2 := by
+    rw [←h2,←h1,CommSemiring.mul_pow]
+    grind only
+  have ne : x*(x+(s:F))≠0 := fun e=>(Field.of_mul_eq_zero e).elim x0 xp
+  have p := Field.mul_inv_cancel ne
+  grind only
+
+theorem log_error_equals_alpha_error (p q : Int) (m : Nat) (x c : F) (p0 : (p:F)≠0)
+    (exp log : F→F) (he : ExpLaws exp)
+    (hl : exp (log (1-x*(p:F)⁻¹))=1-x*(p:F)⁻¹)
+    (hc : exp c=(p:F)^3*((q:F)^m)⁻¹) :
+    exp (smallLambda log (p:F) x c)=alphaError p q m x := by
+  unfold smallLambda alphaError
+  rw [he.add,Semiring.ofNat_eq_natCast 3,←pow_exp exp he,hl,hc]
+  have P := Field.mul_inv_cancel p0
+  have t : (1-x*(p:F)⁻¹)*(p:F)=(p:F)-x := by grind only
+  rw [←Semiring.mul_assoc,←CommSemiring.mul_pow,t]
+
+theorem log_ratio_equals_alpha_one (p q s : Int) (m : Nat) (U : C) (x ell lam : F)
+    (exp : F→F) (he : ExpLaws exp) (hx : x*x*x-x+(q:F)=0) (even : m%2=0)
+    (hu : mul q ⟨p,-1,0⟩ U=pow q ⟨-s,1,0⟩ m)
+    (h1 : exp ell=alphaTwo q s x) (h2 : exp lam=alphaError p q m x) :
+    exp ((m:F)*ell-lam)=alphaOne q U x := by
+  rw [exp_diff exp he,←pow_exp exp he,h1,h2]
+  have h := ratio_connects_alpha_one p q s m U x hx even hu
+  have q := Field.mul_inv_cancel (exp_value_nonzero exp he lam)
+  rw [h2] at q
+  grind only
+
+
+end CubicConcreteLogAlgebra
+
+
+namespace CubicClosedNormLink
+
+open Lean.Grind Std CubicSameActualMinor CubicCenterNormCancellation CubicActualRootValues
+  CubicExponentialCentering CubicFiniteMagnitude CubicCanonicalArchCapacity
+open CubicOrderCore (C norm)
+open CubicNumericActualDet (completeChoices)
+open CubicSyntheticRoots (numericDet)
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F E : Type} [Field F] [Field E] [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E]
+
+noncomputable def centeredAt {K L R S : Nat} (hL : 0<L) (exp : F→F) (ell lam ctr : F)
+    (m : Nat) (cols : Fin (K*L)→Fin R×Fin S) : F :=
+  numericDet (centeredExpArray hL exp ell lam ctr 1 1 m cols) (completeChoices F (K*L))
+
+def rTotal {K L R S : Nat} (cols : Fin (K*L)→Fin R×Fin S) : Nat :=
+  ((List.finRange (K*L)).map (fun j=>(cols j).1.val)).sum
+
+def wTotal {K L R S : Nat} (cols : Fin (K*L)→Fin R×Fin S) : Nat :=
+  ((List.finRange (K*L)).map (fun j=>(cols j).2.val)).sum
+
+theorem nat_total_cast {I : Type} (xs : List I) (v : I→Nat) :
+    (((xs.map v).sum:Nat):F)=(xs.map (fun i=>(v i:F))).sum := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.sum_nil,Semiring.natCast_zero]
+  | cons j js ih => simp only [List.map_cons,List.sum_cons,Semiring.natCast_add,ih]
+
+theorem same_minor_exact_center_prefactor {K L R S : Nat} (hL : 0<L)
+    (q : Nat) (s : Int) (U : C) (m : Nat) (cols : Fin (K*L)→Fin R×Fin S)
+    (x ell lam ctr : F) (exp : F→F) (he : ExpLaws exp)
+    (two : (2:F)≠0) (hnat : Function.Injective fun t : Nat=>(t:F))
+    (h1 : exp ((m:F)*ell-lam)=alphaOne q U x) (h2 : exp ell=alphaTwo q s x) :
+    minorAt hL q s U m cols x =
+      exp (columnCenter L m (rTotal cols) (wTotal cols) ell lam)*centeredAt hL exp ell lam ctr m cols := by
+  unfold minorAt centeredAt columnCenter rTotal wTotal
+  rw [←h1,←h2,centered_exponential_determinant hL exp he ell lam ctr m cols two hnat]
+  simp only [nat_total_cast]
+
+/-- The lower bound for the product of all three *centered analytic*
+    determinant values, with the same chosen columns and integer
+    denominator. The three prefactors are cancelled in magnitude by
+    squaring first; no branch claim for the sum of logarithms is used. -/
+theorem same_centered_minor_norm_lower {K L R S : Nat}
+    (hK : 0<K) (hL : 0<L) (hR : 0<R) (hS : 0<S)
+    (q : Nat) (s : Int) (U : C) (m : Nat) (cols : Fin (K*L)→Fin R×Fin S) (ci : Function.Injective cols)
+    (a b : Nat) (ha : 0<a) (hb : 0<b)
+    (shape : (b:Int)^2*((R:Int)*(S:Int))<36*(a:Int)^2*((K:Int)*(L:Int)))
+    (x y z : F) (hci : Function.Injective fun v : Int=>(v:F))
+    (hq0 : (q:F)≠0) (hq : (q:Int)%2=1) (hs : s=1∨s= -1)
+    (hx : x*x*x-x+(q:F)=0) (hy : y*y*y-y+(q:F)=0) (hz : z*z*z-z+(q:F)=0)
+    (hs1 : x+y+z=0) (hs2 : x*y+x*z+y*z= -1) (hs3 : x*y*z= -(q:F))
+    (hU : norm q U=1) (nz : minorAt hL q s U m cols x≠0)
+    (ell1 ell2 ell3 lam1 lam2 lam3 C : F)
+    (exp : F→F) (he : ExpLaws exp) (mag : F→E) (hm : Magnitude mag)
+    (two : (2:F)≠0) (hnat : Function.Injective fun t : Nat=>(t:F))
+    (l1 : exp ((m:F)*ell1-lam1)=alphaOne q U x)
+    (l2 : exp ((m:F)*ell2-lam2)=alphaOne q U y)
+    (l3 : exp ((m:F)*ell3-lam3)=alphaOne q U z)
+    (t1 : exp ell1=alphaTwo q s x)
+    (t2 : exp ell2=alphaTwo q s y)
+    (t3 : exp ell3=alphaTwo q s z) :
+    ∃ D : Nat,b*D<a*(K*L)*L*S ∧
+      1≤(q:E)^(2*D)*(mag (centeredAt hL exp ell1 lam1 C m cols)*
+        mag (centeredAt hL exp ell2 lam2 C m cols)*
+        mag (centeredAt hL exp ell3 lam3 C m cols)) := by
+  obtain ⟨D,cap,yne,zne,lower⟩ := same_minor_magnitude_lower hK hL hR hS q s U m cols ci a b
+    ha hb shape x y z hci hq0 hq hs hx hy hz hs1 hs2 hs3 nz mag hm
+  have hs3I : x*y*z= -((q:Int):F) := by simpa only [Ring.intCast_natCast] using hs3
+  have v1 := norm_alpha_one_values q U x y z hU hs1 hs2 hs3I
+  have hqI : ((q:Int):F)≠0 := by simpa only [Ring.intCast_natCast] using hq0
+  have v2 := norm_alpha_two_values q s x y z hs hs1 hs2 hs3I hqI
+  have mul1 : exp ((m:F)*ell1-lam1)*exp ((m:F)*ell2-lam2)*exp ((m:F)*ell3-lam3)=1 := by
+    rwa [l1,l2,l3]
+  have mul2 : exp ell1*exp ell2*exp ell3=1 := by rwa [t1,t2,t3]
+  have m1 := same_minor_exact_center_prefactor hL q s U m cols x ell1 lam1 C exp he two hnat l1 t1
+  have m2 := same_minor_exact_center_prefactor hL q s U m cols y ell2 lam2 C exp he two hnat l2 t2
+  have m3 := same_minor_exact_center_prefactor hL q s U m cols z ell3 lam3 C exp he two hnat l3 t3
+  have unit := triple_center_factors_mag_one L m (rTotal cols) (wTotal cols) hL two
+    ell1 ell2 ell3 lam1 lam2 lam3 exp he mul1 mul2 mag hm
+  have result := centered_norm_product _ _ _ _ _ _ _ _ _ mag hm m1 m2 m3 unit
+  rw [result] at lower
+  exact ⟨D,cap,lower⟩
+
+
+end CubicClosedNormLink
+
+
+namespace Cubic590Weight
+open CubicBivariateTaylor CubicDeterminantConstants Lean.Grind
+
+theorem scaled_two_layer_identity (D u n h0 h1 : Int) :
+    2*(2*D^2*(h0^2+h1^2)+4*D*u*n*(h1+2*(n-h0-h1))-
+      (D^2+2*D*u-u^2)*n^2) =
+    (2*D*h0-(D+u)*n)^2+(2*D*h1-(D-u)*n)^2+
+      4*D*(3*u-D)*n*(n-h0-h1) := by
+  grind only
+
+theorem scaled_two_layer_weight (D u n h0 h1 d0 d1 d e : Int)
+    (Dp : 0≤D) (up : 0≤u) (su : D≤3*u) (hn : 0≤n)
+    (hs : h0+h1≤n) (hd : d0+d1≤d) (he : h1+2*(n-h0-h1)≤e)
+    (h0d : h0^2≤2*d0+h0) (h1d : h1^2≤2*d1+h1) :
+    (D^2+2*D*u-u^2)*n^2≤4*D^2*d+4*D*u*n*e+2*D^2*n := by
+  have e0 := scaled_two_layer_identity D u n h0 h1
+  have sq1 := Int.sq_nonneg (2*D*h0-(D+u)*n)
+  have sq2 := Int.sq_nonneg (2*D*h1-(D-u)*n)
+  have rem : 0≤4*D*(3*u-D)*n*(n-h0-h1) :=
+    Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg (by decide) Dp)
+      (by omega)) hn) (by omega)
+  have bl : (D^2+2*D*u-u^2)*n^2≤
+      2*D^2*(h0^2+h1^2)+4*D*u*n*(h1+2*(n-h0-h1)) := by omega
+  have w0 : h0^2+h1^2≤2*d+n := by omega
+  have w1 := Int.mul_le_mul_of_nonneg_left w0
+    (Int.mul_nonneg (by decide : (0:Int)≤2) (Int.sq_nonneg D))
+  have w2 := Int.mul_le_mul_of_nonneg_left he
+    (Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg (by decide : (0:Int)≤4) Dp) up) hn)
+  have e1 : 2*D^2*(2*d+n)=4*D^2*d+2*D^2*n := by grind only
+  rw [e1] at w1
+  omega
+
+theorem distinct_pairs_gap590 (ds : List (Nat×Nat)) (hn : ds.Nodup) :
+    719*ds.length^2 ≤
+      1600*(ds.map Prod.fst).sum+880*ds.length*(ds.map Prod.snd).sum+800*ds.length := by
+  obtain ⟨hs,hd,he⟩ := layer_budgets ds
+  let n := ds.length
+  let r0 := (layer 0 ds).length
+  let r1 := (layer 1 ds).length
+  let d := (ds.map Prod.fst).sum
+  let e := (ds.map Prod.snd).sum
+  let d0 := (layer 0 ds).sum
+  let d1 := (layer 1 ds).sum
+  have h0 := distinct_orders_weight (layer 0 ds) (layer_nodup 0 ds hn)
+  have h1 := distinct_orders_weight (layer 1 ds) (layer_nodup 1 ds hn)
+  change r0+r1≤n at hs
+  change d0+d1≤d at hd
+  change 2*n≤e+2*r0+r1 at he
+  change 2*d0+r0≥r0*r0 at h0
+  change 2*d1+r1≥r1*r1 at h1
+  have z := scaled_two_layer_weight (20:Int) (11:Int) n r0 r1 d0 d1 d e
+    (by decide) (by decide) (by decide) (by omega) (by omega) (by omega) (by omega)
+    (by rw [Int.pow_succ,Int.pow_one,←Int.natCast_mul]; omega)
+    (by rw [Int.pow_succ,Int.pow_one,←Int.natCast_mul]; omega)
+  change 719*(n:Int)^2≤1600*(d:Int)+880*(n:Int)*(e:Int)+800*(n:Int) at z
+  change 719*n^2≤1600*d+880*n*e+800*n
+  rw [←Int.ofNat_le]
+  simpa only [Int.natCast_add,Int.natCast_mul,Int.natCast_pow,show ((719:Nat):Int)=719 by rfl,
+    show ((1600:Nat):Int)=1600 by rfl,show ((880:Nat):Int)=880 by rfl,
+    show ((800:Nat):Int)=800 by rfl] using z
+
+
+def gap (n : Nat) : Nat := 719*n^2-800*n
+def weight (n d c : Nat) : Nat := 1600*d+880*n*c
+theorem distinct_pairs_not_below (ds : List (Nat×Nat)) (hn : ds.Nodup) :
+    gap ds.length ≤ weight ds.length (ds.map Prod.fst).sum (ds.map Prod.snd).sum := by
+  have h := distinct_pairs_gap590 ds hn
+  unfold gap weight
+  omega
+
+theorem exact_gap_after_prefactor (K P : Nat) (hK : 0<K)
+    (hP : 2*P=(K-1)*(5*K)) :
+    1600*P+2795*(5*K)*K = gap (5*K) := by
+  unfold gap
+  have p1 : 1600*P=800*((K-1)*(5*K)) := by omega
+  have kp : (K-1)*(5*K)+(5*K)=K*(5*K) := by
+    calc
+    _ = ((K-1)+1)*(5*K) := by rw [Nat.add_mul,Nat.one_mul]
+    _ = _ := by rw [Nat.sub_add_cancel (by omega : 1≤K)]
+  have calc1 : 1600*P+2795*(5*K)*K+800*(5*K)=719*(5*K)^2 := by
+    rw [p1]
+    calc
+    _ = 800*((K-1)*(5*K)+(5*K))+2795*(5*K)*K := by
+      rw [Nat.mul_add]; omega
+    _ = _ := by rw [kp]; grind only
+  omega
+
+
+
+
+
+
+end Cubic590Weight
+
+namespace Cubic590WeightedCoefficient
+open Lean.Grind CubicBivariateTaylor CubicDeterminantConstants
+attribute [local instance] Lean.Grind.Semiring.natCast
+variable {F J : Type} [Field F]
+
+theorem pair_degree_sum_590 {n D C : Nat} (ds cs : List Nat)
+    (hd : ds∈degreeCompositions n D) (hc : cs∈degreeCompositions n C)
+    (inj : Function.Injective (fun i : Fin n => (degAt ds i,degAt cs i))) :
+    719*n^2≤1600*D+880*n*C+800*n := by
+  let ps := (List.finRange n).map (fun i =>(degAt ds i,degAt cs i))
+  have pd : ps.Nodup := by
+    rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+    exact (List.nodup_iff_pairwise_ne.mp (List.nodup_finRange n)).imp (fun h e=>h (inj e))
+  have b := Cubic590Weight.distinct_pairs_gap590 ps pd
+  obtain ⟨dl,dv⟩ := (mem_degreeCompositions n D ds).mp hd
+  obtain ⟨cl,cv⟩ := (mem_degreeCompositions n C cs).mp hc
+  simpa only [ps,List.length_map,List.length_finRange,List.map_map,Function.comp_def,
+    degree_vector_list n ds dl,degree_vector_list n cs cl,dv,cv] using b
+
+theorem bivariate_term_zero_590 {n D C : Nat} (det : (Fin n → J → F) → F)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : J→F) (ds cs : List Nat)
+    (hd : ds∈degreeCompositions n D) (hc : cs∈degreeCompositions n C)
+    (low : 1600*D+880*n*C+800*n<719*n^2)
+    (alt : ∀ M : Fin n→J→F, ∀ i j, i≠j → (∀ t, M i t=M j t) → det M=0)
+    (scale : ∀ M : Fin n→J→F, ∀ w : Fin n→F,det M=0 → det (scaleSeriesRows w M)=0) :
+    det (bivariateRows m a b k z r ds cs)=0 := by
+  unfold bivariateRows
+  apply scale
+  apply Classical.byContradiction
+  intro hz
+  have inj : Function.Injective (fun i : Fin n =>(degAt ds i,degAt cs i)) := by
+    intro i j e
+    apply Classical.byContradiction
+    intro neq
+    apply hz
+    apply alt _ _ _ neq
+    intro t
+    have e0 : degAt ds i=degAt ds j := congrArg Prod.fst e
+    have e1 : degAt cs i=degAt cs j := congrArg Prod.snd e
+    simp only [normalizedBivariateRows,e0,e1]
+  exact Nat.not_lt_of_le (pair_degree_sum_590 ds cs hd hc inj) low
+
+
+theorem finiteBivarCoefficient_zero_590 {n : Nat} (det : (Fin n → J → F) → F)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : J→F) (D C : Nat)
+    (low : 1600*D+880*n*C+800*n<719*n^2)
+    (alt : ∀ M : Fin n→J→F, ∀ i j, i≠j → (∀ t, M i t=M j t) → det M=0)
+    (scale : ∀ M : Fin n→J→F, ∀ w : Fin n→F,det M=0 → det (scaleSeriesRows w M)=0) :
+    finiteBivarCoefficient det m a b k z r D C=0 := by
+  unfold finiteBivarCoefficient
+  apply sum_of_zero_terms
+  intro ds hd
+  apply sum_of_zero_terms
+  intro cs hc
+  exact bivariate_term_zero_590 det m a b k z r ds cs hd hc low alt scale
+
+
+
+
+
+
+end Cubic590WeightedCoefficient
+
+
+namespace Cubic590WeightedMajorant
+
+open Lean.Grind Std CubicDeterminantElimination CubicDeterminantListLaws CubicNumericActualDet
+open CubicFactorialCauchy CubicCompositionCauchy CubicActualCauchyCoefficient CubicBivariateTaylor
+open CubicCompletePermutations (completePerms)
+open CubicDeterminantConstants (fac degreeCompositions degAt taylorRowWeight)
+open CubicFiniteMagnitude CubicActualMajorant CubicMagnitudeLimit CubicExponentialCentering
+open CubicSyntheticRoots (numericDet)
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F]
+
+theorem actual_bivariate_complete_determinant_zero_590 {n : Nat}
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F) (D C : Nat)
+    (two : (2:F)≠0)
+    (low : 1600*D+880*n*C+800*n<719*n^2) :
+    CubicBivariateTaylor.finiteBivarCoefficient
+      (fun M=>CubicSyntheticRoots.numericDet M (completeChoices F n)) m a b k z r D C=0 := by
+  apply Cubic590WeightedCoefficient.finiteBivarCoefficient_zero_590 _ _ _ _ _ _ _ _ _ low
+  · intro M i j ne e
+    exact complete_numeric_det_equal_rows M i j ne two e
+  · intro M v hv
+    exact complete_numeric_det_row_scaled_zero v M hv
+
+theorem merged_coefficient_zero_below_gap_590 {n : Nat} (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (D C : Nat) (hnat : Function.Injective fun x : Nat=>(x:F))
+    (two : (2:F)≠0) (low : 1600*D+880*n*C+800*n<719*n^2) :
+    mergedCoefficient m a b k z r D C=0 := by
+  rw [←finite_coeff_eq_merged m a b k z r D C hnat]
+  exact actual_bivariate_complete_determinant_zero_590
+    m a b k z r D C two low
+
+variable {E : Type} [Field E] [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E]
+
+def gapWeight590 (n d c : Nat) : Nat := 1600*d+880*n*c
+def gapThreshold590 (n : Nat) : Nat := 719*n^2-800*n
+
+theorem term_weight_exact_590 {n : Nat} (mag : F→E) (hm : Magnitude mag)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F) (q : E)
+    (p : CubicPermutationWindow.SignedPermutation n) (d c : Nat) :
+    q^(gapWeight590 n d c)*mag (exposedTerm m a b k z r p d c) =
+      (prefNorm mag m k z p*(q^1600)^((List.finRange n).map k).sum*
+        shift ((List.finRange n).map k).sum (ecoef (q^1600*argNorm mag a z p)) d)*
+      ecoef (q^(880*n)*argNorm mag b r p) c := by
+  simp only [gapWeight590,Semiring.pow_add,integer_power_mul q 1600 d,
+    integer_power_mul q (880*n) c,exposedTerm,hm.multiply,
+    magnitude_shift_ecoef mag hm,magnitude_ecoef mag hm]
+  let R := q^1600
+  let Y := q^(880*n)
+  let P := ((List.finRange n).map k).sum
+  let A := argNorm mag a z p
+  let B := argNorm mag b r p
+  change R^d*Y^c*(mag (p.sign:F)*
+    (mag (((List.finRange n).map (fun i=>rowPrefactor m (z (p.fn i)) (k i))).prod)*
+      shift P (ecoef A) d*ecoef B c))=_
+  calc
+    _ = (prefNorm mag m k z p*(R^d*shift P (ecoef A) d))*(Y^c*ecoef B c) := by
+      unfold prefNorm
+      grind only
+    _ = _ := by rw [exp_shift_scale,exp_coeff_scale,←Semiring.mul_assoc (prefNorm mag m k z p) (R^P)]
+def actualPartialBound590 {n : Nat} (mag : F→E) (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (q : E) (D C : Nat) : E :=
+  ((completePerms n).map (fun p=>prefNorm mag m k z p*(q^1600)^((List.finRange n).map k).sum*
+    shift ((List.finRange n).map k).sum (partialExp (q^1600*argNorm mag a z p)) D*
+    partialExp (q^(880*n)*argNorm mag b r p) C)).sum
+
+/-- Actual rectangular partial sums of the merged cubic coefficients are
+    majorized after multiplication by one integer power of the radius. -/
+theorem actual_weighted_partial_bound_590 {n : Nat} (mag : F→E) (hm : Magnitude mag)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F)
+    (q : E) (hq : 1<q) (D C : Nat)
+    (hnat : Function.Injective fun x : Nat=>(x:F)) (two : (2:F)≠0) :
+    q^(gapThreshold590 n)*mag (rectSum (List.range (D+1)) (List.range (C+1))
+          (mergedCoefficient m a b k z r)) ≤
+      actualPartialBound590 mag m a b k z r q D C := by
+  let ds := List.range (D+1)
+  let cs := List.range (C+1)
+  let ps := completePerms n
+  let f := mergedCoefficient m a b k z r
+  have zeroL : ∀ d∈ds,∀ c∈cs,gapWeight590 n d c<gapThreshold590 n→f d c=0 := by
+    intro d hd c hc low
+    have low' : 1600*d+880*n*c+800*n<719*n^2 := by
+      simp only [gapWeight590,gapThreshold590] at low
+      omega
+    exact merged_coefficient_zero_below_gap_590 m a b k z r d c hnat two low'
+  have h := rect_norm_gap mag hm ds cs f (gapWeight590 n) q hq (gapThreshold590 n) zeroL
+  apply IsPreorder.le_trans _ _ _ h
+  have h2 : rectSum ds cs (fun d c=>q^(gapWeight590 n d c)*mag (f d c))≤
+      rectSum ds cs (fun d c=>(ps.map (fun p=>q^(gapWeight590 n d c)*mag (exposedTerm m a b k z r p d c))).sum) := by
+    apply rect_sum_order
+    intro d hd c hc
+    rw [CubicDeterminantListLaws.sum_map_mul_left]
+    apply OrderedRing.mul_le_mul_of_nonneg_left _ (Preorder.le_of_lt
+      (CubicOrderedAlgebra.power_positive q (Preorder.lt_trans OrderedRing.zero_lt_one hq) _))
+    exact magnitude_sum mag hm ps (fun p=>exposedTerm m a b k z r p d c)
+  apply IsPreorder.le_trans _ _ _ h2
+  rw [rect_sum_exchange]
+  unfold actualPartialBound590
+  apply sum_order
+  intro p hp
+  simp only [term_weight_exact_590 mag hm,rectangular_product,ds,cs,sum_shift_ecoef,partialExp]
+  exact IsPreorder.le_refl _
+
+/-- Uniform bounds for the two ordinary exponential tails give a
+    uniform bound independent of the rectangle endpoints. -/
+theorem bound_partial_by_majorants_590 {n : Nat} (mag : F→E) (hm : Magnitude mag)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F)
+    (q : E) (hq : 1<q) (D C : Nat)
+    (M1 M2 : CubicPermutationWindow.SignedPermutation n→E)
+    (hM1 : ∀ p,0≤M1 p)
+    (h1 : ∀ p t,partialExp (q^1600*argNorm mag a z p) t≤M1 p)
+    (h2 : ∀ p t,partialExp (q^(880*n)*argNorm mag b r p) t≤M2 p) :
+    actualPartialBound590 mag m a b k z r q D C≤
+      ((completePerms n).map (fun p=>prefNorm mag m k z p*(q^1600)^((List.finRange n).map k).sum*
+        M1 p*M2 p)).sum := by
+  unfold actualPartialBound590
+  apply sum_order
+  intro p hp
+  have q0 := Preorder.le_of_lt (Preorder.lt_trans OrderedRing.zero_lt_one hq)
+  let v := prefNorm mag m k z p*(q^1600)^((List.finRange n).map k).sum
+  have v0 : 0≤v := OrderedRing.mul_nonneg (OrderedRing.mul_nonneg (hm.nonnegative _) (hm.nonnegative _))
+    (power_nonnegative _ (power_nonnegative _ q0 _) _)
+  refine IsPreorder.le_trans _ (v*M1 p*partialExp (q^(880*n)*argNorm mag b r p) C) _ ?_ ?_
+  · exact OrderedRing.mul_le_mul_of_nonneg_right
+      (OrderedRing.mul_le_mul_of_nonneg_left (shift_partial_bound _ _ _ _ (hM1 p) (h1 p)) v0)
+      (partial_exp_nonnegative _ (OrderedRing.mul_nonneg (power_nonnegative _ q0 _) (hm.nonnegative _)) _)
+  · exact OrderedRing.mul_le_mul_of_nonneg_left (h2 p C) (OrderedRing.mul_nonneg v0 (hM1 p))
+
+
+open CubicDeterminantLimit (TaylorHypothesis actual_determinant_taylor_limit)
+theorem actual_determinant_weighted_majorant_590 {n : Nat}
+    (mag : F→E) (hm : Magnitude mag) (exp : F→F) (he : ExpLaws exp)
+    (hTaylor : TaylorHypothesis mag exp)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F)
+    (q : E) (hq : 1<q) (two : (2:F)≠0) (hnat : Function.Injective fun v : Nat=>(v:F))
+    (M1 M2 : CubicPermutationWindow.SignedPermutation n→E)
+    (hM1 : ∀ p,0≤M1 p)
+    (h1 : ∀ p t,partialExp (q^1600*argNorm mag a z p) t≤M1 p)
+    (h2 : ∀ p t,partialExp (q^(880*n)*argNorm mag b r p) t≤M2 p) :
+    q^(gapThreshold590 n)*mag (numericDet (exponentialMatrix exp m a b k z r 1 1) (completeChoices F n))≤
+      ((completePerms n).map (fun p=>prefNorm mag m k z p*(q^1600)^((List.finRange n).map k).sum*
+        M1 p*M2 p)).sum := by
+  have lim := actual_determinant_taylor_limit mag hm exp he hTaylor m a b k z r
+  refine norm_upper_of_approaches mag hm _ _ lim _ _
+    (CubicOrderedAlgebra.power_positive q (Preorder.lt_trans OrderedRing.zero_lt_one hq) _) ?_
+  intro n'
+  exact IsPreorder.le_trans _ _ _
+    (actual_weighted_partial_bound_590 mag hm m a b k z r q hq n' n' hnat two)
+    (bound_partial_by_majorants_590 mag hm m a b k z r q hq n' n' M1 M2 hM1 h1 h2)
+
+
+end Cubic590WeightedMajorant
+
+
+namespace Cubic645Quantile
+
+def floorPrefix (s : Nat) : Nat → Nat
+  | 0 => 0
+  | n+1 => floorPrefix s n + n/s
+
+def corrected (n s r : Int) : Int :=
+  n*n-s*n+r*(s-r)
+
+private theorem ordinary_step (n s r : Int) :
+    corrected (n+1) s (r+1) = corrected n s r + 2*(n-r) := by
+  unfold corrected
+  grind only
+
+private theorem wrap_step (n s : Int) :
+    corrected (n+1) s 0 = corrected n s (s-1) + 2*(n-(s-1)) := by
+  unfold corrected
+  grind only
+
+theorem floorPrefix_eq_rangeSum (s n : Nat) :
+    floorPrefix s n=((List.range n).map (fun j=>j/s)).sum := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [floorPrefix,List.range_succ,List.map_append,List.sum_append,
+      List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Nat.add_zero,ih]
+
+theorem floorPrefix_identity (s n : Nat) (hs : 0<s) :
+    2*(s:Int)*(floorPrefix s n:Int) =
+      corrected (n:Int) (s:Int) (↑(n%s : Nat):Int) := by
+  induction n with
+  | zero => simp [floorPrefix,corrected]
+  | succ n ih =>
+    have qn : (s:Int)*↑(n/s : Nat)+↑(n%s : Nat)=(n:Int) := by
+      simpa only [Int.natCast_add,Int.natCast_mul] using
+        congrArg (fun v : Nat => (v:Int)) (Nat.div_add_mod n s)
+    have hmod : (n+1)%s=(n%s+1)%s := (Nat.mod_add_mod n s 1).symm
+    change 2*(s:Int)*↑(floorPrefix s n+n/s : Nat) =
+      corrected (↑(n+1 : Nat):Int) (s:Int) (↑((n+1)%s : Nat):Int)
+    simp only [Int.natCast_add,Int.natCast_one]
+    calc
+      _ = 2*(s:Int)*(floorPrefix s n:Int) + 2*((n:Int)-(↑(n%s : Nat):Int)) := by
+        rw [←qn]
+        grind only
+      _ = corrected (n:Int) (s:Int) (↑(n%s : Nat):Int) +
+            2*((n:Int)-(↑(n%s : Nat):Int)) := by rw [ih]
+      _ = _ := by
+        by_cases hc : n%s+1<s
+        · have eq : (n+1)%s=n%s+1 := hmod.trans (Nat.mod_eq_of_lt hc)
+          rw [eq,Int.natCast_add_one]
+          exact (ordinary_step (n:Int) (s:Int) (↑(n%s : Nat):Int)).symm
+        · have hm := Nat.mod_lt n hs
+          have eq0 : n%s+1=s := by omega
+          have eq : (n+1)%s=0 := by rw [hmod,eq0,Nat.mod_self]
+          have z : (↑(n%s : Nat):Int)=(s:Int)-1 := by omega
+          rw [eq,Int.natCast_zero,z]
+          exact (wrap_step (n:Int) (s:Int)).symm
+
+theorem floorPrefix_lower (s n : Nat) (hs : 0<s) :
+    (n:Int)*(n:Int)-(s:Int)*(n:Int) ≤ 2*(s:Int)*(floorPrefix

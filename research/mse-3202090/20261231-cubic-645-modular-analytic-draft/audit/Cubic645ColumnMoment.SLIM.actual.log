@@ -1,0 +1,43 @@
+LEAN=4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+THREADS=1 STDIN_ONLY TIMEOUT_SECONDS=18 KILL_GRACE_SECONDS=2
+SOURCE_SHA256=c964f3ead0d7d4ac341916281c417fc5549f5523475b61a63924d538febacf96
+--- BEGIN ACTUAL LEAN OUTPUT ---
+'CubicMoment675Recurrence.progress_sq_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.progress_sq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.translated_centered_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.compare_full_rect_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.bound_selected_with_rect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.exact_boundary_sharp' does not depend on any axioms
+<stdin>:139:39: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.zero_add, Int.mul_zero] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:150:33: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicMoment675Full.exact_rect_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Full.selected_rect_moment_le' depends on axioms: [propext, Quot.sound]
+'CubicMoment675Full.t675_selected_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Full.actual_simple_rect' does not depend on any axioms
+'CubicMoment675Full.actual_simple_filtered_rect' depends on axioms: [propext, Quot.sound]
+'CubicMoment675ActualColumns.grid_nodup' depends on axioms: [propext, Quot.sound]
+'CubicMoment675ActualColumns.valCol_inj' does not depend on any axioms
+'CubicMoment675ActualColumns.actual_cols_perm_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.CubicMoment675ActualColumns.sum_grid_filter' depends on axioms: [propext]
+'CubicMoment675ActualColumns.actual_injective_cols_moment_675' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Cubic645ColumnMoment.compare_full_rect_coefficients_645' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645ColumnMoment.bound_selected_with_rect_identity_645' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645ColumnMoment.actual_injective_cols_moment_645' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645ColumnMoment.normalized_column_penalty_645' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645ColumnMoment.moment_eq_coordinate_square' does not depend on any axioms
+
+EXIT=0 WALL_NS=8135823796

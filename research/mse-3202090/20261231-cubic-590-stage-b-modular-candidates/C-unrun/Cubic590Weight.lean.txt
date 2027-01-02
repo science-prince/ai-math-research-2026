@@ -1,0 +1,95 @@
+import CubicVerifiedRoots
+
+namespace Cubic590Weight
+open CubicBivariateTaylor CubicDeterminantConstants Lean.Grind
+
+theorem scaled_two_layer_identity (D u n h0 h1 : Int) :
+    2*(2*D^2*(h0^2+h1^2)+4*D*u*n*(h1+2*(n-h0-h1))-
+      (D^2+2*D*u-u^2)*n^2) =
+    (2*D*h0-(D+u)*n)^2+(2*D*h1-(D-u)*n)^2+
+      4*D*(3*u-D)*n*(n-h0-h1) := by
+  grind only
+
+theorem scaled_two_layer_weight (D u n h0 h1 d0 d1 d e : Int)
+    (Dp : 0≤D) (up : 0≤u) (su : D≤3*u) (hn : 0≤n)
+    (hs : h0+h1≤n) (hd : d0+d1≤d) (he : h1+2*(n-h0-h1)≤e)
+    (h0d : h0^2≤2*d0+h0) (h1d : h1^2≤2*d1+h1) :
+    (D^2+2*D*u-u^2)*n^2≤4*D^2*d+4*D*u*n*e+2*D^2*n := by
+  have e0 := scaled_two_layer_identity D u n h0 h1
+  have sq1 := Int.sq_nonneg (2*D*h0-(D+u)*n)
+  have sq2 := Int.sq_nonneg (2*D*h1-(D-u)*n)
+  have rem : 0≤4*D*(3*u-D)*n*(n-h0-h1) :=
+    Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg (by decide) Dp)
+      (by omega)) hn) (by omega)
+  have bl : (D^2+2*D*u-u^2)*n^2≤
+      2*D^2*(h0^2+h1^2)+4*D*u*n*(h1+2*(n-h0-h1)) := by omega
+  have w0 : h0^2+h1^2≤2*d+n := by omega
+  have w1 := Int.mul_le_mul_of_nonneg_left w0
+    (Int.mul_nonneg (by decide : (0:Int)≤2) (Int.sq_nonneg D))
+  have w2 := Int.mul_le_mul_of_nonneg_left he
+    (Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg (by decide : (0:Int)≤4) Dp) up) hn)
+  have e1 : 2*D^2*(2*d+n)=4*D^2*d+2*D^2*n := by grind only
+  rw [e1] at w1
+  omega
+
+theorem distinct_pairs_gap590 (ds : List (Nat×Nat)) (hn : ds.Nodup) :
+    719*ds.length^2 ≤
+      1600*(ds.map Prod.fst).sum+880*ds.length*(ds.map Prod.snd).sum+800*ds.length := by
+  obtain ⟨hs,hd,he⟩ := layer_budgets ds
+  let n := ds.length
+  let r0 := (layer 0 ds).length
+  let r1 := (layer 1 ds).length
+  let d := (ds.map Prod.fst).sum
+  let e := (ds.map Prod.snd).sum
+  let d0 := (layer 0 ds).sum
+  let d1 := (layer 1 ds).sum
+  have h0 := distinct_orders_weight (layer 0 ds) (layer_nodup 0 ds hn)
+  have h1 := distinct_orders_weight (layer 1 ds) (layer_nodup 1 ds hn)
+  change r0+r1≤n at hs
+  change d0+d1≤d at hd
+  change 2*n≤e+2*r0+r1 at he
+  change 2*d0+r0≥r0*r0 at h0
+  change 2*d1+r1≥r1*r1 at h1
+  have z := scaled_two_layer_weight (20:Int) (11:Int) n r0 r1 d0 d1 d e
+    (by decide) (by decide) (by decide) (by omega) (by omega) (by omega) (by omega)
+    (by rw [Int.pow_succ,Int.pow_one,←Int.natCast_mul]; omega)
+    (by rw [Int.pow_succ,Int.pow_one,←Int.natCast_mul]; omega)
+  change 719*(n:Int)^2≤1600*(d:Int)+880*(n:Int)*(e:Int)+800*(n:Int) at z
+  change 719*n^2≤1600*d+880*n*e+800*n
+  rw [←Int.ofNat_le]
+  simpa only [Int.natCast_add,Int.natCast_mul,Int.natCast_pow,show ((719:Nat):Int)=719 by rfl,
+    show ((1600:Nat):Int)=1600 by rfl,show ((880:Nat):Int)=880 by rfl,
+    show ((800:Nat):Int)=800 by rfl] using z
+
+
+def gap (n : Nat) : Nat := 719*n^2-800*n
+def weight (n d c : Nat) : Nat := 1600*d+880*n*c
+theorem distinct_pairs_not_below (ds : List (Nat×Nat)) (hn : ds.Nodup) :
+    gap ds.length ≤ weight ds.length (ds.map Prod.fst).sum (ds.map Prod.snd).sum := by
+  have h := distinct_pairs_gap590 ds hn
+  unfold gap weight
+  omega
+
+theorem exact_gap_after_prefactor (K P : Nat) (hK : 0<K)
+    (hP : 2*P=(K-1)*(5*K)) :
+    1600*P+2795*(5*K)*K = gap (5*K) := by
+  unfold gap
+  have p1 : 1600*P=800*((K-1)*(5*K)) := by omega
+  have kp : (K-1)*(5*K)+(5*K)=K*(5*K) := by
+    calc
+    _ = ((K-1)+1)*(5*K) := by rw [Nat.add_mul,Nat.one_mul]
+    _ = _ := by rw [Nat.sub_add_cancel (by omega : 1≤K)]
+  have calc1 : 1600*P+2795*(5*K)*K+800*(5*K)=719*(5*K)^2 := by
+    rw [p1]
+    calc
+    _ = 800*((K-1)*(5*K)+(5*K))+2795*(5*K)*K := by
+      rw [Nat.mul_add]; omega
+    _ = _ := by rw [kp]; grind only
+  omega
+
+#print axioms scaled_two_layer_identity
+#print axioms scaled_two_layer_weight
+#print axioms distinct_pairs_gap590
+#print axioms distinct_pairs_not_below
+#print axioms exact_gap_after_prefactor
+end Cubic590Weight

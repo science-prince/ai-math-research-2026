@@ -1,0 +1,21 @@
+Cubic590WeightedMajorant.lean:41:0: warning: automatically included section variable(s) unused in theorem `Cubic590WeightedMajorant.term_weight_exact_590`:
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cubic590WeightedMajorant.actual_bivariate_complete_determinant_zero_590' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Cubic590WeightedMajorant.merged_coefficient_zero_below_gap_590' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Cubic590WeightedMajorant.term_weight_exact_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590WeightedMajorant.actual_weighted_partial_bound_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590WeightedMajorant.bound_partial_by_majorants_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590WeightedMajorant.actual_determinant_weighted_majorant_590' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

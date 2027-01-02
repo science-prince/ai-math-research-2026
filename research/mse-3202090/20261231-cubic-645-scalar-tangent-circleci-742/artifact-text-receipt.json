@@ -1,0 +1,96 @@
+{
+  "method": "Rendered original CircleCI artifact text; preserved exact browser-observed UTF-16 length and FNV-1a when transferring between UI and repo. SHA256-by-file.txt seals this archive; not a byte-level assertion about any unseen transport encoding.",
+  "fingerprints": {
+    "Cubic645TangentPotential.actual.log": {
+      "length": 4460,
+      "fnv": "9a9f59eb",
+      "ok": true
+    },
+    "Cubic645RealScalars.actual.log": {
+      "length": 1343,
+      "fnv": "4d41e052",
+      "ok": true
+    },
+    "ConcreteTaylor.actual.log": {
+      "length": 715,
+      "fnv": "05699a8a",
+      "ok": true
+    },
+    "ConcreteLogEndpoint.actual.log": {
+      "length": 441,
+      "fnv": "3e0f673e",
+      "ok": true
+    },
+    "Cubic645EndpointNumerics.actual.log": {
+      "length": 2104,
+      "fnv": "3282ff58",
+      "ok": true
+    },
+    "Cubic645SymbolicTaylor.actual.log": {
+      "length": 1838,
+      "fnv": "d7b3f387",
+      "ok": true
+    },
+    "Cubic645SymbolicTangent.actual.log": {
+      "length": 651,
+      "fnv": "7a3c590c",
+      "ok": true
+    },
+    "Cubic645Barycentric.actual.log": {
+      "length": 497,
+      "fnv": "c00e7f95",
+      "ok": true
+    },
+    "FrozenFileBytes.actual.log": {
+      "length": 896,
+      "fnv": "64440522",
+      "ok": true
+    },
+    "source-receipt.txt": {
+      "length": 754,
+      "fnv": "03764f67",
+      "ok": true
+    },
+    "stage-status.txt": {
+      "length": 356,
+      "fnv": "224f9375",
+      "ok": true
+    },
+    "dep-pins.txt": {
+      "length": 680,
+      "fnv": "d8be4d92",
+      "ok": true
+    },
+    "toolchain.txt": {
+      "length": 106,
+      "fnv": "82e94c69",
+      "ok": true
+    },
+    "lean-sha.txt": {
+      "length": 37,
+      "fnv": "1007aa48",
+      "ok": true
+    },
+    "FormalConjecturesPin.actual.log": {
+      "length": 197,
+      "fnv": "43643775",
+      "ok": true
+    },
+    "LeanDownload.actual.log": {
+      "length": 57,
+      "fnv": "4d68460c",
+      "ok": true
+    },
+    "LeanUnpack.actual.log": {
+      "length": 56,
+      "fnv": "cdacffab",
+      "ok": true
+    },
+    "module-status.json": {
+      "length": 2120,
+      "fnv": "f027c997",
+      "ok": true
+    }
+  },
+  "source_job": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/742/workflows/83d2fd8c-5aa0-42c9-bf5b-3124638dc3e5/jobs/58"
+}

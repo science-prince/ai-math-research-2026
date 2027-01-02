@@ -1,0 +1,4 @@
+Cubic645Gamma.lean:89:4: warning: Unused tactic linter: `change u ^ 3 - u = t ^ 3` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Cubic645Gamma.actual_m_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

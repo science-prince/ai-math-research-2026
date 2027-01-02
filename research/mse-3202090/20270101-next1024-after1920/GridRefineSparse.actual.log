@@ -1,0 +1,4 @@
+'CubicGridRefineSparse.pointReject_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGridRefineSparse.refine_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGridRefineSparse.lastCandidates_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGridRefineSparse.verified_block' depends on axioms: [propext, Classical.choice, Quot.sound]

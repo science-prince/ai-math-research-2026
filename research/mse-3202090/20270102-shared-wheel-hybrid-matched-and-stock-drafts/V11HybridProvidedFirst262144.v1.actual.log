@@ -1,0 +1,15 @@
+type checking took 22.5s
+'V11HybridProvidedFirst262144.closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.013ms
+	elaboration 0.554ms
+	fix level params 0.00912ms
+	instantiate metavars 0.0645ms
+	let-to-have transformation 0.0128ms
+	overlappingInstancesLinter 0.622ms
+	process pre-definitions 0.438ms
+	share common exprs 0.026ms
+	tactic execution 0.73ms
+	tacticAnalysis 1.12ms
+	type checking 22.5s
+	typeclass inference 0.655ms

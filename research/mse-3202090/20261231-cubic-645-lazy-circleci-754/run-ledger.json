@@ -1,0 +1,51 @@
+{
+  "job": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/754/workflows/90c69a20-b9d4-4a70-b8fa-4c60b22b75d7/jobs/61",
+  "frozenCandidate": "6f0e6d71ee5ea16afe082f66524d253057f73496",
+  "activeCommit": "f60a154173cae262371ef7e9bba564eff8db5393",
+  "parent": "0d501f6a4f7ca319d3975b870ef57841fd893897",
+  "triggerUTC": "2026-12-31T10:46:20.319Z",
+  "reportedWallSeconds": 257,
+  "reportedMainSeconds": 252,
+  "mainExit": 1,
+  "hardCap": {
+    "wallSeconds": 480,
+    "credits": 160,
+    "mainSeconds": 443,
+    "graceSeconds": 2
+  },
+  "beforeBalance": {
+    "timeUTC": "2026-12-31T10:45:58.873Z",
+    "total": 30000,
+    "used": 5390,
+    "remaining": 24610,
+    "plan": "Free"
+  },
+  "afterBalance": {
+    "seenUTC": "2026-12-31T10:52:02.190Z",
+    "used": 5476,
+    "total": 30000,
+    "remaining": 24524,
+    "plan": "Free"
+  },
+  "deltaUsedOrganizationCredits": 86,
+  "notAnItemizedReceipt": true,
+  "attemptedModules": 22,
+  "acceptedModules": 21,
+  "standardAuditsInAcceptedModules": 605,
+  "stoppedAt": "Cubic645Growth",
+  "growthUnchangedPolynomialAuditPassed": true,
+  "growthWholeModulePassed": false,
+  "laterCompletelyUnstarted": [
+    "Cubic645WeightedUpper",
+    "Cubic645GeometryBudget",
+    "Cubic645Terminal",
+    "Cubic645RootScales",
+    "Cubic645Gamma",
+    "Cubic645FullAnalytic"
+  ],
+  "newFullModule": "Cubic645RealJoint",
+  "newCutoffLeanAccepted": false,
+  "finiteCoverageGridSlots": 576,
+  "mainRawBytes": 25690,
+  "mainRawSHA256": "6fd016579ea617b4ab42d38820a3ae6b34c05251864ba2f58d6cc95f3da89755"
+}

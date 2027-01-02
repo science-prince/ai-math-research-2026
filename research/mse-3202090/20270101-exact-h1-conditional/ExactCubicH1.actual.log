@@ -1,0 +1,4 @@
+'DeeperExactCubicH1.exp_odd_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeeperExactCubicH1.even_base_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeeperExactCubicH1.no_cubic_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeeperExactCubicH1.exactH1_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

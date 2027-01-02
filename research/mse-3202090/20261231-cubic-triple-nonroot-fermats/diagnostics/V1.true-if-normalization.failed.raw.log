@@ -1,0 +1,17 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+93f79e2aa7a743851a1b7079b8a947d9d26064039112e289b2c2ad3ebe00e9f0  -
+<stdin>:107:6: error: Type mismatch: After simplification, term
+  ih (2 * u + 1) (mul r t (mul r t acc acc) mono) T
+ has type
+  @Eq Nat (ev r x (powFrom r t (mul r t (mul r t acc acc) mono) bs)) (x ^ valueFrom (2 * u + 1) bs % r)
+but is expected to have type
+  @Eq Nat (ev r x (powFrom r t (if True then mul r t (mul r t acc acc) mono else mul r t acc acc) bs))
+    (x ^ valueFrom (2 * u + if True then 1 else 0) bs % r)
+'CubicTripleNonroot.ev_reduce' depends on axioms: [propext]
+'CubicTripleNonroot.ev_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.raw_mul_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.ev_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.ev_powFrom' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicTripleNonroot.nonroot_of_check' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT=1
+ELAPSED=1.780

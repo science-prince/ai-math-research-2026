@@ -1,0 +1,33 @@
+{
+  "pipeline": 758,
+  "workflow": "ebf5a477-0a2b-41bb-880f-5ccc41a5a05b",
+  "job": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/758/workflows/ebf5a477-0a2b-41bb-880f-5ccc41a5a05b/jobs/65",
+  "jobNumber": 65,
+  "status": "failed",
+  "outerWall": "2m17s",
+  "mainWall": "2m12s",
+  "runnerCommit": "6566484ff6dacf8245984461419ebf6014713b69",
+  "ciParent": "ab3d872f3b7cd544334dac17505f263f185b9afa",
+  "trigger": "one successful nonforce fast-forward",
+  "loggedBudget": {
+    "tier": "Free",
+    "organization": "science-prince",
+    "maxSeconds": 180,
+    "maxCredits": 60,
+    "usedBefore": 5760,
+    "usedAfter": 5806,
+    "orgDelta": 46,
+    "remaining": 24194,
+    "monthlyLimit": 30000
+  },
+  "lastModule": "Cubic590RealScalars",
+  "accepted": 6,
+  "last_module_accepted": false,
+  "last_actual_exit": 1,
+  "old_baseline_accepted": 5,
+  "numeric_split_accepted": true,
+  "first_ten_real_targets_standard_but_no_complete_module": true,
+  "attempted_downstream": false,
+  "official_stock": false,
+  "first_failure": "Cubic590RealScalars line 90, unqualified wNum/wDen namespace collisions; final proof also encountered maximum recursion depth."
+}

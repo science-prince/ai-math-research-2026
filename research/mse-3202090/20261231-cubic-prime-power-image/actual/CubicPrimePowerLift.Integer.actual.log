@@ -1,0 +1,8 @@
+SHA256 6a0130cf44e0066f1b993fc653c149c9691352594876e2395646abe328628904 2643
+'CubicPrimePowerLift.odd_cubic_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPrimePowerLift.odd_cubic_quotient_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPrimePowerLift.cubicZ_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPrimePowerLift.slopeZ_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPrimePowerLift.lift_exact_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPrimePowerLift.lift_exact_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 WALL_NS 1823451329

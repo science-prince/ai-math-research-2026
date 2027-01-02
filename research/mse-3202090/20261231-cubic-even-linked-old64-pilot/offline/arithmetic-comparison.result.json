@@ -1,0 +1,30 @@
+{
+  "J": 512,
+  "W": 64,
+  "qFirst": 12313,
+  "qLast": 13825,
+  "primes": 22,
+  "rows": 269,
+  "allowedCoarsePhases": 40,
+  "primePhasePairs": 880,
+  "oldBad": 879,
+  "oldSurvivors": [
+    [
+      106,
+      22
+    ]
+  ],
+  "oldSurvivorQ": [
+    12841
+  ],
+  "order5RawExcluded": 136,
+  "order5AdditionalAtCoarseStage": 0,
+  "splitPeriod": 10920,
+  "oldSurvivorLifts": 91,
+  "order7": 13,
+  "order13": 7,
+  "intersection": 1,
+  "newWithEither": 19,
+  "remainingBeforeOldTail": 72,
+  "afterPreviouslyVerifiedOldTail": 0
+}

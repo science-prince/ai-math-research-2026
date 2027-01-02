@@ -1,0 +1,45 @@
+{
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "FC": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+  "finite_grid_slots": 512,
+  "official": false,
+  "verdicts": {
+    "CubicPlain840Geometry": {
+      "exit": 0,
+      "elapsed_ns": 20153857027,
+      "bytes": 860,
+      "sha256": "8bcb5a52ab3f7cf6a8af4e22034313e985d485a6afc8fb04669c9fa09b9a74de",
+      "source_sha256": "2e936b1ea2caf0d153ed8bfc614437d48fcb9a60ee6cfa95be131cf1eed8eb03"
+    },
+    "CubicPlain840RealLog": {
+      "exit": 0,
+      "elapsed_ns": 7415823968,
+      "bytes": 896,
+      "sha256": "399a95956637f5d90d74bf418515144a5990d8d4c8fead3e2087339a18730be5",
+      "source_sha256": "ab23c6edb07367c343fd853552bcacae1771db6eeb097519f0b5059fb3760ba5"
+    },
+    "CubicPlain840Terminal": {
+      "exit": 1,
+      "elapsed_ns": 8373986053,
+      "bytes": 1295,
+      "sha256": "1de35106e9003f36c6ab0dfedfcda369cb852e28f1ddda05864967c96ab6350f",
+      "source_sha256": "518ef70c4ae6c2e0996b0fc7dc84da28c743624ac602a3364cb55e37108b5faf"
+    },
+    "CubicPlain840ErrorScale": {
+      "exit": 1,
+      "elapsed_ns": 9626140856,
+      "bytes": 2320,
+      "sha256": "f7789538a4c2716932b15a62d9ae1889194e937738f6561ba7c0568e29f34d74",
+      "source_sha256": "8fff76aa1cda886785eef648514db5f081d62d8a4f5789ea2228a92487bda9f0"
+    },
+    "CubicPlain840LogBounds": {
+      "exit": 1,
+      "elapsed_ns": 11095382076,
+      "bytes": 1951,
+      "sha256": "365e92c7e0c9bb48f2a6de50cea4c9686fbae34b4feb39251decb40cadab4ddd",
+      "source_sha256": "fa62932270d7e995ba3571a216dec778dcc0644d66ffd857e9cc82bbb7c4ee7a"
+    }
+  }
+}

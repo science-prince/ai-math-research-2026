@@ -1,0 +1,262 @@
+{
+  "peak_sampled_kib": 2276120,
+  "runs": [
+    {
+      "actual": "'CubicExact136Records.pass00' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 2.739633,
+        "cpu_user_s": 26.96106,
+        "elapsed_s": 31.519156580994604,
+        "exit": 0,
+        "min_machine_avail_kib": 6545104,
+        "peak_rss_kib_sampled": 2095652,
+        "peak_rss_kib_wait": 2095340,
+        "rss_samples": 124,
+        "signal": null,
+        "source": "E136SoloPacket00.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass01' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 1.796221,
+        "cpu_user_s": 13.802533,
+        "elapsed_s": 15.889851239990094,
+        "exit": 0,
+        "min_machine_avail_kib": 6278824,
+        "peak_rss_kib_sampled": 2215204,
+        "peak_rss_kib_wait": 2218612,
+        "rss_samples": 62,
+        "signal": null,
+        "source": "E136SoloPacket01.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass02' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 2.661988,
+        "cpu_user_s": 19.894904,
+        "elapsed_s": 22.88535910200153,
+        "exit": 0,
+        "min_machine_avail_kib": 6186936,
+        "peak_rss_kib_sampled": 2136424,
+        "peak_rss_kib_wait": 2139680,
+        "rss_samples": 91,
+        "signal": null,
+        "source": "E136SoloPacket02.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass03' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 3.431254,
+        "cpu_user_s": 14.845424,
+        "elapsed_s": 18.6527743320039,
+        "exit": 0,
+        "min_machine_avail_kib": 6317628,
+        "peak_rss_kib_sampled": 1984288,
+        "peak_rss_kib_wait": 1994296,
+        "rss_samples": 74,
+        "signal": null,
+        "source": "E136SoloPacket03.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass04' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 4.893531,
+        "cpu_user_s": 22.929254,
+        "elapsed_s": 29.185227804991882,
+        "exit": 0,
+        "min_machine_avail_kib": 6041580,
+        "peak_rss_kib_sampled": 1811780,
+        "peak_rss_kib_wait": 1815676,
+        "rss_samples": 114,
+        "signal": null,
+        "source": "E136SoloPacket04.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass05' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 5.547978,
+        "cpu_user_s": 17.368413,
+        "elapsed_s": 23.45166836300632,
+        "exit": 0,
+        "min_machine_avail_kib": 6184052,
+        "peak_rss_kib_sampled": 1876412,
+        "peak_rss_kib_wait": 1876612,
+        "rss_samples": 93,
+        "signal": null,
+        "source": "E136SoloPacket05.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass06' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 2.972578,
+        "cpu_user_s": 17.890603,
+        "elapsed_s": 22.2965367709985,
+        "exit": 0,
+        "min_machine_avail_kib": 6221780,
+        "peak_rss_kib_sampled": 1846988,
+        "peak_rss_kib_wait": 1851588,
+        "rss_samples": 88,
+        "signal": null,
+        "source": "E136SoloPacket06.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass07' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 2.3082409999999998,
+        "cpu_user_s": 13.374268,
+        "elapsed_s": 17.342992687001242,
+        "exit": 0,
+        "min_machine_avail_kib": 6239940,
+        "peak_rss_kib_sampled": 1924596,
+        "peak_rss_kib_wait": 1926392,
+        "rss_samples": 67,
+        "signal": null,
+        "source": "E136SoloPacket07.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass08' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 1.8638379999999999,
+        "cpu_user_s": 11.961447,
+        "elapsed_s": 14.62732482199499,
+        "exit": 0,
+        "min_machine_avail_kib": 6087936,
+        "peak_rss_kib_sampled": 2054500,
+        "peak_rss_kib_wait": 2054220,
+        "rss_samples": 58,
+        "signal": null,
+        "source": "E136SoloPacket08.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass09' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 3.295233,
+        "cpu_user_s": 19.598479,
+        "elapsed_s": 23.196042829004,
+        "exit": 0,
+        "min_machine_avail_kib": 6178676,
+        "peak_rss_kib_sampled": 2166736,
+        "peak_rss_kib_wait": 2172264,
+        "rss_samples": 92,
+        "signal": null,
+        "source": "E136SoloPacket09.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass10' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 5.86112,
+        "cpu_user_s": 23.08919,
+        "elapsed_s": 30.45990923899808,
+        "exit": 0,
+        "min_machine_avail_kib": 6016352,
+        "peak_rss_kib_sampled": 2038580,
+        "peak_rss_kib_wait": 2043460,
+        "rss_samples": 121,
+        "signal": null,
+        "source": "E136SoloPacket10.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass11' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 2.878707,
+        "cpu_user_s": 20.207832,
+        "elapsed_s": 25.280586455992307,
+        "exit": 0,
+        "min_machine_avail_kib": 6076544,
+        "peak_rss_kib_sampled": 2141480,
+        "peak_rss_kib_wait": 2145400,
+        "rss_samples": 100,
+        "signal": null,
+        "source": "E136SoloPacket11.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass12' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 2.132275,
+        "cpu_user_s": 18.056947,
+        "elapsed_s": 20.839715545997024,
+        "exit": 0,
+        "min_machine_avail_kib": 6045480,
+        "peak_rss_kib_sampled": 2276120,
+        "peak_rss_kib_wait": 2279488,
+        "rss_samples": 82,
+        "signal": null,
+        "source": "E136SoloPacket12.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass13' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 0.9786969999999999,
+        "cpu_user_s": 15.595735,
+        "elapsed_s": 16.687780316002318,
+        "exit": 0,
+        "min_machine_avail_kib": 6871984,
+        "peak_rss_kib_sampled": 2215356,
+        "peak_rss_kib_wait": 2218540,
+        "rss_samples": 66,
+        "signal": null,
+        "source": "E136SoloPacket13.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass14' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 0.923265,
+        "cpu_user_s": 16.012028,
+        "elapsed_s": 17.017247992000193,
+        "exit": 0,
+        "min_machine_avail_kib": 6822852,
+        "peak_rss_kib_sampled": 2178380,
+        "peak_rss_kib_wait": 2178168,
+        "rss_samples": 67,
+        "signal": null,
+        "source": "E136SoloPacket14.lean",
+        "timeout_s": 180
+      }
+    },
+    {
+      "actual": "'CubicExact136Records.pass15' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "metrics": {
+        "cpu_system_s": 1.084424,
+        "cpu_user_s": 15.852263,
+        "elapsed_s": 17.13712527700409,
+        "exit": 0,
+        "min_machine_avail_kib": 7163688,
+        "peak_rss_kib_sampled": 1492272,
+        "peak_rss_kib_wait": 1491992,
+        "rss_samples": 68,
+        "signal": null,
+        "source": "E136SoloPacket15.lean",
+        "timeout_s": 180
+      }
+    }
+  ],
+  "total_wall_s": 346.4692993579811
+}

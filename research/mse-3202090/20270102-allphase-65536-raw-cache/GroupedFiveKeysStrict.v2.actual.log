@@ -1,0 +1,15 @@
+type checking took 22.4s
+'GroupedFiveKeysStrict.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.011ms
+	elaboration 0.538ms
+	fix level params 0.00777ms
+	instantiate metavars 0.0128ms
+	let-to-have transformation 0.0108ms
+	overlappingInstancesLinter 0.425ms
+	process pre-definitions 0.21ms
+	share common exprs 0.028ms
+	tactic execution 1.32ms
+	tacticAnalysis 1.24ms
+	type checking 22.4s
+	typeclass inference 0.484ms

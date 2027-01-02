@@ -1,0 +1,5 @@
+GroupPeriod2521Data.lean:3:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+GroupPeriod2521Data.lean:6:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'groups2521', which is 'noncomputable'
+GroupPeriod2521Data.lean:7:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'groups2521', which is 'noncomputable'

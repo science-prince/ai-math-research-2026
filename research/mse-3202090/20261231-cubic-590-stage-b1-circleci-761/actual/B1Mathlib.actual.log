@@ -1,0 +1,18 @@
+START_LEAN_MODULE=ConcreteTaylor TIME_CAP=12.000s
+{"module": "ConcreteTaylor", "exit": 0, "seconds": 5.277076, "audit_lines": 7, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=ConcreteLogEndpoint TIME_CAP=12.000s
+{"module": "ConcreteLogEndpoint", "exit": 0, "seconds": 3.572688, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic645RealScalars TIME_CAP=15.000s
+{"module": "Cubic645RealScalars", "exit": 0, "seconds": 4.524431, "audit_lines": 14, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590RealScalars TIME_CAP=23.000s
+{"module": "Cubic590RealScalars", "exit": 0, "seconds": 3.823829, "audit_lines": 11, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590TangentPotential TIME_CAP=24.000s
+{"module": "Cubic590TangentPotential", "exit": 0, "seconds": 5.477554, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590Geometry TIME_CAP=15.000s
+{"module": "Cubic590Geometry", "exit": 0, "seconds": 5.727388, "audit_lines": 1, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590Radius TIME_CAP=12.000s
+{"module": "Cubic590Radius", "exit": 0, "seconds": 3.322093, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590ErrorScale TIME_CAP=18.000s
+{"module": "Cubic590ErrorScale", "exit": 0, "seconds": 5.678378, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+B1_ACCEPTED=1; 16 modules, 108 named standard audits, four concrete interfaces only; no full 590 bound, finite range or official stock claim.
+B1Mathlib ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=38694232508

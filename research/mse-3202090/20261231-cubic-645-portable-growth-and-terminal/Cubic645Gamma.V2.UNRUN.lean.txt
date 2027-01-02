@@ -1,0 +1,144 @@
+import Cubic645RootScales
+import Cubic645GammaNorm
+import Cubic645GrowthAlgebra
+import CubicVerifiedGammaFromRoots
+import Mathlib.Tactic
+
+/- V2 UNRUN concrete unit and root interfaces. Its exact threshold arithmetic
+   is checked separately; all root identities refer to the same packet. -/
+noncomputable section
+namespace Cubic645Gamma
+
+open Cubic645RootScales CubicPlain840LogBounds
+open CubicConcreteMinorSandwich CubicConcreteLogAlgebra CubicOrderCore
+
+theorem actual_m_threshold {q : Nat} (roots : Roots q) (p s J : ℤ) (m : Nat)
+    (qp : (q:Int)<p) (hs : s=1∨s= -1) (hm : 14≤ m) (even : m%2=0)
+    (divides : p-s=(q:Int)*J) (he : p*p*p-p+(q:Int)=(q:Int)^m) :
+    12045<m := by
+  let u := roots.u
+  let t := roots.t
+  let a : ℝ := -u
+  have qt : ((q:Int):ℝ)=t^3 := by simpa only [Int.cast_natCast] using roots.tCube.symm
+  have ht : 645≤ t := roots.tmin
+  have u1 : 1<u := by linarith only [ht,roots.tl]
+  have u0 : 0<u := by linarith only [u1]
+  have t1 : 1<t := by linarith only [ht]
+  have qR : (0:ℝ)<(q:ℝ) := by rw [←roots.tCube]; exact pow_pos (by linarith only [ht]) _
+  have qI : (0:Int)<(q:Int) := by exact_mod_cast qR
+  have pI : (0:Int)<p := qI.trans qp
+  have p0 : (0:ℝ)<(p:ℝ) := by exact_mod_cast pI
+  obtain ⟨U,V,unitEq, UV, normU, dU, dV⟩ :=
+    integral_unit_packet p (q:Int) s J m qI.ne' he hs divides even
+  have ai : a⁻¹= -(u⁻¹) := inv_neg
+  have iv : u⁻¹<1 := by rw [inv_eq_one_div,div_lt_iff₀ u0]; simpa only [one_mul] using u1
+  have iv0 : 0<u⁻¹ := inv_pos.mpr u0
+  have hminus : 0≤1-(s:ℝ)*a⁻¹ := by
+    rw [ai]
+    rcases hs with e|e <;> rw [e] <;> norm_num <;> linarith only [iv,iv0]
+  have hplus : 0≤1+(s:ℝ)*a⁻¹ := by
+    rw [ai]
+    rcases hs with e|e <;> rw [e] <;> norm_num <;> linarith only [iv,iv0]
+  have hP : 0≤1-a*(p:ℝ)⁻¹ := by
+    have h : a*(p:ℝ)⁻¹<0 := mul_neg_of_neg_of_pos (neg_lt_zero.mpr u0) (inv_pos.mpr p0)
+    linarith only [h]
+  let l := smallEll Real.log (s:ℝ) a
+  let b := smallLambda Real.log (p:ℝ) a (Real.log ((p:ℝ)^3*((q:ℝ)^m)⁻¹))
+  have anchor : roots.x=(a:ℂ) := roots.anchored
+  have hl : ellAt s roots.x=(l:ℂ) := by rw [anchor]; exact ell_at_real s a hminus hplus
+  have hb : lambdaAt p (q:Int) m roots.x=(b:ℂ) := by rw [anchor]; exact lambda_at_real p (q:Int) m a hP
+  have hx : roots.x*roots.x*roots.x-roots.x+((q:Int):ℂ)=0 := by
+    simpa only [Int.cast_natCast] using roots.rx
+  have xr : a*a*a-a+((q:Int):ℝ)=0 := by
+    change (-u)*(-u)*(-u)-(-u)+((q:Int):ℝ)=0
+    push_cast
+    nlinarith only [roots.uCubic]
+  have values := embedding_value_at_the_same_unit p (q:Int) s m U roots.x pI qI hs he even hx unitEq
+  have real_eval : Complex.ofReal (evalInt U a)=evalInt U roots.x := by
+    rw [anchor]
+    exact CubicScalarEmbedding.map_evalInt Complex.ofReal CubicConcreteRoots.realEmbedding U a
+  have head : Real.exp ((m:ℝ)*l-b)=(evalInt U a)^3 := by
+    apply Complex.ofReal_injective
+    rw [←CubicConcreteTaylor.exp_on_real,Complex.ofReal_sub,Complex.ofReal_mul,
+      Complex.ofReal_natCast,←hl,←hb,Complex.ofReal_pow,real_eval]
+    simpa only [CubicActualRootValues.alphaOne,evalInt_pow _ _ _ hx] using values.2.2
+  have caps := exact_root_upper_logs roots p s m qp hs hm he roots.x (Or.inl rfl)
+  have lnorm : |l|<(601/200:ℝ)/t := by
+    change |l|<(601/200:ℝ)/roots.t
+    rw [←Real.norm_eq_abs,←Complex.norm_real,←hl]
+    exact caps.1
+  have bnorm : |b|<5*t/t^m := by
+    change |b|<5*roots.t/roots.t^m
+    rw [←Real.norm_eq_abs,←Complex.norm_real,←hb]
+    exact caps.2.1
+  have bsmall : |b|<(1/1000:ℝ) := by
+    rw [←Real.norm_eq_abs,←Complex.norm_real,←hb]
+    exact caps.2.2
+  have bu : b≤5*t*(t^m)⁻¹ :=
+    (le_abs_self b).trans ((show |b|<5*t*(t^m)⁻¹ by simpa only [div_eq_mul_inv] using bnorm).le)
+  have bl : -b≤5*t*(t^m)⁻¹ :=
+    (neg_le_abs b).trans ((show |b|<5*t*(t^m)⁻¹ by simpa only [div_eq_mul_inv] using bnorm).le)
+  have v1 : Complex.ofReal (-u)+roots.y+roots.z=0 := by
+    rw [←anchor]; exact roots.v1
+  have v2 : Complex.ofReal (-u)*roots.y+Complex.ofReal (-u)*roots.z+roots.y*roots.z= -1 := by
+    rw [←anchor]; exact roots.v2
+  have v3 : Complex.ofReal (-u)*roots.y*roots.z= -((q:Int):ℂ) := by
+    rw [←anchor]; simpa only [Int.cast_natCast] using roots.v3
+  have tp : 0<t := by linarith only [ht]
+  have ueq : u^3-u=t^3 := by
+    change u^3-u=t^3
+    nlinarith only [roots.uCubic,roots.tCube]
+  have uHi := (CubicRootAndPowerBounds.cubic_u_window t u tp u0 ueq).2
+  have iv3 : ((3:ℝ)*t)⁻¹<1 := (inv_lt_one₀ (by positivity)).mpr (by linarith only [ht])
+  have ux : u+1<2*t := by linarith only [uHi,iv3,ht]
+  have el := CubicRealUnit750.signed_real_smallEll Real.log CubicPlain840RealLog.realLogLaws
+    t u s hs tp u1 ux
+  have Upos := CubicRealUnit750.actual_real_unit_positive p (q:Int) s m U u u1 p0 hs even xr unitEq
+  have Une := CubicRealUnit750.real_unit_nontrivial Real.log Real.exp
+    CubicPlain840RealLog.realLogLaws CubicPlain840RealLog.realExpTermLaw m hm t l b (evalInt U a)
+    t1 el bu bl head
+  have q128 : (128:ℝ)≤((q:Int):ℝ) := by
+    rw [qt]
+    exact le_trans (by norm_num : (128:ℝ)≤645^3) (pow_le_pow_left₀ (by norm_num) ht 3)
+  obtain ⟨G,g1,gq,choice⟩ := CubicUnitGammaBridge.actual_unit_or_inverse_gamma_two
+    (q:Int) s U V a roots.y roots.z Complex.ofReal CubicConcreteRoots.realEmbedding
+    (fun w : ℂ=>‖w‖) CubicConcreteRoots.complexMagnitude v1 v2 v3 roots.pair xr q128 hs
+    normU UV dU dV Upos Une
+  have LogU := congrArg Real.log head
+  rw [Real.log_exp,Real.log_pow] at LogU
+  push_cast at LogU
+  have gm : (3:ℝ)*Real.log G≤(m:ℝ)*((601/200:ℝ)/t)+1/1000 := by
+    have a1 := mul_le_mul_of_nonneg_left ((le_abs_self l).trans lnorm.le) (Nat.cast_nonneg m)
+    have a2 := mul_le_mul_of_nonneg_left ((neg_le_abs l).trans lnorm.le) (Nat.cast_nonneg m)
+    have b1 := (le_abs_self b).trans bsmall.le
+    have b2 := (neg_le_abs b).trans bsmall.le
+    rcases choice with e|e
+    · rw [e]; linarith only [LogU,a1,b2]
+    · rw [e,Real.log_inv]; linarith only [LogU,a2,b1]
+  have ql : Real.log (q:ℝ)≤ Real.log ((2:ℝ)*G) := by
+    apply Real.log_le_log qR
+    simpa only [Int.cast_natCast] using gq.le
+  rw [←roots.tCube,Real.log_pow,Real.log_mul (by norm_num : (2:ℝ)≠0)
+    (ne_of_gt (zero_lt_one.trans g1))] at ql
+  have tx := Cubic645RealScalars.log_645_lower.trans_le
+    (Real.log_le_log (by norm_num : 0<(645:ℝ)) roots.tmin)
+  by_contra! bad
+  have bound1 : (m:ℝ)≤12045 := by exact_mod_cast bad
+  have ell1 : (601/200:ℝ)/t≤(601/200:ℝ)/645 :=
+    div_le_div_of_nonneg_left (by norm_num) (by norm_num) ht
+  have E : (129000:ℝ)*((601/200:ℝ)/t)≤601 := calc
+    _ ≤ 129000*((601/200:ℝ)/645) := mul_le_mul_of_nonneg_left ell1 (by norm_num)
+    _ = _ := by norm_num
+  have Q : (3:ℝ)*Real.log t≤7*(10:ℝ)⁻¹+Real.log G := by
+    have logTwo := Cubic645RealScalars.log_two_upper
+    norm_num at ql logTwo ⊢
+    linarith only [ql,logTwo]
+  have M : (3:ℝ)*Real.log G≤(m:ℝ)*((601/200:ℝ)/t)+(1000:ℝ)⁻¹ := by
+    simpa only [div_eq_mul_inv,one_mul] using gm
+  exact Cubic645GrowthAlgebra.gamma_anchor_discrepancy (E:=ℝ)
+    (m:ℝ) (Real.log t) (Real.log G) ((601/200:ℝ)/t)
+    (by linarith only [tx]) Q M (Nat.cast_nonneg _) E bound1
+
+#print axioms actual_m_threshold
+
+end Cubic645Gamma

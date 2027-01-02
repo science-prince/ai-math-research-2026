@@ -1,0 +1,5 @@
+'CubicDirectCertificate.witnessFast_eq' depends on axioms: [propext, Quot.sound]
+'CubicDirectCertificate.witnessSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDirectCertificate.fineSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDirectCertificate.entrySound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDirectCertificate.checkedEntry' depends on axioms: [propext, Classical.choice, Quot.sound]

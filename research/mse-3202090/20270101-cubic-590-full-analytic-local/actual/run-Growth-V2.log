@@ -1,0 +1,13 @@
+VERIFIED_EXISTING_PREFIX=35 AUDITS=713
+ACTUAL_LOCAL_CONTINUATION_STAGE=SameMinorWeighted
+START_LEAN_MODULE=Cubic590Growth TIME_CAP=38.000s EXPECTED_AUDITS=2
+{"module": "Cubic590Growth", "exit": 1, "timed_out": false, "nanoseconds": 8574243785, "raw_bytes": 479, "raw_sha256": "a182018f28e9a0ae8d5a892d603b17bd18745c7a9849ea66d7ae590b0d4c1014", "olean_bytes": 0, "audit_lines": 2, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": ["sorryAx"], "emitted_error": true, "accepted": false, "stage": "Terminal"}
+Cubic590Growth.lean:200:39: error: Type mismatch
+  add_lt_add_right (mul_lt_mul_of_pos_left nLog Npos) ?m.493
+has type
+  ?m.493 + N * Real.log N < ?m.493 + N * (431 / 40 * ↑K / 9546)
+but is expected to have type
+  N * Real.log N + 1 < N * (431 / 40 * ↑K / 9546) + 1
+'Cubic590Growth.polynomial_normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590Growth.log_factorial_small' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CONTINUATION_STOPPED_AT=Cubic590Growth REASON=actual-Lean-or-audit-gate

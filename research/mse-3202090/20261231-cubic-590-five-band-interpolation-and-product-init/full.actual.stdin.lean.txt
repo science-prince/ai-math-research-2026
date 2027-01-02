@@ -1,0 +1,703 @@
+import Init
+
+namespace Cubic645DiscreteRow
+
+def finiteSum (n : Nat) (f : Nat→Int) : Int :=
+  ((List.range n).map f).sum
+
+theorem finiteSum_succ (n : Nat) (f : Nat→Int) :
+    finiteSum (n+1) f=finiteSum n f+f n := by
+  simp only [finiteSum,List.range_succ,List.map_append,List.sum_append_int,
+    List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Int.add_zero]
+
+theorem finiteSum_add (a b : Nat) (f : Nat→Int) :
+    finiteSum (a+b) f=finiteSum a f+finiteSum b (fun j=>f (a+j)) := by
+  simp only [finiteSum,List.range_add,List.map_append,List.sum_append_int,List.map_map,Function.comp_def]
+
+theorem finiteSum_const (n : Nat) (c : Int) :
+    finiteSum n (fun _=>c)=(n:Int)*c := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ,ih,Int.natCast_succ]
+    grind only
+
+theorem finiteSum_scale (n : Nat) (f : Nat→Int) (c : Int) :
+    finiteSum n (fun i=>c*f i)=c*finiteSum n f := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ n (fun i=>c*f i),finiteSum_succ n f,ih,Int.mul_add]
+
+theorem finiteSum_mono (n : Nat) (f g : Nat→Int) (h : ∀ j<n, f j≤g j) :
+    finiteSum n f≤finiteSum n g := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ n f,finiteSum_succ n g]
+    exact Int.add_le_add (ih (fun j hj=> h j (by omega))) (h n (by omega))
+
+theorem finiteSum_blocks (k w : Nat) (f : Nat→Int) :
+    finiteSum (k*w) f=finiteSum k (fun i=>finiteSum w (fun j=>f (i*w+j))) := by
+  induction k with
+  | zero => simp [finiteSum]
+  | succ k ih =>
+    change finiteSum ((k+1)*w) f=finiteSum (k+1) (fun i=>finiteSum w (fun j=>f (i*w+j)))
+    rw [Nat.add_mul,Nat.one_mul,finiteSum_add,finiteSum_succ,ih]
+
+theorem finiteSum_shift (k : Nat) (f : Nat→Int) :
+    finiteSum k f+f k=f 0+finiteSum k (fun i=>f (i+1)) := by
+  induction k with
+  | zero => simp [finiteSum]
+  | succ k ih =>
+    rw [finiteSum_succ k f,finiteSum_succ k (fun i=>f (i+1))]
+    omega
+
+/-- Compare a decreasing sequence's left grid sum to its midpoint refined
+    sum, without integrals or divisions and with the exact endpoint debt. -/
+theorem midpoint_domination (k w : Nat) (f : Nat→Int)
+    (anti : ∀ i j, i≤j → f j≤f i) :
+    (w:Int)*finiteSum k (fun i=>f (i*(2*w))) ≤
+      finiteSum (k*w) (fun j=>f (2*j+1)) +
+        (w:Int)*(f 0-f (k*(2*w))) := by
+  let left := fun i : Nat=>f (i*(2*w))
+  let right := fun i : Nat=>f ((i+1)*(2*w))
+  let mid := fun j : Nat=>f (2*j+1)
+  have per (i : Nat) : (w:Int)*right i≤finiteSum w (fun j=>mid (i*w+j)) := by
+    rw [←finiteSum_const w (right i)]
+    apply finiteSum_mono
+    intro j hj
+    change f ((i+1)*(2*w))≤f (2*(i*w+j)+1)
+    apply anti
+    have e : (i+1)*(2*w)=2*(i*w)+2*w := by grind only
+    rw [e]
+    omega
+  have whole := finiteSum_mono k _ _ (fun i _=>per i)
+  have lower : (w:Int)*finiteSum k right≤finiteSum (k*w) mid := by
+    rw [←finiteSum_scale,finiteSum_blocks]
+    exact whole
+  have tt : finiteSum k left+f (k*(2*w))=f 0+finiteSum k right := by
+    simpa only [left,right,Nat.zero_mul] using finiteSum_shift k left
+  have debt := congrArg (fun x : Int => (w:Int)*x) tt
+  simp only [Int.mul_add] at debt
+  change (w:Int)*finiteSum k left≤finiteSum (k*w) mid+(w:Int)*(f 0-f (k*(2*w)))
+  rw [Int.mul_sub]
+  omega
+
+
+def lerp (w : Nat) (B : Nat→Int) (x : Nat) : Int :=
+  ((w:Int)-(↑(x%w : Nat):Int))*B (x/w)+(↑(x%w : Nat):Int)*B (x/w+1)
+
+theorem lerp_block (w : Nat) (hw : 0<w) (B : Nat→Int) (j t : Nat) (ht : t<w) :
+    lerp w B (w*j+t)=((w:Int)-(t:Int))*B j+(t:Int)*B (j+1) := by
+  unfold lerp
+  rw [Nat.mul_add_div hw,Nat.mul_add_mod,Nat.div_eq_of_lt ht,Nat.mod_eq_of_lt ht,Nat.add_zero]
+
+private theorem lerp_bounds (w : Nat) (hw : 0<w) (B : Nat→Int)
+    (anti : ∀ a b, a≤b→B b≤B a) (x : Nat) :
+    (w:Int)*B (x/w+1)≤lerp w B x ∧ lerp w B x≤(w:Int)*B (x/w) := by
+  let R : Int := ↑(x%w)
+  let H := B (x/w)
+  let L := B (x/w+1)
+  have u : x%w<w := Nat.mod_lt x hw
+  have hL : L≤H := anti _ _ (by omega)
+  have R0 : 0≤R := by dsimp only [R]; omega
+  have Rw : 0≤(w:Int)-R := by dsimp only [R]; omega
+  have u1 := Int.mul_nonneg R0 (show 0≤H-L by omega)
+  have u2 := Int.mul_nonneg Rw (show 0≤H-L by omega)
+  change (w:Int)*L≤((w:Int)-R)*H+R*L ∧ ((w:Int)-R)*H+R*L≤(w:Int)*H
+  have e1 : ((w:Int)-R)*H+R*L=(w:Int)*L+((w:Int)-R)*(H-L) := by grind only
+  have e2 : ((w:Int)-R)*H+R*L=(w:Int)*H-R*(H-L) := by grind only
+  constructor <;> omega
+
+theorem lerp_antitone (w : Nat) (hw : 0<w) (B : Nat→Int)
+    (anti : ∀ a b, a≤b→B b≤B a) : ∀ x y, x≤y→lerp w B y≤lerp w B x := by
+  intro x y xy
+  have d := Nat.div_le_div_right (c:=w) xy
+  by_cases h : x/w=y/w
+  · have hx := Nat.div_add_mod x w
+    have hy := Nat.div_add_mod y w
+    rw [h] at hx
+    have v : (↑(x%w : Nat):Int)≤(↑(y%w : Nat):Int) := by omega
+    let H := B (y/w)
+    let L := B (y/w+1)
+    have hh : L≤H := anti _ _ (by omega)
+    have diff : 0≤H-L := by omega
+    have u := Int.mul_nonneg (show 0≤(↑(y%w : Nat):Int)-(↑(x%w : Nat):Int) by omega) diff
+    unfold lerp
+    rw [h]
+    change ((w:Int)-(↑(y%w : Nat):Int))*H+(↑(y%w : Nat):Int)*L≤
+      ((w:Int)-(↑(x%w : Nat):Int))*H+(↑(x%w : Nat):Int)*L
+    have e :
+        ((w:Int)-(↑(x%w : Nat):Int))*H+(↑(x%w : Nat):Int)*L =
+        ((w:Int)-(↑(y%w : Nat):Int))*H+(↑(y%w : Nat):Int)*L+
+        ((↑(y%w : Nat):Int)-(↑(x%w : Nat):Int))*(H-L) := by grind only
+    omega
+  · have hs : x/w+1≤y/w := by omega
+    have bits := Int.mul_le_mul_of_nonneg_left (anti _ _ hs) (show (0:Int)≤w by omega)
+    exact Int.le_trans (lerp_bounds w hw B anti y).2 (Int.le_trans bits (lerp_bounds w hw B anti x).1)
+
+theorem finiteSum_congr (n : Nat) (f g : Nat→Int) (h : ∀ j<n, f j=g j) :
+    finiteSum n f=finiteSum n g := by
+  apply Int.le_antisymm
+  · exact finiteSum_mono n f g (fun i hi=>(by have eq := h i hi; omega))
+  · exact finiteSum_mono n g f (fun i hi=>(by have eq := h i hi; omega))
+
+theorem finiteSum_affine (n : Nat) (f : Nat→Int) (a b : Int) :
+    finiteSum n (fun j=>a+b*f j)=(n:Int)*a+b*finiteSum n f := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ n (fun j=>a+b*f j),ih,finiteSum_succ n f,Int.natCast_succ]
+    grind only
+
+theorem finiteSum_odd (n : Nat) :
+    finiteSum n (fun j=>2*(j:Int)+1)=(n:Int)*(n:Int) := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ n (fun j=>2*(j:Int)+1),ih,Int.natCast_succ]
+    grind only
+
+theorem lerp_midpoint_block (k : Nat) (hk : 0<k) (B : Nat→Int) (i : Nat) :
+    finiteSum k (fun j=>lerp (2*k) B (2*(i*k+j)+1)) =
+      (k:Int)*(k:Int)*(B i+B (i+1)) := by
+  let A := (2*(k:Int))*B i
+  let D := B (i+1)-B i
+  have Hk : 0<2*k := by omega
+  have c2 : ((2:Nat):Int)=2 := by decide
+  have atj (j : Nat) (hj : j<k) :
+      lerp (2*k) B (2*(i*k+j)+1)=A+D*(2*(j:Int)+1) := by
+    have e : 2*(i*k+j)+1=(2*k)*i+(2*j+1) := by grind only
+    rw [e,lerp_block (2*k) Hk B i (2*j+1) (by omega)]
+    simp only [Int.natCast_mul,Int.natCast_add_one,c2]
+    unfold A D
+    grind only
+  rw [finiteSum_congr _ _ _ atj,finiteSum_affine,finiteSum_odd]
+  unfold A D
+  grind only
+
+theorem lerp_midpoint_mass (k count : Nat) (hk : 0<k) (B : Nat→Int) :
+    finiteSum (count*k) (fun j=>lerp (2*k) B (2*j+1)) =
+      (k:Int)*(k:Int)*finiteSum count (fun i=>B i+B (i+1)) := by
+  rw [finiteSum_blocks,←finiteSum_scale]
+  apply finiteSum_congr
+  intro i hi
+  exact lerp_midpoint_block k hk B i
+
+theorem lerp_row_budget (k count : Nat) (hk : 0<k) (B : Nat→Int)
+    (anti : ∀ a b, a≤b→B b≤B a) :
+    (count:Int)*finiteSum k (fun i=>lerp (2*k) B (i*(2*count))) ≤
+      (k:Int)*(k:Int)*finiteSum count (fun i=>B i+B (i+1))+
+        (count:Int)*((2*(k:Int))*B 0-(2*(k:Int))*B count) := by
+  let f := lerp (2*k) B
+  have ww : 0<2*k := by omega
+  have bridge := midpoint_domination k count f (lerp_antitone (2*k) ww B anti)
+  have e1 : k*(2*count)=(2*k)*count+0 := by grind only
+  have e0 : (0:Nat)=(2*k)*0+0 := by simp
+  have head : f 0=(2*(k:Int))*B 0 := by
+    change lerp (2*k) B 0=_
+    conv => lhs; rw [e0,lerp_block (2*k) ww B 0 0 ww]
+    have c2 : ((2:Nat):Int)=2 := by decide
+    simp [Int.natCast_mul,c2]
+  have tail : f (k*(2*count))=(2*(k:Int))*B count := by
+    change lerp (2*k) B (k*(2*count))=_
+    rw [e1,lerp_block (2*k) ww B count 0 ww]
+    have c2 : ((2:Nat):Int)=2 := by decide
+    simp [Int.natCast_mul,c2]
+  have bb : finiteSum (k*count) (fun j=>f (2*j+1))=
+      (k:Int)*(k:Int)*finiteSum count (fun i=>B i+B (i+1)) := by
+    rw [Nat.mul_comm k count]
+    exact lerp_midpoint_mass k count hk B
+  rwa [bb,head,tail] at bridge
+
+
+end Cubic645DiscreteRow
+
+
+namespace Cubic590Numeric
+def upperData (r : Fin 3) : List Int :=
+ if r.val=0 then [1,-455666,-775666,-1046068,-1285019,-1501061,-1699182,-1882643,-2053742,-2214181,-2365269,-2508042,-2643340,-2771855,-2894171,-3010782,-3122112,-3228532,-3330364,-3427895,-3521379]
+ else if r.val=1 then [1,-318439,-526322,-698149,-847715,-981236,-1102246,-1213023,-1315154,-1409808,-1497879,-1580072,-1656961,-1729016,-1796634,-1860151,-1919859,-1976009,-2028822,-2078495,-2125202]
+ else [554075,495833,444787,399719,359787,324370,292990,265266,240885,219588,201153,185392,172139,161250,152596,146062,141547,138957,138201,138201,138201]
+
+def upper (r : Fin 3) (j : Fin 21) : Int := (upperData r).getD j.val 0
+
+def trapNum (r : Fin 3) : Int :=
+  (upper r 0)+(upper r 20)+2*((((upperData r).drop 1).take 19).sum)
+end Cubic590Numeric
+
+namespace Cubic590Barycentric
+
+open Lean.Grind Std
+
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F]
+  [IsLinearOrder F] [OrderedRing F]
+
+private theorem pos_nat {n : Nat} (h : 0<n) : (0:F)<(n:F) := by
+  simpa only [Semiring.natCast_zero] using OrderedRing.natCast_lt_natCast_of_lt (R:=F) 0 n h
+
+def blockIndex (K k : Nat) : Nat := (40*k)/(2*K)
+def blockRemain (K k : Nat) : Nat := (40*k)%(2*K)
+def weight (K k : Nat) : F := (blockRemain K k:F)*((2*K:Nat):F)⁻¹
+def scaledLerp (B : Nat→Int) (K k : Nat) : Int :=
+  ((2*K:Nat):Int)*B (blockIndex K k) -
+    (blockRemain K k:Int)*B (blockIndex K k) +
+      (blockRemain K k:Int)*B (blockIndex K k+1)
+
+theorem canonical_interp_indices (K k : Nat) (hk : k<K) :
+    blockIndex K k<20 ∧ blockRemain K k<2*K := by
+  have w0 : 0<2*K := by omega
+  exact ⟨(Nat.div_lt_iff_lt_mul w0).mpr (by omega),Nat.mod_lt _ w0⟩
+
+theorem canonical_interp_weight (K k : Nat) (hk : k<K) :
+    (0:F)≤weight K k ∧ (weight K k:F)≤1 := by
+  have w : (0:F)<((2*K:Nat):F) := pos_nat (by omega)
+  have h := (canonical_interp_indices K k hk).2
+  have b : (blockRemain K k:F)≤((2*K:Nat):F) :=
+    OrderedRing.natCast_le_natCast_of_le (R:=F) _ _ (by omega)
+  constructor
+  · exact OrderedRing.mul_nonneg OrderedRing.natCast_nonneg
+      (Preorder.le_of_lt (Field.IsOrdered.inv_pos_iff.mpr w))
+  · unfold weight
+    apply (Field.IsOrdered.mul_le_mul_iff_of_pos_right w).mp
+    rw [Semiring.mul_assoc,Field.inv_mul_cancel (Preorder.ne_of_gt w),Semiring.mul_one,Semiring.one_mul]
+    exact b
+
+theorem grade_is_barycentric (K k : Nat) (hk : k<K) :
+    (k:F)*(K:F)⁻¹=
+      (1-weight K k)*((blockIndex K k:F)*(20:F)⁻¹) +
+        weight K k*((((blockIndex K k+1:Nat):F))*(20:F)⁻¹) := by
+  let W : F := ((2*K:Nat):F)
+  let Q : F := (blockRemain K k:F)
+  let J : F := (blockIndex K k:F)
+  let Kf : F := (K:F)
+  let kf : F := (k:F)
+  let T : F := 20
+  have K0p : (0:F)<Kf := pos_nat (by omega)
+  have Wp : 0<W := pos_nat (by omega)
+  have Tp : 0<T := by dsimp only [T]; grind only
+  have Dp := OrderedRing.mul_pos Wp Tp
+  have invK := Field.inv_mul_cancel (Preorder.ne_of_gt K0p)
+  have invW := Field.inv_mul_cancel (Preorder.ne_of_gt Wp)
+  have invT := Field.inv_mul_cancel (Preorder.ne_of_gt Tp)
+  have hw : W=(2:F)*Kf := by
+    change ((2*K:Nat):F)=(2:F)*(K:F)
+    rw [Semiring.natCast_mul]
+    simp only [Semiring.natCast_eq_ofNat]
+  have D : Q+W*J=40*kf := by
+    have h := congrArg (fun i : Nat=>(i:F)) (Nat.mod_add_div (40*k) (2*K))
+    change (((blockRemain K k)+(2*K)*(blockIndex K k):Nat):F)=((40*k:Nat):F) at h
+    dsimp only [Q,W,J,kf]
+    rw [Semiring.natCast_mul]
+    simp only [Semiring.natCast_add,Semiring.natCast_mul] at h
+    simpa only [Semiring.natCast_eq_ofNat] using h
+  have J1 : (((blockIndex K k+1:Nat):F))=J+1 := by
+    simp only [Semiring.natCast_add,Semiring.natCast_one,J]
+  rw [J1]
+  change kf*Kf⁻¹=(1-Q*W⁻¹)*(J*T⁻¹)+(Q*W⁻¹)*((J+1)*T⁻¹)
+  let L := kf*Kf⁻¹
+  let R := (1-Q*W⁻¹)*(J*T⁻¹)+(Q*W⁻¹)*((J+1)*T⁻¹)
+  change L=R
+  have lhs : L*(W*T)=40*kf := by
+    rw [hw]
+    calc
+      _ = ((2:F)*T)*kf*(Kf⁻¹*Kf) := by unfold L; grind only
+      _ = _ := by rw [invK,Semiring.mul_one]; dsimp only [T]; grind only
+  have rhs : R*(W*T)=40*kf := by
+    calc
+      _ = (W*J+Q*(W⁻¹*W))*(T⁻¹*T) := by unfold R; grind only
+      _ = _ := by rw [invW,invT,Semiring.mul_one,Semiring.mul_one,Semiring.add_comm (W*J) Q,D]
+  have M := lhs.trans rhs.symm
+  exact IsPartialOrder.le_antisymm _ _
+    ((Field.IsOrdered.mul_le_mul_iff_of_pos_right Dp).mp (by rw [M]; exact IsPreorder.le_refl _))
+    ((Field.IsOrdered.mul_le_mul_iff_of_pos_right Dp).mp (by rw [M]; exact IsPreorder.le_refl _))
+
+theorem scaled_lerp_barycentric (B : Nat→Int) (K k : Nat) (hk : k<K) :
+    (scaledLerp B K k:F)*((2*K:Nat):F)⁻¹=
+      (1-weight K k)*(B (blockIndex K k):F) +
+        weight K k*(B (blockIndex K k+1):F) := by
+  let W : F := ((2*K:Nat):F)
+  let Q : F := (blockRemain K k:F)
+  let b : F := (B (blockIndex K k):F)
+  let c : F := (B (blockIndex K k+1):F)
+  have Wp : 0<W := pos_nat (by omega)
+  have i := Field.mul_inv_cancel (Preorder.ne_of_gt Wp)
+  have h : (scaledLerp B K k:F)=W*b-Q*b+Q*c := by
+    simp only [scaledLerp,Ring.intCast_add,Ring.intCast_sub,Ring.intCast_mul,Ring.intCast_natCast,W,Q,b,c]
+  rw [h]
+  change (W*b-Q*b+Q*c)*W⁻¹=(1-Q*W⁻¹)*b+(Q*W⁻¹)*c
+  calc
+    _ = b*(W*W⁻¹)-Q*b*W⁻¹+Q*c*W⁻¹ := by grind only
+    _ = _ := by rw [i,Semiring.mul_one]; grind only
+
+theorem affine_monotone {θ a b A B : F}
+    (θ0 : 0≤θ) (θ1 : θ≤1) (ha : a≤A) (hb : b≤B) :
+    (1-θ)*a+θ*b≤(1-θ)*A+θ*B := by
+  have o : 0≤1-θ := by grind only
+  exact OrderedAdd.add_le_add (OrderedRing.mul_le_mul_of_nonneg_left ha o)
+    (OrderedRing.mul_le_mul_of_nonneg_left hb θ0)
+
+#print axioms canonical_interp_indices
+#print axioms canonical_interp_weight
+#print axioms grade_is_barycentric
+#print axioms scaled_lerp_barycentric
+#print axioms affine_monotone
+
+end Cubic590Barycentric
+namespace Cubic590DiscreteTangentRows
+open Cubic590Numeric Cubic645DiscreteRow
+
+def table (r : Fin 3) (i : Nat) : Int :=
+  upper r ⟨min i 20, by have h := Nat.min_le_right i 20; omega⟩
+
+theorem table_at_node (r : Fin 3) (j : Nat) (hj : j≤20) :
+    table r j=upper r ⟨j,by omega⟩ := by
+  unfold table
+  apply congrArg (upper r)
+  apply Fin.ext
+  exact Nat.min_eq_left hj
+
+theorem upper_antitone : ∀ (r : Fin 3) (a b : Fin 21), a.val≤b.val→upper r b≤upper r a := by
+  decide +kernel
+
+theorem table_antitone (r : Fin 3) : ∀ i j, i≤j→table r j≤table r i := by
+  intro i j h
+  unfold table
+  apply upper_antitone
+  exact Nat.le_min_of_le_of_le (Nat.le_trans (Nat.min_le_left i 20) h) (Nat.min_le_right i 20)
+
+theorem zero_nonnegative : ∀ r : Fin 3, 0≤table r 0 := by
+  decide +kernel
+
+theorem actual_trapezoid_num : ∀ r : Fin 3,
+    finiteSum 20 (fun i=>table r i+table r (i+1))=trapNum r := by
+  decide +kernel
+
+def rowTotal (r : Fin 3) (K : Nat) : Int :=
+  finiteSum K (fun k=>lerp (2*K) (table r) (40*k))
+
+theorem scaled_lerp_agreement (r : Fin 3) (K k : Nat) :
+    lerp (2*K) (table r) (40*k)=Cubic590Barycentric.scaledLerp (table r) K k := by
+  unfold lerp Cubic590Barycentric.scaledLerp Cubic590Barycentric.blockRemain
+    Cubic590Barycentric.blockIndex
+  grind only
+
+theorem per_row_budget (r : Fin 3) (K : Nat) (hK : 0<K) :
+    20*rowTotal r K ≤ (K:Int)^2*trapNum r+40*(K:Int)*(table r 0-table r 20) := by
+  have h := lerp_row_budget K 20 hK (table r) (table_antitone r)
+  have twenty : ((20:Nat):Int)=20 := by decide
+  simp only [twenty,actual_trapezoid_num] at h
+  have e : finiteSum K (fun i=>lerp (2*K) (table r) (i*(2*20)))=rowTotal r K := by
+    apply finiteSum_congr
+    intro i _
+    congr 1
+    omega
+  rw [e] at h
+  have d : (20:Int)*((2*(K:Int))*table r 0-(2*(K:Int))*table r 20)=
+    40*(K:Int)*(table r 0-table r 20) := by grind only
+  rw [d] at h
+  simpa only [Int.pow_succ, Int.pow_zero,Int.one_mul] using h
+
+def phaseClass (i : Fin 5) : Fin 3 :=
+  ⟨((i.val:Int)-2).natAbs, by have h := i.isLt; omega⟩
+
+theorem phase_class_explicit :
+    phaseClass 0=2 ∧ phaseClass 1=1 ∧ phaseClass 2=0 ∧
+    phaseClass 3=1 ∧ phaseClass 4=2 := by decide +kernel
+
+
+def phaseAt (j : Nat) : Fin 3 := phaseClass ⟨j%5,Nat.mod_lt _ (by decide)⟩
+
+private theorem fin_range_values (n : Nat) :
+    (List.finRange n).map Fin.val=List.range n := by
+  apply List.ext_getElem
+  · simp
+  · intro i h1 h2
+    simp only [List.getElem_map,List.getElem_finRange,List.getElem_range] <;> rfl
+
+private theorem fsum_add (n : Nat) (f g : Nat→Int) :
+    finiteSum n (fun i=>f i+g i)=finiteSum n f+finiteSum n g := by
+  induction n with
+  | zero => simp [finiteSum]
+  | succ n ih =>
+    rw [finiteSum_succ n (fun i=>f i+g i),finiteSum_succ n f,finiteSum_succ n g,ih]
+    omega
+
+
+private def term (K k j : Nat) : Int := lerp (2*K) (table (phaseAt j)) (40*k)
+
+private theorem one_phase_block (K n : Nat) :
+    finiteSum 5 (fun j=>term K ((n*5+j)/5) ((n*5+j)%5)) =
+      term K n 2+2*(term K n 1)+2*(term K n 0) := by
+  have e := finiteSum_congr 5 (fun j=>term K ((n*5+j)/5) ((n*5+j)%5)) (term K n)
+    (by intro j hj
+        have d : (n*5+j)/5=n := by omega
+        have m : (n*5+j)%5=j := by omega
+        rw [d,m])
+  rw [e,finiteSum,show List.range 5=[0,1,2,3,4] by decide]
+  simp only [List.map_cons,List.sum_cons,List.map_nil,List.sum_nil]
+  have p0 : phaseAt 0=2 := by decide
+  have p1 : phaseAt 1=1 := by decide
+  have p2 : phaseAt 2=0 := by decide
+  have p3 : phaseAt 3=1 := by decide
+  have p4 : phaseAt 4=2 := by decide
+  simp only [term,p0,p1,p2,p3,p4]
+  omega
+
+theorem actual_row_total_identity (K : Nat) :
+    ((List.finRange (K*5)).map (fun i=>
+      lerp (2*K) (table (phaseAt (i.val%5))) (40*(i.val/5)))).sum =
+      rowTotal 0 K+2*rowTotal 1 K+2*rowTotal 2 K := by
+  have h := congrArg (fun xs : List Nat=>(xs.map (fun x=>term K (x/5) (x%5))).sum)
+    (fin_range_values (K*5))
+  simp only [List.map_map,Function.comp_def] at h
+  change ((List.finRange (K*5)).map (fun i=>term K (i.val/5) (i.val%5))).sum=
+    finiteSum (K*5) (fun x=>term K (x/5) (x%5)) at h
+  rw [finiteSum_blocks] at h
+  have sub := finiteSum_congr K _ _ (fun n _=>one_phase_block K n)
+  rw [sub,fsum_add,fsum_add,finiteSum_scale,finiteSum_scale] at h
+  have p0 : phaseAt 0=2 := by decide
+  have p1 : phaseAt 1=1 := by decide
+  have p2 : phaseAt 2=0 := by decide
+  simp only [term,p0,p1,p2] at h
+  exact h
+
+theorem phaseAt_exact (j : Nat) :
+    (phaseAt j).val=(((j%5:Nat):Int)-2).natAbs := by
+  rfl
+
+#print axioms actual_row_total_identity
+#print axioms phaseAt_exact
+
+#print axioms table_at_node
+#print axioms upper_antitone
+#print axioms table_antitone
+#print axioms zero_nonnegative
+#print axioms actual_trapezoid_num
+#print axioms scaled_lerp_agreement
+#print axioms per_row_budget
+#print axioms phase_class_explicit
+end Cubic590DiscreteTangentRows
+
+
+namespace Cubic645JointAlgebra
+open Lean.Grind Std
+attribute [local instance] Lean.Grind.Semiring.natCast
+variable {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F]
+
+structure ExpLaws (exp ln : F→F) : Prop where
+  exp_zero : exp 0 = 1
+  exp_add : ∀ x y, exp (x+y)=exp x*exp y
+  exp_positive : ∀ x,0<exp x
+  exp_order : ∀ {x y}, x≤y→exp x≤exp y
+  exp_ln : ∀ x,0<x→exp (ln x)=x
+
+private theorem pow_nonneg (x : F) (hx : 0≤x) (k : Nat) : 0≤x^k := by
+  induction k with
+  | zero => rw [Semiring.pow_zero]; grind only
+  | succ k ih => rw [Semiring.pow_succ]; exact OrderedRing.mul_nonneg ih hx
+
+private theorem zero_pow (k : Nat) (h : k≠0) : (0:F)^k=0 := by
+  cases k with
+  | zero => exact (h rfl).elim
+  | succ k => rw [Semiring.pow_succ,Semiring.mul_zero]
+
+private theorem exp_nat_mul {exp ln : F→F} (L : ExpLaws exp ln) (a : F) (k : Nat) :
+    exp ((k:F)*a)=(exp a)^k := by
+  induction k with
+  | zero => rw [Semiring.natCast_zero,Semiring.zero_mul,L.exp_zero,Semiring.pow_zero]
+  | succ k ih =>
+    rw [Semiring.natCast_succ,Semiring.right_distrib,Semiring.one_mul,L.exp_add,ih,Semiring.pow_succ]
+
+theorem point_joint_factor {exp ln : F→F} (L : ExpLaws exp ln)
+    (K k : Nat) (a h v τ I w A C : F)
+    (Kp : 0<K) (hp : 0≤h) (vp : 0≤v) (tp : 0≤τ) (wp : 0≤w)
+    (scale : a*h≤((K:F)*(2:F)⁻¹)*A)
+    (potential : (v=0→k=0) → 2*((k:F)*(K:F)⁻¹)*ln v+A*τ*v-C*v^2≤I) :
+    ((h*v)^k*w)*exp (a*h*τ*v) ≤ (h^k*w)*exp (((K:F)*(2:F)⁻¹)*(I+C*v^2)) := by
+  let D : F := (K:F)*(2:F)⁻¹
+  change ((h*v)^k*w)*exp (a*h*τ*v) ≤ (h^k*w)*exp (D*(I+C*v^2))
+  have basep : 0≤h^k*w := OrderedRing.mul_nonneg (pow_nonneg h hp k) wp
+  by_cases bad : v=0 ∧ k≠0
+  · rw [bad.1,Semiring.mul_zero,zero_pow k bad.2,Semiring.zero_mul,Semiring.zero_mul]
+    exact OrderedRing.mul_nonneg basep (Preorder.le_of_lt (L.exp_positive _))
+  · have no : v=0→k=0 := by
+      intro ev
+      by_cases ek : k=0
+      · exact ek
+      · exact (bad ⟨ev,ek⟩).elim
+    have pv : v^k=exp ((k:F)*ln v) := by
+      by_cases ev : v=0
+      · rw [no ev,Semiring.pow_zero,Semiring.natCast_zero,Semiring.zero_mul,L.exp_zero]
+      · have pp : 0<v := by grind only
+        rw [exp_nat_mul L,L.exp_ln v pp]
+    have kp := OrderedRing.natCast_lt_natCast_of_lt (R:=F) 0 K Kp
+    rw [Semiring.natCast_zero] at kp
+    have Dp : 0<D := OrderedRing.mul_pos kp
+      (Field.IsOrdered.inv_pos_iff.mpr (by grind only : (0:F)<2))
+    have kcancel := Field.inv_mul_cancel (Preorder.ne_of_gt kp)
+    have twocancel := Field.inv_mul_cancel (by grind only : (2:F)≠0)
+    have e : D*(2*((k:F)*(K:F)⁻¹))=(k:F) := by
+      dsimp only [D]
+      grind only
+    have B := OrderedRing.mul_le_mul_of_nonneg_left (potential no) (Preorder.le_of_lt Dp)
+    have cost := OrderedRing.mul_le_mul_of_nonneg_right
+      (OrderedRing.mul_le_mul_of_nonneg_right scale tp) vp
+    change a*h*τ*v≤D*A*τ*v at cost
+    have distrib :
+        D*(2*((k:F)*(K:F)⁻¹)*ln v+A*τ*v-C*v^2) =
+          (k:F)*ln v+D*A*τ*v-D*C*v^2 := by
+      calc
+        _ = (D*(2*((k:F)*(K:F)⁻¹)))*ln v+D*A*τ*v-D*C*v^2 := by grind only
+        _ = _ := by rw [e]
+    rw [distrib] at B
+    have m := OrderedAdd.add_le_add B (IsPreorder.le_refl (D*C*v^2))
+    have ml : ((k:F)*ln v+D*A*τ*v-D*C*v^2)+(D*C*v^2)=(k:F)*ln v+D*A*τ*v := by grind only
+    have mr : D*I+(D*C*v^2)=D*(I+C*v^2) := by grind only
+    rw [ml,mr] at m
+    have m' := OrderedAdd.add_le_add (IsPreorder.le_refl ((k:F)*ln v)) cost
+    have bound := IsPreorder.le_trans _ _ _ m' m
+    calc
+      _ = (h^k*w)*exp ((k:F)*ln v+a*h*τ*v) := by
+        rw [CommSemiring.mul_pow,pv,L.exp_add]
+        grind only
+      _ ≤ _ := OrderedRing.mul_le_mul_of_nonneg_left (L.exp_order bound) basep
+
+private theorem product_nonneg {T : Type} (xs : List T) (f : T→F)
+    (h : ∀ i,0≤f i) : 0≤(xs.map f).prod := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.prod_nil]; grind only
+  | cons i is ih =>
+    simp only [List.map_cons,List.prod_cons]
+    exact OrderedRing.mul_nonneg (h i) ih
+
+private theorem product_compare {T : Type} (xs : List T) (f g : T→F)
+    (hf : ∀ i,0≤f i) (hfg : ∀ i,f i≤g i) : (xs.map f).prod≤(xs.map g).prod := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.prod_nil]; exact IsPreorder.le_refl _
+  | cons i is ih =>
+    simp only [List.map_cons,List.prod_cons]
+    have h₁ := OrderedRing.mul_le_mul_of_nonneg_right (hfg i) (product_nonneg is f hf)
+    have hg : 0≤g i := IsPreorder.le_trans _ _ _ (hf i) (hfg i)
+    exact IsPreorder.le_trans _ _ _ h₁ (OrderedRing.mul_le_mul_of_nonneg_left ih hg)
+
+private theorem product_split {T : Type} (xs : List T) (f g : T→F) :
+    (xs.map (fun i=>f i*g i)).prod=(xs.map f).prod*(xs.map g).prod := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.prod_nil,Semiring.one_mul]
+  | cons i is ih => simp only [List.map_cons,List.prod_cons,ih]; grind only
+
+private theorem exp_sum {T : Type} {exp ln : F→F} (L : ExpLaws exp ln)
+    (xs : List T) (f : T→F) : exp (xs.map f).sum=(xs.map (fun i=>exp (f i))).prod := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.prod_nil,List.sum_nil,L.exp_zero]
+  | cons i is ih => simp only [List.map_cons,List.prod_cons,List.sum_cons,L.exp_add,ih]
+
+theorem joint_of_products {T : Type} {exp ln : F→F} (L : ExpLaws exp ln)
+    (xs : List T) (f g E B : T→F) (arg cap : F)
+    (fp : ∀ i,0≤f i)
+    (prof : ∀ i, f i*exp (E i)≤g i*exp (B i))
+    (argbound : arg≤(xs.map E).sum)
+    (capbound : (xs.map B).sum≤cap) :
+    (xs.map f).prod*exp arg≤(xs.map g).prod*exp cap := by
+  have f0 := product_nonneg xs f fp
+  have g0 (i : T) : 0≤g i := by
+    have h : 0≤f i*exp (E i) := OrderedRing.mul_nonneg (fp i)
+      (Preorder.le_of_lt (L.exp_positive _))
+    have j := IsPreorder.le_trans _ _ _ h (prof i)
+    apply (Field.IsOrdered.mul_le_mul_iff_of_pos_right (L.exp_positive (B i))).mp
+    rw [Semiring.zero_mul]
+    exact j
+  calc
+    _ ≤ (xs.map f).prod*exp (xs.map E).sum :=
+      OrderedRing.mul_le_mul_of_nonneg_left (L.exp_order argbound) f0
+    _ = (xs.map (fun i=>f i*exp (E i))).prod := by rw [exp_sum L,product_split]
+    _ ≤ (xs.map (fun i=>g i*exp (B i))).prod := product_compare xs _ _
+      (fun i=>OrderedRing.mul_nonneg (fp i) (Preorder.le_of_lt (L.exp_positive _))) prof
+    _ = (xs.map g).prod*exp (xs.map B).sum := by rw [exp_sum L,product_split]
+    _ ≤ _ := OrderedRing.mul_le_mul_of_nonneg_left (L.exp_order capbound) (product_nonneg xs g g0)
+
+end Cubic645JointAlgebra
+
+namespace Cubic590JointAlgebra
+open Lean.Grind Std Cubic645JointAlgebra
+attribute [local instance] Lean.Grind.Semiring.natCast
+variable {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F]
+
+private theorem pow_nonneg (x : F) (hx : 0≤x) (k : Nat) : 0≤x^k := by
+  induction k with
+  | zero => rw [Semiring.pow_zero]; grind only
+  | succ k ih => rw [Semiring.pow_succ]; exact OrderedRing.mul_nonneg ih hx
+
+private theorem zero_pow (k : Nat) (h : k≠0) : (0:F)^k=0 := by
+  cases k with
+  | zero => exact (h rfl).elim
+  | succ k => rw [Semiring.pow_succ,Semiring.mul_zero]
+
+private theorem exp_nat_mul {exp ln : F→F} (L : ExpLaws exp ln) (a : F) (k : Nat) :
+    exp ((k:F)*a)=(exp a)^k := by
+  induction k with
+  | zero => rw [Semiring.natCast_zero,Semiring.zero_mul,L.exp_zero,Semiring.pow_zero]
+  | succ k ih =>
+    rw [Semiring.natCast_succ,Semiring.right_distrib,Semiring.one_mul,L.exp_add,ih,Semiring.pow_succ]
+
+theorem arbitrary_penalty_point_joint_factor {exp ln : F→F} (L : ExpLaws exp ln)
+    (K k : Nat) (a h v τ I w A P : F)
+    (Kp : 0<K) (hp : 0≤h) (vp : 0≤v) (tp : 0≤τ) (wp : 0≤w)
+    (scale : a*h≤((K:F)*(2:F)⁻¹)*A)
+    (potential : (v=0→k=0) → 2*((k:F)*(K:F)⁻¹)*ln v+A*τ*v-P≤I) :
+    ((h*v)^k*w)*exp (a*h*τ*v) ≤ (h^k*w)*exp (((K:F)*(2:F)⁻¹)*(I+P)) := by
+  let D : F := (K:F)*(2:F)⁻¹
+  change ((h*v)^k*w)*exp (a*h*τ*v) ≤ (h^k*w)*exp (D*(I+P))
+  have basep : 0≤h^k*w := OrderedRing.mul_nonneg (pow_nonneg h hp k) wp
+  by_cases bad : v=0 ∧ k≠0
+  · rw [bad.1,Semiring.mul_zero,zero_pow k bad.2,Semiring.zero_mul,Semiring.zero_mul]
+    exact OrderedRing.mul_nonneg basep (Preorder.le_of_lt (L.exp_positive _))
+  · have no : v=0→k=0 := by
+      intro ev
+      by_cases ek : k=0
+      · exact ek
+      · exact (bad ⟨ev,ek⟩).elim
+    have pv : v^k=exp ((k:F)*ln v) := by
+      by_cases ev : v=0
+      · rw [no ev,Semiring.pow_zero,Semiring.natCast_zero,Semiring.zero_mul,L.exp_zero]
+      · have pp : 0<v := by grind only
+        rw [exp_nat_mul L,L.exp_ln v pp]
+    have kp := OrderedRing.natCast_lt_natCast_of_lt (R:=F) 0 K Kp
+    rw [Semiring.natCast_zero] at kp
+    have Dp : 0<D := OrderedRing.mul_pos kp
+      (Field.IsOrdered.inv_pos_iff.mpr (by grind only : (0:F)<2))
+    have kcancel := Field.inv_mul_cancel (Preorder.ne_of_gt kp)
+    have twocancel := Field.inv_mul_cancel (by grind only : (2:F)≠0)
+    have e : D*(2*((k:F)*(K:F)⁻¹))=(k:F) := by
+      dsimp only [D]
+      grind only
+    have B := OrderedRing.mul_le_mul_of_nonneg_left (potential no) (Preorder.le_of_lt Dp)
+    have cost := OrderedRing.mul_le_mul_of_nonneg_right
+      (OrderedRing.mul_le_mul_of_nonneg_right scale tp) vp
+    change a*h*τ*v≤D*A*τ*v at cost
+    have distrib :
+        D*(2*((k:F)*(K:F)⁻¹)*ln v+A*τ*v-P) =
+          (k:F)*ln v+D*A*τ*v-D*P := by
+      calc
+        _ = (D*(2*((k:F)*(K:F)⁻¹)))*ln v+D*A*τ*v-D*P := by grind only
+        _ = _ := by rw [e]
+    rw [distrib] at B
+    have m := OrderedAdd.add_le_add B (IsPreorder.le_refl (D*P))
+    have ml : ((k:F)*ln v+D*A*τ*v-D*P)+(D*P)=(k:F)*ln v+D*A*τ*v := by grind only
+    have mr : D*I+(D*P)=D*(I+P) := by grind only
+    rw [ml,mr] at m
+    have m' := OrderedAdd.add_le_add (IsPreorder.le_refl ((k:F)*ln v)) cost
+    have bound := IsPreorder.le_trans _ _ _ m' m
+    calc
+      _ = (h^k*w)*exp ((k:F)*ln v+a*h*τ*v) := by
+        rw [CommSemiring.mul_pow,pv,L.exp_add]
+        grind only
+      _ ≤ _ := OrderedRing.mul_le_mul_of_nonneg_left (L.exp_order bound) basep
+
+#print axioms arbitrary_penalty_point_joint_factor
+
+end Cubic590JointAlgebra

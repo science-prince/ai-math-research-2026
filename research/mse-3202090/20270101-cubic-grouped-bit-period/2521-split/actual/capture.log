@@ -1,0 +1,4 @@
+GroupPeriod2521SplitData ACTUAL_EXIT=0 NANOSEC=5916437140
+GroupPeriod2521SplitCheck ACTUAL_EXIT=0 NANOSEC=4251112675
+'grouped2521_split_ready' depends on axioms: [propext]
+'grouped2521_split_old' depends on axioms: [propext, Quot.sound]

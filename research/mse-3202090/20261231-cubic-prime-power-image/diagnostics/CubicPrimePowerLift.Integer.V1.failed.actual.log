@@ -1,0 +1,12 @@
+SHA256 e90c5ccba2c845a379513f59317bb59b9ddeca5317dd5b46bdd4b95842904aca 2271
+<stdin>:52:4: error: Type mismatch: After simplification, term
+  hroot
+ has type
+  cubicZ x - t = p * w
+but is expected to have type
+  cubicZ x - t = p ^ 1 * w
+'CubicPrimePowerLift.cubicZ_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPrimePowerLift.slopeZ_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPrimePowerLift.lift_exact_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPrimePowerLift.lift_exact_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT 1 WALL_NS 1775888180

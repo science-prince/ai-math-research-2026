@@ -1,0 +1,160 @@
+{
+  "controls": {
+    "aggregate": {
+      "all_standard_axioms": true,
+      "bytes": 40114,
+      "check": {
+        "cpu_system_s": 12.207988,
+        "cpu_user_s": 54.044718,
+        "elapsed_s": 71.7660762220039,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 2306020,
+        "peak_rss_kib_sampled": 7287880,
+        "peak_rss_kib_wait": 7287620,
+        "rss_samples": 286,
+        "signal": null,
+        "source": "AggregateLate29and30Aggregate.lean",
+        "timeout_s": 150
+      },
+      "file": "AggregateLate29and30Aggregate.lean",
+      "same_phase_payload_sha256": [
+        "7dc549c3dc3c9f7f9189c0aa1e9b52bef2ff6ed7a880c7ce189fdf2449da2d38",
+        "3dab4f5402a953be6a0a560fe6f7bc83b7387013f5cabe6e9186779cd9c90f8d"
+      ],
+      "sha256": "e7cee9b6837ce8e46d165d9f6cb15701e88bb0dc37207d9a44603c01f0e5260a"
+    },
+    "inline": {
+      "all_standard_axioms": true,
+      "bytes": 39708,
+      "check": {
+        "cpu_system_s": 6.891625,
+        "cpu_user_s": 50.246619,
+        "elapsed_s": 56.43663720799668,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 4603980,
+        "peak_rss_kib_sampled": 4965456,
+        "peak_rss_kib_wait": 4965072,
+        "rss_samples": 224,
+        "signal": null,
+        "source": "AggregateLate29and30Inline.lean",
+        "timeout_s": 150
+      },
+      "file": "AggregateLate29and30Inline.lean",
+      "same_phase_payload_sha256": [
+        "7dc549c3dc3c9f7f9189c0aa1e9b52bef2ff6ed7a880c7ce189fdf2449da2d38",
+        "3dab4f5402a953be6a0a560fe6f7bc83b7387013f5cabe6e9186779cd9c90f8d"
+      ],
+      "sha256": "90c345940397663b5e617239b26e17a91b2a1c8f2b2b27d06c0820ddd25bc5e7"
+    },
+    "separate": {
+      "all_standard_axioms": true,
+      "bytes": 39732,
+      "check": {
+        "cpu_system_s": 11.113979,
+        "cpu_user_s": 65.718205,
+        "elapsed_s": 77.38045471199439,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 3139540,
+        "peak_rss_kib_sampled": 6423340,
+        "peak_rss_kib_wait": 6422760,
+        "rss_samples": 307,
+        "signal": null,
+        "source": "AggregateLate29and30Separate.lean",
+        "timeout_s": 150
+      },
+      "file": "AggregateLate29and30Separate.lean",
+      "same_phase_payload_sha256": [
+        "7dc549c3dc3c9f7f9189c0aa1e9b52bef2ff6ed7a880c7ce189fdf2449da2d38",
+        "3dab4f5402a953be6a0a560fe6f7bc83b7387013f5cabe6e9186779cd9c90f8d"
+      ],
+      "sha256": "464f3026a887e38ff8f815d645fb07147d523d92110d8f6c9a4656dd52533400"
+    }
+  },
+  "drafts": [
+    {
+      "bytes": 1874195,
+      "file": "FiniteH2.v19-inline-65536.lean",
+      "same_exact_v15_production_window_data": true,
+      "sha256": "c5e0f4b5a48a498e956ced0fd22122bdc435e99f425db66e23b4ab833efa36a3",
+      "unchanged_original_lint_only": {
+        "errors": [],
+        "file": "proofs/mse-3202090.R1.H2.R3.H1.R1.H2.lean",
+        "imports": "OMAReductions.R_mse_3202090_R1_H2_R3_H1_R1",
+        "kind": "open",
+        "needsReduction": "mse-3202090.R1.H2.R3.H1.R1",
+        "ok": true,
+        "polarity": "proof",
+        "prerequisite": "reductions/mse-3202090.R1.H2.R3.H1.R1.lean",
+        "problem": "mse-3202090.R1.H2.R3.H1.R1.H2",
+        "target": "OMA.R_mse_3202090_R1_H2_R3_H1_R1.H2",
+        "theorem": "OMA.solution",
+        "type": "step"
+      },
+      "windows": 131
+    },
+    {
+      "bytes": 1795188,
+      "file": "FiniteH2.v19-inline-196608.lean",
+      "same_exact_v15_production_window_data": true,
+      "sha256": "285cdaaffad5a1f25b7a085d659f5faf68468d8030ca0c25d8c38e833db1b97c",
+      "unchanged_original_lint_only": {
+        "errors": [],
+        "file": "proofs/mse-3202090.R1.H2.R3.H1.R1.H2.lean",
+        "imports": "OMAReductions.R_mse_3202090_R1_H2_R3_H1_R1",
+        "kind": "open",
+        "needsReduction": "mse-3202090.R1.H2.R3.H1.R1",
+        "ok": true,
+        "polarity": "proof",
+        "prerequisite": "reductions/mse-3202090.R1.H2.R3.H1.R1.lean",
+        "problem": "mse-3202090.R1.H2.R3.H1.R1.H2",
+        "target": "OMA.R_mse_3202090_R1_H2_R3_H1_R1.H2",
+        "theorem": "OMA.solution",
+        "type": "step"
+      },
+      "windows": 44
+    },
+    {
+      "bytes": 1781807,
+      "file": "FiniteH2.v19-inline-262144.lean",
+      "same_exact_v15_production_window_data": true,
+      "sha256": "1071285ed65aade48fd2a51b01667c81132ffa373fda2762753f89f29648e5cc",
+      "unchanged_original_lint_only": {
+        "errors": [],
+        "file": "proofs/mse-3202090.R1.H2.R3.H1.R1.H2.lean",
+        "imports": "OMAReductions.R_mse_3202090_R1_H2_R3_H1_R1",
+        "kind": "open",
+        "needsReduction": "mse-3202090.R1.H2.R3.H1.R1",
+        "ok": true,
+        "polarity": "proof",
+        "prerequisite": "reductions/mse-3202090.R1.H2.R3.H1.R1.lean",
+        "problem": "mse-3202090.R1.H2.R3.H1.R1.H2",
+        "target": "OMA.R_mse_3202090_R1_H2_R3_H1_R1.H2",
+        "theorem": "OMA.solution",
+        "type": "step"
+      },
+      "windows": 33
+    }
+  ],
+  "per_window_width": 262144,
+  "phases_per_window": 120,
+  "rows_per_window": [
+    1521,
+    1518
+  ],
+  "scope": "matched local scheduling and original source lint only, no whole official stock proof verdict",
+  "starts": [
+    7602176,
+    7864320
+  ],
+  "total_width": 524288,
+  "window_numbers": [
+    29,
+    30
+  ]
+}

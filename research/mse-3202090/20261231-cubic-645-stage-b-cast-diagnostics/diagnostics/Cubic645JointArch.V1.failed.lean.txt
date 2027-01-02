@@ -1,0 +1,134 @@
+import Cubic645QuantileLaurentNorm
+
+/- Joint first radius with exact quantitative second-argument budget. -/
+namespace Cubic645JointArch
+
+open Lean.Grind Std CubicCanonicalArchCapacity CubicArchArgumentBridge CubicFiniteMagnitude
+  CubicExponentialCentering CubicActualCauchyCoefficient CubicDeterminantLimit
+  CubicActualMajorant CubicPermutationMajorant CubicCanonicalArchMajorant
+  CubicPermutationWindow Cubic645SixPhase Cubic645NormInterface
+open CubicMagnitudeLimit (mag_neg)
+open CubicDeterminantConstants (fac)
+open CubicCompletePermutations (completePerms)
+open CubicNumericActualDet (completeChoices)
+open CubicSyntheticRoots (numericDet)
+
+attribute [local instance] Lean.Grind.Semiring.natCast
+
+variable {F E : Type} [Field F] [Field E] [LE E] [LT E] [LawfulOrderLT E]
+  [IsLinearOrder E] [OrderedRing E]
+
+theorem doubledCenter_first_645 {K R S : Nat}
+    (cols : Fin (K*6)→Fin R×Fin S) (p : SignedPermutation (K*6)) :
+    doubledCenter 6 (rowPhase (K:=K) (L:=6)) (fun j=>(cols j).1.val) p =
+      actual_weighted_first (fun i=>cols (p.fn i)) := by
+  have h (d:Int) : 2*d-(6:Int)+1=2*d-5 := by omega
+  simp only [doubledCenter,actual_weighted_first,phaseWeighted,canonicalPhase,rowPhase,h]
+
+private theorem lift_budget_natAbs (u a b : Int)
+    (ha : 250*u<247*(6*a*b)) (hb : -(250*u)<247*(6*a*b)) :
+    (1500:Int)*(u.natAbs:Int)<247*(a*6)*6*b := by
+  have e : 247*(a*6)*6*b=6*(247*(6*a*b)) := by grind only
+  rw [e]
+  by_cases h : 0≤u
+  · rw [Int.natAbs_of_nonneg h]
+    omega
+  · rw [Int.ofNat_natAbs_of_nonpos (by omega : u≤0)]
+    omega
+
+theorem quantile_phase_dot_first {K R S : Nat}
+    (hK : 0<K) (hL : 0<(6:Nat)) (hR : 0<R) (hS : 0<S)
+    (cols : Fin (K*6)→Fin R×Fin S) (hc : Function.Injective cols)
+    (shape : (768:Int)*(R:Int)*(S:Int)<4750*(K:Int))
+    (p : SignedPermutation (K*6))
+    (mag : F→E) (hm : Magnitude mag) (two : (2:F)≠0) :
+    mag (phaseDot hL (fun j=>(cols j).1.val) p)<geometricG 247 1500 K 6 R := by
+  let r := fun j : Fin (K*6)=>(cols j).1.val
+  have h := actual_first_494 hK hR hS shape (fun i=>cols (p.fn i)) (hc.comp p.inj)
+  have i := doubledCenter_first_645 cols p
+  rw [←i] at h
+  have z := lift_budget_natAbs _ (K:Int) (R:Int) h.1 h.2
+  have z' : 1500*(doubledCenter 6 (rowPhase (K:=K) (L:=6)) r p).natAbs<247*(K*6)*6*R := by
+    apply Int.ofNat_lt.mp
+    simpa only [Int.natCast_mul] using z
+  exact mag_phase_dot_bound mag hm hL r p two 247 1500 R (by decide) z'
+
+theorem quantile_error_argument {K R S : Nat}
+    (hK : 0<K) (hL : 0<(6:Nat)) (hR : 0<R) (hS : 0<S)
+    (cols : Fin (K*6)→Fin R×Fin S) (hc : Function.Injective cols)
+    (shape : (768:Int)*(R:Int)*(S:Int)<4750*(K:Int))
+    (p : SignedPermutation (K*6)) (lam : F)
+    (mag : F→E) (hm : Magnitude mag) (two : (2:F)≠0) :
+    argNorm mag (fun i=> -(tau hL i*lam)) (fun j=>((cols j).1.val:F)) p≤
+      mag lam*geometricG 247 1500 K 6 R := by
+  let r := fun j : Fin (K*6)=>(cols j).1.val
+  change mag (argValue (fun i=> -(tau hL i*lam)) (fun j=>(r j:F)) p)≤_
+  rw [error_arg_center hL r lam p,hm.multiply,mag_neg mag hm,CommSemiring.mul_comm (mag lam)]
+  exact OrderedRing.mul_le_mul_of_nonneg_right
+    (Preorder.le_of_lt (quantile_phase_dot_first hK hL hR hS cols hc shape p mag hm two))
+    (hm.nonnegative lam)
+
+/-- At the first radius the product is bounded *jointly*, before the
+    signed sum. The second radius consumes exactly G₁=.494NR. -/
+theorem joint_centered_arch_645 {K R S : Nat}
+    (hK : 0<K) (hL : 0<(6:Nat)) (hR : 0<R) (hS : 0<S)
+    (cols : Fin (K*6)→Fin R×Fin S) (hc : Function.Injective cols)
+    (shape : (768:Int)*(R:Int)*(S:Int)<4750*(K:Int))
+    (mag : F→E) (hm : Magnitude mag) (exp : F→F) (he : ExpLaws exp)
+    (hTaylor : TaylorHypothesis mag exp) (realExp : E→E) (hr : ScalarMajorant realExp)
+    (m : Nat) (ell lam C : F) (two : (2:F)≠0)
+    (hnat : Function.Injective fun v : Nat=>(v:F))
+    (q V : E) (hq : 1<q) (V0 : 0≤V)
+    (joint : ∀ p∈completePerms (K*6),
+      prefNorm mag 1 rowDegree (centerW m C cols) p*
+        realExp (q^160000*argNorm mag (fun i=>tau hL i*ell) (centerW m C cols) p)≤V) :
+    q^(gapThreshold (K*6))*mag (numericDet (centeredExpArray hL exp ell lam C 1 1 m cols)
+        (completeChoices F (K*6))) ≤
+      (fac (K*6):E)*(V*(q^160000)^((List.finRange (K*6)).map rowDegree).sum*
+        realExp (q^(82400*(K*6))*(mag lam*geometricG 247 1500 K 6 R))) := by
+  let rho := q^160000
+  let y0 := q^(82400*(K*6))
+  let P := ((List.finRange (K*6)).map (rowDegree (K:=K) (L:=6))).sum
+  let A := fun i : Fin (K*6)=>tau hL i*ell
+  let B := fun i : Fin (K*6)=> -(tau hL i*lam)
+  let r := fun j : Fin (K*6)=>(cols j).1.val
+  let zr := centerW m C cols
+  let qm := mag lam*geometricG 247 1500 K 6 R
+  let M1 := fun p=>realExp (rho*argNorm mag A zr p)
+  let M2 := fun p=>realExp (y0*argNorm mag B (fun j=>(r j:F)) p)
+  have q0 : 0≤q := Preorder.le_of_lt (Preorder.lt_trans OrderedRing.zero_lt_one hq)
+  have rho0 : 0≤rho := power_nonnegative _ q0 _
+  have y00 : 0≤y0 := power_nonnegative _ q0 _
+  have hM1 : ∀ p,0≤M1 p := fun p=>hr.nonnegative _
+  have hM2 : ∀ p,0≤M2 p := fun p=>hr.nonnegative _
+  have h1 (p) (t : Nat) :
+      partialExp (rho*argNorm mag A zr p) t≤M1 p :=
+    hr.taylor_upper _ (OrderedRing.mul_nonneg rho0 (hm.nonnegative _)) t
+  have h2 (p) (t : Nat) :
+      partialExp (y0*argNorm mag B (fun j=>(r j:F)) p) t≤M2 p :=
+    hr.taylor_upper _ (OrderedRing.mul_nonneg y00 (hm.nonnegative _)) t
+  rw [actual_exponential_matrix hL exp]
+  have h := actual_determinant_weighted_majorant mag hm exp he hTaylor
+    1 A B rowDegree zr (fun j=>(r j:F)) q hq two hnat M1 M2 hM1 h1 h2
+  refine IsPreorder.le_trans _ _ _ h ?_
+  change ((completePerms (K*6)).map (fun p=>prefNorm mag 1 rowDegree zr p*rho^P*M1 p*M2 p)).sum≤
+    (fac (K*6):E)*(V*rho^P*realExp (y0*qm))
+  apply perm_sum_uniform
+  intro p hp
+  have cap := quantile_error_argument hK hL hR hS cols hc shape p lam mag hm two
+  have mq : M2 p≤realExp (y0*qm) :=
+    hr.monotone _ _ (OrderedRing.mul_le_mul_of_nonneg_left cap y00)
+  have jp : prefNorm mag 1 rowDegree zr p*M1 p≤V := joint p hp
+  have P0 := power_nonnegative rho rho0 P
+  calc
+    _ = (prefNorm mag 1 rowDegree zr p*M1 p)*rho^P*M2 p := by grind only
+    _ ≤ V*rho^P*M2 p := OrderedRing.mul_le_mul_of_nonneg_right
+      (OrderedRing.mul_le_mul_of_nonneg_right jp P0) (hM2 p)
+    _ ≤ _ := OrderedRing.mul_le_mul_of_nonneg_left mq (OrderedRing.mul_nonneg V0 P0)
+
+#print axioms doubledCenter_first_645
+#print axioms quantile_phase_dot_first
+#print axioms quantile_error_argument
+#print axioms joint_centered_arch_645
+
+end Cubic645JointArch

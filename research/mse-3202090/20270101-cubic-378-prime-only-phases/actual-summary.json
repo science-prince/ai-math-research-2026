@@ -1,0 +1,67 @@
+{
+  "accepted_modules": 288,
+  "analytic_parent": "3e5742f151b0e419111ba20ba391984fbcde9e8b",
+  "audits": 1742,
+  "cached_period_coarse": [
+    250
+  ],
+  "coarse_mod360_closed": 54,
+  "covered_mod120": [
+    2,
+    4,
+    8,
+    10,
+    14,
+    16,
+    20,
+    22,
+    26,
+    28,
+    38,
+    56,
+    62,
+    76,
+    80,
+    86,
+    92,
+    104
+  ],
+  "excluded_failures": [
+    {
+      "exit": 137,
+      "module": "NextCover250",
+      "seconds": 57.299971222
+    }
+  ],
+  "external_checks": {
+    "CUBIC_COMPARISONS": 83636199,
+    "DIRECT": 56826,
+    "EXACT_PROSPECTS": 65095,
+    "REFINED_MODULAR": 57588,
+    "REFINED_PARENT_ROWS": 8269,
+    "VERIFIED_KNOWN_TAIL": 295
+  },
+  "identical_first_strip_control_seconds": {
+    "cached": 1.416303095,
+    "direct": 21.055190273,
+    "setup": 54.590180147,
+    "whole_cached_cover": 10.377652734
+  },
+  "local_complete_boundary": false,
+  "mod120_min_exponent": 14,
+  "official_stock_checked": false,
+  "phase_count_closed": 378,
+  "phase_count_legal": 840,
+  "phase_count_new": 168,
+  "phase_count_remaining": 462,
+  "pinned_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "pinned_lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "pinned_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "previous_all_phase_prefix": 7040,
+  "previous_all_phase_primes": 1889,
+  "prime_screen": "9370d58d8ff5ca0ede63be0a8990f7a084be4476",
+  "remote_credits": 0,
+  "remote_jobs": 0,
+  "stripped_fallback_coarse": [],
+  "target": "mse-3202090.R1.H2.R3.H1"
+}

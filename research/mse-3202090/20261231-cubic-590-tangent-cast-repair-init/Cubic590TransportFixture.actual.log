@@ -1,0 +1,8 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+CANDIDATE e9f41b5a905d26bede4149d9c86d3835f6e28f4bbe093c5a1f49d396438f9ab6  -
+FIXTURE b30d3ab4aeace3334063d70c884224833830e9383bedc7e7e6fd855e7333d9ce  -
+'Cubic590TransportFixture.square_vertex_inverse_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590TransportFixture.beta_nested_inverse_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590TransportFixture.exact_cb_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED_NANOSEC=1636131038
+ACTUAL_EXIT=0

@@ -1,0 +1,70 @@
+{
+  "pinned_lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "actual": [
+    {
+      "n": "SyntheticPeriods",
+      "standard_audits": 11,
+      "s_seconds": 2.405228777,
+      "size": 304992,
+      "source_sha256": "3cea36fd40b3e8913fe048c482722b7a95d0d45e58f9557377550a3860d3beb5",
+      "stdout_sha256": "f8af76ead9b613d5d88e167acfc4cc6d8f798a150562209b37b4ea6c157153f3",
+      "object_sha256": "183608d043e1715be6649cac2b8aae3dc2fa26da1704bdb4e1012e028a224a2d"
+    },
+    {
+      "n": "SyntheticBench120w65536",
+      "standard_audits": 1,
+      "s_seconds": 4.255980399,
+      "size": 10920,
+      "source_sha256": "46aa17546f68808afdc7bb054fe475a03fe926c7be6b63556fd5720a983d055f",
+      "stdout_sha256": "0e36eb3c4e260e196d855e1c00d312b13d9e8ab0946939965743f8e385798b9c",
+      "object_sha256": "5d575ec8642c61b92b518da4541d73f51c1351c9c46157968b84f24b8b211724"
+    },
+    {
+      "n": "SyntheticBench2520w65536",
+      "standard_audits": 1,
+      "s_seconds": 30.470525512,
+      "size": 12128,
+      "source_sha256": "57cbbdec1ca9f5e23061e7cf9cc760eb1cfa175b51a32dfe775f89026aaf7bd9",
+      "stdout_sha256": "51ad251f5493a8cd7e0d8fac635467e3b1c08ce02f25fc14d71bd9bdf589dd96",
+      "object_sha256": "986fbfc0dd15cc7bc4b04e5240da83080253398e2a8074605bf095d4c2af0209"
+    },
+    {
+      "n": "SyntheticBench120w8554514",
+      "standard_audits": 1,
+      "s_seconds": 3.856883443,
+      "size": 10928,
+      "source_sha256": "d441cca79c2689661405f0ab7f6acd36d7669d798ebd613e762f206d26fe37e9",
+      "stdout_sha256": "8b54d2791386979d450ecc1c1ee14e3f1dfe58dfc0045a41017c682df2bbd7fc",
+      "object_sha256": "874e691a0def361d666de2754fbcc7212defd9afe0155dd0b4374aa3d6d229d6"
+    },
+    {
+      "n": "SyntheticBench2520w8554514",
+      "standard_audits": 1,
+      "s_seconds": 13.914220703,
+      "size": 11928,
+      "source_sha256": "2ded1a8211fc9a369a199c3d3f623e71575bdac762952d40c90ba2d72474c476",
+      "stdout_sha256": "898d6e9fa339fe8910f7aa20f2ee21b706dd0f5735fc2dabc0f6556c52ec85ab",
+      "object_sha256": "ae8ae3bf9340802a8b4706cdaae37df84ff91cf6d21cb67f47177956972ba9b8"
+    },
+    {
+      "n": "PowerTable",
+      "standard_audits": 9,
+      "s_seconds": 1.972978829,
+      "size": 370520,
+      "source_sha256": "26502ad1daed8cafb3709549b290b07a95050c03b4c4b3cad1eb47cff3e1c08c",
+      "stdout_sha256": "5015538b7acf6ac9ed38d2adf58deff5f40308df82e44c087d84edcb7da4ec8f",
+      "object_sha256": "3d93fcc0ade86aae8d20a2a2856b7d9e60fa55387a08ea297f713aa2c223780e"
+    },
+    {
+      "n": "TableBench120w65536",
+      "standard_audits": 1,
+      "s_seconds": 34.588159556,
+      "size": 13808,
+      "source_sha256": "2058d0c4c5c34eb8c99d52293d3562d72574c0e2103ede59d7f1cacddd643162",
+      "stdout_sha256": "79bb7e1323c325569807329434f119f9d1d828fd81793a6d775725eb4562be6c",
+      "object_sha256": "0313955d2a6f88365a2a812bb903707cca1d64df6c41d52de866094738c67243"
+    }
+  ],
+  "standard_audits": 25,
+  "only_selected_masks_not_coverage": true
+}

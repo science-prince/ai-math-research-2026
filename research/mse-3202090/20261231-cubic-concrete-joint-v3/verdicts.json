@@ -1,0 +1,60 @@
+{
+  "target": "mse-3202090.R1.H2.R3.H1",
+  "experiment": "actual_same_concrete_root_same_selected_minor_v3",
+  "lean_pin": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "plausible_pin": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+  "v4_source_sha256": "1d99b86bf6301ec54966de1c09c4b15c691f72a422d457cdb27e3bb37a379778",
+  "v3_source_sha256": "6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9",
+  "axiom_audits": {
+    "CubicVerifiedRoots": 479,
+    "ConcreteRoots": 6,
+    "ConcreteTaylor": 7,
+    "ConcreteMinorSandwich": 10
+  },
+  "new_joint_scope_exit": 0,
+  "extra_axioms": [],
+  "registered_theorem_proved_in_Lean": false,
+  "official_stock_checked": false,
+  "finite_grid_slots_Lean": 512,
+  "CircleCI_credits": 0,
+  "verdicts": {
+    "PlausiblePinFetch": {
+      "exit": 0,
+      "ns": 4102413359,
+      "bytes": 131,
+      "sha256": "68ffcdb88d722dc91d24ced7854a369a4762d9932118b56f1da06058ec5c34f1"
+    },
+    "MathlibCache": {
+      "exit": 0,
+      "ns": 187166778909,
+      "bytes": 19481,
+      "sha256": "4b00931a85350c1288c6482d8a452bad9a262f8aed41c3f396f00c2fed700129"
+    },
+    "CubicVerifiedRoots": {
+      "exit": 0,
+      "ns": 82408037528,
+      "bytes": 54167,
+      "sha256": "6fb526b7d217cce1d1f905cde89d0c80add31b96fb05ad245815d897a57a23f4"
+    },
+    "ConcreteRoots": {
+      "exit": 0,
+      "ns": 13418972334,
+      "bytes": 1324,
+      "sha256": "a9d0892142989b3c0fa859027b841109c7b1d374855876badca8d58583124063"
+    },
+    "ConcreteTaylor": {
+      "exit": 0,
+      "ns": 8146506204,
+      "bytes": 715,
+      "sha256": "a8babe6aa997558618c628a3a0de2ce6af373cabc76a8c803c620e5b72c449c6"
+    },
+    "ConcreteMinorSandwich": {
+      "exit": 0,
+      "ns": 12960553695,
+      "bytes": 1848,
+      "sha256": "087d2f211405eff99d31b3fa6e835a035e5d3be530f0ced733ded82a67bb8b48"
+    }
+  }
+}

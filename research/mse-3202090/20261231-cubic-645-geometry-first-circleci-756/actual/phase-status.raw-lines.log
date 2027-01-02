@@ -1,0 +1,10 @@
+FrozenFileBytes ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=616729019
+LeanDownload ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=1788579867
+LeanUnpack ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=9475058434
+ACTUAL_STAGE_ACCEPTED {"id": "PureGeometryDeps", "actual_pass": true, "modules": ["Cubic645EndpointNumerics", "Cubic645ActualRowBudget", "Cubic645SymbolicTaylor", "Cubic645SymbolicTangent", "Cubic645Barycentric", "Cubic645PortablePotential", "Cubic645MomentBase", "Cubic645ColumnMoment", "Cubic645NormalizationAlgebra", "CubicVerifiedRoots", "Cubic645JointAlgebra", "Cubic645GeometryAlgebra", "Cubic645NormInterface", "Cubic645QuantileLaurentNorm", "Cubic645JointArch", "Cubic645CenteredNorm"], "count": 587}
+LAZY_GEOMETRY_16_PURE_DEPS_ACCEPTED=1; Mathlib not yet started
+PureGeometryFoundation ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=88085414507
+LAZY_GEOMETRY_16_PURE_DEPS_ACCEPTED=1; Mathlib not yet started
+FormalConjecturesPin ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=324908912
+MathlibCache ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=86320911743
+MathlibLazySuffix ACTUAL_EXIT=1 TEE_EXIT=0 NANOSEC=66767982072

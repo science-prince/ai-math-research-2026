@@ -1,0 +1,21 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+edacf0078d31f181b62a7ea0bb44ff05121559eae684231100cc6183f80256c2  -
+<stdin>:139:39: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.zero_add, Int.mul_zero] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:150:33: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Cubic590ActualMoments.normalized_square_int_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590ActualMoments.normalized_abs_int_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590ActualMoments.compare_square_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED_SEC=6
+EXIT=0

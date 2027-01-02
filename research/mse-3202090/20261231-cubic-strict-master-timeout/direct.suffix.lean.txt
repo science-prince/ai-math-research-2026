@@ -1,0 +1,42 @@
+
+theorem directSmallWord : badMask J 64 16 ((slots false).getD 16 [])=smallPhaseWord := by
+  decide +kernel
+
+theorem directSmallChecked : checkWindowPhase 1 J 6 16 (slots false) (factors false) smallTail=true := by
+  change checkSeq 1 J 16
+    (offsets 6 (widthMask 64 ^^^
+      (badMask J 64 16 ((slots false).getD 16 []) ||| compositeMask J 64 (factors false)))) smallTail=true
+  simpa only [directSmallWord,factSmallWord] using tailSmallChecked
+
+theorem completeDirectSmall (p m j : Nat) (hj : j<64) (hp : NoFactors (atQ (J+j))) (hm : m%120=16) :
+    p^3+atQ (J+j)≠(atQ (J+j))^m+p := by
+  have tr : tableGood 120 ((slots false).getD (m%120) [])=true := by simpa only [hm] using tableSmallReady
+  have ht : checkWindowPhase 1 J 6 (m%120) (slots false) (factors false) smallTail=true := by
+    simpa only [hm] using directSmallChecked
+  exact one_phase_sound 1 p m 1024 J 6 j (slots false) (factors false) smallTail
+    (by decide) hj tr factSmallReady hp ht
+
+#print axioms directSmallWord
+#print axioms directSmallChecked
+#print axioms completeDirectSmall
+
+theorem directBigWord : badMask J 512 16 ((slots true).getD 16 [])=bigPhaseWord := by
+  decide +kernel
+
+theorem directBigChecked : checkWindowPhase 1 J 9 16 (slots true) (factors true) bigTail=true := by
+  change checkSeq 1 J 16
+    (offsets 9 (widthMask 512 ^^^
+      (badMask J 512 16 ((slots true).getD 16 []) ||| compositeMask J 512 (factors true)))) bigTail=true
+  simpa only [directBigWord,factBigWord] using tailBigChecked
+
+theorem completeDirectBig (p m j : Nat) (hj : j<512) (hp : NoFactors (atQ (J+j))) (hm : m%120=16) :
+    p^3+atQ (J+j)≠(atQ (J+j))^m+p := by
+  have tr : tableGood 120 ((slots true).getD (m%120) [])=true := by simpa only [hm] using tableBigReady
+  have ht : checkWindowPhase 1 J 9 (m%120) (slots true) (factors true) bigTail=true := by
+    simpa only [hm] using directBigChecked
+  exact one_phase_sound 1 p m 1024 J 9 j (slots true) (factors true) bigTail
+    (by decide) hj tr factBigReady hp ht
+
+#print axioms directBigWord
+#print axioms directBigChecked
+#print axioms completeDirectBig

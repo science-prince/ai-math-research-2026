@@ -1,0 +1,76 @@
+START_LEAN_MODULE=ConcreteTaylor TIME_CAP=12.000s
+{"module": "ConcreteTaylor", "exit": 0, "seconds": 5.778767, "audit_lines": 7, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=ConcreteLogEndpoint TIME_CAP=12.000s
+{"module": "ConcreteLogEndpoint", "exit": 0, "seconds": 3.973387, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic645RealScalars TIME_CAP=15.000s
+{"module": "Cubic645RealScalars", "exit": 0, "seconds": 5.228937, "audit_lines": 14, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590RealScalars TIME_CAP=23.000s
+{"module": "Cubic590RealScalars", "exit": 0, "seconds": 4.123539, "audit_lines": 11, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590TangentPotential TIME_CAP=24.000s
+{"module": "Cubic590TangentPotential", "exit": 1, "seconds": 4.424799, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": ["sorryAx"], "emitted_error": true, "accepted": false}
+Cubic590TangentPotential.lean:34:4: error: unsolved goals
+case pos
+B : ℚ
+h0 : ↑B ≤ 0 ↔ B ≤ 0
+h2 : ↑B ≤ 2 * ↑cb ↔ B ≤ 2 * cb
+z : ¬B ≤ 0
+q : B ≤ 2 * cb
+⊢ ↑B ^ 2 * ↑(4 * cb)⁻¹ = ↑B ^ 2 * (4 * ↑cb)⁻¹
+Cubic590TangentPotential.lean:35:17: warning: This simp argument is unused:
+  Rat.cast_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Rat.cast_pow, Rat.cast_mul, Rat.cast_ofNat, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Cubic590TangentPotential.lean:35:56: warning: This simp argument is unused:
+  Rat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Rat.cast_div, Rat.cast_pow, Rat.cast_mul, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Cubic590TangentPotential.lean:40:75: error: unsolved goals
+r : Fin 3
+j : Fin 21
+⊢ ↑A * ↑↑r - ↑ca + 2 * (↑↑j * ↑20⁻¹) * ↑(↑(seed r j) * 100000⁻¹)⁻¹ =
+    ↑A * ↑↑r - ↑ca + 2 * (↑↑j * 20⁻¹) * (↑(seed r j) * 100000⁻¹)⁻¹
+Cubic590TangentPotential.lean:41:69: warning: This simp argument is unused:
+  Rat.cast_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [beta, dNode, seedQ, Rat.cast_add, Rat.cast_sub, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat,
+    div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Cubic590TangentPotential.lean:58:49: error: Tactic `decide` failed for proposition
+  0 < cb
+because its `Decidable` instance
+  Rat.instDecidableLt 0 cb
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `decEq`, `instDecidableEqBool`, `instDecidableEqNat`, `Bool.decEq`, `Int.decEq`, `Int.decLt`, `Int.decNonneg`, `Int.instDecidableEq`, `Nat.decEq`, and `Rat.instDecidableLt`, reduction got stuck at the `Decidable` instance
+  match Rat.blt 0 cb, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+Cubic590TangentPotential.lean:79:32: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Cubic590TangentPotential.lean:79:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Cubic590TangentPotential.lean:125:48: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_zero, zero_div, potential, Real.log_zero, mul_zero, pow_succ, sub_zero, add_zero, mix]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Cubic590TangentPotential.real_tangent_certificate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590TangentPotential.potential_at_node' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590TangentPotential.potential_at_index_pos' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590TangentPotential.potential_at_index' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+STOPPED_AT=Cubic590TangentPotential; no subsequent module started
+B1Mathlib ACTUAL_EXIT=1 TEE_EXIT=0 NANOSEC=25220801747

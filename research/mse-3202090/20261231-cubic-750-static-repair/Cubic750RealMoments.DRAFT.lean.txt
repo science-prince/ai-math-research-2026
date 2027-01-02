@@ -1,0 +1,131 @@
+import Cubic750IntegerMoments
+import CubicPlain840Weights
+import Mathlib.Tactic
+
+/- Unrun cast/normalization candidate. The integer inputs it uses were
+   checked with the released Init kernel. Recheck this module in Mathlib. -/
+noncomputable section
+namespace Cubic750RealMoments
+
+open CubicMoment675ActualColumns
+open CubicFourthMomentBound (width)
+open CubicSelectedFourthMoment (zInt selectedFourth)
+open CubicCanonicalArchCapacity (rowDegree)
+
+private theorem sum_div {I : Type} (xs : List I) (f : I→ℝ) (w : ℝ) :
+    (xs.map (fun i=>f i/w)).sum=(xs.map f).sum/w := by
+  induction xs with
+  | nil => simp
+  | cons i is ih =>
+    simp only [List.map_cons,List.sum_cons,ih,add_div]
+
+def Zreal {N R S : Nat} (m : Nat) (cols : Fin N→Fin R×Fin S) (i : Fin N) : ℝ :=
+  (zInt R S m (valCol cols i):ℝ)
+
+def normalized {N R S : Nat} (m : Nat) (cols : Fin N→Fin R×Fin S) (i : Fin N) : ℝ :=
+  |Zreal m cols i|/(width R S m:ℝ)
+
+private theorem width_positive (R S m : Nat) (hR : 44≤R) (hS : 1≤S) (hSm : S≤m) :
+    (0:ℝ)<(width R S m:ℝ) := by
+  have a : (0:Int)<(R:Int)-1 := by omega
+  have b : (0:Int)<m := by omega
+  have c := Int.mul_pos a b
+  have s : (0:Int)≤(S:Int)-1 := by omega
+  have d : 0<width R S m := by unfold width; omega
+  exact_mod_cast d
+
+theorem column_moments {N R S : Nat} (m : Nat) (cols : Fin N→Fin R×Fin S)
+    (inj : Function.Injective cols) (hN : 0<N) (hR : 44≤R) (hS : 1≤S) (hSm : S≤m)
+    (shape2 : (10000:Int)*(R:Int)*(S:Int)≤10284*(N:Int))
+    (shape4 : (100:Int)*(R:Int)*(S:Int)≤103*(N:Int)) :
+    ((List.finRange N).map (fun i=>(normalized m cols i)^2)).sum≤(9/25:ℝ)*(N:ℝ) ∧
+    ((List.finRange N).map (fun i=>(normalized m cols i)^4)).sum≤(113/500:ℝ)*(N:ℝ) := by
+  let W : ℝ := (width R S m:ℝ)
+  let z := Zreal m cols
+  let xs := List.finRange N
+  have wp : 0<W := width_positive R S m hR hS hSm
+  have n0 : (0:ℝ)≤N := Nat.cast_nonneg _
+  have h2 := CubicMoment675Normalized.normalized_injective_columns_675 m cols inj hN hR hS hSm shape2
+  change 139500*((List.finRange N).map (fun i=>momentValue R S m (valCol cols i))).sum <
+    50050*(N:Int)*width R S m*width R S m at h2
+  have h4 := CubicSelectedFourthMoment.actual_cols_normalized_fourth m cols inj hR hS hSm shape4
+  have c2 : (((xs.map (fun i=>momentValue R S m (valCol cols i))).sum:Int):ℝ)=
+      (xs.map (fun i=>(z i)^2)).sum := by
+    rw [Int.cast_list_sum,List.map_map]
+    congr 1
+    congr 1
+    funext i
+    simp only [Function.comp_def,z,Zreal,momentValue,zInt,Int.one_mul,Int.cast_mul,pow_two]
+  have c4 : (selectedFourth m cols:ℝ)=(xs.map (fun i=>(z i)^4)).sum := by
+    unfold selectedFourth
+    rw [Int.cast_list_sum,List.map_map]
+    congr 1
+    congr 1
+    funext i
+    simp only [Function.comp_def,xs,z,Zreal,CubicFourthMoment.fourth,Int.cast_mul] <;> ring
+  have h2R : (((139500:Int)*(xs.map (fun i=>momentValue R S m (valCol cols i))).sum):ℝ)
+      < ((50050*(N:Int)*width R S m*width R S m:Int):ℝ) := by exact_mod_cast h2
+  have h4Weak : ((500*selectedFourth m cols:Int):ℝ) ≤
+      ((113*(N:Int)*CubicFourthMoment.fourth (width R S m):Int):ℝ) := by exact_mod_cast h4
+  simp only [Int.cast_mul,Int.cast_ofNat,Int.cast_natCast,c2] at h2R
+  simp only [CubicFourthMoment.fourth,Int.cast_mul,Int.cast_ofNat,Int.cast_natCast,c4] at h4Weak
+  change 139500*(xs.map (fun i=>z i^2)).sum<50050*(N:ℝ)*W*W at h2R
+  change 500*(xs.map (fun i=>z i^4)).sum≤113*(N:ℝ)*(W*W*W*W) at h4Weak
+  have p2 (i : Fin N) : (normalized m cols i)^2=(z i)^2/(W^2) := by
+    simp only [normalized,z,W,div_pow,sq_abs]
+  have p4 (i : Fin N) : (normalized m cols i)^4=(z i)^4/(W^4) := by
+    rw [show (4:Nat)=2*2 by decide,pow_mul,p2,div_pow,←pow_mul,←pow_mul]
+  constructor
+  · simp only [p2,sum_div]
+    apply (div_le_iff₀ (pow_pos wp 2)).mpr
+    have v : 0≤(N:ℝ)*W^2 := by positivity
+    nlinarith only [h2R,v]
+  · simp only [p4,sum_div]
+    apply (div_le_iff₀ (pow_pos wp 4)).mpr
+    nlinarith only [h4Weak]
+
+theorem row_moments (K : Nat) (hK : 11100<K) :
+    let xs := List.finRange (K*6)
+    let u := fun i : Fin (K*6)=>(rowDegree i:ℝ)/((K:ℝ)-1)
+    (xs.map (fun i=>u i-1/2)).sum=0 ∧
+      (xs.map (fun i=>(u i-1/2)^2)).sum≤(417/5000:ℝ)*(xs.length:ℝ) := by
+  dsimp only
+  let d : ℝ := 2*((K:ℝ)-1)
+  let f := fun j : Nat => (CubicMoment675Recurrence.center K j:ℝ)
+  have K1 : 1<(K:ℝ) := by exact_mod_cast (show 1<K by omega)
+  have d0 : 0<d := by dsimp only [d]; linarith only [K1]
+  have diff (j : Nat) : (j:ℝ)/((K:ℝ)-1)-1/2=f j/d := by
+    dsimp only [f,d,CubicMoment675Recurrence.center]
+    push_cast
+    field_simp [show (K:ℝ)-1≠0 by linarith only [K1]] <;> ring
+  have lin := Cubic750CenteredRows.centered_sum K
+  have sq := Cubic750CenteredRows.centered_second_bound K hK
+  have lc : ((((List.range K).map (CubicMoment675Recurrence.center K)).sum:Int):ℝ)=0 := by exact_mod_cast lin
+  rw [Int.cast_list_sum,List.map_map] at lc
+  change ((List.range K).map f).sum=0 at lc
+  have sc : ((5000*((List.range K).map (fun j=>
+      CubicMoment675Recurrence.center K j*CubicMoment675Recurrence.center K j)).sum):ℝ)≤
+      ((1668*(K:Int)*((K:Int)-1)*((K:Int)-1):Int):ℝ) := by exact_mod_cast sq
+  simp only [Int.cast_mul,Int.cast_ofNat,Int.cast_natCast,Int.cast_sub,Int.cast_list_sum,
+    List.map_map,Function.comp_def] at sc
+  change 5000*((List.range K).map (fun j=>f j*f j)).sum≤
+    1668*(K:ℝ)*((K:ℝ)-1)*((K:ℝ)-1) at sc
+  have push (g : Nat→ℝ) := CubicPlain840Weights.degree_pushforward (K:=K) (L:=6)
+    (by decide : 0<6) g
+  constructor
+  · rw [push (fun j=>(j:ℝ)/((K:ℝ)-1)-1/2)]
+    simp only [CubicLogFactorial.nsum,diff,sum_div,lc,zero_div,mul_zero]
+  · rw [push (fun j=>((j:ℝ)/((K:ℝ)-1)-1/2)^2),List.length_finRange]
+    simp only [CubicLogFactorial.nsum,diff,div_pow,sum_div,pow_two]
+    have sqN : ((List.range K).map (fun j=>f j*f j)).sum≤
+        ((417/5000:ℝ)*(K:ℝ))*(d*d) := by
+      dsimp only [d]
+      nlinarith only [sc]
+    have h := (div_le_iff₀ (mul_pos d0 d0)).mpr sqN
+    push_cast
+    nlinarith only [h]
+
+#print axioms column_moments
+#print axioms row_moments
+
+end Cubic750RealMoments

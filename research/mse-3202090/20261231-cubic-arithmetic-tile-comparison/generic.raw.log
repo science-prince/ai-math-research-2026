@@ -1,0 +1,18 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+8d447034aa6e0e65be09de5ab95c11a64d41b8d0a856c4b33054ff69213b4bca  -
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicArithTile.arithTile_bound' depends on axioms: [propext]
+'CubicArithTile.arithTile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.shiftedArith_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.shiftedArith_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicArithTile.old0' does not depend on any axioms
+'CubicArithTile.old512' does not depend on any axioms
+'CubicArithTile.old256' does not depend on any axioms
+'CubicArithTile.scaleSynthetic65' does not depend on any axioms
+'CubicArithTile.scaleSyntheticQuad' does not depend on any axioms
+ELAPSED_SEC=3
+EXIT=0

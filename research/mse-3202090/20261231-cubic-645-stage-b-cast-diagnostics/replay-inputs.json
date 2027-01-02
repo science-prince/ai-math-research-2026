@@ -1,0 +1,81 @@
+{
+  "baseComposer": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+  "basePublicArchive": "1e4ab3e79a0850527b90daeceb2facf61c34e003",
+  "assemblyChecks": [
+    [
+      "rank",
+      196983,
+      "01c895c549893322cd22951a82b1c3f9bff219bbefca7acfe5611e34e6ad4e80",
+      true
+    ],
+    [
+      "center",
+      217778,
+      "d31d1ba8719e2acb6b4558e155d906adad60ba633261e97f0df1084e1b94a320",
+      true
+    ],
+    [
+      "cauchy",
+      237499,
+      "b3be2cdd1549afdcb4750ccf404a048963c0939940d47a111f3a27ce3e4f01c6",
+      true
+    ],
+    [
+      "weight",
+      263507,
+      "5cc28abf510f07d30d9bfdf59e17f5c50ae131cfd5b99f5fb18cfbd1dd10a433",
+      true
+    ],
+    [
+      "arch",
+      288722,
+      "72b4b3a2ba6aa39c4905c0bea9f506312bff7c5550314df0c04e6d910eda4627",
+      true
+    ],
+    [
+      "aggregate",
+      392070,
+      "1d99b86bf6301ec54966de1c09c4b15c691f72a422d457cdb27e3bb37a379778",
+      true
+    ]
+  ],
+  "oldFullInput": "511927d88b3dc7441ef957c754b9defd77002b54369111e1d86af49484bca075",
+  "correctedFullInput": "757d5b2e1c93b563aa758631318fda6341adc2dcb33849f8bc790b7c1ec4a731",
+  "beforeAfterSources": {
+    "before": "511927d88b3dc7441ef957c754b9defd77002b54369111e1d86af49484bca075",
+    "after": "757d5b2e1c93b563aa758631318fda6341adc2dcb33849f8bc790b7c1ec4a731",
+    "centered_before": "acf8d8bef186fa3eba1425becbfd112c5ecdf92c406be98b35ec15f60946452f",
+    "centered_after": "e9a74ee39ad781c45f8d64c875c2b1b2f71556e5ca09077d00ad5204c15ce43a",
+    "joint_before": "71ade0b9e1bec39cf86498562d4547dfa7f1ec6b7c3378808c3a370f6ca3ab66",
+    "joint_after": "05bfa69b0b8d503750502eedd7edc9cb1b3fbdb3842639d854d616135100d897"
+  },
+  "twoAuditFilters": [
+    {
+      "module": "CubicVerifiedRoots",
+      "onlyRemoved": 479
+    },
+    {
+      "module": "Cubic645NormInterface",
+      "onlyRemoved": 31
+    }
+  ],
+  "expectedTenAuditCommands": [
+    "#print axioms exponent_cast_is_quantile",
+    "#print axioms actual_quantile_laurent_window",
+    "#print axioms actual_quantile_canonical_minor_norm",
+    "#print axioms exact_same_minor_norm_645",
+    "#print axioms same_minor_magnitude_lower_645",
+    "#print axioms same_centered_minor_norm_lower_645",
+    "#print axioms doubledCenter_first_645",
+    "#print axioms quantile_phase_dot_first",
+    "#print axioms quantile_error_argument",
+    "#print axioms joint_centered_arch_645"
+  ],
+  "appendOrder": [
+    "Cubic645NormInterface",
+    "Cubic645QuantileLaurentNorm",
+    "Cubic645CenteredNorm",
+    "Cubic645JointArch"
+  ],
+  "driver": "single-thread stock Init through stdin; historical audit lines only removed; imports on appended modules represented by the same dependency bodies earlier within the concatenation"
+}

@@ -1,0 +1,94 @@
+import Cubic645Growth
+import Cubic645GeometryBudget
+import Cubic645TerminalAlgebra
+import Mathlib.Tactic
+
+/- V2 UNRUN real end point; the denominator-free exact final contradiction is checked separately. -/
+noncomputable section
+namespace Cubic645Terminal
+
+open Cubic645RealJoint Cubic645WeightedUpper
+open CubicPlain840RealLog (smallRadius smallRadius_greater_one log_smallRadius)
+open CubicDeterminantConstants (fac)
+open CubicActualMajorant (gapThreshold)
+
+def cap (f V : ℝ) (P : Nat) (A : ℝ) : ℝ :=
+  f*V*(129/10:ℝ)^P*Real.exp (A+1)
+
+theorem take_logs_uniform_triple {r q f V A : ℝ} {G D P : Nat}
+    (r0 : 0<r) (q0 : 0<q) (fp : 0<f) (Vp : 0<V)
+    (h : (r^G)^3≤ q^(2*D)*(cap f V P A)^3) :
+    (G:ℝ)*Real.log r≤
+      ((2*(D:ℝ))/3)*Real.log q+Real.log f+Real.log V+
+       (P:ℝ)*Real.log (129/10:ℝ)+A+1 := by
+  have rr : 0<r^G := pow_pos r0 _
+  have qp : 0<q^(2*D) := pow_pos q0 _
+  have c : 0<cap f V P A := by unfold cap; positivity
+  have e := Real.log_le_log (pow_pos rr 3) h
+  have hc : Real.log (cap f V P A)=
+      Real.log f+Real.log V+(P:ℝ)*Real.log (129/10:ℝ)+(A+1) := by
+    unfold cap
+    simp (disch := positivity) only [Real.log_mul,Real.log_exp,Real.log_pow]
+  rw [Real.log_mul qp.ne' (pow_pos c 3).ne',Real.log_pow,Real.log_pow,Real.log_pow,
+    Real.log_pow,hc] at e
+  push_cast at e
+  nlinarith only [e]
+
+theorem terminal_contradiction (K D q : Nat) (h x : ℝ)
+    (Kp : 0<K) (qp : 0<q) (hp : 0<h)
+    (qlog : Real.log (q:ℝ)=3*x)
+    (factorialB : Real.log (fac (K*6):ℝ)+1<jointMass K*(2244/1000000:ℝ))
+    (polyB : Real.log (baseWeight K h)<jointMass K*(4769990/1000000:ℝ))
+    (denB : 2*(D:ℝ)*x<jointMass K*(3597550/1000000:ℝ))
+    (H : (smallRadius^(gapThreshold (K*6)))^3≤(q:ℝ)^(2*D)*commonCap K h^3) :
+    False := by
+  let G := gapThreshold (K*6)
+  let Z := jointMass K
+  have hz : 0<Z := by
+    unfold Z jointMass
+    have H : (0:ℝ)<(K:ℝ) := by exact_mod_cast Kp
+    have hn : (0:ℝ)<((K*6:Nat):ℝ) := by exact_mod_cast (by omega : 0<K*6)
+    positivity
+  have qR : (0:ℝ)<(q:ℝ) := by exact_mod_cast qp
+  have fp : (0:ℝ)<(fac (K*6):ℝ) := by
+    have F (k : Nat) : 0<fac k := by
+      induction k with
+      | zero => decide
+      | succ k ih => exact Nat.mul_pos (by omega) ih
+    exact_mod_cast F (K*6)
+  have v0 := baseWeight_pos K h hp
+  have H' : (smallRadius^G)^3≤(q:ℝ)^(2*D)*
+      (cap (fac (K*6):ℝ) (baseWeight K h) (P K) (Z*J))^3 := H
+  have lg := take_logs_uniform_triple
+    (lt_trans zero_lt_one smallRadius_greater_one) qR fp v0 H'
+  rw [log_smallRadius,qlog] at lg
+  have gap : 160000*(P K)+2061276*K^2=G :=
+    CubicBivariate750ExactLean.exact_six_phase_exponent_gap K Kp
+  have gapR : (G:ℝ)=160000*(P K:ℝ)+687092*Z := by
+    simpa only [Z,jointMass,div_eq_mul_inv] using
+      (Cubic645TerminalAlgebra.legacy_gap_bridge (E:=ℝ) K (P K) G gap)
+  have L := Cubic645TerminalAlgebra.log_factor_scaled (E:=ℝ)
+    (G:ℝ) (P K:ℝ) (D:ℝ) x (Real.log (129/10:ℝ))
+    (Real.log (fac (K*6):ℝ)) (Real.log (baseWeight K h)) Z J
+    (by simpa only [div_eq_mul_inv] using lg)
+  have HR : (2557:ℝ)<1000*Real.log (129/10:ℝ) := by
+    linarith only [Cubic645RealScalars.log_rho_lower]
+  have F : (1000000:ℝ)*(Real.log (fac (K*6):ℝ)+1)<2244*Z := calc
+    _ < 1000000*(Z*(2244/1000000:ℝ)) :=
+      mul_lt_mul_of_pos_left factorialB (by norm_num)
+    _ = _ := by ring
+  have V : (1000000:ℝ)*Real.log (baseWeight K h)<4769990*Z := calc
+    _ < 1000000*(Z*(4769990/1000000:ℝ)) := mul_lt_mul_of_pos_left polyB (by norm_num)
+    _ = _ := by ring
+  have Db : (1000000:ℝ)*(2*(D:ℝ)*x)<3597550*Z := calc
+    _ < 1000000*(Z*(3597550/1000000:ℝ)) := mul_lt_mul_of_pos_left denB (by norm_num)
+    _ = _ := by ring
+  have Jb : (1000000:ℝ)*(Z*J)=2606888*Z := by unfold J; ring
+  exact Cubic645TerminalAlgebra.terminal_from_exact_budget (E:=ℝ)
+    Z (G:ℝ) (P K:ℝ) (Real.log (129/10:ℝ))
+    (Real.log (fac (K*6):ℝ)+1) (Real.log (baseWeight K h)) (2*(D:ℝ)*x) (Z*J)
+    hz gapR L HR F V Db Jb
+
+#print axioms terminal_contradiction
+
+end Cubic645Terminal

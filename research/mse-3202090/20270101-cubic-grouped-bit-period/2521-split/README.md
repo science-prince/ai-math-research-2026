@@ -1,0 +1,5 @@
+# The same 2,521 packet accepted after splitting its list literal
+
+Previous data elaboration failed on the single 478-item group-list literal at its default recursion depth. Here the identical sorted group records are split into eight blocks (60, 60, 60, 60, 60, 60, 60, 58), then concatenated in the original order. The forbidden bit word, periods, all 6,693 claims, 478 groups, 840 target residues and 7,125 lift checks are unchanged. No mathematical rule or checked fixture was weakened. The stored data compile into a nonempty 8,653,640-byte object; the actual kernel validates the full packet, and the second audit transports it through the existing generic proof.
+
+Data EXIT0 5.916437140 s; grouped check EXIT0 4.251112675 s, two named standard-only audits. Both use released Lean 4.33.1 (same pin and one-thread conditions as the main archive). The legacy 2,521 verifier was not run, and this addendum does not measure its time, certify all 139 periods, or add a single finite-range lane. No cloud use.

@@ -1,0 +1,11 @@
+Cubic590RootScales.lean:140:32: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Cubic590RootScales.lean:140:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Cubic590RootScales.actual_roots_590' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RootScales.actual_root_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RootScales.root_inverse_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RootScales.exact_small_ell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590RootScales.exact_root_upper_logs' depends on axioms: [propext, Classical.choice, Quot.sound]

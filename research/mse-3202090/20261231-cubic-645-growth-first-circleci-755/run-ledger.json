@@ -1,0 +1,44 @@
+{
+  "job": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/755/workflows/fbbaad05-043a-4355-be14-82917074a872/jobs/62",
+  "frozen": "ed39c84fa2142bd7e8455c6c09eb32ababe8557b",
+  "active": "23c93cf8923ae57061be78d23cab76571e2d61d1",
+  "parent": "f60a154173cae262371ef7e9bba564eff8db5393",
+  "triggerUTC": "2026-12-31T10:58:55.221Z",
+  "beforePlan": {
+    "observedUTC": "2026-12-31T10:58:35.285Z",
+    "plan": "Free",
+    "used": 5476,
+    "total": 30000,
+    "remaining": 24524
+  },
+  "afterPlan": {
+    "seenUTC": "2026-12-31T11:05:14.842Z",
+    "plan": "Free",
+    "total": 30000,
+    "used": 5565,
+    "remaining": 24435
+  },
+  "organizationDeltaCredits": 89,
+  "reportedWallSeconds": 265,
+  "reportedMainStepSeconds": 260,
+  "primaryExit": 1,
+  "attemptedModules": 30,
+  "acceptedModules": 29,
+  "acceptedStandardAudits": 654,
+  "newModules": [
+    "Cubic645Growth",
+    "Cubic645WeightedUpper"
+  ],
+  "firstFailure": "Cubic645GeometryBudget",
+  "noLaterModulesStarted": [
+    "Cubic645Terminal",
+    "Cubic645RootScales",
+    "Cubic645Gamma",
+    "Cubic645FullAnalytic"
+  ],
+  "mainBytes": 30319,
+  "mainSHA256": "82eaf39e46a399a0854871ba254bebc82760b3382546ff56994f465b791e234c",
+  "unchangedWholeLeanCutoff": 592704000,
+  "stillPaperCutoff": 268336125,
+  "unchangedExactLeanFiniteSlots": 576
+}

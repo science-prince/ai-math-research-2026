@@ -1,0 +1,22 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+e127185d9b5e24ba40fa78828b957cbdbb118a04aa261745be758a5254577380  -
+<stdin>:17:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * 0 - (↑(n + 2) - 1)
+in the target expression
+  (2 * ↑0 - (↑(n + 2) - 1)).natAbs = n + 1
+
+n : Nat
+⊢ (2 * ↑0 - (↑(n + 2) - 1)).natAbs = n + 1
+<stdin>:20:62: error: unsolved goals
+n : Nat
+⊢ (↑n + 1).natAbs = n + 1
+<stdin>:78:42: error(lean.unknownIdentifier): Unknown constant `List.sum_replicate`
+'Cubic590AbsoluteGrid.absSum_step' depends on axioms: [propext, sorryAx, Quot.sound]
+'Cubic590AbsoluteGrid.absSum_even' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.absSum_odd' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.exact_absolute_moment' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.absolute_moment_two_sided' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.rectangular_absolute_moment' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.mean_bound_numeric' depends on axioms: [propext, Quot.sound]
+ELAPSED_SEC=2
+EXIT=1

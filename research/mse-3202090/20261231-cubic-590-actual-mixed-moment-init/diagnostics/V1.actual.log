@@ -1,0 +1,53 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1e7080fe1a017b0ddee4ff52b977da64aefefed6d884d41251e102258aa8892d  -
+<stdin>:139:39: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.zero_add, Int.mul_zero] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:150:33: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:456:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Int.ofNat ?n).natAbs
+in the target expression
+  (↑m * center R p.fst + center S p.snd).natAbs ≤ (↑m).natAbs * (center R p.fst).natAbs + (center S p.snd).natAbs
+
+R S m : Nat
+p : Nat × Nat
+h : (↑m * center R p.fst + center S p.snd).natAbs ≤ (↑m).natAbs * (center R p.fst).natAbs + (center S p.snd).natAbs
+⊢ absoluteValue R S m p ≤ ↑m * ↑(absGrid R p.fst) + ↑(absGrid S p.snd)
+<stdin>:463:11: error: Expected type must not contain free variables
+  (List.map f []).sum ≤ (List.map g []).sum
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+<stdin>:469:11: error: Expected type must not contain free variables
+  (List.map f (List.filter g [])).sum ≤ (List.map f []).sum
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+<stdin>:529:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (List.map (fun p => ?f p.fst + ?g p.snd) (gridPairs ?rs ?ws)).sum
+in the target expression
+  (List.map (absoluteValue R S m) (gridPairs (List.range R) (List.range S))).sum ≤
+    (List.map (fun p => ↑m * ↑(absGrid R p.fst) + ↑(absGrid S p.snd)) (gridPairs (List.range R) (List.range S))).sum
+
+R S m : Nat
+h :
+  (List.map (absoluteValue R S m) (gridPairs (List.range R) (List.range S))).sum ≤
+    (List.map (fun p => ↑m * ↑(absGrid R p.fst) + ↑(absGrid S p.snd)) (gridPairs (List.range R) (List.range S))).sum
+⊢ (List.map (absoluteValue R S m) (gridPairs (List.range R) (List.range S))).sum ≤
+    ↑S * (↑m * ↑(absSum R)) + ↑R * ↑(absSum S)
+<stdin>:541:25: warning: `Int.ofNat_zero_le` has been deprecated: Use `Int.natCast_nonneg` instead
+<stdin>:542:25: warning: `Int.ofNat_zero_le` has been deprecated: Use `Int.natCast_nonneg` instead
+<stdin>:543:25: warning: `Int.ofNat_zero_le` has been deprecated: Use `Int.natCast_nonneg` instead
+<stdin>:558:68: warning: `Int.ofNat_zero_le` has been deprecated: Use `Int.natCast_nonneg` instead
+'Cubic590ActualMoments.normalized_abs_int_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590ActualMoments.compare_square_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED_SEC=7
+EXIT=1

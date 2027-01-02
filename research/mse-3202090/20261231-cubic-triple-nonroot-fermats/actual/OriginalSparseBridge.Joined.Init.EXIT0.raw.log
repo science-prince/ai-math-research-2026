@@ -1,0 +1,84 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a4c932075bf5b7c3f22b508816e750b6e912552afede376487b5739c4e945956  -
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicInitSharedPhase.dpow_eq' depends on axioms: [propext]
+'CubicInitSharedPhase.passes_equation' depends on axioms: [propext, Quot.sound]
+'CubicInitSharedPhase.power_period' depends on axioms: [propext]
+'CubicInitSharedPhase.pass_period' depends on axioms: [propext]
+'CubicInitSharedPhase.lift_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.witness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitSharedPhase.low_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.high_mixed' depends on axioms: [propext]
+'CubicInitSharedPhase.modulus_equals_base_rejected' depends on axioms: [propext]
+'CubicInitSharedPhase.missing_witness_rejected' depends on axioms: [propext]
+'CubicInitPhaseRows.dpow_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.pass_q_congr' does not depend on any axioms
+'CubicInitPhaseRows.witness_q_congr' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.bits_spec' depends on axioms: [propext, Quot.sound]
+'CubicInitPhaseRows.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicInitPhaseRows.sample_valid' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_bit' depends on axioms: [propext]
+'CubicInitPhaseRows.sample_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.matches_m' depends on axioms: [propext, Quot.sound]
+'CubicPhaseCoset.claim_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.project_bit' depends on axioms: [propext, Quot.sound]
+'CubicPhaseCoset.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.sample_good' depends on axioms: [propext]
+'CubicPhaseCoset.two_phase_projections' depends on axioms: [propext]
+'CubicPhaseCoset.sample_all_twenties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseCoset.wrong_divisor_rejected' depends on axioms: [propext]
+'CubicPhaseCoset.wrong_order_rejected' depends on axioms: [propext]
+'CubicTripleNonroot.ev_reduce' depends on axioms: [propext]
+'CubicTripleNonroot.ev_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.raw_mul_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.ev_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.ev_powFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.nonroot_at_frobenius_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.nonroot_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.residue_restore' depends on axioms: [propext, Quot.sound]
+'CubicTripleNonroot.checkList_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.fermat_expands' depends on axioms: [propext, Quot.sound]
+"TRIPLE-CHECK-37-12-MARKS"
+time: 1ms
+"TRIPLE-CHECK-1873-4-MARKS"
+time: 1ms
+"SHARED-FERMAT-TABLE-37"
+time: 1ms
+"DIRECT-SPARSE-37-12-MARKS"
+time: 2ms
+"DIRECT-SPARSE-1873-4-MARKS"
+time: 4ms
+'CubicTripleNonroot.zero_mark_rejects_every_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.certifiedMarkPacket37' does not depend on any axioms
+'CubicTripleNonroot.certifiedMarkPacket1873' does not depend on any axioms
+'CubicTripleNonroot.providedFermat37' does not depend on any axioms
+'CubicTripleNonroot.via_cert_ready37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.via_cert_ready1873_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.reachable_zero_all_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.bad_exponent_bits_fails_example' does not depend on any axioms
+'CubicTripleNonroot.oldImageReady37_actual' does not depend on any axioms
+'CubicTripleNonroot.oldImageReady1873_actual' does not depend on any axioms
+"ONE-SHARED-FERMAT-1873-KERNEL"
+time: 3ms
+<stdin>:935:34: warning: exponent 1873 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+"ONE-SHARED-FERMAT-37-KERNEL"
+time: 2ms
+'CubicTripleNonroot.sharedFermat_of_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.readyFermat1873' depends on axioms: [propext]
+'CubicTripleNonroot.ready1873_without_assumptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.readyFermat37' depends on axioms: [propext]
+'CubicTripleNonroot.ready37_also_via_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.proper_divisor_cut_missing_rejected' depends on axioms: [propext]
+'CubicTripleNonroot.weak_common_period_generator_rejected' depends on axioms: [propext]
+'CubicTripleNonroot.same_original_sparse_predicate' does not depend on any axioms
+'CubicTripleNonroot.original_ready37_via_new_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTripleNonroot.original_ready1873_via_new_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=7.693
+EXIT=0

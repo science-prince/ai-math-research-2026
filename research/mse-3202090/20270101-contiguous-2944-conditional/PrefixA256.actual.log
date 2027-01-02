@@ -1,0 +1,44 @@
+'CubicReplayA256.CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicReplayA256.CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+'CubicReplayA256.CubicInitSharedPhase.dpow_eq' depends on axioms: [propext]
+'CubicReplayA256.CubicInitSharedPhase.passes_equation' depends on axioms: [propext, Quot.sound]
+'CubicReplayA256.CubicInitSharedPhase.power_period' depends on axioms: [propext]
+'CubicReplayA256.CubicInitSharedPhase.pass_period' depends on axioms: [propext]
+'CubicReplayA256.CubicInitSharedPhase.lift_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicInitSharedPhase.witness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicInitSharedPhase.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicInitSharedPhase.low_mixed' depends on axioms: [propext]
+'CubicReplayA256.CubicInitSharedPhase.high_mixed' depends on axioms: [propext]
+'CubicReplayA256.CubicInitSharedPhase.modulus_equals_base_rejected' depends on axioms: [propext]
+'CubicReplayA256.CubicInitSharedPhase.missing_witness_rejected' depends on axioms: [propext]
+'CubicReplayA256.CubicInitPhaseRows.dpow_q_congr' does not depend on any axioms
+'CubicReplayA256.CubicInitPhaseRows.pass_q_congr' does not depend on any axioms
+'CubicReplayA256.CubicInitPhaseRows.witness_q_congr' depends on axioms: [propext, Quot.sound]
+'CubicReplayA256.CubicInitPhaseRows.bits_spec' depends on axioms: [propext, Quot.sound]
+'CubicReplayA256.CubicInitPhaseRows.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicInitPhaseRows.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicInitPhaseRows.sample_valid' depends on axioms: [propext]
+'CubicReplayA256.CubicInitPhaseRows.sample_bit' depends on axioms: [propext]
+'CubicReplayA256.CubicInitPhaseRows.sample_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicInitSparseLanes.mem_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicInitSparseLanes.sample_sparse' depends on axioms: [propext]
+'CubicReplayA256.CubicInitSparseLanes.sample_clipped' depends on axioms: [propext]
+'CubicReplayA256.CubicInitPhaseBlock.factor_sound' depends on axioms: [propext]
+'CubicReplayA256.CubicInitPhaseBlock.candidates_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicInitPhaseBlock.checkCover_mem' depends on axioms: [propext]
+'CubicReplayA256.CubicInitPhaseBlock.phaseBlock_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicReplayA256.CubicInitSparsePhaseBlock.primeBits_keeps' depends on axioms: [propext, Quot.sound]
+'CubicReplayA256.CubicInitSparsePhaseBlock.sparse_candidate_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicReplayA256.CubicInitSparsePhaseBlock.sparseBlock_excludes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+time: 1ms
+time: 1ms
+'CubicReplayA256.CubicInitSparsePhaseBlock.readyNext256' depends on axioms: [propext]
+'CubicReplayA256.CubicInitSparsePhaseBlock.checkedNext256' depends on axioms: [propext]
+'CubicReplayA256.CubicInitSparsePhaseBlock.next256' depends on axioms: [propext, Classical.choice, Quot.sound]

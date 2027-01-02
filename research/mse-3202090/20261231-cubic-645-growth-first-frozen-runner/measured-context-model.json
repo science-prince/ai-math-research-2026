@@ -1,0 +1,71 @@
+{
+  "oldKnown": 34,
+  "first": {
+    "total": 22,
+    "pure": 12,
+    "postCache": 10,
+    "replays": 21,
+    "executedModuleNS": 136290149488
+  },
+  "deferredOld": {
+    "count": 13,
+    "moduleTimingNS": 43539397221,
+    "names": [
+      "Cubic645GeometryAlgebra",
+      "Cubic645NormInterface",
+      "Cubic645QuantileLaurentNorm",
+      "Cubic645JointArch",
+      "Cubic645CenteredNorm",
+      "Cubic645Geometry",
+      "Cubic645TerminalAlgebra",
+      "CubicThresholdConjugates",
+      "CubicPlain840LogBounds",
+      "CubicVerifiedGammaFromRoots",
+      "Cubic645GammaNorm",
+      "Cubic645TailScalingAlgebra",
+      "Cubic645ErrorScale"
+    ]
+  },
+  "stages": [
+    {
+      "id": "PureGrowthDeps",
+      "count": 12,
+      "audits": 546
+    },
+    {
+      "id": "Growth",
+      "count": 10,
+      "audits": 61
+    },
+    {
+      "id": "WeightedUpper",
+      "count": 6,
+      "audits": 46
+    },
+    {
+      "id": "GeometryBudget",
+      "count": 2,
+      "audits": 6
+    },
+    {
+      "id": "Terminal",
+      "count": 2,
+      "audits": 4
+    },
+    {
+      "id": "RootScales",
+      "count": 3,
+      "audits": 15
+    },
+    {
+      "id": "Gamma",
+      "count": 3,
+      "audits": 20
+    },
+    {
+      "id": "FullAnalytic",
+      "count": 3,
+      "audits": 9
+    }
+  ]
+}

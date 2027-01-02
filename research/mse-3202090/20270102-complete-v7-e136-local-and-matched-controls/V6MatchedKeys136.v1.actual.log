@@ -1,0 +1,13 @@
+type checking took 10.5s
+'CubicMatchedKeyBefore.keys_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.0149ms
+	elaboration 0.493ms
+	fix level params 0.00747ms
+	instantiate metavars 0.00999ms
+	let-to-have transformation 0.0116ms
+	process pre-definitions 0.276ms
+	share common exprs 0.0195ms
+	tactic execution 1.35ms
+	type checking 10.5s
+	typeclass inference 1.08ms

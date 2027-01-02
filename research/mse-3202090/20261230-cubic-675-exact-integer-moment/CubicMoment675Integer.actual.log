@@ -1,0 +1,4 @@
+'CubicMoment675Integer.compare_full_rect_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.bound_selected_with_rect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.exact_boundary_sharp' does not depend on any axioms
+STANDALONE_STATUS=0

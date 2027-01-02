@@ -1,0 +1,20 @@
+{
+  "pipeline": 763,
+  "url": "https://app.circleci.com/pipelines/github/science-prince/ai-math-research-2026/763?useNewPipelines=false",
+  "commit": "39e2eefc388bbaac5480dade1d2ecb8a8ac5a54d",
+  "prior_parent": "95a25a61ce6d02955780c4426798b9ae2e7aaf60",
+  "state": "Not Run / Failed in <config>",
+  "verified_worker_count": 0,
+  "workflow_count": 0,
+  "compiled_modules": 0,
+  "lean_result": false,
+  "credits": {
+    "plan": "Free",
+    "used_before": 6004,
+    "used_after": 6004,
+    "difference": 0,
+    "remaining": 23996
+  },
+  "provider_error_bytes": 2779,
+  "provider_error_sha256": "bcaa75ac4e9455f7514c98ce5f46b7a71946ef6563de702df18b9c0a1da4bc7a"
+}

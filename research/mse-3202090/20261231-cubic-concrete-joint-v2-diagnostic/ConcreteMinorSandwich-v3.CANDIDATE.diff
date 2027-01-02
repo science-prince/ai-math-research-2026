@@ -1,0 +1,34 @@
+--- ConcreteMinorSandwich-v2.lean
++++ ConcreteMinorSandwich-v3.CANDIDATE.lean
+@@ -27,5 +27,5 @@
+ theorem complexExpLaws : ExpLaws Complex.exp where
+   zero := Complex.exp_zero
+-  add := fun _ _ => Complex.exp_add
++  add := fun x y => Complex.exp_add x y
+ 
+ private theorem fac_nat (n : ℕ) : fac n=n.factorial := by
+@@ -80,5 +80,5 @@
+     mul_pos (pow_pos pR 3) (inv_pos.mpr (pow_pos qR m))
+   unfold corrAt
+-  rw [CubicConcreteTaylor.exp_on_real,Real.exp_log h] <;> push_cast
++  rw [CubicConcreteTaylor.exp_on_real,Real.exp_log h] <;> simp only [Complex.ofReal_mul,Complex.ofReal_pow,Complex.ofReal_inv,Complex.ofReal_intCast]
+ 
+ theorem correction_norm_matches_root_scale (p q : Int) (m : Nat) (t : ℝ)
+@@ -209,8 +209,8 @@
+   have intInj : Function.Injective (fun n : Int => (n:ℂ)) := by
+     intro x y h
+-    exact_mod_cast h
++    exact Int.cast_injective (show (x:ℂ)=(y:ℂ) from h)
+   have natInj : Function.Injective (fun n : Nat => (n:ℂ)) := by
+     intro x y h
+-    exact_mod_cast h
++    exact Nat.cast_injective (show (x:ℂ)=(y:ℂ) from h)
+   have two : (2:ℂ)≠0 := by norm_num
+   obtain ⟨U,_,unitEq,_,normU,_,_⟩ := CubicOrderCore.integral_unit_packet
+@@ -324,5 +324,5 @@
+   have natInj : Function.Injective (fun n : Nat => (n:ℝ)) := by
+     intro i j h
+-    exact_mod_cast h
++    exact Nat.cast_injective (show (i:ℝ)=(j:ℝ) from h)
+   have er := CubicActualRootValues.unit_at_root (q:Int) p s m U (-roots.u) rroot unitEq
+   have U0 : CubicOrderCore.evalInt U (-roots.u)≠0 := by

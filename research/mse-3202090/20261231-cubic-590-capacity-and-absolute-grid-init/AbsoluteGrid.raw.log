@@ -1,0 +1,11 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ec8d912b6f25ca4569531c571e13b81a4a22a873d2aef265c1a2e75047abf7a6  -
+'Cubic590AbsoluteGrid.absSum_step' depends on axioms: [propext, Quot.sound]
+'Cubic590AbsoluteGrid.absSum_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.absSum_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.exact_absolute_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.absolute_moment_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.rectangular_absolute_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590AbsoluteGrid.mean_bound_numeric' depends on axioms: [propext, Quot.sound]
+ELAPSED_SEC=2
+EXIT=0

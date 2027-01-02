@@ -1,0 +1,10 @@
+Cubic645Growth.lean:182:8: error: Application type mismatch: The argument
+  Cubic645RealScalars.log_62220_upper
+has type
+  Real.log 62220 < 1105 / 100
+but is expected to have type
+  Real.log 62220 < 221 / 20
+in the application
+  LE.le.trans_lt (Real.log_le_log ?m.245 ?m.252) Cubic645RealScalars.log_62220_upper
+'Cubic645Growth.polynomial_normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Growth.log_factorial_small' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

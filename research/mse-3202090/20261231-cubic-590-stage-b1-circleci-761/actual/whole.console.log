@@ -1,0 +1,162 @@
+CI_HEAD=1f8696149f72ed48906bca39e4535cd346ee57f2 CI_PARENT=88291f741d7a155b69a0071d013456e1f3e1b57c CI_BRANCH=ci/deeper-mathlib-20261230
+b03019dc508e79b6559583e65eaf305088fff531d33d9767dd0b55c6b8e45a42  /home/circleci/project/.circleci/config.yml
+d6ef00a3c6d41c1158eced93a614b80ed7197cbe5bb10b7729090b2bd51274d6  /home/circleci/project/ci/deeper-590-stage-b1-20261231/freeze.json
+179759fd4ccf62d9684da25c59179aff7b1472d7eec443f85176b85f7d2e72e6  /home/circleci/project/ci/deeper-590-stage-b1-20261231/prepare.py
+400698e8d045e4b1bcea2b262cc3d9cdb21e2245f93e77ceab9046fb9bf248c2  /home/circleci/project/ci/deeper-590-stage-b1-20261231/run.sh
+PUBLIC_PROJECT_ONLY=1 EXACT_STAGE_B1=1 DOWNSTREAM_C=0 SHARED_AGGREGATE=0 FINITE_SWEEP=0 OFFICIAL_STOCK_RUN=0 PERSISTENT_CACHE=0
+START_STAGE=FrozenFileBytes TIME_CAP=22s
+Cubic590Numeric SHA256=677768a46e282671a65b6678de2250dbacf776349da6df1c31b5e54bee63df49 BYTES=6305
+Cubic590Barycentric SHA256=ba571f1de7d8938c61a924561c7aa4a8142b59f585db80723b0864ef79050895 BYTES=5085
+Cubic645EndpointNumerics SHA256=56e310f1eca401c5566ac4f6bccdae9dce135c0e5599a971c59c8a21c31a1656 BYTES=17423
+Cubic645SymbolicTaylor SHA256=d7f917f539d274f50531946f7726e50132243cb60e02c75ab9ac44fb2bac560a BYTES=5718
+Cubic590DiscreteTangentRows SHA256=050b1ef13010ebd397108dd1d3cf54023e7eefc5180803e52ceeefa97045b080 BYTES=4950
+Cubic590PortableTangent SHA256=0d720c8bf177267e307218d5bce91abb71d8d0bf9ae3dd3ccc6584e163a2d288 BYTES=3115
+Cubic590TailArithmetic SHA256=04a235740de536c49d05afc32165c4bad93fb19f9c2ab7642baa4df07348b475 BYTES=874
+Cubic645TailScalingAlgebra SHA256=a5362d5a3f761840bfcb7d0b928674a09b3a2313cd553fc099c2d636db970965 BYTES=2078
+Cubic645RealScalars SHA256=5b1c23df9f130ae225a98fe33a879cce5656351fb730c0be932648c52f2132bb BYTES=7941
+ConcreteTaylor SHA256=cf85c1da04a8f41d35e35ca763958bd21a4f6ff5a8b23bad136d90ba8eb5d368 BYTES=2204
+Cubic590RealScalars SHA256=6c7045b6d7b4a4ab4b1245348518c3a67bb6603a6e601cd78d44caf7493205dd BYTES=4713
+ConcreteLogEndpoint SHA256=efbf55cd55e87cb381e372a4dc0b6ab9899833e86fe17dd407b105d322338f6f BYTES=2254
+Cubic590ErrorScale SHA256=fab7154846e1cce46604afa5d38147b880fa5f6128f0608a09e856c0e3213935 BYTES=4325
+Cubic590Radius SHA256=82a0b585e287a4cc7d998e611fcfbb798aef76d5674ad1b2e6f3c9b2ecff991b BYTES=1021
+Cubic590Geometry SHA256=38514ce67d7ec8da34e0a4958c0a13c6c1cc114a23a3e29a31a5b29ab0f30918 BYTES=5654
+Cubic590TangentPotential SHA256=e9f41b5a905d26bede4149d9c86d3835f6e28f4bbe093c5a1f49d396438f9ab6 BYTES=6558
+FrozenFileBytes ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=425236284
+START_STAGE=LeanDownload TIME_CAP=28s
+LeanDownload ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=2497207680
+/tmp/tmp.K5xriLOLPB/lean.tar.zst: OK
+START_STAGE=LeanUnpack TIME_CAP=24s
+LeanUnpack ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=10010623083
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+START_STAGE=B1PurePrelude TIME_CAP=57s
+START_LEAN_MODULE=Cubic645EndpointNumerics TIME_CAP=12.000s
+{"module": "Cubic645EndpointNumerics", "exit": 0, "seconds": 3.171789, "audit_lines": 25, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic645SymbolicTaylor TIME_CAP=12.000s
+{"module": "Cubic645SymbolicTaylor", "exit": 0, "seconds": 1.06639, "audit_lines": 2, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590Numeric TIME_CAP=20.000s
+{"module": "Cubic590Numeric", "exit": 0, "seconds": 1.919162, "audit_lines": 8, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590Barycentric TIME_CAP=10.000s
+{"module": "Cubic590Barycentric", "exit": 0, "seconds": 1.166873, "audit_lines": 5, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590DiscreteTangentRows TIME_CAP=12.000s
+{"module": "Cubic590DiscreteTangentRows", "exit": 0, "seconds": 1.216811, "audit_lines": 10, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590PortableTangent TIME_CAP=8.000s
+{"module": "Cubic590PortableTangent", "exit": 0, "seconds": 1.217186, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic645TailScalingAlgebra TIME_CAP=8.000s
+{"module": "Cubic645TailScalingAlgebra", "exit": 0, "seconds": 0.816119, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590TailArithmetic TIME_CAP=6.000s
+{"module": "Cubic590TailArithmetic", "exit": 0, "seconds": 0.565309, "audit_lines": 1, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+B1_INIT_OK=1; Mathlib cache can now be downloaded.
+B1PurePrelude ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=11308833316
+B1_INIT_OK=1; Mathlib cache can now be downloaded.
+START_STAGE=FormalConjecturesPin TIME_CAP=15s
+From ssh://github.com/google-deepmind/formal-conjectures
+ * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+FormalConjecturesPin ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=489339894
+FC_PIN=9097e2f90e66d2f6244209cb1c07f7120d17ec53 MATHLIB_PIN=0df444a360eaa60ab8c11dca51a86af692955474 PLAUSIBLE_PIN=b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+START_STAGE=MathlibCache TIME_CAP=88s
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+✔ [5/27] Built Cache.Cli (409ms)
+✔ [6/27] Built Cache.Lean (517ms)
+✔ [7/27] Built Cache.Cli:c.o (222ms)
+✔ [8/27] Built Cache.Infra (573ms)
+✔ [9/27] Built Cache.Lean:c.o (189ms)
+✔ [10/27] Built Cache.Infra:c.o (235ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (1.1s)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.5s)
+✔ [13/27] Built Cache.IO (1.6s)
+✔ [14/27] Built Cache.Hashing (1.0s)
+✔ [15/27] Built Cache.Hashing:c.o (487ms)
+✔ [16/27] Built Cache.IO:c.o (2.0s)
+✔ [17/27] Built Cache.Requests (2.3s)
+✔ [18/27] Built Cache.Marker (777ms)
+✔ [19/27] Built Cache.Marker:c.o (140ms)
+✔ [20/27] Built Cache.Query (985ms)
+✔ [21/27] Built Cache.Query:c.o (393ms)
+✔ [22/27] Built Cache.Warning (928ms)
+✔ [23/27] Built Cache.Warning:c.o (311ms)
+✔ [24/27] Built Cache.Requests:c.o (3.8s)
+✔ [25/27] Built Cache.Main (1.6s)
+✔ [26/27] Built Cache.Main:c.o (1.4s)
+✔ [27/27] Built cache:exe (915ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 3370 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+
+Downloaded: 1 file(s) [attempted 1/3370 = 0%, 9 KB/s], Decompressed: 0[K
+Downloaded: 103 file(s) [attempted 103/3370 = 3%, 1064 KB/s], Decompressed: 24[K
+Downloaded: 219 file(s) [attempted 219/3370 = 6%, 2373 KB/s], Decompressed: 24[K
+Downloaded: 332 file(s) [attempted 332/3370 = 9%, 2665 KB/s], Decompressed: 86[K
+Downloaded: 452 file(s) [attempted 452/3370 = 13%, 3307 KB/s], Decompressed: 86[K
+Downloaded: 578 file(s) [attempted 578/3370 = 17%, 4132 KB/s], Decompressed: 86[K
+Downloaded: 706 file(s) [attempted 706/3370 = 20%, 888 KB/s], Decompressed: 86[K
+Downloaded: 841 file(s) [attempted 841/3370 = 24%, 3214 KB/s], Decompressed: 86[K
+Downloaded: 959 file(s) [attempted 959/3370 = 28%, 3748 KB/s], Decompressed: 86[K
+Downloaded: 1078 file(s) [attempted 1078/3370 = 31%, 1128 KB/s], Decompressed: 277[K
+Downloaded: 1210 file(s) [attempted 1210/3370 = 35%, 256 KB/s], Decompressed: 277[K
+Downloaded: 1350 file(s) [attempted 1350/3370 = 40%, 6778 KB/s], Decompressed: 277[K
+Downloaded: 1487 file(s) [attempted 1487/3370 = 44%, 2245 KB/s], Decompressed: 277[K
+Downloaded: 1606 file(s) [attempted 1606/3370 = 47%, 2507 KB/s], Decompressed: 277[K
+Downloaded: 1729 file(s) [attempted 1729/3370 = 51%, 4562 KB/s], Decompressed: 277[K
+Downloaded: 1865 file(s) [attempted 1865/3370 = 55%, 438 KB/s], Decompressed: 277[K
+Downloaded: 1992 file(s) [attempted 1992/3370 = 59%, 3130 KB/s], Decompressed: 277[K
+Downloaded: 2136 file(s) [attempted 2136/3370 = 63%, 4176 KB/s], Decompressed: 277[K
+Downloaded: 2252 file(s) [attempted 2252/3370 = 66%, 572 KB/s], Decompressed: 277[K
+Downloaded: 2385 file(s) [attempted 2385/3370 = 70%, 838 KB/s], Decompressed: 277[K
+Downloaded: 2511 file(s) [attempted 2511/3370 = 74%, 596 KB/s], Decompressed: 277[K
+Downloaded: 2651 file(s) [attempted 2651/3370 = 78%, 676 KB/s], Decompressed: 277[K
+Downloaded: 2791 file(s) [attempted 2791/3370 = 82%, 1894 KB/s], Decompressed: 277[K
+Downloaded: 2931 file(s) [attempted 2931/3370 = 86%, 540 KB/s], Decompressed: 277[K
+Downloaded: 3054 file(s) [attempted 3054/3370 = 90%, 510 KB/s], Decompressed: 277[K
+Downloaded: 3170 file(s) [attempted 3170/3370 = 94%, 2629 KB/s], Decompressed: 277[K
+Downloaded: 3296 file(s) [attempted 3296/3370 = 97%, 1291 KB/s], Decompressed: 277[K
+Downloaded: 3370 file(s) [attempted 3370/3370 = 100%, 1291 KB/s], Decompressed: 277[K
+Decompressed 3370 file(s)
+Already decompressed 3370 file(s)
+MathlibCache ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=77125412865
+PACKAGE mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PACKAGE plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+PACKAGE LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+PACKAGE importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+PACKAGE proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+PACKAGE aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+PACKAGE Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+PACKAGE batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+PACKAGE Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+START_STAGE=B1Mathlib TIME_CAP=80s
+START_LEAN_MODULE=ConcreteTaylor TIME_CAP=12.000s
+{"module": "ConcreteTaylor", "exit": 0, "seconds": 5.277076, "audit_lines": 7, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=ConcreteLogEndpoint TIME_CAP=12.000s
+{"module": "ConcreteLogEndpoint", "exit": 0, "seconds": 3.572688, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic645RealScalars TIME_CAP=15.000s
+{"module": "Cubic645RealScalars", "exit": 0, "seconds": 4.524431, "audit_lines": 14, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590RealScalars TIME_CAP=23.000s
+{"module": "Cubic590RealScalars", "exit": 0, "seconds": 3.823829, "audit_lines": 11, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590TangentPotential TIME_CAP=24.000s
+{"module": "Cubic590TangentPotential", "exit": 0, "seconds": 5.477554, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590Geometry TIME_CAP=15.000s
+{"module": "Cubic590Geometry", "exit": 0, "seconds": 5.727388, "audit_lines": 1, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590Radius TIME_CAP=12.000s
+{"module": "Cubic590Radius", "exit": 0, "seconds": 3.322093, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+START_LEAN_MODULE=Cubic590ErrorScale TIME_CAP=18.000s
+{"module": "Cubic590ErrorScale", "exit": 0, "seconds": 5.678378, "audit_lines": 4, "missing": [], "unexpected": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true}
+B1_ACCEPTED=1; 16 modules, 108 named standard audits, four concrete interfaces only; no full 590 bound, finite range or official stock claim.
+B1Mathlib ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=38694232508
+B1_ACCEPTED=1; 16 modules, 108 named standard audits, four concrete interfaces only; no full 590 bound, finite range or official stock claim.

@@ -1,0 +1,4 @@
+xs : List Nat
+f g : Nat → Nat
+h : ∀ (i : Nat), f i = g i
+⊢ List.map f xs = List.map g xs

@@ -1,0 +1,455 @@
+{
+  "status": "static only; not imported as separate .olean in the local composition",
+  "declarations": {
+    "CenteredNorm": {
+      "equivalent_signed_minor_at": [
+        {
+          "file": "aggregate",
+          "i": 8198,
+          "private": false,
+          "line": "theorem equivalent_signed_minor_at {K L R S : Nat} (hL : 0<L) (q s : Int) (U : C)"
+        }
+      ],
+      "canonicalCoef": [
+        {
+          "file": "aggregate",
+          "i": 8179,
+          "private": false,
+          "line": "def canonicalCoef {K L R S : Nat} (m : Nat) (cols : Fin (K*L)→Fin R×Fin S)"
+        }
+      ],
+      "alpha_two_cross": [
+        {
+          "file": "aggregate",
+          "i": 8046,
+          "private": false,
+          "line": "theorem alpha_two_cross (q s : Int) (x : F)"
+        }
+      ],
+      "magnitude_int_cast": [
+        {
+          "file": "aggregate",
+          "i": 6567,
+          "private": false,
+          "line": "theorem magnitude_int_cast (mag : F→E) (hm : Magnitude mag) (z : Int) :"
+        }
+      ],
+      "cast_nat_strict": [
+        {
+          "file": "aggregate",
+          "i": 6683,
+          "private": false,
+          "line": "theorem cast_nat_strict {a b : Nat} (h : a<b) : (a:E)<(b:E) := by"
+        }
+      ],
+      "norm_alpha_one_values": [
+        {
+          "file": "aggregate",
+          "i": 8081,
+          "private": false,
+          "line": "theorem norm_alpha_one_values (q : Int) (U : C) (x y z : F)"
+        }
+      ],
+      "norm_alpha_two_values": [
+        {
+          "file": "aggregate",
+          "i": 8089,
+          "private": false,
+          "line": "theorem norm_alpha_two_values (q s : Int) (x y z : F) (hs : s=1∨s= -1)"
+        }
+      ],
+      "same_minor_exact_center_prefactor": [
+        {
+          "file": "aggregate",
+          "i": 8514,
+          "private": false,
+          "line": "theorem same_minor_exact_center_prefactor {K L R S : Nat} (hL : 0<L)"
+        }
+      ],
+      "triple_center_factors_mag_one": [
+        {
+          "file": "aggregate",
+          "i": 8335,
+          "private": false,
+          "line": "theorem triple_center_factors_mag_one (L m Rsum Wsum : Nat) (hL : 0<L) (two : (2:F)≠0)"
+        }
+      ],
+      "centered_norm_product": [
+        {
+          "file": "aggregate",
+          "i": 8346,
+          "private": false,
+          "line": "theorem centered_norm_product"
+        }
+      ],
+      "actual_quantile_canonical_minor_norm": [
+        {
+          "file": "quantile",
+          "i": 56,
+          "private": false,
+          "line": "theorem actual_quantile_canonical_minor_norm (q s : Int) (U : CubicOrderCore.C)"
+        }
+      ]
+    },
+    "JointArch": {
+      "phaseDot": [
+        {
+          "file": "aggregate",
+          "i": 6640,
+          "private": false,
+          "line": "def phaseDot {K L : Nat} (hL : 0<L) (v : Fin (K*L)→Nat) (p : SignedPermutation (K*L)) : F :="
+        }
+      ],
+      "doubledCenter": [
+        {
+          "file": "aggregate",
+          "i": 46,
+          "private": false,
+          "line": "def doubledCenter {n : Nat} (L : Nat) (ell w : Fin n → Nat) (p : SignedPermutation n) : Int :="
+        }
+      ],
+      "phaseWeighted": [
+        {
+          "file": "interface",
+          "i": 436,
+          "private": false,
+          "line": "def phaseWeighted {I : Type} (phase coord : I→Nat) (xs : List I) : Int :="
+        }
+      ],
+      "canonicalPhase": [
+        {
+          "file": "interface",
+          "i": 454,
+          "private": false,
+          "line": "def canonicalPhase {n : Nat} (i : Fin n) : Nat := i.val%6"
+        }
+      ],
+      "actual_first_494": [
+        {
+          "file": "interface",
+          "i": 560,
+          "private": false,
+          "line": "theorem actual_first_494 {k r s : Nat} (hk : 0<k) (hr : 0<r) (hs : 0<s)"
+        }
+      ],
+      "mag_phase_dot_bound": [
+        {
+          "file": "aggregate",
+          "i": 6703,
+          "private": false,
+          "line": "theorem mag_phase_dot_bound {K L : Nat} (mag : F→E) (hm : Magnitude mag)"
+        }
+      ],
+      "geometricG": [
+        {
+          "file": "aggregate",
+          "i": 6691,
+          "private": false,
+          "line": "def geometricG (a b K L T : Nat) : E :="
+        }
+      ],
+      "error_arg_center": [
+        {
+          "file": "aggregate",
+          "i": 6673,
+          "private": false,
+          "line": "theorem error_arg_center {K L : Nat} (hL : 0<L) (r : Fin (K*L)→Nat) (lam : F)"
+        }
+      ],
+      "power_nonnegative": [
+        {
+          "file": "aggregate",
+          "i": 6011,
+          "private": false,
+          "line": "theorem power_nonnegative (x : E) (hx : 0≤x) (d : Nat) : 0≤x^d := by"
+        }
+      ],
+      "partialExp": [
+        {
+          "file": "aggregate",
+          "i": 5971,
+          "private": false,
+          "line": "def partialExp (x : E) (D : Nat) : E := ((List.range (D+1)).map (ecoef x)).sum"
+        }
+      ],
+      "actual_exponential_matrix": [
+        {
+          "file": "aggregate",
+          "i": 5740,
+          "private": false,
+          "line": "theorem actual_exponential_matrix {K L R S : Nat} (hL : 0<L) (exp : F→F)"
+        }
+      ],
+      "actual_determinant_weighted_majorant": [
+        {
+          "file": "aggregate",
+          "i": 6380,
+          "private": false,
+          "line": "theorem actual_determinant_weighted_majorant {n : Nat}"
+        }
+      ],
+      "perm_sum_uniform": [
+        {
+          "file": "aggregate",
+          "i": 6596,
+          "private": false,
+          "line": "theorem perm_sum_uniform {n : Nat} (f : CubicPermutationWindow.SignedPermutation n→E) (V : E)"
+        }
+      ]
+    },
+    "Quantile": {
+      "int_cast_nat_sum": [
+        {
+          "file": "aggregate",
+          "i": 80,
+          "private": false,
+          "line": "theorem int_cast_nat_sum (s : List Nat) : (s.sum:Int)=(s.map fun n : Nat => (n:Int)).sum := by"
+        }
+      ],
+      "norm_span_same_selected_minor": [
+        {
+          "file": "interface",
+          "i": 644,
+          "private": false,
+          "line": "theorem norm_span_same_selected_minor {k r s : Nat} (hk : 0<k) (hr : 0<r) (hs : 0<s)"
+        }
+      ],
+      "exponentOf": [
+        {
+          "file": "aggregate",
+          "i": 43,
+          "private": false,
+          "line": "def exponentOf {n : Nat} (ell w : Fin n → Nat) (p : SignedPermutation n) : Nat :="
+        }
+      ],
+      "permutationTerm_exponent": [
+        {
+          "file": "aggregate",
+          "i": 52,
+          "private": false,
+          "line": "theorem permutationTerm_exponent {n : Nat} (coef : Fin n → Fin n → Int) (ell r w : Fin n → Nat)"
+        }
+      ],
+      "value_is_converted_monomial_sum": [
+        {
+          "file": "aggregate",
+          "i": 7857,
+          "private": false,
+          "line": "theorem value_is_converted_monomial_sum {n : Nat} (coef : Fin n→Fin n→Int)"
+        }
+      ],
+      "toNormTerm": [
+        {
+          "file": "aggregate",
+          "i": 7836,
+          "private": false,
+          "line": "def toNormTerm (t : CubicPermutationWindow.MinorTerm) : CubicOrderCore.MinorTerm :="
+        }
+      ],
+      "determinant_monomial_norm": [
+        {
+          "file": "aggregate",
+          "i": 7745,
+          "private": false,
+          "line": "theorem determinant_monomial_norm (q s : Int) (U : C) (nmin D : Nat)"
+        }
+      ],
+      "pow_nonzero_of_nonzero": [
+        {
+          "file": "aggregate",
+          "i": 7865,
+          "private": false,
+          "line": "theorem pow_nonzero_of_nonzero (z : F) (h : z≠0) (n : Nat) : z^n≠0 := by"
+        }
+      ]
+    },
+    "ThresholdConjugates": {
+      "RealRadicals": [
+        {
+          "file": "aggregate",
+          "i": 9244,
+          "private": false,
+          "line": "structure RealRadicals : Prop where"
+        }
+      ],
+      "cardano_positive": [
+        {
+          "file": "aggregate",
+          "i": 9248,
+          "private": false,
+          "line": "theorem cardano_positive (rad : RealRadicals (E:=E)) (q : E) (q1 : 1≤q) :"
+        }
+      ],
+      "cubic_u_window": [
+        {
+          "file": "aggregate",
+          "i": 9039,
+          "private": false,
+          "line": "theorem cubic_u_window (t u : E) (tp : 0<t) (up : 0<u) (e : u^3-u=t^3) :"
+        }
+      ],
+      "upperRoot": [
+        {
+          "file": "aggregate",
+          "i": 9191,
+          "private": false,
+          "line": "def upperRoot (u v I : F) : F := (u+I*v)*(2:F)⁻¹"
+        }
+      ],
+      "lowerRoot": [
+        {
+          "file": "aggregate",
+          "i": 9192,
+          "private": false,
+          "line": "def lowerRoot (u v I : F) : F := (u-I*v)*(2:F)⁻¹"
+        }
+      ],
+      "ComplexOps": [
+        {
+          "file": "aggregate",
+          "i": 9354,
+          "private": false,
+          "line": "structure ComplexOps (φ : E→F) (conj : F→F) (mag : F→E) (J : F) : Prop where"
+        }
+      ],
+      "actual_cubic_split": [
+        {
+          "file": "aggregate",
+          "i": 9223,
+          "private": false,
+          "line": "theorem actual_cubic_split (q u v I : F)"
+        }
+      ],
+      "conj_actual_upper": [
+        {
+          "file": "aggregate",
+          "i": 9388,
+          "private": false,
+          "line": "theorem conj_actual_upper (φ : E→F) (hf : Embedding φ) (conj : F→F) (mag : F→E) (J : F)"
+        }
+      ],
+      "conj_eval_int": [
+        {
+          "file": "aggregate",
+          "i": 9381,
+          "private": false,
+          "line": "theorem conj_eval_int (φ : E→F) (hf : Embedding φ) (conj : F→F) (mag : F→E) (J : F)"
+        }
+      ],
+      "split_pair": [
+        {
+          "file": "aggregate",
+          "i": 9194,
+          "private": false,
+          "line": "theorem split_pair (u v I : F) (two : (2:F)≠0) (hI : I*I= -1) (hv : v*v=3*u*u-4) :"
+        }
+      ],
+      "cast_three_embedding": [
+        {
+          "file": "aggregate",
+          "i": 9368,
+          "private": false,
+          "line": "theorem cast_three_embedding (φ : E→F) (hf : Embedding φ) : φ (3:E)=(3:F) := by"
+        }
+      ],
+      "cast_four_embedding": [
+        {
+          "file": "aggregate",
+          "i": 9371,
+          "private": false,
+          "line": "theorem cast_four_embedding (φ : E→F) (hf : Embedding φ) : φ (4:E)=(4:F) := by"
+        }
+      ],
+      "complex_two_nonzero": [
+        {
+          "file": "aggregate",
+          "i": 9374,
+          "private": false,
+          "line": "theorem complex_two_nonzero (φ : E→F) (hf : Embedding φ) : (2:F)≠0 := by"
+        }
+      ]
+    },
+    "GammaNorm": {
+      "integral_norm_sandwich": [
+        {
+          "file": "gammaBase",
+          "i": 15,
+          "private": false,
+          "line": "theorem integral_norm_sandwich (q N : Int) (gamma s u v : E)"
+        }
+      ],
+      "cubic_norm_with_pair": [
+        {
+          "file": "gammaBase",
+          "i": 183,
+          "private": false,
+          "line": "theorem cubic_norm_with_pair (q : Int) (U : C) (xr : E) (y z : F)"
+        }
+      ],
+      "eval_shift": [
+        {
+          "file": "gammaBase",
+          "i": 168,
+          "private": false,
+          "line": "theorem eval_shift {A : Type} [Field A] (U : C) (s : Int) (x : A) :"
+        }
+      ],
+      "mag_sign": [
+        {
+          "file": "gammaBase",
+          "i": 176,
+          "private": false,
+          "line": "theorem mag_sign (mag : F→E) (hm : Magnitude mag) (s : Int) (hs : s=1∨s= -1) :"
+        }
+      ],
+      "eval_one": [
+        {
+          "file": "gammaBase",
+          "i": 173,
+          "private": false,
+          "line": "theorem eval_one {A : Type} [Field A] (x : A) : evalInt (scalar 1) x=1 := by"
+        }
+      ],
+      "norm_mul": [
+        {
+          "file": "aggregate",
+          "i": 7033,
+          "private": false,
+          "line": "theorem norm_mul (q : Int) (x y : C) :"
+        }
+      ],
+      "evalInt_mul": [
+        {
+          "file": "aggregate",
+          "i": 7345,
+          "private": false,
+          "line": "theorem evalInt_mul (q : Int) (z w : C) (x : F) (h : x*x*x-x+(q:F)=0) :"
+        }
+      ],
+      "mag_neg": [
+        {
+          "file": "aggregate",
+          "i": 6170,
+          "private": false,
+          "line": "theorem mag_neg (mag : F→E) (hm : Magnitude mag) (x : F) : mag (-x)=mag x := by"
+        }
+      ]
+    }
+  },
+  "options": {
+    "aggregate": [
+      "set_option linter.unusedSectionVars false",
+      "set_option maxHeartbeats 1500000"
+    ],
+    "interface": [],
+    "quantile": [],
+    "gammaBase": []
+  },
+  "rootScalesV2": {
+    "oldLiteralResidues": [],
+    "bound": 1248075,
+    "threshold": 1000000,
+    "priorExactRepairSHA256": "5e604d367ff927d03b1902bc1fef40def590eafcc4940a61d9450b5e13800498",
+    "note": "Existing exact_small_lambda_bound takes a positive X and (1000001/1000000)*X<=1/100, no old numerical t threshold."
+  }
+}

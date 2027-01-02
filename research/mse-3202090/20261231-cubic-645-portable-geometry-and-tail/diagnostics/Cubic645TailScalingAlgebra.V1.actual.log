@@ -1,0 +1,28 @@
+<stdin>:49:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  exp (ln c)
+in the target expression
+  exp a * exp b * c = exp (a + b + ln c)
+
+F : Type
+inst✝⁵ : Field F
+inst✝⁴ : LE F
+inst✝³ : LT F
+inst✝² : LawfulOrderLT F
+inst✝¹ : IsLinearOrder F
+inst✝ : OrderedRing F
+exp ln : F → F
+exp0 : exp 0 = 1
+exp_add : ∀ (a b : F), exp (a + b) = exp a * exp b
+exp_pos : ∀ (a : F), 0 < exp a
+exp_lt : ∀ {a b : F}, a < b → exp a < exp b
+exp_ln : ∀ (t : F), 0 < t → exp (ln t) = t
+a b g c s : F
+hp : 0 < c
+hsize : s * g < c
+hlog : a + b + ln c < 0
+⊢ exp a * exp b * c = exp (a + b + ln c)
+'Cubic645TailScalingAlgebra.anchor_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TailScalingAlgebra.two_from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TailScalingAlgebra.scaled_log_sum_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TailScalingAlgebra.tail_exp_cap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT=1 WALL_NS=2159967133

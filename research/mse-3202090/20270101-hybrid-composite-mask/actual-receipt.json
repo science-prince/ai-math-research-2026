@@ -1,0 +1,28 @@
+{
+  "pinned_lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "periodic_seeds": 34,
+  "checked_composite_q": 900,
+  "external_composite_phase_rows": 1054,
+  "actual": [
+    {
+      "n": "GridHybrid",
+      "dir": "block-gate",
+      "source_sha256": "9048ddf7f4aaa3e4b4c9ad0b043a910035f02b9dbe86b8a87c18d70dd0beae23",
+      "raw_sha256": "3fb894ca4b1e7309c0d24cba9203d77ea3aa49b94afd9c755341b145756946a9",
+      "olean_sha256": "3b02bc9fb3b5f3c34aa697f6c0a69a813cb636d3a535be324917bfec24fc617a",
+      "olean_bytes": 172616,
+      "standard_audits": 6,
+      "seconds": 0.775614733
+    },
+    {
+      "n": "GridHybridData",
+      "dir": "block-gate",
+      "source_sha256": "7a157545a6530a03d8f271f7400db85b87e4e06fb74bca941da54e42e6f911a9",
+      "raw_sha256": "afd1e911b554b9a8a952a4b03e7e9c4e76720ab72d90af7f6571720fa33af66a",
+      "olean_sha256": "03bd7141b717f22e29c220ad81743cd361ebff9ba4eb300990fcc5e25a5424b7",
+      "olean_bytes": 2450024,
+      "standard_audits": 13,
+      "seconds": 4.007098889
+    }
+  ]
+}

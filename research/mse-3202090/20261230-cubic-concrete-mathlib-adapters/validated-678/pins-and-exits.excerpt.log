@@ -1,0 +1,18 @@
+Excerpt of whole.console.log (actual CircleCI 678 job 49), preserving order of selected lines. This is not the whole console; replay invocations and independent raw per-adapter logs are separate.
+
+CubicVerifiedRoots.lean: OK
+ConcreteRoots.lean: OK
+ConcreteTaylor.lean: OK
+ConcreteLogEndpoint.lean: OK
+run.sh: OK
+README.md: OK
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+FC_PIN=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+MATHLIB_PIN=0df444a360eaa60ab8c11dca51a86af692955474
+FC_TOOLCHAIN=leanprover/lean4:v4.33.1
+MATHLIB_CACHE_EXIT=0
+CubicVerifiedRoots ACTUAL_EXIT=0 NANOSEC=9633111871
+ConcreteRoots ACTUAL_EXIT=0 NANOSEC=8579518526
+ConcreteTaylor ACTUAL_EXIT=0 NANOSEC=4916181688
+ConcreteLogEndpoint ACTUAL_EXIT=0 NANOSEC=3967976854

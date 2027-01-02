@@ -1,0 +1,34 @@
+{
+  "lean": "4.33.1",
+  "input_sha256": "757d5b2e1c93b563aa758631318fda6341adc2dcb33849f8bc790b7c1ec4a731",
+  "bytes": 430827,
+  "input_components": {
+    "exact_cast_candidates_commit": "dba8163488077a39a5a935d52ea16c139309c445",
+    "exact_cast_candidates_folder": "research/mse-3202090/20261231-cubic-645-stage-b-cast-diagnostics",
+    "centered": "e9a74ee39ad781c45f8d64c875c2b1b2f71556e5ca09077d00ad5204c15ce43a",
+    "joint": "05bfa69b0b8d503750502eedd7edc9cb1b3fbdb3842639d854d616135100d897",
+    "third_component": "Exact historical aggregate digest and direct NormInterface/Quantile hashes are in replay-inputs.json at the same archive commit."
+  },
+  "actual": {
+    "exit": 0,
+    "wall_nanoseconds": 99512300184,
+    "cap_seconds": 130,
+    "kill_grace_seconds": 2,
+    "threads": 1,
+    "raw_bytes": 9521,
+    "raw_sha256": "458926d13bcc60c242dfde9c1181d3d876d73d6d5660724016da6ba6d155ac09",
+    "combined_log_only": true,
+    "audits": [
+      "'Cubic645Window.exponent_cast_is_quantile' depends on axioms: [propext]",
+      "'Cubic645Window.actual_quantile_laurent_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CubicCanonicalNorm.actual_quantile_canonical_minor_norm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CubicSameActualMinor.exact_same_minor_norm_645' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CubicSameActualMinor.same_minor_magnitude_lower_645' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CubicClosedNormLink.same_centered_minor_norm_lower_645' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Cubic645JointArch.doubledCenter_first_645' depends on axioms: [propext, Quot.sound]",
+      "'Cubic645JointArch.quantile_phase_dot_first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Cubic645JointArch.quantile_error_argument' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Cubic645JointArch.joint_centered_arch_645' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  }
+}

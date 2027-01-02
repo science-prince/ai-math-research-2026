@@ -1,0 +1,10 @@
+SOURCE_SHA256 e1a6f0e557eeaf4e1f1d662605ded6c0fb481e2cfc72d1aeb77ed29066c27896 1503
+<stdin>:29:2: error: 'change' tactic failed, pattern
+  0 < ↑n * 6
+is not definitionally equal to target
+  0 < ↑n * ↑6
+'Cubic645GeometryBudgetSymbolic.sum_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudgetSymbolic.width_symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645GeometryBudgetSymbolic.small_factors_pos' does not depend on any axioms
+'Cubic645GeometryBudgetSymbolic.cast_count_pos' depends on axioms: [propext, sorryAx]
+EXIT 1 WALL_NS 937318517

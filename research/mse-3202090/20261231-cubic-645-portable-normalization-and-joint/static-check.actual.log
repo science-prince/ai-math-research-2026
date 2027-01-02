@@ -1,0 +1,10 @@
+NormalizedBudget public headers unchanged: 11 audits: ['actual_interp_sum', 'literal_centered_col_eq', 'ordered_column_penalty'] direct imports: ['Cubic645ActualRowBudget', 'Cubic645TangentPotential', 'Cubic645ColumnMoment', 'Cubic645NormalizationAlgebra', 'ConcreteMinorSandwich', 'Mathlib.Tactic']
+RealJoint public headers unchanged: 9 audits: ['tau_norm', 'point_joint_factor', 'actual_joint_product'] direct imports: ['Cubic645NormalizedBudget', 'Cubic645JointAlgebra', 'ConcreteMinorSandwich', 'Mathlib.Tactic']
+normCore confirmed actual Init EXIT0 with two named standard audits
+jointCore confirmed actual Init EXIT0 with two named standard audits
+Exact pinned Mathlib Real exponential declaration interfaces statically inspected.
+eaec7a408a0866a4e6c80099d53e0a0013a9db516e32a64ca012a09561211292 newNorm
+c688605b46960110c58ad510b4f05af72ab2be95bc213f1c9f9cf996aa05b366 newJoint
+b94da4c04aca2a53534bf25a0c1dcb4cb6a620c9538bbea94e47aa615961a5a8 normCore
+650d2bab6e6d231afbc684ae8a2ef850ac972166d33e99800fc1131bca3da065 jointCore
+Both concrete wrappers remain UNRUN; no CI execution in this check.

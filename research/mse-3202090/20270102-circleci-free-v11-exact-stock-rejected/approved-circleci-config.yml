@@ -1,0 +1,31 @@
+version: 2.1
+parameters:
+  run_exact_h2_stock:
+    type: boolean
+    default: false
+jobs:
+  exact-stock:
+    machine:
+      image: ubuntu-2404:current
+    resource_class: large
+    steps:
+      - checkout
+      - run:
+          name: Pin and run the original H2 verifier (CPU-only, one check)
+          no_output_timeout: 35m
+          command: |
+            env -i HOME="$HOME" PATH="$PATH" LANG=C.UTF-8 \
+              CIRCLE_BRANCH="$CIRCLE_BRANCH" CIRCLE_SHA1="$CIRCLE_SHA1" \
+              CIRCLE_PROJECT_USERNAME="$CIRCLE_PROJECT_USERNAME" CIRCLE_PROJECT_REPONAME="$CIRCLE_PROJECT_REPONAME" \
+              timeout --kill-after=20s 55m bash run-pinned-public-stock.sh
+      - store_artifacts:
+          path: receipts
+          destination: finite-h2-stock-receipts
+workflows:
+  manually-authorized-exact-stock:
+    when: << pipeline.parameters.run_exact_h2_stock >>
+    jobs:
+      - exact-stock:
+          filters:
+            branches:
+              only: dot/20270102-public-h2-verifier

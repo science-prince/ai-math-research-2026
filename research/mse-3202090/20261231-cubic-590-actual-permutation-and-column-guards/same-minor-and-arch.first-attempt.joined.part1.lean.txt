@@ -1,0 +1,2171 @@
+import Init
+import Init.Data.List.Sort.Lemmas
+import Init.Data.Rat.Lemmas
+import Lean.Elab.Tactic.Grind
+
+
+namespace CubicPermutationWindow
+
+open Lean.Grind
+
+structure MinorTerm where
+  coeff : Int
+  uexp : Nat
+  aexp : Nat
+
+def combineTerms (a b : MinorTerm) : MinorTerm :=
+  ⟨a.coeff*b.coeff,a.uexp+b.uexp,a.aexp+b.aexp⟩
+
+def productTerm : List MinorTerm → MinorTerm
+  | [] => ⟨1,0,0⟩
+  | a::as => combineTerms a (productTerm as)
+
+theorem productTerm_aexp (l : List MinorTerm) :
+    (productTerm l).aexp=(l.map MinorTerm.aexp).sum := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => simp only [productTerm,combineTerms,List.map_cons,List.sum_cons,ih]
+
+structure SignedPermutation (n : Nat) where
+  fn : Fin n → Fin n
+  inj : Function.Injective fn
+  surj : Function.Surjective fn
+  sign : Int
+
+def entryTerm {n : Nat} (coef : Fin n → Fin n → Int) (ell r w : Fin n → Nat)
+    (i j : Fin n) : MinorTerm := ⟨coef i j,ell i*r j,ell i*w j⟩
+
+def permutationTerm {n : Nat} (coef : Fin n → Fin n → Int) (ell r w : Fin n → Nat)
+    (p : SignedPermutation n) : MinorTerm :=
+  combineTerms ⟨p.sign,0,0⟩
+    (productTerm ((List.finRange n).map (fun i => entryTerm coef ell r w i (p.fn i))))
+
+def exponentOf {n : Nat} (ell w : Fin n → Nat) (p : SignedPermutation n) : Nat :=
+  ((List.finRange n).map (fun i => ell i*w (p.fn i))).sum
+
+def doubledCenter {n : Nat} (L : Nat) (ell w : Fin n → Nat) (p : SignedPermutation n) : Int :=
+  ((List.finRange n).map (fun i => (2*(ell i:Int)-(L:Int)+1)*(w (p.fn i):Int))).sum
+
+def colSum {n : Nat} (w : Fin n → Nat) : Int :=
+  ((List.finRange n).map (fun i => (w i:Int))).sum
+
+theorem permutationTerm_exponent {n : Nat} (coef : Fin n → Fin n → Int) (ell r w : Fin n → Nat)
+    (p : SignedPermutation n) : (permutationTerm coef ell r w p).aexp=exponentOf ell w p := by
+  simp [permutationTerm,combineTerms,productTerm_aexp,exponentOf,entryTerm,List.map_map,Function.comp_def]
+
+theorem sum_int_perm {xs ys : List Int} (h : xs.Perm ys) : xs.sum=ys.sum := by
+  induction h with
+  | nil => rfl
+  | cons a h ih => simp only [List.sum_cons,ih]
+  | swap a b l => simp only [List.sum_cons]; grind only
+  | trans f g hf hg => exact hf.trans hg
+
+theorem finRange_perm {n : Nat} (p : SignedPermutation n) :
+    ((List.finRange n).map p.fn).Perm (List.finRange n) := by
+  have nr : (List.finRange n).Nodup := List.nodup_finRange n
+  have nm : ((List.finRange n).map p.fn).Nodup := by
+    rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+    exact (List.nodup_iff_pairwise_ne.mp nr).imp (fun hh he => hh (p.inj he))
+  apply (List.perm_ext_iff_of_nodup nm nr).mpr
+  intro i
+  refine ⟨fun _ => List.mem_finRange i,?_⟩
+  intro _
+  obtain ⟨j,e⟩ := p.surj i
+  exact List.mem_map.mpr ⟨j,List.mem_finRange j,e⟩
+
+theorem int_sum_fin_perm {n : Nat} (f : Fin n → Int) (p : SignedPermutation n) :
+    ((List.finRange n).map (fun i => f (p.fn i))).sum=((List.finRange n).map f).sum := by
+  simpa only [List.map_map,Function.comp_def] using sum_int_perm ((finRange_perm p).map f)
+
+theorem int_cast_nat_sum (s : List Nat) : (s.sum:Int)=(s.map fun n : Nat => (n:Int)).sum := by
+  induction s with
+  | nil => rfl
+  | cons n s ih => simp only [List.sum_cons,List.map_cons,Int.natCast_add,ih]
+
+theorem int_sum_linear {A : Type} (s : List A) (f g : A → Int) (a b : Int) :
+    (s.map (fun x => a*f x+b*g x)).sum=a*(s.map f).sum+b*(s.map g).sum := by
+  induction s with
+  | nil => simp
+  | cons x s ih => simp only [List.map_cons,List.sum_cons,ih]; grind only
+
+/-- Exact removal of the same weighted column center for every permutation. -/
+theorem exponent_center_identity {n : Nat} (L : Nat) (ell w : Fin n → Nat)
+    (p : SignedPermutation n) :
+    2*(exponentOf ell w p:Int)=doubledCenter L ell w p+((L:Int)-1)*colSum w := by
+  unfold exponentOf doubledCenter colSum
+  have e (i : Fin n) :
+      (2*(ell i:Int)-(L:Int)+1)*(w (p.fn i):Int)=
+        2*((ell i*w (p.fn i):Nat):Int)+(1-(L:Int))*(w (p.fn i):Int) := by
+    rw [Int.natCast_mul]
+    grind only
+  simp only [int_cast_nat_sum,List.map_map,Function.comp_def,e,int_sum_linear]
+  rw [int_sum_fin_perm (fun i : Fin n => (w i:Int)) p]
+  grind only
+
+theorem min_nat_on_nonempty {α : Type} (f : α → Nat) (l : List α) (hn : l≠[]) :
+    ∃ a∈l, ∀ b∈l, f a≤f b := by
+  induction l with
+  | nil => contradiction
+  | cons a l ih =>
+    by_cases e : l=[]
+    · subst l
+      exact ⟨a,List.mem_cons_self,by simp⟩
+    · obtain ⟨z,hz,ht⟩ := ih e
+      by_cases le : f a≤f z
+      · refine ⟨a,List.mem_cons_self,?_⟩
+        intro b hb
+        rcases List.mem_cons.mp hb with rfl|hh
+        · exact Nat.le_refl _
+        · exact Nat.le_trans le (ht b hh)
+      · refine ⟨z,List.mem_cons_of_mem a hz,?_⟩
+        intro b hb
+        rcases List.mem_cons.mp hb with rfl|hh
+        · omega
+        · exact ht b hh
+
+theorem max_nat_on_nonempty {α : Type} (f : α → Nat) (l : List α) (hn : l≠[]) :
+    ∃ a∈l, ∀ b∈l, f b≤f a := by
+  induction l with
+  | nil => contradiction
+  | cons a l ih =>
+    by_cases e : l=[]
+    · subst l
+      exact ⟨a,List.mem_cons_self,by simp⟩
+    · obtain ⟨z,hz,ht⟩ := ih e
+      by_cases le : f z≤f a
+      · refine ⟨a,List.mem_cons_self,?_⟩
+        intro b hb
+        rcases List.mem_cons.mp hb with rfl|hh
+        · exact Nat.le_refl _
+        · exact Nat.le_trans (ht b hh) le
+      · refine ⟨z,List.mem_cons_of_mem a hz,?_⟩
+        intro b hb
+        rcases List.mem_cons.mp hb with rfl|hh
+        · omega
+        · exact ht b hh
+
+/-- With a bound cap on the absolute doubled center, the actual
+    exponent spread of the whole permutation list is at most cap. -/
+theorem permutation_exponent_window {n : Nat} (coef : Fin n → Fin n → Int)
+    (L cap : Nat) (ell r w : Fin n → Nat) (perms : List (SignedPermutation n))
+    (hne : perms≠[])
+    (hc : ∀ p∈perms, -(cap:Int)≤doubledCenter L ell w p ∧ doubledCenter L ell w p≤(cap:Int)) :
+    ∃ nmin D : Nat, D≤cap ∧
+      ∀ t∈perms.map (permutationTerm coef ell r w), nmin≤t.aexp ∧ t.aexp≤nmin+D := by
+  obtain ⟨p,hp,hlo⟩ := min_nat_on_nonempty (exponentOf ell w) perms hne
+  obtain ⟨q,hq,hhi⟩ := max_nat_on_nonempty (exponentOf ell w) perms hne
+  have yp := exponent_center_identity L ell w p
+  have yq := exponent_center_identity L ell w q
+  have cp := (hc p hp).1
+  have cq := (hc q hq).2
+  have l := hlo q hq
+  refine ⟨exponentOf ell w p,exponentOf ell w q-exponentOf ell w p,by omega,?_⟩
+  intro t ht
+  obtain ⟨v,hv,rfl⟩ := List.mem_map.mp ht
+  rw [permutationTerm_exponent]
+  exact ⟨hlo v hv,by have h:=hhi v hv; omega⟩
+
+
+/-- The squared form avoids square roots and all rounding of the capacity. -/
+theorem permutation_exponent_squared_window {n : Nat} (coef : Fin n → Fin n → Int)
+    (L : Nat) (capacity : Int) (ell r w : Fin n → Nat) (perms : List (SignedPermutation n))
+    (hne : perms≠[])
+    (hc : ∀ p∈perms, 36*(doubledCenter L ell w p)^2 ≤ capacity) :
+    ∃ nmin D : Nat, 36*(D:Int)^2≤capacity ∧
+      ∀ t∈perms.map (permutationTerm coef ell r w), nmin≤t.aexp ∧ t.aexp≤nmin+D := by
+  obtain ⟨p,hp,hlo⟩ := min_nat_on_nonempty (exponentOf ell w) perms hne
+  obtain ⟨q,hq,hhi⟩ := max_nat_on_nonempty (exponentOf ell w) perms hne
+  let D := exponentOf ell w q-exponentOf ell w p
+  let P := doubledCenter L ell w p
+  let Q := doubledCenter L ell w q
+  have hP := exponent_center_identity L ell w p
+  have hQ := exponent_center_identity L ell w q
+  have hPQ : exponentOf ell w p≤exponentOf ell w q := hlo q hq
+  have d : 2*(D:Int)=Q-P := by dsimp [D,P,Q]; omega
+  have bp : 36*P^2≤capacity := hc p hp
+  have bq : 36*Q^2≤capacity := hc q hq
+  have nz : 0≤36*(Q+P)^2 := Int.mul_nonneg (by decide) (Int.sq_nonneg _)
+  have pair : 4*(36*(D:Int)^2)=2*(36*Q^2)+2*(36*P^2)-36*(Q+P)^2 := by
+    have ed : (2*(D:Int))^2=(Q-P)^2 := congrArg (fun k : Int => k^2) d
+    grind only
+  refine ⟨exponentOf ell w p,D,by omega,?_⟩
+  intro t ht
+  obtain ⟨v,hv,rfl⟩ := List.mem_map.mp ht
+  rw [permutationTerm_exponent]
+  exact ⟨hlo v hv,by have h := hhi v hv; dsimp [D]; omega⟩
+
+section FieldExpansion
+
+variable {F : Type} [Field F]
+attribute [local instance] Ring.intCast
+
+def monomialValue (U alpha : F) (t : MinorTerm) : F := (t.coeff:F)*U^t.uexp*alpha^t.aexp
+
+theorem value_combine (U alpha : F) (a b : MinorTerm) :
+    monomialValue U alpha (combineTerms a b)=monomialValue U alpha a*monomialValue U alpha b := by
+  simp only [monomialValue,combineTerms,Ring.intCast_mul,Semiring.pow_add]
+  grind only
+
+theorem value_product (U alpha : F) (l : List MinorTerm) :
+    monomialValue U alpha (productTerm l)=(l.map (monomialValue U alpha)).prod := by
+  induction l with
+  | nil => simp only [monomialValue,productTerm,List.map_nil,List.prod_nil,Ring.intCast_one,
+      Semiring.pow_zero,Semiring.mul_one]
+  | cons t ts ih =>
+    change monomialValue U alpha (combineTerms t (productTerm ts)) =
+      monomialValue U alpha t*(ts.map (monomialValue U alpha)).prod
+    rw [value_combine,ih]
+
+/-- A Leibniz product over one permutation becomes an actual integer
+    coefficient and two powers. The sign is kept, not discarded. -/
+theorem permutation_monomial_value {n : Nat} (coef : Fin n → Fin n → Int)
+    (ell r w : Fin n → Nat) (U alpha : F) (p : SignedPermutation n) :
+    monomialValue U alpha (permutationTerm coef ell r w p) =
+      (p.sign:F)*((List.finRange n).map
+        (fun i => (coef i (p.fn i):F)*U^(ell i*r (p.fn i))*alpha^(ell i*w (p.fn i)))).prod := by
+  unfold permutationTerm
+  rw [value_combine,value_product]
+  simp only [monomialValue,entryTerm,Semiring.pow_zero,Semiring.mul_one,List.map_map,Function.comp_def]
+
+
+theorem signed_permutation_sum_value {n : Nat} (coef : Fin n → Fin n → Int)
+    (ell r w : Fin n → Nat) (U alpha : F) (ps : List (SignedPermutation n)) :
+    ((ps.map (permutationTerm coef ell r w)).map (monomialValue U alpha)).sum =
+      (ps.map (fun p => (p.sign:F)*((List.finRange n).map
+        (fun i => (coef i (p.fn i):F)*U^(ell i*r (p.fn i))*alpha^(ell i*w (p.fn i)))).prod)).sum := by
+  simp only [List.map_map,Function.comp_def,permutation_monomial_value]
+
+end FieldExpansion
+
+
+end CubicPermutationWindow
+
+
+namespace CubicCapacity
+
+def island {A : Type} (xs : List A) (f : A → Int) : Int := (xs.map f).sum
+
+theorem island_const (xs : List α) (c : Int) : island xs (fun _=>c)=(xs.length:Int)*c := by
+  induction xs with
+  | nil => simp [island]
+  | cons a xs ih =>
+    change c+island xs (fun _=>c)=(xs.length+1:Int)*c
+    rw [ih]
+    grind only
+
+theorem island_lin (xs : List α) (f g : α → Int) (a b : Int) :
+    island xs (fun x => a*f x+b*g x)=a*island xs f+b*island xs g := by
+  induction xs with
+  | nil => simp [island]
+  | cons t xs ih =>
+    change a*f t+b*g t+island xs (fun x=>a*f x+b*g x) =
+      a*(f t+island xs f)+b*(g t+island xs g)
+    rw [ih]
+    grind only
+
+theorem island_nonnegative (xs : List α) (f : α→Int) (hf : ∀ a,0≤f a) :
+    0≤island xs f := by
+  induction xs with
+  | nil => exact Int.le_refl _
+  | cons a xs ih => exact Int.add_nonneg (hf a) ih
+
+theorem island_perm (f : α → Int) {xs ys : List α} (h : xs.Perm ys) :
+    island xs f=island ys f := by
+  induction h with
+  | nil => rfl
+  | cons a h ih => exact congrArg (fun v : Int => f a+v) ih
+  | swap a b l => simp only [island,List.map_cons,List.sum_cons]; grind only
+  | trans a b ihA ihB => exact ihA.trans ihB
+
+theorem island_le_subset [BEq α] [LawfulBEq α] (f : α → Int) (hf : ∀ a,0≤f a)
+    (xs ys : List α) (nd : xs.Nodup) (hs : xs ⊆ ys) : island xs f≤island ys f := by
+  induction xs generalizing ys with
+  | nil => exact island_nonnegative ys f hf
+  | cons a xs ih =>
+    obtain ⟨na,nt⟩ := List.nodup_cons.mp nd
+    have ma : a∈ys := hs List.mem_cons_self
+    have rest : xs ⊆ ys.erase a := by
+      intro x hx
+      have ne : x≠a := fun e => na (e ▸ hx)
+      exact (List.mem_erase_of_ne ne).mpr (hs (List.mem_cons_of_mem a hx))
+    have ep := island_perm f (List.perm_cons_erase ma)
+    change island ys f=f a+island (ys.erase a) f at ep
+    change f a+island xs f≤island ys f
+    rw [ep]
+    exact Int.add_le_add_left (ih _ nt rest) _
+
+def xa (l : List (Int×Int)) : Int := island l (fun a => a.1^2)
+def ya (l : List (Int×Int)) : Int := island l (fun a => a.2^2)
+def dab (l : List (Int×Int)) : Int := island l (fun a => a.1*a.2)
+
+def crossSquare (a b : Int×Int) : Int := (a.1*b.2-a.2*b.1)^2
+def gramList : List (Int×Int) → Int
+  | [] => 0
+  | a::as => island as (crossSquare a)+gramList as
+
+theorem crossSquare_sum_expanded (a : Int×Int) (xs : List (Int×Int)) :
+    island xs (crossSquare a)=a.1^2*ya xs+a.2^2*xa xs-2*a.1*a.2*dab xs := by
+  induction xs with
+  | nil => simp [island,ya,xa,dab]
+  | cons t ts ih =>
+    unfold ya xa dab at ih
+    unfold ya xa dab
+    change crossSquare a t+island ts (crossSquare a)=
+      a.1^2*(t.2^2+island ts (fun k=>k.2^2))+
+      a.2^2*(t.1^2+island ts (fun k=>k.1^2))-
+      2*a.1*a.2*(t.1*t.2+island ts (fun k=>k.1*k.2))
+    rw [ih]
+    unfold crossSquare
+    grind only
+
+theorem gramList_eq (xs : List (Int×Int)) :
+    gramList xs=xa xs*ya xs-(dab xs)^2 := by
+  induction xs with
+  | nil => simp [gramList,xa,ya,dab,island]
+  | cons a as ih =>
+    rw [gramList,crossSquare_sum_expanded,ih]
+    change a.1^2*ya as+a.2^2*xa as-2*a.1*a.2*dab as+(xa as*ya as-(dab as)^2)=
+      (a.1^2+xa as)*(a.2^2+ya as)-(a.1*a.2+dab as)^2
+    grind only
+
+theorem gramList_nonnegative (xs : List (Int×Int)) : 0≤gramList xs := by
+  induction xs with
+  | nil => exact Int.le_refl _
+  | cons a as ih =>
+    exact Int.add_nonneg (island_nonnegative _ _ (fun b => Int.sq_nonneg _)) ih
+
+theorem cauchy_int (xs : List (Int×Int)) : (dab xs)^2≤xa xs*ya xs := by
+  have e := gramList_nonnegative xs
+  rw [gramList_eq] at e
+  omega
+
+def cY (c : Int) (z : Int×Int) : Int×Int := (z.1,2*z.2-c)
+def sumX (xs : List (Int×Int)) : Int := island xs Prod.fst
+
+theorem centerY_dot (xs : List (Int×Int)) (c : Int) :
+    dab (xs.map (cY c))=2*dab xs-c*sumX xs := by
+  induction xs with
+  | nil => simp [dab,sumX,island]
+  | cons a as ih =>
+    change a.1*(2*a.2-c)+dab (as.map (cY c))=
+      2*(a.1*a.2+dab as)-c*(a.1+sumX as)
+    rw [ih]
+    grind only
+
+theorem centerY_x (xs : List (Int×Int)) (c : Int) : xa (xs.map (cY c))=xa xs := by
+  simp only [xa,island,List.map_map,Function.comp_def,cY]
+
+theorem centered_capacity_exact (xs : List (Int×Int)) (c rowVal colVal : Int)
+    (h0 : sumX xs=0) (hx : 3*xa xs=rowVal) (hy : 3*ya (xs.map (cY c))≤colVal) :
+    36*(dab xs)^2≤rowVal*colVal := by
+  have square := cauchy_int (xs.map (cY c))
+  rw [centerY_dot,h0,Int.mul_zero,Int.sub_zero,centerY_x] at square
+  have hs : 4*(dab xs)^2≤xa xs*ya (xs.map (cY c)) := by
+    have p : (2*dab xs)^2=4*(dab xs)^2 := by grind only
+    exact p ▸ square
+  have hb := Int.mul_le_mul_of_nonneg_left hs (by decide : 0≤(9:Int))
+  have nonx : 0≤xa xs := island_nonnegative xs _ (fun a=>Int.sq_nonneg _)
+  have hcol := Int.mul_le_mul_of_nonneg_left hy (Int.mul_nonneg (by decide : 0≤(3:Int)) nonx)
+  have eq : 9*(xa xs*ya (xs.map (cY c)))=(3*xa xs)*(3*ya (xs.map (cY c))) := by grind only
+  rw [eq] at hb
+  rw [hx] at hb hcol
+  have k : 9*(4*(dab xs)^2)=36*(dab xs)^2 := by grind only
+  rw [k] at hb
+  exact Int.le_trans hb hcol
+
+def cent (n i : Nat) : Int := 2*(i:Int)-(n:Int)+1
+def sumCent (n : Nat) : Int := island (List.range n) (cent n)
+def sumCentSq (n : Nat) : Int := island (List.range n) (fun i=>cent n i^2)
+
+theorem cent_succ (n i : Nat) : cent (n+1) i=cent n i-1 := by
+  unfold cent
+  simp only [Int.natCast_add,Int.cast_ofNat_Int]
+  omega
+
+theorem cent_end (n : Nat) : cent (n+1) n=(n:Int) := by
+  unfold cent
+  simp only [Int.natCast_add,Int.cast_ofNat_Int]
+  omega
+
+theorem centered_sum_and_sq (n : Nat) :
+    sumCent n=0 ∧ 3*sumCentSq n=(n:Int)*((n:Int)^2-1) := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    have h1 : sumCent (n+1)=sumCent n := by
+      unfold sumCent island
+      rw [List.range_succ,List.map_append,List.sum_append_int]
+      simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Int.add_zero,cent_end]
+      have f : (cent (n+1) : Nat→Int) = (fun i:Nat=>1*(cent n i)+(-1)*1) := by
+        funext i
+        rw [cent_succ]
+        grind only
+      rw [f]
+      change island (List.range n) (fun i : Nat => 1*cent n i+(-1)*1)+(n:Int)=
+        island (List.range n) (cent n)
+      rw [island_lin,island_const,List.length_range]
+      grind only
+    have h2 : sumCentSq (n+1)=sumCentSq n-2*sumCent n+(n:Int)+(n:Int)^2 := by
+      unfold sumCentSq sumCent island
+      rw [List.range_succ,List.map_append,List.sum_append_int]
+      simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Int.add_zero,cent_end]
+      have f : (fun i : Nat=>cent (n+1) i^2) =
+          (fun i:Nat=>1*(1*cent n i^2+(-2)*cent n i)+1*1) := by
+        funext i
+        rw [cent_succ]
+        grind only
+      rw [f]
+      change island (List.range n) (fun i : Nat => 1*(1*cent n i^2+(-2)*cent n i)+1*1)+(n:Int)^2=
+        island (List.range n) (fun i=>cent n i^2)-2*island (List.range n) (cent n)+(n:Int)+(n:Int)^2
+      rw [island_lin,island_lin,island_const,List.length_range]
+      grind only
+    refine ⟨h1.trans ih.1,?_⟩
+    rw [h2,ih.1,Int.natCast_add]
+    have e := ih.2
+    grind only
+
+def rect (R S : Nat) : List (Nat×Nat) :=
+  (List.range R).flatMap (fun i => (List.range S).map (fun j=>(i,j)))
+
+def columnSq (S : Nat) (c : Nat×Nat) : Int := (cent S c.2)^2
+
+theorem rect_sum_column_sq (R S : Nat) :
+    island (rect R S) (columnSq S)=(R:Int)*sumCentSq S := by
+  have aux (l : List Nat) :
+      island (l.flatMap (fun i => (List.range S).map (fun j => (i,j)))) (columnSq S)=
+        (l.length:Int)*sumCentSq S := by
+    induction l with
+    | nil => simp [island]
+    | cons i l ih =>
+      unfold island at ih ⊢
+      rw [List.flatMap_cons,List.map_append,List.sum_append_int,ih]
+      simp only [List.map_map,Function.comp_def,columnSq,List.length_cons,Int.natCast_add]
+      change sumCentSq S+(l.length:Int)*sumCentSq S=((l.length+1:Int)*sumCentSq S)
+      grind only
+  simpa only [rect,List.length_range] using aux (List.range R)
+
+theorem selected_column_square_bound (R S : Nat) (cols : List (Nat×Nat))
+    (nd : cols.Nodup) (hc : cols ⊆ rect R S) :
+    3*island cols (columnSq S)≤(R:Int)*(S:Int)*((S:Int)^2-1) := by
+  have le := island_le_subset (columnSq S) (fun c=>Int.sq_nonneg _) cols (rect R S) nd hc
+  rw [rect_sum_column_sq] at le
+  have e := (centered_sum_and_sq S).2
+  have k := Int.mul_le_mul_of_nonneg_left le (by decide : 0≤(3:Int))
+  have rhs : 3*((R:Int)*sumCentSq S)=(R:Int)*(S:Int)*((S:Int)^2-1) := by
+    calc
+      _ = (R:Int)*(3*sumCentSq S) := by grind only
+      _ = (R:Int)*((S:Int)*((S:Int)^2-1)) := congrArg (fun k:Int=>(R:Int)*k) e
+      _ = _ := by grind only
+  rw [rhs] at k
+  exact k
+
+
+end CubicCapacity
+
+
+namespace CubicLaurentWindow
+
+open CubicPermutationWindow CubicCapacity
+
+theorem rect_sum_second (R S : Nat) (f : Nat → Int) :
+    island (rect R S) (fun p=>f p.2)=(R:Int)*island (List.range S) f := by
+  have aux (xs : List Nat) :
+      island (xs.flatMap (fun r => (List.range S).map (fun w=>(r,w)))) (fun p=>f p.2)=
+        (xs.length:Int)*island (List.range S) f := by
+    induction xs with
+    | nil => simp [island]
+    | cons x xs ih =>
+      unfold island at ih ⊢
+      rw [List.flatMap_cons,List.map_append,List.sum_append_int,ih]
+      simp only [List.map_map,Function.comp_def,List.length_cons,Int.natCast_add]
+      grind only
+  simpa only [rect,List.length_range] using aux (List.range R)
+
+def rowPairs {n : Nat} (k ell : Fin n → Nat) : List (Nat×Nat) :=
+  (List.finRange n).map (fun j => (k j,ell j))
+
+def colPairs {n : Nat} (r w : Fin n → Nat) : List (Nat×Nat) :=
+  (List.finRange n).map (fun j => (r j,w j))
+
+def weightPairs {n : Nat} (L : Nat) (ell w : Fin n → Nat) (p : SignedPermutation n) :
+    List (Int×Int) :=
+  (List.finRange n).map (fun i => (cent L (ell i),(w (p.fn i):Int)))
+
+def rowVal (K L : Nat) : Int := (K:Int)*(L:Int)*((L:Int)^2-1)
+def colVal (R S : Nat) : Int := (R:Int)*(S:Int)*((S:Int)^2-1)
+
+theorem weightPairs_dot {n : Nat} (L : Nat) (ell w : Fin n → Nat) (p : SignedPermutation n) :
+    dab (weightPairs L ell w p)=doubledCenter L ell w p := by
+  simp only [dab,weightPairs,doubledCenter,island,List.map_map,Function.comp_def,cent]
+
+theorem weightPairs_row_zero {n K L : Nat} (k ell w : Fin n → Nat) (p : SignedPermutation n)
+    (h : (rowPairs k ell).Perm (rect K L)) : sumX (weightPairs L ell w p)=0 := by
+  have e : sumX (weightPairs L ell w p)=island (rowPairs k ell) (fun a=>cent L a.2) := by
+    simp only [sumX,weightPairs,rowPairs,island,List.map_map,Function.comp_def]
+  rw [e,island_perm _ h,rect_sum_second]
+  change (K:Int)*sumCent L=0
+  rw [(centered_sum_and_sq L).1,Int.mul_zero]
+
+theorem weightPairs_row_sq {n K L : Nat} (k ell w : Fin n → Nat) (p : SignedPermutation n)
+    (h : (rowPairs k ell).Perm (rect K L)) : 3*xa (weightPairs L ell w p)=rowVal K L := by
+  have e : xa (weightPairs L ell w p)=island (rowPairs k ell) (columnSq L) := by
+    simp only [xa,weightPairs,rowPairs,columnSq,island,List.map_map,Function.comp_def]
+  rw [e,island_perm _ h,rect_sum_column_sq]
+  calc
+    _ = (K:Int)*(3*sumCentSq L) := by grind only
+    _ = (K:Int)*((L:Int)*((L:Int)^2-1)) :=
+      congrArg (fun a : Int=>(K:Int)*a) (centered_sum_and_sq L).2
+    _ = _ := by unfold rowVal; grind only
+
+theorem weightPairs_col_eq {n L S : Nat} (ell r w : Fin n → Nat) (p : SignedPermutation n) :
+    ya ((weightPairs L ell w p).map (cY ((S:Int)-1)))=island (colPairs r w) (columnSq S) := by
+  have e :
+      ya ((weightPairs L ell w p).map (cY ((S:Int)-1))) =
+        ((List.finRange n).map (fun i => columnSq S (r (p.fn i),w (p.fn i)))).sum := by
+    unfold ya weightPairs island cY columnSq cent
+    simp only [List.map_map,Function.comp_def]
+    apply congrArg List.sum
+    apply List.map_congr_left
+    intro i _
+    have e : 2*(w (p.fn i):Int)-((S:Int)-1)=2*(w (p.fn i):Int)-(S:Int)+1 := by omega
+    rw [e]
+  rw [e,int_sum_fin_perm (fun i : Fin n => columnSq S (r i,w i)) p]
+  simp only [colPairs,island,List.map_map,Function.comp_def]
+
+theorem exact_laurent_centered_capacity {n K L R S : Nat} (k ell r w : Fin n → Nat)
+    (p : SignedPermutation n) (hr : (rowPairs k ell).Perm (rect K L))
+    (hcN : (colPairs r w).Nodup) (hcR : colPairs r w ⊆ rect R S) :
+    36*(doubledCenter L ell w p)^2≤rowVal K L*colVal R S := by
+  have hY : 3*ya ((weightPairs L ell w p).map (cY ((S:Int)-1)))≤colVal R S := by
+    rw [weightPairs_col_eq ell r w p]
+    exact selected_column_square_bound R S _ hcN hcR
+  rw [←weightPairs_dot]
+  exact centered_capacity_exact _ _ _ _ (weightPairs_row_zero k ell w p hr)
+    (weightPairs_row_sq k ell w p hr) hY
+
+/-- Exact finite exponent window from the row/column rectangles and arbitrary
+    determinant permutation list: no assumed Cauchy bound, no rounding. -/
+theorem exact_laurent_monomial_window {n K L R S : Nat} (coef : Fin n → Fin n → Int)
+    (k ell r w : Fin n → Nat) (perms : List (SignedPermutation n)) (hn : perms≠[])
+    (hr : (rowPairs k ell).Perm (rect K L))
+    (hcN : (colPairs r w).Nodup) (hcR : colPairs r w ⊆ rect R S) :
+    ∃ nmin D : Nat, 36*(D:Int)^2≤rowVal K L*colVal R S ∧
+      ∀ t∈perms.map (permutationTerm coef ell r w), nmin≤t.aexp ∧ t.aexp≤nmin+D :=
+  permutation_exponent_squared_window coef L _ ell r w perms hn
+    (fun p _ => exact_laurent_centered_capacity k ell r w p hr hcN hcR)
+
+
+section IntegerCapacityRatio
+
+theorem square_ge_one_of_pos (v : Int) (hp : 0<v) : 0≤v^2-1 := by
+  have h1 : 0≤v-1 := by omega
+  have h2 : 0≤v+1 := by omega
+  have z := Int.mul_nonneg h1 h2
+  have e : (v-1)*(v+1)=v^2-1 := by grind only
+  exact e ▸ z
+
+/-- Pure rational comparison turning the checked squared window into the
+    paper's unsquared bound D < g*N*L*S. Here g = A/B with A,B > 0. -/
+theorem capacity_ratio_bound (D N L R S A B : Int)
+    (hD : 0≤D) (hN : 0<N) (hL : 0<L) (hR : 0<R) (hS : 0<S) (hA : 0<A) (hB : 0<B)
+    (hC : 36*D^2≤N*(L^2-1)*R*S*(S^2-1))
+    (hratio : B^2*(R*S)<36*A^2*N) :
+    B*D<A*N*L*S := by
+  have hs0 := square_ge_one_of_pos S hS
+  have c1 : (L^2-1)*(S^2-1)≤L^2*(S^2-1) :=
+    Int.mul_le_mul_of_nonneg_right (by omega) hs0
+  have c2 : L^2*(S^2-1)≤L^2*S^2 :=
+    Int.mul_le_mul_of_nonneg_left (by omega) (Int.sq_nonneg _)
+  have c3 := Int.mul_le_mul_of_nonneg_left (Int.le_trans c1 c2)
+    (Int.le_of_lt (Int.mul_pos hN (Int.mul_pos hR hS)))
+  let T := N*L^2*S^2
+  have cc : 36*D^2≤(R*S)*T := by
+    calc
+      _ ≤ N*(L^2-1)*R*S*(S^2-1) := hC
+      _ = (N*(R*S))*((L^2-1)*(S^2-1)) := by grind only
+      _ ≤ (N*(R*S))*(L^2*S^2) := c3
+      _ = _ := by dsimp [T]; grind only
+  have Tpos : 0<T := by
+    have e : T=N*(L*L)*(S*S) := by dsimp [T]; grind only
+    rw [e]
+    exact Int.mul_pos (Int.mul_pos hN (Int.mul_pos hL hL)) (Int.mul_pos hS hS)
+  have bound : 36*(B*D)^2 < 36*(A*N*L*S)^2 := by
+    calc
+      _ = B^2*(36*D^2) := by grind only
+      _ ≤ B^2*((R*S)*T) := Int.mul_le_mul_of_nonneg_left cc (Int.sq_nonneg _)
+      _ = (B^2*(R*S))*T := by grind only
+      _ < (36*A^2*N)*T := Int.mul_lt_mul_of_pos_right hratio Tpos
+      _ = _ := by dsimp [T]; grind only
+  by_cases done : B*D<A*N*L*S
+  · exact done
+  · have rev : A*N*L*S≤B*D := by omega
+    have an : 0≤A*N*L*S := Int.le_of_lt (Int.mul_pos (Int.mul_pos (Int.mul_pos hA hN) hL) hS)
+    have bn : 0≤B*D := Int.mul_nonneg (Int.le_of_lt hB) hD
+    have mul1 := Int.mul_le_mul_of_nonneg_right rev an
+    have mul2 := Int.mul_le_mul_of_nonneg_left rev bn
+    have z : (A*N*L*S)^2≤(B*D)^2 := by
+      have el : (A*N*L*S)^2=(A*N*L*S)*(A*N*L*S) := by grind only
+      have er : (B*D)^2=(B*D)*(B*D) := by grind only
+      rw [el,er]
+      exact Int.le_trans mul1 mul2
+    have bad := Int.mul_le_mul_of_nonneg_left z (by decide : 0≤(36:Int))
+    omega
+
+end IntegerCapacityRatio
+
+
+theorem exact_laurent_window_ratio {n K L R S : Nat}
+    (coef : Fin n → Fin n → Int) (A B : Int) (k ell r w : Fin n → Nat)
+    (perms : List (SignedPermutation n)) (hne : perms≠[])
+    (hK : 0<K) (hL : 0<L) (hR : 0<R) (hS : 0<S) (hA : 0<A) (hB : 0<B)
+    (shape : B^2*((R:Int)*(S:Int))<36*A^2*((K:Int)*(L:Int)))
+    (hr : (rowPairs k ell).Perm (rect K L))
+    (hcN : (colPairs r w).Nodup) (hcR : colPairs r w ⊆ rect R S) :
+    ∃ nmin D : Nat, B*(D:Int) < A*((K:Int)*(L:Int))*(L:Int)*(S:Int) ∧
+      ∀ t∈perms.map (permutationTerm coef ell r w), nmin≤t.aexp ∧ t.aexp≤nmin+D := by
+  obtain ⟨nmin,D,hD,hs⟩ := exact_laurent_monomial_window coef k ell r w perms hne hr hcN hcR
+  refine ⟨nmin,D,?_,hs⟩
+  apply capacity_ratio_bound _ _ _ (R:Int) _ _ _ (by omega)
+    (Int.mul_pos (by omega) (by omega)) (by omega) (by omega) (by omega) hA hB _ shape
+  have q : rowVal K L*colVal R S =
+      ((K:Int)*(L:Int))*((L:Int)^2-1)*(R:Int)*(S:Int)*((S:Int)^2-1) := by
+    unfold rowVal colVal
+    grind only
+  rw [←q]
+  exact hD
+
+
+theorem rect_member (a b R S : Nat) :
+    (a,b)∈rect R S ↔ a<R ∧ b<S := by
+  constructor
+  · intro h
+    obtain ⟨r,hr,hp⟩ := List.mem_flatMap.mp h
+    obtain ⟨w,hw,e⟩ := List.mem_map.mp hp
+    have er : r=a := congrArg Prod.fst e
+    have ew : w=b := congrArg Prod.snd e
+    exact ⟨er ▸ List.mem_range.mp hr,ew ▸ List.mem_range.mp hw⟩
+  · rintro ⟨ha,hb⟩
+    exact List.mem_flatMap.mpr ⟨a,List.mem_range.mpr ha,
+      List.mem_map.mpr ⟨b,List.mem_range.mpr hb,rfl⟩⟩
+
+theorem rect_nodup (R S : Nat) : (rect R S).Nodup := by
+  have aux (xs : List Nat) (h : xs.Nodup) :
+      (xs.flatMap (fun r => (List.range S).map (fun w=>(r,w)))).Nodup := by
+    induction xs with
+    | nil => exact List.nodup_nil
+    | cons a xs ih =>
+      obtain ⟨na,nt⟩ := List.nodup_cons.mp h
+      rw [List.flatMap_cons,List.nodup_append]
+      refine ⟨?_,ih nt,?_⟩
+      · rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+        exact (List.nodup_iff_pairwise_ne.mp List.nodup_range).imp
+          (fun he eq => he (congrArg Prod.snd eq))
+      · intro p hp q hq e
+        obtain ⟨w,_,rfl⟩ := List.mem_map.mp hp
+        obtain ⟨b,hb,hbq⟩ := List.mem_flatMap.mp hq
+        obtain ⟨v,_,rfl⟩ := List.mem_map.mp hbq
+        have ae : a=b := congrArg Prod.fst e
+        exact na (ae.symm ▸ hb)
+  exact aux (List.range R) List.nodup_range
+
+theorem rect_length (R S : Nat) : (rect R S).length=R*S := by
+  unfold rect
+  rw [List.length_flatMap]
+  simp only [List.length_map,List.length_range]
+  have a (xs : List Nat) : (xs.map (fun _=>S)).sum=xs.length*S := by
+    induction xs with
+    | nil => simp
+    | cons t ts ih =>
+      simp only [List.map_cons,List.sum_cons,List.length_cons,ih,Nat.add_mul,Nat.one_mul]
+      exact Nat.add_comm _ _
+  simpa only [List.length_range] using a (List.range R)
+
+theorem pair_list_nodup {n : Nat} (r w : Fin n → Nat)
+    (hinj : Function.Injective (fun i=>(r i,w i))) : (colPairs r w).Nodup := by
+  unfold colPairs
+  rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+  exact (List.nodup_iff_pairwise_ne.mp (List.nodup_finRange n)).imp
+    (fun hn eq => hn (hinj eq))
+
+theorem pair_list_subset_rect {n : Nat} (r w : Fin n → Nat) (R S : Nat)
+    (hr : ∀ i,r i<R) (hw : ∀ i,w i<S) : colPairs r w ⊆ rect R S := by
+  intro a ha
+  obtain ⟨j,_,rfl⟩ := List.mem_map.mp ha
+  exact (rect_member _ _ _ _).mpr ⟨hr j,hw j⟩
+
+theorem row_full_rect {n K L : Nat} (k ell : Fin n → Nat)
+    (hn : n=K*L) (hinj : Function.Injective (fun i=>(k i,ell i)))
+    (hk : ∀ i,k i<K) (he : ∀ i,ell i<L) : (rowPairs k ell).Perm (rect K L) := by
+  let xs := rowPairs k ell
+  let ys := rect K L
+  have xnd : xs.Nodup := pair_list_nodup k ell hinj
+  have ynd : ys.Nodup := rect_nodup K L
+  have xsSub : xs ⊆ ys := pair_list_subset_rect k ell K L hk he
+  have lenE : xs.length=ys.length := by
+    simpa only [xs,ys,rowPairs,List.length_map,List.length_finRange,rect_length] using hn
+  apply (List.perm_ext_iff_of_nodup xnd ynd).mpr
+  intro a
+  refine ⟨fun h => xsSub h,?_⟩
+  intro ha
+  by_cases e : a∈xs
+  · exact e
+  · have nd : (a::xs).Nodup := List.nodup_cons.mpr ⟨e,xnd⟩
+    have su : (a::xs) ⊆ ys := by
+      intro b hb
+      rcases List.mem_cons.mp hb with rfl|hb
+      · exact ha
+      · exact xsSub hb
+    have bad := nd.length_le_of_subset su
+    simp only [List.length_cons] at bad
+    omega
+
+/-- Actual rectangular row enumeration and a selected injective column
+    map, with no separate shape hypotheses on the resulting lists. -/
+theorem canonical_laurent_exponent_window (K L R S : Nat)
+    (coef : Fin (K*L) → Fin (K*L) → Int) (A B : Int)
+    (cols : Fin (K*L) → Fin R × Fin S) (hc : Function.Injective cols)
+    (perms : List (SignedPermutation (K*L))) (hne : perms≠[])
+    (hK : 0<K) (hL : 0<L) (hR : 0<R) (hS : 0<S) (hA : 0<A) (hB : 0<B)
+    (shape : B^2*((R:Int)*(S:Int))<36*A^2*((K:Int)*(L:Int))) :
+    let ell := fun i : Fin (K*L) => i.val%L
+    let r := fun i : Fin (K*L) => (cols i).1.val
+    let w := fun i : Fin (K*L) => (cols i).2.val
+    ∃ nmin D : Nat, B*(D:Int) < A*((K:Int)*(L:Int))*(L:Int)*(S:Int) ∧
+      ∀ t∈perms.map (permutationTerm coef ell r w), nmin≤t.aexp ∧ t.aexp≤nmin+D := by
+  let k := fun i : Fin (K*L) => i.val/L
+  let ell := fun i : Fin (K*L) => i.val%L
+  let r := fun i : Fin (K*L) => (cols i).1.val
+  let w := fun i : Fin (K*L) => (cols i).2.val
+  have ri : Function.Injective (fun i=>(k i,ell i)) := by
+    intro i j e
+    have d := congrArg Prod.fst e
+    have m := congrArg Prod.snd e
+    have ii := Nat.mod_add_div i.val L
+    have jj := Nat.mod_add_div j.val L
+    change i.val/L=j.val/L at d
+    change i.val%L=j.val%L at m
+    rw [d,m,jj] at ii
+    exact Fin.ext ii.symm
+  have ci : Function.Injective (fun i=>(r i,w i)) := by
+    intro i j e
+    exact hc (Prod.ext (Fin.ext (congrArg Prod.fst e)) (Fin.ext (congrArg Prod.snd e)))
+  have rows := row_full_rect k ell rfl ri
+    (fun i => (Nat.div_lt_iff_lt_mul hL).mpr i.isLt) (fun i => Nat.mod_lt _ hL)
+  have cn := pair_list_nodup r w ci
+  have cs := pair_list_subset_rect r w R S (fun i=>(cols i).1.isLt) (fun i=>(cols i).2.isLt)
+  exact exact_laurent_window_ratio coef A B k ell r w perms hne hK hL hR hS hA hB shape rows cn cs
+
+
+end CubicLaurentWindow
+
+
+namespace CubicCompletePermutations
+
+def enumerate {A : Type} : List A→List (List A)
+  | [] => [[]]
+  | a::xs => (enumerate xs).flatMap fun t=>(List.range (t.length+1)).map fun i=>t.insertIdx i a
+
+theorem insertIdx_at_append {A : Type} (a : A) (s t : List A) :
+    (s++t).insertIdx s.length a=s++a::t := by
+  induction s with
+  | nil => rfl
+  | cons x s ih =>
+    simp only [List.cons_append,List.length_cons,List.insertIdx_succ_cons,ih]
+
+theorem enum_mem_perm {A : Type} (xs ys : List A) : ys∈enumerate xs ↔ ys.Perm xs := by
+  induction xs generalizing ys with
+  | nil => simp [enumerate]
+  | cons a xs ih =>
+    constructor
+    · intro h
+      obtain ⟨t,ht,r⟩ := List.mem_flatMap.mp h
+      obtain ⟨j,hj,rfl⟩ := List.mem_map.mp r
+      exact (List.perm_insertIdx a t (Nat.le_of_lt_succ (List.mem_range.mp hj))).trans
+        (List.Perm.cons a ((ih t).mp ht))
+    · intro hp
+      have am : a∈ys := hp.mem_iff.mpr List.mem_cons_self
+      obtain ⟨s,t,rfl⟩ := List.mem_iff_append.mp am
+      have p0 : (s++a::t).Perm (a::(s++t)) := List.perm_middle
+      have pt := (p0.symm.trans hp).cons_inv
+      apply List.mem_flatMap.mpr
+      refine ⟨s++t,(ih _).mpr pt,List.mem_map.mpr ⟨s.length,?_,insertIdx_at_append a s t⟩⟩
+      exact List.mem_range.mpr (by simp [List.length_append]; omega)
+
+theorem insertIdx_unique_of_missing {A : Type} (a : A) (xs ys : List A) (i j : Nat)
+    (ix : i≤xs.length) (jy : j≤ys.length) (hx : a∉xs) (hy : a∉ys)
+    (eq : xs.insertIdx i a=ys.insertIdx j a) :
+    i=j ∧ xs=ys := by
+  have e0 : (xs.insertIdx i a)[i]? = some a := by rw [List.getElem?_insertIdx_self,if_pos ix]
+  have e1 : (ys.insertIdx j a)[j]? = some a := by rw [List.getElem?_insertIdx_self,if_pos jy]
+  have s : i=j := by
+    apply Nat.le_antisymm
+    · by_cases le : i≤j
+      · exact le
+      · have lt : j<i := Nat.lt_of_not_ge le
+        rw [←eq,List.getElem?_insertIdx_of_lt lt] at e1
+        exact False.elim (hx (List.mem_of_getElem? e1))
+    · by_cases le : j≤i
+      · exact le
+      · have lt : i<j := Nat.lt_of_not_ge le
+        rw [eq,List.getElem?_insertIdx_of_lt lt] at e0
+        exact False.elim (hy (List.mem_of_getElem? e0))
+  subst j
+  have z := congrArg (fun l:List A=>l.eraseIdx i) eq
+  simpa only [List.eraseIdx_insertIdx_self] using And.intro (rfl : i=i) z
+
+theorem enum_nodup {A : Type} (xs : List A) (hn : xs.Nodup) : (enumerate xs).Nodup := by
+  induction xs with
+  | nil => simp [enumerate]
+  | cons a xs ih =>
+    obtain ⟨na,nt⟩ := List.nodup_cons.mp hn
+    have aux (ls : List (List A)) (nd : ls.Nodup) (hs : ls ⊆ enumerate xs) :
+        (ls.flatMap fun t=>(List.range (t.length+1)).map (fun j=>t.insertIdx j a)).Nodup := by
+      induction ls with
+      | nil => exact List.nodup_nil
+      | cons t ts it =>
+        obtain ⟨no,nT⟩ := List.nodup_cons.mp nd
+        have ant : a∉t := fun m=>na (((enum_mem_perm xs t).mp (hs List.mem_cons_self)).mem_iff.mp m)
+        have htail : ts ⊆ enumerate xs := by
+          intro z hz; exact hs (List.mem_cons_of_mem t hz)
+        rw [List.flatMap_cons,List.nodup_append]
+        refine ⟨?_,it nT htail,?_⟩
+        · rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+          refine List.Pairwise.imp_of_mem (fun {i j} ei ej en ee=>en ?_)
+            (List.nodup_iff_pairwise_ne.mp List.nodup_range)
+          exact (insertIdx_unique_of_missing a t t i j
+            (Nat.le_of_lt_succ (List.mem_range.mp ei)) (Nat.le_of_lt_succ (List.mem_range.mp ej)) ant ant ee).1
+        · intro u hu v hv eq
+          obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hu
+          obtain ⟨r,hr,rv⟩ := List.mem_flatMap.mp hv
+          obtain ⟨j,hj,rfl⟩ := List.mem_map.mp rv
+          have ar : a∉r := fun h=>na (((enum_mem_perm xs r).mp (htail hr)).mem_iff.mp h)
+          have eqr := (insertIdx_unique_of_missing a t r i j
+            (Nat.le_of_lt_succ (List.mem_range.mp hi)) (Nat.le_of_lt_succ (List.mem_range.mp hj)) ant ar eq).2
+          exact no (eqr.symm ▸ hr)
+    exact aux _ (ih nt) (fun {_} h=>h)
+
+def inversions {n : Nat} : List (Fin n)→Nat
+  | [] => 0
+  | i::is => (is.filter (fun j=>decide (j.val<i.val))).length+inversions is
+
+def enumPermLists (n : Nat) : List (List (Fin n)) := enumerate (List.finRange n)
+
+theorem enum_perm_len {n : Nat} (xs : List (Fin n)) (h : xs∈enumPermLists n) :
+    xs.length=n := by
+  have p := (enum_mem_perm (List.finRange n) xs).mp h
+  simpa only [List.length_finRange] using p.length_eq
+
+def listPermutation {n : Nat} (xs : List (Fin n)) (h : xs∈enumPermLists n) :
+    CubicPermutationWindow.SignedPermutation n where
+  fn := fun i => xs[i.val]'(by rw [enum_perm_len xs h]; exact i.isLt)
+  inj := by
+    intro i j e
+    have p := (enum_mem_perm (List.finRange n) xs).mp h
+    have nd := p.symm.nodup (List.nodup_finRange n)
+    have il : i.val<xs.length := by rw [p.length_eq,List.length_finRange]; exact i.isLt
+    have jl : j.val<xs.length := by rw [p.length_eq,List.length_finRange]; exact j.isLt
+    apply Fin.ext
+    apply (List.getElem?_inj il nd).mp
+    rw [List.getElem?_eq_getElem il,List.getElem?_eq_getElem jl]
+    exact congrArg some e
+  surj := by
+    intro i
+    have p := (enum_mem_perm (List.finRange n) xs).mp h
+    have m : i∈xs := p.mem_iff.mpr (List.mem_finRange i)
+    obtain ⟨j,jl,rfl⟩ := List.mem_iff_getElem.mp m
+    exact ⟨⟨j,by rwa [enum_perm_len xs h] at jl⟩,rfl⟩
+  sign := (-1:Int)^(inversions xs)
+
+def completePerms (n : Nat) : List (CubicPermutationWindow.SignedPermutation n) :=
+  (enumPermLists n).attach.map (fun x=>listPermutation x.val x.property)
+
+theorem complete_perms_contains {n : Nat} (f : Fin n→Fin n) (hi : Function.Injective f)
+    (hs : Function.Surjective f) :
+    ∃ p∈completePerms n,p.fn=f := by
+  let xs := (List.finRange n).map f
+  have h : xs∈enumPermLists n := (enum_mem_perm _ _).mpr (CubicPermutationWindow.finRange_perm ⟨f,hi,hs,1⟩)
+  refine ⟨listPermutation xs h,List.mem_map.mpr ⟨⟨xs,h⟩,List.mem_attach _ _,rfl⟩,?_⟩
+  funext i
+  simp only [listPermutation,xs,List.getElem_map,List.getElem_finRange]
+  exact congrArg f (Fin.ext rfl)
+
+theorem complete_perms_nonempty (n : Nat) : completePerms n≠[] := by
+  obtain ⟨p,m,_⟩ := complete_perms_contains (fun i : Fin n=>i) (fun _ _ z=>z) (fun x=>⟨x,rfl⟩)
+  intro z
+  rw [z] at m
+  exact List.not_mem_nil m
+
+theorem list_permutation_fns_injective {n : Nat} (x y : List (Fin n))
+    (hx : x∈enumPermLists n) (hy : y∈enumPermLists n)
+    (e : (listPermutation x hx).fn=(listPermutation y hy).fn) : x=y := by
+  have lx := enum_perm_len x hx
+  have ly := enum_perm_len y hy
+  apply List.ext_getElem
+  · omega
+  · intro i il ir
+    let j : Fin n := ⟨i,by omega⟩
+    exact congrFun e j
+
+theorem complete_perms_no_repeated_functions (n : Nat) :
+    (completePerms n).Pairwise (fun p q=>p.fn≠q.fn) := by
+  unfold completePerms
+  rw [List.map_attach_eq_pmap,List.pairwise_pmap]
+  have nd : (enumPermLists n).Nodup := enum_nodup _ (List.nodup_finRange n)
+  exact (List.nodup_iff_pairwise_ne.mp nd).imp
+    (fun h hx hy eq=>h (list_permutation_fns_injective _ _ hx hy eq))
+
+
+
+def wordSign {n : Nat} (xs : List (Fin n)) : Int := (-1:Int)^inversions xs
+
+theorem inv_head_swap_delta {n : Nat} (a b : Fin n) (t : List (Fin n))
+    (h : a.val<b.val) : inversions (b::a::t)=inversions (a::b::t)+1 := by
+  have nh : ¬b.val<a.val := by omega
+  simp [inversions,h,nh] <;> omega
+
+theorem sign_head_swap {n : Nat} (a b : Fin n) (t : List (Fin n)) (h : a≠b) :
+    wordSign (a::b::t)= -wordSign (b::a::t) := by
+  have ht : a.val≠b.val := fun he=>h (Fin.ext he)
+  rcases Nat.lt_or_gt_of_ne ht with hx|hy
+  · have hh := inv_head_swap_delta a b t hx
+    unfold wordSign
+    rw [hh,Int.pow_succ,Int.mul_neg,Int.mul_one,Int.neg_neg]
+  · have hh := inv_head_swap_delta b a t hy
+    unfold wordSign
+    rw [hh,Int.pow_succ,Int.mul_neg,Int.mul_one]
+
+theorem sign_prefix_neg {n : Nat} (pre x y : List (Fin n))
+    (pm : x.Perm y) (neg : wordSign x= -wordSign y) :
+    wordSign (pre++x)= -wordSign (pre++y) := by
+  induction pre with
+  | nil => exact neg
+  | cons a pre ih =>
+    have pm' := List.Perm.append_left pre pm
+    have c := (pm'.filter (fun z : Fin n=>decide (z.val<a.val))).length_eq
+    change wordSign (a::(pre++x))= -wordSign (a::(pre++y))
+    simp only [wordSign,inversions,Int.pow_add] at ⊢
+    change ((-1:Int)^((pre++x).filter (fun z : Fin n=>decide (z.val<a.val))).length)*
+      wordSign (pre++x) =
+      -(((-1:Int)^((pre++y).filter (fun z : Fin n=>decide (z.val<a.val))).length)*wordSign (pre++y))
+    rw [c,ih,Int.mul_neg]
+
+theorem gap_swap_perm {n : Nat} (a b : Fin n) (m t : List (Fin n)) :
+    (a::(m++b::t)).Perm (b::(m++a::t)) := by
+  have pb : (m++b::t).Perm (b::(m++t)) := List.perm_middle
+  have pa : (m++a::t).Perm (a::(m++t)) := List.perm_middle
+  exact (List.Perm.cons a pb).trans ((List.Perm.swap b a _).trans (List.Perm.cons b pa.symm))
+
+theorem sign_gap_swap {n : Nat} (a b : Fin n) (m t : List (Fin n))
+    (ab : a≠b) (am : a∉m) (bm : b∉m) :
+    wordSign (a::(m++b::t))= -wordSign (b::(m++a::t)) := by
+  induction m with
+  | nil => exact sign_head_swap a b t ab
+  | cons c m ih =>
+    have ac : a≠c := fun z=>am (List.mem_cons.mpr (Or.inl z))
+    have bc : b≠c := fun z=>bm (List.mem_cons.mpr (Or.inl z))
+    have s0 := sign_head_swap a c (m++b::t) ac
+    have si := ih (fun h=>am (List.mem_cons_of_mem c h)) (fun h=>bm (List.mem_cons_of_mem c h))
+    have s1 := sign_prefix_neg [c] (a::(m++b::t)) (b::(m++a::t)) (gap_swap_perm a b m t) si
+    have s2 := sign_head_swap c b (m++a::t) bc.symm
+    simp only [List.cons_append,List.nil_append] at s1
+    change wordSign (a::c::(m++b::t))= -wordSign (b::c::(m++a::t))
+    rw [s0,s1,s2]
+    simp
+
+theorem sign_any_transposition {n : Nat} (a b : Fin n) (pre m t : List (Fin n))
+    (ab : a≠b) (am : a∉m) (bm : b∉m) :
+    wordSign (pre++a::(m++b::t))= -wordSign (pre++b::(m++a::t)) :=
+  sign_prefix_neg pre _ _ (gap_swap_perm a b m t) (sign_gap_swap a b m t ab am bm)
+
+
+end CubicCompletePermutations
+
+
+namespace CubicDeterminantListLaws
+
+open CubicCompletePermutations Lean.Grind
+attribute [local instance] Lean.Grind.Ring.intCast
+
+def swapIndex (i j k : Nat) : Nat := if k=i then j else if k=j then i else k
+
+def swapWord {n : Nat} (i j : Nat) (xs : List (Fin n)) : List (Fin n) :=
+  match xs[i]?,xs[j]? with
+  | some a,some b => (xs.set i b).set j a
+  | _,_ => xs
+
+theorem swap_word_length {n : Nat} (i j : Nat) (xs : List (Fin n)) :
+    (swapWord i j xs).length=xs.length := by
+  unfold swapWord
+  split <;> simp
+
+theorem swap_word_perm {n : Nat} (i j : Nat) (xs : List (Fin n)) :
+    (swapWord i j xs).Perm xs := by
+  by_cases hi : i<xs.length
+  · by_cases hj : j<xs.length
+    · rw [swapWord,List.getElem?_eq_getElem hi,List.getElem?_eq_getElem hj]
+      exact List.set_set_perm hi hj
+    · simp [swapWord,List.getElem?_eq_getElem hi,List.getElem?_eq_none_iff.mpr (Nat.le_of_not_lt hj)]
+  · simp [swapWord,List.getElem?_eq_none_iff.mpr (Nat.le_of_not_lt hi)]
+
+theorem swap_at_lookup {n : Nat} (xs : List (Fin n)) (i j k : Nat)
+    (hi : i<xs.length) (hj : j<xs.length) (hne : i≠j) :
+    (swapWord i j xs)[k]?=xs[swapIndex i j k]? := by
+  rw [swapWord,List.getElem?_eq_getElem hi,List.getElem?_eq_getElem hj]
+  change ((xs.set i xs[j]).set j xs[i])[k]?=xs[swapIndex i j k]?
+  by_cases ki : k=i
+  · subst k
+    rw [List.getElem?_set_ne (Ne.symm hne),List.getElem?_set_self hi]
+    simp [swapIndex,List.getElem?_eq_getElem hj]
+  · by_cases kj : k=j
+    · subst k
+      rw [List.getElem?_set_self (by simpa using hj)]
+      simp [swapIndex,ki,List.getElem?_eq_getElem hi]
+    · rw [List.getElem?_set_ne (Ne.symm kj),List.getElem?_set_ne (Ne.symm ki)]
+      simp [swapIndex,ki,kj]
+
+theorem swap_index_twice (i j k : Nat) :
+    swapIndex i j (swapIndex i j k)=k := by
+  by_cases z : i=j
+  · subst j
+    by_cases h : k=i <;> simp [swapIndex,h]
+  · by_cases ki : k=i
+    · simp [swapIndex,ki,Ne.symm z]
+    · by_cases kj : k=j
+      · simp [swapIndex,kj]
+      · simp [swapIndex,ki,kj]
+
+theorem swap_word_cancel {n : Nat} (xs : List (Fin n)) (i j : Nat)
+    (hi : i<xs.length) (hj : j<xs.length) (hne : i≠j) :
+    swapWord i j (swapWord i j xs)=xs := by
+  apply List.ext_getElem?
+  intro k
+  rw [swap_at_lookup _ _ _ _ (by simpa [swap_word_length] using hi)
+    (by simpa [swap_word_length] using hj) hne,
+    swap_at_lookup _ _ _ _ hi hj hne,swap_index_twice]
+
+theorem word_split_at_pair {n : Nat} (xs : List (Fin n)) (i j : Nat)
+    (hi : i<xs.length) (hj : j<xs.length) (ij : i<j) :
+    xs=xs.take i++xs[i]::(xs.take j).drop (i+1)++xs[j]::xs.drop (j+1) := by
+  simp only [List.getElem_cons_drop,List.append_assoc,List.cons_append]
+  rw [←List.drop_append_of_le_length]
+  · simp
+  · simp; omega
+
+theorem sign_swap_of_increasing_indices {n : Nat} (xs : List (Fin n)) (i j : Nat)
+    (hi : i<xs.length) (hj : j<xs.length) (ij : i<j) (nd : xs.Nodup) :
+    wordSign (swapWord i j xs)= -wordSign xs := by
+  let pre := xs.take i
+  let mid := (xs.take j).drop (i+1)
+  let tail := xs.drop (j+1)
+  let a := xs[i]
+  let b := xs[j]
+  have de : xs=pre++(a::(mid++b::tail)) := by
+    simpa only [List.cons_append,List.append_assoc,pre,mid,tail,a,b] using word_split_at_pair xs i j hi hj ij
+  have preLen : pre.length=i := by simp [pre,List.length_take,Nat.min_eq_left (Nat.le_of_lt hi)]
+  have midLen : mid.length=j-(i+1) := by simp [mid,List.length_take,Nat.min_eq_left (Nat.le_of_lt hj)]
+  have body : (pre++(b::mid)).length=j := by simp [List.length_append,preLen,midLen]; omega
+  have dn : (pre++(a::(mid++b::tail))).Nodup := de ▸ nd
+  have bn : (a::(mid++b::tail)).Nodup := (List.nodup_append.mp dn).2.1
+  have ss := List.nodup_cons.mp bn
+  have am : a∉mid := fun m=>ss.1 (List.mem_append_left (b::tail) m)
+  have bm : b∉mid := by
+    intro m
+    exact (List.nodup_append.mp ss.2).2.2 b m b List.mem_cons_self rfl
+  have ab : a≠b := by
+    intro z
+    apply ss.1
+    rw [z]
+    exact List.mem_append_right mid List.mem_cons_self
+  have seteq : swapWord i j xs=pre++(b::(mid++a::tail)) := by
+    rw [swapWord,List.getElem?_eq_getElem hi,List.getElem?_eq_getElem hj]
+    change (xs.set i b).set j a=_
+    rw [congrArg (fun t : List (Fin n)=>t.set i b) de]
+    rw [List.set_append_right (s:=pre) _ _ (by omega),show i-pre.length=0 by omega,List.set_cons_zero]
+    have cat : pre++(b::(mid++b::tail))=(pre++(b::mid))++b::tail := by
+      simp only [List.append_assoc,List.cons_append]
+    rw [cat,List.set_append_right (s:=pre++(b::mid)) _ _ (by rw [body]; exact Nat.le_refl _),
+      show j-(pre++(b::mid)).length=0 by omega,List.set_cons_zero]
+    simp only [List.append_assoc,List.cons_append]
+  have s := sign_any_transposition a b pre mid tail ab am bm
+  rw [seteq,congrArg wordSign de,s,Int.neg_neg]
+
+theorem swapped_words_preserve_census (n : Nat) (i j : Fin n) (hne : i≠j) :
+    ((enumPermLists n).map (swapWord i.val j.val)).Perm (enumPermLists n) := by
+  have ne : i.val≠j.val := fun e=>hne (Fin.ext e)
+  have nd : (enumPermLists n).Nodup := enum_nodup _ (List.nodup_finRange n)
+  have swmem : ∀ x∈enumPermLists n,swapWord i.val j.val x∈enumPermLists n := by
+    intro x hx
+    apply (enum_mem_perm _ _).mpr
+    exact (swap_word_perm _ _ _).trans ((enum_mem_perm _ _).mp hx)
+  have rev : ∀ x∈enumPermLists n,swapWord i.val j.val (swapWord i.val j.val x)=x := by
+    intro x hx
+    have len := enum_perm_len x hx
+    exact swap_word_cancel x _ _ (by rw [len]; exact i.isLt) (by rw [len]; exact j.isLt) ne
+  have sd : ((enumPermLists n).map (swapWord i.val j.val)).Nodup := by
+    rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+    exact List.Pairwise.imp_of_mem (fun {a b} ha hb no e=>no (by
+      have t := congrArg (swapWord i.val j.val) e
+      rwa [rev a ha,rev b hb] at t)) (List.nodup_iff_pairwise_ne.mp nd)
+  apply (List.perm_ext_iff_of_nodup sd nd).mpr
+  intro x
+  constructor
+  · intro e
+    obtain ⟨y,hy,rfl⟩ := List.mem_map.mp e
+    exact swmem y hy
+  · intro hx
+    exact List.mem_map.mpr ⟨swapWord i.val j.val x,swmem x hx,rev x hx⟩
+
+def flip {n : Nat} (i j k : Fin n) : Fin n := if k=i then j else if k=j then i else k
+
+theorem flip_twice {n : Nat} (i j k : Fin n) : flip i j (flip i j k)=k := by
+  by_cases h : i=j
+  · subst j
+    by_cases ki : k=i <;> simp [flip,ki]
+  · by_cases ki : k=i
+    · simp [flip,ki,Ne.symm h]
+    · by_cases kj : k=j
+      · simp [flip,kj]
+      · simp [flip,ki,kj]
+
+theorem flip_val {n : Nat} (i j k : Fin n) :
+    (flip i j k).val=swapIndex i.val j.val k.val := by
+  by_cases ki : k=i
+  · simp [flip,swapIndex,ki]
+  · by_cases kj : k=j
+    · subst k
+      have kk : j.val≠i.val := fun z=>ki (Fin.ext z)
+      simp [flip,swapIndex,ki,kk]
+    · have kk0 : k.val≠i.val := fun z=>ki (Fin.ext z)
+      have kk1 : k.val≠j.val := fun z=>kj (Fin.ext z)
+      simp [flip,swapIndex,ki,kj,kk0,kk1]
+
+section Algebra
+
+variable {F : Type} [Field F]
+
+def rowWordTerm {n : Nat} (M : Fin n→Fin n→F) (xs : List (Fin n)) : F :=
+  (wordSign xs:F)*((List.finRange n).map (fun i=>M i ((xs[i.val]?).getD i))).prod
+
+def listDet {n : Nat} (M : Fin n→Fin n→F) : F :=
+  ((enumPermLists n).map (rowWordTerm M)).sum
+
+theorem product_perm {J : Type} (f : J→F) {xs ys : List J} (hp : xs.Perm ys) :
+    (xs.map f).prod=(ys.map f).prod := by
+  induction hp with
+  | nil => rfl
+  | cons x p ih => simp only [List.map_cons,List.prod_cons,ih]
+  | swap x y z => simp only [List.map_cons,List.prod_cons]; grind only
+  | trans p q ih jp => exact ih.trans jp
+
+theorem sum_perm {J : Type} (f : J→F) {xs ys : List J} (hp : xs.Perm ys) :
+    (xs.map f).sum=(ys.map f).sum := by
+  induction hp with
+  | nil => rfl
+  | cons x p ih => simp only [List.map_cons,List.sum_cons,ih]
+  | swap x y z => simp only [List.map_cons,List.sum_cons]; grind only
+  | trans p q ih jp => exact ih.trans jp
+
+theorem swap_term_neg {n : Nat} (M : Fin n→Fin n→F) (xs : List (Fin n))
+    (i j : Fin n) (ij : i.val<j.val) (hx : xs∈enumPermLists n)
+    (eq : ∀ t, M i t=M j t) :
+    rowWordTerm M (swapWord i.val j.val xs)= -rowWordTerm M xs := by
+  have nd := ((enum_mem_perm (List.finRange n) xs).mp hx).symm.nodup (List.nodup_finRange n)
+  have l := enum_perm_len xs hx
+  have pi : i.val<xs.length := by rw [l]; exact i.isLt
+  have pj : j.val<xs.length := by rw [l]; exact j.isLt
+  have nk : i.val≠j.val := Nat.ne_of_lt ij
+  have sg := sign_swap_of_increasing_indices xs i.val j.val pi pj ij nd
+  have nr : ∀ k t, M k t=M (flip i j k) t := by
+    intro k t
+    by_cases ki : k=i
+    · subst k
+      simpa [flip] using eq t
+    · by_cases kj : k=j
+      · subst k
+        simpa [flip,ki] using (eq t).symm
+      · simp [flip,ki,kj]
+  have sw_inj : Function.Injective (flip i j) := by
+    intro a b e
+    have z := congrArg (flip i j) e
+    simpa only [flip_twice] using z
+  have sw_surj : Function.Surjective (flip i j) := fun a=>⟨flip i j a,flip_twice _ _ _⟩
+  have pp := product_perm (fun k : Fin n=>M k (xs[k.val]?.getD k))
+    (CubicPermutationWindow.finRange_perm ⟨flip i j,sw_inj,sw_surj,1⟩)
+  have z : ((List.finRange n).map (fun k=>M k ((swapWord i.val j.val xs)[k.val]?.getD k))).prod =
+      ((List.finRange n).map (fun k=>M (flip i j k) (xs[(flip i j k).val]?.getD (flip i j k)))).prod := by
+    congr 1
+    apply List.map_congr_left
+    intro k hk
+    rw [swap_at_lookup xs i.val j.val k.val pi pj nk,←flip_val]
+    have hh : (flip i j k).val<xs.length := by rw [l]; exact (flip i j k).isLt
+    rw [List.getElem?_eq_getElem hh,Option.getD_some,Option.getD_some,nr]
+  have pro : ((List.finRange n).map (fun k=>M k ((swapWord i.val j.val xs)[k.val]?.getD k))).prod =
+      ((List.finRange n).map (fun k=>M k (xs[k.val]?.getD k))).prod := by
+    rw [z]
+    simpa only [List.map_map,Function.comp_def] using pp
+  rw [rowWordTerm,rowWordTerm,sg,Ring.intCast_neg,pro,Ring.neg_mul]
+
+theorem sum_negated_words {A : Type} (f : A→F) (xs : List A) :
+    (xs.map (fun x=> -f x)).sum= -(xs.map f).sum := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.sum_nil]; grind only
+  | cons x xs ih =>
+    simp only [List.map_cons,List.sum_cons,ih]
+    grind only
+
+theorem canonical_det_equal_row_zero {n : Nat} (M : Fin n→Fin n→F) (i j : Fin n)
+    (hne : i≠j) (h2 : (2:F)≠0) (eq : ∀ t,M i t=M j t) :
+    listDet M=0 := by
+  have ne : i.val≠j.val := fun e=>hne (Fin.ext e)
+  suffices step : ∀ a b : Fin n,a.val<b.val → (∀ t,M a t=M b t) → listDet M=0 by
+    rcases Nat.lt_or_gt_of_ne ne with z|z
+    · exact step i j z eq
+    · exact step j i z (fun t=>(eq t).symm)
+  intro a b ab h
+  have ep := sum_perm (rowWordTerm M) (swapped_words_preserve_census n a b (fun e=>Nat.ne_of_lt ab (congrArg Fin.val e)))
+  simp only [List.map_map,Function.comp_def] at ep
+  have mp : ((enumPermLists n).map (fun xs=>rowWordTerm M (swapWord a.val b.val xs))) =
+      ((enumPermLists n).map (fun xs=> -rowWordTerm M xs)) := by
+    apply List.map_congr_left
+    intro xs hx
+    exact swap_term_neg M xs a b ab hx h
+  rw [mp,sum_negated_words] at ep
+  change -(listDet M)=listDet M at ep
+  have e0 : 2*listDet M=0 := by grind only
+  exact (Field.of_mul_eq_zero e0).resolve_left h2
+
+
+
+def rowScaled {n : Nat} (v : Fin n→F) (M : Fin n→Fin n→F) : Fin n→Fin n→F :=
+  fun i j=>v i*M i j
+
+theorem product_map_pair {A : Type} (s : List A) (f g : A→F) :
+    (s.map (fun x=>f x*g x)).prod=(s.map f).prod*(s.map g).prod := by
+  induction s with
+  | nil => simp only [List.map_nil,List.prod_nil,Semiring.one_mul]
+  | cons a s ih =>
+    simp only [List.map_cons,List.prod_cons,ih]
+    grind only
+
+theorem sum_map_mul_left {A : Type} (s : List A) (v : F) (f : A→F) :
+    (s.map (fun x=>v*f x)).sum=v*(s.map f).sum := by
+  induction s with
+  | nil => simp only [List.map_nil,List.sum_nil,Semiring.mul_zero]
+  | cons a s ih =>
+    simp only [List.map_cons,List.sum_cons,ih]
+    grind only
+
+theorem sum_map_mul_right {A : Type} (s : List A) (v : F) (f : A→F) :
+    (s.map (fun x=>f x*v)).sum=(s.map f).sum*v := by
+  induction s with
+  | nil => simp only [List.map_nil,List.sum_nil,Semiring.zero_mul]
+  | cons a s ih =>
+    simp only [List.map_cons,List.sum_cons,ih]
+    grind only
+
+theorem sum_map_all_zero {A : Type} (s : List A) (f : A→F) (h : ∀ x∈s,f x=0) :
+    (s.map f).sum=0 := by
+  induction s with
+  | nil => rfl
+  | cons a s ih =>
+    rw [List.map_cons,List.sum_cons,h a List.mem_cons_self,
+      ih (fun x hx=>h x (List.mem_cons_of_mem a hx))]
+    exact Semiring.add_zero _
+
+theorem canonical_det_scale {n : Nat} (v : Fin n→F) (M : Fin n→Fin n→F) :
+    listDet (rowScaled v M)=((List.finRange n).map v).prod * listDet M := by
+  unfold listDet
+  rw [←sum_map_mul_left]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro xs _
+  unfold rowWordTerm rowScaled
+  rw [product_map_pair]
+  grind only
+
+theorem canonical_det_scaled_zero {n : Nat} (v : Fin n→F) (M : Fin n→Fin n→F)
+    (h : listDet M=0) : listDet (rowScaled v M)=0 := by
+  rw [canonical_det_scale,h,Semiring.mul_zero]
+
+def replaceRow {n : Nat} (M : Fin n→Fin n→F) (i : Fin n) (v : Fin n→F) :
+    Fin n→Fin n→F := fun j k=>if j=i then v k else M j k
+
+def rowResidual {n : Nat} (M : Fin n→Fin n→F) (i : Fin n) (xs : List (Fin n)) : F :=
+  (wordSign xs:F)*
+    (((List.finRange n).erase i).map (fun j=>M j ((xs[j.val]?).getD j))).prod
+
+theorem row_replace_factor {n : Nat} (M : Fin n→Fin n→F) (i : Fin n)
+    (v : Fin n→F) (xs : List (Fin n)) :
+    rowWordTerm (replaceRow M i v) xs = v ((xs[i.val]?).getD i)*rowResidual M i xs := by
+  let f := fun j=>replaceRow M i v j ((xs[j.val]?).getD j)
+  have e := product_perm f ((List.perm_cons_erase (List.mem_finRange i)).symm)
+  have h0 : f i=v ((xs[i.val]?).getD i) := by simp [f,replaceRow]
+  have h1 : (((List.finRange n).erase i).map f)=
+      (((List.finRange n).erase i).map (fun j=>M j ((xs[j.val]?).getD j))) := by
+    apply List.map_congr_left
+    intro j hj
+    have ne := ((List.nodup_finRange n).mem_erase_iff.mp hj).1
+    simp [f,replaceRow,ne]
+  simp only [List.map_cons,List.prod_cons,h0,h1] at e
+  unfold rowWordTerm rowResidual
+  change (wordSign xs:F)*((List.finRange n).map f).prod=_
+  rw [←e]
+  grind only
+
+theorem sum_map_add {I : Type} (xs : List I) (f g : I→F) :
+    (xs.map (fun x=>f x+g x)).sum=(xs.map f).sum+(xs.map g).sum := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.sum_nil,Semiring.add_zero]
+  | cons a xs ih =>
+    simp only [List.map_cons,List.sum_cons,ih]
+    grind only
+
+theorem sum_exchange {I J : Type} (xs : List I) (ys : List J) (f : I→J→F) :
+    (xs.map (fun i=>(ys.map (f i)).sum)).sum =
+      (ys.map (fun j=>(xs.map (fun i=>f i j)).sum)).sum := by
+  induction xs with
+  | nil =>
+    simp only [List.map_nil,List.sum_nil]
+    symm
+    exact sum_map_all_zero _ _ (fun _ _=>rfl)
+  | cons a xs ih =>
+    simp only [List.map_cons,List.sum_cons,ih]
+    exact (sum_map_add ys _ _).symm
+
+def finiteWeightedRows {n : Nat} (M : Fin n→Fin n→F) (v : Fin n→F) :
+    Fin n→F := fun j=>((List.finRange n).map (fun k=>v k*M k j)).sum
+
+theorem determinant_replace_row_linear {n : Nat} (M : Fin n→Fin n→F) (i : Fin n) (v : Fin n→F) :
+    listDet (replaceRow M i (finiteWeightedRows M v)) =
+      ((List.finRange n).map (fun k=>v k*listDet (replaceRow M i (M k)))).sum := by
+  unfold listDet
+  have le : ((enumPermLists n).map (rowWordTerm (replaceRow M i (finiteWeightedRows M v)))).sum =
+      ((enumPermLists n).map (fun xs=>((List.finRange n).map (fun k=>
+        (v k*M k ((xs[i.val]?).getD i))*rowResidual M i xs)).sum)).sum := by
+    apply congrArg (fun l : List F=>l.sum)
+    apply List.map_congr_left
+    intro xs _
+    rw [row_replace_factor]
+    exact (sum_map_mul_right _ _ _).symm
+  rw [le,sum_exchange]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro k hk
+  rw [←sum_map_mul_left]
+  apply congrArg (fun l : List F=>l.sum)
+  apply List.map_congr_left
+  intro xs hx
+  rw [row_replace_factor]
+  grind only
+
+theorem canonical_det_left_null_zero {n : Nat} (M : Fin n→Fin n→F) (v : Fin n→F)
+    (h2 : (2:F)≠0) (nv : ∃ i,v i≠0) (null : ∀ j,finiteWeightedRows M v j=0) :
+    listDet M=0 := by
+  obtain ⟨i,ni⟩ := nv
+  have zeroLeft : listDet (replaceRow M i (finiteWeightedRows M v))=0 := by
+    unfold listDet
+    apply sum_map_all_zero
+    intro xs h
+    rw [row_replace_factor,null,Semiring.zero_mul]
+  have r := determinant_replace_row_linear M i v
+  rw [zeroLeft] at r
+  let f := fun k=>v k*listDet (replaceRow M i (M k))
+  have ne : ∀ k∈(List.finRange n).erase i,f k=0 := by
+    intro k hk
+    have ki := ((List.nodup_finRange n).mem_erase_iff.mp hk).1
+    have eq : ∀ t,replaceRow M i (M k) i t=replaceRow M i (M k) k t := by
+      intro t; simp [replaceRow,ki]
+    rw [show f k=v k*listDet (replaceRow M i (M k)) from rfl]
+    rw [canonical_det_equal_row_zero _ _ _ (Ne.symm ki) h2 eq,Semiring.mul_zero]
+  have pm := sum_perm f (List.perm_cons_erase (List.mem_finRange i))
+  rw [List.map_cons,List.sum_cons,sum_map_all_zero _ _ ne,Semiring.add_zero] at pm
+  have id : replaceRow M i (M i)=M := by
+    funext j t
+    by_cases e : j=i
+    · subst j; simp [replaceRow]
+    · simp [replaceRow,e]
+  unfold f at pm
+  rw [id] at pm
+  have z := r.trans pm
+  exact (Field.of_mul_eq_zero z.symm).resolve_left ni
+
+
+end Algebra
+end CubicDeterminantListLaws
+
+
+namespace CubicDeterminantColumnLaws
+
+open Lean.Grind CubicCompletePermutations CubicDeterminantListLaws
+attribute [local instance] Lean.Grind.Ring.intCast
+
+theorem swap_word_comm {n : Nat} (w : List (Fin n)) (i j : Nat)
+    (hi : i<w.length) (hj : j<w.length) (hne : i≠j) : swapWord i j w=swapWord j i w := by
+  rw [swapWord,swapWord,List.getElem?_eq_getElem hi,List.getElem?_eq_getElem hj]
+  exact List.set_comm _ _ hne
+
+theorem sign_word_flip_values {n : Nat} (xs : List (Fin n)) (hx : xs∈enumPermLists n)
+    (i j : Fin n) (hne : i≠j) :
+    wordSign (xs.map (CubicDeterminantListLaws.flip i j))= -wordSign xs := by
+  have pm := (enum_mem_perm (List.finRange n) xs).mp hx
+  have nd := pm.symm.nodup (List.nodup_finRange n)
+  obtain ⟨a,al,ea⟩ := List.mem_iff_getElem.mp (pm.mem_iff.mpr (List.mem_finRange i))
+  obtain ⟨b,bl,eb⟩ := List.mem_iff_getElem.mp (pm.mem_iff.mpr (List.mem_finRange j))
+  have ne : a≠b := by
+    intro z
+    subst b
+    exact hne (ea.symm.trans eb)
+  have ea' : xs[a]?=some i := by rw [List.getElem?_eq_getElem al,ea]
+  have eb' : xs[b]?=some j := by rw [List.getElem?_eq_getElem bl,eb]
+  have e : xs.map (CubicDeterminantListLaws.flip i j)=swapWord a b xs := by
+    apply List.ext_getElem?
+    intro k
+    rw [List.getElem?_map,swap_at_lookup xs a b k al bl ne]
+    by_cases hka : k=a
+    · subst k
+      simp [swapIndex,ea',eb',CubicDeterminantListLaws.flip]
+    · by_cases hkb : k=b
+      · subst k
+        simp [swapIndex,ea',eb',CubicDeterminantListLaws.flip,hka,Ne.symm hne]
+      · simp only [swapIndex,if_neg hka,if_neg hkb]
+        cases z : xs[k]? with
+        | none => rfl
+        | some c =>
+          have c1 : c≠i := by
+            intro h
+            subst c
+            have w := (List.getElem?_inj al nd).mp (ea'.trans z.symm)
+            exact hka w.symm
+          have c2 : c≠j := by
+            intro h
+            subst c
+            have w := (List.getElem?_inj bl nd).mp (eb'.trans z.symm)
+            exact hkb w.symm
+          simp [CubicDeterminantListLaws.flip,c1,c2]
+  rw [e]
+  rcases Nat.lt_or_gt_of_ne ne with s|s
+  · exact sign_swap_of_increasing_indices xs a b al bl s nd
+  · rw [swap_word_comm xs a b al bl ne]
+    exact sign_swap_of_increasing_indices xs b a bl al s nd
+
+theorem flipped_values_preserve_census {n : Nat} (i j : Fin n) :
+    ((enumPermLists n).map (fun xs=>xs.map (CubicDeterminantListLaws.flip i j))).Perm (enumPermLists n) := by
+  have fi : Function.Injective (CubicDeterminantListLaws.flip i j) := by
+    intro a b e
+    have z := congrArg (CubicDeterminantListLaws.flip i j) e
+    simpa only [flip_twice] using z
+  have fs : Function.Surjective (CubicDeterminantListLaws.flip i j) := fun a=>⟨CubicDeterminantListLaws.flip i j a,flip_twice _ _ _⟩
+  have mw : ∀ xs∈enumPermLists n,xs.map (CubicDeterminantListLaws.flip i j)∈enumPermLists n := by
+    intro xs hx
+    apply (enum_mem_perm _ _).mpr
+    have e := ((enum_mem_perm (List.finRange n) xs).mp hx).map (CubicDeterminantListLaws.flip i j)
+    exact e.trans (CubicPermutationWindow.finRange_perm ⟨CubicDeterminantListLaws.flip i j,fi,fs,1⟩)
+  have rt (xs : List (Fin n)) : (xs.map (CubicDeterminantListLaws.flip i j)).map (CubicDeterminantListLaws.flip i j)=xs := by
+    simp only [List.map_map,Function.comp_def,flip_twice]
+    exact List.map_id xs
+  have nd : (enumPermLists n).Nodup := enum_nodup _ (List.nodup_finRange n)
+  have nd' : ((enumPermLists n).map (fun xs=>xs.map (CubicDeterminantListLaws.flip i j))).Nodup := by
+    rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+    exact (List.nodup_iff_pairwise_ne.mp nd).imp (fun no e=>no (by
+      have z := congrArg (fun y=>y.map (CubicDeterminantListLaws.flip i j)) e
+      simpa only [rt] using z))
+  apply (List.perm_ext_iff_of_nodup nd' nd).mpr
+  intro p
+  constructor
+  · intro hp
+    obtain ⟨xs,hx,rfl⟩ := List.mem_map.mp hp
+    exact mw xs hx
+  · intro hp
+    exact List.mem_map.mpr ⟨p.map (CubicDeterminantListLaws.flip i j),mw p hp,rt p⟩
+
+section Algebra
+
+variable {F : Type} [Field F]
+
+theorem column_word_term_neg {n : Nat} (M : Fin n→Fin n→F) (xs : List (Fin n))
+    (i j : Fin n) (hx : xs∈enumPermLists n) (hne : i≠j) (eq : ∀ k,M k i=M k j) :
+    rowWordTerm M (xs.map (CubicDeterminantListLaws.flip i j))= -rowWordTerm M xs := by
+  rw [rowWordTerm,rowWordTerm,sign_word_flip_values xs hx i j hne,Ring.intCast_neg]
+  have z : ((List.finRange n).map (fun k=>M k (((xs.map (CubicDeterminantListLaws.flip i j))[k.val]?).getD k))).prod =
+      ((List.finRange n).map (fun k=>M k ((xs[k.val]?).getD k))).prod := by
+    apply congrArg (fun l : List F=>l.prod)
+    apply List.map_congr_left
+    intro k hk
+    have w : k.val<xs.length := by rw [enum_perm_len xs hx]; exact k.isLt
+    simp only [List.getElem?_map,List.getElem?_eq_getElem w,Option.map_some,Option.getD_some]
+    let c := xs[k.val]
+    change M k (CubicDeterminantListLaws.flip i j c)=M k c
+    by_cases ci : c=i
+    · rw [ci]
+      simpa [CubicDeterminantListLaws.flip] using (eq k).symm
+    · by_cases cj : c=j
+      · rw [cj]
+        simpa [CubicDeterminantListLaws.flip,Ne.symm hne] using eq k
+      · simp [CubicDeterminantListLaws.flip,ci,cj]
+  rw [z,Ring.neg_mul]
+
+theorem canonical_det_equal_columns_zero {n : Nat} (M : Fin n→Fin n→F) (i j : Fin n)
+    (hne : i≠j) (h2 : (2:F)≠0) (eq : ∀ k,M k i=M k j) :
+    listDet M=0 := by
+  have ep := sum_perm (rowWordTerm M) (flipped_values_preserve_census i j)
+  simp only [List.map_map,Function.comp_def] at ep
+  have mp : ((enumPermLists n).map (fun xs=>rowWordTerm M (xs.map (CubicDeterminantListLaws.flip i j)))) =
+      ((enumPermLists n).map (fun xs=> -rowWordTerm M xs)) := by
+    apply List.map_congr_left
+    intro xs hx
+    exact column_word_term_neg M xs i j hx hne eq
+  rw [mp,sum_negated_words] at ep
+  change -(listDet M)=listDet M at ep
+  have z : 2*listDet M=0 := by grind only
+  exact (Field.of_mul_eq_zero z).resolve_left h2
+
+def replaceCol {n : Nat} (M : Fin n→Fin n→F) (j : Fin n) (v : Fin n→F) :
+    Fin n→Fin n→F := fun i k=>if k=j then v i else M i k
+
+def finiteWeightedCols {n : Nat} (M : Fin n→Fin n→F) (v : Fin n→F) :
+    Fin n→F := fun i=>((List.finRange n).map (fun k=>v k*M i k)).sum
+
+theorem column_replace_factor {n : Nat} (M : Fin n→Fin n→F) (j i : Fin n) (v : Fin n→F)
+    (xs : List (Fin n)) (hx : xs∈enumPermLists n) (h : xs[i.val]?=some j) :
+    rowWordTerm (replaceCol M j v) xs=v i*rowResidual M i xs := by
+  let f := fun k=>replaceCol M j v k ((xs[k.val]?).getD k)
+  have pm := (enum_mem_perm (List.finRange n) xs).mp hx
+  have nd := pm.symm.nodup (List.nodup_finRange n)
+  have e := product_perm f ((List.perm_cons_erase (List.mem_finRange i)).symm)
+  have h0 : f i=v i := by simp [f,replaceCol,h]
+  have h1 : (((List.finRange n).erase i).map f)=
+      (((List.finRange n).erase i).map (fun k=>M k ((xs[k.val]?).getD k))) := by
+    apply List.map_congr_left
+    intro k hk
+    have ne := ((List.nodup_finRange n).mem_erase_iff.mp hk).1
+    have w : k.val<xs.length := by rw [enum_perm_len xs hx]; exact k.isLt
+    have vi : i.val<xs.length := by rw [enum_perm_len xs hx]; exact i.isLt
+    have xne : ((xs[k.val]?).getD k)≠j := by
+      intro z
+      have e0 : xs[k.val]?=some j := by
+        rw [List.getElem?_eq_getElem w] at z ⊢
+        exact congrArg some z
+      have e1 := (List.getElem?_inj vi nd).mp (h.trans e0.symm)
+      exact ne (Fin.ext e1.symm)
+    simp [f,replaceCol,xne]
+  simp only [List.map_cons,List.prod_cons,h0,h1] at e
+  unfold rowWordTerm rowResidual
+  change (wordSign xs:F)*((List.finRange n).map f).prod=_
+  rw [←e]
+  grind only
+
+theorem col_replace_term_linear {n : Nat} (M : Fin n→Fin n→F) (j : Fin n) (v : Fin n→F)
+    (xs : List (Fin n)) (hx : xs∈enumPermLists n) :
+    rowWordTerm (replaceCol M j (finiteWeightedCols M v)) xs =
+      ((List.finRange n).map (fun k=>v k*rowWordTerm (replaceCol M j (fun i=>M i k)) xs)).sum := by
+  have pm := (enum_mem_perm (List.finRange n) xs).mp hx
+  obtain ⟨i,ii,eq⟩ := List.mem_iff_getElem.mp (pm.mem_iff.mpr (List.mem_finRange j))
+  let k : Fin n := ⟨i,by rw [enum_perm_len xs hx] at ii; exact ii⟩
+  have ki : xs[k.val]?=some j := by
+    change xs[i]?=some j
+    rw [List.getElem?_eq_getElem ii,eq]
+  rw [column_replace_factor M j k _ xs hx ki]
+  change ((List.finRange n).map (fun j=>v j*M k j)).sum*rowResidual M k xs=_
+  rw [←sum_map_mul_right]
+  apply congrArg (fun l:List F=>l.sum)
+  apply List.map_congr_left
+  intro a ha
+  rw [column_replace_factor M j k _ xs hx ki]
+  grind only
+
+theorem determinant_replace_column_linear {n : Nat} (M : Fin n→Fin n→F) (j : Fin n) (v : Fin n→F) :
+    listDet (replaceCol M j (finiteWeightedCols M v)) =
+      ((List.finRange n).map (fun k=>v k*listDet (replaceCol M j (fun i=>M i k)))).sum := by
+  unfold listDet
+  have z := List.map_congr_left
+    (l:=enumPermLists n) (fun xs hx=>col_replace_term_linear M j v xs hx)
+  rw [z,sum_exchange]
+  apply congrArg (fun l:List F=>l.sum)
+  apply List.map_congr_left
+  intro a _
+  exact sum_map_mul_left _ _ _
+
+theorem canonical_det_right_null_zero {n : Nat} (M : Fin n→Fin n→F) (v : Fin n→F)
+    (h2 : (2:F)≠0) (nv : ∃ i,v i≠0) (null : ∀ j,finiteWeightedCols M v j=0) :
+    listDet M=0 := by
+  obtain ⟨j,nj⟩ := nv
+  have zeroLeft : listDet (replaceCol M j (finiteWeightedCols M v))=0 := by
+    unfold listDet
+    apply sum_map_all_zero
+    intro xs hx
+    have pm := (enum_mem_perm (List.finRange n) xs).mp hx
+    obtain ⟨i,ii,eq⟩ := List.mem_iff_getElem.mp (pm.mem_iff.mpr (List.mem_finRange j))
+    let k : Fin n := ⟨i,by rw [enum_perm_len xs hx] at ii; exact ii⟩
+    have ki : xs[k.val]?=some j := by
+      change xs[i]?=some j
+      rw [List.getElem?_eq_getElem ii,eq]
+    rw [column_replace_factor M j k _ xs hx ki,null,Semiring.zero_mul]
+  have r := determinant_replace_column_linear M j v
+  rw [zeroLeft] at r
+  let f := fun k=>v k*listDet (replaceCol M j (fun i=>M i k))
+  have ne : ∀ k∈(List.finRange n).erase j,f k=0 := by
+    intro k hk
+    have kj := ((List.nodup_finRange n).mem_erase_iff.mp hk).1
+    have eq : ∀ t,replaceCol M j (fun i=>M i k) t j=replaceCol M j (fun i=>M i k) t k := by
+      intro t; simp [replaceCol,kj]
+    unfold f
+    rw [canonical_det_equal_columns_zero _ _ _ (Ne.symm kj) h2 eq,Semiring.mul_zero]
+  have pm := sum_perm f (List.perm_cons_erase (List.mem_finRange j))
+  rw [List.map_cons,List.sum_cons,sum_map_all_zero _ _ ne,Semiring.add_zero] at pm
+  have id : replaceCol M j (fun i=>M i j)=M := by
+    funext i k
+    by_cases e : k=j
+    · subst k; simp [replaceCol]
+    · simp [replaceCol,e]
+  unfold f at pm
+  rw [id] at pm
+  have z := r.trans pm
+  exact (Field.of_mul_eq_zero z.symm).resolve_left nj
+
+end Algebra
+
+
+end CubicDeterminantColumnLaws
+
+
+namespace CubicSyntheticRoots
+
+open Lean.Grind
+
+variable {F : Type} [Field F]
+
+/-- Dense coefficients from degree zero upward, evaluated by Horner. -/
+def ev (x : F) : List F → F
+  | [] => 0
+  | a::as => a+x*ev x as
+
+/-- Synthetic quotient by X-r; defined even when the remainder is nonzero. -/
+def syq (r : F) : List F → List F
+  | [] => []
+  | [_] => []
+  | _::b::bs => ev r (b::bs) :: syq r (b::bs)
+
+theorem ev_sub_eq (p : List F) (x r : F) :
+    ev x p-ev r p=(x-r)*ev x (syq r p) := by
+  induction p with
+  | nil => simp only [ev,syq,Semiring.mul_zero]; grind only
+  | cons a p ih =>
+    cases p with
+    | nil => simp only [ev,syq,Semiring.mul_zero,Semiring.add_zero]; grind only
+    | cons b bs =>
+      change (a+x*ev x (b::bs))-(a+r*ev r (b::bs)) =
+        (x-r)*(ev r (b::bs)+x*ev x (syq r (b::bs)))
+      grind only
+
+theorem syq_length (p : List F) (r : F) : (syq r p).length=p.length-1 := by
+  induction p with
+  | nil => rfl
+  | cons a p ih =>
+    cases p with
+    | nil => rfl
+    | cons b bs =>
+      change (syq r (b::bs)).length+1=(b::bs).length+1-1
+      rw [ih]
+      simp only [List.length_cons]
+      omega
+
+theorem syq_last (p : List F) (r : F) (hp : 2≤p.length) :
+    (syq r p).getLast?=p.getLast? := by
+  induction p with
+  | nil => simp at hp
+  | cons a p ih =>
+    cases p with
+    | nil => simp at hp
+    | cons b bs =>
+      cases bs with
+      | nil => simp [syq,ev,Semiring.mul_zero,Semiring.add_zero]
+      | cons c cs =>
+        have qn : syq r (b::c::cs)≠[] := by
+          intro e
+          have l := syq_length (b::c::cs) r
+          simp [e] at l
+        change (ev r (b::c::cs)::syq r (b::c::cs)).getLast?=(a::b::c::cs).getLast?
+        rw [List.getLast?_cons_of_ne_nil qn, List.getLast?_cons_cons]
+        exact ih (by simp)
+
+def LeadNonzero (p : List F) : Prop := ∃ a, p.getLast?=some a ∧ a≠0
+
+theorem lead_nonzero_nonempty (p : List F) (h : LeadNonzero p) : p≠[] := by
+  intro z
+  obtain ⟨a,ha,_⟩ := h
+  simp [z] at ha
+
+theorem lead_nonzero_one_length (p : List F) (h : LeadNonzero p) (hp : p.length=1) :
+    ∀ x, ev x p≠0 := by
+  intro x
+  cases p with
+  | nil => simp at hp
+  | cons a p =>
+    change p.length+1=1 at hp
+    have e : p=[] := List.length_eq_zero_iff.mp (by omega)
+    subst p
+    obtain ⟨z,hz,hn⟩ := h
+    have ez : a=z := Option.some.inj (by simpa using hz)
+    have ha : a≠0 := fun e => hn (ez.symm.trans e)
+    simpa [ev,Semiring.mul_zero,Semiring.add_zero] using ha
+
+/-- A polynomial with a nonzero leading coefficient cannot vanish at as
+    many distinct points as its number of coefficients. -/
+theorem distinct_root_count (p : List F) (roots : List F)
+    (hp : LeadNonzero p) (hnd : roots.Nodup) (hr : ∀ r∈roots,ev r p=0) :
+    roots.length<p.length := by
+  have aux (n : Nat) : ∀ p roots : List F, p.length=n → LeadNonzero p →
+      roots.Nodup → (∀ r∈roots,ev r p=0) → roots.length<n := by
+    induction n using Nat.strongRecOn with
+    | ind n ih =>
+      intro p roots hp hL hnd hr
+      have pne := lead_nonzero_nonempty p hL
+      have pn : 0<n := by
+        by_cases z : n=0
+        · exact False.elim (pne (List.length_eq_zero_iff.mp (hp.trans z)))
+        · exact Nat.pos_of_ne_zero z
+      cases roots with
+      | nil => exact pn
+      | cons r rs =>
+        have len2 : 2≤n := by
+          by_cases b : n=1
+          · exact False.elim (lead_nonzero_one_length p hL (hp.trans b) r
+              (hr r List.mem_cons_self))
+          · omega
+        let q := syq r p
+        have hq : q.length=n-1 := by simp [q,syq_length,hp]
+        have sz : q.length<n := by omega
+        obtain ⟨a,ha,hane⟩ := hL
+        have qLead : LeadNonzero q := ⟨a,(syq_last p r (by omega)).trans ha,hane⟩
+        obtain ⟨hrn,hrsd⟩ := List.nodup_cons.mp hnd
+        have hqrs : ∀ t∈rs, ev t q=0 := by
+          intro t ht
+          have e := ev_sub_eq p t r
+          rw [hr t (List.mem_cons_of_mem r ht),hr r List.mem_cons_self] at e
+          have e0 : (0:F)-0=0 := by grind only
+          rw [e0] at e
+          have g : (t-r)*ev t q=0 := e.symm
+          have ne : t-r≠0 := by
+            intro he
+            have tr : t=r := by grind only
+            exact hrn (tr ▸ ht)
+          exact (Field.of_mul_eq_zero g).resolve_left ne
+        have b := ih q.length sz q rs rfl qLead hrsd hqrs
+        simp only [List.length_cons]
+        omega
+  exact aux p.length p roots rfl hp hnd hr
+
+theorem exists_non_root_of_many_nodes (p nodes : List F) (hp : LeadNonzero p)
+    (hn : nodes.Nodup) (hl : p.length≤nodes.length) :
+    ∃ a∈nodes, ev a p≠0 := by
+  apply Classical.byContradiction
+  intro h
+  have all : ∀ a∈nodes, ev a p=0 := by
+    intro a ha
+    apply Classical.byContradiction
+    intro he
+    exact h ⟨a,ha,he⟩
+  exact Nat.not_lt_of_le hl (distinct_root_count p nodes hp hn all)
+
+
+def leading (p : List F) : F := p.getLast?.getD 0
+
+def dpadd : List F → List F → List F
+  | [],q => q
+  | p,[] => p
+  | a::as,b::bs => (a+b)::dpadd as bs
+
+def dpscale (c : F) (p : List F) : List F := p.map (fun a=>c*a)
+
+def dpX : List F → List F
+  | [] => []
+  | a::p => 0::a::p
+
+def dpmul : List F → List F → List F
+  | [],_ => []
+  | a::p,q => dpadd (dpscale a q) (dpX (dpmul p q))
+
+def dpshift (c : F) : List F → List F
+  | [] => []
+  | [a] => [a]
+  | a::b::bs => dpadd [a] (dpmul [c,1] (dpshift c (b::bs)))
+
+@[simp] theorem dpadd_nil_rhs (p : List F) : dpadd p []=p := by cases p <;> rfl
+
+theorem leading_cons_of_tail (a : F) (p : List F) (h : p≠[]) :
+    leading (a::p)=leading p := by
+  simp only [leading,List.getLast?_cons_of_ne_nil h]
+
+theorem len_dpadd (p q : List F) : (dpadd p q).length=max p.length q.length := by
+  induction p generalizing q with
+  | nil => simp [dpadd]
+  | cons a p ih =>
+    cases q with
+    | nil => simp [dpadd]
+    | cons b q =>
+      simp only [dpadd,List.length_cons,ih,Nat.succ_max_succ]
+
+theorem leading_dpadd_equal (p q : List F) (h : p.length=q.length) :
+    leading (dpadd p q)=leading p+leading q := by
+  induction p generalizing q with
+  | nil =>
+    have q0 : q=[] := List.length_eq_zero_iff.mp (by simpa using h.symm)
+    simp [q0,leading,dpadd,Semiring.add_zero]
+  | cons a p ih =>
+    cases q with
+    | nil => simp at h
+    | cons b q =>
+      have hpq : p.length=q.length := by simp at h; omega
+      have e : leading (dpadd p q)=leading p+leading q := ih q hpq
+      by_cases pn : p=[]
+      · have qn : q=[] := List.length_eq_zero_iff.mp (by simpa [pn] using hpq.symm)
+        simp [pn,qn,dpadd,leading]
+      · have qn : q≠[] := by
+          intro z
+          exact pn (List.length_eq_zero_iff.mp (by simpa [z] using hpq))
+        have dn : dpadd p q≠[] := by
+          intro z
+          have hz := len_dpadd p q
+          rw [z,List.length_nil] at hz
+          exact pn (List.length_eq_zero_iff.mp (by omega))
+        rw [dpadd,leading_cons_of_tail _ _ dn,leading_cons_of_tail _ _ pn,
+          leading_cons_of_tail _ _ qn]
+        exact e
+
+theorem leading_dpadd_right (p q : List F) (h : p.length<q.length) :
+    leading (dpadd p q)=leading q := by
+  induction p generalizing q with
+  | nil => rfl
+  | cons a p ih =>
+    cases q with
+    | nil => simp at h
+    | cons b q =>
+      have h' : p.length<q.length := by simp at h; omega
+      have qn : q≠[] := by intro e; simp [e] at h'
+      have dn : dpadd p q≠[] := by
+        intro e
+        have hz := len_dpadd p q
+        rw [e,List.length_nil] at hz
+        omega
+      rw [dpadd,leading_cons_of_tail _ _ dn,leading_cons_of_tail _ _ qn]
+      exact ih q h'
+
+theorem ev_dpadd (p q : List F) (x : F) :
+    ev x (dpadd p q)=ev x p+ev x q := by
+  induction p generalizing q with
+  | nil => simp only [ev,dpadd]; grind only
+  | cons a p ih =>
+    cases q with
+    | nil => simp only [dpadd,ev,Semiring.add_zero]
+    | cons b q =>
+      simp only [dpadd,ev,ih]
+      grind only
+
+theorem ev_dpscale (a x : F) (p : List F) :
+    ev x (dpscale a p)=a*ev x p := by
+  induction p with
+  | nil => simp only [dpscale,List.map_nil,ev,Semiring.mul_zero]
+  | cons b p ih =>
+    change a*b+x*ev x (dpscale a p)=a*(b+x*ev x p)
+    rw [ih]
+    grind only
+
+theorem leading_dpscale (a : F) (p : List F) :
+    leading (dpscale a p)=a*leading p := by
+  unfold dpscale leading
+  rw [List.getLast?_map]
+  cases p.getLast? with
+  | none => simp [Semiring.mul_zero]
+  | some b => rfl
+
+theorem ev_dpX (p : List F) (x : F) : ev x (dpX p)=x*ev x p := by
+  cases p with
+  | nil => simp only [dpX,ev,Semiring.mul_zero]
+  | cons a p => simp only [dpX,ev]; grind only
+
+theorem dpX_len (p : List F) (hp : p≠[]) : (dpX p).length=p.length+1 := by
+  cases p with
+  | nil => contradiction
+  | cons a p => rfl
+
+theorem dpX_leading (p : List F) (hp : p≠[]) : leading (dpX p)=leading p := by
+  cases p with
+  | nil => contradiction
+  | cons a p => exact leading_cons_of_tail 0 _ hp
+
+theorem ev_dpmul (p q : List F) (x : F) : ev x (dpmul p q)=ev x p*ev x q := by
+  induction p with
+  | nil => simp only [ev,dpmul,Semiring.zero_mul]
+  | cons a p ih =>
+    simp only [dpmul,ev_dpadd,ev_dpscale,ev_dpX,ih,ev]
+    grind only
+
+theorem len_dpmul (p q : List F) (hp : p≠[]) (hq : q≠[]) :
+    (dpmul p q).length=p.length+q.length-1 := by
+  induction p with
+  | nil => contradiction
+  | cons a p ih =>
+    by_cases z : p=[]
+    · subst p
+      simp [dpmul,dpX,dpscale]
+    · have l := ih z
+      have qpos : 0<q.length := by
+        exact Nat.pos_of_ne_zero (mt List.length_eq_zero_iff.mp hq)
+      have ppos : 0<p.length := by
+        exact Nat.pos_of_ne_zero (mt List.length_eq_zero_iff.mp z)
+      have nz : dpmul p q≠[] := by
+        intro e
+        rw [e,List.length_nil] at l
+        omega
+      rw [dpmul,len_dpadd,dpX_len _ nz,l]
+      simp only [dpscale,List.length_map,List.length_cons]
+      omega
+
+theorem leading_dpmul (p q : List F) (hp : p≠[]) (hq : q≠[]) :
+    leading (dpmul p q)=leading p*leading q := by
+  induction p with
+  | nil => contradiction
+  | cons a p ih =>
+    by_cases z : p=[]
+    · subst p
+      change leading (dpadd (dpscale a q) [])=leading [a]*leading q
+      rw [dpadd_nil_rhs,leading_dpscale]
+      rfl
+    · have l := len_dpmul p q z hq
+      have qpos : 0<q.length := Nat.pos_of_ne_zero (mt List.length_eq_zero_iff.mp hq)
+      have ppos : 0<p.length := Nat.pos_of_ne_zero (mt List.length_eq_zero_iff.mp z)
+      have nz : dpmul p q≠[] := by
+        intro e
+        rw [e,List.length_nil] at l
+        omega
+      have small : (dpscale a q).length<(dpX (dpmul p q)).length := by
+        rw [dpX_len _ nz,l]
+        simp only [dpscale,List.length_map]
+        omega
+      rw [dpmul,leading_dpadd_right _ _ small,dpX_leading _ nz,ih z,leading_cons_of_tail _ _ z]
+
+theorem len_dpshift (p : List F) (a : F) : (dpshift a p).length=p.length := by
+  induction p with
+  | nil => rfl
+  | cons b p ih =>
+    cases p with
+    | nil => rfl
+    | cons c cs =>
+      have nz : dpshift a (c::cs)≠[] := by
+        intro e
+        simp [e] at ih
+      rw [dpshift,len_dpadd,len_dpmul [a,1] _ (by simp) nz,ih]
+      simp only [List.length_cons,List.length_nil]
+      omega
+
+theorem leading_dpshift (p : List F) (a : F) : leading (dpshift a p)=leading p := by
+  induction p with
+  | nil => rfl
+  | cons b p ih =>
+    cases p with
+    | nil => rfl
+    | cons c cs =>
+      have l := len_dpshift (c::cs) a
+      have nz : dpshift a (c::cs)≠[] := by
+        intro e
+        simp [e] at l
+      have small : ([b]:List F).length<(dpmul [a,1] (dpshift a (c::cs))).length := by
+        rw [len_dpmul [a,1] _ (by simp) nz,l]
+        simp <;> omega
+      rw [dpshift,leading_dpadd_right _ _ small,leading_dpmul [a,1] _ (by simp) nz,ih]
+      simp [leading,Semiring.one_mul]
+
+theorem ev_dpshift (p : List F) (a x : F) : ev x (dpshift a p)=ev (x+a) p := by
+  induction p with
+  | nil => rfl
+  | cons b p ih =>
+    cases p with
+    | nil => simp [dpshift,ev,Semiring.mul_zero]
+    | cons c cs =>
+      rw [dpshift,ev_dpadd,ev_dpmul,ih]
+      simp only [ev,Semiring.mul_zero,Semiring.mul_one,Semiring.add_zero]
+      grind only
+
+
+def dpProduct : List (List F) → List F
+  | [] => [1]
+  | p::ps => dpmul p (dpProduct ps)
+
+def degreeTotal (ps : List (List F)) : Nat := (ps.map (fun p=>p.length-1)).sum
+
+theorem dpProduct_len (ps : List (List F)) (hne : ∀ p∈ps,p≠[]) :
+    (dpProduct ps).length=degreeTotal ps+1 := by
+  induction ps with
+  | nil => rfl
+  | cons a ps ih =>
+    have hh := ih (fun p hp => hne p (List.mem_cons_of_mem a hp))
+    have qpos : dpProduct ps≠[] := by intro z; simp [z] at hh
+    have apos := Nat.pos_of_ne_zero (mt List.length_eq_zero_iff.mp (hne a List.mem_cons_self))
+    rw [dpProduct,len_dpmul _ _ (hne a List.mem_cons_self) qpos,hh]
+    unfold degreeTotal
+    simp only [List.map_cons,List.sum_cons]
+    omega
+
+theorem dpProduct_ev (ps : List (List F)) (x : F) :
+    ev x (dpProduct ps)=(ps.map (ev x)).prod := by
+  induction ps with
+  | nil => simp only [dpProduct,ev,Semiring.mul_zero,Semiring.add_zero,List.map_nil,List.prod_nil]
+  | cons p ps ih => simp only [dpProduct,ev_dpmul,ih,List.map_cons,List.prod_cons]
+
+theorem dpProduct_leading (ps : List (List F)) (hne : ∀ p∈ps,p≠[]) :
+    leading (dpProduct ps)=(ps.map leading).prod := by
+  induction ps with
+  | nil => rfl
+  | cons p ps ih =>
+    have htail : ∀ a∈ps,a≠[] := fun a ha => hne a (List.mem_cons_of_mem p ha)
+    have hh := dpProduct_len ps htail
+    have qpos : dpProduct ps≠[] := by intro z; simp [z] at hh
+    rw [dpProduct,leading_dpmul _ _ (hne p List.mem_cons_self) qpos,ih htail]
+    rfl
+
+def dpSum (len : Nat) : List (List F) → List F
+  | [] => List.replicate len 0
+  | p::ps => dpadd p (dpSum len ps)
+
+theorem ev_replicate_zero (n : Nat) (x : F) : ev x (List.replicate n 0)=0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [List.replicate_succ,ev,ih,Semiring.mul_zero,Semiring.add_zero]
+
+theorem leading_replicate_zero (n : Nat) : leading (List.replicate n 0 : List F)=0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    cases n with
+    | zero => rfl
+    | succ n =>
+      rw [List.replicate_succ,leading_cons_of_tail _ _ (by simp),ih]
+
+theorem dpSum_len (n : Nat) (ps : List (List F)) (h : ∀ p∈ps,p.length=n) :
+    (dpSum n ps).length=n := by
+  induction ps with
+  | nil => simp [dpSum]
+  | cons p ps ih =>
+    rw [dpSum,len_dpadd,h p List.mem_cons_self,ih (fun a ha => h a (List.mem_cons_of_mem p ha))]
+    simp
+
+theorem dpSum_ev (n : Nat) (ps : List (List F)) (x : F) :
+    ev x (dpSum n ps)=(ps.map (ev x)).sum := by
+  induction ps with
+  | nil => simp only [dpSum,ev_replicate_zero,List.map_nil,List.sum_nil]
+  | cons p ps ih => simp only [dpSum,ev_dpadd,ih,List.map_cons,List.sum_cons]
+
+theorem dpSum_leading (n : Nat) (ps : List (List F)) (h : ∀ p∈ps,p.length=n) :
+    leading (dpSum n ps)=(ps.map leading).sum := by
+  induction ps with
+  | nil => simp only [dpSum,leading_replicate_zero,List.map_nil,List.sum_nil]
+  | cons p ps ih =>
+    have ht : ∀ a∈ps,a.length=n := fun a ha=>h a (List.mem_cons_of_mem p ha)
+    have ee : p.length=(dpSum n ps).length := (h p List.mem_cons_self).trans (dpSum_len _ _ ht).symm
+    simp only [dpSum,leading_dpadd_equal _ _ ee,ih ht,List.map_cons,List.sum_cons]
+
+structure SignedChoice (F : Type) (n : Nat) where
+  reindex : Fin n → Fin n
+  sign : F
+
+def width {n : Nat} (cols : Fin n → List F) : Nat :=
+  degreeTotal ((List.finRange n).map cols)+1
+
+def shiftTerms {n : Nat} (cols : Fin n → List F)
+    (shift : Fin n → F) (wt : Fin n → Fin n → F) (p : SignedChoice F n) : List (List F) :=
+  (List.finRange n).map (fun j => dpscale (wt (p.reindex j) j) (dpshift (shift (p.reindex j)) (cols j)))
+
+def shiftTerm {n : Nat} (cols : Fin n → List F)
+    (shift : Fin n → F) (wt : Fin n → Fin n → F) (p : SignedChoice F n) : List F :=
+  dpscale p.sign (dpProduct (shiftTerms cols shift wt p))
+
+def shiftDetPoly {n : Nat} (cols : Fin n → List F) (shift : Fin n → F)
+    (wt : Fin n → Fin n → F) (choices : List (SignedChoice F n)) : List F :=
+  dpSum (width cols) (choices.map (shiftTerm cols shift wt))
+
+def numericChoice {n : Nat} (A : Fin n → Fin n → F) (p : SignedChoice F n) : F :=
+  p.sign*((List.finRange n).map (fun j => A (p.reindex j) j)).prod
+
+def numericDet {n : Nat} (A : Fin n → Fin n → F) (choices : List (SignedChoice F n)) : F :=
+  (choices.map (numericChoice A)).sum
+
+theorem prod_map_mul {T : Type} (ps : List T) (f g : T → F) :
+    (ps.map (fun t=>f t*g t)).prod=(ps.map f).prod*(ps.map g).prod := by
+  induction ps with
+  | nil => simp only [List.map_nil,List.prod_nil,Semiring.mul_one]
+  | cons t ts ih => simp only [List.map_cons,List.prod_cons,ih]; grind only
+
+theorem sum_map_mul_right {T : Type} (ps : List T) (f : T → F) (a : F) :
+    (ps.map (fun t=>f t*a)).sum=(ps.map f).sum*a := by
+  induction ps with
+  | nil => simp only [List.map_nil,List.sum_nil,Semiring.zero_mul]
+  | cons t ts ih => simp only [List.map_cons,List.sum_cons,ih]; grind only
+
+theorem shiftTerms_noempty {n : Nat} (cols : Fin n → List F) (shift : Fin n → F)
+    (wt : Fin n → Fin n → F) (p : SignedChoice F n) (hc : ∀ j,cols j≠[]) :
+    ∀ q∈shiftTerms cols shift wt p, q≠[] := by
+  intro q hq z
+  obtain ⟨j,_,rfl⟩ := List.mem_map.mp hq
+  have e := congrArg List.length z
+  simp only [dpscale,List.length_map,len_dpshift,List.length_nil] at e
+  exact hc j (List.length_eq_zero_iff.mp e)
+
+theorem shiftTerm_len {n : Nat} (cols : Fin n → List F) (shift : Fin n → F)
+    (wt : Fin n → Fin n → F) (p : SignedChoice F n) (hc : ∀ j,cols j≠[]) :
+    (shiftTerm cols shift wt p).length=width cols := by
+  simp only [shiftTerm,dpscale,List.length_map]
+  rw [dpProduct_len _ (shiftTerms_noempty cols shift wt p hc)]
+  simp only [width,degreeTotal,shiftTerms,List.map_map,Function.comp_def,dpscale,List.length_map,len_dpshift]
+
+theorem shiftDet_len {n : Nat} (cols : Fin n → List F) (shift : Fin n → F)
+    (wt : Fin n → Fin n → F) (ps : List (SignedChoice F n)) (hc : ∀ j,cols j≠[]) :
+    (shiftDetPoly cols shift wt ps).length=width cols := by
+  apply dpSum_len
+  intro a ha
+  obtain ⟨p,_,rfl⟩ := List.mem_map.mp ha
+  exact shiftTerm_len cols shift wt p hc
+
+theorem shiftDet_ev {n : Nat} (cols : Fin n → List F) (shift : Fin n → F)
+    (wt : Fin n → Fin n → F) (ps : List (SignedChoice F n)) (x : F) :
+    ev x (shiftDetPoly cols shift wt ps) =
+      numericDet (fun i j => wt i j*ev (x+shift i) (cols j)) ps := by
+  unfold shiftDetPoly numericDet
+  rw [dpSum_ev,List.map_map]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro p hp
+  simp only [Function.comp_def,shiftTerm,ev_dpscale,dpProduct_ev,shiftTerms,List.map_map,
+    ev_dpshift,numericChoice]
+
+theorem shiftTerm_leading {n : Nat} (cols : Fin n → List F) (shift : Fin n → F)
+    (wt : Fin n → Fin n → F) (p : SignedChoice F n) (hc : ∀ j,cols j≠[]) :
+    leading (shiftTerm cols shift wt p) =
+      numericChoice wt p * ((List.finRange n).map (fun j=>leading (cols j))).prod := by
+  unfold shiftTerm
+  rw [leading_dpscale,dpProduct_leading _ (shiftTerms_noempty cols shift wt p hc)]
+  simp only [shiftTerms,List.map_map,Function.comp_def,leading_dpscale,leading_dpshift,numericChoice,
+    prod_map_mul]
+  grind only
+
+theorem shiftDet_leading {n : Nat} (cols : Fin n → List F) (shift : Fin n → F)
+    (wt : Fin n → Fin n → F) (ps : List (SignedChoice F n)) (hc : ∀ j,cols j≠[]) :
+    leading (shiftDetPoly cols shift wt ps) =
+      numericDet wt ps * ((List.finRange n).map (fun j=>leading (cols j))).prod := by
+  have hi : ∀ a∈ps.map (shiftTerm cols shift wt), (a : List F).length=width cols := by
+    intro a ha
+    obtain ⟨z,_,rfl⟩ := List.mem_map.mp ha
+    exact shiftTerm_len cols shift wt z hc
+  simp only [shiftDetPoly,dpSum_leading _ _ hi,List.map_map,Function.comp_def,
+    shiftTerm_leading _ _ _ _ hc,sum_map_mul_right,numericDet]
+
+theorem leading_nonzero_of_LeadNonzero (p : List F) (hp : LeadNonzero p) : leading p≠0 := by
+  obtain ⟨z,hz,hn⟩ := hp
+  simpa [leading,hz] using hn
+
+theorem leadNonzero_of_leading_nonzero (p : List F) (h : leading p≠0) : LeadNonzero p := by
+  cases e : p.getLast? with
+  | none => exact False.elim (h (by simp [leading,e]))
+  | some z => exact ⟨z,e,by simpa [leading,e] using h⟩
+
+theorem prod_nonzero_of_nonzero_items (ps : List F) (h : ∀ a∈ps,a≠0) : ps.prod≠0 := by
+  inductio

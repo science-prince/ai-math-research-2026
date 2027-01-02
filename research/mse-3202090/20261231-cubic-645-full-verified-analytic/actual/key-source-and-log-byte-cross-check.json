@@ -1,0 +1,70 @@
+[
+  {
+    "module": "Cubic645GeometryBudget",
+    "source_sha256": "b627e5326513aa4ac78b0e4332591c40494f7de445adf6075b51f4ee3f72eed1",
+    "source_bytes": 8575,
+    "raw_sha256": "c48145e5709cf76d5c384d10c31db5ac83e82eea9bdb34703132e32d7633280c",
+    "raw_bytes": 1332,
+    "olean_bytes": 628632,
+    "nanoseconds": 5476927582,
+    "audit_names": [
+      "Cubic645GeometryBudget.width_div_K",
+      "Cubic645GeometryBudget.width_over_K_exp",
+      "Cubic645GeometryBudget.first_radius_scale",
+      "Cubic645GeometryBudget.error_secondG",
+      "Cubic645GeometryBudget.denominator_debt"
+    ]
+  },
+  {
+    "module": "Cubic645Terminal",
+    "source_sha256": "98345b034a21bf1ce6c7666e918c98366ce4971ea7ff999170d572c6db2b314a",
+    "source_bytes": 4070,
+    "raw_sha256": "0463d50548de7e20a6d1436ccacab2c8e33f0115827beb858b3e0d01fcd8fe5f",
+    "raw_bytes": 101,
+    "olean_bytes": 300552,
+    "nanoseconds": 4474962995,
+    "audit_names": [
+      "Cubic645Terminal.terminal_contradiction"
+    ]
+  },
+  {
+    "module": "Cubic645RootScales",
+    "source_sha256": "5e604d367ff927d03b1902bc1fef40def590eafcc4940a61d9450b5e13800498",
+    "source_bytes": 8340,
+    "raw_sha256": "bac501b21db30eea29a82663c2d14333965d7ae8818a5d9a04e6f38ac7ef9bbb",
+    "raw_bytes": 819,
+    "olean_bytes": 722496,
+    "nanoseconds": 6930863874,
+    "audit_names": [
+      "Cubic645RootScales.actual_roots_645",
+      "Cubic645RootScales.actual_root_parameter",
+      "Cubic645RootScales.root_inverse_scale",
+      "Cubic645RootScales.exact_small_ell_bound",
+      "Cubic645RootScales.exact_root_upper_logs"
+    ]
+  },
+  {
+    "module": "Cubic645Gamma",
+    "source_sha256": "584acf5404217bc8e2e12cc43e75705c4013d081317963ef7dce530b02c72bcb",
+    "source_bytes": 7335,
+    "raw_sha256": "8b9a35f00b6f2d6d63853dfced9fcc9c0a720845a8dc6c70eacc037c63265de6",
+    "raw_bytes": 269,
+    "olean_bytes": 593312,
+    "nanoseconds": 6529388119,
+    "audit_names": [
+      "Cubic645Gamma.actual_m_threshold"
+    ]
+  },
+  {
+    "module": "Cubic645FullAnalytic",
+    "source_sha256": "4ece86b8c43f25ddf468ae6d63e1caf52c034507af3ca7fdf6522198542eff03",
+    "source_bytes": 9685,
+    "raw_sha256": "773aea4e4abcd2b8a1ca7e107bd8c32ba6cf48701dcad0f60a994f440e8f3b23",
+    "raw_bytes": 283,
+    "olean_bytes": 838016,
+    "nanoseconds": 5827337290,
+    "audit_names": [
+      "Cubic645FullAnalytic.q_upper_even_645"
+    ]
+  }
+]

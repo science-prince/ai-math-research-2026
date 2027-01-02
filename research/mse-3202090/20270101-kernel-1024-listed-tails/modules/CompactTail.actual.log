@@ -1,0 +1,7 @@
+'CubicCompactTail.witness_replay' depends on axioms: [propext, Quot.sound]
+'CubicCompactTail.branch_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompactTail.packet_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompactTail.packetList_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompactTail.oldTail_ok' depends on axioms: [propext]
+'CubicCompactTail.missing_middle_rejected' depends on axioms: [propext]
+'CubicCompactTail.old_tail_transferred' depends on axioms: [propext, Classical.choice, Quot.sound]

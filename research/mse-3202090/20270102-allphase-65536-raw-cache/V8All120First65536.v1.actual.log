@@ -1,0 +1,23 @@
+type checking took 101s
+V8All120First65536.lean:135:57: error: Application type mismatch: The argument
+  prime
+has type
+  Nat.Prime (25 + 24 * j)
+but is expected to have type
+  Nat.Prime (CubicInitPhaseBlock.qAt slice.start j)
+in the application
+  slice.closes j p m hi prime
+'V8All120First65536.closes' depends on axioms: [propext, sorryAx]
+cumulative profiling times:
+	attribute application 0.0179ms
+	elaboration 11.2ms
+	fix level params 0.0157ms
+	instantiate metavars 0.0267ms
+	let-to-have transformation 0.0194ms
+	overlappingInstancesLinter 0.403ms
+	process pre-definitions 5.2ms
+	share common exprs 0.0336ms
+	tactic execution 35.7ms
+	tacticAnalysis 4.25ms
+	type checking 101s
+	typeclass inference 1.16ms

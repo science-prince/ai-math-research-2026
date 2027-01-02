@@ -1,0 +1,1179 @@
+{
+  "scope": "Exact transitive closure of 590 analytic theorem; top-level still unrun. One public Free trial only if separately approved.",
+  "repo": "science-prince/ai-math-research-2026",
+  "branch": "ci/deeper-mathlib-20261230",
+  "parent": "997b8e21dc92367c917b9fef327f9d5cf049eb96",
+  "job": "cubic_590_exact_c",
+  "tier": "Free",
+  "resource_class": "large",
+  "credits_per_minute": 20,
+  "max_job_wall_s": 480,
+  "max_credits": 160,
+  "outer_runner_s": 443,
+  "kill_grace_s": 2,
+  "cancel_at_s": 460,
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "lean_version": "4.33.1",
+  "lean_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+  "target": "Cubic590FullAnalytic.q_upper_even_590",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cache_imports": [
+    "Mathlib.Analysis.Complex.Exponential",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Tactic",
+    "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Algebra.Order.Floor.Semiring"
+  ],
+  "modules": [
+    {
+      "module": "Cubic645EndpointNumerics",
+      "source": {
+        "ref": "734e008afeb62d8367c6533b5a32441ddfc33390",
+        "path": "research/mse-3202090/20261231-cubic-645-threshold-roots-and-scalars-init/Cubic645EndpointNumerics.replay.lean"
+      },
+      "sha256": "56e310f1eca401c5566ac4f6bccdae9dce135c0e5599a971c59c8a21c31a1656",
+      "imports": [
+        "Init"
+      ],
+      "count": 25,
+      "expected_names": [
+        "Cubic645DiscreteRow.finiteSum_add",
+        "Cubic645DiscreteRow.finiteSum_blocks",
+        "Cubic645DiscreteRow.finiteSum_shift",
+        "Cubic645DiscreteRow.midpoint_domination",
+        "Cubic645DiscreteRow.lerp_block",
+        "Cubic645DiscreteRow.lerp_antitone",
+        "Cubic645DiscreteRow.finiteSum_odd",
+        "Cubic645DiscreteRow.lerp_midpoint_block",
+        "Cubic645DiscreteRow.lerp_midpoint_mass",
+        "Cubic645DiscreteRow.lerp_row_budget",
+        "Cubic645TangentTable.node_antitone",
+        "Cubic645TangentTable.table_antitone",
+        "Cubic645TangentTable.table_totals",
+        "Cubic645TangentTable.per_row_budget",
+        "Cubic645TangentTable.certified_645_row_budget",
+        "Cubic645TangentNumerics.factorial_clears_term",
+        "Cubic645TangentNumerics.node_positive",
+        "Cubic645TangentNumerics.node_exp_caps",
+        "Cubic645TangentNumerics.node_tangent_caps",
+        "Cubic645EndpointNumerics.exact_645_root_and_shape_constants",
+        "Cubic645EndpointNumerics.exact_645_joint_and_error_constants",
+        "Cubic645EndpointNumerics.exact_645_log_lower_certs",
+        "Cubic645EndpointNumerics.lower_factorial_clears",
+        "Cubic645EndpointNumerics.exact_645_log_upper_certs",
+        "Cubic645EndpointNumerics.exact_645_endpoint_budget"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic645SymbolicTaylor",
+      "source": {
+        "ref": "8da7bb8ff66369f2b7c6b835668a8bc93453acfc",
+        "path": "research/mse-3202090/20261231-cubic-645-real-scalars-circleci-738/Cubic645SymbolicTaylor.lean"
+      },
+      "sha256": "d7f917f539d274f50531946f7726e50132243cb60e02c75ab9ac44fb2bac560a",
+      "imports": [
+        "Cubic645EndpointNumerics"
+      ],
+      "count": 2,
+      "expected_names": [
+        "Cubic645SymbolicTaylor.upper14_exact_denominator",
+        "Cubic645SymbolicTaylor.lower25_exact_denominator"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590Numeric",
+      "source": {
+        "ref": "d3750432b4df6977c6ad7c8caa272993a56e3fd9",
+        "path": "research/mse-3202090/20261231-cubic-590-conservative-endpoint-init/Cubic590Numeric.split.lean.txt"
+      },
+      "sha256": "677768a46e282671a65b6678de2250dbacf776349da6df1c31b5e54bee63df49",
+      "imports": [
+        "Cubic645SymbolicTaylor"
+      ],
+      "count": 8,
+      "expected_names": [
+        "Cubic590Numeric.exact_exp_node_upper",
+        "Cubic590Numeric.exact_all_tangent_caps",
+        "Cubic590Numeric.exact_nodes_antitone",
+        "Cubic590Numeric.exact_root_shape_and_log_link",
+        "Cubic590Numeric.exact_log_lower_certs",
+        "Cubic590Numeric.exact_log_upper_certs",
+        "Cubic590Numeric.exact_log_w_upper_cert",
+        "Cubic590Numeric.exact_terminal_budget"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590PortableTangent",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/B1/Cubic590PortableTangent.lean.txt"
+      },
+      "sha256": "0d720c8bf177267e307218d5bce91abb71d8d0bf9ae3dd3ccc6584e163a2d288",
+      "imports": [
+        "Init"
+      ],
+      "count": 4,
+      "expected_names": [
+        "Cubic590PortableTangent.log_tangent",
+        "Cubic590PortableTangent.quadratic_vertex",
+        "Cubic590PortableTangent.clipped_parabolic_max",
+        "Cubic590PortableTangent.joint_row_clipped_potential"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590Barycentric",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/B1/Cubic590Barycentric.lean.txt"
+      },
+      "sha256": "ba571f1de7d8938c61a924561c7aa4a8142b59f585db80723b0864ef79050895",
+      "imports": [
+        "Init"
+      ],
+      "count": 5,
+      "expected_names": [
+        "Cubic590Barycentric.canonical_interp_indices",
+        "Cubic590Barycentric.canonical_interp_weight",
+        "Cubic590Barycentric.grade_is_barycentric",
+        "Cubic590Barycentric.scaled_lerp_barycentric",
+        "Cubic590Barycentric.affine_monotone"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590DiscreteTangentRows",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/B1/Cubic590DiscreteTangentRows.lean.txt"
+      },
+      "sha256": "050b1ef13010ebd397108dd1d3cf54023e7eefc5180803e52ceeefa97045b080",
+      "imports": [
+        "Cubic645EndpointNumerics",
+        "Cubic590Barycentric",
+        "Cubic590Numeric"
+      ],
+      "count": 10,
+      "expected_names": [
+        "Cubic590DiscreteTangentRows.actual_row_total_identity",
+        "Cubic590DiscreteTangentRows.phaseAt_exact",
+        "Cubic590DiscreteTangentRows.table_at_node",
+        "Cubic590DiscreteTangentRows.upper_antitone",
+        "Cubic590DiscreteTangentRows.table_antitone",
+        "Cubic590DiscreteTangentRows.zero_nonnegative",
+        "Cubic590DiscreteTangentRows.actual_trapezoid_num",
+        "Cubic590DiscreteTangentRows.scaled_lerp_agreement",
+        "Cubic590DiscreteTangentRows.per_row_budget",
+        "Cubic590DiscreteTangentRows.phase_class_explicit"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic645MomentBase",
+      "source": {
+        "ref": "bbdc9a2502766f7219f6b775fa04a1df8b7bd658",
+        "path": "research/mse-3202090/20261231-cubic-645-modular-analytic-draft/verified/Cubic645MomentBase.lean"
+      },
+      "sha256": "440b958ebddf7de38929390a603ba0a280dc160d0340f0a78b280a030b074236",
+      "imports": [
+        "Init"
+      ],
+      "count": 16,
+      "expected_names": [],
+      "max_s": 24,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "Cubic590AbsoluteGrid",
+      "source": {
+        "ref": "45a8329a40eddbae8de57edbc9e9c886f824df95",
+        "path": "research/mse-3202090/20261231-cubic-590-capacity-and-absolute-grid-init/Cubic590AbsoluteGrid.lean"
+      },
+      "sha256": "ec8d912b6f25ca4569531c571e13b81a4a22a873d2aef265c1a2e75047abf7a6",
+      "imports": [
+        "Init"
+      ],
+      "count": 7,
+      "expected_names": [
+        "Cubic590AbsoluteGrid.absSum_step",
+        "Cubic590AbsoluteGrid.absSum_even",
+        "Cubic590AbsoluteGrid.absSum_odd",
+        "Cubic590AbsoluteGrid.exact_absolute_moment",
+        "Cubic590AbsoluteGrid.absolute_moment_two_sided",
+        "Cubic590AbsoluteGrid.rectangular_absolute_moment",
+        "Cubic590AbsoluteGrid.mean_bound_numeric"
+      ],
+      "max_s": 24,
+      "evidence": "local_body_passed_split_unrun"
+    },
+    {
+      "module": "Cubic590ActualMoments",
+      "source": {
+        "ref": "16fb10fc5e5feb184d37d156f671dfadc7464797",
+        "path": "research/mse-3202090/20261231-cubic-590-actual-mixed-moment-init/Cubic590ActualMoments.split.UNRUN.lean.txt"
+      },
+      "sha256": "78be8ae3d261267ddd8097b57f21b93a4a4f0a7910c9d692d992c64486899a8f",
+      "imports": [
+        "Cubic645MomentBase",
+        "Cubic590AbsoluteGrid"
+      ],
+      "count": 5,
+      "expected_names": [
+        "Cubic590ActualMoments.signed_coordinate_doubled_actual",
+        "Cubic590ActualMoments.width_positive",
+        "Cubic590ActualMoments.normalized_square_int_bound",
+        "Cubic590ActualMoments.normalized_abs_int_bound",
+        "Cubic590ActualMoments.compare_square_35"
+      ],
+      "max_s": 24,
+      "evidence": "local_body_passed_split_unrun"
+    },
+    {
+      "module": "Cubic590ColumnWidth",
+      "source": {
+        "ref": "0b268ceeae4345e23091ff98e4022b2c48841178",
+        "path": "research/mse-3202090/20261231-cubic-590-actual-permutation-and-column-guards/Cubic590ColumnWidth.split.CANDIDATE.lean.txt"
+      },
+      "sha256": "1bedb8693a6e884d16c6366c85a637bfabc65d6c870a87daff35fcb52efd0c81",
+      "imports": [
+        "Cubic590ActualMoments"
+      ],
+      "count": 3,
+      "expected_names": [
+        "Cubic590ColumnWidth.integer_coordinate_abs_le_width",
+        "Cubic590ColumnWidth.selected_coordinate_abs_le_width",
+        "Cubic590ColumnWidth.width_floor_34"
+      ],
+      "max_s": 24,
+      "evidence": "local_body_passed_split_unrun"
+    },
+    {
+      "module": "ConcreteLogEndpoint",
+      "source": {
+        "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+        "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteLogEndpoint.lean"
+      },
+      "sha256": "efbf55cd55e87cb381e372a4dc0b6ab9899833e86fe17dd407b105d322338f6f",
+      "imports": [
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic"
+      ],
+      "count": 4,
+      "expected_names": [
+        "CubicConcreteLogEndpoint.exp_split_upper14",
+        "CubicConcreteLogEndpoint.real_log_lt_of_exp_neg_lt",
+        "CubicConcreteLogEndpoint.tangent_first_decimal_endpoint",
+        "CubicConcreteLogEndpoint.sample_q_log_lower750"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "ConcreteTaylor",
+      "source": {
+        "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+        "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteTaylor.lean"
+      },
+      "sha256": "cf85c1da04a8f41d35e35ca763958bd21a4f6ff5a8b23bad136d90ba8eb5d368",
+      "imports": [
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+        "Mathlib.Tactic"
+      ],
+      "count": 7,
+      "expected_names": [
+        "CubicConcreteTaylor.complex_taylor_at",
+        "CubicConcreteTaylor.complex_taylor_majorant",
+        "CubicConcreteTaylor.log_disc_bound_for_kernel",
+        "CubicConcreteTaylor.exp_on_real",
+        "CubicConcreteTaylor.log_on_positive_real",
+        "CubicConcreteTaylor.complex_log_exponentiate",
+        "CubicConcreteTaylor.real_minor_exp_weight"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic645RealScalars",
+      "source": {
+        "ref": "28fe5937c572282e3ace6413d33fb41f05b52fb3",
+        "path": "research/mse-3202090/20261231-cubic-645-scalar-tangent-circleci-742/validated/Cubic645RealScalars.lean"
+      },
+      "sha256": "5b1c23df9f130ae225a98fe33a879cce5656351fb730c0be932648c52f2132bb",
+      "imports": [
+        "Cubic645SymbolicTaylor",
+        "ConcreteLogEndpoint",
+        "ConcreteTaylor",
+        "Mathlib.Tactic"
+      ],
+      "count": 14,
+      "expected_names": [
+        "Cubic645RealScalars.upper14_clear",
+        "Cubic645RealScalars.exp_upper_num",
+        "Cubic645RealScalars.log_node_upper",
+        "Cubic645RealScalars.exp_lower_num",
+        "Cubic645RealScalars.log_645_lower",
+        "Cubic645RealScalars.log_rho_lower",
+        "Cubic645RealScalars.log_lt_from_lower",
+        "Cubic645RealScalars.log_two_upper",
+        "Cubic645RealScalars.log_10370_upper",
+        "Cubic645RealScalars.log_62220_upper",
+        "Cubic645RealScalars.log_12045_upper",
+        "Cubic645RealScalars.log_x0_upper",
+        "Cubic645RealScalars.log_twenty_upper",
+        "Cubic645RealScalars.log_rho_upper"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590RealScalars",
+      "source": {
+        "ref": "b2801145e4316332f35c5101ded2d15b4b053f54",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-a-width-fix/Cubic590RealScalars.V2.UNRUN.lean.txt"
+      },
+      "sha256": "6c7045b6d7b4a4ab4b1245348518c3a67bb6603a6e601cd78d44caf7493205dd",
+      "imports": [
+        "Cubic590Numeric",
+        "Cubic645RealScalars",
+        "Mathlib.Tactic"
+      ],
+      "count": 11,
+      "expected_names": [
+        "Cubic590RealScalars.real_log_node_upper",
+        "Cubic590RealScalars.log_ratio_lower_from_exp_num",
+        "Cubic590RealScalars.real_log_threshold_lower",
+        "Cubic590RealScalars.real_log_rho_lower",
+        "Cubic590RealScalars.real_log_rho_upper",
+        "Cubic590RealScalars.real_log_k0_upper",
+        "Cubic590RealScalars.real_log_rows_upper",
+        "Cubic590RealScalars.real_log_m0_upper",
+        "Cubic590RealScalars.real_log_four_upper",
+        "Cubic590RealScalars.real_log_thirteen_upper",
+        "Cubic590RealScalars.real_log_w_half_upper"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590TangentPotential",
+      "source": {
+        "ref": "da0cdf9882e2edc8349ca6dc97f6abcfc71d845e",
+        "path": "research/mse-3202090/20261231-cubic-590-tangent-cast-repair-init/Cubic590TangentPotential.V2.CANDIDATE.lean.txt"
+      },
+      "sha256": "e9f41b5a905d26bede4149d9c86d3835f6e28f4bbe093c5a1f49d396438f9ab6",
+      "imports": [
+        "Cubic590RealScalars",
+        "Cubic590PortableTangent",
+        "Cubic590DiscreteTangentRows",
+        "Mathlib.Tactic"
+      ],
+      "count": 4,
+      "expected_names": [
+        "Cubic590TangentPotential.real_tangent_certificate",
+        "Cubic590TangentPotential.potential_at_node",
+        "Cubic590TangentPotential.potential_at_index_pos",
+        "Cubic590TangentPotential.potential_at_index"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590NormalizedBudget",
+      "source": {
+        "ref": "0ef56b5997c476518c49a994956fdb0f59ae8d31",
+        "path": "research/mse-3202090/20261231-cubic-590-normalization-v4-circleci-764/accepted-source/Cubic590NormalizedBudget.V4.lean.txt"
+      },
+      "sha256": "68c92055d4c61266e6b1b3ffd48dfaafe89b52fd5c5a37841fc8791e725e9f9c",
+      "imports": [
+        "Cubic590TangentPotential",
+        "Cubic590ColumnWidth",
+        "ConcreteTaylor",
+        "Mathlib.Tactic"
+      ],
+      "count": 7,
+      "expected_names": [
+        "Cubic590NormalizedBudget.per_row_normalized",
+        "Cubic590NormalizedBudget.actual_interp_sum",
+        "Cubic590NormalizedBudget.literal_centered_col_eq",
+        "Cubic590NormalizedBudget.vcol_one",
+        "Cubic590NormalizedBudget.vcol_square",
+        "Cubic590NormalizedBudget.ordered_column_moments",
+        "Cubic590NormalizedBudget.ordered_column_penalty"
+      ],
+      "max_s": 38,
+      "evidence": "accepted_764_normalization_rebuild"
+    },
+    {
+      "module": "Cubic645JointAlgebra",
+      "source": {
+        "ref": "bddd201a4160f5bb42ab8b1b8142d5208217e9d3",
+        "path": "research/mse-3202090/20261231-cubic-645-portable-normalization-and-joint/Cubic645JointAlgebra.lean"
+      },
+      "sha256": "650d2bab6e6d231afbc684ae8a2ef850ac972166d33e99800fc1131bca3da065",
+      "imports": [
+        "Init"
+      ],
+      "count": 2,
+      "expected_names": [],
+      "max_s": 24,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "Cubic590JointAlgebra",
+      "source": {
+        "ref": "2a61a0e5d8d1dd3655d1aec90d6999c8e245f61a",
+        "path": "research/mse-3202090/20261231-cubic-590-five-band-interpolation-and-product-init/Cubic590JointAlgebra.split.CANDIDATE.lean.txt"
+      },
+      "sha256": "3531b0dafd784d460423821c1fa52f4c1a8fc05c577ec760ff0781b829734dde",
+      "imports": [
+        "Cubic645JointAlgebra"
+      ],
+      "count": 1,
+      "expected_names": [
+        "Cubic590JointAlgebra.arbitrary_penalty_point_joint_factor"
+      ],
+      "max_s": 24,
+      "evidence": "local_body_passed_split_unrun"
+    },
+    {
+      "module": "CubicVerifiedRoots",
+      "source": {
+        "ref": "ab3d872f3b7cd544334dac17505f263f185b9afa",
+        "path": "ci/deeper-645-geometry-first-20261231/CubicVerifiedRoots.EXACT.lean.txt"
+      },
+      "sha256": "1d99b86bf6301ec54966de1c09c4b15c691f72a422d457cdb27e3bb37a379778",
+      "imports": [
+        "Init",
+        "Init.Data.List.Sort.Lemmas",
+        "Init.Data.Rat.Lemmas",
+        "Lean.Elab.Tactic.Grind"
+      ],
+      "count": 479,
+      "expected_names": [],
+      "max_s": 135,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "ConcreteRoots",
+      "source": {
+        "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+        "path": "research/mse-3202090/20261230-cubic-concrete-mathlib-adapters/validated-678/ConcreteRoots.lean"
+      },
+      "sha256": "1ddd6ce1d789cb11aeacc4f2146ec736e80efcfcb7c988ede053f742b2b07403",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Tactic",
+        "CubicVerifiedRoots"
+      ],
+      "count": 6,
+      "expected_names": [],
+      "max_s": 24,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "ConcreteMinorSandwich",
+      "source": {
+        "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+        "path": "research/mse-3202090/20261231-cubic-concrete-joint-v3/ConcreteMinorSandwich.lean"
+      },
+      "sha256": "6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9",
+      "imports": [
+        "ConcreteRoots",
+        "ConcreteTaylor",
+        "Mathlib.Tactic"
+      ],
+      "count": 10,
+      "expected_names": [],
+      "max_s": 24,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "Cubic590RealJoint",
+      "source": {
+        "ref": "74b0f09dc70fcf7e20b2d9e69f31e17d58766482",
+        "path": "research/mse-3202090/20261231-cubic-590-c-early-normalization/Cubic590RealJoint.V2.CANDIDATE.lean.txt"
+      },
+      "sha256": "bbfba18f25755c5d2d2a12a1c9999aad73eba1bdf0c4724364ec3ca4cf2ea019",
+      "imports": [
+        "Cubic590NormalizedBudget",
+        "Cubic590JointAlgebra",
+        "ConcreteMinorSandwich",
+        "Mathlib.Tactic"
+      ],
+      "count": 4,
+      "expected_names": [
+        "Cubic590RealJoint.tau_norm",
+        "Cubic590RealJoint.point_joint_factor",
+        "Cubic590RealJoint.exact_selected_coordinate",
+        "Cubic590RealJoint.actual_joint_product"
+      ],
+      "max_s": 38,
+      "evidence": "new_concrete_unrun"
+    },
+    {
+      "module": "Cubic645GeometryAlgebra",
+      "source": {
+        "ref": "1fd1ee8f7684418a529feaabfe7fbcc684404e90",
+        "path": "research/mse-3202090/20261231-cubic-645-portable-geometry-and-tail/Cubic645GeometryAlgebra.lean"
+      },
+      "sha256": "0229aad71ddfa5cce44b0c7cb6edb64844304061146cdbf835d0b83aaa7e842a",
+      "imports": [
+        "Init"
+      ],
+      "count": 3,
+      "expected_names": [],
+      "max_s": 24,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "Cubic645NormInterface",
+      "source": {
+        "ref": "55c7677a7e0bed21344da7bd62626b3c1d5eb9fb",
+        "path": "research/mse-3202090/20261231-cubic-645-494-same-minor-interface-init/Cubic645NormInterface.lean"
+      },
+      "sha256": "53b37bc5ded1cded1581a50451cbd9a0233d26c4beab8fcab8eca736eb6d3f09",
+      "imports": [
+        "Init"
+      ],
+      "count": 31,
+      "expected_names": [],
+      "max_s": 24,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "Cubic590NormWindow",
+      "source": {
+        "ref": "0b268ceeae4345e23091ff98e4022b2c48841178",
+        "path": "research/mse-3202090/20261231-cubic-590-actual-permutation-and-column-guards/Cubic590NormWindow.split.CANDIDATE.lean.txt"
+      },
+      "sha256": "c5a87346dae3d4a71571ec8937d9a54bd1edbdfb7302bfdd93655c463100db7b",
+      "imports": [
+        "Cubic645NormInterface"
+      ],
+      "count": 5,
+      "expected_names": [
+        "Cubic590NormWindow.actual_first_407",
+        "Cubic590NormWindow.actual_second_407",
+        "Cubic590NormWindow.second_phase_centering",
+        "Cubic590NormWindow.norm_exponent_span_407",
+        "Cubic590NormWindow.norm_span_same_selected_minor"
+      ],
+      "max_s": 24,
+      "evidence": "local_body_passed_split_unrun"
+    },
+    {
+      "module": "Cubic590PermutationBounds",
+      "source": {
+        "ref": "0b268ceeae4345e23091ff98e4022b2c48841178",
+        "path": "research/mse-3202090/20261231-cubic-590-actual-permutation-and-column-guards/Cubic590PermutationBounds.split.CANDIDATE.lean.txt"
+      },
+      "sha256": "43482c8e6cec3204a3f01245622f60e3cb0001cb32066e9c633bb5579833e687",
+      "imports": [
+        "CubicVerifiedRoots",
+        "Cubic590NormWindow"
+      ],
+      "count": 4,
+      "expected_names": [
+        "Cubic590Window.exponent_cast_is_quantile",
+        "Cubic590Window.actual_quantile_laurent_window_590",
+        "Cubic590Window.doubledCenter_first_590",
+        "Cubic590Window.actual_first_doubled_budget_590"
+      ],
+      "max_s": 24,
+      "evidence": "local_body_passed_split_unrun"
+    },
+    {
+      "module": "Cubic590Weight",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/C-unrun/Cubic590Weight.lean.txt"
+      },
+      "sha256": "045c206b9e7ac9bfe8bb05838ecad29c01ca5b77bfea64ad1f94185406a0cdeb",
+      "imports": [
+        "CubicVerifiedRoots"
+      ],
+      "count": 5,
+      "expected_names": [
+        "Cubic590Weight.scaled_two_layer_identity",
+        "Cubic590Weight.scaled_two_layer_weight",
+        "Cubic590Weight.distinct_pairs_gap590",
+        "Cubic590Weight.distinct_pairs_not_below",
+        "Cubic590Weight.exact_gap_after_prefactor"
+      ],
+      "max_s": 24,
+      "evidence": "local_body_passed_split_unrun"
+    },
+    {
+      "module": "Cubic590WeightedCoefficient",
+      "source": {
+        "ref": "8ea8097791b2001e6c6d633fb6b7293862b8f7e2",
+        "path": "research/mse-3202090/20261231-cubic-590-cauchy-zero-init/Cubic590WeightedCoefficient.split.UNRUN.lean.txt"
+      },
+      "sha256": "e3d4a27fecb6f601403991a1a6a727b813db9294b8a2b561c9432843c4868240",
+      "imports": [
+        "CubicVerifiedRoots",
+        "Cubic590Weight"
+      ],
+      "count": 3,
+      "expected_names": [
+        "Cubic590WeightedCoefficient.pair_degree_sum_590",
+        "Cubic590WeightedCoefficient.bivariate_term_zero_590",
+        "Cubic590WeightedCoefficient.finiteBivarCoefficient_zero_590"
+      ],
+      "max_s": 24,
+      "evidence": "local_body_passed_split_unrun"
+    },
+    {
+      "module": "Cubic590WeightedMajorant",
+      "source": {
+        "ref": "42873cfa173b192927f7e58505d8cecbc0026325",
+        "path": "research/mse-3202090/20261231-cubic-590-weighted-cauchy-limit-init/Cubic590WeightedMajorant.split.CANDIDATE.lean.txt"
+      },
+      "sha256": "aa68e8b6b790cc736e8d9223a9199b149fa8580736e5debe65d4d028297dc638",
+      "imports": [
+        "CubicVerifiedRoots",
+        "Cubic590WeightedCoefficient"
+      ],
+      "count": 6,
+      "expected_names": [
+        "Cubic590WeightedMajorant.actual_bivariate_complete_determinant_zero_590",
+        "Cubic590WeightedMajorant.merged_coefficient_zero_below_gap_590",
+        "Cubic590WeightedMajorant.term_weight_exact_590",
+        "Cubic590WeightedMajorant.actual_weighted_partial_bound_590",
+        "Cubic590WeightedMajorant.bound_partial_by_majorants_590",
+        "Cubic590WeightedMajorant.actual_determinant_weighted_majorant_590"
+      ],
+      "max_s": 24,
+      "evidence": "local_body_passed_split_unrun"
+    },
+    {
+      "module": "Cubic590JointArch",
+      "source": {
+        "ref": "0b268ceeae4345e23091ff98e4022b2c48841178",
+        "path": "research/mse-3202090/20261231-cubic-590-actual-permutation-and-column-guards/Cubic590JointArch.V2.CANDIDATE.lean.txt"
+      },
+      "sha256": "76130fc4cf8a0fb04036634dca3a24c572fb417bedc50c5bea728adf4edf26b2",
+      "imports": [
+        "Cubic590PermutationBounds",
+        "Cubic590WeightedMajorant",
+        "CubicVerifiedRoots"
+      ],
+      "count": 3,
+      "expected_names": [
+        "Cubic590JointArch.quantile_phase_dot_first",
+        "Cubic590JointArch.quantile_error_argument",
+        "Cubic590JointArch.joint_centered_arch_590"
+      ],
+      "max_s": 24,
+      "evidence": "new_pure_integration_unrun"
+    },
+    {
+      "module": "Cubic590QuantileLaurentNorm",
+      "source": {
+        "ref": "0b268ceeae4345e23091ff98e4022b2c48841178",
+        "path": "research/mse-3202090/20261231-cubic-590-actual-permutation-and-column-guards/Cubic590QuantileLaurentNorm.V2.CANDIDATE.lean.txt"
+      },
+      "sha256": "5b78ac82ed3ad80bbb9480f7645ba80f056f4c05d465cb601daee9806ca625d6",
+      "imports": [
+        "Cubic590PermutationBounds"
+      ],
+      "count": 1,
+      "expected_names": [
+        "CubicCanonicalNorm.actual_quantile_canonical_minor_norm_590"
+      ],
+      "max_s": 24,
+      "evidence": "new_pure_integration_unrun"
+    },
+    {
+      "module": "Cubic590CenteredNorm",
+      "source": {
+        "ref": "0b268ceeae4345e23091ff98e4022b2c48841178",
+        "path": "research/mse-3202090/20261231-cubic-590-actual-permutation-and-column-guards/Cubic590CenteredNorm.V2.CANDIDATE.lean.txt"
+      },
+      "sha256": "662b51d11ba1ca1ddec4fc5fb20185618573381df93b738b1dac1adbebdbaa00",
+      "imports": [
+        "Cubic590QuantileLaurentNorm"
+      ],
+      "count": 3,
+      "expected_names": [
+        "CubicSameActualMinor.exact_same_minor_norm_590",
+        "CubicSameActualMinor.same_minor_magnitude_lower_590",
+        "CubicClosedNormLink.same_centered_minor_norm_lower_590"
+      ],
+      "max_s": 24,
+      "evidence": "new_pure_integration_unrun"
+    },
+    {
+      "module": "Cubic590Radius",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/B1/Cubic590Radius.lean.txt"
+      },
+      "sha256": "82a0b585e287a4cc7d998e611fcfbb798aef76d5674ad1b2e6f3c9b2ecff991b",
+      "imports": [
+        "Cubic590RealScalars",
+        "Mathlib.Tactic"
+      ],
+      "count": 4,
+      "expected_names": [
+        "Cubic590Radius.smallRadius_greater_one",
+        "Cubic590Radius.log_smallRadius",
+        "Cubic590Radius.smallRadius_first",
+        "Cubic590Radius.smallRadius_second"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590WeightedUpper",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/C-unrun/Cubic590WeightedUpper.lean.txt"
+      },
+      "sha256": "4463711a7f23117d4e89ad14c8cb34061c8e6bb0228fa6b4554159a3255ed51f",
+      "imports": [
+        "Cubic590RealJoint",
+        "Cubic645GeometryAlgebra",
+        "Cubic590JointArch",
+        "Cubic590CenteredNorm",
+        "Cubic590Radius",
+        "Mathlib.Tactic"
+      ],
+      "count": 2,
+      "expected_names": [
+        "Cubic590WeightedUpper.concrete_weighted_upper",
+        "Cubic590WeightedUpper.concrete_joint_sandwich"
+      ],
+      "max_s": 38,
+      "evidence": "new_concrete_unrun"
+    },
+    {
+      "module": "CubicPlain840RealLog",
+      "source": {
+        "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+        "path": "research/mse-3202090/20261231-cubic-plain840-adapters-second/CubicPlain840RealLog.lean"
+      },
+      "sha256": "ab23c6edb07367c343fd853552bcacae1771db6eeb097519f0b5059fb3760ba5",
+      "imports": [
+        "CubicVerifiedRoots",
+        "ConcreteTaylor",
+        "ConcreteLogEndpoint",
+        "Mathlib.Tactic"
+      ],
+      "count": 9,
+      "expected_names": [],
+      "max_s": 24,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "Cubic590Growth",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/C-unrun/Cubic590Growth.lean.txt"
+      },
+      "sha256": "dd68b083bb12c4fb6d578322965abedb1a914d512259027668c49e7079b389ad",
+      "imports": [
+        "Cubic590RealJoint",
+        "Cubic590RealScalars",
+        "CubicPlain840RealLog",
+        "Mathlib.Tactic"
+      ],
+      "count": 2,
+      "expected_names": [
+        "Cubic590Growth.polynomial_normalized_bound",
+        "Cubic590Growth.log_factorial_small"
+      ],
+      "max_s": 38,
+      "evidence": "new_concrete_unrun"
+    },
+    {
+      "module": "Cubic590Geometry",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/B1/Cubic590Geometry.lean.txt"
+      },
+      "sha256": "38514ce67d7ec8da34e0a4958c0a13c6c1cc114a23a3e29a31a5b29ab0f30918",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Algebra.Order.Floor.Semiring",
+        "Mathlib.Tactic"
+      ],
+      "count": 1,
+      "expected_names": [
+        "Cubic590Geometry.exact_parameter_geometry"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590GeometryBudget",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/C-unrun/Cubic590GeometryBudget.lean.txt"
+      },
+      "sha256": "fceced7c1edc9f1c95f366551f9527fe5b46457753e36a82cc16ca9710146634",
+      "imports": [
+        "Cubic590Geometry",
+        "Cubic590WeightedUpper",
+        "Cubic590RealScalars",
+        "Mathlib.Tactic"
+      ],
+      "count": 6,
+      "expected_names": [
+        "Cubic590GeometryBudget.width_div_K",
+        "Cubic590GeometryBudget.width_over_K_exp",
+        "Cubic590GeometryBudget.first_radius_scale",
+        "Cubic590GeometryBudget.density_and_column_shape",
+        "Cubic590GeometryBudget.error_secondG",
+        "Cubic590GeometryBudget.denominator_debt"
+      ],
+      "max_s": 38,
+      "evidence": "new_concrete_unrun"
+    },
+    {
+      "module": "Cubic590Terminal",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/C-unrun/Cubic590Terminal.lean.txt"
+      },
+      "sha256": "8e877c93011fd3f00f401e5dcc3e95cf105aac121255209cc0747e60b30f58b4",
+      "imports": [
+        "Cubic590Growth",
+        "Cubic590GeometryBudget",
+        "Mathlib.Tactic"
+      ],
+      "count": 1,
+      "expected_names": [
+        "Cubic590Terminal.terminal_contradiction"
+      ],
+      "max_s": 38,
+      "evidence": "new_concrete_unrun"
+    },
+    {
+      "module": "CubicThresholdConjugates",
+      "source": {
+        "ref": "acdbda4f5f41094926f6d46314f0418031b89873",
+        "path": "research/mse-3202090/20261231-cubic-645-norm-column-gamma-init/CubicThresholdConjugates.lean"
+      },
+      "sha256": "eab12cf748fb332c5b37f49c1a546ee3e69a0c2847a3c6453fd492d0b7ba6007",
+      "imports": [
+        "CubicVerifiedRoots"
+      ],
+      "count": 3,
+      "expected_names": [],
+      "max_s": 24,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "CubicPlain840LogBounds",
+      "source": {
+        "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+        "path": "research/mse-3202090/20261231-cubic-plain840-terminal-third/CubicPlain840LogBounds.lean"
+      },
+      "sha256": "065cc6094a66312f3b1991967ae8dc7569482dff5bca39d9d8e033b8983e3a84",
+      "imports": [
+        "ConcreteMinorSandwich",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+        "Mathlib.Tactic"
+      ],
+      "count": 7,
+      "expected_names": [],
+      "max_s": 24,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "Cubic590RootScales",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/C-unrun/Cubic590RootScales.lean.txt"
+      },
+      "sha256": "788910f4d37c6bd24ab8d475094b88d0550e0bddf844a921683dd4a30185da1d",
+      "imports": [
+        "CubicThresholdConjugates",
+        "Cubic590RealScalars",
+        "CubicPlain840LogBounds",
+        "CubicPlain840RealLog",
+        "Mathlib.Tactic"
+      ],
+      "count": 5,
+      "expected_names": [
+        "Cubic590RootScales.actual_roots_590",
+        "Cubic590RootScales.actual_root_parameter",
+        "Cubic590RootScales.root_inverse_scale",
+        "Cubic590RootScales.exact_small_ell_bound",
+        "Cubic590RootScales.exact_root_upper_logs"
+      ],
+      "max_s": 38,
+      "evidence": "new_concrete_unrun"
+    },
+    {
+      "module": "CubicVerifiedGammaFromRoots",
+      "source": {
+        "ref": "f6ada5ae111dd2438e06af13a2bc4cc343689f21",
+        "path": "research/mse-3202090/20261231-cubic-plain840-adapters-first/CubicVerifiedGammaFromRoots.lean"
+      },
+      "sha256": "e8df01365e6ffcf4be993219d572a48020d0ceab9a07d31cf038db292a994a41",
+      "imports": [
+        "CubicVerifiedRoots"
+      ],
+      "count": 16,
+      "expected_names": [],
+      "max_s": 24,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "Cubic645GammaNorm",
+      "source": {
+        "ref": "acdbda4f5f41094926f6d46314f0418031b89873",
+        "path": "research/mse-3202090/20261231-cubic-645-norm-column-gamma-init/Cubic645GammaNorm.lean"
+      },
+      "sha256": "a4c406ae71b62270522c3f0ea6f1ba101268d656ea6cc20b99efe9e0a92aa133",
+      "imports": [
+        "CubicVerifiedGammaFromRoots"
+      ],
+      "count": 3,
+      "expected_names": [],
+      "max_s": 24,
+      "evidence": "accepted_645_shared_rebuild"
+    },
+    {
+      "module": "Cubic590Gamma",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/C-unrun/Cubic590Gamma.lean.txt"
+      },
+      "sha256": "4dac35ef37a04ed07559f286ccdc271afe47abbc63c6f777a5fe3d990b7ab765",
+      "imports": [
+        "Cubic590RootScales",
+        "Cubic645GammaNorm",
+        "Cubic645RealScalars",
+        "CubicVerifiedGammaFromRoots",
+        "Mathlib.Tactic"
+      ],
+      "count": 1,
+      "expected_names": [
+        "Cubic590Gamma.actual_m_threshold"
+      ],
+      "max_s": 38,
+      "evidence": "new_concrete_unrun"
+    },
+    {
+      "module": "Cubic645TailScalingAlgebra",
+      "source": {
+        "ref": "1fd1ee8f7684418a529feaabfe7fbcc684404e90",
+        "path": "research/mse-3202090/20261231-cubic-645-portable-geometry-and-tail/Cubic645TailScalingAlgebra.lean"
+      },
+      "sha256": "a5362d5a3f761840bfcb7d0b928674a09b3a2313cd553fc099c2d636db970965",
+      "imports": [
+        "Init"
+      ],
+      "count": 4,
+      "expected_names": [
+        "Cubic645TailScalingAlgebra.anchor_linear",
+        "Cubic645TailScalingAlgebra.two_from_anchor",
+        "Cubic645TailScalingAlgebra.scaled_log_sum_negative",
+        "Cubic645TailScalingAlgebra.tail_exp_cap"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590TailArithmetic",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/B1/Cubic590TailArithmetic.lean.txt"
+      },
+      "sha256": "04a235740de536c49d05afc32165c4bad93fb19f9c2ab7642baa4df07348b475",
+      "imports": [
+        "Init"
+      ],
+      "count": 1,
+      "expected_names": [
+        "Cubic590TailArithmetic.scaled_log_sum_negative"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590ErrorScale",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/B1/Cubic590ErrorScale.lean.txt"
+      },
+      "sha256": "fab7154846e1cce46604afa5d38147b880fa5f6128f0608a09e856c0e3213935",
+      "imports": [
+        "Cubic590RealScalars",
+        "Cubic645TailScalingAlgebra",
+        "Cubic590TailArithmetic",
+        "Mathlib.Tactic"
+      ],
+      "count": 4,
+      "expected_names": [
+        "Cubic590ErrorScale.log_m_majorized",
+        "Cubic590ErrorScale.two_log_lt",
+        "Cubic590ErrorScale.scaled_log_error_negative",
+        "Cubic590ErrorScale.uniform_error_term"
+      ],
+      "max_s": 24,
+      "evidence": "accepted_B1_rebuild"
+    },
+    {
+      "module": "Cubic590FullAnalytic",
+      "source": {
+        "ref": "338a1997597b4b4b95918c733ef7b9a405c19831",
+        "path": "research/mse-3202090/20261231-cubic-590-stage-b-modular-candidates/C-unrun/Cubic590FullAnalytic.lean.txt"
+      },
+      "sha256": "638f80474ef24adebb1343d45dd911bbf2fc73fd6838fa2db28ad520214fa7f9",
+      "imports": [
+        "Cubic590Gamma",
+        "Cubic590GeometryBudget",
+        "Cubic590ErrorScale",
+        "Cubic590Terminal",
+        "Mathlib.Tactic"
+      ],
+      "count": 1,
+      "expected_names": [
+        "Cubic590FullAnalytic.q_upper_even_590"
+      ],
+      "max_s": 38,
+      "evidence": "new_concrete_unrun"
+    }
+  ],
+  "stages": [
+    {
+      "id": "PureNormalizationDependencies",
+      "budget_s": 52,
+      "terminal_module": null,
+      "modules": [
+        "Cubic645EndpointNumerics",
+        "Cubic645SymbolicTaylor",
+        "Cubic590Numeric",
+        "Cubic590PortableTangent",
+        "Cubic590Barycentric",
+        "Cubic590DiscreteTangentRows",
+        "Cubic645MomentBase",
+        "Cubic590AbsoluteGrid",
+        "Cubic590ActualMoments",
+        "Cubic590ColumnWidth"
+      ]
+    },
+    {
+      "id": "Normalization",
+      "budget_s": 70,
+      "terminal_module": "Cubic590NormalizedBudget",
+      "modules": [
+        "ConcreteLogEndpoint",
+        "ConcreteTaylor",
+        "Cubic645RealScalars",
+        "Cubic590RealScalars",
+        "Cubic590TangentPotential",
+        "Cubic590NormalizedBudget"
+      ]
+    },
+    {
+      "id": "ActualJoint",
+      "budget_s": 155,
+      "terminal_module": "Cubic590RealJoint",
+      "modules": [
+        "Cubic645JointAlgebra",
+        "Cubic590JointAlgebra",
+        "CubicVerifiedRoots",
+        "ConcreteRoots",
+        "ConcreteMinorSandwich",
+        "Cubic590RealJoint"
+      ]
+    },
+    {
+      "id": "SameMinorWeighted",
+      "budget_s": 120,
+      "terminal_module": "Cubic590WeightedUpper",
+      "modules": [
+        "Cubic645GeometryAlgebra",
+        "Cubic645NormInterface",
+        "Cubic590NormWindow",
+        "Cubic590PermutationBounds",
+        "Cubic590Weight",
+        "Cubic590WeightedCoefficient",
+        "Cubic590WeightedMajorant",
+        "Cubic590JointArch",
+        "Cubic590QuantileLaurentNorm",
+        "Cubic590CenteredNorm",
+        "Cubic590Radius",
+        "Cubic590WeightedUpper"
+      ]
+    },
+    {
+      "id": "Terminal",
+      "budget_s": 94,
+      "terminal_module": "Cubic590Terminal",
+      "modules": [
+        "CubicPlain840RealLog",
+        "Cubic590Growth",
+        "Cubic590Geometry",
+        "Cubic590GeometryBudget",
+        "Cubic590Terminal"
+      ]
+    },
+    {
+      "id": "FullAnalytic",
+      "budget_s": 105,
+      "terminal_module": "Cubic590FullAnalytic",
+      "modules": [
+        "CubicThresholdConjugates",
+        "CubicPlain840LogBounds",
+        "Cubic590RootScales",
+        "CubicVerifiedGammaFromRoots",
+        "Cubic645GammaNorm",
+        "Cubic590Gamma",
+        "Cubic645TailScalingAlgebra",
+        "Cubic590TailArithmetic",
+        "Cubic590ErrorScale",
+        "Cubic590FullAnalytic"
+      ]
+    }
+  ],
+  "stage_counts": {
+    "accepted_B1_rebuild": 16,
+    "accepted_645_shared_rebuild": 12,
+    "local_body_passed_split_unrun": 9,
+    "new_concrete_unrun": 8,
+    "new_pure_integration_unrun": 3,
+    "accepted_764_normalization_rebuild": 1
+  },
+  "expected_standard_audit_count": 768,
+  "source_evidence": {
+    "B1": "fbc83506ad037cbd9910da9fe887da07cabd950f",
+    "sharedAccepted645": "a0b7b66066657938e4d32e94af1399ca9b1c95e4",
+    "compactNorm": "74b0f09dc70fcf7e20b2d9e69f31e17d58766482",
+    "actual_764_normalization": "0ef56b5997c476518c49a994956fdb0f59ae8d31"
+  },
+  "prohibited": [
+    "paid account",
+    "persisted cache",
+    "private repositories",
+    "any later rerun",
+    "official stock submission",
+    "finite scan",
+    "previous unrelated tasks"
+  ]
+}

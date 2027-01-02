@@ -1,0 +1,175 @@
+import Cubic645NormalizedBudget
+import Cubic645JointAlgebra
+import ConcreteMinorSandwich
+import Mathlib.Tactic
+
+/- V2, UNRUN concrete real and complex interfaces; the exponent factor,
+   zero displacement case, and finite product order are checked separately in
+   Init. The same official selected columns and permutation are preserved. -/
+noncomputable section
+namespace Cubic645RealJoint
+
+open Cubic645ActualRowBudget Cubic645TangentPotential Cubic645NormalizedBudget
+open CubicDeterminantConstants (fac)
+open CubicCanonicalArchCapacity (rowDegree rowPhase)
+open CubicCanonicalArchMajorant (centerW)
+open CubicExponentialCentering (tau)
+open CubicActualMajorant (prefNorm argNorm)
+open CubicFiniteMagnitude (magnitude_sum)
+open CubicPermutationMajorant (pref_norm_product)
+open CubicCompletePermutations (completePerms)
+open CubicArchArgumentBridge (tau_as_integer)
+open CubicPermutationWindow (SignedPermutation)
+
+private theorem sum_scale {I : Type} (xs : List I) (g : I→ℝ) (c : ℝ) :
+    (xs.map (fun i=>c*g i)).sum=c*(xs.map g).sum := by
+  induction xs with
+  | nil => simp
+  | cons i is ih => simp only [List.map_cons,List.sum_cons,ih,mul_add]
+
+private theorem sum_additive {I : Type} (xs : List I) (f g : I→ℝ) :
+    (xs.map (fun i=>f i+g i)).sum=(xs.map f).sum+(xs.map g).sum := by
+  induction xs with
+  | nil => simp
+  | cons i is ih => simp only [List.map_cons,List.sum_cons,ih]; ring
+
+private theorem real_exp_laws : Cubic645JointAlgebra.ExpLaws (F:=ℝ) Real.exp Real.log :=
+  { exp_zero := Real.exp_zero
+    exp_add := Real.exp_add
+    exp_positive := Real.exp_pos
+    exp_order := fun H => Real.exp_le_exp.mpr H
+    exp_ln := fun _ H => Real.exp_log H }
+
+def scalarWeight (h : ℝ) (k : Nat) : ℝ := h^k*(fac k:ℝ)⁻¹
+def jointMass (K : Nat) : ℝ := ((K:ℝ)*((K*6:Nat):ℝ))/2
+def J : ℝ := 2606888/1000000
+
+def baseWeight (K : Nat) (h : ℝ) : ℝ :=
+  ((List.finRange (K*6)).map (fun i=>scalarWeight h (rowDegree (K:=K) (L:=6) i))).prod
+
+def budget (K : Nat) (h : ℝ) : ℝ := baseWeight K h*Real.exp (jointMass K*J)
+
+private theorem fac_pos (k : Nat) : 0<fac k := by
+  induction k with
+  | zero => decide
+  | succ k ih => exact Nat.mul_pos (by omega) ih
+
+theorem baseWeight_pos (K : Nat) (h : ℝ) (hp : 0<h) :
+    0<baseWeight K h := by
+  unfold baseWeight
+  let f := fun i : Fin (K*6)=>scalarWeight h (rowDegree (K:=K) (L:=6) i)
+  change 0<((List.finRange (K*6)).map f).prod
+  have fpos i : 0<f i := by
+    unfold f scalarWeight
+    exact mul_pos (pow_pos hp _) (inv_pos.mpr (by exact_mod_cast fac_pos (rowDegree i)))
+  have aux (xs : List (Fin (K*6))) : 0<(xs.map f).prod := by
+    induction xs with
+    | nil => simp
+    | cons i is ih => simpa only [List.map_cons,List.prod_cons] using mul_pos (fpos i) ih
+  exact aux _
+
+theorem tau_norm {K : Nat} (hL : 0<(6:Nat)) (i : Fin (K*6)) :
+    ‖(tau hL i:ℂ)‖=phaseMagnitude (phaseClass (rowPhase (K:=K) (L:=6) i)) := by
+  have h := phase_magnitude_exact ⟨i.val%6,Nat.mod_lt _ (by decide)⟩
+  have cent :
+      (CubicCapacity.cent 6 (rowPhase (K:=K) (L:=6) i)).natAbs=
+        2*(phaseClass (i.val%6)).val+1 := by
+    change (2*((i.val%6:Nat):Int)-6+1).natAbs=_
+    have e (v:Int) : 2*v-6+1=2*v-5 := by omega
+    rwa [e]
+  rw [tau_as_integer hL i (by norm_num : (2:ℂ)≠0),norm_mul,norm_inv,Complex.norm_intCast,
+    ←Int.cast_abs,←Nat.cast_natAbs,cent,show ‖(2:ℂ)‖=(2:ℝ) by norm_num]
+  simp only [phaseMagnitude,rowPhase,Nat.cast_add,Nat.cast_mul,Nat.cast_one,Nat.cast_ofNat,div_eq_mul_inv]
+
+theorem point_joint_factor {K k : Nat} (hk : k<K) (a h v : ℝ)
+    (h0 : 0<h) (v0 : 0≤ v) (r : Fin 3)
+    (scale : a*h≤((K:ℝ)/2)*(1579/500:ℝ)) :
+    scalarWeight (h*v) k*Real.exp (a*h*phaseMagnitude r*v)≤
+      scalarWeight h k*Real.exp (((K:ℝ)/2)*(interp r K k+(279/50:ℝ)*v^2)) := by
+  have kp : 0<K := by omega
+  have τ0 : 0≤ phaseMagnitude r := by unfold phaseMagnitude; positivity
+  have W0 : 0≤(fac k:ℝ)⁻¹ := inv_nonneg.mpr (Nat.cast_nonneg _)
+  have U : a*h≤((K:ℝ)*(2:ℝ)⁻¹)*(1579/500:ℝ) := by
+    simpa only [div_eq_mul_inv] using scale
+  have F := Cubic645JointAlgebra.point_joint_factor (F:=ℝ) real_exp_laws K k
+    a h v (phaseMagnitude r) (interp r K k) ((fac k:ℝ)⁻¹) (1579/500:ℝ) (279/50:ℝ)
+    kp h0.le v0 τ0 W0 U (fun hv => by
+      simpa only [potential,div_eq_mul_inv] using (potential_at_index r hk v0 hv))
+  simpa only [scalarWeight,div_eq_mul_inv] using F
+
+theorem actual_joint_product {K R S : Nat}
+    (hK : 9851<K) (hL : 0<(6:Nat)) (hR : 43≤ R) (hS : 1≤ S)
+    (m : Nat) (hSm : S≤ m)
+    (cols : Fin (K*6)→Fin R×Fin S) (inj : Function.Injective cols)
+    (density : (100000000:Int)*(R:Int)*(S:Int)<102858837*(((K*6:Nat):Int)))
+    (ell : ℂ) (ρ : ℝ) (ρ0 : 0≤ρ)
+    (scale : ρ*‖ell‖*halfWidth R S m≤((K:ℝ)/2)*(1579/500:ℝ))
+    (p : SignedPermutation (K*6)) (hp : p∈completePerms (K*6)) :
+    prefNorm (fun z : ℂ=>‖z‖) 1 (rowDegree (K:=K) (L:=6)) (centerW m (ctr R S m) cols) p*
+      Real.exp (ρ*argNorm (fun z : ℂ=>‖z‖) (fun i=>tau hL i*ell)
+        (centerW m (ctr R S m) cols) p)≤ budget K (halfWidth R S m) := by
+  let xs := List.finRange (K*6)
+  let h := halfWidth R S m
+  let A := ρ*‖ell‖
+  let k := rowDegree (K:=K) (L:=6)
+  let r := fun i : Fin (K*6)=>phaseClass (rowPhase (K:=K) (L:=6) i)
+  let v := fun i : Fin (K*6)=>vcol m cols (p.fn i)
+  let Z := centerW m (ctr R S m) cols
+  let E := fun i=>A*h*phaseMagnitude (r i)*v i
+  let B := fun i=>((K:ℝ)/2)*(rowI (K:=K) i+(279/50:ℝ)*(v i)^2)
+  let f := fun i=>scalarWeight (h*v i) (k i)
+  let g := fun i=>scalarWeight h (k i)
+  have h0 : 0<h := halfWidth_positive R S m hR hS (by omega)
+  have v0 i : 0≤ v i := vcol_nonnegative m cols h0 (p.fn i)
+  have kp : 0<K := by omega
+  have Kp : (0:ℝ)<(K:ℝ) := by exact_mod_cast kp
+  have nh i : h*v i=‖Z (p.fn i)‖ := (vcol_exact m cols h0 (p.fn i)).symm
+  have klt (i : Fin (K*6)) : k i<K := (Nat.div_lt_iff_lt_mul hL).mpr i.isLt
+  have rowf i : f i*Real.exp (E i)≤ g i*Real.exp (B i) :=
+    point_joint_factor (klt i) A h (v i) h0 (v0 i) (r i) scale
+  have f0 i : 0≤ f i := by
+    dsimp only [f,scalarWeight]
+    exact mul_nonneg (pow_nonneg (mul_nonneg h0.le (v0 i)) _) (inv_nonneg.mpr (Nat.cast_nonneg _))
+  have pv : prefNorm (fun z : ℂ=>‖z‖) 1 k Z p=(xs.map f).prod := by
+    rw [pref_norm_product _ CubicConcreteRoots.complexMagnitude 1 k Z p hp]
+    dsimp only [xs,f,scalarWeight]
+    simp only [one_mul,nh]
+  have cs : ρ*argNorm (fun z : ℂ=>‖z‖) (fun i=>tau hL i*ell) Z p≤(xs.map E).sum := by
+    have u := magnitude_sum (fun z : ℂ=>‖z‖) CubicConcreteRoots.complexMagnitude xs
+      (fun i=>tau hL i*ell*Z (p.fn i))
+    change ρ*‖(xs.map (fun i=>tau hL i*ell*Z (p.fn i))).sum‖≤ _
+    calc
+      _ ≤ ρ*(xs.map (fun i=>‖tau hL i*ell*Z (p.fn i)‖)).sum :=
+        mul_le_mul_of_nonneg_left u ρ0
+      _ = _ := by
+        rw [←sum_scale]
+        apply congrArg List.sum
+        apply List.map_congr_left
+        intro i _
+        rw [Complex.norm_mul,Complex.norm_mul,tau_norm hL i,←nh i]
+        dsimp only [E,A,r]
+        ring
+  have Psmall : (xs.map B).sum≤ jointMass K*J := by
+    have rB := actual_interp_sum K hK
+    have cB := ordered_column_penalty m cols inj p kp hR hS hSm density
+    change (xs.map (rowI (K:=K))).sum<(602610/1000000:ℝ)*((K*6:Nat):ℝ) at rB
+    change (279/50:ℝ)*(xs.map (fun i=>(v i)^2)).sum<
+      (2004278/1000000:ℝ)*((K*6:Nat):ℝ) at cB
+    have b : (xs.map (rowI (K:=K))).sum+(279/50:ℝ)*(xs.map (fun i=>(v i)^2)).sum≤
+        ((K*6:Nat):ℝ)*J := by unfold J; linarith only [rB,cB]
+    dsimp only [B]
+    rw [sum_scale,sum_additive,sum_scale]
+    unfold jointMass
+    calc
+      _ ≤ ((K:ℝ)/2)*(((K*6:Nat):ℝ)*J) := mul_le_mul_of_nonneg_left b (by positivity)
+      _ = _ := by ring
+  rw [pv]
+  change _ ≤ (xs.map g).prod*Real.exp (jointMass K*J)
+  exact Cubic645JointAlgebra.joint_of_products (F:=ℝ) real_exp_laws xs f g E B _ _
+    f0 rowf cs Psmall
+
+#print axioms tau_norm
+#print axioms point_joint_factor
+#print axioms actual_joint_product
+
+end Cubic645RealJoint

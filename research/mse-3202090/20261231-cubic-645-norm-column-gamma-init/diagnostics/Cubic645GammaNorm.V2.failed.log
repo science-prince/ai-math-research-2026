@@ -1,0 +1,116 @@
+LEAN=4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+THREADS=1 STDIN_ONLY TIMEOUT_SECONDS=40 KILL_GRACE_SECONDS=2
+SOURCE_SHA256=bf4ca7abce70bea8f9d7847c08986b5b1fb5ddab221c9d07a5d8c0097f1bb005
+--- BEGIN ACTUAL LEAN OUTPUT ---
+'CubicDiscreteLogBounds.log_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.log_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.log_line_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.log_ratio_upper_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.log_ratio_monotone_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.two_log_upper_from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.log_positive_perturbation_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.potential_increment_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDiscreteLogBounds.potential_increment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.sum_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.nsum_zero' does not depend on any axioms
+'CubicLogFactorial.nsum_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.cast_one_le' depends on axioms: [propext]
+'CubicLogFactorial.potential_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.potential_sharp_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.pow_pos_explicit' does not depend on any axioms
+'CubicLogFactorial.log_pow' depends on axioms: [propext]
+'CubicLogFactorial.fac_pos' does not depend on any axioms
+'CubicLogFactorial.log_fac_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.nsum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.nsum_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.twice_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.factorial_prefix_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.inv_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.log_plus_inv_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.log_ge_one_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLogFactorial.factorial_correction_750' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.cube_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.lt_of_cube_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.cube_pow' depends on axioms: [propext]
+'CubicRootAndPowerBounds.cubic_p_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.cubic_u_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.root_modulus_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRootAndPowerBounds.real_correction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGamma750.integral_norm_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGamma750.real_log_branches_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGamma750.m_from_integral_unit_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicUnitGammaBridge.eval_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicUnitGammaBridge.eval_one' depends on axioms: [propext]
+'CubicUnitGammaBridge.mag_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicUnitGammaBridge.cubic_norm_with_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicUnitGammaBridge.actual_unit_norm_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicUnitGammaBridge.actual_unit_or_inverse_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicUnitGammaBridge.cubic_gamma_actual_m_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRealUnit750.signed_real_smallEll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRealUnit750.two_power_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRealUnit750.real_unit_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRealUnit750.even_power_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRealUnit750.actual_real_unit_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicGammaCeilingBridge.m_threshold_from_real_cubic_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCardano750.cardano_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCardano750.obtain_positive_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:1429:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.cast_two_embedding`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:1432:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.cast_three_embedding`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:1435:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.cast_four_embedding`:
+  [LE E]
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:1445:0: warning: automatically included section variable(s) unused in theorem `CubicActualConjugates750.conj_eval_int`:
+  [LT E]
+  [LawfulOrderLT E]
+  [IsLinearOrder E]
+  [OrderedRing E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CubicActualConjugates750.cast_two_embedding' does not depend on any axioms
+'CubicActualConjugates750.cast_three_embedding' does not depend on any axioms
+'CubicActualConjugates750.cast_four_embedding' does not depend on any axioms
+'CubicActualConjugates750.complex_two_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualConjugates750.conj_eval_int' depends on axioms: [propext]
+'CubicActualConjugates750.conj_actual_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicActualConjugates750.construct_cubic_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:1563:6: error: Type mismatch
+  Preorder.lt_irrefl 16 (Preorder.lt_of_lt_of_le g16 b)
+has type
+  False
+but is expected to have type
+  4 * u < 1
+'CubicGamma750.integral_norm_sandwich_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicUnitGammaBridge.actual_unit_norm_cap_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicUnitGammaBridge.actual_unit_or_inverse_gamma_two' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT=1 WALL_NS=28789828486

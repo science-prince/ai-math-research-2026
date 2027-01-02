@@ -1,0 +1,37 @@
+10b6dddb060b792a9a4de7bce3800d116ed8e6d5e4aed258ad68492a2b8a7a66  -
+<stdin>:11:62: error(lean.unknownIdentifier): Unknown constant `Lean.Grind.Semiring.mul_add`
+<stdin>:11:17: error: unsolved goals
+case cons
+F : Type
+inst✝⁵ : Field F
+inst✝⁴ : LE F
+inst✝³ : LT F
+inst✝² : LawfulOrderLT F
+inst✝¹ : IsLinearOrder F
+inst✝ : OrderedRing F
+I : Type
+g : I → F
+c : F
+i : I
+is : List I
+ih : (List.map (fun i => c * g i) is).sum = c * (List.map g is).sum
+⊢ c * g i + c * (List.map g is).sum = c * (g i + (List.map g is).sum)
+<stdin>:13:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Cubic590RealJointV3Local.sum_additive`:
+  [LE F]
+  [LT F]
+  [LawfulOrderLT F]
+  [IsLinearOrder F]
+  [OrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<stdin>:34:28: error(lean.unknownIdentifier): Unknown constant `Lean.Grind.Semiring.mul_add`
+'Cubic590RealJointV3Local.original_left_shape_is_not_definitional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Cubic590RealJointV3Local.actual_right_grouped_sum_interface' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+LEAN_EXIT=1 NANOSECONDS=2144170303

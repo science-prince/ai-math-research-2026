@@ -1,0 +1,221 @@
+CI_SOURCE_HEAD=4e82983e68e845f68e8b2d98f43c6e8e4a732fb0 CI_BRANCH=ci/deeper-mathlib-20261230
+b71116e45919383bfe28e0986733e0d368d2fa08433ed4d2ccf2486fde70cd67  /home/circleci/project/ci/deeper-750-20261231/freeze.json
+b700f3e5522878b8ceaa61e1012ab3d3eadb3a9cbbcff6e9594057c2a784a6f6  /home/circleci/project/ci/deeper-750-20261231/run.sh
+ffa407c223287fc772339fb82f5182c367984c119b9e76f3ed04439236982f48  /home/circleci/project/ci/deeper-750-20261231/prepare-750.py
+f914000172c7858c7e9c54d1e0af770bc7b501ab72b84170431fe47f5d899d73  /home/circleci/project/.circleci/config.yml
+START FrozenFileBytes limit=82s
+ConcreteMinorSandwich ORIGINAL_SHA=6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9 EFFECTIVE_SHA=6e86806f1a485dbf7824f17b7d3dce773e78595717f93a98152ba0d8fa2fafa9 BYTES=18258
+ConcreteLogEndpoint ORIGINAL_SHA=efbf55cd55e87cb381e372a4dc0b6ab9899833e86fe17dd407b105d322338f6f EFFECTIVE_SHA=efbf55cd55e87cb381e372a4dc0b6ab9899833e86fe17dd407b105d322338f6f BYTES=2254
+ConcreteTaylor ORIGINAL_SHA=cf85c1da04a8f41d35e35ca763958bd21a4f6ff5a8b23bad136d90ba8eb5d368 EFFECTIVE_SHA=cf85c1da04a8f41d35e35ca763958bd21a4f6ff5a8b23bad136d90ba8eb5d368 BYTES=2204
+ConcreteRoots ORIGINAL_SHA=1ddd6ce1d789cb11aeacc4f2146ec736e80efcfcb7c988ede053f742b2b07403 EFFECTIVE_SHA=1ddd6ce1d789cb11aeacc4f2146ec736e80efcfcb7c988ede053f742b2b07403 BYTES=2475
+CubicPlain840RealLog ORIGINAL_SHA=ab23c6edb07367c343fd853552bcacae1771db6eeb097519f0b5059fb3760ba5 EFFECTIVE_SHA=ab23c6edb07367c343fd853552bcacae1771db6eeb097519f0b5059fb3760ba5 BYTES=4018
+CubicPlain840Constants ORIGINAL_SHA=10e99a12f121f17e4aaee791953f433b5671ff409c1ea1b4c016225047a6226e EFFECTIVE_SHA=10e99a12f121f17e4aaee791953f433b5671ff409c1ea1b4c016225047a6226e BYTES=2014
+CubicPlain840Geometry ORIGINAL_SHA=2e936b1ea2caf0d153ed8bfc614437d48fcb9a60ee6cfa95be131cf1eed8eb03 EFFECTIVE_SHA=2e936b1ea2caf0d153ed8bfc614437d48fcb9a60ee6cfa95be131cf1eed8eb03 BYTES=8652
+CubicPlain840Poly ORIGINAL_SHA=1ba69bcb638ace3ffb2d0994ef75db31b94deb4933ff9e766316c5708b643873 EFFECTIVE_SHA=1ba69bcb638ace3ffb2d0994ef75db31b94deb4933ff9e766316c5708b643873 BYTES=3295
+CubicVerifiedGammaFromRoots ORIGINAL_SHA=e8df01365e6ffcf4be993219d572a48020d0ceab9a07d31cf038db292a994a41 EFFECTIVE_SHA=e8df01365e6ffcf4be993219d572a48020d0ceab9a07d31cf038db292a994a41 BYTES=22977
+CubicPlain840Growth ORIGINAL_SHA=b1d108b0520fcc2b14ec608d1e42d4ef59abcc47242aa457fc6f0661c575eba0 EFFECTIVE_SHA=b1d108b0520fcc2b14ec608d1e42d4ef59abcc47242aa457fc6f0661c575eba0 BYTES=4429
+CubicPlain840Terminal ORIGINAL_SHA=bfd91ec90289ea470736c1f86d11204685bfd074467489e3b6563a2e37e0d0f5 EFFECTIVE_SHA=bfd91ec90289ea470736c1f86d11204685bfd074467489e3b6563a2e37e0d0f5 BYTES=3121
+CubicPlain840ErrorScale ORIGINAL_SHA=278e42bb7316b856134c8b79a59726e26a3d3c793bf42b2b9a668cd77a8da666 EFFECTIVE_SHA=278e42bb7316b856134c8b79a59726e26a3d3c793bf42b2b9a668cd77a8da666 BYTES=4889
+CubicPlain840LogBounds ORIGINAL_SHA=065cc6094a66312f3b1991967ae8dc7569482dff5bca39d9d8e033b8983e3a84 EFFECTIVE_SHA=065cc6094a66312f3b1991967ae8dc7569482dff5bca39d9d8e033b8983e3a84 BYTES=6592
+CubicPlain840Gamma ORIGINAL_SHA=cf580bf8e6b83afcc12da1de5096ccea97b2d855a035bfd1bfdc8fa1d29973bc EFFECTIVE_SHA=cf580bf8e6b83afcc12da1de5096ccea97b2d855a035bfd1bfdc8fa1d29973bc BYTES=5287
+CubicPlain840Weights ORIGINAL_SHA=85a1f390805a1ef8cee45330d0a47b80280ea42692b6d43912e760e9569b7650 EFFECTIVE_SHA=85a1f390805a1ef8cee45330d0a47b80280ea42692b6d43912e760e9569b7650 BYTES=5830
+CubicPlain840RootScales ORIGINAL_SHA=b44c94f2f172e3e1688814affd55a62b455deef7ca09117f4b23533792c00586 EFFECTIVE_SHA=b44c94f2f172e3e1688814affd55a62b455deef7ca09117f4b23533792c00586 BYTES=5614
+CubicPlain840SameMinorGlue ORIGINAL_SHA=264f1246d7f078544419c011f66e0f7502461a3a8e17abb34d8e9b0532f22c51 EFFECTIVE_SHA=264f1246d7f078544419c011f66e0f7502461a3a8e17abb34d8e9b0532f22c51 BYTES=6058
+Cubic750YoungProduct ORIGINAL_SHA=3a6c268b81dd465f663072846d7d54b1e2f10526fbfd0475824b0f40f4ca5e22 EFFECTIVE_SHA=3a6c268b81dd465f663072846d7d54b1e2f10526fbfd0475824b0f40f4ca5e22 BYTES=5759
+Cubic750IntegerMoments ORIGINAL_SHA=ea4dff372980f6ba71cbcc78c2402a13049a01b0e940459ac41a93eb3b3b8170 EFFECTIVE_SHA=ea4dff372980f6ba71cbcc78c2402a13049a01b0e940459ac41a93eb3b3b8170 BYTES=31216
+CubicPlain750Endpoint ORIGINAL_SHA=e9daa5002578fe0b151beee8d684419b3e1cc0788de2b7cbb96d1390e9bd3b46 EFFECTIVE_SHA=e9daa5002578fe0b151beee8d684419b3e1cc0788de2b7cbb96d1390e9bd3b46 BYTES=7727
+Cubic750RealMoments ORIGINAL_SHA=becb562bb5ce3a428bf7a8fed3d336f3a19595573123b4ec0060ee9d684b0501 EFFECTIVE_SHA=a266ab48736b5bdd3fcd5f1b0b9fdcce0792a548ec84aeebba621d77238e5b6b BYTES=6123
+CubicPlain750Polynomial ORIGINAL_SHA=d3b15e52a0b4f4b2760bcf90133c08c35c644bf59032657d538827d2265cc19f EFFECTIVE_SHA=84b89cc3aafc8f4c42e90769542e68516fcf85e4ffdd11d1c050876057727112 BYTES=7289
+CubicPlain750ConditionalAnalytic ORIGINAL_SHA=78b50e8c1279e12d690c02ed9795c6992e6c04b186216f6f90e3fa6b4ce3e73b EFFECTIVE_SHA=78b50e8c1279e12d690c02ed9795c6992e6c04b186216f6f90e3fa6b4ce3e73b BYTES=11559
+Composer ORIGINAL_SHA=1853ead130a8977f9d2ad3315db692732043b7a2eeda3403615a26d323713543 EFFECTIVE_SHA=1853ead130a8977f9d2ad3315db692732043b7a2eeda3403615a26d323713543 BYTES=4982
+OriginalRoot ORIGINAL_SHA=142914e92ba5489f8b13722c1d5c26579b8ed862adc16c2fbcf5ac9f5b2150d6 EFFECTIVE_SHA=142914e92ba5489f8b13722c1d5c26579b8ed862adc16c2fbcf5ac9f5b2150d6 BYTES=66508
+FrozenFileBytes ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=670189304
+START LeanDownload limit=105s
+LeanDownload ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=1723982068
+/tmp/tmp.E17PZV1oup/lean.tar.zst: OK
+START LeanUnpack limit=56s
+LeanUnpack ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=10252753454
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+START Cubic750IntegerMoments limit=30s
+'CubicMoment675Recurrence.progress_sq_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.progress_sq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Recurrence.translated_centered_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.compare_full_rect_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.bound_selected_with_rect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Integer.exact_boundary_sharp' does not depend on any axioms
+/tmp/tmp.E17PZV1oup/src/Cubic750IntegerMoments.lean:139:39: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.zero_add, Int.mul_zero] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.E17PZV1oup/src/Cubic750IntegerMoments.lean:150:33: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicMoment675Full.exact_rect_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Full.selected_rect_moment_le' depends on axioms: [propext, Quot.sound]
+'CubicMoment675Full.t675_selected_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Full.actual_simple_rect' does not depend on any axioms
+'CubicMoment675Full.actual_simple_filtered_rect' depends on axioms: [propext, Quot.sound]
+'CubicMoment675ActualColumns.grid_nodup' depends on axioms: [propext, Quot.sound]
+'CubicMoment675ActualColumns.valCol_inj' does not depend on any axioms
+'CubicMoment675ActualColumns.actual_cols_perm_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Cubic750IntegerMoments.0.CubicMoment675ActualColumns.sum_grid_filter' depends on axioms: [propext]
+'CubicMoment675ActualColumns.actual_injective_cols_moment_675' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicMoment675Normalized.normalized_integer_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicMoment675Normalized.normalized_injective_columns_675' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/tmp.E17PZV1oup/src/Cubic750IntegerMoments.lean:460:13: warning: This simp argument is unused:
+  Int.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_zero, Int.zero_add] at h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicFourthMoment.fourth_rec_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.fourth_rec_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.scaled_centered_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.exact_rect_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMoment.translated_numeric_check' does not depend on any axioms
+'CubicFourthMoment.rectangle_numeric_check' does not depend on any axioms
+'_private.Cubic750IntegerMoments.0.CubicFourthMomentBound.cap_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Cubic750IntegerMoments.0.CubicFourthMomentBound.cap_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicFourthMomentBound.width_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Cubic750IntegerMoments.0.CubicFourthMomentBound.cap_large' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicFourthMomentBound.rectangular_width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicFourthMomentBound.normalized_rect_example' does not depend on any axioms
+/tmp/tmp.E17PZV1oup/src/Cubic750IntegerMoments.lean:675:28: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicSelectedFourthMoment.selected_le_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSelectedFourthMoment.actual_cols_normalized_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750CenteredRows.translated_center_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750CenteredRows.centered_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750CenteredRows.centered_second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cubic750IntegerMoments ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=5047796526
+Cubic750IntegerMoments AXIOM_AUDITS=35 NO_AXIOMS=6 EXTRA_AXIOMS=[]
+START FormalConjecturesPin limit=55s
+From ssh://github.com/google-deepmind/formal-conjectures
+ * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+FormalConjecturesPin ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=357329298
+FC_PIN=9097e2f90e66d2f6244209cb1c07f7120d17ec53 MATHLIB_PIN=0df444a360eaa60ab8c11dca51a86af692955474 PLAUSIBLE_PIN=b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+START MathlibCache limit=265s
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+✔ [5/27] Built Cache.Cli (430ms)
+✔ [6/27] Built Cache.Lean (561ms)
+✔ [7/27] Built Cache.Cli:c.o (197ms)
+✔ [8/27] Built Cache.Infra (542ms)
+✔ [9/27] Built Cache.Lean:c.o (196ms)
+✔ [10/27] Built Cache.Infra:c.o (251ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (1.2s)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.6s)
+✔ [13/27] Built Cache.IO (1.8s)
+✔ [14/27] Built Cache.Hashing (1.1s)
+✔ [15/27] Built Cache.Hashing:c.o (538ms)
+✔ [16/27] Built Cache.IO:c.o (1.0s)
+✔ [17/27] Built Cache.Requests (2.6s)
+✔ [18/27] Built Cache.Marker (736ms)
+✔ [19/27] Built Cache.Marker:c.o (143ms)
+✔ [20/27] Built Cache.Query (936ms)
+✔ [21/27] Built Cache.Query:c.o (374ms)
+✔ [22/27] Built Cache.Warning (891ms)
+✔ [23/27] Built Cache.Warning:c.o (324ms)
+✔ [24/27] Built Cache.Requests:c.o (3.7s)
+✔ [25/27] Built Cache.Main (1.6s)
+✔ [26/27] Built Cache.Main:c.o (1.4s)
+✔ [27/27] Built cache:exe (880ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 3370 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/3370 = 0%, 9 KB/s], Decompressed: 0[KDownloaded: 100 file(s) [attempted 100/3370 = 2%, 923 KB/s], Decompressed: 28[KDownloaded: 219 file(s) [attempted 219/3370 = 6%, 749 KB/s], Decompressed: 28[KDownloaded: 325 file(s) [attempted 325/3370 = 9%, 464 KB/s], Decompressed: 28[KDownloaded: 431 file(s) [attempted 431/3370 = 12%, 1961 KB/s], Decompressed: 93[KDownloaded: 564 file(s) [attempted 564/3370 = 16%, 1733 KB/s], Decompressed: 93[KDownloaded: 674 file(s) [attempted 674/3370 = 20%, 566 KB/s], Decompressed: 93[KDownloaded: 787 file(s) [attempted 787/3370 = 23%, 432 KB/s], Decompressed: 93[KDownloaded: 906 file(s) [attempted 906/3370 = 26%, 3147 KB/s], Decompressed: 93[KDownloaded: 1022 file(s) [attempted 1022/3370 = 30%, 857 KB/s], Decompressed: 93[KDownloaded: 1152 file(s) [attempted 1152/3370 = 34%, 1728 KB/s], Decompressed: 93[KDownloaded: 1292 file(s) [attempted 1292/3370 = 38%, 1936 KB/s], Decompressed: 93[KDownloaded: 1415 file(s) [attempted 1415/3370 = 41%, 822 KB/s], Decompressed: 93[KDownloaded: 1545 file(s) [attempted 1545/3370 = 45%, 1050 KB/s], Decompressed: 353[KDownloaded: 1671 file(s) [attempted 1671/3370 = 49%, 1382 KB/s], Decompressed: 353[KDownloaded: 1787 file(s) [attempted 1787/3370 = 53%, 393 KB/s], Decompressed: 353[KDownloaded: 1924 file(s) [attempted 1924/3370 = 57%, 151 KB/s], Decompressed: 353[KDownloaded: 2040 file(s) [attempted 2040/3370 = 60%, 3693 KB/s], Decompressed: 353[KDownloaded: 2157 file(s) [attempted 2157/3370 = 64%, 529 KB/s], Decompressed: 353[KDownloaded: 2265 file(s) [attempted 2265/3370 = 67%, 334 KB/s], Decompressed: 353[KDownloaded: 2387 file(s) [attempted 2387/3370 = 70%, 702 KB/s], Decompressed: 353[KDownloaded: 2503 file(s) [attempted 2503/3370 = 74%, 360 KB/s], Decompressed: 353[KDownloaded: 2620 file(s) [attempted 2620/3370 = 77%, 8669 KB/s], Decompressed: 353[KDownloaded: 2750 file(s) [attempted 2750/3370 = 81%, 1271 KB/s], Decompressed: 353[KDownloaded: 2863 file(s) [attempted 2863/3370 = 84%, 365 KB/s], Decompressed: 353[KDownloaded: 2986 file(s) [attempted 2986/3370 = 88%, 396 KB/s], Decompressed: 353[KDownloaded: 3102 file(s) [attempted 3102/3370 = 92%, 1205 KB/s], Decompressed: 353[KDownloaded: 3215 file(s) [attempted 3215/3370 = 95%, 240 KB/s], Decompressed: 353[KDownloaded: 3344 file(s) [attempted 3344/3370 = 99%, 1129 KB/s], Decompressed: 353[KDownloaded: 3370 file(s) [attempted 3370/3370 = 100%, 1129 KB/s], Decompressed: 353[K
+Decompressed 3370 file(s)
+Already decompressed 3370 file(s)
+MathlibCache ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=80016657300
+PACKAGE mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PACKAGE plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+PACKAGE LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+PACKAGE importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+PACKAGE proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+PACKAGE aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+PACKAGE Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+PACKAGE batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+PACKAGE Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+START ConcreteLogEndpoint limit=30s
+'CubicConcreteLogEndpoint.exp_split_upper14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogEndpoint.real_log_lt_of_exp_neg_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogEndpoint.tangent_first_decimal_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicConcreteLogEndpoint.sample_q_log_lower750' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConcreteLogEndpoint ACTUAL_EXIT=0 TEE_EXIT=0 NANOSEC=4451953936
+ConcreteLogEndpoint AXIOM_AUDITS=4 NO_AXIOMS=0 EXTRA_AXIOMS=[]
+START Cubic750YoungProduct limit=42s
+/tmp/tmp.E17PZV1oup/src/Cubic750YoungProduct.lean:76:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.exp (-?x)
+in the target expression
+  C ≤ Real.exp (-3 / 5)
+
+v : ℝ
+hv : 0 ≤ v
+C : ℝ := 27 / 50
+C0 : 0 < C
+⊢ C ≤ Real.exp (-3 / 5)
+/tmp/tmp.E17PZV1oup/src/Cubic750YoungProduct.lean:83:36: error: Application type mismatch: The argument
+  e1
+has type
+  v ^ 2 / C - 1 + 1 ≤ Real.exp (v ^ 2 / C - 1)
+but is expected to have type
+  v ^ 2 / C - 1 + 1 ≤ Real.exp (C * (v ^ 2 / C - 1 + 1) / C - 1)
+in the application
+  mul_le_mul_of_nonneg_left e1
+/tmp/tmp.E17PZV1oup/src/Cubic750YoungProduct.lean:72:42: error: unsolved goals
+v : ℝ
+hv : 0 ≤ v
+C : ℝ := 27 / 50
+C0 : 0 < C
+hC : C ≤ Real.exp (-3 / 5)
+e1 : v ^ 2 / C - 1 + 1 ≤ Real.exp (v ^ 2 / C - 1)
+lin : v ^ 2 ≤ C * Real.exp (v ^ 2 / C - 1)
+e2 : C * Real.exp (v ^ 2 / C - 1) ≤ Real.exp (-3 / 5) * Real.exp (v ^ 2 / C - 1)
+sq : v ^ 2 ≤ Real.exp ((v ^ 2 / C - 8 / 5) / 2) ^ 2
+h : Real.exp ((v ^ 2 / (27 / 50) - 8 / 5) / 2) < v
+⊢ False
+'Cubic750YoungProduct.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.weighted_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.exp_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic750YoungProduct.product_discount' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Cubic750YoungProduct ACTUAL_EXIT=1 TEE_EXIT=0 NANOSEC=5504146904
+
+Exited with code exit status 1

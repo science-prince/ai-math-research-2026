@@ -1,0 +1,50 @@
+import Init
+namespace Cubic590RealJointV3Local
+open Lean.Grind Std
+attribute [local instance] Lean.Grind.Semiring.natCast
+variable {F : Type} [Field F] [LE F] [LT F] [LawfulOrderLT F] [IsLinearOrder F] [OrderedRing F]
+
+private theorem sum_scale {I : Type} (xs : List I) (g : I→F) (c : F) :
+    (xs.map (fun i=>c*g i)).sum=c*(xs.map g).sum := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.sum_nil,Semiring.mul_zero]
+  | cons i is ih => simp only [List.map_cons,List.sum_cons,ih,Semiring.mul_add]
+
+private theorem sum_additive {I : Type} (xs : List I) (f g : I→F) :
+    (xs.map (fun i=>f i+g i)).sum=(xs.map f).sum+(xs.map g).sum := by
+  induction xs with
+  | nil => simp only [List.map_nil,List.sum_nil,Semiring.add_zero]
+  | cons i is ih =>
+    simp only [List.map_cons,List.sum_cons,ih]
+    grind only
+
+theorem original_left_shape_is_not_definitional (x y z T μ : F)
+    (mp : 0≤μ) (h : x+y+z≤T) : μ*(x+(y+z))≤μ*T := by
+  fail_if_success exact OrderedRing.mul_le_mul_of_nonneg_left h mp
+  simpa only [← Semiring.add_assoc] using OrderedRing.mul_le_mul_of_nonneg_left h mp
+
+theorem actual_right_grouped_sum_interface {I : Type} (xs : List I) (row v : I→F)
+    (ca cb K N rcap ccap J : F) (K0 : 0≤K)
+    (rB : (xs.map row).sum≤N*rcap)
+    (cB : ca*(xs.map v).sum+cb*(xs.map (fun i=>(v i)^2)).sum≤N*ccap) (re : rcap+ccap=J) :
+    (xs.map (fun i=>(K/2)*(row i+(ca*v i+cb*(v i)^2)))).sum≤((K*N)/2)*J := by
+  have b : (xs.map row).sum+(ca*(xs.map v).sum+cb*(xs.map (fun i=>(v i)^2)).sum)≤N*J := by
+    calc
+      _ ≤ N*rcap+N*ccap := OrderedAdd.add_le_add rB cB
+      _ = N*(rcap+ccap) := (Semiring.mul_add N rcap ccap).symm
+      _ = N*J := by rw [re]
+  rw [sum_scale,sum_additive,sum_additive,sum_scale,sum_scale]
+  have scale_nonneg : 0≤K/2 := by
+    rw [Field.div_eq_mul_inv]
+    exact OrderedRing.mul_nonneg K0 (Preorder.le_of_lt
+      (Field.IsOrdered.inv_pos_iff.mpr (by grind only : (0:F)<2)))
+  calc
+    (K/2)*((xs.map row).sum+(ca*(xs.map v).sum+cb*(xs.map (fun i=>(v i)^2)).sum))
+        ≤ (K/2)*(N*J) := OrderedRing.mul_le_mul_of_nonneg_left b scale_nonneg
+    _ = ((K*N)/2)*J := by
+      simp only [Field.div_eq_mul_inv]
+      grind only
+
+#print axioms original_left_shape_is_not_definitional
+#print axioms actual_right_grouped_sum_interface
+end Cubic590RealJointV3Local

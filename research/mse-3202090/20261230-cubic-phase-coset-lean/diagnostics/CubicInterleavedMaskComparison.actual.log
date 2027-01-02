@@ -1,0 +1,5 @@
+{"kind":"table","moduli":139,"nonempty":130,"scalarNonempty":5026,"scalarWitnesses":59252,"precomputeMs":97.72602800000001,"note":"fixed seeds; timings exclude constructing/verifying them"}
+{"J":12813429,"w":64,"bits":2560,"rejectedOnlyByLocalRows":2538,"scalarMs":1.3987489999999525,"packedMs":0.3685339999999542,"exact":true,"sha":"093a544465678f3b0bfa35b828b1de2755c4b6d1102cc127fda19ffb1dc9f124"}
+{"J":0,"w":512,"bits":20480,"rejectedOnlyByLocalRows":20340,"scalarMs":1.1399699999999484,"packedMs":0.54954900000007,"exact":true,"sha":"364a33835fe3703130034ef9d81f9f653d2a30fd7403be33bcd9dfb39f0f51db"}
+{"J":6023417,"w":4096,"bits":163840,"rejectedOnlyByLocalRows":162829,"scalarMs":6.629685999999992,"packedMs":8.247850999999969,"exact":true,"sha":"9fa2ed8ea15284b7b7ebc29c217bac153b2e17d012f35835a35ef7d43740c744"}
+{"J":7205545,"w":32768,"bits":1310720,"rejectedOnlyByLocalRows":1302513,"scalarMs":39.43904900000007,"packedMs":323.53392600000006,"exact":true,"sha":"eb24e5559f00db57a584b7c01acc221e40ccdd4743abdef55bdc4f86b9eb00d7"}

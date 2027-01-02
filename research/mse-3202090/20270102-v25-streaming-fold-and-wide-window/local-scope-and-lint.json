@@ -1,0 +1,122 @@
+{
+  "actual": {
+    "v21-half-direct32.j2.v1": {
+      "measured": {
+        "cpu_system_s": 3.991372,
+        "cpu_user_s": 36.732265,
+        "elapsed_s": 40.744466257005115,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 6001280,
+        "peak_rss_kib_sampled": 4165808,
+        "peak_rss_kib_wait": 4165604,
+        "rss_samples": 161,
+        "signal": null,
+        "source": "V21HalfDirect32.lean",
+        "timeout_s": 95
+      },
+      "source_sha256": "6a517d4272522f39002d7a0d3b2e2dada974516ecfe14e3de6cc7b9cae5ccccd"
+    },
+    "v21-half-legacy32.j2.v1": {
+      "measured": {
+        "cpu_system_s": 6.871311,
+        "cpu_user_s": 36.652999,
+        "elapsed_s": 43.533391780991224,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 5629252,
+        "peak_rss_kib_sampled": 4528172,
+        "peak_rss_kib_wait": 4527988,
+        "rss_samples": 173,
+        "signal": null,
+        "source": "V21HalfLegacy32.lean",
+        "timeout_s": 95
+      },
+      "source_sha256": "6072f627ea2c38d3a1e5d8a8f351216360e2642284be64c40d75f8730354e38e"
+    },
+    "v23-wide327680-late.j2.v1": {
+      "measured": {
+        "cpu_system_s": 5.506775,
+        "cpu_user_s": 27.130634,
+        "elapsed_s": 31.853890878002858,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 4393544,
+        "peak_rss_kib_sampled": 5497864,
+        "peak_rss_kib_wait": 5497504,
+        "rss_samples": 126,
+        "signal": null,
+        "source": "V23Wide327680Late.lean",
+        "timeout_s": 100
+      },
+      "source_sha256": "588d75af3847edf7f4f04eba5303b8dad7902cbb4e43f43e68b3937f23663ced"
+    },
+    "v25-fold-scan32.j2.v1": {
+      "measured": {
+        "cpu_system_s": 2.17162,
+        "cpu_user_s": 19.588764,
+        "elapsed_s": 22.588565897996887,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 6515576,
+        "peak_rss_kib_sampled": 3683188,
+        "peak_rss_kib_wait": 3682868,
+        "rss_samples": 90,
+        "signal": null,
+        "source": "V25FoldScan32.lean",
+        "timeout_s": 100
+      },
+      "source_sha256": "ebbe6f289d8f0ec97a2c40971615e8de342e0d941b73658ee8945fa9b3421634"
+    },
+    "v25-stream-fold-sound.j2.v2": {
+      "measured": {
+        "cpu_system_s": 1.08922,
+        "cpu_user_s": 2.00247,
+        "elapsed_s": 3.006979935991694,
+        "exit": 0,
+        "external_stop": null,
+        "local_diagnostic_threads": 2,
+        "min_machine_avail_kib": 8307832,
+        "peak_rss_kib_sampled": 1891900,
+        "peak_rss_kib_wait": 1905600,
+        "rss_samples": 12,
+        "signal": null,
+        "source": "FastFoldStreamDraft.lean",
+        "timeout_s": 45
+      },
+      "source_sha256": "d20fc9226f6cc07b392f3caaae2e8b31f556fb0793f7175bc9424c6ff8aaf4f5"
+    }
+  },
+  "candidate": {
+    "base": "FiniteH2.v19-inline-262144.lean",
+    "base_sha256": "1071285ed65aade48fd2a51b01667c81132ffa373fda2762753f89f29648e5cc",
+    "exact_original_window_section_unchanged": true,
+    "folded_marks_unchanged_in_number_and_values": 650,
+    "scope": "source build only, pending exact-parent, original lint and original stock",
+    "sha256": "6264c677e003f3335fdb97e7b985c68b7787406c238f5fc1645fc279ae690799",
+    "source": "FiniteH2.v25-streaming-fold-262144.lean",
+    "source_bytes": 1788467
+  },
+  "original_lint_only": {
+    "errors": [],
+    "file": "proofs/mse-3202090.R1.H2.R3.H1.R1.H2.lean",
+    "imports": "OMAReductions.R_mse_3202090_R1_H2_R3_H1_R1",
+    "kind": "open",
+    "needsReduction": "mse-3202090.R1.H2.R3.H1.R1",
+    "ok": true,
+    "polarity": "proof",
+    "prerequisite": "reductions/mse-3202090.R1.H2.R3.H1.R1.lean",
+    "problem": "mse-3202090.R1.H2.R3.H1.R1.H2",
+    "target": "OMA.R_mse_3202090_R1_H2_R3_H1_R1.H2",
+    "theorem": "OMA.solution",
+    "type": "step"
+  },
+  "scopes": {
+    "streaming": "same 32 real folded words, 77330 half-image cells, no complete official stock timing",
+    "wider": "one typed 327680-wide held-out window starting 7536640, 120 phases, 1930 exact rows"
+  }
+}

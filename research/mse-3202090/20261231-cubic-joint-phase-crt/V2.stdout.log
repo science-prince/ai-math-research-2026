@@ -1,0 +1,70 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+b218f612961f75d3db2d5085ce5dd91c0a83e719cb611a68f4fd539a2e4df3ad
+'CubicPhaseTile.tile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.grid_mod_period' depends on axioms: [propext]
+'CubicPhaseTile.one_factor_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPhaseTile.shifted_first_word' depends on axioms: [propext]
+<stdin>:259:2: error: Tactic `contradiction` failed
+
+P : JoinPacket
+p m J w fuel j : Nat
+tables : P.tables.all tableReady = true
+ok : packetReady P = true
+B :
+  (decide (J % P.modulus + j < P.modulus * 2 ^ fuel) && (bitsOf id P.killed).testBit ((J + j) % P.modulus) &&
+      decide (j < w)) =
+    true
+hm : m % 6 = 2 ∨ m % 6 = 4
+H : p ^ 3 + (25 + 24 * (J + j)) = (25 + 24 * (J + j)) ^ m + p
+PD : (P.tables.all fun t => decide (t.ell ∣ P.modulus)) = true
+PP : (P.killed.all fun j => decide (j < P.modulus) && joint P.tables (25 + 24 * j) == 0) = true
+bit : (bitsOf id P.killed).testBit ((J + j) % P.modulus) = true
+v : Nat
+G : Nat.testBit 0 (m % 120) = true
+hv : v ∈ P.killed
+EV : id v = (J + j) % P.modulus
+Ev : v = (J + j) % P.modulus
+E : (25 + 24 * (J + j)) % P.modulus = (25 + 24 * v) % P.modulus
+EQ : joint P.tables (25 + 24 * (J + j)) = joint P.tables (25 + 24 * v)
+Z : joint P.tables (25 + 24 * v) = 0
+⊢ False
+time: 1ms
+time: 0ms
+time: 3ms
+time: 1ms
+time: 2ms
+time: 2ms
+time: 1ms
+<stdin>:353:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (25 + 24 * j) % 65
+in the target expression
+  j % 65 ∈ pairPacket.killed
+
+case hq
+p m j : Nat
+h : j % 65 ∈ pairPacket.killed
+hm : m % 6 = 2 ∨ m % 6 = 4
+E : (25 + 24 * j) % 65 = (25 + 24 * (j % 65)) % 65
+⊢ (25 + 24 * j) % 65 = 8 ∨ (25 + 24 * j) % 65 = 57
+'CubicJointPhaseWheel.localWord_keeps' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.readTable_exact' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.joint_good_bit' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.joint_periodic' depends on axioms: [propext]
+'CubicJointPhaseWheel.joint_transfer_sound' depends on axioms: [propext, sorryAx, Quot.sound]
+'CubicJointPhaseWheel.t5Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.t7Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.t13Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.t37Ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.pairPacketReady' depends on axioms: [propext]
+'CubicJointPhaseWheel.triplePacketReady' depends on axioms: [propext]
+'CubicJointPhaseWheel.quadPacketReady' depends on axioms: [propext]
+'CubicJointPhaseWheel.pair_tables_ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.triple_tables_ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.quad_tables_ready' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.pair_fixed_classes' does not depend on any axioms
+'CubicJointPhaseWheel.reachable_at_checked_period' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.pair65_no_even' depends on axioms: [propext, Quot.sound]
+'CubicJointPhaseWheel.pair_packet_direct' depends on axioms: [propext, sorryAx, Quot.sound]
+EXIT=1
+ELAPSED=21.626

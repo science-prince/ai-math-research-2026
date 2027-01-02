@@ -1,0 +1,47 @@
+import Init
+namespace Cubic590Numeric
+def A : Rat := 27591/10000
+def ca : Rat := 69/20
+def cb : Rat := 193/100
+
+def T : Rat := 590
+def x0 : Rat := 159503/25000
+def m0 : Rat := 10856
+def K0 : Rat := 9546
+def MR : Rat := 35
+def c0 : Rat := 1451/200
+def r0 : Rat := 53301/10000
+def s0 : Rat := 1297/10000
+def rho : Rat := 279/20
+def mu : Rat := 11/20
+def aStar : Rat := 906/125
+def ell : Rat := 1503/500
+def gp : Rat := 407/1000
+def sigma : Rat := 719/800
+def rPlus : Rat := r0+1/x0
+def sPlus : Rat := s0+5/m0
+def Q0 : Rat := rPlus*sPlus*c0/5
+def wHalf : Rat := c0*(r0+sPlus/x0)/2
+def D0 : Rat := (MR+1)/(3*(MR-1))
+def E0 : Rat := MR/(2*(MR-1))+sPlus/(2*(MR-1))
+
+
+end Cubic590Numeric
+namespace Cubic590B1Audit
+open Cubic590Numeric
+
+theorem geometry_signs_and_ceilings :
+    0<x0 ∧ 6<c0 ∧ 0<r0 ∧ 0<s0 ∧ 0<rPlus ∧ 0<sPlus ∧
+    0<ca ∧ 0<cb ∧ 30<m0*x0 ∧ 5/c0<r0*s0 ∧
+    rPlus<6 ∧ sPlus<1 ∧ 193*(rPlus*sPlus*c0)<1000 := by decide +kernel
+
+theorem radius_and_error_strict_constants :
+    1<rho ∧ (880/1600:Rat)=mu ∧ (3/2:Rat)*x0>4647/500 ∧
+    4<x0 ∧ mu*5*(263549/100000)<aStar ∧
+    (67/10:Rat)/m0<1-aStar/c0 ∧
+    (5:Rat)*gp*6<13 ∧ aStar+3+(2+3/2-67/10)*x0<0 := by decide +kernel
+
+end Cubic590B1Audit
+
+#print axioms Cubic590B1Audit.geometry_signs_and_ceilings
+#print axioms Cubic590B1Audit.radius_and_error_strict_constants

@@ -1,0 +1,5 @@
+3f0da12e7ec3b2e38f1fdab6ff05d30f0405eddc1288ca4fb29c0ff9f66197ca  -
+'Cubic645BCastFixtures.centered_nat_bound_cast' depends on axioms: [propext]
+'Cubic645BCastFixtures.quantile_nat_abs_cast' depends on axioms: [propext]
+'Cubic645BCastFixtures.joint_phase_cast' depends on axioms: [propext, Quot.sound]
+EXIT=0 WALL_NS=847743356

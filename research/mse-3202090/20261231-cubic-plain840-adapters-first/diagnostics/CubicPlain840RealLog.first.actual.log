@@ -1,0 +1,17 @@
+CubicPlain840RealLog.lean:27:40: error: Application type mismatch: The argument
+  hx
+has type
+  0 ≤ x
+of sort `Prop` but is expected to have type
+  ℝ
+of sort `Type` in the application
+  Real.pow_div_factorial_le_exp hx
+'CubicPlain840RealLog.realLogLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.realExpTermLaw' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.log_K0_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.log_rho_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.rho_exp_scale_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.gamma_exp_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.actual_factorial_correction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.smallRadius_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPlain840RealLog.smallRadius_second' depends on axioms: [propext, Classical.choice, Quot.sound]

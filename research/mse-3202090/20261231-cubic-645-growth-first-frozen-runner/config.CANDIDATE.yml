@@ -1,0 +1,27 @@
+version: 2.1
+jobs:
+  cubic_645_growth_first:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: large
+    steps:
+      - checkout
+      - run:
+          name: "645 post-754: gate Growth and exact downstream chain"
+          no_output_timeout: 4m
+          command: |
+            set -o pipefail
+            d=ci/deeper-645-growth-first-20261231/verdicts
+            mkdir -p "$d"
+            timeout --signal=TERM --kill-after=2s 443s bash ci/deeper-645-growth-first-20261231/run.sh 2>&1 | tee "$d/whole.console.log"
+      - store_artifacts:
+          path: ci/deeper-645-growth-first-20261231/verdicts
+workflows:
+  deeper-645-growth-first-oneoff:
+    jobs:
+      - cubic_645_growth_first:
+          filters:
+            branches:
+              only: ci/deeper-mathlib-20261230
+            tags:
+              ignore: /.*/

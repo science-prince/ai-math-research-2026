@@ -1,0 +1,45 @@
+INPUT_SHA256=0de37ab032c6c91537c5655bfc8d7eeb6968f05b1b1e77ccccfbd3a362b86a65
+'Cubic645Quantile.floorPrefix_eq_rangeSum' depends on axioms: [propext]
+'Cubic645Quantile.floorPrefix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.floorPrefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.six_strip_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.prefixCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.prefix_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.deficit_succ' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.support_integral' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.twice_deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.cap_sum_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.cap_sum_ge_floorPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:278:4: error: unsolved goals
+case pos
+r a : Nat
+ha : a < r
+x : Nat
+xs : List Nat
+ih : (∀ (x : Nat), x ∈ xs → x < r) → List.count a (List.map (fun x => r - 1 - x) xs) = List.count (r - 1 - a) xs
+bounds : ∀ (x_1 : Nat), x_1 ∈ x :: xs → x_1 < r
+h1 : x < r
+ht : ∀ (z : Nat), z ∈ xs → z < r
+e : x = r - 1 - a
+e' : r - 1 - x = a
+⊢ r - 1 - (r - 1 - a) = a
+<stdin>:279:14: warning: This simp argument is unused:
+  e'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:327:45: error: Type mismatch
+  List.length_map
+has type
+  ∀ (f : ?m.55 → ?m.56), (List.map f ?m.57).length = List.length ?m.57
+but is expected to have type
+  (reflect r p).length = p.length
+'Cubic645SelectedStrips.fst_count_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.injected_projection_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.reflect_cap' depends on axioms: [propext, sorryAx, Quot.sound]
+'Cubic645SelectedStrips.reflect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.strip_upper_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645SelectedStrips.actual_strip_two_sided' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ACTUAL_EXIT=1 NANOSEC=5107331222

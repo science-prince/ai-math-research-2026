@@ -1,0 +1,88 @@
+import CubicEvenPrimitiveOrder
+namespace CubicEvenOrderMasks
+open CubicEvenPrimitiveOrder
+
+theorem power_one_at_gcd_of_periods {p q u v : Nat} (hp : 1<p)
+    (hu : q^u%p=1) (hv : q^v%p=1) : q^(u.gcd v)%p=1 := by
+  induction u using Nat.strongRecOn generalizing v with
+  | ind u ih =>
+    by_cases hz : u=0
+    · subst u
+      simpa only [Nat.gcd_zero_left] using hv
+    · rw [Nat.gcd_rec]
+      have hr := power_residue_reduces (n:=u) (t:=v) hp hu
+      have h' : q^(v%u)%p=1 := hr.symm.trans hv
+      exact ih (v%u) (Nat.mod_lt v (Nat.pos_of_ne_zero hz)) h' hu
+
+theorem gcd_only_needs_base_residue (r q : Nat) : r.gcd (q%r) = r.gcd q := by
+  calc
+    r.gcd (q%r) = (q%r).gcd r := Nat.gcd_comm _ _
+    _ = r.gcd q := (Nat.gcd_rec r q).symm
+
+/-- The opaque lookup can be a reusable table.  At run time this helper uses
+    no modular power: it computes q mod r, activated divisibility, and the
+    gcd index into the prevalidated row. -/
+def orderAuxMask (r q m f : Nat) (lookup : Nat → Nat → Bool) : Bool :=
+  let a := q%r
+  let n := m-1
+  if n%r=0 ∧ r.gcd a=1 then lookup a (n.gcd f) else true
+
+theorem orderAux_lookup_pos_index {r q f : Nat} (hr : 1<r) (hf : 0<f) (n : Nat) :
+    q%r<r ∧ n.gcd f≤f :=
+  ⟨Nat.mod_lt _ (by omega), Nat.gcd_le_right n hf⟩
+
+/-- With an odd exponent phase, only odd divisors of the common period can
+    ever index the table. No even-exponent cells need to be certified. -/
+theorem gcd_index_is_odd_divisor (n f : Nat) (hn : n%2=1) :
+    n.gcd f ∣ f ∧ (n.gcd f)%2=1 := by
+  refine ⟨Nat.gcd_dvd_right n f,?_⟩
+  by_cases h : (n.gcd f)%2=1
+  · exact h
+  · have he : 2∣n.gcd f := Nat.dvd_of_mod_eq_zero (by omega)
+    have hx := Nat.mod_eq_zero_of_dvd (Nat.dvd_trans he (Nat.gcd_dvd_left n f))
+    omega
+
+/-- Two independent readiness facts are the base-row's known period and the
+    correctness of its stored truth values.  No assumption that a test
+    passes is made; a false read is an obstruction. -/
+theorem orderAuxMask_sound {p q m r f : Nat} (lookup : Nat → Nat → Bool)
+    (hq : 1<q) (hpq : q<p) (hm : 2≤m) (he : m%2=0)
+    (hcop : p.gcd q=1) (heq : p^3-p=q^m-q) (hfermat : q^(p-1)%p=1)
+    (hr : 1<r) (hf : 0<f)
+    (periodReady : (q%r)^f%r=1)
+    (rowReady : ∀ k, k∣f → k%2=1 → lookup (q%r) k = (((q%r)^k%r)==1)) :
+    orderAuxMask r q m f lookup=true := by
+  unfold orderAuxMask
+  dsimp only
+  by_cases H : (m-1)%r=0 ∧ r.gcd (q%r)=1
+  · rw [if_pos H]
+    have hd : r∣m-1 := Nat.dvd_of_mod_eq_zero H.1
+    have hc : r.gcd q=1 := by simpa only [gcd_only_needs_base_residue] using H.2
+    have HP := aux_residue_when_dvd_period hq hpq hm he hcop heq hfermat hr hd hc
+    rw [Nat.pow_mod] at HP
+    have J := power_one_at_gcd_of_periods hr HP periodReady
+    have oddn : (m-1)%2=1 := by omega
+    have I := gcd_index_is_odd_divisor (m-1) f oddn
+    rw [rowReady _ I.1 I.2, beq_iff_eq]
+    exact J
+  · rw [if_neg H]
+
+/-- Chosen one-row diagnostic, not a search: raw cubic image at 17 accepts the
+    base/exponent (73,52) via residue 13, but the linked mask rejects it. -/
+theorem seventeen_strict_fixture :
+    ((73:Nat)%17)^16%17=1 ∧ (17:Nat)∣52-1 ∧
+    ((13:Nat)^3-13)%17=((73:Nat)^52-73)%17 ∧
+    orderAuxMask 17 73 52 16 (fun a k => (a^k%17)==1)=false := by decide
+
+theorem lookup_requires_enabled_phase_fixture :
+    orderAuxMask 17 73 50 16 (fun _ _ => false)=true ∧
+    orderAuxMask 17 170 52 16 (fun _ _ => false)=true := by decide
+
+end CubicEvenOrderMasks
+#print axioms CubicEvenOrderMasks.power_one_at_gcd_of_periods
+#print axioms CubicEvenOrderMasks.gcd_only_needs_base_residue
+#print axioms CubicEvenOrderMasks.orderAux_lookup_pos_index
+#print axioms CubicEvenOrderMasks.gcd_index_is_odd_divisor
+#print axioms CubicEvenOrderMasks.orderAuxMask_sound
+#print axioms CubicEvenOrderMasks.seventeen_strict_fixture
+#print axioms CubicEvenOrderMasks.lookup_requires_enabled_phase_fixture

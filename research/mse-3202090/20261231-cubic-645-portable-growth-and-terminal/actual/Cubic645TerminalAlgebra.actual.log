@@ -1,0 +1,4 @@
+'Cubic645TerminalAlgebra.legacy_gap_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TerminalAlgebra.log_factor_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645TerminalAlgebra.terminal_from_exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0 WALL_NS=2354435739

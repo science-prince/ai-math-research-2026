@@ -1,0 +1,65 @@
+import CubicVerifiedRoots
+import Cubic590Weight
+
+namespace Cubic590WeightedCoefficient
+open Lean.Grind CubicBivariateTaylor CubicDeterminantConstants
+attribute [local instance] Lean.Grind.Semiring.natCast
+variable {F J : Type} [Field F]
+
+theorem pair_degree_sum_590 {n D C : Nat} (ds cs : List Nat)
+    (hd : ds∈degreeCompositions n D) (hc : cs∈degreeCompositions n C)
+    (inj : Function.Injective (fun i : Fin n => (degAt ds i,degAt cs i))) :
+    719*n^2≤1600*D+880*n*C+800*n := by
+  let ps := (List.finRange n).map (fun i =>(degAt ds i,degAt cs i))
+  have pd : ps.Nodup := by
+    rw [List.nodup_iff_pairwise_ne,List.pairwise_map]
+    exact (List.nodup_iff_pairwise_ne.mp (List.nodup_finRange n)).imp (fun h e=>h (inj e))
+  have b := Cubic590Weight.distinct_pairs_gap590 ps pd
+  obtain ⟨dl,dv⟩ := (mem_degreeCompositions n D ds).mp hd
+  obtain ⟨cl,cv⟩ := (mem_degreeCompositions n C cs).mp hc
+  simpa only [ps,List.length_map,List.length_finRange,List.map_map,Function.comp_def,
+    degree_vector_list n ds dl,degree_vector_list n cs cl,dv,cv] using b
+
+theorem bivariate_term_zero_590 {n D C : Nat} (det : (Fin n → J → F) → F)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : J→F) (ds cs : List Nat)
+    (hd : ds∈degreeCompositions n D) (hc : cs∈degreeCompositions n C)
+    (low : 1600*D+880*n*C+800*n<719*n^2)
+    (alt : ∀ M : Fin n→J→F, ∀ i j, i≠j → (∀ t, M i t=M j t) → det M=0)
+    (scale : ∀ M : Fin n→J→F, ∀ w : Fin n→F,det M=0 → det (scaleSeriesRows w M)=0) :
+    det (bivariateRows m a b k z r ds cs)=0 := by
+  unfold bivariateRows
+  apply scale
+  apply Classical.byContradiction
+  intro hz
+  have inj : Function.Injective (fun i : Fin n =>(degAt ds i,degAt cs i)) := by
+    intro i j e
+    apply Classical.byContradiction
+    intro neq
+    apply hz
+    apply alt _ _ _ neq
+    intro t
+    have e0 : degAt ds i=degAt ds j := congrArg Prod.fst e
+    have e1 : degAt cs i=degAt cs j := congrArg Prod.snd e
+    simp only [normalizedBivariateRows,e0,e1]
+  exact Nat.not_lt_of_le (pair_degree_sum_590 ds cs hd hc inj) low
+
+
+theorem finiteBivarCoefficient_zero_590 {n : Nat} (det : (Fin n → J → F) → F)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : J→F) (D C : Nat)
+    (low : 1600*D+880*n*C+800*n<719*n^2)
+    (alt : ∀ M : Fin n→J→F, ∀ i j, i≠j → (∀ t, M i t=M j t) → det M=0)
+    (scale : ∀ M : Fin n→J→F, ∀ w : Fin n→F,det M=0 → det (scaleSeriesRows w M)=0) :
+    finiteBivarCoefficient det m a b k z r D C=0 := by
+  unfold finiteBivarCoefficient
+  apply sum_of_zero_terms
+  intro ds hd
+  apply sum_of_zero_terms
+  intro cs hc
+  exact bivariate_term_zero_590 det m a b k z r ds cs hd hc low alt scale
+
+
+#print axioms pair_degree_sum_590
+#print axioms bivariate_term_zero_590
+#print axioms finiteBivarCoefficient_zero_590
+
+end Cubic590WeightedCoefficient

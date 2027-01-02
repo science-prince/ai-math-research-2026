@@ -1,0 +1,2 @@
+'CubicRankedWholeGrid.packets_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicRankedWholeGrid.closes_live_window' depends on axioms: [propext, Classical.choice, Quot.sound]

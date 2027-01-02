@@ -1,0 +1,6 @@
+Q 1000000000 T 1000 endpoint m 13805 counts [2299, 2299] 4598 threshold*(10^7) strictly between 138063023563 138063023564
+Q 10000000000 T 215443469/100000 endpoint m 33060 counts [5508, 5508] 11016 threshold*(10^7) strictly between 330615555125 330615555126
+exact interval rows SHA256 6a2d0746f7225dfc2da7494c4d736771d154c415fe6440e320cc225c404850ee
+independent exact exponential comparisons [1000000000, 13805, [[14, 13802, 2299], [16, 13804, 2299]]]
+independent exact exponential comparisons [10000000000, 33060, [[14, 33056, 5508], [16, 33058, 5508]]]
+interval hash 1faad7998b5869dfcd21814b8ba3b670c8ea4b733ba4080d13ee500f1bf1437b

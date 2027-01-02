@@ -1,0 +1,17 @@
+VERIFIED_EXISTING_PREFIX=35 AUDITS=713
+ACTUAL_LOCAL_CONTINUATION_STAGE=SameMinorWeighted
+START_LEAN_MODULE=Cubic590Growth TIME_CAP=38.000s EXPECTED_AUDITS=2
+{"module": "Cubic590Growth", "exit": 0, "timed_out": false, "nanoseconds": 10528849232, "raw_bytes": 200, "raw_sha256": "683018d04ac5b8aa25367cd4181fbea08a5e5dde75c446e6fb7eb71a2a0df3dd", "olean_bytes": 770984, "audit_lines": 2, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Terminal"}
+START_LEAN_MODULE=Cubic590Geometry TIME_CAP=24.000s EXPECTED_AUDITS=1
+{"module": "Cubic590Geometry", "exit": 0, "timed_out": false, "nanoseconds": 7031075214, "raw_bytes": 103, "raw_sha256": "78f25e0b83687afa94bd98bc1aa44e587be3c318718111bdec32c02ee2d4956d", "olean_bytes": 494592, "audit_lines": 1, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": [], "emitted_error": false, "accepted": true, "stage": "Terminal"}
+START_LEAN_MODULE=Cubic590GeometryBudget TIME_CAP=38.000s EXPECTED_AUDITS=6
+{"module": "Cubic590GeometryBudget", "exit": 1, "timed_out": false, "nanoseconds": 8049594905, "raw_bytes": 803, "raw_sha256": "549927eeb6ffd8e231fd1af123375784db43162a0aac586750a7d12e009d49f3", "olean_bytes": 0, "audit_lines": 6, "missing_named_targets": [], "command_count_matches": true, "mismatch": [], "duplicate": false, "extra_axioms": ["sorryAx"], "emitted_error": true, "accepted": false, "stage": "Terminal"}
+Cubic590GeometryBudget.lean:91:34: error: failed to prove positivity/nonnegativity/nonzeroness
+Cubic590GeometryBudget.lean:151:26: error: `ring_nf` made no progress on the goal
+'Cubic590GeometryBudget.width_div_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.width_over_K_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.first_radius_scale' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.density_and_column_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.error_secondG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic590GeometryBudget.denominator_debt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CONTINUATION_STOPPED_AT=Cubic590GeometryBudget REASON=actual-Lean-or-audit-gate

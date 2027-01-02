@@ -1,0 +1,161 @@
+import CubicVerifiedRoots
+import Cubic590WeightedCoefficient
+
+namespace Cubic590WeightedMajorant
+
+open Lean.Grind Std CubicDeterminantElimination CubicDeterminantListLaws CubicNumericActualDet
+open CubicFactorialCauchy CubicCompositionCauchy CubicActualCauchyCoefficient CubicBivariateTaylor
+open CubicCompletePermutations (completePerms)
+open CubicDeterminantConstants (fac degreeCompositions degAt taylorRowWeight)
+open CubicFiniteMagnitude CubicActualMajorant CubicMagnitudeLimit CubicExponentialCentering
+open CubicSyntheticRoots (numericDet)
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+variable {F : Type} [Field F]
+
+theorem actual_bivariate_complete_determinant_zero_590 {n : Nat}
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F) (D C : Nat)
+    (two : (2:F)≠0)
+    (low : 1600*D+880*n*C+800*n<719*n^2) :
+    CubicBivariateTaylor.finiteBivarCoefficient
+      (fun M=>CubicSyntheticRoots.numericDet M (completeChoices F n)) m a b k z r D C=0 := by
+  apply Cubic590WeightedCoefficient.finiteBivarCoefficient_zero_590 _ _ _ _ _ _ _ _ _ low
+  · intro M i j ne e
+    exact complete_numeric_det_equal_rows M i j ne two e
+  · intro M v hv
+    exact complete_numeric_det_row_scaled_zero v M hv
+
+theorem merged_coefficient_zero_below_gap_590 {n : Nat} (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (D C : Nat) (hnat : Function.Injective fun x : Nat=>(x:F))
+    (two : (2:F)≠0) (low : 1600*D+880*n*C+800*n<719*n^2) :
+    mergedCoefficient m a b k z r D C=0 := by
+  rw [←finite_coeff_eq_merged m a b k z r D C hnat]
+  exact actual_bivariate_complete_determinant_zero_590
+    m a b k z r D C two low
+
+variable {E : Type} [Field E] [LE E] [LT E] [LawfulOrderLT E] [IsLinearOrder E] [OrderedRing E]
+
+def gapWeight590 (n d c : Nat) : Nat := 1600*d+880*n*c
+def gapThreshold590 (n : Nat) : Nat := 719*n^2-800*n
+
+theorem term_weight_exact_590 {n : Nat} (mag : F→E) (hm : Magnitude mag)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F) (q : E)
+    (p : CubicPermutationWindow.SignedPermutation n) (d c : Nat) :
+    q^(gapWeight590 n d c)*mag (exposedTerm m a b k z r p d c) =
+      (prefNorm mag m k z p*(q^1600)^((List.finRange n).map k).sum*
+        shift ((List.finRange n).map k).sum (ecoef (q^1600*argNorm mag a z p)) d)*
+      ecoef (q^(880*n)*argNorm mag b r p) c := by
+  simp only [gapWeight590,Semiring.pow_add,integer_power_mul q 1600 d,
+    integer_power_mul q (880*n) c,exposedTerm,hm.multiply,
+    magnitude_shift_ecoef mag hm,magnitude_ecoef mag hm]
+  let R := q^1600
+  let Y := q^(880*n)
+  let P := ((List.finRange n).map k).sum
+  let A := argNorm mag a z p
+  let B := argNorm mag b r p
+  change R^d*Y^c*(mag (p.sign:F)*
+    (mag (((List.finRange n).map (fun i=>rowPrefactor m (z (p.fn i)) (k i))).prod)*
+      shift P (ecoef A) d*ecoef B c))=_
+  calc
+    _ = (prefNorm mag m k z p*(R^d*shift P (ecoef A) d))*(Y^c*ecoef B c) := by
+      unfold prefNorm
+      grind only
+    _ = _ := by rw [exp_shift_scale,exp_coeff_scale,←Semiring.mul_assoc (prefNorm mag m k z p) (R^P)]
+def actualPartialBound590 {n : Nat} (mag : F→E) (m : F) (a b : Fin n→F) (k : Fin n→Nat)
+    (z r : Fin n→F) (q : E) (D C : Nat) : E :=
+  ((completePerms n).map (fun p=>prefNorm mag m k z p*(q^1600)^((List.finRange n).map k).sum*
+    shift ((List.finRange n).map k).sum (partialExp (q^1600*argNorm mag a z p)) D*
+    partialExp (q^(880*n)*argNorm mag b r p) C)).sum
+
+/-- Actual rectangular partial sums of the merged cubic coefficients are
+    majorized after multiplication by one integer power of the radius. -/
+theorem actual_weighted_partial_bound_590 {n : Nat} (mag : F→E) (hm : Magnitude mag)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F)
+    (q : E) (hq : 1<q) (D C : Nat)
+    (hnat : Function.Injective fun x : Nat=>(x:F)) (two : (2:F)≠0) :
+    q^(gapThreshold590 n)*mag (rectSum (List.range (D+1)) (List.range (C+1))
+          (mergedCoefficient m a b k z r)) ≤
+      actualPartialBound590 mag m a b k z r q D C := by
+  let ds := List.range (D+1)
+  let cs := List.range (C+1)
+  let ps := completePerms n
+  let f := mergedCoefficient m a b k z r
+  have zeroL : ∀ d∈ds,∀ c∈cs,gapWeight590 n d c<gapThreshold590 n→f d c=0 := by
+    intro d hd c hc low
+    have low' : 1600*d+880*n*c+800*n<719*n^2 := by
+      simp only [gapWeight590,gapThreshold590] at low
+      omega
+    exact merged_coefficient_zero_below_gap_590 m a b k z r d c hnat two low'
+  have h := rect_norm_gap mag hm ds cs f (gapWeight590 n) q hq (gapThreshold590 n) zeroL
+  apply IsPreorder.le_trans _ _ _ h
+  have h2 : rectSum ds cs (fun d c=>q^(gapWeight590 n d c)*mag (f d c))≤
+      rectSum ds cs (fun d c=>(ps.map (fun p=>q^(gapWeight590 n d c)*mag (exposedTerm m a b k z r p d c))).sum) := by
+    apply rect_sum_order
+    intro d hd c hc
+    rw [CubicDeterminantListLaws.sum_map_mul_left]
+    apply OrderedRing.mul_le_mul_of_nonneg_left _ (Preorder.le_of_lt
+      (CubicOrderedAlgebra.power_positive q (Preorder.lt_trans OrderedRing.zero_lt_one hq) _))
+    exact magnitude_sum mag hm ps (fun p=>exposedTerm m a b k z r p d c)
+  apply IsPreorder.le_trans _ _ _ h2
+  rw [rect_sum_exchange]
+  unfold actualPartialBound590
+  apply sum_order
+  intro p hp
+  simp only [term_weight_exact_590 mag hm,rectangular_product,ds,cs,sum_shift_ecoef,partialExp]
+  exact IsPreorder.le_refl _
+
+/-- Uniform bounds for the two ordinary exponential tails give a
+    uniform bound independent of the rectangle endpoints. -/
+theorem bound_partial_by_majorants_590 {n : Nat} (mag : F→E) (hm : Magnitude mag)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F)
+    (q : E) (hq : 1<q) (D C : Nat)
+    (M1 M2 : CubicPermutationWindow.SignedPermutation n→E)
+    (hM1 : ∀ p,0≤M1 p)
+    (h1 : ∀ p t,partialExp (q^1600*argNorm mag a z p) t≤M1 p)
+    (h2 : ∀ p t,partialExp (q^(880*n)*argNorm mag b r p) t≤M2 p) :
+    actualPartialBound590 mag m a b k z r q D C≤
+      ((completePerms n).map (fun p=>prefNorm mag m k z p*(q^1600)^((List.finRange n).map k).sum*
+        M1 p*M2 p)).sum := by
+  unfold actualPartialBound590
+  apply sum_order
+  intro p hp
+  have q0 := Preorder.le_of_lt (Preorder.lt_trans OrderedRing.zero_lt_one hq)
+  let v := prefNorm mag m k z p*(q^1600)^((List.finRange n).map k).sum
+  have v0 : 0≤v := OrderedRing.mul_nonneg (OrderedRing.mul_nonneg (hm.nonnegative _) (hm.nonnegative _))
+    (power_nonnegative _ (power_nonnegative _ q0 _) _)
+  refine IsPreorder.le_trans _ (v*M1 p*partialExp (q^(880*n)*argNorm mag b r p) C) _ ?_ ?_
+  · exact OrderedRing.mul_le_mul_of_nonneg_right
+      (OrderedRing.mul_le_mul_of_nonneg_left (shift_partial_bound _ _ _ _ (hM1 p) (h1 p)) v0)
+      (partial_exp_nonnegative _ (OrderedRing.mul_nonneg (power_nonnegative _ q0 _) (hm.nonnegative _)) _)
+  · exact OrderedRing.mul_le_mul_of_nonneg_left (h2 p C) (OrderedRing.mul_nonneg v0 (hM1 p))
+
+
+open CubicDeterminantLimit (TaylorHypothesis actual_determinant_taylor_limit)
+theorem actual_determinant_weighted_majorant_590 {n : Nat}
+    (mag : F→E) (hm : Magnitude mag) (exp : F→F) (he : ExpLaws exp)
+    (hTaylor : TaylorHypothesis mag exp)
+    (m : F) (a b : Fin n→F) (k : Fin n→Nat) (z r : Fin n→F)
+    (q : E) (hq : 1<q) (two : (2:F)≠0) (hnat : Function.Injective fun v : Nat=>(v:F))
+    (M1 M2 : CubicPermutationWindow.SignedPermutation n→E)
+    (hM1 : ∀ p,0≤M1 p)
+    (h1 : ∀ p t,partialExp (q^1600*argNorm mag a z p) t≤M1 p)
+    (h2 : ∀ p t,partialExp (q^(880*n)*argNorm mag b r p) t≤M2 p) :
+    q^(gapThreshold590 n)*mag (numericDet (exponentialMatrix exp m a b k z r 1 1) (completeChoices F n))≤
+      ((completePerms n).map (fun p=>prefNorm mag m k z p*(q^1600)^((List.finRange n).map k).sum*
+        M1 p*M2 p)).sum := by
+  have lim := actual_determinant_taylor_limit mag hm exp he hTaylor m a b k z r
+  refine norm_upper_of_approaches mag hm _ _ lim _ _
+    (CubicOrderedAlgebra.power_positive q (Preorder.lt_trans OrderedRing.zero_lt_one hq) _) ?_
+  intro n'
+  exact IsPreorder.le_trans _ _ _
+    (actual_weighted_partial_bound_590 mag hm m a b k z r q hq n' n' hnat two)
+    (bound_partial_by_majorants_590 mag hm m a b k z r q hq n' n' M1 M2 hM1 h1 h2)
+
+
+#print axioms actual_bivariate_complete_determinant_zero_590
+#print axioms merged_coefficient_zero_below_gap_590
+#print axioms term_weight_exact_590
+#print axioms actual_weighted_partial_bound_590
+#print axioms bound_partial_by_majorants_590
+#print axioms actual_determinant_weighted_majorant_590
+end Cubic590WeightedMajorant

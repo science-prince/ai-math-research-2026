@@ -1,0 +1,7 @@
+Cubic645Growth public headers 3 audits ['polynomial_normalized_bound', 'log_factorial_small'] direct imports ['Cubic645RealJoint', 'Cubic645GrowthAlgebra', 'Cubic645RealScalars', 'CubicPlain840RealLog', 'Mathlib.Tactic'] c2181d426e54cb1b6ca6715d800841f37f7a9ade591a6a3e5507eb3f061bd3d7
+Cubic645Gamma public headers 1 audits ['actual_m_threshold'] direct imports ['Cubic645RootScales', 'Cubic645GammaNorm', 'Cubic645GrowthAlgebra', 'CubicVerifiedGammaFromRoots', 'Mathlib.Tactic'] 584acf5404217bc8e2e12cc43e75705c4013d081317963ef7dce530b02c72bcb
+Cubic645Terminal public headers 3 audits ['terminal_contradiction'] direct imports ['Cubic645Growth', 'Cubic645GeometryBudget', 'Cubic645TerminalAlgebra', 'Mathlib.Tactic'] 98345b034a21bf1ce6c7666e918c98366ce4971ea7ff999170d572c6db2b314a
+term actual Init EXIT0 3 named standard audits 4d3a8d920b93e499ba0976addcad71391588ce9582e4e4b81f5f8dbedcf889d3
+growth actual Init EXIT0 3 named standard audits be6704acb01664ecc4e229f898fe1a12f2e1039ff309a007c73df634acb22086
+Exact integer margin checks: conditional terminal 626724/160000000; conditioned unit gap scaled numerator 435.
+Concrete Mathlib wrappers remain UNRUN.

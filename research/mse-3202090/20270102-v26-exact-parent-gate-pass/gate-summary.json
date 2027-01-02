@@ -1,0 +1,64 @@
+{
+  "attempts": [
+    {
+      "cpu_system_s": 32.087983,
+      "cpu_user_s": 76.428641,
+      "elapsed_s": 151.72241167799802,
+      "exit": 124,
+      "external_stop": "local time limit",
+      "local_diagnostic_threads": 2,
+      "min_machine_avail_kib": 3661448,
+      "peak_rss_kib_sampled": 6189812,
+      "peak_rss_kib_wait": 6189956,
+      "rss_samples": 595,
+      "signal": 15,
+      "source": "V26ExactParentWideCompatibility.lean",
+      "timeout_s": 150
+    },
+    {
+      "cpu_system_s": 26.119401,
+      "cpu_user_s": 109.973604,
+      "elapsed_s": 142.44886711100116,
+      "exit": 0,
+      "external_stop": null,
+      "local_diagnostic_threads": 2,
+      "min_machine_avail_kib": 3572048,
+      "peak_rss_kib_sampled": 6745412,
+      "peak_rss_kib_wait": 6747088,
+      "rss_samples": 557,
+      "signal": null,
+      "source": "V26ExactParentWideCompatibility.lean",
+      "timeout_s": 240
+    }
+  ],
+  "both_standard_typed_endpoints": true,
+  "candidate": {
+    "bytes": 1793723,
+    "filename": "FiniteH2.v26-streaming-wide327680-draft.lean",
+    "largest_phase_rows": 58,
+    "phases": 120,
+    "positions": 51046,
+    "scope_end_exclusive": 8557458,
+    "scope_start": 0,
+    "sha256": "932b106de8d767475850a67e9196cfd3d0fe174de924ee38513cd2c0ae62658d",
+    "symbols": 69814,
+    "windows": 27
+  },
+  "local_source_sha256": "ebec81292ab76fd83d5bda73bd1535c28bfaa1c2753bf4d27d14e637d9d03386",
+  "original_lint_only": {
+    "errors": [],
+    "file": "proofs/mse-3202090.R1.H2.R3.H1.R1.H2.lean",
+    "imports": "OMAReductions.R_mse_3202090_R1_H2_R3_H1_R1",
+    "kind": "open",
+    "needsReduction": "mse-3202090.R1.H2.R3.H1.R1",
+    "ok": true,
+    "polarity": "proof",
+    "prerequisite": "reductions/mse-3202090.R1.H2.R3.H1.R1.lean",
+    "problem": "mse-3202090.R1.H2.R3.H1.R1.H2",
+    "target": "OMA.R_mse_3202090_R1_H2_R3_H1_R1.H2",
+    "theorem": "OMA.solution",
+    "type": "step"
+  },
+  "preflight_exact_main": "a7c3f39d0bbe9304399b8fec74d8cf40338517b4",
+  "stock_run": false
+}

@@ -1,0 +1,75 @@
+INPUT_SHA256=2c3a76ded110d9739771ca4fda208c18cbe83c037f6901c08674306ecf7e1b10
+'Cubic645Quantile.floorPrefix_eq_rangeSum' depends on axioms: [propext]
+'Cubic645Quantile.floorPrefix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.floorPrefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Quantile.six_strip_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:122:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d.succ
+in the target expression
+  prefixCount xs (d + 1) ≤ (d + 1) * s
+
+case succ
+xs : List Nat
+s : Nat
+cap : ∀ (j : Nat), List.count j xs ≤ s
+d : Nat
+ih : prefixCount xs d ≤ d * s
+⊢ prefixCount xs (d + 1) ≤ (d + 1) * s
+<stdin>:148:13: error: Tactic `rfl` failed: No `[refl]` lemma registered for relation
+  LE.le
+
+Hint: Add the `[refl]` attribute to reflexivity lemmas for `LE.le` to use this tactic
+
+case zero.nil
+s : Nat
+cap : ∀ (j : Nat), List.count j [] ≤ s
+⊢ 2 * deficit 0 [] ≤ 2 * deficit 0 []
+<stdin>:151:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a ≥ 1
+where
+ a := ↑(List.map (fun x => 0) xs).sum
+ b := ↑s
+<stdin>:155:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d.succ
+in the target expression
+  2 * deficit (d + 1) xs ≤ s * (d + 1) * (d + 1 + 1)
+
+case succ
+xs : List Nat
+s : Nat
+cap : ∀ (j : Nat), List.count j xs ≤ s
+d : Nat
+ih : 2 * deficit d xs ≤ s * d * (d + 1)
+pre : prefixCount xs (d + 1) ≤ (d + 1) * s
+ec : s * (d + 1) * (d + 1 + 1) = s * d * (d + 1) + 2 * ((d + 1) * s)
+⊢ 2 * deficit (d + 1) xs ≤ s * (d + 1) * (d + 1 + 1)
+<stdin>:176:4: error: Type mismatch: After simplification, term
+  Eq.symm (congrArg (fun w => ↑w) (Nat.div_add_mod xs.length s))
+ has type
+  @Eq Int (↑xs.length) (↑s * ↑(xs.length / s) + ↑(xs.length % s))
+but is expected to have type
+  @Eq Int (↑xs.length) (↑s * (↑xs.length / ↑s) + ↑xs.length % ↑s)
+<stdin>:179:4: error: Type mismatch: After simplification, term
+  Int.ofNat_le.mpr (support_integral xs (xs.length / s))
+ has type
+  @LE.le Int Int.instLEInt (↑(xs.length / s) * ↑xs.length) (↑xs.sum + ↑(deficit (xs.length / s) xs))
+but is expected to have type
+  @LE.le Int Int.instLEInt (↑xs.length / ↑s * ↑xs.length) (↑xs.sum + ↑(deficit (xs.length / s) xs))
+<stdin>:182:55: error(lean.unknownIdentifier): Unknown constant `Int.natCast_ofNat`
+<stdin>:182:4: error: Type mismatch: After simplification, term
+  Int.ofNat_le.mpr (twice_deficit_bound xs (xs.length / s) s cap)
+ has type
+  @LE.le Int Int.instLEInt (↑2 * ↑(deficit (xs.length / s) xs)) (↑s * ↑(xs.length / s) * (↑(xs.length / s) + ↑1))
+but is expected to have type
+  @LE.le Int Int.instLEInt (2 * ↑(deficit (xs.length / s) xs)) (↑s * (↑xs.length / ↑s) * (↑xs.length / ↑s + 1))
+'Cubic645Occupancy.prefixCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic645Occupancy.prefix_capacity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645Occupancy.deficit_succ' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.support_integral' depends on axioms: [propext, Quot.sound]
+'Cubic645Occupancy.twice_deficit_bound' depends on axioms: [sorryAx]
+'Cubic645Occupancy.cap_sum_corrected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cubic645Occupancy.cap_sum_ge_floorPrefix' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ACTUAL_EXIT=1 NANOSEC=3116637364

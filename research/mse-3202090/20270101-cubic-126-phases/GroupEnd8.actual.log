@@ -1,0 +1,3 @@
+'GroupCoarse8.exactWordKeyLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupCoarse8.wholeGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupCoarse8.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
