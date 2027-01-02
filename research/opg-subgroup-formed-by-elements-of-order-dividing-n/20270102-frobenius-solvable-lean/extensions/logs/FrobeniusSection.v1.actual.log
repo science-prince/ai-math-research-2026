@@ -1,0 +1,17 @@
+Sat Jan  2 09:50:45 UTC 2027
+FrobeniusSection.lean:84:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FrobeniusSection.of_coprime_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusSection.of_normal_in_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m4.754s
+user	0m3.300s
+sys	0m1.450s
+ACTUAL_EXIT=0
+Sat Jan  2 09:50:49 UTC 2027

@@ -28,3 +28,5 @@ The independent [small-group audit](audit_elementary.py) checks 34 exact extensi
 ## Stronger exact follow-up
 
 The [radical-free reduction and its solvable-normal transport child](radical/README.md) both passed the unchanged stock checker locally, with the child tested against the locally staged parent. The radical-free child remains open **in this Lean formalization**. This archive is not an official PR or a new proof of the mathematically known general theorem.
+
+The [additional local kernel checks](extensions/README.md) certify transport through arbitrary normal sections at the applicable exponents, closure under products, and the concrete alternating group A5. The [official R2 reduction PR #437627](https://github.com/lefttosolve2/open-math-agents/pull/437627) passed the online checker; no official child has been submitted. This source archive still does not settle the radical-free formal goal.
