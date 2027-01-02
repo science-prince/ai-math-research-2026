@@ -1,0 +1,9 @@
+{"canonical":191536,"strong":178133,"selfReversed":2661,"strongReversalByMinSemiDegree":[0,39573,45365,5444,15],"generationSeconds":12.958}
+{"checkpoint":20,"good":20,"time":1.957}
+{"checkpoint":40,"good":40,"time":3.216}
+{"checkpoint":60,"good":60,"time":5.167}
+{"checkpoint":80,"good":80,"time":7.881}
+{"checkpoint":100,"good":100,"time":9.76}
+{"checkpoint":120,"good":120,"time":10.766}
+{"kind":"pilot","j":123,"good":123,"failures":0,"cert":18058,"loops":270953,"max":200,"strata":[[0,0,0],[36,36,5697],[36,36,5081],[36,36,5072],[15,15,2208]],"seconds":11.334,"sha256":"65423a23eaf863662c51a250ddbeaab9ba9af56f1a10e54f0e97902306dc075b"}
+ACTUAL_EXIT=0
