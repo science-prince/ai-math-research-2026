@@ -1,0 +1,7 @@
+'A354971SquareAudit.sharp_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A354971SquareAudit.official_threshold_bound' depends on axioms: [propext, Quot.sound]
+
+real	0m0.720s
+user	0m0.507s
+sys	0m0.202s
+ACTUAL_EXIT=0
