@@ -1,0 +1,15 @@
+type checking took 10.9s
+'V11WheelMemoFirst65536.closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.0112ms
+	elaboration 0.534ms
+	fix level params 0.00766ms
+	instantiate metavars 0.0121ms
+	let-to-have transformation 0.0119ms
+	overlappingInstancesLinter 0.372ms
+	process pre-definitions 0.248ms
+	share common exprs 0.0252ms
+	tactic execution 0.948ms
+	tacticAnalysis 0.791ms
+	type checking 10.9s
+	typeclass inference 0.679ms

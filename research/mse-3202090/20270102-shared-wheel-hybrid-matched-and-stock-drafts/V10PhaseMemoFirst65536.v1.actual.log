@@ -1,0 +1,15 @@
+type checking took 17.3s
+'V10PhaseMemoFirst65536.closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.0154ms
+	elaboration 3.6ms
+	fix level params 0.169ms
+	instantiate metavars 0.0719ms
+	let-to-have transformation 0.14ms
+	overlappingInstancesLinter 1.82ms
+	process pre-definitions 1.28ms
+	share common exprs 0.0313ms
+	tactic execution 2.97ms
+	tacticAnalysis 1.86ms
+	type checking 17.3s
+	typeclass inference 0.579ms
