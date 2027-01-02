@@ -16,8 +16,9 @@ The strip is the \(S_k^-\) positions ending at \(D_k\), now read
 \]
 extended by linear interpolation. We prove the same sharp density
 scale as at the right fronts, with the left-front scale constant and
-its own normalization. We do not claim a full exact left-strip
-rank algorithm, global value density, or surjectivity.
+its own normalization. This file proves density, not exact rank. The [follow-up note](EXACT_LEFT_RANK.md)
+gives exact rank on a safely trimmed suffix. No global value density or
+surjectivity is claimed.
 
 ## Binary backward strip
 

@@ -15,17 +15,21 @@ Its exact rank agrees with 123,332 independent finite prefix checks;
 compressed queries through level 550 are not direct sequence scans.
 [WIDE_LEFT_STRIPS.md](WIDE_LEFT_STRIPS.md) establishes the mirrored sparsity
 law before the exact left front, with its own lattice normalization and
-59,281 independent exact backward-prefix checks.
+59,281 independent exact backward-prefix checks. The follow-up
+[EXACT_LEFT_RANK.md](EXACT_LEFT_RANK.md) obtains exact random-access ranks
+on the almost-full trimmed left strip, with 59,061 direct prefix comparisons.
 
 The existing official dyadic-band theorem already gives the right endpoint and
 leading asymptotic growth; neither is claimed as a new result. Our latest
-checked scope is a pair of paper theorems with a small seed certificate
+checked scope is a set of paper results with a small seed certificate
 and matching independent integer prefix replays. The local Lean 4.33.1
-module only checks four abstract tag identities, not the sequence theorems. The surjectivity question remains open;
+modules check four abstract tag identities and the abstract all-order collar
+shape, not the complete sequence theorem. The surjectivity question remains open;
 this is not an official submission or a stock Lean acceptance.
 
 Reproduce with `python3 seed_dyadic.py`, `python3 audit_dyadic.py`,
 `node replay_dyadic.js`, `python3 replay_wide_strip.py`, and
-`node rank_wide_strip.js`. Raw stdout, elapsed timings and process exit
-statuses are preserved. A full finite replay reaches 32 million terms,
+`node rank_wide_strip.js`. The new left rank has independent
+`python3 replay_left_segments.py` and `node rank_wide_left.js` checks.
+Raw stdout, elapsed timings and process exit statuses are preserved. A full finite replay reaches 32 million terms,
 whereas the (k=7) diagnostic only replays the local collar.
