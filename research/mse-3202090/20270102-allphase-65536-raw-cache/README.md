@@ -1,0 +1,12 @@
+# Raw balanced bitmap memo: exact first 65,536 lanes, all 120 phases
+
+**Actual local restricted-window proof, not the full finite child or a stock acceptance.** The typed theorem `V8RawFirst65536.closes` excludes an equation on the first **65,536 actual grid indices**, for every prime base in that interval and all **120 legal exponent classes**. The exact local run exited 0 with the standard `propext`, `Classical.choice`, and `Quot.sound` axioms. It verifies **465 numerical candidate rows / 116 witness packets** in the first interval. Wall **44.796642187 s**, measured peak RSS **3,578,880 KiB**, minimum available machine memory **5,911,188 KiB**.
+
+The implementation separates the pure cached natural-number bitmap tree from phase-routing metadata and the kernel proofs. Closed natural number case analysis materializes each shared bit word, and the checked theorem relating numeric and proof-carrying views transfers the absence certificate. Already-excluded fine slots need no arithmetic token; the independent all-grid layout audit removed **79,064 of 148,878** old symbol records while preserving all **51,046** candidate keys and their order. This whole-grid data computation remains distinct from the partial local Lean theorem. All **1,024** promoted numerical masks and all **120** phase agreement sets independently passed in **87.432 s** (sampled peak 1,836,844 KiB); this is another component, not the complete grid.
+
+The previous strict-array pilot over the same 65,536 lanes reached its final interface proof but exited 1 on mismatched expressions (25+24j) and (25+24(0+j)). Its wall was **104.071 s** (printed numerical type checking 101 s) and sampled RSS **7,099,440 KiB**; it is preserved as a failed control. Small five-phase controls likewise did not support a naive claim that bucket packing is always faster. A short matched scope is not a basis for claiming a 30-minute official result.
+
+The full single-file **V9 draft** passed exact original lint-only, and no original full check has accepted it. It has **1,467,804 bytes**, **33 ordinary disjoint interval certificates within the same proof**, and **3,957 numerical packets**. Original checker and total runtime limit remain unchanged.
+
+- `checked-window-reproduction.tar.gz` SHA-256: `a78f16088ef5c3ea0603328797084a3b98c3e9869846b0344ca1ec5fb4102338`.
+- `exact-v9-draft.lean.xz` compressed SHA-256: `f0a35b4a8594c6eb15b6be6b45f3792f033a477fbc8ad1518d0c6b85422ade58`. Lean source bytes after decompression: `760377a59d1941303b907abc0a0b50d9e97ca4ed6d3d4457d7c4d3900e75919d`.

@@ -1,0 +1,44 @@
+RawGridCache.lean:26:79: warning: This simp argument is unused:
+  if_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [erase, get, CubicStrictTreeMemo.get, if_pos, if_true, if_false, h, il, ir]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RawGridCache.lean:26:86: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [erase, get, CubicStrictTreeMemo.get, if_pos, if_neg, if_false, h, il, ir]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RawGridCache.lean:59:98: warning: This simp argument is unused:
+  if_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CubicStrictTreeMemo.get, CubicStrictTreeMemo.ordinary, if_pos, if_true, if_false, h, il, ir]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RawGridCache.lean:59:105: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CubicStrictTreeMemo.get, CubicStrictTreeMemo.ordinary, if_pos, if_neg, if_false, h, il, ir]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RawGridCache.lean:67:98: warning: This simp argument is unused:
+  if_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CubicStrictTreeMemo.get, CubicStrictTreeMemo.ordinary, if_pos, if_true, if_false, h, il, ir]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RawGridCache.lean:67:105: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CubicStrictTreeMemo.get, CubicStrictTreeMemo.ordinary, if_pos, if_neg, if_false, h, il, ir]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CubicRawCache.tabulate_eq' depends on axioms: [propext, Quot.sound]
+'CubicRawCache.keys_eq' depends on axioms: [propext, Quot.sound]
