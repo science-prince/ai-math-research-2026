@@ -1,0 +1,4 @@
+noncyclic 7385 cyclic 7 maximum common denominator 24 binary bytes 512566 base64 bytes 159678
+PRODUCE_ACTUAL_EXIT=0
+{"certificate_sha256": "88095895250efeda5a17842c2057b16df71aca03f77e91879c199c42fc5eae29", "independent_odd_cycle_burnside": {"1": 1, "2": 1, "3": 2, "4": 4, "5": 12, "6": 56, "7": 456, "8": 6880}, "input_sha256": "e0be10984781293d5cb7e288fce7f7190d861b26452fdff91b5b9ed4b9326f98", "results": {"6": {"balanced": 1, "upper_bound_certificates": 55}, "7": {"balanced": 2, "upper_bound_certificates": 454}, "8": {"balanced": 4, "upper_bound_certificates": 6876}}}
+VERIFY_ACTUAL_EXIT=0
