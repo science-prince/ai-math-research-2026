@@ -1,0 +1,9 @@
+# Actual exact-parent V19 production-context integration result
+
+This is not the complete official proof or the unchanged stock verifier. It uses the exact inherited parent module, all 1,366,405 byte-identical production-prefix bytes, and unmodified production window declarations 0 and 29 from exact full draft 1071285ed65aade48fd2a51b01667c81132ffa373fda2762753f89f29648e5cc. The selected diagnostic checked the two disjoint widths 262,144, both with all 120 legal phases, 1,798 and 1,521 exact packed retained rows. It ends in two typed diagnostic theorems, not an `OMA.solution`.
+
+FormalConjectures pin `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, exact inherited original parent blob `f34f8498bc1befe8d7e915c328fdbd1ad519579b`, official main at preflight `a73783a8399b5db5994fca870eb5829a15dd45b0`, Lean 4.33.1. Exact diagnostic SHA-256 `96dc23662d296ad5205ed8e22275750a10c768e230cb758ebbcc1d1d790f84f6`; exact production prefix SHA-256 `c8b6044832c3668defbcfc15d1b3be5c56501b3ed416b58719ec3300453f9ca9`. All cached rank data, arithmetic soundness interfaces, and exceptional tail data in the production prefix belong to this diagnostic input.
+
+Observed result: local exit 0, typed kernel pass with standard axioms. Wall 1016.642 s; sampled peak 5,828,980 KiB; minimum available 2,598,312 KiB. Single local Lean process with 2 explicit diagnostic threads. External stop: none recorded. The output records both typed theorem axiom lines only when they were actually observed. Raw receipts and lossless exact diagnostic source are included.
+
+The full 1,781,807-byte single draft is separately archived along with original lint-only acceptance at personal commit `660d9425498a235a018ee9194d44aec02cbdb27d`. The four initial and four late local scoped controls are separately archived at `e4aa5842330d37aa07237be8aaae1b56b7fd20ee`. No official H2 PR, no original stock acceptance claimed here, no external compute used for this diagnostic.
