@@ -1,0 +1,3 @@
+'SigmaSquareFive.nine_dvd_after_four_squarefree_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigmaSquareFive.no_five_squarefree_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACTUAL_EXIT=0
