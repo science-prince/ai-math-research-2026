@@ -1,0 +1,11 @@
+prefix N=32000000 sha256=13eefed2fb132fe09f232e91a80652f64e7218f09f5b2d44606d282b1d5db75d
+k=2 value=4 T=8 D=13 first_above=29 plateau=14..28 len=15
+k=3 value=8 T=64 D=111 first_above=233 plateau=112..232 len=121
+k=4 value=16 T=1024 D=1792 first_above=3729 plateau=1793..3728 len=1936
+k=5 value=32 T=32768 D=57377 first_above=119329 plateau=57378..119328 len=61951
+k=6 value=64 T=2097152 D=3672192 first_above=7637057 plateau=3672193..7637056 len=3964864
+local_k7 D=470040705 independent_choices=4 old_prefix_only=1
+exact_prefix_values=1..95 last_new=30867586
+DIRECT_INTEGER_REPLAY_EXIT0
+time_s=16.677
+process_exit=0
