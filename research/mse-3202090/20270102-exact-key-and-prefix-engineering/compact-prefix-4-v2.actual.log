@@ -1,0 +1,6 @@
+'CubicCompactPrefix.prime_kept' depends on axioms: [propext, Quot.sound]
+'CubicCompactPrefix.anyPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompactPrefix.wholePrefix104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompactPrefix.wholePrefix136' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompactPrefix.wholePrefix200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompactPrefix.wholePrefix250' depends on axioms: [propext, Classical.choice, Quot.sound]

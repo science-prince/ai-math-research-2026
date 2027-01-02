@@ -1,0 +1,14 @@
+type checking took 75.3s
+'CubicCompleteRanked200.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCompleteRanked200.wholePhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.0126ms
+	elaboration 1.83ms
+	fix level params 0.115ms
+	instantiate metavars 0.019ms
+	let-to-have transformation 0.0103ms
+	process pre-definitions 1.46ms
+	share common exprs 0.0342ms
+	tactic execution 2.95ms
+	type checking 75.3s
+	typeclass inference 1.58ms
