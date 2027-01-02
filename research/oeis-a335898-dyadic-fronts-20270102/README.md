@@ -28,9 +28,14 @@ The existing official dyadic-band theorem already gives the right endpoint and
 leading asymptotic growth; neither is claimed as a new result. Our latest
 checked scope is a set of paper results with a small seed certificate
 and matching independent integer prefix replays. The local Lean 4.33.1
-modules check four abstract tag identities and the abstract all-order collar
-shape, not the complete sequence theorem. The surjectivity question remains open;
-this is not an official submission or a stock Lean acceptance.
+modules now check the four abstract tag identities, the abstract all-order
+collar shape, and the full abstract left-front **induction step**
+(A335898DyadicFront.left_step, with its explicit old-front/right-bound
+premises). This step uses only propext, Classical.choice and Quot.sound.
+[LEAN_FRONT_SCOPE.md](LEAN_FRONT_SCOPE.md) separates the finished kernel
+lemma from the not-yet-checked exact official-sequence wrapper.
+The surjectivity question remains open; this is not an official submission
+or a stock Lean acceptance.
 
 Reproduce with `python3 seed_dyadic.py`, `python3 audit_dyadic.py`,
 `node replay_dyadic.js`, `python3 replay_wide_strip.py`, and
