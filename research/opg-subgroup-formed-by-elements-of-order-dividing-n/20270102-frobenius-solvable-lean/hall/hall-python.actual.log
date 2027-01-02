@@ -1,0 +1,18 @@
+C25:C4 orders 25 4 divisors 9 fibres 21 strict 8 equal 5
+Q8:C3 orders 8 3 divisors 8 fibres 16 strict 8 equal 4
+C2^3:C7 orders 8 7 divisors 8 fibres 32 strict 22 equal 3
+AΓL1(8) orders 8 21 divisors 16 fibres 176 strict 128 equal 4
+C2^7:C7 orders 128 7 divisors 16 fibres 64 strict 54 equal 3
+(C7:C3):C2 orders 21 2 divisors 8 fibres 12 strict 4 equal 5
+(C13:C3):C4 orders 39 4 divisors 12 fibres 28 strict 11 equal 7
+(C31:C5):C6 orders 155 6 divisors 16 fibres 48 strict 20 equal 9
+(C7:C2):C3 orders 14 3 divisors 8 fibres 16 strict 6 equal 5
+EXIT0 exhaustive conjugate-root sets and gap formula (2414, 101, 413, 261, 45)
+Q8:C6 quotient order 3 non-Hall local fibres 20 mixed centralizer compares 36
+globally nonsplit Q8×C3 over central C2 non-Hall local fibres 16 mixed centralizer compares 52
+EXIT0 coprime-element localization, including one nonsplit extension
+
+real	0m0.177s
+user	0m0.126s
+sys	0m0.049s
+ACTUAL_EXIT=0
