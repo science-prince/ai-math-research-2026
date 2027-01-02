@@ -1,0 +1,70 @@
+Pinned official chain 3cc3e12c62895b12caf682152c8ba7ed906cdcd9
+Sat Jan  2 09:24:25 UTC 2027
+BEGIN FrobeniusElementary.lean
+FrobeniusElementary.lean:152:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FrobeniusElementary.lift_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrobeniusElementary.lean:186:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FrobeniusElementary.lean:202:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FrobeniusElementary.lean:238:8: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FrobeniusElementary.lean:243:8: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FrobeniusElementary.lean:245:8: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FrobeniusElementary.exists_elementary_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusElementary.solvable_of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusElementary.solvable_root_set_is_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACTUAL_EXIT=0 FrobeniusElementary.lean
+Sat Jan  2 09:24:31 UTC 2027
+BEGIN OMAStatements/S_opg_subgroup_formed_by_elements_of_order_dividing_n.lean
+OMAStatements/S_opg_subgroup_formed_by_elements_of_order_dividing_n.lean:17:8: warning: declaration uses `sorry`
+ACTUAL_EXIT=0 OMAStatements/S_opg_subgroup_formed_by_elements_of_order_dividing_n.lean
+Sat Jan  2 09:24:35 UTC 2027
+BEGIN OMAReductions/R_opg_subgroup_formed_by_elements_of_order_dividing_n_R3.lean
+OMAReductions/R_opg_subgroup_formed_by_elements_of_order_dividing_n_R3.lean:50:8: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+ACTUAL_EXIT=0 OMAReductions/R_opg_subgroup_formed_by_elements_of_order_dividing_n_R3.lean
+Sat Jan  2 09:24:40 UTC 2027
+BEGIN OMAReductions/R_opg_subgroup_formed_by_elements_of_order_dividing_n_R3_H2_R1.lean
+ACTUAL_EXIT=0 OMAReductions/R_opg_subgroup_formed_by_elements_of_order_dividing_n_R3_H2_R1.lean
+Sat Jan  2 09:25:47 UTC 2027
+BEGIN FrobeniusOriginalLower.lean
+ACTUAL_EXIT=0 FrobeniusOriginalLower.lean

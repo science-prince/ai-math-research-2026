@@ -1,0 +1,7 @@
+{"group": "S4/V4", "order": 24, "p": 2, "table": [[1, 1, 1, true, false], [2, 10, 1, false, true], [3, 9, 3, false, false], [4, 16, 1, false, true], [6, 18, 3, false, true], [8, 16, 4, false, true], [12, 24, 3, false, true], [24, 24, 6, true, true]]}
+{"group": "A4/V4", "order": 12, "p": 2, "table": [[1, 1, 1, true, false], [2, 4, 1, false, true], [3, 9, 3, false, false], [4, 4, 1, true, true], [6, 12, 3, false, true], [12, 12, 3, true, true]]}
+{"group": "S3/C3", "order": 6, "p": 3, "table": [[1, 1, 1, true, false], [2, 4, 2, false, false], [3, 3, 1, true, true], [6, 6, 2, true, true]]}
+{"group": "D8/C2", "order": 8, "p": 2, "table": [[1, 1, 1, true, false], [2, 6, 1, false, true], [4, 8, 4, false, true], [8, 8, 4, true, true]]}
+{"group": "Q8/C2", "order": 8, "p": 2, "table": [[1, 1, 1, true, false], [2, 2, 1, true, true], [4, 8, 4, false, true], [8, 8, 4, true, true]]}
+{"group": "S3xC5/C5", "order": 30, "p": 5, "table": [[1, 1, 1, true, false], [2, 4, 4, false, false], [3, 3, 3, true, false], [5, 5, 1, true, true], [6, 6, 6, true, false], [10, 20, 4, false, true], [15, 15, 3, true, true], [30, 30, 6, true, true]]}
+ACTUAL_EXIT=0
