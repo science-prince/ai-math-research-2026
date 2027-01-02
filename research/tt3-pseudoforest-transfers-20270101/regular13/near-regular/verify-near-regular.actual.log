@@ -1,0 +1,17 @@
+matched 451640 distinct eligible 85432 inherited 84525 patched 907
+matched 451850 distinct eligible 85440 inherited 84484 patched 956
+matched 764615 distinct eligible 85442 inherited 84592 patched 850
+matched 1253233 distinct eligible 85450 inherited 84561 patched 889
+matched 1446161 distinct eligible 85430 inherited 84524 patched 906
+matched 1446246 distinct eligible 85440 inherited 84539 patched 901
+matched 1489077 distinct eligible 85428 inherited 84526 patched 902
+matched 1489381 distinct eligible 113313 inherited 103769 patched 9544
+matched 1489384 distinct eligible 85442 inherited 84539 patched 903
+matched 1495211 distinct eligible 85430 inherited 84522 patched 908
+matched 1495296 distinct eligible 85540 inherited 84647 patched 893
+EXIT0 exact near-regular closure: 967787 cases, 18559 literal repairs, sharp upper 22 at imbalance 2
+
+real	0m0.598s
+user	0m0.568s
+sys	0m0.027s
+ACTUAL_EXIT=0

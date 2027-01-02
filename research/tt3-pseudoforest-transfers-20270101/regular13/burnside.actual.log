@@ -1,0 +1,31 @@
+n 1 labeled 1 odd-types 1 unlabeled 1
+n 3 labeled 2 odd-types 2 unlabeled 1
+n 5 labeled 24 odd-types 3 unlabeled 1
+n 7 labeled 2640 odd-types 5 unlabeled 3
+n 9 labeled 3230080 odd-types 8 unlabeled 15
+n 11 labeled 48251508480 odd-types 12 unlabeled 1223
+cycle-type (13,) fix 64 class 479001600
+cycle-type (11, 1, 1) fix 0 class 283046400
+cycle-type (9, 3, 1) fix 0 class 230630400
+cycle-type (9, 1, 1, 1, 1) fix 0 class 28828800
+cycle-type (7, 5, 1) fix 0 class 177914880
+cycle-type (7, 3, 3) fix 0 class 49420800
+cycle-type (7, 3, 1, 1, 1) fix 0 class 49420800
+cycle-type (7, 1, 1, 1, 1, 1, 1) fix 0 class 1235520
+cycle-type (5, 5, 3) fix 320 class 41513472
+cycle-type (5, 5, 1, 1, 1) fix 2240 class 20756736
+cycle-type (5, 3, 3, 1, 1) fix 0 class 34594560
+cycle-type (5, 3, 1, 1, 1, 1, 1) fix 0 class 3459456
+cycle-type (5, 1, 1, 1, 1, 1, 1, 1, 1) fix 0 class 30888
+cycle-type (3, 3, 3, 3, 1) fix 470016 class 3203200
+cycle-type (3, 3, 3, 1, 1, 1, 1) fix 0 class 1601600
+cycle-type (3, 3, 1, 1, 1, 1, 1, 1, 1) fix 2943360 class 68640
+cycle-type (3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) fix 3053998080 class 572
+cycle-type (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) fix 9307700611292160 class 1
+n 13 labeled 9307700611292160 odd-types 18 unlabeled 1495297
+EXIT0 Burnside quotient and catalogue count agree
+
+real	0m0.036s
+user	0m0.021s
+sys	0m0.016s
+ACTUAL_EXIT=0

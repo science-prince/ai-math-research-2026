@@ -1,0 +1,12 @@
+# Contiguous strong order-9 stripe progress (19,200 scope)
+The original and independent census agree on 84,938 required robust strong
+reversal representatives: 39,573 at minimum semidegree one and 45,365 at
+minimum semidegree two. The four completed half-open stripes all belong to
+stratum one: [0,4800), [4800,9600), [9600,14400), [14400,19200).
+Actual verifier reconciliation:
+{"strata": {"1": {"ranges": [[0, 4800], [4800, 9600], [9600, 14400], [14400, 19200]], "verified": 19200, "total": 39573, "complete": false, "geometries": 2994196, "cycleVisits": 22883565, "verificationSeconds": 1182.507}, "2": {"ranges": [], "verified": 0, "total": 45365, "complete": false, "geometries": 0, "cycleVisits": 0, "verificationSeconds": 0}}, "targetRepresentatives": 84938, "provesFullOrder12TogetherWithPriorNonstrong": false}
+
+Every listed stripe exited zero. The independently replayed literal sample is
+reported separately, not added to the stripe coverage. The remaining 65,738
+strong representatives are unclaimed by this checkpoint. No full order-12 or
+all-orders conclusion follows from this partial coverage.

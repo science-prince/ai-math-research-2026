@@ -1,0 +1,18 @@
+independent pointed orbit 0 size 23040 stabilizer 2
+independent pointed orbit 1 size 23040 stabilizer 2
+independent pointed orbit 2 size 7680 stabilizer 6
+independent pointed orbit 3 size 46080 stabilizer 1
+independent pointed orbit 4 size 15360 stabilizer 3
+independent known-total reconciliation 115200 fixed-matching packings
+independent CNF b0-compact.cnf truth-table 778 core units 18 literal trades 742 trade triangles 3504
+independent CNF b1-compact.cnf truth-table 708 core units 17 literal trades 547 trade triangles 2562
+independent CNF b2-compact.cnf truth-table 724 core units 15 literal trades 643 trade triangles 3037
+independent CNF b3-compact.cnf truth-table 631 core units 11 literal trades 563 trade triangles 2641
+independent CNF b4-compact.cnf truth-table 689 core units 15 literal trades 611 trade triangles 2865
+exception pin reconciliation 11 regular bases, 10 exact exceptional semi-regular punctures
+EXIT0 independent five pointed classes, CNF semantics, and exceptional base provenance
+
+real	0m2.429s
+user	0m2.334s
+sys	0m0.087s
+ACTUAL_EXIT=0

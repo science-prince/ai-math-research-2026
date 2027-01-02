@@ -1,0 +1,11 @@
+7 reps 2 cyclic_complete 1 portfolio 1 uncovered [(3, 2)]
+13 reps 6 cyclic_complete 3 portfolio 1 uncovered [(0, 12), (1, 12), (5, 4)]
+19 reps 30 cyclic_complete 28 portfolio 4 uncovered [(0, 18), (1, 18)]
+31 reps 1096 cyclic_complete 1095 portfolio 18 uncovered [(255, 30)]
+37 reps 7286 cyclic_complete 7284 portfolio 32 uncovered [(0, 36), (1, 36)]
+EXIT0 wrote compact positive witnesses, with exceptional cases explicit
+
+real	0m15.945s
+user	0m15.402s
+sys	0m0.432s
+EXIT=0

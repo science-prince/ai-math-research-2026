@@ -1,0 +1,11 @@
+# Contiguous strong order-nine certificate: first stratum complete
+All 39,573 strong reversal representatives of minimum semidegree one are
+now certified. The archival raw stripes added here follow the previous
+[0,19,200) receipt; all nine ranges are half-open and disjoint.
+Actual `python3 verify_stripes.py --require one s1-*.actual.log`:
+{"strata": {"1": {"ranges": [[0, 4800], [4800, 9600], [9600, 14400], [14400, 19200], [19200, 24000], [24000, 28800], [28800, 33600], [33600, 38400], [38400, 39573]], "verified": 39573, "total": 39573, "complete": true, "geometries": 6228657, "cycleVisits": 43414955, "verificationSeconds": 2213.926}, "2": {"ranges": [], "verified": 0, "total": 45365, "complete": false, "geometries": 0, "cycleVisits": 0, "verificationSeconds": 0}}, "targetRepresentatives": 84938, "provesFullOrder12TogetherWithPriorNonstrong": false}
+
+The semidegree-two stratum of 45,365 representatives remains separate.
+This checkpoint proves neither the full order-twelve case nor the
+arbitrary-order conjecture. See `PRIOR_WORK.md` for mathematical chronology
+and `ORDER13_TWO_ROOTS.md` for an independent conditional extension result.

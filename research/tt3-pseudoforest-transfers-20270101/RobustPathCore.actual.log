@@ -1,0 +1,4 @@
+'RobustPathCore.cover_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustPathCore.hit_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustPathCore.hit_iff_exists_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACTUAL_EXIT=0

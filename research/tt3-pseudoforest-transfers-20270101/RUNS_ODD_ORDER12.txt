@@ -1,0 +1,34 @@
+=== Odd two- and three-root computations ===
+EXIT=0
+{"literalm1":[256,4096],"two":{"yes":1565,"no":151,"usedXY":29,"T":729272},"three":{"yes":5052,"no":504,"used":[4803,193,0,56],"T":534666},"total":1263938}
+elapsed=4.310 user=4.877
+
+=== Lean local matching checks ===
+EXIT=0
+'AttachmentAudit.two_chain_exception' depends on axioms: [propext]
+'AttachmentAudit.three_cycle_exception' depends on axioms: [propext]
+'AttachmentAudit.cyclic_choice_lb' depends on axioms: [propext]
+elapsed=13.387 user=6.470
+
+=== Independent transitive-core verifier ===
+EXIT=0
+{"covered": 131328, "literal_packs": 316, "nx0": 32, "nx1": 126, "profile_checks": 4160, "rectangles": 2759}
+elapsed=1.156 user=1.039
+
+=== SCC≤4 exhaustive family ===
+EXIT=0
+{"mode":"scc4","classes":40,"representatives":23,"strongCounts":{"1":1,"2":0,"3":1,"4":1},"range":[0,23]}
+{"tested":23,"passed":23,"maxCertificatesPerBase":222,"totalGeometry":4114,"totalCyclesSearched":4543,"maxLoopsForOnePair":6,"sha256":"9fa8d6be14e8c325b1c03cf30bbca6eb77b5e837820e7d449314e08bc7016a89","fullyCoveredFamily":true}
+elapsed=7.435 user=8.789
+
+=== SCC≤5 exhaustive family ===
+EXIT=0
+{"mode":"scc5","classes":118,"representatives":65,"strongCounts":{"1":1,"2":0,"3":1,"4":1,"5":6},"range":[0,65]}
+{"tested":65,"passed":65,"maxCertificatesPerBase":222,"totalGeometry":11415,"totalCyclesSearched":12563,"maxLoopsForOnePair":6,"sha256":"3c8221e8030f12a2f90546d5df6dc6fae731da2508f10f9112df6aa03ef7a4ec","fullyCoveredFamily":true}
+elapsed=14.515 user=15.702
+
+=== SCC≤6 exhaustive family ===
+EXIT=0
+{"mode":"scc6","classes":328,"representatives":170,"strongCounts":{"1":1,"2":0,"3":1,"4":1,"5":6,"6":35},"range":[0,170]}
+{"tested":170,"passed":170,"maxCertificatesPerBase":232,"totalGeometry":29231,"totalCyclesSearched":36115,"maxLoopsForOnePair":15,"sha256":"7e75107bfc82a3cbb193b544a3a1cc2b86900df87d45a25cc30179b64f205fae","fullyCoveredFamily":true}
+elapsed=18.911 user=20.902

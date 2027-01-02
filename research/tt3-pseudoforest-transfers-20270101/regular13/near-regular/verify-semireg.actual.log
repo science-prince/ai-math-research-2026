@@ -1,0 +1,8 @@
+rooted Burnside count 19434757 unrooted control 1495297
+literal exceptional outcomes {18: 1, 19: 9, 20: 133} pointed cases 143 literal TT3 2849 matching-check nodes 123235
+EXIT0 semi-regular 12 spectrum: 18 -> 1, 19 -> 9, 20 -> 19434747
+
+real	0m0.380s
+user	0m0.285s
+sys	0m0.091s
+ACTUAL_EXIT=0

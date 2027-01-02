@@ -1,0 +1,69 @@
+ROOT_EXTENSION.md: OK
+replay_pointed.sh: OK
+census_pointed_sts.cc: OK
+emit_local_trade_cnf.cc: OK
+trim_rup.py: OK
+verify_trade_cnf.py: OK
+check_lrat_rup.cc: OK
+census_pointed_sts.actual.log: OK
+independent-five.actual.log: OK
+compact-five.actual.log: OK
+b0-compact.cnf.gz: OK
+b1-compact.cnf.gz: OK
+b2-compact.cnf.gz: OK
+b3-compact.cnf.gz: OK
+b4-compact.cnf.gz: OK
+b0-compact.lrat.gz: OK
+b1-compact.lrat.gz: OK
+b2-compact.lrat.gz: OK
+b3-compact.lrat.gz: OK
+b4-compact.lrat.gz: OK
+b0-r3-build.actual.log: OK
+b1-r3-build.actual.log: OK
+b2-r3-build.actual.log: OK
+b3-r3-build.actual.log: OK
+b4-r3-build.actual.log: OK
+b0-r3-cadical.actual.log: OK
+b1-r3-cadical.actual.log: OK
+b2-r3-cadical.actual.log: OK
+b3-r3-cadical.actual.log: OK
+b4-r3-cadical.actual.log: OK
+../near-regular/exceptional-bases.dat: OK
+../near-regular/center-caps.dat: OK
+../puncture/prove_puncture.cc: OK
+../puncture/verify_puncture_literal.cc: OK
+../puncture/pilot-ex.txt: OK
+../puncture/pilot-ex.wit: OK
+../puncture/puncture-ex.alt-witness: OK
+../puncture/puncture-ex.patch.gz: OK
+../puncture/puncture-ex.actual.log: OK
+../puncture/verify-puncture-literal.actual.log: OK
+CNF variables 364 clauses 1538
+additions 1086 deletions 0 hints 12958 propagated 11872 checked_hint_literals 47754 derived_empty 1
+CNF variables 364 clauses 1272
+additions 909 deletions 0 hints 10566 propagated 9657 checked_hint_literals 38944 derived_empty 1
+CNF variables 364 clauses 1382
+additions 1000 deletions 0 hints 11011 propagated 10011 checked_hint_literals 39604 derived_empty 1
+CNF variables 364 clauses 1205
+additions 940 deletions 0 hints 10752 propagated 9812 checked_hint_literals 40617 derived_empty 1
+CNF variables 364 clauses 1315
+additions 1077 deletions 0 hints 12520 propagated 11443 checked_hint_literals 47283 derived_empty 1
+independent pointed orbit 0 size 23040 stabilizer 2
+independent pointed orbit 1 size 23040 stabilizer 2
+independent pointed orbit 2 size 7680 stabilizer 6
+independent pointed orbit 3 size 46080 stabilizer 1
+independent pointed orbit 4 size 15360 stabilizer 3
+independent known-total reconciliation 115200 fixed-matching packings
+independent CNF /tmp/tmp.NayXogSQRs/b0.cnf truth-table 778 core units 18 literal trades 742 trade triangles 3504
+independent CNF /tmp/tmp.NayXogSQRs/b1.cnf truth-table 708 core units 17 literal trades 547 trade triangles 2562
+independent CNF /tmp/tmp.NayXogSQRs/b2.cnf truth-table 724 core units 15 literal trades 643 trade triangles 3037
+independent CNF /tmp/tmp.NayXogSQRs/b3.cnf truth-table 631 core units 11 literal trades 563 trade triangles 2641
+independent CNF /tmp/tmp.NayXogSQRs/b4.cnf truth-table 689 core units 15 literal trades 611 trade triangles 2865
+exception pin reconciliation 11 regular bases, 10 exact exceptional semi-regular punctures
+EXIT0 independent five pointed classes, CNF semantics, and exceptional base provenance
+EXIT0 rows 11 alt 0 base-bad 24776 secondary-bad 24776 repaired 24776 literal-repair-triples 545072 all-masks 585728 no missing case
+
+real	0m10.838s
+user	0m9.160s
+sys	0m1.658s
+ACTUAL_EXIT=0

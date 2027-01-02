@@ -1,0 +1,12 @@
+n=1 labeled=1 nonzero=0 oddtotal=0 regular=1
+n=2 labeled=2 nonzero=0 oddtotal=0 regular=0
+n=3 labeled=8 nonzero=2 oddtotal=2 regular=2 C3=2
+n=4 labeled=64 nonzero=24 oddtotal=0 regular=0 C3=24
+n=5 labeled=1024 nonzero=304 oddtotal=184 regular=24 C3=280 C5=24
+n=6 labeled=32768 nonzero=4800 oddtotal=0 regular=0 C3=4080 C5=720
+n=7 labeled=2097152 nonzero=103088 oddtotal=63728 regular=2640 C3=85568 C5=16800 C7=720
+EXIT0 labeled=2131019 planted=1024 random=816
+
+real	0m7.026s
+user	0m6.962s
+sys	0m0.039s

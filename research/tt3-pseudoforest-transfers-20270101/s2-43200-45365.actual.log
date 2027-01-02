@@ -1,0 +1,11 @@
+{"canonical":191536,"strong":178133,"selfReversed":2661,"strongReversalByMinSemiDegree":[0,39573,45365,5444,15],"generationSeconds":9.436}
+{"checkpoint":256,"good":256,"time":8.899}
+{"checkpoint":512,"good":512,"time":17.3}
+{"checkpoint":768,"good":768,"time":25.039}
+{"checkpoint":1024,"good":1024,"time":32.48}
+{"checkpoint":1280,"good":1280,"time":43.005}
+{"checkpoint":1536,"good":1536,"time":53.418}
+{"checkpoint":1792,"good":1792,"time":61.315}
+{"checkpoint":2048,"good":2048,"time":72.814}
+{"kind":"slice","range":[43200,45365],"semidegree":2,"j":2165,"good":2165,"failures":0,"cert":320322,"loops":2844850,"max":173,"strata":[[0,0,0],[0,0,0],[2165,2165,320322],[0,0,0],[0,0,0]],"seconds":79.339,"sha256":"b586626786967d5bd0e2136eb6c38d9a857879918d1fcc3520e862fbbf1e361f"}
+ACTUAL_EXIT=0

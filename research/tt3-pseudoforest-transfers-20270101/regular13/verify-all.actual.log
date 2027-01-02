@@ -1,0 +1,31 @@
+T6 types 56 max_auto 9
+verified 100000 full 100000 carousel 0 lower25 0
+verified 200000 full 200000 carousel 0 lower25 0
+verified 300000 full 300000 carousel 0 lower25 0
+verified 400000 full 400000 carousel 0 lower25 0
+noncarousel_lower_only 451640
+noncarousel_lower_only 451850
+verified 500000 full 499998 carousel 0 lower25 2
+verified 600000 full 599998 carousel 0 lower25 2
+verified 700000 full 699998 carousel 0 lower25 2
+noncarousel_lower_only 764615
+verified 800000 full 799997 carousel 0 lower25 3
+verified 900000 full 899997 carousel 0 lower25 3
+verified 1000000 full 999997 carousel 0 lower25 3
+verified 1100000 full 1099997 carousel 0 lower25 3
+verified 1200000 full 1199997 carousel 0 lower25 3
+noncarousel_lower_only 1253233
+verified 1300000 full 1299996 carousel 0 lower25 4
+verified 1400000 full 1399996 carousel 0 lower25 4
+noncarousel_lower_only 1446161
+noncarousel_lower_only 1446246
+noncarousel_lower_only 1489077
+lower24 1489381
+noncarousel_lower_only 1489384
+noncarousel_lower_only 1495211
+final entries 1495297 distinct 1495297 full 1495286 car 1 lower25 9 lower24 1 unresolved 0 literal_triangles 38877710
+
+real	0m5.881s
+user	0m5.815s
+sys	0m0.732s
+ACTUAL_EXIT=0
