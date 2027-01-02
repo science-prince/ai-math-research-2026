@@ -1,0 +1,4 @@
+'DeficitThreeLocal.exact_swap_budget' depends on axioms: [propext, Quot.sound]
+'DeficitThreeLocal.surviving_single_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeficitThreeLocal.critical_order' depends on axioms: [propext, Quot.sound]
+ACTUAL_EXIT=0
