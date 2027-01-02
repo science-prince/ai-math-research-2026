@@ -1,0 +1,7 @@
+checked phases 20 keys 8590
+checked phases 40 keys 17048
+checked phases 60 keys 25581
+checked phases 80 keys 33906
+checked phases 100 keys 42517
+checked phases 120 keys 51046
+{"counts": {"composites_filtered": 452560, "fine_new_mode_references": 7596, "original_v6_rows": 312040, "raw_after_promoted_before_full_product": 503606, "remaining": 51046, "simultaneous_coarse_new_modes": 14033}, "elapsed_s": 118.904, "input_baseline": "312040 V6 rows including explicitly checked composite flags and fixed prefix", "new_rows_sha256": "0b9d39fcf7af274a28f84062126cad3c3b24d472e0f53c02b1eba5703bdadf42", "phases": 120, "scope": "Independent regenerated full finite-grid candidate lists; Lean arithmetic and stock verification are separate.", "selected_new_modes": 1024, "small_divisors_tested": 1679, "trial_product_bits": 20404, "whole_prime_grid": 1419031}
