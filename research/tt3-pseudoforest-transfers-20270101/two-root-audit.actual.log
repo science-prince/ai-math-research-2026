@@ -1,0 +1,10 @@
+{"compressed_profiles": 288, "expanded_oriented_patterns": 536870912, "failing_patterns": 1304896, "passing_patterns": 535566016}
+{"checked_packs": 2, "cycle_union_nonbipartite": true, "defect_crosses": true, "isolated": [0, 6], "k": 0}
+{"checked_packs": 2, "cycle_union_nonbipartite": true, "defect_crosses": true, "isolated": [0, 6], "k": 1}
+{"checked_packs": 2, "cycle_union_nonbipartite": true, "defect_crosses": true, "isolated": [3, 6], "k": 2}
+{"checked_packs": 2, "cycle_union_nonbipartite": false, "defect_crosses": true, "isolated": [0, 6], "k": 3}
+{"checked_packs": 2, "cycle_union_nonbipartite": false, "defect_crosses": true, "isolated": [3, 8], "k": 4}
+{"checked_packs": 2, "cycle_union_nonbipartite": false, "defect_crosses": true, "isolated": [2, 4], "k": 5}
+{"checked_packs": 2, "cycle_union_nonbipartite": true, "defect_crosses": true, "isolated": [2, 3], "k": 6}
+{"checked_packs": 2, "cycle_union_nonbipartite": false, "defect_crosses": true, "isolated": [5, 7], "k": 7}
+ACTUAL_EXIT=0

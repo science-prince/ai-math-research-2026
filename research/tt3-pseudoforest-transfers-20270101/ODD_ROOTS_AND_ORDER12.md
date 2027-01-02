@@ -1,6 +1,6 @@
 # Odd-module root extensions and a certified order-twelve subclass
 
-This is N87 stage 29, building on the exact order-eleven result in [ORDER11.md](ORDER11.md). It gives two constructive infinite families and a complete, reproducible **subclass** at order twelve. It is neither a numerical claim about all order-twelve tournaments nor a proof of the full [Yuster conjecture](https://www.openproblemgarden.org/op/minimum_number_of_transitive_subtournaments_of_order_3_in_a_tournament). No official submission or stock acceptance is claimed.
+This is N87 stage 29, building on the [prescribed-pair order-eleven packing](ORDER11.md); Zeng's earlier ordinary numerical minimum is credited [here](PRIOR_WORK.md). It gives two constructive infinite families and a complete, reproducible **subclass** at order twelve. It is neither a numerical claim about all order-twelve tournaments nor a proof of the full [Yuster conjecture](https://www.openproblemgarden.org/op/minimum_number_of_transitive_subtournaments_of_order_3_in_a_tournament). No official submission or stock acceptance is claimed.
 
 ## 1. Two new vertices on three odd cyclic modules
 
