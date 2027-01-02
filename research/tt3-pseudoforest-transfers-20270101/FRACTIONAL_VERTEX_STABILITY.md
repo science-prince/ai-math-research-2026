@@ -11,7 +11,7 @@ Take an optimal feasible arc weight `x`. Use the same maximum-triple removal rou
 The sequence `ε_i` is nondecreasing, since the maximum triangle weight cannot increase after removing vertices. At orders 1 or 2 no deletions are needed. Otherwise, if `ε_0≥1/6`, all `k` rounds cost at least `k/6` in the budget. Delete their `3k≤18δ` vertices; the tail has at most two vertices and already has the required form, allowing empty classes.
 
 In the remaining case set `t=(1−2ε_0)/4`; then `ε_0<t≤1/4` and `2t+2ε_0=1−2t`. Mark deletions by the following rules:
-- Delete a whole round if its `ε_i≥t).
+- Delete a whole round if its `ε_i≥t`.
 - For every `d_i(w)≥t`, delete the round containing `w`, or delete just `w` if it is a tail vertex.
 - If the tail has two vertices and `δ_*≥2t`, delete both of them.
 
