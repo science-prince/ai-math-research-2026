@@ -1,0 +1,40 @@
+b0-r3 from 55240 input and 1330 learned to 1538 input and 1086 learned
+CNF variables 364 clauses 1538
+additions 1086 deletions 0 hints 12958 propagated 11872 checked_hint_literals 47754 derived_empty 1
+
+real	0m0.007s
+user	0m0.004s
+sys	0m0.003s
+ACTUAL_EXIT=0
+b1-r3 from 54885 input and 1124 learned to 1272 input and 909 learned
+CNF variables 364 clauses 1272
+additions 909 deletions 0 hints 10566 propagated 9657 checked_hint_literals 38944 derived_empty 1
+
+real	0m0.012s
+user	0m0.000s
+sys	0m0.012s
+ACTUAL_EXIT=0
+b2-r3 from 54885 input and 1226 learned to 1382 input and 1000 learned
+CNF variables 364 clauses 1382
+additions 1000 deletions 0 hints 11011 propagated 10011 checked_hint_literals 39604 derived_empty 1
+
+real	0m0.005s
+user	0m0.005s
+sys	0m0.000s
+ACTUAL_EXIT=0
+b3-r3 from 55216 input and 1210 learned to 1205 input and 940 learned
+CNF variables 364 clauses 1205
+additions 940 deletions 0 hints 10752 propagated 9812 checked_hint_literals 40617 derived_empty 1
+
+real	0m0.010s
+user	0m0.003s
+sys	0m0.006s
+ACTUAL_EXIT=0
+b4-r3 from 55902 input and 1282 learned to 1315 input and 1077 learned
+CNF variables 364 clauses 1315
+additions 1077 deletions 0 hints 12520 propagated 11443 checked_hint_literals 47283 derived_empty 1
+
+real	0m0.013s
+user	0m0.011s
+sys	0m0.001s
+ACTUAL_EXIT=0

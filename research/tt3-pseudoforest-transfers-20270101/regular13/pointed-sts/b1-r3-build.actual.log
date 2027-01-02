@@ -1,0 +1,9 @@
+BASE 1 GAIN 2 REMOVE 0 subsets 1 calls 21 raw-patterns 15 new-clauses 15 cumulative 15
+BASE 1 GAIN 2 REMOVE 1 subsets 20 calls 1320 raw-patterns 760 new-clauses 380 cumulative 395
+BASE 1 GAIN 2 REMOVE 2 subsets 190 calls 30046 raw-patterns 11913 new-clauses 4758 cumulative 5153
+BASE 1 GAIN 2 REMOVE 3 subsets 1140 calls 423388 raw-patterns 96792 new-clauses 47424 cumulative 52577
+
+real	0m0.107s
+user	0m0.099s
+sys	0m0.008s
+ACTUAL_EXIT=0
