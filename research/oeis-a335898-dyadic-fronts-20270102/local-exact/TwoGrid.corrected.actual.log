@@ -1,0 +1,18 @@
+/workspace/scratch/c679339a8c1a/wider-0102/n028/TwoGrid.lean:28:5: warning: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/c679339a8c1a/wider-0102/n028/TwoGrid.lean:28:29: warning: Variable name `eh0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _eh0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'A335898TwoGrid.matched_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m1.270s
+user	0m1.076s
+sys	0m0.188s
+ACTUAL_EXIT=0

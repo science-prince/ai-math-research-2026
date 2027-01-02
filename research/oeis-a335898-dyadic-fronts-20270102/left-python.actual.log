@@ -1,0 +1,9 @@
+N=3672195 sha256=3bd57041a98ab95866f519a49352737a44a916ef4eb394f72cb098fd078ab57d
+k=3 v=8 S=10 low=7 D=111
+k=4 v=16 S=108 low=52 D=1792
+k=5 v=32 S=1789 low=612 D=57377
+k=6 v=64 S=57374 low=17974 D=3672192
+exact_backward_prefixes=59281
+INDEPENDENT_LEFT_WORD_REPLAY_EXIT0
+time_s=1.747
+process_exit=0

@@ -1,0 +1,16 @@
+direct k=3 safe=10 low=7
+direct k=4 safe=76 low=41
+direct k=5 safe=1725 low=572
+direct k=6 safe=57246 low=17908
+all_direct_ranks=59061
+compressed k=7 safe_bits=22 low_bits=20 half_rank_last9=406780
+compressed k=8 safe_bits=29 low_bits=27 half_rank_last9=34823808
+compressed k=16 safe_bits=121 low_bits=115 half_rank_last9=867974240
+compressed k=50 safe_bits=1226 low_bits=1202 half_rank_last9=939968000
+compressed k=100 safe_bits=4951 low_bits=4900 half_rank_last9=072145920
+compressed k=250 safe_bits=31126 low_bits=30992 half_rank_last9=016057856
+compressed k=500 safe_bits=124751 low_bits=124477 half_rank_last9=547623936
+compressed k=550 safe_bits=150976 low_bits=150673 half_rank_last9=960642048
+EXACT_BACKWARD_RANK_EXIT0
+time_s=1.520
+process_exit=0

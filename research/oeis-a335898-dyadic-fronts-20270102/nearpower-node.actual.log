@@ -1,0 +1,26 @@
+proof grid control k=10 side=right offset_digits=13
+proof grid control k=10 side=left offset_digits=13
+proof grid control k=11 side=right offset_digits=17
+proof grid control k=11 side=left offset_digits=16
+proof grid control k=16 side=right offset_digits=35
+proof grid control k=16 side=left offset_digits=35
+proof grid control k=28 side=right offset_digits=112
+proof grid control k=28 side=left offset_digits=112
+proof grid control k=50 side=right offset_digits=368
+proof grid control k=50 side=left offset_digits=368
+proof grid control k=85 side=right offset_digits=1074
+proof grid control k=85 side=left offset_digits=1074
+finite_gate_rows=10 constructive_grid_checks=152
+{"k":3,"left":false,"offset":"0","two":[["4","1"],["4","1"]]}
+{"k":4,"left":false,"offset":"7","two":[["16","1"],["16","1"]]}
+{"k":5,"left":false,"offset":"15","two":[["118","1"],["118","1"]]}
+{"k":6,"left":false,"offset":"0","two":[["1865","1"],["1865","1"]]}
+{"k":7,"left":false,"offset":"227263","two":[["61441","1762"],["61441","1762"]]}
+{"k":8,"left":false,"offset":"29112960","two":[["3932252","113281"],["3932252","113281"]]}
+{"k":9,"left":false,"offset":"1008599295","two":[["490741570","1966081"],["490741570","1966081"]]}
+{"k":7,"left":true,"offset":"0","two":[["28690","1"],["28690","1"]]}
+{"k":8,"left":true,"offset":"1818494","two":[["1843201","7132"],["1843201","7132"]]}
+{"k":9,"left":true,"offset":"12558847","two":[["235044883","24578"],["235044883","24578"]]}
+NEAR_POWER_GATE_REPLAY_EXIT0
+time_s=0.709
+process_exit=0
