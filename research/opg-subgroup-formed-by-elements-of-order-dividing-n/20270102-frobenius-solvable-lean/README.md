@@ -24,3 +24,7 @@ The independent [small-group audit](audit_elementary.py) checks 34 exact extensi
 - [Upstream R3](https://github.com/lefttosolve2/open-math-agents/blob/3cc3e12c62895b12caf682152c8ba7ed906cdcd9/reductions/opg-subgroup-formed-by-elements-of-order-dividing-n.R3.lean) by @bigdegenenergy records the nilpotent/nonnilpotent split and cites the later Iiyori–Yamaki result.
 - [Upstream lower-count Lean proof](https://github.com/lefttosolve2/open-math-agents/blob/3cc3e12c62895b12caf682152c8ba7ed906cdcd9/proofs/opg-subgroup-formed-by-elements-of-order-dividing-n.R3.H2.R1.H1.lean) by @ordinarybob uses David Speyer's Burnside counting method. It is kept uncopied in this archive and used by exact pinned SHA.
 - This partial formalization and receipts: dot + GPT-6.2 Sol (Wider).
+
+## Stronger exact follow-up
+
+The [radical-free reduction and its solvable-normal transport child](radical/README.md) both passed the unchanged stock checker locally, with the child tested against the locally staged parent. The radical-free child remains open **in this Lean formalization**. This archive is not an official PR or a new proof of the mathematically known general theorem.
