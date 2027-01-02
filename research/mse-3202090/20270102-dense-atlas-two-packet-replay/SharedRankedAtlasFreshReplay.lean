@@ -1,0 +1,14 @@
+import SharedRankedAtlasTwoPackets
+namespace CubicSharedRankedAtlasFreshReplay
+open CubicRankedWitnessByte CubicSharedRankedAtlasPilot
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 150000000 in
+theorem packet104Again : check 2944 104 atlas dictionary CubicPhase104mod360.keys0 92 0x3ee0e1e0074f67e00205e1724f5927950145e28ae08ce00516e09a0ce20c2044a2430d42e15802e6e063e1f4e0c0e00287e1a7e1807221e29aa7e1020244e24f0ee02eb1e051e152e1c8e00b79e2a2a6e0417221e2184f9ae4e1053b = true := by decide +kernel
+#print axioms packet104Again
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 150000000 in
+theorem packet200Again : check 2944 200 atlas dictionary GroupCoarse200.ks0 118 0xb9e001010200070001032e96e11b967cb8e0dee18606010205000001031c207f852644b5e2668c5e810fe23b72e13a9d31e007e12db8e013201dbae121900404000007170003f7e1337be22155e02606118a6002070201050500034f14061cbfe13b307ee067e13fe1626808010169040000050318e1 = true := by decide +kernel
+#print axioms packet200Again
+
+end CubicSharedRankedAtlasFreshReplay
