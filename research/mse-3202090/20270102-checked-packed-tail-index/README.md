@@ -1,0 +1,20 @@
+# Exact tail-key bottleneck in the finite cubic H2 checker
+
+This is a local measured engineering result on the exact `mse-3202090.R1.H2.R3.H1.R1.H2` certificates, **not full stock acceptance or an upstream submission**. V11's complete unchanged stock rejection is separately archived at `99d2761e64a5223a33c3d278bc325af6d3bfa4af`; the confirmed exit reason was Lean exit 137, with no established cause. This indexed result does not attribute the whole run's kill to a particular command.
+
+The legacy exception fallback performs `List.contains` over 1,024 already certified `(m mod 2520, q)` keys for each relevant query. The production glyph list has exactly 1,024 tail hits. In native packet order, the legacy path would inspect 524,800 list cells over the complete set, but only 703 for the first 262,144-lane window and 28,582 for the exact window starting at lane 7,602,176. An early-window benchmark therefore did not expose this specific late-query cost. These are checked position counts, not measured whole-run instruction counts.
+
+The new Lean helper stores each natural key as one ordinary 40-bit packed value and performs bounded binary search. Its successful-result theorem uses only a checked returned index, not an assumption that external data is sorted. Lean first checks an exact permutation back to the old key list and a checked inverse. Every successful lookup leads to the same `CubicGlobalTails.all_listed_pairs_excluded` theorem as before. No trusted accelerator, external library or native decision procedure is used. The exact indexed membership and equality audit and generic soundness passed locally in 2.505 s, with only `propext`, `Classical.choice`, `Quot.sound` for soundness.
+
+Matched local replay of all 1,024 actual target keys, using the same imported data and exact same typed Boolean query:
+
+| Lookup | Actual result | Wall | Peak sampled process RSS |
+|---|---|---:|---:|
+| Legacy linear list | EXIT 137 / signal 9; no verdict | 68.081 s | 6,652,960 KiB |
+| Checked packed index | EXIT 0, `CubicTailIndexed1024.pass` | 3.018 s | 699,820 KiB |
+
+The legacy comparison had minimum sampled system availability 1,232,336 KiB; no timing completion or verified causal mechanism is asserted. Errors from an abandoned `List.mergeSort` reduction probe and first permutation transport-direction mismatch are preserved separately in raw logs. The final pure Lean helper is the passing one.
+
+The V13 alternate packed format separately round-trips all unchanged 51,046 candidate rows and 69,814 glyphs, and its typed matched two 131,072-lane checks across the 120 exponent classes close exactly the same 262,144-lane prefix / 1,798 rows as V11. V13 is 42.916 s / 4,367,176 KiB, versus V11's 29.181 s / 4,889,704 KiB; smaller peak but slower. The first mistaken V13 launch omitted the local Mathlib search path and failed immediately; the exact same Lean file passed after using the same pinned path as the baseline. No missing proof was supplied by the legacy comparison.
+
+A separate verified numerical V12 audit found 72 of 178 tail masks are subsets of already checked folded atlas masks. It checked all 178 complete modular cubic ranges, and an independent finite-difference implementation agrees (717,832 values). This proves containment numerically, not a full new Lean run. `V15` retains every exact V14 numeric slice and substitutes the audited indexed path, while also inheriting the V12 sign folding and the compact numeric packaging. Reconstructed full source options: width 262,144 → 1,793,719 B (`22d0997f8306878ea261c3d4a59b8c56f35e1e7f9065fa90bd9f920d6acb659f`); width 196,608 → 1,807,980 B (`164ee47582ccc88c35933f1cacbdcd2655067e4c1f6856d0b91b00382b5ebc4d`); width 65,536 → 1,894,009 B (`13ff020b3153350e4711244977a9493942f96839b5d63e34aa47f8539fc917d8`). All are one candidate file with one exact target and an internal contiguous-coverage theorem. The width-262,144 source is attached verbatim as XZ; none of these alternative whole files was stock-accepted at this checkpoint.
