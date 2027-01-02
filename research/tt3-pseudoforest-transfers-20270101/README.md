@@ -54,3 +54,5 @@ Balancing a proper edge-colouring requires no theorem beyond alternating paths: 
 ## Fractional rigidity (distinct from integral packing)
 
 [Fractional rigidity and the sharp gap](FRACTIONAL_RIGIDITY.md) proves that the known fractional optimum is attained exactly by balanced cyclic three-block tournaments. The gap to a nonextremal tournament is at least 1/2 at all orders and exactly 1 in the worst case for each fixed order n≥6. The stronger gap uses 7,385 explicit rational dual certificates and seven verified cyclic-balanced markers, covering every order-6, 7, and 8 tournament up to isomorphism. A standard-library independent replay and the full two-round gluing proof are included. This does not give an integral packing bound or claim priority for the known fractional value.
+
+[Linear vertex stability](FRACTIONAL_VERTEX_STABILITY.md) gives a separate quantitative consequence: if the fractional value exceeds the known minimum by δ, deleting at most 18δ vertices is enough to obtain a balanced cyclic blowup. This analytic result and its exact finite controls do not imply an integral packing bound.

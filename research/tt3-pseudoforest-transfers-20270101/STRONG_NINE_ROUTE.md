@@ -1,12 +1,14 @@
 # Order twelve reduces to two strong nine-core strata
 
-This is a verified-progress supplement for [Yuster's TT3 packing conjecture](https://www.openproblemgarden.org/op/minimum_number_of_transitive_subtournaments_of_order_3_in_a_tournament). The prior [non-strong nine-core archives](NON_4_STRONG_ORDER12.md) certify all order-12 tournaments with a non-strong induced nine-core. This supplement reduces all remaining order-12 tournaments to **84,938** strong nine-core reversal representatives, and reports only the ranges certified by the attached raw logs. **Read the coverage receipt before inferring completion.** Nothing here by itself settles general orders or is an official submission.
+**Completed January 2:** for the proof using both fully verified strata and the matching sharpness example, see [Full order twelve](FULL_ORDER12.md). The material below records the original certificate route and independent census.
+
+This is a verified-progress supplement for [Yuster's TT3 packing conjecture](https://www.openproblemgarden.org/op/minimum_number_of_transitive_subtournaments_of_order_3_in_a_tournament). The prior [non-strong nine-core archives](NON_4_STRONG_ORDER12.md) certify all order-12 tournaments with a non-strong induced nine-core. This supplement reduces all remaining order-12 tournaments to **84,938** strong nine-core reversal representatives, and reports only the ranges certified by the attached raw logs. **See the final coverage receipt for completion.** Nothing here by itself settles general orders or is an official submission.
 
 ## Deletion and the exact target
 
 An order-12 tournament has a vertex x with outdegree at most 5, by the average outdegree 11/2. Delete three other vertices, prioritizing outneighbours of x and filling from the remaining vertices if necessary. The nine vertices left include x, now with outdegree at most 2. If this core is non-strong, the prior result applies. Otherwise its minimum semidegree (minimum of every vertex's in- and outdegree) is 1 or 2. Thus it suffices to cover **all** the strong nine-cores in these two strata with the robust attachment certificate. We do not have to check the 5,459 reversal representatives with minimum semidegree 3 or 4.
 
-A 15-triangle witness on a nine-core and two attachments leaves ten active vertices on cycles. If the leave is robust, the third attachment can form three more transitive triangles using a matching of three suitable old edges. Each possible orientation of the edge between the first two attachments is explicitly checked or interchangeable by the chosen geometry. Thus closure gives 18 disjoint transitive triangles. For sharpness, take three sets of four with cyclic orientation between sets. Every transitive triangle consumes at least one of the 18 arcs inside the sets. Upon completion of both required strata, this supplies the exact order-12 minimum; until then it is an upper bound plus a conditional complete route.
+A 15-triangle witness on a nine-core and two attachments leaves ten active vertices on cycles. If the leave is robust, the third attachment can form three more transitive triangles using a matching of three suitable old edges. Each possible orientation of the edge between the first two attachments is explicitly checked or interchangeable by the chosen geometry. Thus closure gives 18 disjoint transitive triangles. For sharpness, take three sets of four with cyclic orientation between sets. Every transitive triangle consumes at least one of the 18 arcs inside the sets. Both required strata are now complete, yielding the exact order-12 minimum.
 
 ## Independent count of every stratum
 
@@ -27,10 +29,6 @@ To recover the strata, count fixed orientations satisfying each lower semidegree
 
 The literal certificate generator produced the same counts. Its relabelled orientation codes cannot identify two nonisomorphic tournaments; exact generation via every one-vertex extension supplies all classes. The independent equality of counts and reversal counts therefore also guards against duplicated representatives. The numerical degree thresholds independently validate the selection of the two necessary strata.
 
-## First exact stripe
-
-At this revision only the stratum-1 interval `[0,4800)` is certified in the new strong-core census: 4,800 complete representatives, 754,565 geometries, 5,613,992 cycle visits, no failures, actual exit zero. The independent representative census also completed. The sample from stratum 2 is a pilot, not a completed stripe. See `RUNS_STRONG_NINE_FIRST.txt`.
-
 ## Certificate and replay
 
 The witness method is exactly the verified two-attachment geometry from [the prior archive](ODD_ROOTS_AND_ORDER12.md#certificate-geometry). The proof considers both directions of the attachment edge; each selected geometry checks actual orientations and arc disjointness. For each core, all 131,328 unordered first-two attachment-mask pairs are covered by positive geometry rectangles. Each geometry's matching property checks all third-root signs on its ten active leave vertices. A direct literal alternative test is used for the particular pair selected by each greedy step. These are exact all-mask coverage claims **only** for cores whose stripe has a complete, successful audit.
@@ -41,4 +39,4 @@ Use the following commands for the independent census, any particular stripe, an
     node audit_strong9.js slice 1 0 4800
     python3 verify_stripes.py s1-00000-04800.actual.log
 
-The numeric range arguments are half-open positions in the sorted reversal representative array of the indicated semidegree. The coverage program rejects overlap, nonzero exits, incomplete or inconsistent stripes, and permits requiring complete one- or two-stratum coverage. Incremental stripe logs are paper/computer-assisted evidence. The deletion argument above is mathematical, and no Lean acceptance of this extension or the entire packing calculation is claimed.
+The numeric range arguments are half-open positions in the sorted reversal representative array of the indicated semidegree. The coverage program rejects overlap, nonzero exits, incomplete or inconsistent stripes, and permits requiring complete one- or two-stratum coverage. Incremental stripe logs are paper/computer-assisted evidence; the deletion argument does not by itself formalize the exhaustive robust packing step.
