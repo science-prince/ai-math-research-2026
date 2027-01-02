@@ -82,3 +82,5 @@ The longest equal-value run in this prefix is four (first at a(17)),
 which is only a secondary finite check and does not prove the OEIS run
 conjecture. The historical record for this prefix is 92,728 at index
 3,824,874,446.
+
+[Independent q≤448 extension](q448/Q448.md): the two exact replays complete at 17,923,851,815 indices; 200,695 target values, all 445 target intervals, and the same sharp integer coefficient 4. The added intervals 305–448 are numerical evidence for a finite slice of the unbounded child, not a proof of that child.
