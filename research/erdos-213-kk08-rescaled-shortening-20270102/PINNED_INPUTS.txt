@@ -1,0 +1,22 @@
+Official main of original checker checkout: 69f44a03e9ad4e2faeb1cc1c9ca3e678ce2c9dcd
+Latest examined main at comparison: a085c899448b582d952f5a73619742fef4bf3468
+All listed checker blob IDs are identical in both.
+Catalog Formal Conjectures pin: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Lean: 4.33.1
+Entry point: OMA_FC=<pinned-checkout> bash tools/check.sh proofs/Erdos213.erdos_213.variants.KK08.lean <verdict.json>
+Actual original checker verdict: accepted, exit 0
+Actual timing: lint=0.62s prepare=0.34s build=55.73s lean=252.65s audit=0.14s total=309.48s
+Audit: guard OK; OMA.solution depends only on propext, Classical.choice, Quot.sound
+Candidate Git blob 39e251649e12fbf2b2d1fc9519d8c33cfee3088f
+Candidate SHA-256 f27e31cd07d1960e58da289ce3242af661e41040268d198f8158abe11953ded3
+Main proof blob 053a2f510e52d69a8ea07f6628373614cfda2e1a
+#737 head 763df84d2b697347e1b4cc5640e269db52112109 proof blob a279c5a69f562e8f3bdb241e17d8ed1845a3a3e6
+Canonical official lengths: main 4868, this file 3764, #737 3264
+Checker component blob IDs:
+  tools/check.sh d399e72ec239fd59ca92b7bc720d42580d471c12
+  tools/prooflen.py 9831b8e4970754a481762df718d2477f6720abf1
+  tools/lint.py 0b4b429aaa70dccf629d6c7b668659c8b2b2b995
+  tools/oma_stage.lean e0e6064c6c70e6e184a9186571a4a4131bfc128b
+  tools/oma_audit.lean 9015b86e89b0de2725b18088f46a3bdc330b3a7b
+  tools/oma_guard.lean b706f59bb5a3532a0bbff16dc0ca4003d4095aa2
+  data/catalog.json ca30a256211b55b95aa9cf93367ee09cb4f90c36
