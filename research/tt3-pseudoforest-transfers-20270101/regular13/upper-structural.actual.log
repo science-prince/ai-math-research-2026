@@ -1,0 +1,16 @@
+451640 upper 25 center 8 blocks ((0, 1, 2, 7), (3, 4, 5, 6), (9, 10, 11, 12)) cross_reversal (2, 5)
+451850 upper 25 center 8 blocks ((0, 1, 2, 7), (3, 4, 5, 6), (9, 10, 11, 12)) cross_reversal (2, 6)
+764615 upper 25 center 11 blocks ((0, 1, 2, 3), (4, 5, 6, 12), (7, 8, 9, 10)) cross_reversal (0, 12)
+1253233 upper 25 center 0 blocks ((1, 7, 8, 9), (2, 3, 4, 10), (5, 6, 11, 12)) cross_reversal (1, 10)
+1446161 upper 25 center 4 blocks ((0, 1, 2, 7), (3, 5, 6, 12), (8, 9, 10, 11)) cross_reversal (0, 12)
+1446246 upper 25 center 12 blocks ((0, 1, 2, 7), (3, 4, 5, 6), (8, 9, 10, 11)) cross_reversal (3, 8)
+1489077 upper 25 center 8 blocks ((0, 1, 2, 7), (3, 4, 5, 6), (9, 10, 11, 12)) cross_reversal (2, 12)
+1489381 upper 24 center 8 blocks ((0, 1, 2, 7), (3, 4, 5, 6), (9, 10, 11, 12)) cross_reversal None
+1489384 upper 25 center 8 blocks ((0, 1, 2, 7), (3, 4, 5, 6), (9, 10, 11, 12)) cross_reversal (6, 7)
+1495211 upper 25 center 8 blocks ((0, 1, 2, 7), (3, 4, 5, 6), (9, 10, 11, 12)) cross_reversal (2, 12)
+EXIT0 10 exact half-integer duals, TT tests 1950 carousel orbit loads= [1, 2, 3, 4, 5, 6] fractional value 26
+
+real	0m1.031s
+user	0m0.951s
+sys	0m0.076s
+ACTUAL_EXIT=0
